@@ -1,0 +1,82 @@
+
+
+ABTOOLS:
+
+0. Introduire la notion de paquetage.
+header{
+        package MonLangage;
+.... 
+}
+
+1. Constante pour le saut de ligne:
+private static String NEW_LINE = System.getProperty("line.separator");
+
+
+2. Mesure du temps de calcul:
+long time = System.currentTimeMillis();
+System.out.println("time (millis): " + (System.currentTimeMillis() - time));
+
+3. Encodage UTF8:
+
+Prise en compte du codage UTF8 et de l'aspect Unicode
+
+// Added UTF8 encoding string for correct character translation.
+   byte[] bytes              = s.getBytes("UTF8"); 
+   ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
+   Call_Lexer(bais);
+
+options {
+        charVocabulary='\u0000'..'\uFFFE'; 
+        // allow all possible unicodes except -1 == EOF   (16 bit -1)
+ 
+......
+}
+
+.....
+protected
+ID_START_LETTER
+        :	'_'
+	|	'a'..'z'
+	|	'\u0080'..'\ufffe'
+        ;
+
+protected
+ID_LETTER
+	:	ID_START_LETTER
+	|	DIGIT
+	;
+
+......
+
+4. Mettre appel parser dans .g:
+
+A étudier, l'utilisation de TokenBuffer ... regarder si gain de parsing.
+
+
+// Code local
+{
+  public Parser() 
+  {
+   super(2); 
+  }
+
+  public void parse(String s) 
+   throws EvaluatorException  
+  {
+    try 
+    {
+      byte[] bytes              = s.getBytes("UTF8"); 
+      ByteArrayInputStream bais = new ByteArrayInputStream(bytes);
+      Lexer lexer               = new Lexer(bais);
+      TokenBuffer tokBuf        = new TokenBuffer(lexer);
+
+      setTokenBuffer(tokBuf);
+      Appel_Principal_Rule();
+      return ;
+    } 
+    catch (Exception e) 
+    {
+      throw new EvaluatorException("Couldn't parse '" + s + "'");
+    }
+  }
+}
