@@ -1,41 +1,45 @@
-// README.txt
+$Id$
 
-Fichier d'explication
+STUDIO B
+========
 
-*----------- Le projet :
-Ce projet a Ã©tÃ© rÃ©alisÃ© dans le cadre du projet de DESS option genie logiciel.
-Son auteur est Thomas Boibessot et il a Ã©tÃ© rÃ©alisÃ© sous la responsabilitÃ©
-de Bruno Tatibouet.
+Présentation
+------------
+StudioB est une interface utilisateur développée par les étudiants du DESS (Master) 
+qui permet de piloter l'atelier B graphiquement à travers son mode Batch. 
+Ce programme n'est pas fini mais vous disposez déjà des commandes de base de l'atelier B 
+ainsi que d'un éditeur intégré. 
+Les sources sont disponibles et vous pouvez les utiliser pour améliorer cette interface.
 
-*----------- But
-Le but du projet est de refaire une interface pour l'atelierB. Cette interface 
-devra permettre d'effectuer toutes les opÃ©rations de base que propcure l'atelierB.
 
-*----------- Etat d'avancement
-Le prÃ©sent projet est quasi-terminÃ© si on considÃ¨re les fonctions de bases sour les
-machines, rafinements et implÃ©mentations.
-L'utilisation de l'arbre de projet rend possible un bon nombre d'opÃ©ration par le
-biais de l'utilisation des menus mais Ã©galement permet d'ouvrir les composants afin
-de les Ã©diter.
-L'utilisation du clic de souris sur l'arbre de projet permet egalement de faire quelques
-actions du genre ouvrir une composant (double-clic) ou encore d'autres.
+Pré-requis
+----------
 
-*----------- Installation
-Ouvrir une console et executer 'make' depuis ce repertoire, puis 'make install'.
-Un repertoire bin sera creee dans ce repertoire et contiendra un ficheir binaire
-nomme atelierB, qui permettra de lancer l'application.
-Nettoyer ensuite les repertoires des fichiers temporaires en excecutant la 
-commande 'make clean'.
+* Atelier B
+* GTKmm >= 2.2.
 
-*----------- Lancement
-Ouvrir une console et aller dans le repertoire bin contenant le fichier
-binaire aterlierB. Executer la commande './atelierB'.
-Attention, pour des raisons de chemins relatifs a l'interieur du programme,
-le fichier "icons" doit se situer un cran au dessus de 'atelierB' pour que les
-images soient affichees.
 
-*----------- Remarque
-Quelques erreurs apparaissent dans la console indiquant des WARNING dus a des insertions
-de texte dans le buffeur d'un element texte du projet. Ces erreurs n'ont pas d'effet sur
-l'utilisabilite du programme et ne posent aucun probleme d'utilisation si ce n'est dans la
-lisibilite a l'interieur de la console. 
+Licence
+-------
+StudioB is released under the GNU General Public License. 
+A copy of GPL which can be found on the WEB GNU site. 
+StudioB comes with ABSOLUTELY NO WARRANTY OF ANY KIND; 
+see section 11 and 12 of the GPL for details.
+
+Documentation
+-------------
+
+To be written ... ;-)
+
+Source code
+-----------
+
+CVS repository : BRILLANT project on gna.org 
+
+* Browse : http://cvs.gna.org/viewcvs/brillant/studioB/
+
+* Download : https://gna.org/cvs/?group=brillant
+
+Original release (2004-04)
+==========================
+* http://lifc.univ-fcomte.fr/~tatibouet/EDITEURB/index.html
