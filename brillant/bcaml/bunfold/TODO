@@ -1,0 +1,5 @@
+2003-11-03  Samuel Colin  <scolin@debian>
+
+	* Vérifier ce problème de Promotes dans Cycle_B_2 du boiler (que donne une promotion qui se trouve être aussi le raffinement d'une opération ?).
+	
+
