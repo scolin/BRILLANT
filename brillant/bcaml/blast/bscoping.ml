@@ -66,7 +66,7 @@ let value_of clause=
     | Variant(_) -> 7
     | Initialisation(_) -> 8 
     | Operations(_) -> 9
-    | Events(_) -> 9
+(*MG    | Events(_) -> 9 *)
 
 
 let compare_clauses clause1 clause2=
@@ -401,7 +401,7 @@ and
     | VariablesHidden(ids) as cl -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (VariablesHidden(newids), newscope)
-    | Events(_) -> raise (Error.Not_implemented("bscoping:scope_clause:Events"))
+(*MG    | Events(_) -> raise (Error.Not_implemented("bscoping:scope_clause:Events")) *)
     | Variant(_) -> invalid_arg "bscoping:scope_clause:Variant"
 and 
   scope_def scope_env = 

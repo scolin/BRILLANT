@@ -235,7 +235,7 @@ let clause_number clause=
     | Invariant(_) -> 20
     | Initialisation(_) -> 21
     | Operations(_) -> 22
-    | Events(_) -> 23
+(*MG    | Events(_) -> 23 *)
 	
 
 let rec removeClause clause clauseList=

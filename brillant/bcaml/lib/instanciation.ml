@@ -672,7 +672,9 @@ let idchange_clause x y clause=
 	Blast_mk.mk_Imports (List.map (idchange_instance x y) insts)
     | Operations(ops) -> 
 	Blast_mk.mk_Operations (List.map (idchange_operation x y) ops)
+(*MG
     | Events(_) -> invalid_arg "idchange_clause : got events. Is it formally defined then, or are you only giving BCaml a try?" 
+*)
     | Promotes(ids) -> Blast_mk.mk_Promotes (idchange_ids x y ids)
     | Extends(insts) ->
 	Blast_mk.mk_Extends (List.map (idchange_instance x y) insts)
@@ -717,8 +719,10 @@ to-be-instanciated by another including machine *)
       | VariablesHidden(ids) -> set_from_ids ids
       | Operations(oplist) -> 
 	  set_from_ids (List.map Clause_acc.get_operation_id oplist)
+(*MG
       | Events(evlist) ->
 	  set_from_ids (List.map (fun (id,_,_) -> id) evlist)
+*)
       | _ -> Idset.empty
   in
 (*
@@ -976,7 +980,9 @@ let rec map_clause_list map_id st_table rename_list clauselist =
       |  Imports(instancelist) -> 
 	  Imports(map_instancelist map_id st_table rename_list instancelist)
 	  ::map_clause_list map_id st_table rename_list t
+(*MG
       | Events(_) -> raise (Error.Not_implemented("instanciation:map_clause_list:Events"))
+*)
       | Variant(_) -> invalid_arg "instanciation:map_clause_list:Variant"
 	      )
 and 

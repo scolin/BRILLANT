@@ -50,7 +50,7 @@ and
   | Promotes of ids 
   | Assertions of predicate list
   | Operations of operation list 
-  | Events of event list 
+(*MG  | Events of event list  *)
   | Sees of ids 
   | Uses of ids 
   | Extends of instance list
