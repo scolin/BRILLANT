@@ -212,7 +212,7 @@
             <ti>
               <!-- ajout du type de l'attribut -->
                 <xsl:apply-templates select="UML:StructuralFeature.type">
-                  <xsl:with-param name="basePath" select="../../.."/>
+                  <xsl:with-param name="basePath" select="../.."/>
                 </xsl:apply-templates>
             </ti>
             <ti>
@@ -309,7 +309,7 @@
               <ti>
                 <!-- ajout du type du parametre -->
                 <xsl:apply-templates select="UML:Parameter.type">
-                  <xsl:with-param name="basePath" select="../../../../.."/>
+                  <xsl:with-param name="basePath" select="../../../.."/>
                 </xsl:apply-templates>
               </ti>
             </tuple>
@@ -432,7 +432,11 @@
             <ti>
               <!-- ajout des transitions -->
               <list>
-                <xsl:apply-templates select="UML:StateMachine.transitions"/>
+                <xsl:apply-templates select="UML:StateMachine.transitions">
+                  <xsl:with-param
+                    name="statesNode"
+                    select="./UML:StateMachine.top"/>
+                </xsl:apply-templates>
               </list>
             </ti>
           </tuple>
@@ -445,20 +449,17 @@
 <!-- ====================================================================== -->
   <!-- Traitement des etats du diagramme -->
   <xsl:template match="UML:StateMachine.top">
-    <xsl:for-each select="./UML:CompositeState/UML:CompositeState.subvertex/*">
+    <xsl:for-each
+      select="//UML:Pseudostate | //UML:SimpleState | //UML:FinalState">
       <xsl:variable name="stateName" select="@name"/>
-<!--
       <xsl:if test="string-length($stateName)!=0">
--->
         <li>
           <xsl:call-template name="get_state">
             <xsl:with-param name="sName" select="$stateName"/>
             <xsl:with-param name="sType" select="name(.)"/>
           </xsl:call-template>
         </li>
-<!--
       </xsl:if>
--->
     </xsl:for-each>
   </xsl:template>
 
@@ -494,58 +495,80 @@
 <!-- ====================================================================== -->
   <!-- Traitement des transitions du diagramme -->
   <xsl:template match="UML:StateMachine.transitions">
-    <xsl:apply-templates select="UML:Transition"/>
+    <xsl:param name="statesNode"/>
+    <xsl:apply-templates select="UML:Transition">
+      <xsl:with-param name="statesNode" select="$statesNode"/>
+    </xsl:apply-templates>
   </xsl:template>
 
 <!-- ====================================================================== -->
   <!-- traitement d'une transition particuliere -->
   <xsl:template match="UML:Transition">
-    <li>
-      <Transition>
-        <tuple>
-          <ti>
-            <!-- nom de la transition -->
-            "<xsl:value-of select="@name"/>"
-          </ti>
-          <ti>
-            <!-- ajout de l'etat de depart -->
-            <Source>
-              <xsl:apply-templates select="UML:Transition.source"/>
-            </Source>
-          </ti>
-          <ti>
-            <!-- ajout de l'etat d'arrivee -->
-            <Target>
-              <xsl:apply-templates select="UML:Transition.target"/>
-            </Target>
-          </ti>
-          <ti>
-            <!-- ajout de l'evenement de la transition (declencheur) -->
-            "<xsl:apply-templates select="UML:Transition.trigger"/>"
-          </ti>
-          <ti>
-            <!-- ajout de la condition de declenchement de la transition -->
-            "<xsl:apply-templates select="UML:Transition.guard"/>"
-          </ti>
-          <ti>
-            <!-- ajout de l'operation accompagnant le declenchement -->
-            "<xsl:apply-templates select="UML:Transition.effect"/>"
-          </ti>
-        </tuple>
-      </Transition>
-    </li>
+    <xsl:param name="statesNode"/>
+
+    <!-- transitions non prises en compte
+         si l'etat de depart ou d'arrivee est un super-etat -->
+    <xsl:variable name="source" select="name(./UML:Transition.source/*)"/>
+    <xsl:variable name="target" select="name(./UML:Transition.target/*)"/>
+    <xsl:if
+      test="($source='UML:Pseudostate'
+          or $source='UML:SimpleState' or $source='UML:FinalState')
+        and ($target='UML:Pseudostate'
+          or $target='UML:SimpleState' or $target='UML:FinalState')">
+
+      <li>
+        <Transition>
+          <tuple>
+            <ti>
+              <!-- nom de la transition -->
+              "<xsl:value-of select="@name"/>"
+            </ti>
+            <ti>
+              <!-- ajout de l'etat de depart -->
+              <Source>
+                <xsl:apply-templates select="UML:Transition.source">
+                  <xsl:with-param name="statesNode" select="$statesNode"/>
+                </xsl:apply-templates>
+              </Source>
+            </ti>
+            <ti>
+              <!-- ajout de l'etat d'arrivee -->
+              <Target>
+                <xsl:apply-templates select="UML:Transition.target">
+                  <xsl:with-param name="statesNode" select="$statesNode"/>
+                </xsl:apply-templates>
+              </Target>
+            </ti>
+            <ti>
+              <!-- ajout de l'evenement de la transition (declencheur) -->
+              "<xsl:apply-templates select="UML:Transition.trigger"/>"
+            </ti>
+            <ti>
+              <!-- ajout de la condition de declenchement de la transition -->
+              "<xsl:apply-templates select="UML:Transition.guard"/>"
+            </ti>
+            <ti>
+              <!-- ajout de l'operation accompagnant le declenchement -->
+              "<xsl:apply-templates select="UML:Transition.effect"/>"
+            </ti>
+          </tuple>
+        </Transition>
+      </li>
+
+    </xsl:if>
   </xsl:template>
 
 <!-- ====================================================================== -->
   <!-- Traitement de l'etat de depart ou d'arrivee d'une transition -->
   <xsl:template match="UML:Transition.source | UML:Transition.target">
+    <xsl:param name="statesNode"/>
     <xsl:variable
       name="stateIdref"
       select="UML:Pseudostate/@xmi.idref
         | UML:SimpleState/@xmi.idref | UML:FinalState/@xmi.idref"/>
     <xsl:for-each
-      select="../../../UML:StateMachine.top
-        /UML:CompositeState/UML:CompositeState.subvertex/*">
+      select="$statesNode//UML:Pseudostate
+        | $statesNode//UML:SimpleState | $statesNode//UML:FinalState">
       <xsl:if test="@xmi.id=$stateIdref">
           <xsl:call-template name="get_state">
             <xsl:with-param name="sName" select="@name"/>
@@ -842,10 +865,11 @@
          (type de base: char, int, ... ou type complexe: String, etc...) -->
     <xsl:variable
       name="packagePath"
-      select="$basePath/UML:Package/UML:Namespace.ownedElement
+      select="$basePath/../UML:Package/UML:Namespace.ownedElement
         /UML:Package/UML:Namespace.ownedElement"/>
     <xsl:for-each
-      select="$packagePath/UML:DataType
+      select="$basePath/UML:Namespace.ownedElement/UML:DataType
+        | $packagePath/UML:DataType
         | $packagePath/UML:Class | $packagePath/UML:AssociationClass">
       <xsl:if test="@xmi.id=$typeIdref">
         <xsl:variable name="xmiType" select="@name"/>
@@ -877,7 +901,7 @@
 
     <!-- recherche d'un type objet (une classe du diagramme) -->
     <xsl:for-each
-      select="$basePath/UML:Class | $basePath/UML:AssociationClass">
+      select="$basePath/../UML:Class | $basePath/../UML:AssociationClass">
       <xsl:if test="@xmi.id=$typeIdref">
         <Att_type>
           "<xsl:value-of select="@name"/>"

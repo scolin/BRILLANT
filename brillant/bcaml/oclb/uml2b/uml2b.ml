@@ -1565,7 +1565,7 @@ let uml_to_b filename solution directory =
 	prerr_endline ("Erreur: uml2b attend en argument le nom d'un fichier\n"
 		       ^"susceptible d'être parsé par ioXML (il faut au préalable\n"
 		       ^"avoir appliqué sur le fichier XMI que génère Poseidon\n"
-		       ^"la feuille de style xmi2uml.xsl: `run <nom>.xmi`) !\n")
+		       ^"la feuille de style xmi2uml.xsl: `run <nom>`) !\n")
 ;;
 
 

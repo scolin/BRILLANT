@@ -100,39 +100,39 @@ let get_type nom a base =
 	| _ -> Uml.Undefined
 
     in
-    let ust = find_element ("UML:"^nom^".type") a in
       try
-	(* Recherche d'un type donnée de base *)
-	let ud = find_element "UML:DataType" ust in
-	let idref = value_of (ud # attribute "xmi.idref")
-	in
-	let up = find_element "UML:Package" base in
-	let lst = get_list "UML:DataType" up true
-	in map_type (process_type_list lst idref)
-      with
-	  Not_found ->
-	    let uc =
-	      try
-		find_element "UML:Class" ust
-	      with
-		  Not_found -> find_element "UML:AssociationClass" ust
+	let ust = find_element ("UML:"^nom^".type") a in
+	  try
+	    (* Recherche d'un type donnée de base *)
+	    let ud = find_element "UML:DataType" ust in
+	    let idref = value_of (ud # attribute "xmi.idref")
 	    in
-	    let idref = value_of (uc # attribute "xmi.idref") in
-	      try
-		(* Recherche d'un type donnée complexe (String, etc...) *)
-		let up = find_element "UML:Package" base in
-		let lst1 = get_list "UML:Class" up true
-		and lst2 = get_list "UML:AssociationClass" up true
-		in map_type (process_type_list (lst1 @ lst2) idref)
-	      with
-		  Not_found ->
-		    try
-		      (* Recherche d'un type objet *)
-		      let lst1 = get_list "UML:Class" base false
-		      and lst2 = get_list "UML:AssociationClass" base false in
-			Uml.Att_type (process_type_list (lst1 @ lst2) idref)
-		    with
-			Not_found -> Uml.Undefined
+	    let up = find_element "UML:Package" base in
+	    let lst = get_list "UML:DataType" up true
+	    in map_type (process_type_list lst idref)
+	  with
+	      Not_found ->
+		let uc =
+		  try
+		    find_element "UML:Class" ust
+		  with
+		      Not_found -> find_element "UML:AssociationClass" ust
+		in
+		let idref = value_of (uc # attribute "xmi.idref") in
+		  try
+		    (* Recherche d'un type donnée complexe (String, etc...) *)
+		    let up = find_element "UML:Package" base in
+		    let lst1 = get_list "UML:Class" up true
+		    and lst2 = get_list "UML:AssociationClass" up true
+		    in map_type (process_type_list (lst1 @ lst2) idref)
+		  with
+		      Not_found ->
+			(* Recherche d'un type objet *)
+			let lst1 = get_list "UML:Class" base false
+			and lst2 = get_list "UML:AssociationClass" base false in
+			  Uml.Att_type (process_type_list (lst1 @ lst2) idref)
+      with
+	  Not_found -> Uml.Undefined
 ;;
 
 (** renvoit le type d'un rôle, à partir du noeud ae *)
@@ -256,6 +256,7 @@ let get_association base =
 		print_endline ("\t- Association non prise en compte "
 		^"(pas de nom, et l'une des classes associées est anonyme) !");
 		process_list q
+	    | _ -> process_list q
   in
     print_endline "\n* Traitement des associations";
     process_list (get_list "UML:Association" base false)
@@ -524,21 +525,18 @@ and get_constraint_list id base =
 (** convertit un noeud XML représentant un état en un constructeur du type UML *)
 let conv_state t =
   let n = get_name t in
-    if n = ""
-    then failwith "AnonymousState"
-    else
-      match t # node_type with
-	  T_element "UML:Pseudostate" -> Uml.Pseudostate n
-	| T_element "UML:SimpleState" -> Uml.Simplestate n
-	| T_element "UML:FinalState" -> Uml.Finalstate n
-	| _ -> failwith "conv_state()"
+    match t # node_type with
+	T_element "UML:Pseudostate" -> Uml.Pseudostate n
+      | T_element "UML:SimpleState" -> Uml.Simplestate n
+      | T_element "UML:FinalState" -> Uml.Finalstate n
+      | _ -> failwith "conv_state()"
 ;;
 
 (** établit la liste des sous-noeuds XML qui représentent un état *)
 let state_list ucs =
-  (get_list "UML:Pseudostate" ucs false)
-  @ (get_list "UML:SimpleState" ucs false)
-  @ (get_list "UML:FinalState" ucs false)
+  (get_list "UML:Pseudostate" ucs true)
+  @ (get_list "UML:SimpleState" ucs true)
+  @ (get_list "UML:FinalState" ucs true)
 ;;
 
 (** renvoit la liste des états d'un diagramme d'états-transitions
@@ -548,12 +546,13 @@ let rec get_states s =
     match lst with
 	[] -> []
       | t::q ->
-	  try
-	    (conv_state t) :: process_states q
-	  with
-	      Failure "AnonymousState" ->
-		print_endline "\t\t\t- Etat anonyme non traité !";
-		process_states q
+	  if get_name t <> ""
+	  then (conv_state t) :: process_states q
+	  else
+	    begin
+	      print_endline "\t\t\t- Etat anonyme non traité !";
+	      process_states q
+	    end
   in
     try
       let ustp = find_element "UML:StateMachine.top" s in
@@ -565,7 +564,7 @@ let rec get_states s =
 ;;
 
 (** renvoit la liste des transitions d'un diagramme d'états-transitions
-(les transitions qui comportent un état anonyme ne sont pas prises en compte) *)
+(les transitions qui comportent un super-état ne sont pas prises en compte) *)
 let get_transitions s base =
   let rec map_state lst idref =
     match lst with
@@ -640,10 +639,7 @@ let get_transitions s base =
 	      print_endline ("\t\t\t- Ajout de la transition: ");
 	      ( Uml.Transition(nt, s, t, e, g, a) ) :: process_transitions qt
 	  with
-	      Failure "AnonymousState" ->
-		print_endline ("\t\t\t- Transition non traitée "
-			       ^"(l'un des états associés est anonyme) !");
-		process_transitions qt
+	      _ -> process_transitions qt
   in
     try
       let ustr = find_element "UML:StateMachine.transitions" s in

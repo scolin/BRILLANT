@@ -113,7 +113,7 @@ and state_machine = State_machine of
 
 (** caractérisation d'un état de l'automate *)
 and state =
-    Simplestate of name (* état ordinaire (simple ou composé) *)
+    Simplestate of name (* état ordinaire (atomique) *)
   | Pseudostate of name (* état initial *)
   | Finalstate of name  (* état final *)
 

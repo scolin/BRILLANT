@@ -3,7 +3,6 @@
 # $Id$
 
 
-make clean
 mkdir output
 rm output/*
 
@@ -17,7 +16,7 @@ ocamlc -I +pcre -I +netstring -I +pxp-engine -I +pxp-lex-iso88591 -I ../amn -I .
 
 
 
-
-./uml2b $1 -d output
+cp ../PN/PN.xmi .
+./uml2b -d output PN.xmi
 emacs output/* &
 
