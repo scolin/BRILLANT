@@ -454,10 +454,10 @@ and ocl_b ocl =
     (* équivalence des opérations sur une collection OCL
     et des opérateurs B ensemblistes ou sur les suites *)
     let map_op = function
-	Ocl.Size  -> Card_b
-      | Ocl.Intersection _ -> Intersection_b
-      | Ocl.Union _ -> Union_b
-      | Ocl.Difference _ -> Difference_b
+	Ocl.Size  -> Card_b (* MG qchose comme B.Card *)
+      | Ocl.Intersection _ -> Intersection_b (* MG qchose comme B.Inter *)
+      | Ocl.Union _ -> Union_b (* MG qchose comme B.Union *)
+      | Ocl.Difference _ -> Difference_b (* MG etc *)
       | Ocl.Including _ -> Union_b
       | Ocl.Excluding _ -> Difference_b
       | Ocl.Count -> Card_b
@@ -469,10 +469,21 @@ and ocl_b ocl =
       | _ -> failwith "map_property()"
     in
       match u with
-	  Ocl.Intersection a | Ocl.Union a | Ocl.Difference a 
+	  Ocl.Intersection a 
+	| Ocl.Union a 
+	| Ocl.Difference a 
 	    -> Op_bin (ocl_b v,map_op u,ocl_b a)
 	| Ocl.Including a -> Op_bin (ocl_b v,map_op u, Ens(ocl_b a))
-	| Ocl.Size | Ocl.Count | Ocl.First | Ocl.Last 
+	    (* Reformulation / mise en évidence des règles de transformation ?
+	       let v1 = ocl_b v in
+	       let a1 = ocl_b a in
+	       let u1 = map_op u
+	       Op_bin (v1, u1, Ens a1)
+	    *)
+	| Ocl.Size 
+	| Ocl.Count 
+	| Ocl.First 
+	| Ocl.Last 
 	    -> Op_un (map_op u,ocl_b v)
 	| Ocl.Is_empty -> Op_bin (ocl_b v, Equal_b, Empty_set)
 	| Ocl.Is_notempty -> Op_bin (ocl_b v, Different_b, Empty_set)
@@ -489,7 +500,7 @@ and ocl_b ocl =
   (** traduction des opérateurs relationnels (=, >, <, >=, <=, <>) *)
   and map_rel_exp (u,v,w) =
     let map_op2 = function
-	Ocl.Equal -> Equal_b
+	Ocl.Equal -> Equal_b (*MG B.Equal *) 
       | Ocl.Sup -> Sup_b
       | Ocl.Low -> Low_b
       | Ocl.Supequal -> Supequal_b
@@ -497,10 +508,14 @@ and ocl_b ocl =
       | Ocl.Different -> Different_b
     in
       match u with
-	  Ocl.Equal | Ocl.Sup | Ocl.Low
-	| Ocl.Supequal |Ocl.Lowequal | Ocl.Different ->
-	    Op_bin (ocl_b v, map_op2 u, ocl_b w)
-	(* | _ -> failwith "map_rel_exp()" *)
+	  Ocl.Equal 
+	| Ocl.Sup 
+	| Ocl.Low 
+	| Ocl.Supequal 
+	| Ocl.Lowequal 
+	| Ocl.Different
+	    -> Op_bin (ocl_b v, map_op2 u, ocl_b w)
+	| _ -> failwith "map_rel_exp()"
 
   (** traduction des opérateurs logiques binaires: et, ou, => *)
   and map_log_exp (u,v,w) =
@@ -542,7 +557,7 @@ and ocl_b ocl =
     match u with
 	Ocl.Not -> Op_un (Not_b, ocl_b v)
       | Ocl.Minus_op -> Op_un (Minus_b, ocl_b v)
-      (* | _ -> failwith "map_unary_exp()" *)
+(*MG      | _ -> failwith "map_unary_exp()" *)
 
   in
     (* traduction des expressions OCL composées *)
@@ -669,13 +684,16 @@ and ocl_b_typespec ocl =
 	    Set | Collection | Bag -> POW(Var2 (get_id b))
 	  | Sequence -> SEQ(Var2 (get_id b))
 	end
-    (* | _ -> failwith "ocl_b_typespec()" *)
+
+(*MG     | _ -> failwith "ocl_b_typespec()" *)
+
 
 (** fonction qui créé un nouvel identificateur
 @param un identificateur (chaîne de caractères)
 @return un nouvel identificateur, composé de 2 lettres minuscules :
 @return - on double la lettre si l'identificateur de départ ne comporte qu'une seule lettre
 @return - sinon, on retourne les deux premières lettres de l'identificateur de départ  *)
+
 and new_ident v = 
   let x = get_id v 
   in 
@@ -1273,7 +1291,7 @@ and get_type ((Model(name,x,y) as a),b,c) =
   let d,e = (* nom et attributs de la classe *)
     match get_class(a,c) with
 	Uml_class(f,_,_,_,g,_,_,_) -> f,g
-      (* | _ -> failwith "get_type()" *)
+(*MG      | _-> failwith "get_type()" *)
   in
     match d with
 	"" -> []
@@ -1361,7 +1379,7 @@ and ocl_b_attrib (v,w) =
   in let a_n,a_m,a_t,a_i =
     match v with
 	Attribute(a,b,c,d) -> a,b,(attribute_type c),d
-      (* | _ -> "undef",Multiplicity(Range("","")), "Undef", "" *)
+(*MG      | _ -> "undef",Multiplicity(Range("","")), "Undef", "" *)
   and a_c =
     match w with
 	x -> x
@@ -1515,45 +1533,52 @@ and ocl_b_iterate (u,v) =
 	begin match a with
 	    Decl4 (c,d,e,f,g) ->
 	      begin match b with
-		  Add_exp2(Plus,h,i)
-		| Add_exp2(Minus,h,i) ->
-		    let new_b = if h=Prim_exp(e) then i else h in
-		    let b_exp = match b with 
-			Add_exp2(Minus,_,_) -> Unary_exp1(Minus_op,new_b) 
-		      | _ -> new_b
-		    in 
-		    let sum_exp = Sum_g ( get_vars a,
-					  Exp_rel (
-					    ocl_b_decl2 a,
-					    And_b,
-					    map_decl_prop(a,v) ),
-					  ocl_b(map_prop(a,b_exp)) ) in
-		      if acc g<>"0"
-		      then Op_bin(ocl_b g,Plus_b,sum_exp)
+		  Add_exp2(Plus,h,i) | Add_exp2(Minus,h,i) -> 
+		    let new_b = (*MG factoriser le if then else *)
+		      if h=Prim_exp(e) 
+		      then i 
+		      else h in
+		    let b_exp = 
+		      match b 
+		      with 
+			  Add_exp2(Minus,_,_) -> Unary_exp1(Minus_op,new_b) 
+			| _ -> new_b in 
+		    let sum_exp =
+		      Sum_g( get_vars a,
+			     Exp_rel(ocl_b_decl2 a,
+				     And_b,map_decl_prop(a,v)),
+			     ocl_b(map_prop(a,b_exp))) in
+		    let acc (Prim_exp(Number_lit x)) = x in
+		      if acc g<>"0" 
+		      then Op_bin(ocl_b g,Plus_b,sum_exp) 
 		      else sum_exp
-		| Mult_exp2(Multiply,h,i)
-		| Mult_exp2(Divide,h,i) -> 
-		    let new_b = if h=Prim_exp(e) then i else h in
+		| Mult_exp2(Multiply,h,i) | Mult_exp2(Divide,h,i) -> 
+		    let new_b = 
+		      if h=Prim_exp(e) 
+		      then i 
+		      else h in
 		    let b_exp = match b with 
-			Mult_exp2(Divide,_,_) -> Mult_exp2(Divide,Prim_exp(Number_lit "1"),new_b)
-		      | _ -> new_b
-		    in
-		    let mult_exp = Prod_g ( get_vars a,
-					    Exp_rel (
-					      ocl_b_decl2 a,
-					      And_b,
-					      map_decl_prop(a,v) ),
-					    ocl_b(map_prop(a,b_exp)) ) in
-		      if acc g<>"1"
-		      then Op_bin(ocl_b g,Multiply_b,mult_exp)
+			Mult_exp2(Divide,_,_)	-> Mult_exp2(Divide,Prim_exp(Number_lit "1"),new_b)
+		      | _ -> new_b in 
+		    let mult_exp =
+		      Prod_g( get_vars a,
+			      Exp_rel(ocl_b_decl2 a,
+				      And_b,map_decl_prop(a,v)),
+			      ocl_b(map_prop(a,b_exp))) in
+		    let acc (Prim_exp(Number_lit x)) = x in
+		      if acc g<>"1" 
+		      then Op_bin(ocl_b g,Multiply_b,mult_exp) 
 		      else mult_exp
 		| _ -> failwith "iterate()"
 	      end
 	  | Decl3 (c,e,f,g) -> 
 	      begin match b with
-		  Add_exp2(Plus,h,i)
-		| Add_exp2(Minus,h,i) -> 
-		    let new_b = if h=Prim_exp(e) then i else h in
+		  Add_exp2(Plus,h,i) | Add_exp2(Minus,h,i) -> 
+		    let new_b = (*MG factoriser*) 
+		      if h=Prim_exp(e) 
+		      then i 
+		      else h 
+		    in
 		    let b_exp = match b with 
 			Add_exp2(Minus,_,_) -> Unary_exp1(Minus_op,new_b)
 		      | _ ->  new_b
@@ -1634,3 +1659,155 @@ and ocl_b_exists (u,v) =
 	end
     | _ -> failwith "exists()"
 
+	
+(************ translation of a B-AST into a string **************)
+(* À mettre dans un module utilitiaire genre "bstring" et donc
+   let bstring.var b = ...
+   let bstring.op = ...
+*)
+ 	
+let rec b_var_string b = 
+  match b with
+      Var2 u -> "Var2( "^u^" )"
+    | Nat2 u -> "Nat2( "^u^" )"
+	
+and b_op_string = function
+    (*MG
+      Warning: this pattern-matching is not exhaustive.
+      Here is an example of a value that is not matched:
+    *)
+      (Soustraction|Addition|Prepend_b|Append_b|At_b|Count_b|Composition|
+      Produit_parallel|Produit_direct|Surcharge|CoAntirestriction|Antirestriction|
+      Resdom|Closure|Produit_cartesien|Symmdiff_b|Is_empty_b) -> "?notdefined?"
+  | Card_b -> "Card_b"
+  | Intersection_b -> "Intersection_b"
+  | Union_b -> "Union_b"
+  | Difference_b -> "Difference_b"
+  | First_b -> "First_b"
+  | Last_b -> "Last_b"
+  | Vide -> "Vide"
+  | Equal_b -> "Equal_b"
+  | Sup_b -> "Sup_b"
+  | Low_b -> "Low_b"
+  | Supequal_b -> "Supequal_b"
+  | Lowequal_b -> "Lowequal_b"
+  | Different_b -> "Different_b"
+  | Multiply_b -> "Multiply_b"
+  | Divide_b -> "Divide_b"
+  | Plus_b -> "Plus_b"
+  | Minus_b -> "Minus_b"
+  | And_b -> "And_b"
+  | Or_b -> "Or_b"
+  | Implies_b -> "Implies_b"
+  | Not_b -> "Not_b"
+  | Belong_b -> "Belong_b"
+  | Inclusion_b -> "Inclusion_b"
+      
+and b_exp_gauche b =
+  match b with
+      Ima (u,v) -> "Ima (Var("^devar u^") "^"Var("^devar v^") )"
+    | Val u -> "Val ("^devar u^") "
+	
+and b_exp_string b =
+  match b with
+      Exp_rel(u,v,w) -> "Op_bin ("^b_exp_string u^b_op_string v^b_exp_string w^") "
+    | Par_list a -> 	"Par_list ("^list_string (separateur (List.map (code_exp_droite) (a)) ",")^" )"
+    | Ima2(u,v) -> "Ima2 ("^b_exp_string u^b_exp_string v^") "
+    | Ima3(u,v) -> "Ima3 ("^b_exp_string u^b_exp_string v^") "
+    | Type_base(u) -> "Type_base ("^b_var_string u^") "
+    | Op_bin(u,v,w) -> "Op_bin ("^b_exp_string u^b_op_string v^b_exp_string w^") "
+    | Op_un(u,v) -> "Op_un ("^b_op_string u^"("^b_exp_string v^")"^") "
+    | Empty_set -> "{}"
+    | If_exp_b(u,v,w) -> "If_exp ("^b_exp_string u^b_exp_string v^b_exp_string w^") "
+    | Def_set(u,v) -> "Def_set (("^(list_string (separateur (List.map (devar) (u)) (" ")))^")"^b_exp_string v^") "
+    | Union_q (a,b,c) -> "Union_q ("^list_string (separateur (List.map (devar) (a)) ",")^") "
+	^" ) ( "^code_exp_droite b^" ) ( "^code_exp_droite c^" )"
+    | Inter_q (a,b,c) -> "Inter_q ("^list_string (separateur (List.map (devar) (a)) ",")^") "
+	^" ) ( "^code_exp_droite b^" ) ( "^code_exp_droite c^" )"
+    | Sum_g (a,b,c) -> "Sum_g( "^list_string (separateur (List.map (devar) (a)) ",")^") "
+	^" ) ( "^code_exp_droite b^" ) ( "^code_exp_droite c^" )"
+    | Prod_g (a,b,c)  -> "Prod_g ("^list_string (separateur (List.map (devar) (a)) ",")^") "
+	^" ) ( "^code_exp_droite b^" ) ( "^code_exp_droite c^" )"
+    | Forall_b(a,b,c)->"Forall_b ("^list_string (separateur (List.map (devar) (a)) ",")^") "
+	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"
+    | Exists_b(a,b,c)->"Exists_b ("^list_string (separateur (List.map (devar) (a)) ",")^") "
+	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"    
+    | _ -> "UNDEF_TYPE"
+
+and b_relation_string b =
+  match b with
+      Inclut->"Inclut"
+(*MG | Inclusion -> "Inclus" *)
+    | Inclut_ou_egale->"Inclus_ou_egale" (*MG orthographe ?? *)
+    | Appartient->"Appartient"
+    | Different->"Different"
+    | Egale->"Egale"
+    | Est_def->"Est_def"
+    | Inferieure->"Inferieure"
+    | No_appart->"No_appart"
+
+and b_pred_string b =
+  match b with
+      Predicat u -> 
+	"Predicat ("^b_exp_string u^") "
+    | Predicat1 (u,v,w) -> 
+	"Predicat1 ("^b_exp_string u^b_relation_string v^b_exp_string w^") "
+    | Qlq (u,v,w) -> 
+	"Quelquesoit ("^list_string (separateur (List.map (devar) (u)) ",")^b_pred_string v^b_pred_string w^") "
+    | EXT (u,v,w) -> 
+	"Exists ("^list_string (separateur (List.map (devar) (u)) ",")^b_pred_string v^b_pred_string w^") "
+    | AND (u,v) -> 
+	"AND ("^b_pred_string u^b_pred_string v^") "
+    | _ -> failwith "b_pred_string()"
+
+and b_def_string b =
+  match b with
+      Definition1 (u,v) -> (b_exp_gauche u)^(b_exp_string v)
+    | Definition2 u -> b_pred_string u
+
+and b_oper_string (Oper (c,d,e,Pre f,g)) =
+  let u = match c with 
+      [] -> "\n\tListe()"
+    | _ -> "\n\tListe ("^(list_string (separateur (List.map (fun x -> "(Var "^x^")") (List.map devar c)) " "))^" )"
+  and v = match e with
+      [] -> "\n\tListe()"
+    | _ -> "\n\t	Liste ("^(list_string(separateur (List.map (fun x -> "(Var "^x^")") (List.map devar e)) " "))^" )"
+  and w = match f with
+      [] -> "\n\tPre()"
+      | _ -> "\n\tPre ("^(list_string (separateur (List.map b_pred_string (f)) " "))^" )"
+  and x = "Sub" (* b_sub_string g *)
+  in 
+    "\n\tOper ("^u^"Var("^(devar d)^")"^v^w^x^" )"
+    
+and b_const_string b =
+  match b with
+      Mache(a,Sets c,Uses d,Extendes e,Includes f, Promote g, Definition  h, Variables(i),Invariant(j),Initialisation(k),Operation(l)) -> 
+	"Machine (\n\t"^
+	"Var ("^devar a^")\n"^
+(*	"Sets ("^(list_string (separateur (List.map (devar) (c)) (" ")))^")\n\t"^ *)
+        "SETS" ^ "\n" ^ entree( separateur (List.map codage_sets c) " ^") ^ "\n" ^
+	"Uses ("^(list_string (separateur (List.map (devar) (d)) (" ")))^")\n\t"^
+	"Extends ("^(list_string (separateur (List.map (devar) (e)) (" ")))^")\n\t"^
+	"Includes ("^(list_string (separateur (List.map (devar) (f)) (" ")))^")\n\t"^
+	"Promote ("^(list_string (separateur (List.map (devar) (g)) (" ")))^")\n\t"^
+	"Definition ("^(list_string (separateur (List.map (b_def_string) (h)) (" ")))^")\n\t"^
+	"Variables ("^(list_string (separateur (List.map (devar) (i)) (" ")))^")\n\t"^
+	"Invariant ("^(list_string (separateur (List.map (b_pred_string) (j)) (" ")))^")\n\t"^
+	"Initialisation ("        ^")\n\t"^
+	"Operations ("^(list_string (separateur (List.map (b_oper_string) (l)) (" ")))^")\n         )"
+	
+
+(************ translation of B-AST into B concrete syntax **************)
+
+let rec b_abs_conc b =
+  match b with
+      Exp_rel _ | Ran _ | Inv _ | Dom _ | Rel _ | Tuple _ | Ens _ | Type_base _ | Ima2 _ | Ima3 _ | Op_bin _ | Op_un _ | If_exp_b _ | Def_set _ |  Union_q _ | Inter_q _ | Sum_g _ | Prod_g _ | Forall_b _ | Exists_b _
+	-> code_exp_droite b
+    | _ -> failwith "b_abs_conc()"
+
+and b_abs_constraint b =
+  match b with
+      Mache _ -> string_machine b  
+    | _ -> failwith "b_abs_constraint()"
+
+;;
