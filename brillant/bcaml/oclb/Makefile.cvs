@@ -1,0 +1,42 @@
+#!/usr/bin/make -f 
+
+# $Id$
+# Gestion CVS
+
+# Script pour tester la recompilatin (en anonyme) du code en CVS
+# Usage : make -f Makefile.cvs
+
+# Fonctionnement :
+	# Création d'un répertoire temporaire
+	# Récupération complète du (module) CVS courant
+	# Appel par défaut de 'make all'
+
+
+# Récupération des infos CVS
+cvsroot=$(shell more CVS/Root)
+cvsdir=$(shell more CVS/Repository)
+
+# Zone temporaire de récupération 
+# /tmp est régulièrement nettoyé (principe)
+
+DATE=$(shell date -I)
+
+cvstestdir=$(CURDIR)/cvs-tmp-$(DATE)
+
+# Cible à tester par défaut 
+# e.g. pré-réglage pour les rapports en LaTeX 
+# (utilisation Makefile.source!)
+
+CVS=cvs -q
+
+default=all
+
+cvs-test: cvs-test-purge
+	-mkdir -p $(cvstestdir)
+	@export CVSROOT=$(cvsroot);\
+	cd $(cvstestdir) ; $(CVS) co $(cvsdir);\
+	cd $(cvsdir); make $(default)
+
+# Nettoyage (préventif) de la zone de test
+cvs-test-purge:
+	cd $(cvstestdir); rm -rf $(cvsdir)
