@@ -28,6 +28,7 @@ all: 				# Build all tools
 	@for i in $(DIRS); do \
 	echo "compiling	[$$i]" ;\
 	$(MAKE) -C $$i TOPPATH=.. ARCH=byte all ;\
+	$(MAKE) -C $$i TOPPATH=.. ARCH=native all ;\
 	done
 
 clean:				# Cleaning

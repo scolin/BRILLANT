@@ -4,35 +4,27 @@
 
 
 
-TOPDIR=..
-OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
+IOXMLDIR=../ioXML
+AMNDIR=../amn
+OCLDIR=../ocl
+UMLDIR=../uml
+LOCLBDIR=../loclb
 
-SOURCES=
-SOURCES+=uml2b.ml
+LIBDIRS=-I $(IOXMLDIR) -I $(AMNDIR) -I $(OCLDIR) -I $(UMLDIR) -I $(LOCLBDIR)
 
-ARCH=byte
-RESULT=uml2b
-
-all: $(ARCH)-code
-
-
-INCDIRS =
-INCDIRS+=../ioXML
-INCDIRS+=../amn
-INCDIRS+=../ocl
-INCDIRS+=../uml
-INCDIRS+=../loclb
-
-LIBS=
-LIBS+=libAMN
-LIBS+=libOCL
-LIBS+=libUML
-LIBS+=ocl2b
-
-OCAMLBLDFLAGS=ioXML.cmo
-
-LIBDIRS=
-LIBDIRS+= $(INCDIRS)
+LIBS=ioXML.cmo libAMN.cma libOCL.cma libUML.cma ocl2b.cma
+OPTLIBS=ioXML.cmx libAMN.cmxa libOCL.cmxa libUML.cmxa ocl2b.cmxa
 
 
-include $(OCAMLMAKEFILE)
+all:
+	#production du binaire uml2b (code-octet)
+	ocamlc $(LIBDIRS) $(LIBS) -o uml2b uml2b.ml
+
+	#production du binaire uml2b (natif)
+	ocamlopt $(LIBDIRS) $(OPTLIBS) -o uml2bopt uml2b.ml
+
+
+clean:
+	-rm -f *.cm* *.a *.o
+	-rm -f uml2b uml2bopt
+

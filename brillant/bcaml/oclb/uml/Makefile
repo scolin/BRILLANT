@@ -5,16 +5,23 @@
 
 
 IOXMLDIR=../ioXML
+IOXMLOPTIONS=-I $(IOXMLDIR) -pp "camlp4o $(IOXMLDIR)/pa_ioXML.cmo" -c
 
 
 
 all:
-	ocamlc -I $(IOXMLDIR) -pp "camlp4o $(IOXMLDIR)/pa_ioXML.cmo" -c uml.mli
-	ocamlc -I $(IOXMLDIR) -pp "camlp4o $(IOXMLDIR)/pa_ioXML.cmo" -c uml.ml
-
+	#production de la bibliothèque objet libUML.cma (code-octet)
+	ocamlc $(IOXMLOPTIONS) uml.mli
+	ocamlc $(IOXMLOPTIONS) uml.ml
 	ocamlc uml.cmo -a -o libUML.cma pn_exemple.mli pn_exemple.ml
 
 
+	#production de la bibliothèque objet libUML.cmxa (natif)
+	ocamlopt $(IOXMLOPTIONS) uml.mli
+	ocamlopt $(IOXMLOPTIONS) uml.ml
+	ocamlopt uml.cmx -a -o libUML.cmxa pn_exemple.mli pn_exemple.ml
+
+
 clean:
-	-rm -f *.cm?
+	-rm -f *.cm* *.a *.o
 
