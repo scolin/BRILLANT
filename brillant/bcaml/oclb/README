@@ -2,12 +2,11 @@ $Id$
 
 
 
-          UML2B
-=========================
+UML2B
+=======================================
 Conversion de modèles UML
-(modélisés avec Poseidon)
-     en machines B
-=========================
+(modélisés avec Poseidon) en machines B
+=======================================
 
 
 
@@ -65,6 +64,8 @@ uml:  définition de la syntaxe abstraite UML
 * xmi2uml:  feuille de styles XSLT pour passer
      du format XMI de Poseidon au format attendu par ioXML
 
+==================================================
+
 
 
 
@@ -85,12 +86,19 @@ make test  (ce qui a pour effet d'exécuter Make.B)
 
 Make.B
 ------
-XMIDIR = répertoire où se trouve le fichier XMI
+MODELDIR = répertoire où se trouve le fichier XMI
+MODELNAME = le nom du modèle (sans extension)
 XMI = fichier d'export (au format XMI) du modèle UML
      ( Dans Poseidon:  File/Export Project to XMI )
 BDIR = répertoire dans lequel seront stockées les machines B
      ( Par défaut, BDIR=$(XMIDIR)/B )
 
-Pour changer le processeur XSLT,
-     il faut changer les variables XSLTPROC et XSLTOPTIONS
+Remarques:
+----------
+* Pour changer le processeur XSLT,
+  il faut changer les variables XSLTPROC et XSLTOPTIONS
+
+* Il est possible d'obtenir le fichier XMI d'un modèle Poseidon
+  en décompressant le fichier .zuml (variable ZUML)
+  ( Dans le Make.B, décommenter la ligne #création du fichier XMI )
 
