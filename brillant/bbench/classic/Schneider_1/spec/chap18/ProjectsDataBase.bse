@@ -1,0 +1,29 @@
+SYSTEM       ProjectsDataBase
+
+SUPPORTS     ProjectsI
+
+IS
+
+  BASE
+    student_base
+  MANDATORY
+    id_num : SCALAR ;
+    name : STRING[20]
+  OPTIONAL
+    choices : SEQ(project_base)[4]
+  END;
+
+  BASE
+    project_base
+  MANDATORY
+    title : STRING[40];
+    supervisor : staff_base
+  END;
+
+  BASE
+    staff_base
+  MANDATORY
+    staff_name : STRING[20]
+  END
+
+END

@@ -1,0 +1,37 @@
+IMPLEMENTATION    RobustFifoI(ELEM,cap)
+
+REFINES           RobustFifo
+
+CONSTANTS         ee0
+
+PROPERTIES        ee0 : ELEM
+
+IMPORTS           Counter, Fifo(ELEM, cap)
+
+PROMOTES          number
+
+INVARIANT         counter = size(contents) & contents = queue
+
+INITIALISATION    zero
+
+OPERATIONS
+
+  rr <-- add(ee) = 
+  VAR nn IN
+    nn <-- number;
+    IF nn < cap 
+    THEN rr := ok ; input(ee) ; inc
+    ELSE rr := failed
+    END
+  END;
+
+  rr , ee <-- remove = 
+  VAR nn IN
+    nn <-- number;
+    IF nn > 0
+    THEN rr := ok ; ee <-- output ; dec
+    ELSE rr := failed ; ee := ee0
+    END
+  END
+
+END

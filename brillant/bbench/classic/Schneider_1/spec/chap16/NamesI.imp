@@ -1,0 +1,10 @@
+IMPLEMENTATION    NamesI
+
+REFINES           Names
+
+PROPERTIES        FORENAME = STRING & SURNAME = STRING
+
+OPERATIONS
+  read(nn) = skip
+
+END

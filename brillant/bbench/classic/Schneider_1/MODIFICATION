@@ -1,0 +1,196 @@
+A.chap01
+=========
+
+Machine : Ticket.mch
+1. First PB
+ line    : 17
+ We have 
+  PRE true THEN ... END
+
+ "true" is not a predicate we replace by "true = true"
+ and is not "true" but "TRUE"
+
+2. For take_ticket we have 
+  the body 
+    tt, next := next, next+1
+  We can't prove the part next := next+1 with next : NAT
+  We can add a precondition next < MAXINT
+ We obtain
+  tt <-- take_ticket =
+  PRE next < MAXINT
+  THEN tt, next := next, next+1
+  END
+
+
+B.chap04
+=========
+
+Machine   : Bus.mch
+Line      : 22
+
+1. First PB
+ line    : 17
+ We have
+  PRE true THEN ... END
+                                                                                                    
+ "true" is not a predicate we replace by "true = true"
+ and is not "true" but "TRUE"
+
+2. For prove all OP, we modify pre-condtion:
+
+board(nn) =
+  PRE nn : NAT
+      & passengers +nn : NAT
+  THEN passengers := passengers + nn
+  END;
+
+dble =
+  PRE     2*tickets : NAT
+	& 2*passengers : NAT
+  THEN
+   ....
+ END;
+
+
+Machine  : Paperround
+In the operation, we have 
+addmagazine(hh) =
+  PRE hh : papers
+  THEN magazines := magazines \/ {hh} 
+  END;
+
+The variables hh is not correctly typed because it's become from a variable set.
+We can add hh : 1..163 for concrete typing.
+
+C.chap05
+=========
+
+Machine   : Club.mch
+Line      : Properties
+
+
+       Checking PROPERTIES clause
+Error: capacity declaration is not visible
+
+We can't use a machine-parameter in the properties clause.
+
+D.chap06
+=========
+
+Machine  : Access.mch 
+
+        Checking PROPERTIES clause
+Warning: Concrete constant options is not an implementable array
+
+In properties, we indicate that options is a relation, and it's not an implementable type.
+
+
+
+E.chap07
+=========
+
+Machine  : Results.mch
+We have a non implementable type for output parameter "ss" of operation "medals".
+
+
+F.chap08
+=========
+
+Machine  : Hotel.mch
+Machine ROOM_ctx is not present in the project
+
+Machine  : Hotelguests.mch
+Checking PROPERTIES clause
+Error: sze declaration is not visible
+
+We can't use a machine-parameter in the properties clause.
+
+
+G.chap11
+=========
+
+Machine  : Shop
+
+For proving OP we add in the pre-condition a predicate that indicate 
+that I can add price(gg) to taking and I have always a NAT.
+  sale(gg) =
+  PRE gg : GOODS & takings + price(gg) : NAT  THEN takings := takings + price(gg) END;
+
+H.chap12
+=========
+
+Machine  : Ironing.mch and IroningR.ref
+
+Bool_Type is not a basic machine in Atelier B.
+
+Machine : IroningR.ref
+In Atelier B, we specify machine parameter in all stage (MCH, REF, IMP).
+
+
+Machine   : TownsR.ref
+Line 	  : 19
+
+1.
+INITIALISATION    
+   partition := {cc | cc : POW(TOWN) & card(cc) = 1}
+|| class := {(tt,cc) | (tt,cc) : TOWN * POW(TOWN) & cc = {tt} }
+
+For "class" variable, in the explicite set we can't add parenthesis in 
+variables declarations.
+|| class := {tt,cc | (tt,cc) : TOWN * POW(TOWN) & cc = {tt} }
+
+2. Parameter
+
+       Checking names clashes
+Error: Parameters of abstraction Towns and refinement TownsR differ
+
+In fact, we can give machine parameter at each step (MCH, REF and IMP).
+I add the parameter TOWN in TownsR, TownsRR and TownsRRR
+
+I.chap13
+=========
+
+1. Retrait des bool_Type
+
+2. Machine  : BooksR and BooksRR
+In fact, we can give machine parameter at each step (MCH, REF and IMP).
+
+3. BooksRR
+We can't use a machine-parameter in the properties clause.
+We replace constants bookarr by a variable bookarr.
+
+J.chap14
+=========
+
+1. Colours, Colours2, ColoursR
+For operation change we add BEGIN END.
+
+  change =
+  BEGIN 
+    cols :: POW(COLOUR) -{cols}
+  END
+
+
+K.chap15
+=========
+
+L.chap16
+=========
+
+1. Archive
+
+We add a PRE condition for the proof in "incread" op.
+
+2. Body
+We add a PRE condition for the proof in "body" op.
+
+3. Counter
+We add some PRE-condition.
+
+4. Where is the counter_Nvar machine ?
+
+5. SizeCounter.mch line 1
+ We add a constraints clause for maximum variables
+
+6. RoomsI
+ Sets Valuation must use VALUES CLAUSE not PROPERTIES
