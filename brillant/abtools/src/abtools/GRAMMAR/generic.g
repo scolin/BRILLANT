@@ -1,21 +1,24 @@
 
 // 
-// 	Author		:	Boulanger Jean-Louis	(jl.boulanger@wanadoo.fr)
+// 	Author		:	Boulanger Jean-Louis
+//  Email       :   jean.louis.boulanger@wanadoo.fr
 // 	File		:	generic.g
-//	Date		:	Creation 04/07/2001
 //	Descripton	:	A PO Generator written in ANTLR
 //
 //	
-//	Copyright 2001-2002 Boulanger Jean-Louis
+//	Copyright 2001-2004 Boulanger Jean-Louis
 //
 
 // Releases
 //	July 07 2001		v 0.1 	
 //		- Creation
-//
-//	May	  2002		v 0.1.1
+//	May	  2002		    v 0.1.1
 //		- Modify for use JAVA 2 (1.4) and ANTLR 2.7.2a
-//
+//  July  2004          v 1.1
+//      - Packaging 
+//  October 2004        v 1.2
+//      - Pretty Printing
+//      - finalizing PO
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -26,10 +29,9 @@ header
 {
     package abtools.GRAMMAR;
 }
+
 // Import the necessary classes 
 //-----------------------------------------------------------------------------
-
-
 {
 	import antlr.ASTFactory;
 	import antlr.collections.ASTEnumeration;
@@ -40,28 +42,51 @@ header
 }
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
 
 
 class generic extends Parser;
 options 
 {
-	buildAST = true;
-        importVocab     = B;
-	exportVocab	= PO;
-        ASTLabelType    = "MyNode";
+	buildAST        = true;
+    importVocab     = B;
+	exportVocab	    = PO;
+    ASTLabelType    = "MyNode";
 }
 
 {
+// Module
+    protected String module = "generic.g";
+
+// Error Management
+	ErrorMessage errors = new ErrorMessage();
+
+	public void setErrors (ErrorMessage err)
+	{
+		errors = err;
+	}
+
+	public String getErrors ()
+	{
+		return errors.toString();
+	}
+
+// Debug enable or disabled
+	protected DEBUG debug = new DEBUG();
+
+	public void setDebug (DEBUG newdebug)
+	{
+		debug = newdebug;
+	}
 
 // The main tree
-	public ASTterme previous_gop;
+	protected       ASTterme previous_gop;
 
 
 // Somes generals sub-PO
-	public static 	MyNode 	A	=	null;
-	public static	MyNode 	B	=	null;
+	public static 	MyNode 	A	    =	null;
+	public static	MyNode 	B	    =	null;
 	public static 	MyNode 	context	=	null;
 
 
@@ -71,26 +96,29 @@ options
 	public static   MyNode P;
 	public static   MyNode INIT;
 
-
-
 // The Proof obligations
 	public static   MyNode POinit 	=	 null;
 
-	
+// Basics Operations
 	private void generateContext()
 	{
+// ATTENTION
+// define A 
+// define B
+		A = null ;
+        B = null ;
+
+// Valeur par defaut
 		MyNode tmp =  #([BTRUE,"BTRUE"]);
 
-		A = null;
+//System.out.println(#C.toString());
 
-		// ATTENTION
-		// define A 
-		// define B
-
-		if (C != null)
-			tmp	= (MyNode) astFactory.dupTree(#C) ;
-		if (P != null)
-			tmp	= #([B_AND,"&"], #tmp, #P);
+		if (C != null & P != null)
+			tmp	= #([B_AND,"&"], astFactory.dupTree(#C), astFactory.dupTree(#P) );
+        else if (C != null)
+            tmp = (MyNode) astFactory.dupTree(#C) ;
+		else if (P != null)
+			tmp	= (MyNode) astFactory.dupTree(#P);
 
 		context = tmp;
 	}
@@ -98,28 +126,37 @@ options
 	public void setPreviousGOP(ASTterme ast)
 	{
 		ASTFactory astFactory = new ASTFactory();
-		astFactory.setASTNodeType("MyNode");
+		astFactory.setASTNodeType(MyNode.class.getName());
 
+        if (ast == null)
+            System.err.println(errors.Internal(module,"in OP setPreiousGOP: AST is null"));
+        else
+        {
 // Memorized
-		previous_gop 	= ast;
+            previous_gop 	= ast;
 
 // Prepared the INVARIANT
-		I            	= (MyNode) ast.getI();
-//		I.setComment("INVARIANT");
+            I       = (MyNode) ast.getI();
+            if (I != null)
+                I.setComment("INVARIANT");
 
 // Prepared the C
-		C		= (MyNode) ast.getC();
-//		C.setComment("CONSTRAINTS");
+            C		= (MyNode) ast.getC();
+            if (C != null)
+                C.setComment("CONSTRAINTS");
 
 // Prepared the P
-		P		= (MyNode) ast.getP();
-//		P.setComment("CONSTRAINTS");
+            P		= (MyNode) ast.getP();
+            if (P!= null)
+                P.setComment("CONSTRAINTS");
 
 // Prepared the INIT
-		INIT		= (MyNode) ast.getINIT();
-//		INIT.setComment("INITIALISATION");
+            INIT		= (MyNode) ast.getINIT();
+            if (INIT != null)
+                INIT.setComment("INITIALISATION");
 
-		generateContext();
+            generateContext();
+        }
 	}
 
 
@@ -142,26 +179,35 @@ options
 		else
 			POinit = #tmp1;
 
-//			POinit	= #(		[B_IMPLIES,"=>"]
+//			POinit	= #([B_IMPLIES,"=>"]
 //					, 	#([B_AND, "&"  ] , #C   , #P)
 //					, 	#([APPLY_TO,"["] , #INIT, #I) 
 //				); 
 	}
+
+    private void poOPmch()
+    {
+    }
 
 	public  void generate()
 	{
 		ASTFactory astFactory = new ASTFactory();
 		astFactory.setASTNodeType("MyNode");
 
+System.out.println("Début du processus de génération");
+//		generateContext();
 		poINITmch();
+System.out.println("Fin du processus de génération");
 	}
 
+// Fournit les PO
 	public MyNode getPO()
 	{
 		return (MyNode) POinit;
 	}
 }
 
+// Somes rules
 rule :
 	"bouffon"
 ;
@@ -169,6 +215,8 @@ rule :
 // Somes imaginaries tokens for manipulate PO
 dummy	:
 		APO
-//	|	SUBST_TO
 	|	BTRUE
 ;
+
+
+// End of file generic.g

@@ -1337,14 +1337,17 @@ class ABTools {
 	    generic gg = new generic(lexer);
 	    gg.setASTNodeType(MyNode.class.getName());
 	    gg.setFilename(f);
+	    gg.setErrors(errors);
+	    gg.setDebug(debugging);
 
 	    System.out.println("GOP initialize");
+
 	    gg.setPreviousGOP(terme);
 	    gg.generate();
 		 
 	    System.out.println("PO was generated");
-	    MyNode aa = gg.getPO();
 
+	    MyNode aa = gg.getPO();
 	    if (aa != null)
 	    {
 		System.out.println("Demande affichage");
@@ -1360,7 +1363,7 @@ class ABTools {
 	    
 	    tt.traitement(aa);
 	    AST bb = tt.getAST();
-	    System.out.println(bb.toStringList());
+	    System.out.println(" After GOP Reduction: "+bb.toStringList());
 	
 	    System.out.println("GSL Reduction");
 

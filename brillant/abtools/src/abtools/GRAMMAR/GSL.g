@@ -1,11 +1,11 @@
 // 
-// 	Author		:	Boulanger Jean-Louis	(jl.boulanger@wanadoo.fr)
+// 	Author		:	Boulanger Jean-Louis
+//  Email       :   jean.louis.boulanger@wanadoo.fr
 // 	File		:	GSL.g
-//	Date		:	Creation 07/08/2001
 //	Descripton	:	A GSL tools written in ANTLR
 //
 //	
-//	Copyright 2001-2003 Boulanger Jean-Louis
+//	Copyright 2001-2004 Boulanger Jean-Louis
 //
 
 // Releases
@@ -23,6 +23,10 @@
 //      - Simple_Subst is OK
 //  April   2004        v 0.2
 //      - Restructuring and Packaging
+//  September 2004      v 1.1
+//      - Packaging
+//  October   2004      v 1.2
+//      - Debugging
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -48,7 +52,7 @@ header
 }
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
 
 
@@ -69,6 +73,8 @@ options
 // Indtroduce some behaviours....
 
 {
+// Package information
+    protected String module = "GSL.g";
 
 // Somes variables
 	boolean	aaffecter = false	;

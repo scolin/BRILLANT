@@ -74,6 +74,12 @@ public class LinkedAM
 	return AMlink;
     }
 
+    public boolean isLink (String link)
+    {
+	debugging.println("CLASS AbstractMachine, OP isLink, Param "+link);
+
+	return (AMlink.compareTo(link)==0);
+    }
 
     public String toString()
     {

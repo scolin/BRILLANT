@@ -1,12 +1,12 @@
 
 // 
-// 	Author		:	Boulanger Jean-Louis	(jl.boulanger@wanadoo.fr)
+// 	Author		:	Boulanger Jean-Louis
+//  Email       :   jean.louis.boulanger@wanadoo.fr
 // 	File		:	Substitution.g
-//	Date		:	Creation 04/08/2001
 //	Descripton	:	A Substitution tools written in ANTLR 2.7.0
 //
 //	
-//	Copyright 2001-2002 Boulanger Jean-Louis
+//	Copyright 2001-2004 Boulanger Jean-Louis
 //
 
 // Releases
@@ -25,7 +25,8 @@
 //      - Add somes substitutions
 //  April       2004    v 0.2
 //      - Packaging
-
+//  October     2004    v 1.2
+//      - Debugging
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -53,7 +54,7 @@ header
 }
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
 
 
@@ -75,7 +76,8 @@ options
 // Indtroduce some behaviours....
 
 {
-
+// Package information
+    protected String module ="Substitution.g";
 // Error Management
 	ErrorMessage errors = new ErrorMessage();
 
@@ -181,14 +183,14 @@ instruction	:
 				instruction
 			 )
 			|
-!			#(t3:"skip" 
+!			#("skip" 
 //	MR 6.2
 {
 	#instruction = null;
 }
 			)
 			|
-!			#(t4:"BEGIN"		// C.12 Line 1
+!			#("BEGIN"		// C.12 Line 1
 				i4:instruction
 //	MR 6.1
 {
@@ -198,7 +200,7 @@ instruction	:
 			|
 // 	BBOOK $4.7 C.12 Line 4
 // 	MR 6.4 
-!			#(t5:"PRE"
+!			#("PRE"
 				p5:predicate
 				i5:instruction
 {
@@ -207,7 +209,7 @@ instruction	:
 			)
 			|
 // 	MR 6.5
-!			#(t6:"ASSERT" 
+!			#("ASSERT" 
 				p6:predicate
 				i6:instruction
 {
@@ -216,11 +218,16 @@ instruction	:
 }
 				)
 			|	
-			#(t7:"IF"
+
+			#("IF"
  				tp7:predicate
 				tb7:branche_then[tp7]
 				(tb8:branche_elsif[tp7])*
 				(tb9:branche_else[tp7])?
+{
+// A VERIFIER dans le BBOOK
+//	#instruction = #([B_AND,"&"], #p6, #([GSL_GUARD,"==>"],#p6,#i6));
+}
 			)
 			|
 //	MR 6.6
@@ -438,16 +445,15 @@ new_predicate	:
 
 
 nameRenamed	:
-	n1:B_IDENTIFIER
-|
-    #(tt:B_POINT 
+	B_IDENTIFIER
+|   #(tt:B_POINT 
         nameRenamed
         nameRenamed
     )
 ;
 
 nameRenamedDecorated:
-	#(tt:B_CPRED 
+	#(B_CPRED 
         nameRenamed 
     )
 |
@@ -455,7 +461,7 @@ nameRenamedDecorated:
 ;
 
 nameRenameDecoratedInverted:
-    #(tt:B_TILDE 
+    #(B_TILDE 
         nameRenamedDecorated 
     )
 |	nameRenamedDecorated
@@ -466,7 +472,7 @@ list_identifier	:
         list_identifier 
         n1:B_IDENTIFIER 
     )
-|	n2:B_IDENTIFIER
+|	B_IDENTIFIER
 ;
 
 listPredicate	:	
@@ -478,12 +484,14 @@ listPredicate	:
 ;
 
 a_func_call	:
-!	#(A_FUNC_CALL
-        aa:afc
-{
-	#a_func_call = #aa;
-}
-    )	
+//!	#(A_FUNC_CALL
+//        aa:afc
+//{
+//	#a_func_call = #aa;
+//}
+//    )
+//|
+   afc
 ;
 
 afc		:

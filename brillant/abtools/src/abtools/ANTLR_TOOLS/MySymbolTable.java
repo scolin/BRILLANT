@@ -26,6 +26,9 @@
 //       Add informations and service for variable implementation
 //       Add ErrorMessages treatment
 
+// September 2004  v 1.2
+//       Add an operation currentScopeWithoutComponent
+
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.
   
@@ -164,6 +167,31 @@ public class MySymbolTable
     /**
      *  remove one level of scope from name 
      **/
+    public String currentScopeWithoutComponent() 
+    {
+	debugging.println("CLASS MySymbolTable, OP currentScopeWithoutComponent");
+
+	StringBuffer buf = new StringBuffer(MAX_STRING);
+	boolean first    = true;
+	Enumeration e    = scopeStack.elements();
+	e.nextElement();
+
+	while(e.hasMoreElements()) 
+	{
+	    if (first) 
+		first = false;
+	    else
+		buf.append("::");
+
+	    buf.append(e.nextElement().toString());
+	}
+      return buf.toString();
+
+    }
+
+    /**
+     *  remove one level of scope from name 
+     **/
     public String removeOneLevelScope(String scopeName) 
     {
 	debugging.println("CLASS MySymbolTable, OP removeOneLevelScope, PARAMETER scopedName = "+ scopeName);
@@ -181,7 +209,7 @@ public class MySymbolTable
 	}
 
 	return null;
-  }
+    }
 
   
     /** 

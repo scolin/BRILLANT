@@ -1,6 +1,7 @@
 
 // 
-// 	Author		:	Boulanger Jean-Louis	(jean.louis.boulanger@wanadoo.fr)
+// 	Author		:	Boulanger Jean-Louis
+//  Email       :   jean.louis.boulanger@wanadoo.fr
 // 	File		:	B.g
 //	Date		:	Creation 11/10/1999
 //	Descripton	:	Another B Parser written in ANTLR 2.7.0 and more
@@ -134,6 +135,9 @@
 //      - Pretty Print
 //      - Add NEWLINE Lexer rule
 //
+//  October     2004    v 1.2
+//      - Pretty Printing
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -194,7 +198,7 @@ options
 // Indtroduce some behaviours....
 
 {
-	String module = "B.g";
+	protected String module = "B.g";
 
 // Error Management
 	ErrorMessage errors = new ErrorMessage();
@@ -1293,8 +1297,7 @@ anif_mch	:
 	"IF"^ 
         expression
     then_branch_mch 
-    (elsif_branch_mch)*
-    (e_branch_mch)?
+    (elsif_branch_mch)
     "END"!
 ;
 
@@ -1306,10 +1309,13 @@ then_branch_mch	:
 
 protected
 elsif_branch_mch:	
-    "ELSIF"^ 
-        expression 
-    "THEN"! 
-    substitution_mch
+    (
+        tt:"ELSIF"^
+            expression 
+        "THEN"!
+            substitution_mch
+    )*
+    (e_branch_mch)?
 ;
 
 protected

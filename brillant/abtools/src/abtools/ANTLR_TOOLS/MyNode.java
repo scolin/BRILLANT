@@ -32,6 +32,9 @@
 //
 // September 2004  v 1.1
 //       retract attributes manipulation, we don't use it.
+//
+// October   2004  v 1.2
+//       add specific comment to Node
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.
@@ -61,6 +64,7 @@ import java.util.Enumeration;
 
 public class MyNode extends CommonAST 
 {
+
 // Activate or Desactivate Debug information 
     private DEBUG         debugging = new DEBUG();
     private ErrorMessage  errors;
@@ -89,6 +93,19 @@ public class MyNode extends CommonAST
     public void setErrors (ErrorMessage newerrors)
     {
 	errors = newerrors;
+    }
+
+// Set specific comment 
+    protected String Comment = "To be defined";
+
+    public void setComment(String str)
+    {
+	Comment = str;
+    }
+
+    public String getComment()
+    {
+	return Comment;
     }
 
 /** 

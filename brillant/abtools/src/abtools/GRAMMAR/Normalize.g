@@ -1,13 +1,13 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis	
-//	EMAIL		:	jl.boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	Normalize.g
 //	Date		:	Creation 03/09/2001
 //	Descripton	:	A pre-processor based on Tree Walker for Another B Tools written
 //	 			    with ANTLR
 //	
-//	Copyright 2001-2003 Boulanger Jean-Louis
+//	Copyright 2001-2004 Boulanger Jean-Louis
 //
 
 // Releases
@@ -41,6 +41,10 @@
 //      - change "variant_or_no" rule
 //      - Introduce SUBST_DEF and EXP_DEF Tolen for help treewalking.
 //
+//  September   2004    v 1.0
+//      - Packaging
+//
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.

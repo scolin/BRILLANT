@@ -63,7 +63,7 @@ JAVA            = @java
  
 # The Java compiler to use (e.g., javac, jikes, pizza)
 JAVAC           = @javac
-JAVACARG        = -classpath .:..:../..:../../..:/home/local/antlr-2.7.4/antlr.jar -extdirs ../../bin -sourcepath .
+JAVACARG        = -classpath .:..:../..:../../..:/home/local/antlr-2.7.4/antlr.jar -extdirs ../../bin 
 
 JAR             = @jar
 JARSIGNER       = jarsigner
@@ -108,11 +108,11 @@ clean:
 $(JARNAME) : $(classfiles)
 	$(JAR) $(JAR_FLAG) $(JARNAME)  $(classfiles)
  
-install: $(JARNAME)
-	$(CP) $(JARNAME) ../../../bin
+install : $(classfiles)
 
+my_install: 
+	$(JAR) $(JAR_FLAG) ABTOOLS.jar abtools/*/*.class
 
-nstall: $(JARNAME)
 
 # Distribution
 # ------------
