@@ -326,7 +326,6 @@ and typespec ocl =
 @return un nouvel identificateur, composé de 2 lettres minuscules :
         - on double la lettre si l'identificateur de départ ne comporte qu'une seule lettre
         - sinon, on retourne les deux premières lettres de l'identificateur de départ  *)
-
 and new_ident v = 
   let x = get_id v 
   in 
