@@ -215,9 +215,7 @@ let rec get_class (Model(a,b,c),d) =
 @return une 'association vide', sinon *)
 let rec get_assoc (Model(a,b,c),d) =
   match c with
-      e::f -> 
-	let Association(g,((Role(h1, i1, j1, Role_type k1))::(Role(h2, i2, j2, Role_type k2))::q))=e 
-	in
+      (Association(g,((Role(h1, i1, j1, Role_type k1))::(Role(h2, i2, j2, Role_type k2))::q)) as e)::f ->
 	  if rename(g)=rename(d) or (* d est le nom de l'association *)
 	    rename(h1)=rename(d) or (* d est le nom du rôle n°1 *)
 	    rename(h2)=rename(d) or (* d est le nom du rôle n°2 *)
@@ -226,6 +224,7 @@ let rec get_assoc (Model(a,b,c),d) =
 	  then e
 	  else get_assoc (Model(a,b,f),d)
     | [] -> Association("", [])
+    | _ -> failwith "get_assoc()"
 
 
 (** cherche les caractéristiques d'une association dans une liste d'associations
@@ -248,6 +247,7 @@ let rec find_assoc (a,b) =
 	        if a=k2 then begin print_string(g);(g^"~",j2) end else (* a est le nom de la classe n°2 *)
 		find_assoc(a,i)
     | [] -> ("",Multiplicity(Range("","")))
+    | _ -> failwith "find_assoc()"
 
 (** cherche un attribut dans une liste d'attributs
 @param a un nom d'attribut
