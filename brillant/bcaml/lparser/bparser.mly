@@ -11,6 +11,8 @@ open Bbop
 exception End_expected of string
 
 
+let thisdebug s = (prerr_string s ; prerr_newline()) ;;
+
 let make_subst subst vend =
   match vend with
     Some(p) -> SubstPost(subst,p)
@@ -510,7 +512,7 @@ MchClause :
 | Assertions          {$1}
 | Initialisation      {$1}
 | Operations          {$1}
-| Events	      {$1}
+/* | Events	      {$1} */
 | Definitions         {$1}
 | Constants           {$1}
 | ConstantsVisible    {$1}
@@ -538,7 +540,7 @@ RefClause :
 | Assertions          {$1}
 | Initialisation      {$1}
 | Operations          {$1}
-| Events	      {$1}
+/* | Events	      {$1} */
 | Definitions         {$1}
 | Constants           {$1}
 | ConstantsVisible    {$1}
@@ -571,7 +573,7 @@ ImpClause :
 | Assertions          {$1}
 | Initialisation      {$1}
 | Operations          {$1}
-| Events	      {$1}
+/* | Events	      {$1} */
 
 | Definitions         {$1}
 | Variables           {$1}
@@ -700,7 +702,10 @@ Promoted :
 
 Sees : 
     B_SEES SeenList
-    {Sees($2)}
+    {  
+      thisdebug "Checking SEES" ; 
+      Sees($2)
+    }
     ;
 
 SeenList : 
@@ -723,7 +728,7 @@ Seen :
 
 Sets : 
     B_SETS SetList
-    {Sets($2)}
+    {  thisdebug "Checking SETS" ; Sets($2)}
     ;
 
 /* 
@@ -761,7 +766,7 @@ ConstantsConcrete :
 
 Properties : 
     B_PROPERTIES Pred
-    {Properties($2)}
+    {  thisdebug "Checking PROPERTIES" ;  Properties($2)}
     ;
 
 /* 
@@ -808,7 +813,10 @@ Invariant :
 
 Invariant : 
     B_INVARIANT InvariantPredicate
-    {Invariant($2)}
+    {
+      thisdebug "Checking INVARIANT" ;
+      Invariant($2) 
+    }
     ;
 
 InvariantPredicate : 
@@ -822,7 +830,10 @@ InvariantPredicate :
 
 Assertions : 
     B_ASSERTIONS AssertionList
-    {Assertions($2)}
+    {
+      thisdebug "Checking Assertions" ;
+      Assertions($2)
+    }
     ;
 
 AssertionList : 
@@ -838,13 +849,16 @@ AssertionList :
 
 Initialisation : 
     B_INITIALISATION Substitution
-    {Initialisation($2)}
+    {
+      thisdebug "Checking INITIALISATION" ;
+      Initialisation($2)
+    }
     ;
 
 /* 
 \parsersubsec{EVENTS} 
 */
-
+/*
 Events : 
     B_EVENTS EventList
     {Events($2)}
@@ -856,26 +870,31 @@ EventList :
 | Event           
     {[$1]}
     ;
-
+*/
 /* 
 \parsersubsec{OPERATIONS} 
 */
 
 Operations : 
     B_OPERATIONS OperationList
-    {Operations($2)}
+    {
+      thisdebug "Checking OPERATIONS" ;
+      Operations($2)
+    }
     ;
 	    
 OperationList : 
     OperationList B_semicolon Operation
     {$1@[$3]}
 | Operation           
-    {[$1]}
+    {thisdebug "Cheking op." ; [$1]}
+
+/* | {[]}  La liste des opérations peut être vide ... ? */
     ;
 	    
 Definitions : 
     B_DEFINITIONS DefList
-    {Definitions($2)}
+    {  thisdebug "Checking DEFS" ;  Definitions($2)}
     ;
 
 DefList : 
@@ -888,6 +907,7 @@ DefList :
 Definition : 
     DefHead B_double_egal DefBody
     {
+      thisdebug "Checking Def" ; 
      let (name,params) = $1
      in Def(name,params,$3)
    } 
@@ -1044,7 +1064,7 @@ Operation :
     in
     (name,params_out,params_in,$3)}
     ;
-
+/*
 Event : 
     EventSig EventDef EventBody    
     {let (name,params_in) = $1
@@ -1053,27 +1073,28 @@ Event :
     ;
 
 EventSig : DefHead {$1} ;
+*/
 
 OperBody : 
-    SubstLevel1          
-    {$1}
+    SubstLevel1 {$1}         
+/*MG NON !   Substitution             {$1} */
     ;
-
+/*
 EventBody : 
     SubstLevel1          
     {$1}
     ;
-  
+  */
 OperDef : 
     B_egal        
     {$1}
     ;
-
+/*
 EventDef : 
     B_egal        
     {$1}
     ;
-
+*/
 OperSig : 
     VariableList B_operationsig DefHead
     {let (name,paramsOut) = $3 in (name,$1,paramsOut)}
@@ -1147,20 +1168,24 @@ AffectMultiple :
 
 substitution : 
     Substitution 
-    {$1}
+    {thisdebug "Checking subst." ; $1}
     ;
   
 Substitution : 
+/* Corps d'opérations */
+| SubstLevel1         {$1}
+
+/* Ne peuvent pas être corps d'opération reduce/reduce */ 
 | SubstSequence       {$1} 
 | SubstParallel       {$1} /* MRB 6.15 Substitution Simultanee */
-| SubstLevel1         {$1}
+
     ;
 
 
 SubstLevel1 : 
+| SubstDelimited   {$1} 
 | SubstSetIn       {$1}
 | AffectMultiple   {$1}
-| SubstDelimited   {$1} 
 | SimpleFunCall    
     {
      let (f,l) = $1 in 
@@ -2137,13 +2162,14 @@ RecordField :
 
 End : 
 	 B_END 
-	 {$1}
+	 {thisdebug "END!" ; $1}
      |  {parse_error  "END expected"} 
 	 ;
 
 Begin : 
 	 B_BEGIN 
 	 {$1}
+     | {parse_error "BEGIN expected" }
 	 ;
 
 Then : 
