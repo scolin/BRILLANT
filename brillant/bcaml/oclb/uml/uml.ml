@@ -16,19 +16,19 @@
 (*** Types liés au modèle UML ***)
 
 (** modèle UML, au sens d'un diagramme de classes *)
-type uml_model = Model of
+type model = Model of
   name               (* nom du modèle *)
   * uml_class list   (* classes du diagramme *)
   * association list (* associations du diagramme *)
 
 (** classe d'un diagramme UML *)
-and uml_class = Uml_class of
+and uml_class = Class of
   name                  (* nom de la classe *)
   * multiplicity        (* nb d'instances de la classe pouvant être créées *)
   * association list    (* ??? associations en rapport avec cette classe ??? *)
   * inheritance list    (* classes qui héritent de cette classe *)
   * attribute list      (* attributs de la classe *)
-  * uml_operation list  (* opérations de la classe *)
+  * operation list      (* opérations de la classe *)
   * uml_constraint list (* contraintes OCL liées à cette classe *)
   * state_machine list  (* diagrammes d'états-transitions de cette classe *)
 
@@ -67,7 +67,7 @@ and attribute_type = Str
 and initial_value = string
 
 (** opération d'une classe *)
-and uml_operation = Uml_operation of
+and operation = Operation of
   name             (* nom de l'opération *)
   * parameter list (* arguments de l'opération *)
   * parameter list (* valeurs de retour *)
@@ -92,11 +92,12 @@ and role = Role of
   * role_type    (* classe associée à ce rôle *)
 
 (** type d'association, caractérisant une extrémité d'association *)
-and aggregation = Aggregate (* agrégation: pour exprimer la notion d'appartenance *)
-                | Composite (* composition: agrégation plus forte (un composant fait
-			      partie d'un unique composé, et le composant est créé et
-			      détruit au même moment que le composé) *)
-		| Ass_end   (* association simple *)
+and aggregation =
+    Aggregate (* agrégation: pour exprimer la notion d'appartenance *)
+  | Composite (* composition: agrégation plus forte (un composant fait
+			      partie d'un unique composé, et le composant est
+			      créé et détruit au même moment que le composé) *)
+  | Ass_end   (* association simple *)
 
 (** type d'un rôle (classe associée à ce rôle) *)
 and role_type = Role_type of name
@@ -151,9 +152,7 @@ avec la convention: 0..* pour désigner n'importe qu'elle valeur *)
 and multiplicity = Multiplicity of range
 
 (** un intervalle est composé d'une borne inférieure et d'un borne supérieure *)
-and range = Range of
-  lower
-  * upper
+and range = Range of lower * upper
 
 (** borne inférieure d'un intervalle *)
 and lower = string
@@ -182,7 +181,7 @@ let rename a =
 
 (** renvoie le nom de la classe
 @return le nom de la classe *)
-let class_name (Uml_class(a, _, _, _, _, _, _, _)) = a
+let class_name (Class(a, _, _, _, _, _, _, _)) = a
 				
 (** renvoie le nom de l'association
 @return le nom de l'association *)    
@@ -203,8 +202,11 @@ let attr_name (Attribute(a, _ , _ , _)) = a
         ou une 'classe vide', sinon *)
 let rec get_class (Model(a,b,c),d) =
   match b with
-      e::f -> if class_name(e)=d then e else get_class (Model(a,f,c),d)
-    | _ -> Uml_class("", Multiplicity(Range("0","*")), [], [], [], [], [], [])
+      e::f ->
+	if class_name(e)=d
+	then e
+	else get_class (Model(a,f,c),d)
+    | _ -> Class("", Multiplicity(Range("0","*")), [], [], [], [], [], [])
 
 (** cherche une association dans un modèle UML
 @param Model(a,b,c) un diagramme de classes
@@ -240,11 +242,30 @@ let rec get_assoc (Model(a,b,c),d) =
 let rec find_assoc (a,b) =
   match b with
     Association(g,((Role(h1, i1, j1, Role_type k1))::(Role(h2, i2, j2, Role_type k2))::q))::i ->
-	if a=h1 then begin print_string(h1);(h1,j1) end else           (* a est le nom du rôle n°1 *)
-	  if a=h2 then begin print_string(h2);(h2,j2) end else         (* a est le nom du rôle n°2 *)
-	     if a=k1 then begin print_string(g);(g,j1) end else        (* a est le nom de la classe n°1 *)
-	        if a=k2 then begin print_string(g);(g^"~",j2) end else (* a est le nom de la classe n°2 *)
-		find_assoc(a,i)
+	if a=h1
+	then begin
+	  print_string(h1);
+	  (h1,j1)
+	end
+	else                       (* a est le nom du rôle n°1 *)
+	  if a=h2
+	  then begin
+	    print_string(h2);
+	    (h2,j2)
+	  end
+	  else                     (* a est le nom du rôle n°2 *)
+	    if a=k1
+	    then begin
+	      print_string(g);
+	      (g,j1)
+	    end
+	    else                   (* a est le nom de la classe n°1 *)
+	      if a=k2
+	      then begin
+		print_string(g);
+		(g^"~",j2)
+	      end
+	      else find_assoc(a,i) (* a est le nom de la classe n°2 *)
     | [] -> ("",Multiplicity(Range("","")))
     | _ -> failwith "find_assoc()"
 
@@ -256,7 +277,9 @@ let rec find_assoc (a,b) =
 let rec find_attrib1 (a,b)=
   match b with
     Attribute(c,d,e,f)::g ->
-      if rename(a)=rename(c) then Attribute(rename(c),d,e,f) else find_attrib1(a,g)
+      if rename(a)=rename(c)
+      then Attribute(rename(c),d,e,f)
+      else find_attrib1(a,g)
   | [] -> Attribute("",Multiplicity(Range("","")),Att_type "","")
 
 (** cherche un attribut dans une liste de classes
@@ -266,7 +289,7 @@ let rec find_attrib1 (a,b)=
         ou un 'attribut vide', sinon *)
 let rec find_attrib2 (a,b)=
   match b with
-    Uml_class(c,d,e,f,g,h,i,k)::j ->
+      Class(c,d,e,f,g,h,i,k)::j ->
       let x = find_attrib1(a,g) in          (* on cherche pour chaque classe de la liste *)
 	begin match x with
 	    Attribute("",_,_,_) -> find_attrib2(a,j) (* si l'attribut ne fait pas partie *)
@@ -285,10 +308,10 @@ let set_class (Model(a,b,c),d) = Model(a,d::b,c)
 let set_assoc (Model(a,b,c),d) = Model(a,b,d::c)
 
 (** ajoute un attribut à une classe *)
-let set_attrib(a,Uml_class(b,c,d,e,f,g,h,i)) = Uml_class(b,c,d,e,f@a,g,h,i)
+let set_attrib(a,Class(b,c,d,e,f,g,h,i)) = Class(b,c,d,e,f@a,g,h,i)
 
 (** ajoute une opération à une classe *)
-let set_oper(a,Uml_class(b,c,d,e,f,g,h,i)) = Uml_class(b,c,d,e,f,g@a,h,i)
+let set_oper(a,Class(b,c,d,e,f,g,h,i)) = Class(b,c,d,e,f,g@a,h,i)
 
 
 (** introduit/modifie une classe
@@ -327,7 +350,7 @@ let rec replace_assoc (a,b) =
 @param a le nom de la nouvelle classe
 @param b le modèle UML
 *)
-let new_class (a,b) = set_class(b, Uml_class(a, Multiplicity(Range("0","*")), [], [], [], [], [], []))
+let new_class (a,b) = set_class(b, Class(a, Multiplicity(Range("0","*")), [], [], [], [], [], []))
 
 (** renvoie un attribut
 @param a nom de l'attribut à créer
