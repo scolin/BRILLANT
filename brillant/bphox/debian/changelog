@@ -1,6 +1,12 @@
+brillant-bphox (0.84-1) testing; urgency=low
+
+  * The package version number follows PhoX's one. 
+
+ -- Jerome Rocheteau <rocheteau@inrets.fr>  Tue,  6 Jul 2004 20:37:54 +0100
+
 brillant-bphox (0.1-2) testing; urgency=low
 
-  * Package's name becomes brillant-bphox 
+  * The package name becomes brillant-bphox 
 
  -- Jerome Rocheteau <rocheteau@inrets.fr>  Tue,  6 Jan 2004 14:43:17 +0100
 
