@@ -48,8 +48,8 @@ private:
 	Gtk::Button m_button_ouvrir, m_button_execute, m_Button_Copy, m_Button_Cut, m_Button_Paste;
 	Gtk::EventBox m_EventBox;
 	Gtk::Label m_commandBLabel;
-	//Glib::RefPtr<Gtk::Clipboard> m_clipboard;
-	Gtk::Clipboard m_clipboard;
+	Glib::RefPtr<Gtk::Clipboard> m_clipboard;
+	//Gtk::Clipboard m_clipboard;
 	// Pour le menu
 	Gtk::Menu* menuProjet_projet;
 	Gtk::Menu::MenuList list_projet_projet;

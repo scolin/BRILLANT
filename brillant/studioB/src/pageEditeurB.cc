@@ -113,15 +113,15 @@ void PageEditeurB::insererSymbole(char * symbole) {
 	m_bufferBEditor->insert_at_cursor(s);
 }
 
-void PageEditeurB::paste_clipboard(Gtk::Clipboard clipboard) {
+void PageEditeurB::paste_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	m_bufferBEditor->paste_clipboard(clipboard);
 }
 
-void PageEditeurB::cut_clipboard(Gtk::Clipboard clipboard) {
+void PageEditeurB::cut_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	m_bufferBEditor->cut_clipboard(clipboard);
 }
 
-void PageEditeurB::copy_clipboard(Gtk::Clipboard clipboard) {
+void PageEditeurB::copy_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	m_bufferBEditor->copy_clipboard(clipboard);
 }
 

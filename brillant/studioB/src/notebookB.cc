@@ -94,17 +94,17 @@ void NotebookB::insererSymbole(char * symbole) {
 	currentPage->insererSymbole(symbole);
 }
 
-void NotebookB::paste_clipboard(Gtk::Clipboard clipboard) {
+void NotebookB::paste_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	currentPage->paste_clipboard(clipboard);
 }
 
-void NotebookB::cut_clipboard(Gtk::Clipboard clipboard) {
+void NotebookB::cut_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	currentPage->cut_clipboard(clipboard);
 }
 
-void NotebookB::copy_clipboard(Gtk::Clipboard clipboard) {
+void NotebookB::copy_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	currentPage->copy_clipboard(clipboard);
 }

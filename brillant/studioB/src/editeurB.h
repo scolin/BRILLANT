@@ -33,9 +33,9 @@ public:
 	void setPageSauvegardee();
 
 	// Fonction : actions sur la selection de texte
-	void paste_clipboard(Gtk::Clipboard);
-	void cut_clipboard(Gtk::Clipboard);
-	void copy_clipboard(Gtk::Clipboard);
+	void paste_clipboard(Glib::RefPtr<Gtk::Clipboard>);
+	void cut_clipboard(Glib::RefPtr<Gtk::Clipboard>);
+	void copy_clipboard(Glib::RefPtr<Gtk::Clipboard>);
 
 private:
 	// Attributs

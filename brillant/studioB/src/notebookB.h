@@ -41,9 +41,9 @@ public:
 	// Fonction : insere un symbole dans la page courante
 	void insererSymbole(char * symbole);
 	// Fonction : actions sur la selection de texte
-	void paste_clipboard(Gtk::Clipboard);
-	void cut_clipboard(Gtk::Clipboard);
-	void copy_clipboard(Gtk::Clipboard);
+	void paste_clipboard(Glib::RefPtr<Gtk::Clipboard>);
+	void cut_clipboard(Glib::RefPtr<Gtk::Clipboard>);
+	void copy_clipboard(Glib::RefPtr<Gtk::Clipboard>);
 
 private :
 	// Fonction : rafraichie la description contenue dans la barre de statut

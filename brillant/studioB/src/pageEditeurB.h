@@ -25,9 +25,9 @@ public:
 	void setFilename(char* filename);
 	char* getFilename();
 	void insererSymbole(char * symbole);
-	void paste_clipboard(Gtk::Clipboard);
-	void cut_clipboard(Gtk::Clipboard);
-	void copy_clipboard(Gtk::Clipboard);
+	void paste_clipboard(Glib::RefPtr<Gtk::Clipboard>);
+	void cut_clipboard(Glib::RefPtr<Gtk::Clipboard>);
+	void copy_clipboard(Glib::RefPtr<Gtk::Clipboard>);
 
 private :
 	// Attributs

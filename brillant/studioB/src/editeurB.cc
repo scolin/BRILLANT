@@ -680,15 +680,15 @@ void EditeurB::setPageSauvegardee() {
 }
 
 
-void EditeurB::paste_clipboard(Gtk::Clipboard clipboard) {
+void EditeurB::paste_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	_notebookB->paste_clipboard(clipboard);
 }
 
-void EditeurB::cut_clipboard(Gtk::Clipboard clipboard) {
+void EditeurB::cut_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	_notebookB->cut_clipboard(clipboard);
 }
 
-void EditeurB::copy_clipboard(Gtk::Clipboard clipboard) {
+void EditeurB::copy_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	_notebookB->copy_clipboard(clipboard);
 }
 
