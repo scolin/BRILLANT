@@ -1,6 +1,8 @@
 (* $Id$ *)
 (* UML Syntax *)
 
+open Pn_exemple
+
 type uml_model = Model of name * uml_class list * association list
 
 and name = string

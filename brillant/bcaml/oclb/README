@@ -5,11 +5,15 @@ Dernière modification de OCL2B : 11/06/04
 
 
 
+
+
 Nature des modifications :
 --------------------------------------------------
 * prise en compte de l'opérateur OCL includesAll
 * modification du type symbolisant les diagrammes
   de classes UML
+
+
 
 
 
@@ -48,10 +52,16 @@ ajout de ce fichier (nécessaire à l'interface graphique)
 
 ocl2b.ml
 --------
-* l.233 (fonction ocl_b) : ajout de 'Ocl.Includes_all a -> Op_bin(ocl_b a,Inclusion_b,ocl_b v)'
-* l.832 (fonction is_property_of) : correction de 'Uml_class(d,e,f,g,h,i,j)' en 'Uml_class(d,e,ee,f,g,h,i,j)'
-* l.841 (fonction get_type) : correction de 'Uml_class(f,_,_,g,_,_,_) -> f,g' en 'Uml_class(f,_,_,_,g,_,_,_) -> f,g'
-* l.1114 (fonction b_op_string) : ajout de 'Inclusion_b -> "Inclusion_b"'
+* l.233 (fonction ocl_b) :
+	ajout de 'Ocl.Includes_all a -> Op_bin(ocl_b a,Inclusion_b,ocl_b v)'
+* l.832 (fonction is_property_of) :
+	correction de 'Uml_class(d,e,f,g,h,i,j)'
+                   en 'Uml_class(d,e,ee,f,g,h,i,j)'
+* l.841 (fonction get_type) :
+	correction de 'Uml_class(f,_,_,g,_,_,_) -> f,g'
+                   en 'Uml_class(f,_,_,_,g,_,_,_) -> f,g'
+* l.1114 (fonction b_op_string) :
+	ajout de 'Inclusion_b -> "Inclusion_b"'
 
 
 
@@ -63,8 +73,40 @@ pas de changement
 
 [uml]
 
-uml_ab.ml
+Makefile
+--------
+prise en compte du fichier pn_exemple.ml
+
+uml_abs.ml
 ---------
-* l.8 (type uml_class) : ajout d'un paramètre association list (entre multiplicity et inheritance list)
-* l.76 : correction de 'class_name(Uml_class(a,_,_,_,_,_,_)) = a' en 'class_name(Uml_class(a,_,_,_,_,_,_,_)) = a'
-* l.85 : correction de 'Uml_class("",Multiplicity(Range("0")))'
+* l.8 (type uml_class) :
+	ajout d'un paramètre association list (entre multiplicity et inheritance list)
+* l.76 : correction de 'class_name(Uml_class(a,_,_,_,_,_,_)) = a'
+                    en 'class_name(Uml_class(a,_,_,_,_,_,_,_)) = a'
+* l.85 : correction de 'Uml_class("",Multiplicity(Range("0","*")),[],[],[],[],[])'
+                    en 'Uml_class("",Multiplicity(Range("0","*")),[],[],[],[],[])'
+* l.121 : idem
+* l.125 : correction de 'Uml_class(b,c,d,e@a,f,g,h)'
+                     en 'Uml_class(b,c,d,e,f@a,g,h,i)'
+* l.127 : idem
+* l.132 à 136 (fonction find_assoc) :
+	if a=k1 then (k1,j1) else
+	"""""k2"""""""k2"""""""""
+	"""""h1""""""(g,j1)""""""
+	"""""h2""""""(g^"~",j2)
+modifié en
+	if a=h1 then (h1,j1) else
+	"""""h2"""""""h2"""""""""
+	"""""k1""""""(g,j1)""""""
+	"""""k2""""""(g^"~",j2)
+* l.146 : correction de 'Uml_class(c,d,e,f,g,h,i)::j -> let x=find_attrib1(a,f)' en 'Uml_class(c,d,e,f,g,h,i,k)::j -> let x=find_attrib1(a,g)'
+
+pn_exemple.ml (exemples de diagrammes de classes UML)
+-------------
+* modification des 4 exemples qui étaient dans uml_abs.ml :
+  ajout d'une liste vide, juste après la multiplicité de classe
+  (modification correspondant à l'ajout du paramètre de type association list
+  dans la définition du type uml_class)
+* ajout d'un 5ème exemple :
+  diagramme de classe du Passage à Niveau
+

@@ -214,6 +214,7 @@ expression :
 
 | pathNameList OPARENTHESIS expression expression CPARENTHESIS %prec PRC4
   { Prop_call4 ($1,Prop_call_par4($3,$4)) }
+
 | pathNameList TIME PRE OHOOK expression CHOOK %prec PRC5
   { Prop_call5 ($1,Qualif $5) }
 | pathNameList TIME PRE OPARENTHESIS expression CPARENTHESIS %prec PRC6

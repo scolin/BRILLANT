@@ -1,5 +1,8 @@
 (* $Id *)
 
+open Uml_abs
+
+
 (* EXAMPLE 1  (Geometric figures)  *)
 				   
 let fi_classes = [

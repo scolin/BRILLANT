@@ -7,6 +7,7 @@ OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
 
 SOURCES=
 SOURCES+=uml_abs.ml
+SOURCES+=pn_exemple.ml
 
 
 RESULT=libUML
