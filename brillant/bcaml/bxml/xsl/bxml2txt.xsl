@@ -1,7 +1,9 @@
-<!-- $Id$ -->
-
 <!-- BRILLANT project -->
-<!-- http://savannah.nongnu.org/projects/brillant/ -->
+<!-- https://gna.org/projects/brillant/ -->
+
+
+<!-- Feuille de style B/XML vers B/TXT -->
+<!-- Auteur : Magaly CLEMENT-->
 
 
 <xsl:stylesheet 
@@ -20,63 +22,48 @@
 <xsl:template match="MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
   <xsl:choose>
     <xsl:when test="self::MACHINE">
+      <xsl:text>
+MACHINE
+      </xsl:text>
     </xsl:when>
     <xsl:when test="self::REFINEMENT">
       <xsl:text>
--- generated from REFINEMENT </xsl:text>
+REFINEMENT
+      </xsl:text>
     </xsl:when>
     <xsl:when test="self::IMPLEMENTATION">
       <xsl:text>
--- generated from IMPLEMENTATION </xsl:text>
+IMPLEMENTATION
+      </xsl:text>
     </xsl:when>
     <xsl:otherwise>
       <xsl:text>
-        ARBRE VIDE
+ARBRE VIDE
       </xsl:text>
     </xsl:otherwise>
   </xsl:choose>
   <xsl:apply-templates select="Head"/>
   <xsl:apply-templates select="ClausesList"/>
-  <xsl:text>
-    
-    private
-  </xsl:text>
-  <xsl:apply-templates select="ClausesList/CVARIABLES" mode="typedefinition"/>  
-  <xsl:text>
-    type  ABSTRACT_TYPE_</xsl:text>
-    <xsl:apply-templates select="Head/id"/>
-  <xsl:text> is 
-    record 
-    initialised : Boolean;
-</xsl:text>
-<xsl:apply-templates select="//Head/HeadPar" mode="withtype"/>
-    <xsl:apply-templates select="ClausesList/CVARIABLES"/>
-    <xsl:text>
-      end record;
-    </xsl:text>
-    <xsl:text> end </xsl:text>   
-    <xsl:apply-templates select="Head/id"/>
-    <xsl:text>; </xsl:text>   
-  </xsl:template>
+  <xsl:text> END </xsl:text>
+</xsl:template>
   
 <xsl:template match="Head">
-  <xsl:text>package </xsl:text>   
   <xsl:value-of select="id"/>
-  <xsl:text> is 
-  
-  type ABSTRACT_TYPE_</xsl:text>
-  <xsl:apply-templates select="id"/>
-  <xsl:text> is private ;</xsl:text>   
+  <xsl:if test="child::HeadPar and string(child::HeadPar)">
+    <xsl:apply-templates select="HeadPar"/>
+  </xsl:if>
 </xsl:template>
-
   
 <xsl:template match="HeadPar">
+  <xsl:text>(</xsl:text>
+    <xsl:for-each select="*">
+    <xsl:apply-templates select="."/>
+    <xsl:if test="position() != last()">
+      <xsl:text>,</xsl:text>
+    </xsl:if>
+    </xsl:for-each>
+  <xsl:text>)</xsl:text>
 </xsl:template>
-
-<xsl:template match="HeadPar" mode="withtype">
-    <xsl:apply-templates select="." mode="typesimple"/>
-</xsl:template>
-  
   
 <xsl:template match="IdentListPar">
   <xsl:for-each select="*">
@@ -146,7 +133,7 @@
 <!-- INITIALISATION -->
 
 <xsl:template match="INITIALISATION">
-  <xsl:apply-templates/>
+  <xsl:apply-templates select="child::*"/>
 </xsl:template>
   
 <!-- Clause VALUES -->
@@ -164,6 +151,45 @@
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> = </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+</xsl:template>
+
+<!-- Clause DEFINITIONS -->
+
+<xsl:template match="DEFINITIONS">
+  <!-- xsl:for-each select="*" -->
+    <xsl:apply-templates select="Definition"/>
+  <!-- /xsl:for-each -->
+</xsl:template>
+
+<xsl:template match="Definition">
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text> == </xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:if test="position()!=last()">
+    <xsl:text>; </xsl:text>
+  </xsl:if>
+</xsl:template>
+
+<xsl:template match="DefFile">
+  <xsl:apply-templates select="STRING"/>
+  <xsl:text>;</xsl:text>
+</xsl:template>
+
+<xsl:template match="DefHead">
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:if test="child::idList and string(child::idList)">
+    <xsl:text>(</xsl:text>
+    <xsl:apply-templates select="child::*[position()=2]"/>
+    <xsl:text>)</xsl:text>
+  </xsl:if>
+</xsl:template>
+
+<xsl:template match="DefBody">
+  <xsl:apply-templates select="*"/>
+</xsl:template>
+
+<xsl:template match="DefBodyExpr | DefBodyPred">
+  <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <!-- Clause REFINES -->
@@ -200,14 +226,17 @@
   </xsl:for-each>
 </xsl:template>
 
+<!-- Variable typee -->
+
+<xsl:template match="varTyped">
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+</xsl:template>
+
 <!-- Clauses avec une liste d'identifiant -->
 
 <xsl:template match="VARIABLES | CVARIABLES | AVARIABLES | HVARIABLES | HCONSTANTS | CCONSTANTS | ACONSTANTS">
-  <xsl:apply-templates select="idList" mode="typedeclaration"/>
-</xsl:template>
-
-<xsl:template match="CVARIABLES" mode="typedefinition">
-  <xsl:apply-templates select="idList" mode="typedefinition"/>
+  <xsl:apply-templates select="idList"/>
 </xsl:template>
 
 <!-- clause PROPERTIES, CONSTRAINTS, INVARIANT, ASSERTIONS -->
@@ -268,6 +297,14 @@
 
 <!-- 4.1 -->
 <!-- Propositions -->
+
+<xsl:template match="SubstApply">
+  <xsl:text> [ </xsl:text>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text> ]( </xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ) </xsl:text>
+</xsl:template>
 
 <xsl:template match="PredParen">
   <xsl:text>(</xsl:text>
@@ -502,6 +539,49 @@
 <xsl:text>)</xsl:text>
 </xsl:template>
 
+<xsl:template match="PI">
+  <xsl:text> PI(</xsl:text>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text>).(</xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> | </xsl:text>
+  <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text>)</xsl:text>
+</xsl:template>
+
+<xsl:template match="SIGMA">
+  <xsl:text> SIGMA </xsl:text>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text>.(</xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> | </xsl:text>
+  <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text>)</xsl:text>
+</xsl:template>
+
+<xsl:template match="LAMBDA">
+<xsl:text> Somme </xsl:text>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:apply-templates select="child::*[position()=3]"/>
+</xsl:template>
+
+<!-- 5.5 -->
+<!-- Expressions de couples -->
+
+<xsl:template match="Maplet">
+  <xsl:for-each select="*">
+    <xsl:choose>
+      <xsl:when test="position()=1">
+        <xsl:apply-templates select="."/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:text> |-> </xsl:text>
+        <xsl:apply-templates select="."/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:for-each>
+</xsl:template>
 
 <!-- 5.6 -->
 <!-- Ensembles Predefinis -->
@@ -548,6 +628,30 @@
   <xsl:text>"</xsl:text>
 </xsl:template>
 
+<!-- 5.7 -->
+<!-- Expressions ensemblistes -->
+
+<xsl:template match="Pow">
+  <xsl:text> POW(</xsl:text>
+  <xsl:apply-templates select="Expr"/>
+  <xsl:text>)</xsl:text>
+</xsl:template>
+
+<xsl:template match="PowOne">
+  <xsl:text> PowOne </xsl:text>
+  <xsl:apply-templates select="Expr"/>
+</xsl:template>
+
+<xsl:template match="Fin">
+  <xsl:text> FIN(</xsl:text>
+  <xsl:apply-templates select="Expr"/>
+  <xsl:text>)</xsl:text>
+</xsl:template>
+
+<xsl:template match="FinOne">
+  <xsl:text> FinOne </xsl:text>
+  <xsl:apply-templates select="Expr"/>
+</xsl:template>
 
 <!-- 5.8 -->
 <!-- Expressions ensemblistes -->
@@ -783,7 +887,6 @@ struct(
 </xsl:template>
 
 <xsl:template match="TotalFunc">
-  <xsl:text disable-output-escaping="yes"> --&gt; </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text disable-output-escaping="yes"> --&gt; </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
@@ -1132,180 +1235,41 @@ struct(
 
 <xsl:template match="Operation">
   <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:if test="position()!=last()">
+    <xsl:text>;
+    </xsl:text>
+  </xsl:if>
 </xsl:template>
 
-<xsl:template match="OperHead" mode="endoperation">
-  <xsl:text> 
-end </xsl:text>  
-  <xsl:apply-templates select="OperName" mode="onlyname"/>
-  </xsl:template>
-  
-
 <xsl:template match="OperHead">
-    <xsl:choose>
-      <xsl:when test="child::OperOut and string(child::OperOut)">
-            <xsl:text>
-      function  </xsl:text>
-      </xsl:when>
-      <xsl:otherwise>
-    <xsl:text>
-      procedure  </xsl:text>        
-      </xsl:otherwise>
-    </xsl:choose>
-      <xsl:apply-templates select="OperName" />
-    <xsl:if test="child::OperIn and string(child::OperIn)">
-      <!-- inutile car compris dans la decompilation du this...    <xsl:text>(</xsl:text>-->
-      <xsl:apply-templates select="OperIn"/>
-    </xsl:if>
+  <xsl:if test="child::OperOut and string(child::OperOut)">
+    <xsl:apply-templates select="OperOut"/>
+    <xsl:text disable-output-escaping = "yes"> &lt;-- </xsl:text>
+  </xsl:if>
+  <xsl:apply-templates select="OperName" />
+  <xsl:if test="child::OperIn and string(child::OperIn)">
+    <xsl:text>(</xsl:text>
+    <xsl:apply-templates select="OperIn"/>
     <xsl:text>)</xsl:text>
-    <xsl:if test="child::OperOut and string(child::OperOut)">    
-    <xsl:text> return </xsl:text>
-    <xsl:apply-templates select="OperOut" mode="onlytype"/>  
-  </xsl:if> 
-  <xsl:text>; </xsl:text>
+  </xsl:if>
+    <xsl:text> = </xsl:text>
 </xsl:template>
 
 <xsl:template match="OperName">
-  <xsl:apply-templates select="id"/>   
-  <xsl:choose>
-    <xsl:when test="../ModifyComponentState">
-        <xsl:text>(this : in out ABSTRACT_TYPE_stack </xsl:text>
-    </xsl:when>
-    <xsl:otherwise>
-        <xsl:text>(this : in ABSTRACT_TYPE_stack </xsl:text>
-    </xsl:otherwise>
-  </xsl:choose>
-</xsl:template>
-
-<xsl:template match="OperName" mode="onlyname">
-  <xsl:apply-templates select="id"/>   
+  <xsl:apply-templates select="id"/>
 </xsl:template>
 
 <xsl:template match="OperOut">
-  <xsl:apply-templates select="idList" mode="OperOut"/>
+  <xsl:apply-templates select="idList"/>
 </xsl:template>
-
-<xsl:template match="OperOut" mode="onlytype">
-  <xsl:apply-templates select="idList/idtyped/typesimple" />
-</xsl:template>
-
 
 <xsl:template match="OperIn">
-  <xsl:apply-templates select="idList" mode="OperIn"/>
+  <xsl:apply-templates select="idList"/>
 </xsl:template>
-
-
-<xsl:template match="idList" mode="OperOut">
-  <xsl:for-each select="*">
-    <xsl:value-of select="."/>
-    <xsl:if test="position() != last()">
-      <xsl:text>;</xsl:text>
-    </xsl:if>
-  </xsl:for-each>
-</xsl:template>
-
-<xsl:template match="idList" mode="OperIn">
-  <xsl:for-each select="*">
-      <xsl:text>; </xsl:text>
-      <xsl:apply-templates select="."/>
-  </xsl:for-each>
-</xsl:template>
-
-<xsl:template match="idtyped">
-  <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> : </xsl:text>
-  <xsl:apply-templates select="child::*[position()=2]"/>
-</xsl:template>
-
-<xsl:template match="idtyped" mode="typesimple">
-  <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> : </xsl:text>
-  <xsl:apply-templates select="child::*[position()=2]" mode="typesimple"/>
-</xsl:template>
-
-<xsl:template match="idtyped" mode="typedefinition">
-  <xsl:apply-templates select="child::*[position()=2]" mode="typedefinition"/>
-</xsl:template>
-
-<xsl:template match="typesimple">
-  <xsl:apply-templates select="child::*" mode="typesimple"/>
-</xsl:template>
-
-
-<xsl:template match="NAT" mode="typesimple">
-  <xsl:text>Integer </xsl:text>
-</xsl:template>
-
-
-<xsl:template match="BOOL" mode="typesimple">
-  <xsl:text>boolean </xsl:text>
-</xsl:template>
-
-<xsl:template match="TotalFunc" mode="typesimple">
-  <xsl:apply-templates select="../../*[position()=1]"/>
-  <xsl:text>_data_type </xsl:text> 
-</xsl:template>
-
-<xsl:template match="TotalFunc" mode="typedefinition">
-  <xsl:text>type  </xsl:text> 
-  <xsl:apply-templates select="../../*[position()=1]"/>
-  <xsl:text>_data_type</xsl:text> 
-  <xsl:text> is array (</xsl:text>
-  <xsl:apply-templates select="child::*[position()=1]" mode="typedefinition"/>
-  <xsl:text>) of </xsl:text>
-  <xsl:apply-templates select="child::*[position()=2]" mode="typesimple"/>
-</xsl:template>
-
-<xsl:template match="NatSetRange" mode="typesimple">
-  <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>..</xsl:text>
-  <xsl:apply-templates select="child::*[position()=2]"/>
-</xsl:template>
-
-<xsl:template match="NatSetRange" mode="typedefinition">
-  <xsl:apply-templates select="child::*[position()=1]" mode="typedefinition"/>
-  <xsl:text>..</xsl:text>
-  <xsl:apply-templates select="child::*[position()=2]" mode="typedefinition"/>
-</xsl:template>
-
-<xsl:template match="Expr" mode="typedefinition">
-  <xsl:apply-templates select="*" mode="typedefinition"/>
-</xsl:template>
-
-
-<xsl:template match="Number" mode="typedefinition" >
-  <xsl:value-of select="."/>
-</xsl:template>
-  
-<xsl:template match="id" mode="typedefinition">
-  <xsl:text>Integer'last</xsl:text>
-</xsl:template>
-
 
 <xsl:template match="OperBody">
-  <xsl:text> 
-begin
-</xsl:text>
   <xsl:apply-templates select="*"/>
-</xsl:template>
-
-<xsl:template match="idList" mode="typedeclaration">
-  <xsl:for-each select="*">
-    <xsl:text>;
-</xsl:text>
-    <xsl:apply-templates select="."/>
-  </xsl:for-each>
-    <xsl:text>;
-</xsl:text>
-</xsl:template>
-
-<xsl:template match="idList" mode="typedefinition">
-  <xsl:for-each select="*">
-    <xsl:apply-templates select="." mode="typedefinition"/>
-    <xsl:if test="position() != last()">
-      <xsl:text>;</xsl:text>      
-    </xsl:if>
-  </xsl:for-each>
 </xsl:template>
 
 <xsl:template match="idList">
@@ -1321,23 +1285,25 @@ begin
 <!-- Substitutions -->
 <!-- 6.1 -->
 
-<xsl:template match="Block">
+<xsl:template match="SubstBlock">
   <xsl:text>
-    begin
+    BEGIN
   </xsl:text>
   <xsl:apply-templates select="*"/>
   <xsl:text>
-    end; 
+    END /*BLOCK*/
   </xsl:text>
 </xsl:template>
 
 <!-- 6.2 -->
 
-<xsl:template match="Skip">
-  <xsl:text> () </xsl:text>
+<xsl:template match="SubstSkip">
+  <xsl:text> skip </xsl:text>
 </xsl:template>
 
 <!-- 6.3 -->
+
+<!-- SC: Manque SetEqualRecords -->
 
 <xsl:template match="SetEqualIds">
   <xsl:apply-templates select="child::*[position()=1]"/>
@@ -1354,25 +1320,61 @@ begin
 <!-- 6.4 -->
 <!-- Precondition substitution -->
 
-<xsl:template match="Precondition">
+<xsl:template match="SubstPre">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="PRE">
   <xsl:text>
---    PRE Condition :   </xsl:text>
+    PRE
+  </xsl:text>
   <xsl:apply-templates select="Predicate"/>
 </xsl:template>
 
 <xsl:template match="THEN">
+  <xsl:text>
+    THEN
+  </xsl:text>
   <xsl:apply-templates select="*"/>
+  <xsl:text>
+    END /*PRE*/
+  </xsl:text>
+</xsl:template>
+
+<!-- 6.5 -->
+<!-- ASSERT Substitution -->
+
+<xsl:template match="SubstAssert">
+  <xsl:text> ASSERT </xsl:text>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text> THEN </xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> END /* ASSERT */ </xsl:text>
+</xsl:template>
+
+<!-- 6.6 -->
+<!-- CHOICE Substitution -->
+
+<xsl:template match="SubstChoice">
+  <xsl:text>
+    CHOICE
+  </xsl:text>
+  <xsl:for-each select="*">
+    <xsl:apply-templates select="."/>
+    <xsl:if test="position()!=last()">
+      <xsl:text> OR </xsl:text>
+    </xsl:if>
+  </xsl:for-each>
+  <xsl:text>
+    END /* CHOICE */
+  </xsl:text>
 </xsl:template>
 
 <!-- 6.7 -->
 <!-- IF Substitution -->
 
-<xsl:template match="IF">
+<xsl:template match="SubstIf">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::IfThen and position()=1">
@@ -1383,36 +1385,69 @@ begin
       </xsl:when>
       <xsl:otherwise>
         <xsl:text>
-    else
+    ELSE
         </xsl:text>
         <xsl:apply-templates select="."/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:for-each>
+  <xsl:text>
+END /* IF */
+  </xsl:text>
 </xsl:template>
 
 <xsl:template name="IfThen1">
     <xsl:text>
-    if
+    IF
     </xsl:text>
     <xsl:apply-templates select="child::*[position()=1]"/>
     <xsl:text>
-    then 
+    THEN
     </xsl:text>
     <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template name="IfThen2">
     <xsl:text>
-    else if 
+    ELSIF
     </xsl:text>
     <xsl:apply-templates select="child::*[position()=1]"/>
     <xsl:text>
-    then 
+    THEN
     </xsl:text>
     <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
+<!-- 6.8 -->
+<!-- SELECT Substitution -->
+
+<xsl:template match="SubstSelect">
+  <xsl:for-each select="*">
+    <xsl:choose>
+      <xsl:when test="self::WhenPart and position()=1">
+        <xsl:text>
+    SELECT
+        </xsl:text>
+        <xsl:apply-templates select="."/>
+      </xsl:when>
+      <xsl:when test="self::WhenPart">
+        <xsl:text>
+    WHEN
+        </xsl:text>
+        <xsl:apply-templates select="."/>
+      </xsl:when>
+      <xsl:otherwise>
+        <xsl:text>
+    ELSE
+        </xsl:text>
+        <xsl:apply-templates select="."/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:for-each>
+     <xsl:text>
+    END /* SELECT */
+        </xsl:text>
+</xsl:template>
 
 <xsl:template match="WhenPart">
   <xsl:apply-templates select="child::*[position()=1]"/>
@@ -1425,9 +1460,9 @@ begin
 <!-- 6.9 -->
 <!-- CASE Substitution -->
 
-<xsl:template match="CASE">
+<xsl:template match="SubstCase">
   <xsl:text>
-    match 
+    CASE
   </xsl:text>
   <xsl:for-each select="*">
     <xsl:choose>
@@ -1436,18 +1471,22 @@ begin
       </xsl:when>
       <xsl:when test="position()=2">
         <xsl:text>
-    with 
+    OF
         </xsl:text>
         <xsl:apply-templates select="."/>
       </xsl:when>
       <xsl:when test="position()=3">
         <xsl:text>
-    | _ -> 
+    ELSE
         </xsl:text>
         <xsl:apply-templates select="."/>
       </xsl:when>
     </xsl:choose>
   </xsl:for-each>
+  <xsl:text>
+    END /* CASE */
+    END
+  </xsl:text>
 </xsl:template>
 
 <xsl:template match="OrPartList">
@@ -1488,28 +1527,50 @@ begin
 </xsl:template>
 
 
+<!-- 6.10 -->
+<!-- ANY Substitution -->
+
+<xsl:template match="SubstAny">
+  <xsl:text>
+    ANY </xsl:text>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text>
+    WHERE
+  </xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text>
+    THEN
+  </xsl:text>
+  <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text>
+    END /* ANY */
+  </xsl:text>
+</xsl:template>
 
 <!-- 6.11 -->
 <!-- LET Substitution -->
 
-<xsl:template match="LET">
+<xsl:template match="SubstLet">
   <xsl:text>
-    let 
+    LET
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text>
-    =
+    BE
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>
-    in
+    IN
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text>
+    END /* LET */
+  </xsl:text>
 </xsl:template>
 
 <!-- 6.12 -->
 
-<xsl:template match="SetIn">
+<xsl:template match="SubstSetIn">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> :: </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
@@ -1517,7 +1578,7 @@ begin
 
 <!-- 6.13 -->
 
-<xsl:template match="BecomeSuch">
+<xsl:template match="SubstBecomeSuch">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> :(</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
@@ -1527,20 +1588,23 @@ begin
 <!-- 6.14 -->
 <!-- VAR Substitution -->
 
-<xsl:template match="VAR">
+<xsl:template match="SubstVar">
   <xsl:text>
-    let 
+    VAR
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text>
-    =
+    IN
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text>
+    END /* VAR */
+  </xsl:text>
 </xsl:template>
 
 <!-- 6.15 -->
 
-<xsl:template match="Sequence">
+<xsl:template match="SubstSeq">
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
@@ -1552,7 +1616,7 @@ begin
 
 <!-- 6.16 -->
 
-<xsl:template match="OperCall">
+<xsl:template match="SubstOperCall">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::idList and string(self::idList)">
@@ -1575,7 +1639,7 @@ begin
 </xsl:template>
   
 <!-- 6.17 -->
-<xsl:template match="WHILE">
+<xsl:template match="SubstWhile">
   <xsl:text>
       WHILE
   </xsl:text>
@@ -1614,16 +1678,33 @@ begin
 </xsl:template>
   
 <!-- 6.18 -->
-<xsl:template match="Parallel">
+<xsl:template match="SubstParallel">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> ||
       </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
   
+<!-- 6.19 -->
+<xsl:template match="SubstInstanciation">
+  <xsl:text> [ </xsl:text>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text> := </xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ]( </xsl:text>
+  <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text> ) </xsl:text>
+</xsl:template>
+  
+
 <!-- Afficher l'identifiant -->
 <xsl:template match="id">
+  <xsl:for-each select="self::id">
     <xsl:value-of select="."/>
+    <xsl:if test="position()!=last()">
+      <xsl:text>, </xsl:text>
+    </xsl:if>
+  </xsl:for-each>
 </xsl:template>
   
 <xsl:template match="idrename">
@@ -1729,7 +1810,7 @@ begin
     <xsl:choose>
       <xsl:when test="self::SEES">
         <xsl:text>
-open 
+SEES
       </xsl:text>
         <xsl:apply-templates select="//SEES"/>
       </xsl:when>
@@ -1740,133 +1821,147 @@ DEFINITIONS
         <xsl:apply-templates select="//DEFINITIONS"/>
       </xsl:when>
       <xsl:when test="self::CONSTRAINTS">
+        <xsl:text>
+CONSTRAINTS
+      </xsl:text>
+        <xsl:apply-templates select="//CONSTRAINTS"/>
       </xsl:when>
       <xsl:when test="self::AVARIABLES">
         <xsl:text>
--- VARIABLES CLAUSES 
+VARIABLES
       </xsl:text>
 	<xsl:apply-templates select="//AVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::INVARIANT">	  
+        <xsl:text>
+INVARIANT
+      </xsl:text>
+        <xsl:apply-templates select="//INVARIANT"/>
       </xsl:when>
       <xsl:when test="self::SETS">	  
         <xsl:text>
--- SETS
+SETS
       </xsl:text>
         <xsl:apply-templates select="//SETS"/>
       </xsl:when>
       <xsl:when test="self::INITIALISATION">
         <xsl:text>
-procedure initialisation (this : in out ABSTRACT_TYPE_stack);
+INITIALISATION
       </xsl:text>
+        <xsl:apply-templates select="//INITIALISATION"/>
       </xsl:when>
       <xsl:when test="self::CONSTANTS">	  
         <xsl:text>
--- CONSTANTS 
+CONSTANTS
       </xsl:text>
         <xsl:apply-templates select="//CONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::CCONSTANTS">
         <xsl:text>
--- CONSTANTS 
+CONSTANTS
       </xsl:text>
         <xsl:apply-templates select="//CCONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::ACONSTANTS">	  
         <xsl:text>
--- ABSTRACT_CONSTANTS 
+ABSTRACT_CONSTANTS
       </xsl:text>
         <xsl:apply-templates select="//ACONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::HCONSTANTS">
         <xsl:text>
--- HIDDEN_CONSTANTS 
+HIDDEN_CONSTANTS
       </xsl:text>
         <xsl:apply-templates select="//HCONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::PROPERTIES">	  
         <xsl:text>
--- PROPERTIES
+PROPERTIES
       </xsl:text>
         <xsl:apply-templates select="//PROPERTIES"/>
-      <xsl:text>
--- END PROPERTIES </xsl:text>
       </xsl:when>
       <xsl:when test="self::VARIABLES">
         <xsl:text>
--- VARIABLES 
+VARIABLES
       </xsl:text>
         <xsl:apply-templates select="//VARIABLES"/>
       </xsl:when>
       <xsl:when test="self::CVARIABLES">
+        <xsl:text>
+CONCRETE_VARIABLES
+      </xsl:text>
+        <xsl:apply-templates select="//CVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::HVARIABLES">
         <xsl:text>
--- HIDDEN VARIABLES 
+HIDDEN VARIABLES
       </xsl:text>
         <xsl:apply-templates select="//HVARIABLES"/>
-      <xsl:text>
--- END HIDDEN VARIABLES  </xsl:text>
       </xsl:when>
       <xsl:when test="self::PROMOTES">
         <xsl:text>
--- PROMOTES 
+PROMOTES
       </xsl:text>
         <xsl:apply-templates select="//PROMOTES"/>
-      <xsl:text>
--- END PROMOTES  </xsl:text>
       </xsl:when>
       <xsl:when test="self::EXTENDS">	  
         <xsl:text>
--- EXTENDS 
+EXTENDS
       </xsl:text>
         <xsl:apply-templates select="//EXTENDS"/>
-      <xsl:text>
--- END EXTENDS  </xsl:text>
       </xsl:when>
       <xsl:when test="self::ASSERTIONS">	  
         <xsl:text>
--- ASSERTIONS
+ASSERTIONS
       </xsl:text>
         <xsl:apply-templates select="//ASSERTIONS"/>
-         <xsl:text>
--- END ASSERTIONS  </xsl:text>
       </xsl:when>
       <xsl:when test="self::OPERATIONS">
+        <xsl:text>
+OPERATIONS
+      </xsl:text>
         <xsl:apply-templates select="//OPERATIONS"/>
       </xsl:when>
       <xsl:when test="self::USES">
         <xsl:text>
--- USES
+USES
       </xsl:text>
         <xsl:apply-templates select="//USES"/>
       </xsl:when>
       <xsl:when test="self::INCLUDES">
         <xsl:text>
--- INCLUDES 
+INCLUDES
       </xsl:text>
         <xsl:apply-templates select="//INCLUDES"/>
       </xsl:when>
       <xsl:when test="self::REFINES">
         <xsl:text>
--- REFINES 
+REFINES
       </xsl:text>
         <xsl:apply-templates select="//REFINES"/>
       </xsl:when>
       <xsl:when test="self::IMPORTS">	  
         <xsl:text>
--- IMPORTS  
-open 
+IMPORTS
       </xsl:text>
         <xsl:apply-templates select="//IMPORTS"/>
       </xsl:when>
       <xsl:when test="self::VALUES">
         <xsl:text>
--- VALUES  
+VALUES
       </xsl:text>
         <xsl:apply-templates select="//VALUES"/>
       </xsl:when>
       </xsl:choose>
     </xsl:for-each>
   </xsl:template>
+
+
+<!-- Proof Obligation -->
+
+<xsl:template match="ProofObligation">
+  <xsl:apply-templates select="*"/>
+</xsl:template>
+
+
 </xsl:stylesheet>

@@ -1,8 +1,11 @@
 <!-- Feuille de style B/XML vers B/TXT -->
+
+<!-- BRILLANT project -->
+<!-- https://gna.org/projects/brillant/ -->
+
 <!-- Auteur : Magaly CLEMENT-->
-<!-- 
-$Id$
--->
+<!-- $Id$ -->
+
 
 
 <xsl:stylesheet 

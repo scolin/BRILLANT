@@ -1,64 +1,97 @@
-<!-- Feuille de style B/XML vers B/TXT -->
-  	<!-- Auteur : Magaly CLEMENT-->
-        <!-- Modif. 17/07/2001 (AD) -->
+<!-- BXML vers BHTML (A. Doniec) -->
 
-<xsl:stylesheet 
-	version="1.0" 
-	xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
-	xmlns="http://www.w3.org/TR/REC-html40">
+<!-- BRILLANT project -->
+<!-- https://gna.org/projects/brillant/ -->
 
-<xsl:output method="text" omit-xml-declaration="yes"/>
+<xsl:stylesheet version="1.0"
+		xmlns:xsl = "http://www.w3.org/1999/XSL/Transform"
+		xmlns="http://www.w3.org/TR/REC-html40">
 
-<xsl:template match="AMN">
+<xsl:output method = "html"
+	    omit-xml-declaration = "yes"
+	    indent = "yes"
+	    doctype-public = "-//w3c//dtd html 4.0 transitional//en"/>
+
+<xsl:template match = "AMN">
+  <HTML>
+  <HEAD>
+  <TITLE></TITLE>
+  <META NAME = "Author" CONTENT = "Georges Mariano"/>
+  <META NAME = "Copyright" CONTENT = "INRETS-ESTAS"/>
+  <META NAME = "E-mail" CONTENT = "georges.mariano@inrets.fr"/>
+  <META NAME = "Keywords" CONTENT = "methode B -- methode formelle"/>
+  <META NAME = "Keywords" CONTENT = "B method -- formal methods"/>
+  </HEAD>
+  <BODY BGCOLOR = "white" VLINK = "blue" LANG = "EN">
+  <IMG SRC="http://www3.inrets.fr/logo/INRETS.gif" HEIGHT="22" align="MIDDLE" ALT="INRETS"/>
+  <A HREF="http://savannah.nongnu.org/projects/brillant/">
+    BRILLANT/BCaml (Open Source Project)
+  </A>
+  <HR/>
+  <BR/>
   <xsl:apply-templates/>
+  <BR/>
+  <HR/>
+$Version$ 
+  -- Contact:
+  <A HREF="mailto:georges.mariano@inrets.fr">
+  georges.mariano@inrets.fr
+  </A>
+  <HR/>
+  </BODY>
+</HTML>
 </xsl:template>
 
-<!-- MACHINE ou REFINEMENT ou IMPLEMENTATION-->
+<!-- Templates -->
 
-<xsl:template match="MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
+<xsl:template name="lien">
+  <A>
+    <xsl:attribute name="HREF">
+      <xsl:value-of select="."/>.html
+    </xsl:attribute>
+    <xsl:value-of select="."/>
+  </A>
+</xsl:template>
+
+
+<xsl:template match = "MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
   <xsl:choose>
-    <xsl:when test="self::MACHINE">
-      <xsl:text>
-MACHINE
-      </xsl:text>
+    <xsl:when test = "self::MACHINE">
+    <BR/><B><BIG>MACHINE</BIG></B><BR/>
     </xsl:when>
-    <xsl:when test="self::REFINEMENT">
-      <xsl:text>
-REFINEMENT
-      </xsl:text>
+    <xsl:when test = "self::REFINEMENT">
+    <BR/><B><BIG>REFINEMENT</BIG></B><BR/>
     </xsl:when>
-    <xsl:when test="self::IMPLEMENTATION">
-      <xsl:text>
-IMPLEMENTATION
-      </xsl:text>
+    <xsl:when test = "self::IMPLEMENTATION">
+    <BR/><B><BIG>IMPLEMENTATION</BIG></B><BR/>
     </xsl:when>
     <xsl:otherwise>
-      <xsl:text>
-ARBRE VIDE
-      </xsl:text>
+    <BR/><B><BIG>ARBRE VIDE</BIG></B><BR/>
     </xsl:otherwise>
   </xsl:choose>
-  <xsl:apply-templates select="Head"/>
-  <xsl:apply-templates select="ClausesList"/>
-  <xsl:text> END </xsl:text>
+  <xsl:apply-templates select = "Head"/>
+  <xsl:apply-templates select = "ClausesList"/>
+  <BR/><B><BIG>END</BIG></B><BR/>
 </xsl:template>
-  
+
 <xsl:template match="Head">
+  <BLOCKQUOTE>
   <xsl:value-of select="id"/>
   <xsl:if test="child::HeadPar and string(child::HeadPar)">
     <xsl:apply-templates select="HeadPar"/>
   </xsl:if>
+  </BLOCKQUOTE>
 </xsl:template>
-  
+
 <xsl:template match="HeadPar">
-  <xsl:text>(</xsl:text>
+  <xsl:text> ( </xsl:text>
     <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
     </xsl:for-each>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
   
 <xsl:template match="IdentListPar">
@@ -103,7 +136,7 @@ ARBRE VIDE
 <xsl:template match="ClausesList">
   <xsl:call-template name="clauses"/>
 </xsl:template>
-  
+
 <!-- Clause SETS -->
 
 <xsl:template match="SETS">
@@ -114,18 +147,18 @@ ARBRE VIDE
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
-  
+
 <xsl:template match="SetEnumDec">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> = { </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>}</xsl:text>
+  <xsl:text> } </xsl:text>
 </xsl:template>
   
 <xsl:template match="SetAbstract">
   <xsl:apply-templates select="id"/>
 </xsl:template>
-  
+
 <!-- INITIALISATION -->
 
 <xsl:template match="INITIALISATION">
@@ -142,7 +175,7 @@ ARBRE VIDE
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
-  
+
 <xsl:template match="Valuation">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> = </xsl:text>
@@ -152,9 +185,7 @@ ARBRE VIDE
 <!-- Clause DEFINITIONS -->
 
 <xsl:template match="DEFINITIONS">
-  <!-- xsl:for-each select="*" -->
     <xsl:apply-templates select="Definition"/>
-  <!-- /xsl:for-each -->
 </xsl:template>
 
 <xsl:template match="Definition">
@@ -162,21 +193,21 @@ ARBRE VIDE
   <xsl:text> == </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:if test="position()!=last()">
-    <xsl:text>; </xsl:text>
+    <xsl:text> ; </xsl:text>
   </xsl:if>
 </xsl:template>
 
 <xsl:template match="DefFile">
   <xsl:apply-templates select="STRING"/>
-  <xsl:text>;</xsl:text>
+  <xsl:text> ; </xsl:text>
 </xsl:template>
 
 <xsl:template match="DefHead">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:if test="child::idList and string(child::idList)">
-    <xsl:text>(</xsl:text>
+  <xsl:if test="child::idList and count(child::*)!=0">
+    <xsl:text> ( </xsl:text>
     <xsl:apply-templates select="child::*[position()=2]"/>
-    <xsl:text>)</xsl:text>
+    <xsl:text> ) </xsl:text>
   </xsl:if>
 </xsl:template>
 
@@ -191,20 +222,21 @@ ARBRE VIDE
 <!-- Clause REFINES -->
 
 <xsl:template match="REFINES">
-  <xsl:apply-templates select="*"/>
+  <xsl:call-template name="lien"/><BR/>
 </xsl:template>
 
 <!-- Clause SEES -->
 
 <xsl:template match="SEES">
-  <xsl:for-each select="*">
-    <xsl:value-of select="."/>
-    <xsl:if test="position() != last()">
-      <xsl:text>,
-       </xsl:text>
-    </xsl:if>
-  </xsl:for-each>
-</xsl:template>
+        <xsl:for-each select="*">
+            <xsl:call-template name="lien"/>
+
+            <xsl:if test="position() != last()">
+                <xsl:text>, </xsl:text>
+            </xsl:if>
+        </xsl:for-each>
+        <BR/>
+     </xsl:template>
 
 <!-- Clauses CONSTANTS, PROMOTES, USES, var, TypeIdentifier -->
 
@@ -216,8 +248,7 @@ ARBRE VIDE
   <xsl:for-each select="*">
     <xsl:value-of select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>,
-       </xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -249,22 +280,21 @@ ARBRE VIDE
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>; </xsl:text>
+      <xsl:text> ; </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
-
 
 <!-- clause EXTENDS, INCLUDES, IMPORTS -->
 
 <xsl:template match="EXTENDS | INCLUDES | IMPORTS">
   <xsl:for-each select="*">
-    <xsl:call-template name="instance"/>
+    <xsl:call-template name="lien"/>
     <xsl:if test="position() != last()">
-      <xsl:text>,
-      </xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
+  <BR/>
 </xsl:template>
 
 <xsl:template name="instance">
@@ -275,15 +305,14 @@ ARBRE VIDE
       </xsl:when>
       <xsl:when test="self::ExprList">
         <xsl:if test="count(*)!=0">
-        <xsl:text>(</xsl:text>
+        <xsl:text> ( </xsl:text>
         <xsl:apply-templates select="../ExprList"/>
-        <xsl:text>)</xsl:text>
+        <xsl:text> ) </xsl:text>
         </xsl:if>
       </xsl:when>
     </xsl:choose>
   </xsl:for-each>
 </xsl:template>
-
 
 <!-- Predicats -->
 
@@ -297,51 +326,43 @@ ARBRE VIDE
 <xsl:template match="SubstApply">
   <xsl:text> [ </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ]( </xsl:text>
+  <xsl:text> ] ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="PredParen">
-  <xsl:text>(</xsl:text>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="*"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Neg">
-  <xsl:text> not </xsl:text>
+  <FONT COLOR="#3333FF"> not </FONT>
   <xsl:apply-templates select="*"/>
 </xsl:template>
 
 <xsl:template match="And">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:choose>
-    <xsl:when test="parent::ExprParen">
-    <!-- xxxxxxxxxx -->
-    </xsl:when>
-    <xsl:otherwise>
-    <!-- xxxxxxxxxx -->
-    </xsl:otherwise>
-  </xsl:choose>
-  <xsl:text disable-output-escaping="yes"> &amp; </xsl:text>
+  <BR/><FONT COLOR="#3333FF"> &amp; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Or">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> or </xsl:text>
+  <FONT COLOR="#3333FF"> or </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Implies">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> =&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> =&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Equiv">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping = "yes"> &lt;=&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;=&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -349,19 +370,21 @@ ARBRE VIDE
 <!-- Predicats Quantifies -->
 
 <xsl:template match="Exists">
-  <xsl:text> # </xsl:text>
+  <FONT COLOR="#3333FF"> # </FONT>
   <xsl:apply-templates select="idList"/>
-  <xsl:text>.(</xsl:text>
+  <FONT COLOR="#3333FF"> . </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="ForAll">
-  <xsl:text> ! </xsl:text>
+  <FONT COLOR="#3333FF"> ! </FONT>
   <xsl:apply-templates select="idList"/>
-  <xsl:text> . ( </xsl:text>
+  <FONT COLOR="#3333FF"> . </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 4.3 -->
@@ -369,13 +392,13 @@ ARBRE VIDE
 
 <xsl:template match="Equal">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> = </xsl:text>
+  <FONT COLOR="#3333FF"> = </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="NotEqual">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> /= </xsl:text>
+  <FONT COLOR="#3333FF"> /= </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -384,13 +407,13 @@ ARBRE VIDE
 
 <xsl:template match="In">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> : </xsl:text>
+  <FONT COLOR="#3333FF"> : </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="NotIn">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> /: </xsl:text>
+  <FONT COLOR="#3333FF"> /: </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -399,25 +422,25 @@ ARBRE VIDE
 
 <xsl:template match="SubSet">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> &lt;: </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;: </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="StrictSubSet">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> &lt;&lt;: </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;&lt;: </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="NotsubSet">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> /&lt;: </xsl:text>
+  <FONT COLOR="#3333FF"> /&lt;: </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="NotStrictSubSet">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> /&lt;&lt;: </xsl:text>
+  <FONT COLOR="#3333FF"> /&lt;&lt;: </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -426,25 +449,25 @@ ARBRE VIDE
 
 <xsl:template match="LessEqual">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &lt;= </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;= </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Less">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &lt; </xsl:text>
+  <FONT COLOR="#3333FF"> &lt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="GreaterEqual">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &gt;= </xsl:text>
+  <FONT COLOR="#3333FF"> &gt;= </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Greater">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &gt; </xsl:text>
+  <FONT COLOR="#3333FF"> &gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -455,111 +478,128 @@ ARBRE VIDE
 </xsl:template>
 
 <xsl:template match="ExprParen">
-  <xsl:text>(</xsl:text>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="*"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- Expressions arithmetiques -->
 
 <xsl:template match="MAXINT">
-  <xsl:text> MAXINT </xsl:text>
+  <FONT COLOR="#3333FF"> MAXINT </FONT>
 </xsl:template>
 
 <xsl:template match="MININT">
-  <xsl:text> MININT </xsl:text>
+  <FONT COLOR="#3333FF"> MININT </FONT>
 </xsl:template>
 
 <xsl:template match="Minus">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> - </xsl:text>
+  <FONT COLOR="#3333FF"> - </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="UMinus">
-  <xsl:text>-</xsl:text>
+  <FONT COLOR="#3333FF"> - </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="Plus">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> + </xsl:text>
+  <FONT COLOR="#3333FF"> + </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Mul">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> * </xsl:text>
+  <FONT COLOR="#3333FF"> * </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Div">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> / </xsl:text>
+  <FONT COLOR="#3333FF"> / </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Modulo">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> mod </xsl:text>
+  <FONT COLOR="#3333FF"> mod </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Puissance">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ** </xsl:text>
+  <FONT COLOR="#3333FF"> ** </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Succ">
-  <xsl:apply-templates select="Expr"/> + 1
+  <xsl:apply-templates select="Expr"/>
+  <FONT COLOR="#3333FF"> + </FONT>
+  <xsl:text> 1 </xsl:text>
 </xsl:template>
 
 <!-- 5.4 -->
 
 <xsl:template match="Min">
-  <xsl:text> min(</xsl:text>
+  <FONT COLOR="#3333FF"> min </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Max">
-  <xsl:text> max(</xsl:text>
+  <FONT COLOR="#3333FF"> max </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Card">
-  <xsl:text> card(</xsl:text>
+  <FONT COLOR="#3333FF"> card </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-<xsl:text>)</xsl:text>
+<xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="PI">
-  <xsl:text> PI(</xsl:text>
+  <FONT COLOR="#3333FF"> PI </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>).(</xsl:text>
+  <xsl:text> ) </xsl:text>
+  <FONT COLOR="#3333FF"> . </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> | </xsl:text>
+  <FONT COLOR="#3333FF"> | </FONT>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="SIGMA">
-  <xsl:text> SIGMA </xsl:text>
+  <FONT COLOR="#3333FF"> SIGMA </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>.(</xsl:text>
+  <xsl:text> ) </xsl:text>
+  <FONT COLOR="#3333FF"> . </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> | </xsl:text>
+  <FONT COLOR="#3333FF"> | </FONT>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="LAMBDA">
-<xsl:text> Somme </xsl:text>
+  <FONT COLOR="#3333FF"> LAMBDA </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text> ) </xsl:text>
+  <FONT COLOR="#3333FF"> . </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <FONT COLOR="#3333FF"> | </FONT>
   <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 5.5 -->
@@ -572,7 +612,7 @@ ARBRE VIDE
         <xsl:apply-templates select="."/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:text> |-> </xsl:text>
+        <FONT COLOR="#3333FF"> |-&gt; </FONT>
         <xsl:apply-templates select="."/>
       </xsl:otherwise>
     </xsl:choose>
@@ -587,66 +627,72 @@ ARBRE VIDE
 </xsl:template>
 
 <xsl:template match="NAT">
-  <xsl:text>NAT </xsl:text>
+  <FONT COLOR="#993399"> NAT </FONT>
 </xsl:template>
 
 <xsl:template match="INT">
-  <xsl:text>INT </xsl:text>
+  <FONT COLOR="#993399"> INT </FONT>
 </xsl:template>
 
 <xsl:template match="BOOL">
-  <xsl:text>BOOL </xsl:text>
+  <FONT COLOR="#993399"> BOOL </FONT>
 </xsl:template>
 
 <xsl:template match="INTEGER">
-  <xsl:text>INTEGER </xsl:text>
+  <FONT COLOR="#993399"> INTEGER </FONT>
 </xsl:template>
 
 <xsl:template match="NATURAL">
-  <xsl:text>NATURAL </xsl:text>
+  <FONT COLOR="#993399"> NATURAL </FONT>
 </xsl:template>
 
 <xsl:template match="NAT1">
-  <xsl:text>NAT1 </xsl:text>
+  <FONT COLOR="#993399"> NAT1 </FONT>
 </xsl:template>
 
 <xsl:template match="NATURAL1">
-  <xsl:text>NATURAL1 </xsl:text>
+  <FONT COLOR="#993399"> NATURAL1 </FONT>
 </xsl:template>
 
 <xsl:template match="SetEmpty">
-  <xsl:text> {} </xsl:text>
+  <FONT COLOR="#993399"> {} </FONT>
 </xsl:template>
 
 <xsl:template match="STRING">
-  <xsl:text> "</xsl:text>
-  <xsl:value-of select="."/>
-  <xsl:text>"</xsl:text>
+  <FONT COLOR="#00FFCE"> " </FONT>
+  <FONT COLOR="#00FFCE"> <xsl:value-of select="."/> </FONT>
+  <FONT COLOR="#00FFCE"> " </FONT>
 </xsl:template>
 
 <!-- 5.7 -->
 <!-- Expressions ensemblistes -->
 
 <xsl:template match="Pow">
-  <xsl:text> POW(</xsl:text>
+  <FONT COLOR="#3333FF"> POW </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="PowOne">
-  <xsl:text> PowOne </xsl:text>
+  <FONT COLOR="#3333FF"> POWONE </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Fin">
-  <xsl:text> FIN(</xsl:text>
+  <FONT COLOR="#3333FF"> FIN </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="FinOne">
-  <xsl:text> FinOne </xsl:text>
+  <FONT COLOR="#3333FF"> FINONE </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 5.8 -->
@@ -654,100 +700,102 @@ ARBRE VIDE
 
 <xsl:template match="InterSets">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> /\ </xsl:text>
+  <FONT COLOR="#3333FF"> /\ </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="UnionSets">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> \/ </xsl:text>
+  <FONT COLOR="#3333FF"> \/ </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <!-- Intersection et union Quantifiee -->
 
 <xsl:template match="InterQ">
-  <xsl:text>(</xsl:text>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> | </xsl:text>
+  <FONT COLOR="#3333FF"> | </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> ) = inter{</xsl:text>
+  <xsl:text> ) </xsl:text>
+  <FONT COLOR="#3333FF"> = inter { </FONT>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>}</xsl:text>
+  <FONT COLOR="#3333FF"> } </FONT>
 </xsl:template>
 
 <xsl:template match="UnionQ">
-  <xsl:text>(</xsl:text>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> | </xsl:text>
+  <FONT COLOR="#3333FF"> | </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> ) = union{</xsl:text>
+  <xsl:text> ) </xsl:text>
+  <FONT COLOR="#3333FF"> = union { </FONT>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>}</xsl:text>
+  <FONT COLOR="#3333FF"> } </FONT>
 </xsl:template>
 
 <!-- intersection et union generalisee -->
 
 <xsl:template match="UnionG">
-  <xsl:text> union{</xsl:text>
+  <FONT COLOR="#3333FF"> union { </FONT>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>}</xsl:text>
+  <FONT COLOR="#3333FF"> } </FONT>
 </xsl:template>
 
 <xsl:template match="InterG">
-  <xsl:text> inter{</xsl:text>
+  <FONT COLOR="#3333FF"> inter { </FONT>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>}</xsl:text>
+  <FONT COLOR="#3333FF"> } </FONT>
 </xsl:template>
 
 <!-- 5.9 -->
 <!-- Expressions de records -->
 
 <xsl:template match="Records">
-    <xsl:text> rec(</xsl:text>
+  <FONT COLOR="#3333FF"> rec </FONT>
+    <xsl:text> ( </xsl:text>
     <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
-    <xsl:text>)</xsl:text>
+    <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="RecordAccess">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>'</xsl:text>
+  <FONT COLOR="#3333FF"> ' </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="RecWithFields">
-  <xsl:text>
-struct(
-  </xsl:text>
+  <FONT COLOR="#3333FF"> struct </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="RecordItem">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> : </xsl:text>
+  <FONT COLOR="#3333FF"> : </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Field">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> : </xsl:text>
+  <FONT COLOR="#3333FF"> : </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="SetEqualRecord">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> := </xsl:text>
+  <FONT COLOR="#3333FF"> := </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -756,7 +804,7 @@ struct(
 
 <xsl:template match="RelSet">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> &lt;-&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;-&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -764,46 +812,46 @@ struct(
 <!-- Expressions de relations -->
 
 <xsl:template match="Identity">
-  <xsl:text> id(</xsl:text>
+  <FONT COLOR="#3333FF"> id </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Tilde">
   <xsl:apply-templates select="Expr"/>
-  <xsl:text> ~ </xsl:text>
+  <FONT COLOR="#3333FF"> ~ </FONT>
 </xsl:template>
 
 <xsl:template match="PrjOne">
-  <xsl:text> prj1 </xsl:text>
+  <FONT COLOR="#3333FF"> prj1 </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="PrjTwo">
-  <xsl:text> prj2 </xsl:text>
+  <FONT COLOR="#3333FF"> prj2 </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="RelSeqComp">
-  <xsl:text>(</xsl:text>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>; </xsl:text>
+  <xsl:text> ; </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="ParallelComp">
-  <xsl:text> ParallelComp </xsl:text>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ||
-  </xsl:text>
+  <FONT COLOR="#3333FF"> || </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="RelProd">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> &gt;&lt; </xsl:text>
+  <FONT COLOR="#3333FF"> &gt;&lt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -811,23 +859,23 @@ struct(
 <!-- Expressions de relations -->
 
 <xsl:template match="RelIter">
-  <xsl:text> RelIter </xsl:text>
+  <FONT COLOR="#3333FF"> RelIter </FONT>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>,</xsl:text>
+  <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <!-- fermeture -->
 
 <xsl:template match="Closure">
-  <xsl:text> Closure </xsl:text>
+  <FONT COLOR="#3333FF"> Closure </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <!-- fermeture reflexive transitive -->
 
 <xsl:template match="ClosureOne">
-  <xsl:text> closure1 </xsl:text>
+  <FONT COLOR="#3333FF"> closure1 </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
@@ -835,15 +883,17 @@ struct(
 <!-- Expressions de relations -->
 
 <xsl:template match="Dom"> <!-- Domaine -->
-  <xsl:text> dom(</xsl:text>
+  <FONT COLOR="#3333FF"> dom </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Ran"> <!-- Image -->
-  <xsl:text> ran(</xsl:text>
+  <FONT COLOR="#3333FF"> ran </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 5.14 -->
@@ -851,25 +901,25 @@ struct(
 
 <xsl:template match="DomSubstract">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> &lt;&lt;| </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;&lt;| </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="RanSubstract">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> |&gt;&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> |&gt;&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="DomRestrict">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> &lt;| </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;| </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="RanRestrict">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> |&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> |&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -878,82 +928,84 @@ struct(
 
 <xsl:template match="PartialFunc">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> +-&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> +-&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="TotalFunc">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> --&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> --&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="PartialInj">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &gt;+&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> &gt;+&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="TotalInj">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &gt;-&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> &gt;-&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="PartialSurj">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> +-&gt;&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> +-&gt;&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="TotalSurj">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> --&gt;&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> --&gt;&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="PartialBij">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &gt;+-&gt;&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> &gt;+-&gt;&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="TotalBij">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &gt;-&gt;&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> &gt;-&gt;&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
-
 
 <!-- 5.16 -->
 <!-- Expressions de fonctions -->
 
 <xsl:template match="Lambda">
-  <xsl:text> % </xsl:text>
+  <FONT COLOR="#3333FF"> % </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>.(</xsl:text>
+  <xsl:text> ) </xsl:text>
+  <FONT COLOR="#3333FF"> . </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> | </xsl:text>
+  <FONT COLOR="#3333FF"> | </FONT>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="ExprFunCall">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:if test="child::ExprList and string(child::ExprList)">
-    <xsl:text>(</xsl:text>
+  <xsl:if test="child::ExprList and count(child::*)!=0">
+    <xsl:text> ( </xsl:text>
     <xsl:apply-templates select="child::*[position()=2]"/>
-    <xsl:text>)</xsl:text>
+    <xsl:text> ) </xsl:text>
   </xsl:if>
 </xsl:template>
 
 <xsl:template match="RelFnc">
-  <xsl:text> RelFnc </xsl:text>
+  <FONT COLOR="#3333FF"> RelFnc </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="FncRel">
-  <xsl:text> FncRel </xsl:text>
+  <FONT COLOR="#3333FF"> FncRel </FONT> 
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
@@ -961,71 +1013,83 @@ struct(
 <!-- Ensembles de sequences -->
 
 <xsl:template match="Seq">
-  <xsl:text> seq(</xsl:text>
+  <FONT COLOR="#3333FF"> seq </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="SeqOne">
-  <xsl:text> seq1(</xsl:text>
+  <FONT COLOR="#3333FF"> seq1 </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="ISeq">
-  <xsl:text> iseq(</xsl:text>
+  <FONT COLOR="#3333FF"> iseq </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="ISeqOne">
-  <xsl:text> iseq1(</xsl:text>
+  <FONT COLOR="#3333FF"> iseq1 </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Perm">
-  <xsl:text> perm </xsl:text>
+  <FONT COLOR="#3333FF"> perm </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 5.18 -->
 <!-- Expressions de sequences -->
 
 <xsl:template match="Size">
-  <xsl:text> size(</xsl:text>
+  <FONT COLOR="#3333FF"> size </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="First">
-  <xsl:text> first(</xsl:text>
+  <FONT COLOR="#3333FF"> first </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Last">
-  <xsl:text> last(</xsl:text>
+  <FONT COLOR="#3333FF"> last </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Tail">
-  <xsl:text> tail(</xsl:text>
+  <FONT COLOR="#3333FF"> tail </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Front">
-  <xsl:text> front(</xsl:text>
+  <FONT COLOR="#3333FF"> front </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Rev">
-  <xsl:text> rev(</xsl:text>
+  <FONT COLOR="#3333FF"> rev </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
-  <xsl:text>) </xsl:text>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 5.19 -->
@@ -1033,37 +1097,39 @@ struct(
 
 <xsl:template match="AppendSeq">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> &lt;- </xsl:text>
+  <FONT COLOR="#3333FF"> &lt;- </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="ConcatSeq">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ^ </xsl:text>
+  <FONT COLOR="#3333FF"> ^ </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="PrependSeq">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> -&gt; </xsl:text>
+  <FONT COLOR="#3333FF"> -&gt; </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="PrefixSeq">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> /|\ </xsl:text>
+  <FONT COLOR="#3333FF"> /|\ </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="SuffixSeq">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> \|/ </xsl:text>
+  <FONT COLOR="#3333FF"> \|/ </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Conc">
-  <xsl:text> conc </xsl:text>
+  <FONT COLOR="#3333FF"> conc </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="Expr"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 5.20 -->
@@ -1081,39 +1147,41 @@ struct(
 <!-- Expressions d'arbres -->
 
 <xsl:template match="Const">
-  <xsl:text> const </xsl:text>
+  <FONT COLOR="#3333FF"> const </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Top">
-  <xsl:text> top </xsl:text>
+  <FONT COLOR="#3333FF"> top </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="Sons">
-  <xsl:text> sons </xsl:text>
+  <FONT COLOR="#3333FF"> sons </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="Prefix">
-  <xsl:text> prefix </xsl:text>
+  <FONT COLOR="#3333FF"> prefix </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="Postfix">
-  <xsl:text> postfix </xsl:text>
+  <FONT COLOR="#3333FF"> postfix </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="SizeT">
-  <xsl:text> sizet </xsl:text>
+  <FONT COLOR="#3333FF"> sizet </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="Mirror">
-  <xsl:text> mirror </xsl:text>
+  <FONT COLOR="#3333FF"> mirror </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
@@ -1121,82 +1189,94 @@ struct(
 <!-- Expressions de noeuds d'arbres -->
 
 <xsl:template match="Rank">
-  <xsl:text> rank </xsl:text>
+  <FONT COLOR="#3333FF"> rank </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Father">
-  <xsl:text> father </xsl:text>
+  <FONT COLOR="#3333FF"> father </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Son">
-  <xsl:text> son </xsl:text>
+ <FONT COLOR="#3333FF"> son </FONT> 
+  <xsl:text> ) </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Subtree">
-  <xsl:text> subtree </xsl:text>
+  <FONT COLOR="#3333FF"> subtree </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Arity">
-  <xsl:text> arity </xsl:text>
+  <FONT COLOR="#3333FF"> arity </FONT> 
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <!-- 5.23 -->
 <!-- Expressions d'arbre binaires -->
 
 <xsl:template match="Bin">
-  <xsl:text> bin </xsl:text>
+  <FONT COLOR="#3333FF"> bin </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text> ) </xsl:text>
 </xsl:template>
 
 <xsl:template match="Left">
-  <xsl:text> left </xsl:text>
+  <FONT COLOR="#3333FF"> left </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="Right">
-  <xsl:text> right </xsl:text>
+  <FONT COLOR="#3333FF"> right </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="Infix">
-  <xsl:text> infix </xsl:text>
+  <FONT COLOR="#3333FF"> infix </FONT>
   <xsl:apply-templates select="Expr"/>
 </xsl:template>
 
 <xsl:template match="ExprSequence">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>,</xsl:text>
+  <xsl:text> , </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="NatSetRange">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>..</xsl:text>
+  <FONT COLOR="#3333FF"> .. </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="OverRideFwd">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>&lt;+</xsl:text>
+  <FONT COLOR="#3333FF"> &lt;+ </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1213,7 +1293,7 @@ struct(
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -1230,26 +1310,34 @@ struct(
 </xsl:template>
 
 <xsl:template match="Operation">
+  <TABLE BORDER="2" WIDTH="90%" BGCOLOR="#FFFFCC">
+  <TR>
+  <TD>
   <xsl:apply-templates select="child::*[position()=1]"/>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:if test="position()!=last()">
-    <xsl:text>;
-    </xsl:text>
+    <xsl:text> ; </xsl:text>
   </xsl:if>
+  </BLOCKQUOTE>
+  </TD>
+  </TR>
+  </TABLE>
+  <BR/>
 </xsl:template>
 
 <xsl:template match="OperHead">
-  <xsl:if test="child::OperOut and string(child::OperOut)">
+  <xsl:if test="child::OperOut and count(child::OperOut)!=0">
     <xsl:apply-templates select="OperOut"/>
-    <xsl:text disable-output-escaping = "yes"> &lt;-- </xsl:text>
+    <FONT COLOR="#3333FF"> &lt;-- </FONT>    
   </xsl:if>
   <xsl:apply-templates select="OperName" />
-  <xsl:if test="child::OperIn and string(child::OperIn)">
-    <xsl:text>(</xsl:text>
+  <xsl:if test="child::OperIn and count(child::OperIn)!=0">
+    <xsl:text> ( </xsl:text>
     <xsl:apply-templates select="OperIn"/>
-    <xsl:text>)</xsl:text>
+    <xsl:text> ) </xsl:text>
   </xsl:if>
-    <xsl:text> = </xsl:text>
+    <FONT COLOR="#3333FF"> = </FONT>
 </xsl:template>
 
 <xsl:template match="OperName">
@@ -1272,7 +1360,7 @@ struct(
   <xsl:for-each select="*">
     <xsl:value-of select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -1282,95 +1370,84 @@ struct(
 <!-- 6.1 -->
 
 <xsl:template match="SubstBlock">
-  <xsl:text>
-    BEGIN
-  </xsl:text>
+  <FONT COLOR="#CC6600"> BEGIN </FONT><BR/>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="*"/>
-  <xsl:text>
-    END /*BLOCK*/
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#CC6600"> END </FONT>
 </xsl:template>
 
 <!-- 6.2 -->
 
-<xsl:template match="SubstSkip">
-  <xsl:text> skip </xsl:text>
+<xsl:template match="Skip">
+  <FONT COLOR="#33CC66"> skip </FONT>
 </xsl:template>
 
 <!-- 6.3 -->
 
-<!-- SC: Manque SetEqualRecords -->
-
 <xsl:template match="SetEqualIds">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> := </xsl:text>
+  <FONT COLOR="#3333FF"> := </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="SetEqualFun">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> := </xsl:text>
+  <FONT COLOR="#3333FF"> := </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <!-- 6.4 -->
 <!-- Precondition substitution -->
 
-<xsl:template match="SubstPre">
+<xsl:template match="Precondition">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="PRE">
-  <xsl:text>
-    PRE
-  </xsl:text>
+  <FONT COLOR="#33CC66"> PRE </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="Predicate"/>
+  </BLOCKQUOTE>
 </xsl:template>
 
 <xsl:template match="THEN">
-  <xsl:text>
-    THEN
-  </xsl:text>
+  <FONT COLOR="#33CC66"> THEN </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="*"/>
-  <xsl:text>
-    END /*PRE*/
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> END </FONT>
 </xsl:template>
 
 <!-- 6.5 -->
 <!-- ASSERT Substitution -->
 
-<xsl:template match="SubstAssert">
-  <xsl:text> ASSERT </xsl:text>
+<xsl:template match="Assertion">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> THEN </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> END /* ASSERT */ </xsl:text>
 </xsl:template>
 
 <!-- 6.6 -->
 <!-- CHOICE Substitution -->
 
-<xsl:template match="SubstChoice">
-  <xsl:text>
-    CHOICE
-  </xsl:text>
+<xsl:template match="CHOICE">
+  <FONT COLOR="#33CC66"> CHOICE </FONT>
   <xsl:for-each select="*">
+    <BLOCKQUOTE>
     <xsl:apply-templates select="."/>
+    </BLOCKQUOTE>
     <xsl:if test="position()!=last()">
-      <xsl:text> OR </xsl:text>
+      <FONT COLOR="#33CC66"> OR </FONT>
     </xsl:if>
   </xsl:for-each>
-  <xsl:text>
-    END /* CHOICE */
-  </xsl:text>
+  <FONT COLOR="#33CC66"> END </FONT>
 </xsl:template>
 
 <!-- 6.7 -->
 <!-- IF Substitution -->
 
-<xsl:template match="SubstIf">
+<xsl:template match="IF">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::IfThen and position()=1">
@@ -1380,109 +1457,95 @@ struct(
         <xsl:call-template name="IfThen2"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:text>
-    ELSE
-        </xsl:text>
+        <FONT COLOR="#33CC66"> ELSE </FONT>
+        <BLOCKQUOTE>
         <xsl:apply-templates select="."/>
+        </BLOCKQUOTE>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:for-each>
-  <xsl:text>
-END /* IF */
-  </xsl:text>
+  <FONT COLOR="#33CC66"> END </FONT>
 </xsl:template>
 
 <xsl:template name="IfThen1">
-    <xsl:text>
-    IF
-    </xsl:text>
+    <FONT COLOR="#33CC66"> IF </FONT>
+    <BLOCKQUOTE>
     <xsl:apply-templates select="child::*[position()=1]"/>
-    <xsl:text>
-    THEN
-    </xsl:text>
+    </BLOCKQUOTE>
+    <FONT COLOR="#33CC66"> THEN </FONT>
+    <BLOCKQUOTE>
     <xsl:apply-templates select="child::*[position()=2]"/>
+    </BLOCKQUOTE>
 </xsl:template>
 
 <xsl:template name="IfThen2">
-    <xsl:text>
-    ELSIF
-    </xsl:text>
+    <FONT COLOR="#33CC66"> ELSIF </FONT>
+    <BLOCKQUOTE>
     <xsl:apply-templates select="child::*[position()=1]"/>
-    <xsl:text>
-    THEN
-    </xsl:text>
+    </BLOCKQUOTE>
+    <BR/><FONT COLOR="#33CC66"> THEN </FONT>
+    <BLOCKQUOTE>
     <xsl:apply-templates select="child::*[position()=2]"/>
+    </BLOCKQUOTE>
 </xsl:template>
+
 
 <!-- 6.8 -->
 <!-- SELECT Substitution -->
 
-<xsl:template match="SubstSelect">
+<xsl:template match="SELECT">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::WhenPart and position()=1">
-        <xsl:text>
-    SELECT
-        </xsl:text>
+        <FONT COLOR="#33CC66"> SELECT </FONT>
         <xsl:apply-templates select="."/>
       </xsl:when>
       <xsl:when test="self::WhenPart">
-        <xsl:text>
-    WHEN
-        </xsl:text>
+        <BR/><FONT COLOR="#33CC66"> WHEN </FONT>
         <xsl:apply-templates select="."/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:text>
-    ELSE
-        </xsl:text>
+        <FONT COLOR="#33CC66"> ELSE </FONT><BR/>
         <xsl:apply-templates select="."/>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:for-each>
-     <xsl:text>
-    END /* SELECT */
-        </xsl:text>
+  <FONT COLOR="#33CC66"> END </FONT><BR/>
 </xsl:template>
 
 <xsl:template match="WhenPart">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>
-    THEN
-  </xsl:text>
+  <FONT COLOR="#33CC66"> THEN </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <!-- 6.9 -->
 <!-- CASE Substitution -->
 
-<xsl:template match="SubstCase">
-  <xsl:text>
-    CASE
-  </xsl:text>
+<xsl:template match="CASE">
+  <FONT COLOR="#33CC66"> CASE </FONT>
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="position()=1">
+        <BLOCKQUOTE>
         <xsl:apply-templates select="."/>
+        </BLOCKQUOTE>
       </xsl:when>
       <xsl:when test="position()=2">
-        <xsl:text>
-    OF
-        </xsl:text>
+        <FONT COLOR="#33CC66"> OF </FONT>
+        <BLOCKQUOTE>
         <xsl:apply-templates select="."/>
+        </BLOCKQUOTE>
       </xsl:when>
       <xsl:when test="position()=3">
-        <xsl:text>
-    ELSE
-        </xsl:text>
+        <FONT COLOR="#33CC66"> ELSE </FONT>
+        <BLOCKQUOTE>
         <xsl:apply-templates select="."/>
+        </BLOCKQUOTE>
       </xsl:when>
     </xsl:choose>
   </xsl:for-each>
-  <xsl:text>
-    END /* CASE */
-    END
-  </xsl:text>
+  <FONT COLOR="#33CC66"> END <BR/> END </FONT>
 </xsl:template>
 
 <xsl:template match="OrPartList">
@@ -1500,102 +1563,113 @@ END /* IF */
 </xsl:template>
 
 <xsl:template name="OrPart1">
-  <xsl:text> EITHER </xsl:text>
+  <FONT COLOR="#33CC66"> EITHER </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> THEN </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> THEN </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  </BLOCKQUOTE>
 </xsl:template>
 
 <xsl:template name="OrPart2">
-  <xsl:text> OR </xsl:text>
+  <FONT COLOR="#33CC66"> OR </FONT>
+  <BLOCKQUOTE>
   <xsl:call-template name="ExprOrPart"/>
-  <xsl:text> THEN </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> THEN </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=last()]"/>
+  </BLOCKQUOTE>
 </xsl:template>
 
 <xsl:template name="ExprOrPart">
   <xsl:for-each select="Expr">
     <xsl:apply-templates/>
     <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
 
-
 <!-- 6.10 -->
 <!-- ANY Substitution -->
 
-<xsl:template match="SubstAny">
-  <xsl:text>
-    ANY </xsl:text>
+<xsl:template match="ANY">
+  <FONT COLOR="#33CC66"> ANY </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>
-    WHERE
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> WHERE </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>
-    THEN
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> THEN </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>
-    END /* ANY */
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> END </FONT>
 </xsl:template>
 
 <!-- 6.11 -->
 <!-- LET Substitution -->
 
-<xsl:template match="SubstLet">
-  <xsl:text>
-    LET
-  </xsl:text>
+<xsl:template match="LET">
+  <FONT COLOR="#33CC66"> LET </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>
-    BE
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> BE </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>
-    IN
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> IN </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>
-    END /* LET */
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> END </FONT>
 </xsl:template>
 
 <!-- 6.12 -->
 
-<xsl:template match="SubstSetIn">
+<xsl:template match="SetIn">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> :: </xsl:text>
+  <FONT COLOR="#3333FF"> :: </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <!-- 6.13 -->
 
-<xsl:template match="SubstBecomeSuch">
+<xsl:template match="BecomeSuch">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> :(</xsl:text>
+  <FONT COLOR="#3333FF"> : </FONT>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>)</xsl:text>
+  <xsl:text> ) </xsl:text>
+</xsl:template>
+
+<xsl:template match="ASSERT">
+  <FONT COLOR="#33CC66"> ASSERT </FONT>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <FONT COLOR="#33CC66"> THEN </FONT>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+  <FONT COLOR="#33CC66"> END </FONT><BR/>
 </xsl:template>
 
 <!-- 6.14 -->
 <!-- VAR Substitution -->
 
-<xsl:template match="SubstVar">
-  <xsl:text>
-    VAR
-  </xsl:text>
+<xsl:template match="VAR">
+  <FONT COLOR="#33CC66"> VAR </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>
-    IN
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> IN </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>
-    END /* VAR */
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> END </FONT>
 </xsl:template>
 
 <!-- 6.15 -->
@@ -1604,7 +1678,7 @@ END /* IF */
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>; </xsl:text>
+      <xsl:text> ; </xsl:text><BR/>
     </xsl:if>
     </xsl:for-each>
 </xsl:template>
@@ -1612,20 +1686,20 @@ END /* IF */
 
 <!-- 6.16 -->
 
-<xsl:template match="SubstOperCall">
+<xsl:template match="OperCall">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::idList and string(self::idList)">
         <xsl:apply-templates select="."/>
-	<xsl:text disable-output-escaping="yes"> &lt;-- </xsl:text>
+        <FONT COLOR="#3333FF"> &lt;-- </FONT>
       </xsl:when>
       <xsl:when test="self::Expr">
         <xsl:apply-templates select="."/>
       </xsl:when>
       <xsl:when test="self::ExprList and count(child::*)!=0">
-        <xsl:text>(</xsl:text>
+        <xsl:text> ( </xsl:text>
         <xsl:apply-templates select="."/>
-        <xsl:text>)</xsl:text>
+        <xsl:text> ) </xsl:text>
       </xsl:when>
       <xsl:otherwise>
         <xsl:apply-templates select="."/>
@@ -1635,26 +1709,24 @@ END /* IF */
 </xsl:template>
   
 <!-- 6.17 -->
-<xsl:template match="SubstWhile">
-  <xsl:text>
-      WHILE
-  </xsl:text>
+<xsl:template match="WHILE">
+  <FONT COLOR="#33CC66"> WHILE </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>
-      DO
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> DO </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>
-      INVARIANT
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> INVARIANT </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=3]"/>
-  <xsl:text>
-      VARIANT
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> VARIANT </FONT>
+  <BLOCKQUOTE>
   <xsl:apply-templates select="child::*[position()=4]"/>
-  <xsl:text>
-      END /* WHILE */
-  </xsl:text>
+  </BLOCKQUOTE>
+  <FONT COLOR="#33CC66"> END </FONT>
 </xsl:template>
 
 <xsl:template match="WhileTest">
@@ -1672,12 +1744,12 @@ END /* IF */
 <xsl:template match="WhileBody">
   <xsl:apply-templates select="*"/>
 </xsl:template>
-  
+
 <!-- 6.18 -->
-<xsl:template match="SubstParallel">
+
+<xsl:template match="Parallel">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ||
-      </xsl:text>
+  <BR/><FONT COLOR="#3333FF"> || </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
   
@@ -1685,20 +1757,20 @@ END /* IF */
 <xsl:template match="SubstInstanciation">
   <xsl:text> [ </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> := </xsl:text>
+  <FONT COLOR="#3333FF"> := </FONT>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text> ]( </xsl:text>
   <xsl:apply-templates select="child::*[position()=3]"/>
   <xsl:text> ) </xsl:text>
 </xsl:template>
-  
+
 
 <!-- Afficher l'identifiant -->
 <xsl:template match="id">
   <xsl:for-each select="self::id">
     <xsl:value-of select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>, </xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -1724,14 +1796,14 @@ END /* IF */
 </xsl:template>
   
 <xsl:template match="SeqEnum">
-  <xsl:text>[</xsl:text>
+  <xsl:text> [ </xsl:text>
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
-  <xsl:text>]</xsl:text>
+  <xsl:text> ] </xsl:text>
 </xsl:template>
   
 <xsl:template match="SeqEmpty">
@@ -1752,22 +1824,22 @@ END /* IF */
 </xsl:template>
   
 <xsl:template match="SetCompr">
-  <xsl:text>{</xsl:text>
+  <xsl:text> { </xsl:text>
   <xsl:for-each select="*">
     <xsl:apply-templates/>
     <xsl:if test="position() != last()">
-      <xsl:text>, </xsl:text>
+      <xsl:text> , </xsl:text>
     </xsl:if>
   </xsl:for-each>
-  <xsl:text>}</xsl:text>
+  <xsl:text> } </xsl:text>
 </xsl:template>
   
 <xsl:template match="SetComprPred">
-  <xsl:text> {</xsl:text>
+  <xsl:text> { </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> | </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>} </xsl:text>
+  <xsl:text> } </xsl:text>
 </xsl:template>
   
 <xsl:template match="INTER">
@@ -1777,17 +1849,18 @@ END /* IF */
 </xsl:template>
   
 <xsl:template match="BoolEvaluation">
- <xsl:text> bool(</xsl:text>
+ <FONT COLOR="#3333FF"> bool </FONT>
+ <xsl:text> ( </xsl:text>
  <xsl:apply-templates select="*"/>
- <xsl:text>) </xsl:text>
+ <xsl:text> ) </xsl:text>
 </xsl:template>
   
 <xsl:template match="TRUE">
-  <xsl:text>TRUE</xsl:text>
+  <FONT COLOR="#3333FF"> TRUE </FONT>
 </xsl:template>
   
 <xsl:template match="FALSE">
-  <xsl:text>FALSE</xsl:text>
+  <FONT COLOR="#3333FF"> FALSE </FONT>
 </xsl:template>
   
 <xsl:template match="Number">
@@ -1798,166 +1871,169 @@ END /* IF */
   <xsl:value-of select="."/>
 </xsl:template>
   
-    
 <!-- Entite clause -->
-
-<xsl:template name="clauses">
-  <xsl:for-each select="*">
-    <xsl:choose>
-      <xsl:when test="self::SEES">
-        <xsl:text>
-SEES
-      </xsl:text>
-        <xsl:apply-templates select="//SEES"/>
-      </xsl:when>
-      <xsl:when test="self::DEFINITIONS">
-        <xsl:text>
-DEFINITIONS
-      </xsl:text>
-        <xsl:apply-templates select="//DEFINITIONS"/>
-      </xsl:when>
-      <xsl:when test="self::CONSTRAINTS">
-        <xsl:text>
-CONSTRAINTS
-      </xsl:text>
-        <xsl:apply-templates select="//CONSTRAINTS"/>
-      </xsl:when>
-      <xsl:when test="self::AVARIABLES">
-        <xsl:text>
-VARIABLES
-      </xsl:text>
-	<xsl:apply-templates select="//AVARIABLES"/>
-      </xsl:when>
-      <xsl:when test="self::INVARIANT">	  
-        <xsl:text>
-INVARIANT
-      </xsl:text>
-        <xsl:apply-templates select="//INVARIANT"/>
-      </xsl:when>
-      <xsl:when test="self::SETS">	  
-        <xsl:text>
-SETS
-      </xsl:text>
-        <xsl:apply-templates select="//SETS"/>
-      </xsl:when>
-      <xsl:when test="self::INITIALISATION">
-        <xsl:text>
-INITIALISATION
-      </xsl:text>
-        <xsl:apply-templates select="//INITIALISATION"/>
-      </xsl:when>
-      <xsl:when test="self::CONSTANTS">	  
-        <xsl:text>
-CONSTANTS
-      </xsl:text>
-        <xsl:apply-templates select="//CONSTANTS"/>
-      </xsl:when>
-      <xsl:when test="self::CCONSTANTS">
-        <xsl:text>
-CONSTANTS
-      </xsl:text>
-        <xsl:apply-templates select="//CCONSTANTS"/>
-      </xsl:when>
-      <xsl:when test="self::ACONSTANTS">	  
-        <xsl:text>
-ABSTRACT_CONSTANTS
-      </xsl:text>
-        <xsl:apply-templates select="//ACONSTANTS"/>
-      </xsl:when>
-      <xsl:when test="self::HCONSTANTS">
-        <xsl:text>
-HIDDEN_CONSTANTS
-      </xsl:text>
-        <xsl:apply-templates select="//HCONSTANTS"/>
-      </xsl:when>
-      <xsl:when test="self::PROPERTIES">	  
-        <xsl:text>
-PROPERTIES
-      </xsl:text>
-        <xsl:apply-templates select="//PROPERTIES"/>
-      </xsl:when>
-      <xsl:when test="self::VARIABLES">
-        <xsl:text>
-VARIABLES
-      </xsl:text>
-        <xsl:apply-templates select="//VARIABLES"/>
-      </xsl:when>
-      <xsl:when test="self::CVARIABLES">
-        <xsl:text>
-CONCRETE_VARIABLES
-      </xsl:text>
-        <xsl:apply-templates select="//CVARIABLES"/>
-      </xsl:when>
-      <xsl:when test="self::HVARIABLES">
-        <xsl:text>
-HIDDEN VARIABLES
-      </xsl:text>
-        <xsl:apply-templates select="//HVARIABLES"/>
-      </xsl:when>
-      <xsl:when test="self::PROMOTES">
-        <xsl:text>
-PROMOTES
-      </xsl:text>
-        <xsl:apply-templates select="//PROMOTES"/>
-      </xsl:when>
-      <xsl:when test="self::EXTENDS">	  
-        <xsl:text>
-EXTENDS
-      </xsl:text>
-        <xsl:apply-templates select="//EXTENDS"/>
-      </xsl:when>
-      <xsl:when test="self::ASSERTIONS">	  
-        <xsl:text>
-ASSERTIONS
-      </xsl:text>
-        <xsl:apply-templates select="//ASSERTIONS"/>
-      </xsl:when>
-      <xsl:when test="self::OPERATIONS">
-        <xsl:text>
-OPERATIONS
-      </xsl:text>
-        <xsl:apply-templates select="//OPERATIONS"/>
-      </xsl:when>
-      <xsl:when test="self::USES">
-        <xsl:text>
-USES
-      </xsl:text>
-        <xsl:apply-templates select="//USES"/>
-      </xsl:when>
-      <xsl:when test="self::INCLUDES">
-        <xsl:text>
-INCLUDES
-      </xsl:text>
-        <xsl:apply-templates select="//INCLUDES"/>
-      </xsl:when>
-      <xsl:when test="self::REFINES">
-        <xsl:text>
-REFINES
-      </xsl:text>
-        <xsl:apply-templates select="//REFINES"/>
-      </xsl:when>
-      <xsl:when test="self::IMPORTS">	  
-        <xsl:text>
-IMPORTS
-      </xsl:text>
-        <xsl:apply-templates select="//IMPORTS"/>
-      </xsl:when>
-      <xsl:when test="self::VALUES">
-        <xsl:text>
-VALUES
-      </xsl:text>
-        <xsl:apply-templates select="//VALUES"/>
-      </xsl:when>
-      </xsl:choose>
-    </xsl:for-each>
-  </xsl:template>
-
+     <xsl:template name="clauses">
+       <xsl:for-each select="*">
+        <xsl:choose>
+        <xsl:when test="self::SEES">
+                  <BR/><B>SEES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//SEES"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        <xsl:when test="self::DEFINITIONS">
+                  <BR/><B>DEFINITIONS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//DEFINITIONS"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        <xsl:when test="self::CONSTRAINTS">
+                  <BR/><B>CONSTRAINTS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//CONSTRAINTS"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        <xsl:when test="self::AVARIABLES">
+                  <BR/><B>ABSTRACT_VARIABLES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//AVARIABLES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::INVARIANT">
+                  <BR/><B>INVARIANT</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//INVARIANT"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        <xsl:when test="self::SETS">
+                  <BR/><B>SETS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//SETS"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::INITIALISATION">
+                  <BR/><B>INITIALISATION</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//INITIALISATION"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        <xsl:when test="self::CONSTANTS">
+                  <BR/><B>CONSTANTS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//CONSTANTS"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::CCONSTANTS">
+                  <BR/><B>CONCRETE_CONSTANTS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//CCONSTANTS"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::ACONSTANTS">
+                  <BR/><B>ABSTRACT_CONSTANTS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//ACONSTANTS"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::HCONSTANTS">
+                  <BR/><B>HCONSTANTS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//HCONSTANTS"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::PROPERTIES">
+                  <BR/><B>PROPERTIES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//PROPERTIES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::VARIABLES">
+                  <BR/><B>VARIABLES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//VARIABLES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::CVARIABLES">
+                   <BR/><B>CONCRETE_VARIABLES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//CVARIABLES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::HVARIABLES">
+                  <BR/><B>HVARIABLES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//HVARIABLES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::PROMOTES">
+                  <BR/><B>PROMOTES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//PROMOTES"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        <xsl:when test="self::EXTENDS">
+                  <BR/><B>EXTENDS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//EXTENDS"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        <xsl:when test="self::ASSERTIONS">
+                  <BR/><B>ASSERTIONS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//ASSERTIONS"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::OPERATIONS">
+                  <BR/>
+                  <TABLE BORDER="2" WIDTH="75%" BGCOLOR="#99FFCC">
+                  <TR>
+                  <TD>
+                  <B>OPERATIONS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//OPERATIONS"/>
+                  </BLOCKQUOTE>
+                  </TD>
+                  </TR>
+                  </TABLE>
+         </xsl:when>
+        <xsl:when test="self::USES">
+                   <BR/><B>USES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//USES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::INCLUDES">
+                  <BR/><B>INCLUDES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//INCLUDES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::REFINES">
+                  <BR/><B>REFINES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//REFINES"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::IMPORTS">
+                  <BR/><B>IMPORTS</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//IMPORTS"/>
+                  </BLOCKQUOTE>
+         </xsl:when>
+        <xsl:when test="self::VALUES">
+                  <BR/><B>VALUES</B><BR/>
+                  <BLOCKQUOTE>
+                  <xsl:apply-templates select="//VALUES"/>
+                  </BLOCKQUOTE>
+        </xsl:when>
+        </xsl:choose>
+       </xsl:for-each>
+     </xsl:template>
 
 <!-- Proof Obligation -->
 
 <xsl:template match="ProofObligation">
   <xsl:apply-templates select="*"/>
 </xsl:template>
-
 
 </xsl:stylesheet>
