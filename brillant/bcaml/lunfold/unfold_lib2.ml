@@ -2,7 +2,9 @@
 
 
 
-let debugOpers=fun msg oper -> Error.debug (msg ^ (Id_acc.name_of (Clause_acc.get_operation_id oper))) 
+let debugOpers = 
+  fun msg oper -> 
+    Error.debug (msg ^ (Id_acc.name_of (Clause_acc.get_operation_id oper))) 
 
 
 let debugMachines msg machines=
@@ -473,7 +475,7 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	  let calledBody=Clause_acc.get_operation_body calledOperation in
 
 (* fold_left2 is tail-recursive, just a little optimization *)
-	let changeid_subst sub xi xj=Instanciation.idchange_subst xi xj sub in
+	let changeid_subst sub xi xj=Instanciation.id_subst_subst xi xj sub in
 	let replaced_outs=List.fold_left2 changeid_subst calledBody calledOuts vars 
 	in
 	let replaced_ins=
@@ -653,7 +655,7 @@ let renameDuplicateVariables variableClause machine refinement=
       let exprNewnames=List.map Blast_mk.mk_ExprId newnames in
       let renamings=List.map2 (Blast_mk.mk_PredAtom Bbop.Equal) exprRenamed exprNewnames in
       let predRenaming=Blast_mk.mk_Conjunction renamings in
-      let changeid_machine ast id1 id2=Instanciation.idchange_machine id1 id2 ast in
+      let changeid_machine ast id1 id2=Instanciation.id_subst_machine id1 id2 ast in
       let renamedMachine=List.fold_left2 changeid_machine refinement renamed newnames in
       let oldInvariant=
 	try 
