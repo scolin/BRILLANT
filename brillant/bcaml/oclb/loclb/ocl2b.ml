@@ -5,9 +5,9 @@
 
 
 (** {5 Règles de transformation d'UML/OCL vers B }
-@author
-@version
-@see
+@author 
+@version 
+@see 
 *)
 
 
@@ -1108,7 +1108,7 @@ and reject (u,v) =
 	end
     | _ -> failwith "reject()"
 
-(** conversion de l'expression de requête Collect
+(** conversion de l'expression de requête Collect 
 (résultat de l'application d'une expression à tous les éléments de la collection source)
 @return définition d'un ensemble en compréhension décrit à l'aide d'une union généralisée :
 @return une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B

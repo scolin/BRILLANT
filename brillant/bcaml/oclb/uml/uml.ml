@@ -3,16 +3,16 @@
 
 
 (** {5 Description du modèle UML }
-@author
-@version
-@see
+@author 
+@version 
+@see 
 *)
 
 
 
 
 
-(* DEFINITION DES TYPES *)
+(*** DEFINITION DES TYPES ***)
 
 (*** Types liés au modèle UML ***)
 
@@ -167,7 +167,7 @@ and upper = string
 
 
 
-(* DEFINITION DES FONCTIONS *)
+(*** DEFINITION DES FONCTIONS ***)
 
 (** fonction destinée à s'assurer qu'un identificateur a au moins 2 caractères
 @param a une chaîne de caractères
@@ -277,7 +277,7 @@ let rec find_attrib2 (a,b)=
 
 
 
-(* Fonctions qui ajoutent un objet *)
+(*** Fonctions qui ajoutent un objet ***)
 
 (** ajoute une classe à un modèle UML *)
 let set_class (Model(a,b,c),d) = Model(a,d::b,c)
@@ -322,7 +322,7 @@ let rec replace_assoc (a,b) =
 
 
 
-(* Fonctions qui créent un nouvel objet *)
+(*** Fonctions qui créent un nouvel objet ***)
 
 (** ajoute une 'classe vide' à un modèle UML
 @param a le nom de la nouvelle classe

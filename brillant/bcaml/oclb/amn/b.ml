@@ -3,9 +3,9 @@
 
 
 (** {5 Syntaxe abstraite B }
-@author
-@version
-@see
+@author 
+@version 
+@see 
 *)
 
 
