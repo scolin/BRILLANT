@@ -26,13 +26,16 @@ header:
 	@printf "\nB/PhoX: Translate then Prove B's proof obligations with PhoX\n" 
 	@printf "Copyright 2003-2004 General Public Licence\n" 
 
-default: header begin trans prove result 
+default: header begin copy trans prove result 
 
 clean:
 	@for mch in $(PRFDIR)/* ; do if [ -d $$mch ] ; then bphox -s clean0 MCHDIR=$$mch ; fi ; done
 
 clean0:
-	rm -rf $(XML) 
+	find . -name *.xml | xargs rm -f 
+	find . -name *.phx | xargs rm -f 
+	find . -name *.pho | xargs rm -f 
+	find . -name *.phi | xargs rm -f 
 
 purge: 
 	@for mch in $(PRFDIR)/* ; do if [ -d $$mch ] ; then rm -rf $$mch ; fi ; done
@@ -42,11 +45,16 @@ result:
 	@printf "Proof Obligations Number : %d\n" `grep generated $(LOG) | wc -l | xargs` | tee -a $(RES)
 	@printf "Succed Proof Obligations : %d\n" `grep succed $(LOG) | wc -l | xargs` | tee -a $(RES)
 	@printf "Failed Proof Obligations : %d\n" `grep failed $(LOG) | wc -l | xargs` | tee -a $(RES)
+	@printf "Looped Proof Obligations : %d\n" `grep looped $(LOG) | wc -l | xargs` | tee -a $(RES)
 	@printf "Proof Rate : %d%%\n\n" `expr $(shell grep succed $(LOG) | wc -l | xargs) \* 100 / $(shell grep generated $(LOG) | wc -l | xargs)`| tee -a $(RES)
 
 prove: 
 	@printf "\n\n******* Proving " | tee -a $(LOG)
-	@for mch in $(PRFDIR)/* ; do if [ -d $$mch ] ; then bphox -s prove0 MCHDIR=$$mch  ; fi ; done
+	@for mch in $(PRFDIR)/* ; do \
+		if [ -d $$mch ] ; \
+		then printf "\n\t$$mch " ; bphox -s prove0 MCHDIR=$$mch  ; \
+		fi ; \
+	done
 
 prove0:
 	@for file in $(PHO) ; do \
@@ -57,7 +65,11 @@ prove0:
 
 trans:
 	@printf "\n\n*** Translating " | tee -a $(LOG)
-	@for mch in $(PRFDIR)/* ; do if [ -d $$mch ] ; then bphox trans0 MCHDIR=$$mch; fi; done
+	@for mch in $(PRFDIR)/* ; do \
+		if [ -d $$mch ] ; \
+		then printf "\n\t%s " $$mch; bphox trans0 MCHDIR=$$mch ; \
+		fi; \
+	done
 
 trans0: 
 	@for file in $(PHX) ; do \
@@ -71,13 +83,19 @@ begin:
 	@if [ -f $(LOG) ] ; then mv $(LOG) $(PRFDIR)/bphox-$(shell date '+%d-%B-%y-%R').log ; fi
 	@if [ -f $(RES) ] ; then mv $(RES) $(PRFDIR)/bphox-$(shell date '+%d-%B-%y-%R').res ; fi
 	@touch $(LOG) $(RES)
+
+copy:
 	@printf "\n******* Copying " | tee -a $(LOG)
-	@for mch in $(GOPDIR)/* ; do if [ -d $$mch ] ; then cp -r $$mch $(PRFDIR)/ ; printf "." ; fi ; done 
+	@for mch in $(GOPDIR)/* ; do \
+		if [ -d $$mch ] ; \
+		then printf "\n\t%s " $$mch ; cp -r $$mch $(PRFDIR) ; \
+		fi ; \
+	done 
 
 stat:
 	if [ $(result) -eq 0 ] ; then printf "\nsucced $(file)" >> $(LOG); printf "+"; fi
 	if [ $(result) -eq 1 ] ; then printf "\nfailed $(file)" >> $(LOG); printf "-"; fi
-	if [ $(result) -eq 2 ] ; then printf "\nfailed $(file)" >> $(LOG); printf "-"; fi
+	if [ $(result) -eq 2 ] ; then printf "\nlooped $(file)" >> $(LOG); printf "*"; fi
 
 show: result
 
