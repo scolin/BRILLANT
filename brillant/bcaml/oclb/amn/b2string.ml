@@ -37,13 +37,13 @@ let rec list_string l = List.fold_right (^) l ""
 ;;
 
 (* on pourrait remplacer: fun liste sep -> list_string(separateur liste sep) par: *)
-(*
-let sep_liste liste sep =
+(** écriture d'une liste de chaînes de caractères,
+le séparateur d'éléments étant donné *)
+let lsep_str liste sep =
   match liste with
     | [] -> ""
     | h::t -> List.fold_left (fun x y -> x^" "^sep^y) h t
 ;;
-*)
 
 (** écriture d'une liste de chaînes de caractères sous un certain format
 @return [ entree ["a";"b"] = "\ta\n\tb\n" ], avec les notations :
@@ -89,7 +89,7 @@ let rec code_type u =
 ;;
 
 (** codage des relations (fonctions) *)
-let code_fonct u =
+let fonct u =
   match u with
       Function -> "-->"          
     | Partial_fun -> "+->"
@@ -103,14 +103,14 @@ let code_fonct u =
 ;;
           
 (** codage des expressions gauches *)
-let code_exp_gauche u =
+let exp_gauche u =
   match u with
       Ima(a,b)-> (devar a)^"("^(devar b)^")"
     | Val a->devar(a)
 ;;
 
 (** codage des opérateurs *)
-let code_oper = function
+let code_op = function
     Closure -> "closure"
   | Card -> "card"
   | Intersection -> "/\\"
@@ -149,58 +149,58 @@ let code_oper = function
 ;;
 
 (** codage des expressions droites *)
-let rec code_exp_droite u =
+let rec exp_droite u =
   match u with
       Exp_rel (a,b,c)->
-	let v = (code_exp_droite a)^(code_oper b)^(code_exp_droite c) in
+	let v = (exp_droite a)^(code_op b)^(exp_droite c) in
 	  begin
 	    match b with
 		Composition | Resdom -> "("^v^")"
 	      | _ -> v
 	  end
-    | Par_list a -> list_string (separateur (List.map code_exp_droite a) ",")
-    | Ran a -> "ran("^(code_exp_droite a)^")"
+    | Par_list a -> lsep_str (List.map exp_droite a) ","
+    | Ran a -> "ran("^(exp_droite a)^")"
     | Type_base a -> code_type a
-    | Val_av a -> (code_exp_droite a)^"$0"
-    | Dom a -> "dom("^(code_exp_droite a)^")"
-    | Inv a -> "("^(code_exp_droite a)^")~" 
-    | Ens a ->"{"^(code_exp_droite a)^"}"
-    | Rel(a,b,c) -> "("^(code_exp_droite a)^(code_fonct b)^(code_exp_droite c)^")"
-    | Tuple(a,b) -> (code_exp_droite a)^"|->"^(code_exp_droite b)
-    | Ima2(a,b) -> (code_exp_droite a)^"("^(code_exp_droite b)^")"
-    | Ima3(a,b) -> (code_exp_droite a)^"["^(code_exp_droite b)^"]"
-    | Op_bin(a,b,c) -> (code_exp_droite a)^(code_oper b)^(code_exp_droite c)
-    | Op_un(a,b) -> (code_oper a)^"("^(code_exp_droite b)^")"
+    | Val_av a -> (exp_droite a)^"$0"
+    | Dom a -> "dom("^(exp_droite a)^")"
+    | Inv a -> "("^(exp_droite a)^")~" 
+    | Ens a ->"{"^(exp_droite a)^"}"
+    | Rel(a,b,c) -> "("^(exp_droite a)^(fonct b)^(exp_droite c)^")"
+    | Tuple(a,b) -> (exp_droite a)^"|->"^(exp_droite b)
+    | Ima2(a,b) -> (exp_droite a)^"("^(exp_droite b)^")"
+    | Ima3(a,b) -> (exp_droite a)^"["^(exp_droite b)^"]"
+    | Op_bin(a,b,c) -> (exp_droite a)^(code_op b)^(exp_droite c)
+    | Op_un(a,b) -> (code_op a)^"("^(exp_droite b)^")"
     | Empty_set -> "{}"
     | If_exp (a,b,c) ->
-	"IF "^(code_exp_droite a)^" THEN\n"^(code_exp_droite b)^"\n"
-	^"ELSE\n"^(code_exp_droite c)^"\n"
+	"IF "^(exp_droite a)^" THEN\n"^(exp_droite b)^"\n"
+	^"ELSE\n"^(exp_droite c)^"\n"
     | Def_set(a,b) ->
-	"{"^(list_string (separateur (List.map devar a) ","))
-	^" | "^(code_exp_droite b)^" }"
+	"{"^(lsep_str (List.map devar a) ",")
+	^" | "^(exp_droite b)^" }"
     | Union_q (a,b,c) ->
-	"UNION("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_exp_droite b)^" | "^(code_exp_droite c)^" )"
+	"UNION("^(lsep_str (List.map devar a) ",")
+	^").("^(exp_droite b)^" | "^(exp_droite c)^" )"
     | Inter_q (a,b,c) ->
-	"INTER("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_exp_droite b)^" | "^(code_exp_droite c)^" )"
+	"INTER("^(lsep_str (List.map devar a) ",")
+	^").("^(exp_droite b)^" | "^(exp_droite c)^" )"
     | Sum_g (a,b,c) ->
-	"SIGMA("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_exp_droite b)^" | "^(code_exp_droite c)^" )"
+	"SIGMA("^(lsep_str (List.map devar a) ",")
+	^").("^(exp_droite b)^" | "^(exp_droite c)^" )"
     | Prod_g (a,b,c)  ->
-	"PI("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_exp_droite b)^" | "^(code_exp_droite c)^" )"
+	"PI("^(lsep_str (List.map devar a) ",")
+	^").("^(exp_droite b)^" | "^(exp_droite c)^" )"
     | Forall(a,b,c) ->
-	"!("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_exp_droite b)^"=>"^(code_exp_droite c)^")"
+	"!("^(lsep_str (List.map devar a) ",")
+	^").("^(exp_droite b)^"=>"^(exp_droite c)^")"
     | Exists(a,b,c) ->
-	"#("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_exp_droite b)^" & "^(code_exp_droite c)^")"
- (* | _ -> failwith "code_exp_droite()" *)
+	"#("^(lsep_str (List.map devar a) ",")
+	^").("^(exp_droite b)^" & "^(exp_droite c)^")"
+ (* | _ -> failwith "exp_droite()" *)
 ;;
 
 (** codage des opérateurs utilisés dans la syntaxe des prédicats *)
-let code_relation u =
+let relation u =
   match u with
       Inclus -> "<<:"
     | Inclus_ou_egal -> "<:"
@@ -214,64 +214,64 @@ let code_relation u =
 ;;
 
 (** codage des prédicats *)
-let rec code_pred u =
+let rec pred u =
   match u with
-      Predicat v -> code_exp_droite v
-    | Predicat1 (v,r,t) -> (code_exp_droite v)^(code_relation r)^(code_exp_droite t)
+      Predicat v -> exp_droite v
+    | Predicat1 (v,r,t) -> (exp_droite v)^(relation r)^(exp_droite t)
     | Predicat2 (v,u,t,x,p) ->
-	(code_exp_droite v)^(code_relation u)^(code_exp_droite t)
-	^(code_fonct x)^(code_exp_droite p)
-    | Predicat3(a,b) -> (code_exp_droite a)^"("^(code_exp_droite b)^")"
+	(exp_droite v)^(relation u)^(exp_droite t)
+	^(fonct x)^(exp_droite p)
+    | Predicat3(a,b) -> (exp_droite a)^"("^(exp_droite b)^")"
     | Predicat4 s -> s
     | Qlq(a,b,c) ->
-	"!("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_pred b)^"=>"^(code_pred c)^")"
+	"!("^(lsep_str (List.map devar a) ",")
+	^").("^(pred b)^"=>"^(pred c)^")"
     | EXT(a,b,c) ->
-	"#("^(list_string (separateur (List.map devar a) ","))
-	^").("^(code_pred b)^" & "^(code_pred c)^")"
-    | AND (a,b) -> "("^(code_pred a)^" & "^(code_pred b)^")"
-    | OR (a,b) -> "("^(code_pred a)^" or "^(code_pred b)^")"
+	"#("^(lsep_str (List.map devar a) ",")
+	^").("^(pred b)^" & "^(pred c)^")"
+    | AND (a,b) -> "("^(pred a)^" & "^(pred b)^")"
+    | OR (a,b) -> "("^(pred a)^" or "^(pred b)^")"
 ;;
 
 (** codage des définitions *)
-let rec codage_def e =
+let rec code_def e =
   match e with
       [] ->[]
     | (Definition1 (a,c))::v ->
-	((code_exp_gauche a)^"=="^(code_exp_droite c))::(codage_def v)
-    | (Definition2 a)::v -> (code_pred a)::(codage_def v)
+	((exp_gauche a)^"=="^(exp_droite c))::(code_def v)
+    | (Definition2 a)::v -> (pred a)::(code_def v)
 ;;
 
 (** codage des substitutions *)
-let rec string_Sub d =
+let rec sub d =
   match d with
-      Sub(a,b) -> "\t"^((code_exp_gauche a)^":="^(code_exp_droite b))
-    | Subst(a,b) -> "\t"^((code_exp_droite a)^":="^(code_exp_droite b))
+      Sub(a,b) -> "\t"^((exp_gauche a)^":="^(exp_droite b))
+    | Subst(a,b) -> "\t"^((exp_droite a)^":="^(exp_droite b))
     | Dev_tq(a,b) -> 
-	"\t"^(list_string (separateur (List.map devar a) ","))^
-	" :( "^(code_exp_droite b)^" )"
+	"\t"^(lsep_str (List.map devar a) ",")^
+	" :( "^(exp_droite b)^" )"
     | If(a,b,c) ->
-        "\tIF "^(code_pred a)^"\n"^"\tTHEN\n"^(string_Sub b)^"\n"^
-        "\tELSE\n"^(string_Sub c)^"\tEND\n"
+        "\tIF "^(pred a)^"\n"^"\tTHEN\n"^(sub b)^"\n"^
+        "\tELSE\n"^(sub c)^"\tEND\n"
     | Any(a,b,c) ->
-        "\tANY "^(list_string (separateur (List.map devar a) ","))^ 
-        " WHERE\n"^(entree (separateur(List.map code_pred b) "&"))^ 
-        "\n\tTHEN\n"^(string_Sub c)^"\n\tEND\n"
+        "\tANY "^(lsep_str (List.map devar a) ",")^ 
+        " WHERE\n"^(entree (separateur(List.map pred b) "&"))^ 
+        "\n\tTHEN\n"^(sub c)^"\n\tEND\n"
     | SELECT((a,b),c) ->
 	let rec trt_branche_select s =
 	  begin
 	    match s with
 		[] -> ""
 	      | (x,v)::w ->
-		  if x=[] then "\tELSE\n\t"^(string_Sub v)^"\tEND"
-		  else "\tWHEN  "^(code_pred (List.hd x))^
-                       "THEN"^(string_Sub v)^(trt_branche_select w)^"\n\tEND\n"
+		  if x=[] then "\tELSE\n\t"^(sub v)^"\tEND"
+		  else "\tWHEN  "^(pred (List.hd x))^
+                       "THEN"^(sub v)^(trt_branche_select w)^"\n\tEND\n"
 	  end
-	in "\tSELECT "^(code_pred a)^
-           "\n\tTHEN\n"^(string_Sub b)^"\n"^(trt_branche_select c)
+	in "\tSELECT "^(pred a)^
+           "\n\tTHEN\n"^(sub b)^"\n"^(trt_branche_select c)
     | SKIP -> "\tskip\n"
     | Appel1(a,b) ->
-	"\t"^(devar a)^"("^(list_string(separateur (List.map devar b) ","))^")"
+	"\t"^(devar a)^"("^(lsep_str (List.map devar b) ",")^")"
     | Parallel a ->
 	begin
           match a with
@@ -279,53 +279,53 @@ let rec string_Sub d =
             | x::y ->
 		begin
 		  match y with
-		      [] -> (* "\t"^ *) string_Sub x 
+		      [] -> (* "\t"^ *) sub x 
 		    | _ -> (* "\t"^ *)
-                           (string_Sub x)^"  ||"^"\n"^(string_Sub (Parallel y))
+                           (sub x)^"  ||"^"\n"^(sub (Parallel y))
 		end
 	end
 ;;
 
 (** codage d'une opération *)
-let string_oper (Oper(r, e, a, Pre c, d)) =
+let oper (Oper(r, e, a, Pre c, d)) =
   let u =
     match r with
 	[] -> ""
-      | _ -> (list_string(separateur (List.map devar r) ","))^"<--"
+      | _ -> (lsep_str (List.map devar r) ",")^"<--"
   and v =
     match a with
 	[] -> "=\n"
-      | _ -> "("^(list_string(separateur (List.map devar a) ","))^")="^"\n"
+      | _ -> "("^(lsep_str (List.map devar a) ",")^")="^"\n"
   and w =
     match c with
 	[] -> "BEGIN"
-      | _ -> "PRE\n"^(entree (separateur (List.map code_pred c) "&"))^"THEN"
-  and x = "\n"^(string_Sub d)^"\nEND"
+      | _ -> "PRE\n"^(entree (separateur (List.map pred c) "&"))^"THEN"
+  and x = "\n"^(sub d)^"\nEND"
   in u^(devar e)^v^w^x
 ;;
 
 (** application du codage d'une opération à une liste d'opérations *)
-let rec string_liste_oper l =
+let rec liste_oper l =
   match l with
       [] -> ""
-    | [x] -> string_oper x
-    | u::v -> (string_oper u)^" ;"^"\n\n"^(string_liste_oper v)
+    | [x] -> oper x
+    | u::v -> (oper u)^" ;"^"\n\n"^(liste_oper v)
 ;;
 
 (** codage des ensembles *)
-let codage_sets e =
+let code_sets e =
   match e with
     | Set1 a -> devar a
-    | Set2 a -> code_exp_droite a
+    | Set2 a -> exp_droite a
 ;;
 
 (** codage des différentes clauses *)
-let string_clauses(Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+let clauses(Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
 		   Variables f, Invariant g, Initialisation h, Operations i) =
   let v1 =
     match b with
 	[] -> ""
-      | _ -> "SETS\n"^(entree(separateur (List.map codage_sets b) " ^"))^"\n"
+      | _ -> "SETS\n"^(entree(separateur (List.map code_sets b) " ^"))^"\n"
   and v2 =
     match c with
 	[] -> ""
@@ -345,7 +345,7 @@ let string_clauses(Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitio
   and v6 =
     match e with
 	[] -> ""
-      | _ -> "DEFINITIONS\n"^(entree(separateur (codage_def e) " ^"))^"\n"
+      | _ -> "DEFINITIONS\n"^(entree(separateur (code_def e) " ^"))^"\n"
   and v7 =
     match f with
 	[] -> ""
@@ -353,33 +353,33 @@ let string_clauses(Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitio
   and v8 =
     match g with
 	[] -> ""
-      | _ -> "INVARIANT\n"^(entree(separateur (List.map code_pred g) "&"))^"\n"
+      | _ -> "INVARIANT\n"^(entree(separateur (List.map pred g) "&"))^"\n"
   and v9 =
     match h with
 	Parallel [] -> ""
-      | _ -> "INITIALISATION\n"^(string_Sub h)
+      | _ -> "INITIALISATION\n"^(sub h)
   and v10 =
     match i with
 	[] -> ""
-      | _ -> "\nOPERATIONS\n"^(string_liste_oper i)^"\n"
+      | _ -> "\nOPERATIONS\n"^(liste_oper i)^"\n"
   in
     v1^v2^v3^v4^v5^v6^v7^v8^v9^v10^"\nEND\n"   
 
 (** codage d'une machine *)
-let rec string_machine u =
+let rec machine u =
   match u with
       Machine(a, Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
 	    Variables f, Invariant g, Initialisation h, Operations i) ->
 	"\nMACHINE "^(devar a)^"\n"^
-	(string_clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+	(clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
 			 Variables f, Invariant g, Initialisation h, Operations i))
 
     | Refinement(a, a1, Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
 		 Variables f, Invariant g, Initialisation h, Operations i) ->
 	"\nREFINEMENT "^(devar a)^"\nREFINES "^(devar a1)^"\n"^
-	(string_clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+	(clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
 			 Variables f, Invariant g, Initialisation h, Operations i))
-    | _ -> failwith "string_machine()"
+    | _ -> failwith "machine()"
 
 
 
@@ -388,14 +388,14 @@ let rec string_machine u =
 (*** TRADUCTION DE L'ARBRE B EN UNE CHAINE DE CARACTERES ***)
 
 (** ??? écriture des ensembles de base (-> incomplet ?) ??? *)	
-let rec b_var_string b = 
+let rec var_str b = 
   match b with
       Var2 u -> "Var2( "^u^" )"
     | Nat2 u -> "Nat2( "^u^" )"
-    | _ -> failwith "b_var_string()"
+    | _ -> failwith "var_str()"
 
 (** ??? écriture des opérateurs (-> incomplet ?) ??? *)	
-and b_op_string = function
+and op_str = function
     Card -> "Card"
   | Intersection -> "Intersection"
   | Union -> "Union"
@@ -419,53 +419,53 @@ and b_op_string = function
   | Not -> "Not"
   | Belong -> "Belong"
   | Inclusion -> "Inclusion"
-  | _ -> failwith "b_op_string()"
+  | _ -> failwith "op_str()"
 
 (** écriture des expressions gauches *)
-and b_exp_gauche b =
+and exp_gauche b =
   match b with
       Ima (u,v) -> "Ima (Var("^(devar u)^") "^"Var("^(devar v)^") )"
     | Val u -> "Val ("^(devar u)^") "
 
 (** écriture des expressions droites susceptibles de résulter de
 la traduction d'une expression OCL en une expression B *)
-and b_exp_string b =
+and exp_str b =
   match b with
-      Exp_rel(u,v,w) -> "Op_bin ("^(b_exp_string u)^(b_op_string v)^(b_exp_string w)^") "
+      Exp_rel(u,v,w) -> "Op_bin ("^(exp_str u)^(op_str v)^(exp_str w)^") "
     | Par_list a -> "Par_list ("
-                    ^(list_string (separateur (List.map code_exp_droite a) ","))^" )"
-    | Ima2(u,v) -> "Ima2 ("^(b_exp_string u)^(b_exp_string v)^") "
-    | Ima3(u,v) -> "Ima3 ("^(b_exp_string u)^(b_exp_string v)^") "
-    | Type_base(u) -> "Type_base ("^(b_var_string u)^") "
-    | Op_bin(u,v,w) -> "Op_bin ("^(b_exp_string u)^(b_op_string v)^(b_exp_string w)^") "
-    | Op_un(u,v) -> "Op_un ("^(b_op_string u)^"("^(b_exp_string v)^")"^") "
+                    ^(lsep_str (List.map exp_droite a) ",")^" )"
+    | Ima2(u,v) -> "Ima2 ("^(exp_str u)^(exp_str v)^") "
+    | Ima3(u,v) -> "Ima3 ("^(exp_str u)^(exp_str v)^") "
+    | Type_base(u) -> "Type_base ("^(var_str u)^") "
+    | Op_bin(u,v,w) -> "Op_bin ("^(exp_str u)^(op_str v)^(exp_str w)^") "
+    | Op_un(u,v) -> "Op_un ("^(op_str u)^"("^(exp_str v)^")"^") "
     | Empty_set -> "{}"
-    | If_exp(u,v,w) -> "If_exp ("^(b_exp_string u)^(b_exp_string v)^(b_exp_string w)^") "
+    | If_exp(u,v,w) -> "If_exp ("^(exp_str u)^(exp_str v)^(exp_str w)^") "
     | Def_set(u,v) ->
-	"Def_set (("^(list_string (separateur (List.map devar u) " "))
-	^")"^(b_exp_string v)^") "
+	"Def_set (("^(lsep_str (List.map devar u) " ")
+	^")"^(exp_str v)^") "
     | Union_q (a,b,c) ->
-	"Union_q ("^(list_string (separateur (List.map devar a) ","))^") "
-	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"
+	"Union_q ("^(lsep_str (List.map devar a) ",")^") "
+	^" ) ( "^(exp_droite b)^" ) ( "^(exp_droite c)^" )"
     | Inter_q (a,b,c) ->
-	"Inter_q ("^(list_string (separateur (List.map devar a) ","))^") "
-	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"
+	"Inter_q ("^(lsep_str (List.map devar a) ",")^") "
+	^" ) ( "^(exp_droite b)^" ) ( "^(exp_droite c)^" )"
     | Sum_g (a,b,c) ->
-	"Sum_g( "^(list_string (separateur (List.map devar a) ","))^") "
-	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"
+	"Sum_g( "^(lsep_str (List.map devar a) ",")^") "
+	^" ) ( "^(exp_droite b)^" ) ( "^(exp_droite c)^" )"
     | Prod_g (a,b,c)  ->
-	"Prod_g ("^(list_string (separateur (List.map devar a) ","))^") "
-	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"
+	"Prod_g ("^(lsep_str (List.map devar a) ",")^") "
+	^" ) ( "^(exp_droite b)^" ) ( "^(exp_droite c)^" )"
     | Forall(a,b,c) ->
-	"Forall ("^(list_string (separateur (List.map devar a) ","))^") "
-	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"
+	"Forall ("^(lsep_str (List.map devar a) ",")^") "
+	^" ) ( "^(exp_droite b)^" ) ( "^(exp_droite c)^" )"
     | Exists(a,b,c) ->
-	"Exists ("^(list_string (separateur (List.map devar a) ","))^") "
-	^" ) ( "^(code_exp_droite b)^" ) ( "^(code_exp_droite c)^" )"    
+	"Exists ("^(lsep_str (List.map devar a) ",")^") "
+	^" ) ( "^(exp_droite b)^" ) ( "^(exp_droite c)^" )"    
     | _ -> "UNDEF_TYPE"
 
 (** écriture des opérateurs utilisés dans la syntaxe des prédicats *)
-and b_relation_string b =
+and relation_str b =
   match b with
       Inclus -> "Inclus"
     | Inclus_ou_egal -> "Inclus_ou_egal"
@@ -478,61 +478,60 @@ and b_relation_string b =
     | Intersection_rel -> "Intersection_rel"
 
 (** écriture des prédicats *)
-and b_pred_string b =
+and pred_str b =
   match b with
-      Predicat u -> "Predicat ("^(b_exp_string u)^") "
-    | Predicat1 (u,v,w) -> "Predicat1 ("^(b_exp_string u)
-                           ^(b_relation_string v)^(b_exp_string w)^") "
-    | Qlq (u,v,w) -> "Quelquesoit ("^(list_string (separateur (List.map devar u) ","))
-                     ^(b_pred_string v)^(b_pred_string w)^") "
-    | EXT (u,v,w) -> "Exists ("^(list_string (separateur (List.map devar u) ","))
-                     ^(b_pred_string v)^(b_pred_string w)^") "
-    | AND (u,v) -> "AND ("^(b_pred_string u)^(b_pred_string v)^") "
-    | _ -> failwith "b_pred_string()"
+      Predicat u -> "Predicat ("^(exp_str u)^") "
+    | Predicat1 (u,v,w) -> "Predicat1 ("^(exp_str u)
+                           ^(relation_str v)^(exp_str w)^") "
+    | Qlq (u,v,w) -> "Quelquesoit ("^(lsep_str (List.map devar u) ",")
+                     ^(pred_str v)^(pred_str w)^") "
+    | EXT (u,v,w) -> "Exists ("^(lsep_str (List.map devar u) ",")
+                     ^(pred_str v)^(pred_str w)^") "
+    | AND (u,v) -> "AND ("^(pred_str u)^(pred_str v)^") "
+    | _ -> failwith "pred_str()"
 
 (** écriture des alias *)
-and b_def_string b =
+and def_str b =
   match b with
-      Definition1 (u,v) -> (b_exp_gauche u)^(b_exp_string v)
-    | Definition2 u -> b_pred_string u
+      Definition1 (u,v) -> (exp_gauche u)^(exp_str v)
+    | Definition2 u -> pred_str u
 
 (** écriture des opérations *)
-and b_oper_string (Oper (c,d,e,Pre f,g)) =
+and oper_str (Oper (c,d,e,Pre f,g)) =
   let u = match c with 
       [] -> "\n\tListe()"
-    | _ -> "\n\tListe ("^(list_string
-           (separateur (List.map (fun x -> "(Var "^x^")") (List.map devar c)) " "))^" )"
+    | _ -> "\n\tListe ("^
+	(lsep_str (List.map (fun x -> "(Var "^x^")") (List.map devar c)) " ")^" )"
   and v = match e with
       [] -> "\n\tListe()"
-    | _ -> "\n\t	Liste ("^(list_string
-           (separateur (List.map (fun x -> "(Var "^x^")") (List.map devar e)) " "))^" )"
+    | _ -> "\n\t	Liste ("^
+	(lsep_str (List.map (fun x -> "(Var "^x^")") (List.map devar e)) " ")^" )"
   and w = match f with
       [] -> "\n\tPre()"
-      | _ -> "\n\tPre ("^(list_string
-             (separateur (List.map b_pred_string f) " "))^" )"
-  and x = "Sub" (* b_sub_string g *)
+      | _ -> "\n\tPre ("^(lsep_str (List.map pred_str f) " ")^" )"
+  and x = "Sub" (* sub g *)
   in 
     "\n\tOper ("^u^"Var("^(devar d)^")"^v^w^x^" )"
 
 (** écriture d'une machine B *)
-and b_const_string b =
+and const_str b =
   match b with
       Machine(a, Sets c, Uses d, Extends e, Includes f, Promotes g, Definitions h,
 	    Variables i, Invariant j, Initialisation k, Operations l) ->
 	"Machine (\n\t"^
 	"Var ("^(devar a)^")\n"^
 (*
-	"Sets ("^(list_string (separateur (List.map devar c) " "))^")\n\t"^
+	"Sets ("^(lsep_str (List.map devar c) " ")^")\n\t"^
 *)
-        "SETS\n"^(entree (separateur (List.map codage_sets c) " ^"))^"\n"^
-	"Uses ("^(list_string (separateur (List.map devar d) " "))^")\n\t"^
-	"Extends ("^(list_string (separateur (List.map devar e) " "))^")\n\t"^
-	"Includes ("^(list_string (separateur (List.map devar f) " "))^")\n\t"^
-	"Promotes ("^(list_string (separateur (List.map devar g) " "))^")\n\t"^
-	"Definitions ("^(list_string (separateur (List.map b_def_string h) " "))^")\n\t"^
-	"Variables ("^(list_string (separateur (List.map devar i) " "))^")\n\t"^
-	"Invariant ("^(list_string (separateur (List.map b_pred_string j) " "))^")\n\t"^
+        "SETS\n"^(entree (separateur (List.map code_sets c) " ^"))^"\n"^
+	"Uses ("^(lsep_str (List.map devar d) " ")^")\n\t"^
+	"Extends ("^(lsep_str (List.map devar e) " ")^")\n\t"^
+	"Includes ("^(lsep_str (List.map devar f) " ")^")\n\t"^
+	"Promotes ("^(lsep_str (List.map devar g) " ")^")\n\t"^
+	"Definitions ("^(lsep_str (List.map def_str h) " ")^")\n\t"^
+	"Variables ("^(lsep_str (List.map devar i) " ")^")\n\t"^
+	"Invariant ("^(lsep_str (List.map pred_str j) " ")^")\n\t"^
 	"Initialisation (" (* ??? *) ^")\n\t"^
-	"Operations ("^(list_string (separateur (List.map b_oper_string l) " "))^")\n         )"
-    | _ -> failwith "b_const_string()"
+	"Operations ("^(lsep_str (List.map oper_str l) " ")^")\n         )"
+    | _ -> failwith "const_str()"
 	
