@@ -7,7 +7,7 @@ PRFDIR=$(OUTBASE)/$(PROJECT)/phox
 GOPDIR=$(OUTBASE)/$(PROJECT)/gop
 LOG=$(PRFDIR)/bphox-$(shell date '+%d-%B-%Y').log
 
-time=1
+time=5
 result=0
 
 XML=$(shell find $(MCHDIR) -name *.xml)
@@ -22,7 +22,7 @@ help: header
 	@printf "Files: \n"
 
 header:
-	@printf "\nB/PhoX: Translate and Prove Obligations from B to PhoX\t" 
+	@printf "\nB/PhoX: Translate then Prove B's obligations with PhoX\t" 
 	@printf "(Copyright 2003-2004 General Public Licence version 2)\n" 
 
 default: header begin trans prove result clean
@@ -67,7 +67,7 @@ trans0:
 
 begin:
 	@printf "\n******* Copying " | tee -a $(LOG)
-	@mkdir -p $(PRFDIR)
+	@mkdir -p $(PRFDIR)/
 	@for mch in $(GOPDIR)/* ; do if [ -d $$mch ] ; then cp -r $$mch $(PRFDIR)/ ; printf "*" ; fi ; done 
 	@touch $(LOG)
 

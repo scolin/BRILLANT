@@ -10,8 +10,10 @@ Architecture: any
 Depends: make, phox (>= 0.84), xsltproc (>= 1.0.16), chronos, ${shlibs:Depends}, ${misc:Depends}
 Suggests: brillant-bcaml (>= 0.3)
 Description: The B/PhoX module for BRILLANT project
- This package provides
+ This package is a part of tje BRILLANT platform.
+ This package provides:
   * an XSL translation from B/Xml to B/PhoX
   * a PhoX library for B 
  The aim of B/PhoX is to apply the PhoX proof assistant 
- onto the proof obligations generated from a B project.
+ onto the proof obligations generated from a B project 
+ by the BCaml module of the BRILLANT project.
