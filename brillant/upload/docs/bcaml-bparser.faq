@@ -39,13 +39,13 @@ Solution	how can ot be corrected (aka workaround)
 Tag		syn_defrelseq
 Explanation	";" susbt. seq ";" relation comp. may conflict		
 Problem		dom(ff ; (gg~)) ...
-Solution	dom((ff ; (gg~))) ...
+Solution	Add parenthesis : dom((ff ; (gg~))) ...
 
 
 Tag		synrelseq
 Explanation	";" susbt. seq ";" relation comp. may conflict		
 Problem		dom(ff ; (gg~)) ...
-Solution	dom((ff ; (gg~))) ...
+Solution	Add parenthesis : dom((ff ; (gg~))) ...
 
 Tag		bug_cardpar 
 Explanation 	??
@@ -53,9 +53,9 @@ Problem		>c<ard(ran(ff)) = size(ff)
 Solution	Add ( )
 		(card(ran(ff)) = size(ff))  
 
-Tag		synrelseq
-Explanation	";" susbt. seq ";" relation comp. may conflict		
-Problem		dom(ff ; (gg~)) ...
-Solution	dom((ff ; (gg~))) ...
+Tag		syn_preddef
+Explanation	predicate in definition should be ()-closed 
+Problem		== predicate without ()
+Solution	Add parenthesis : == (predicate)
 
 
