@@ -1,0 +1,21 @@
+$Id$
+
+The BCaml Bparser FAQ
+=====================
+
+You will find here the common "problems" encountered while using the bparser on (miscellaneous) B projects.
+
+Sometimes the "problems" are :
+
+* bugs
+	i.e should be parser by bparser but it fails
+
+* features  
+	i.e bparser is not intended to succeed since it is not a clear B syntax (usually this involves "definitions")
+
+
+Tag		synrelseq
+Explanation	";" susbt. seq ";" relation comp. may conflict		
+Problem		dom(ff ; (gg~)) ...
+Solution	dom((ff ; (gg~))) ...
+
