@@ -28,17 +28,22 @@ type instance = ident ;; (* !!! provisoire !!! *) (* blast.ml *)
 
 (** définition des ensembles de base *)
 type uml_type =
-    SEQ of uml_type  (* suites d'éléments *)
-  | SEQ1 of uml_type (* suites non vides *)
-  | String           (* chaînes de caractères *)
-  | Bool             (* booléens *)
-  | Entier           (* entiers relatifs *)
-  | Nat              (* entiers naturels implémentables *)
-  | Nat1             (* entiers naturels non nuls implémentables *)
-  | Nat2 of string   (* ??? *)
-  | Var2 of string   (* ??? *)
-  | POW of uml_type  (* sous-ensembles *)
-  | POW1 of uml_type (* sous-ensembles non vides *)
+    Seq of uml_type     (* suites d'éléments *)
+  | SeqOne of uml_type  (* suites non vides *)
+  | ISeq of uml_type    (* suites injectives *)
+  | ISeqOne of uml_type (* suites injectives non vides *)
+  | Perm of uml_type    (* permutations (suites bijectives) *)
+  | String              (* chaînes de caractères *)
+  | Bool                (* booléens *)
+  | Entier              (* entiers relatifs *)
+  | Nat                 (* entiers naturels implémentables *)
+  | Nat1                (* entiers naturels non nuls implémentables *)
+  | Nat2 of string      (* ??? *)
+  | Var2 of string      (* ??? *)
+  | Pow of uml_type     (* sous-ensembles *)
+  | PowOne of uml_type  (* sous-ensembles non vides *)
+  | Fin of uml_type     (* sous-ensembles finis *)
+  | FinOne of uml_type  (* sous-ensembles finis non vides *)
 ;;
 
 
@@ -58,41 +63,19 @@ type elem_rel =
   | Intersection_rel
 ;;
 
-(*
-type bop2 =  (* !!! bbop.ml: opérateurs pour prédicats binaires !!! *)
-  | Ou 
-  | And 
-  | Implies
-  | Equiv
-  | Equal
-  | NotEqual
-      
-  | Less 
-  | LessEqual 
-  | Greater 
-  | GreaterEqual 
-      
-  | SubSet
-  | NotSubSet
-  | StrictSubSet
-  | NotStrictSubSet
-  | In
-  | NotIn
-;;
-*)
 
 
 (** caractérisation d'une relation *)
 type type_relation =
     Relation    (* relation quelconque *)
-  | Partial_fun (* fonction partielle *)
-  | Partial_inj (* fct partielle injective *)
-  | Partial_sur (* fct partielle surjective *)
-  | Partial_bij (* fct partielle bijective *)
-  | Function    (* application: fonction totale *)
-  | Injection   (* application injective *)
-  | Surjection  (* application surjective *)
-  | Bijection   (* application bijective *)
+  | PartialFunc (* fonction partielle *)
+  | PartialInj  (* fct partielle injective *)
+  | PartialSurj (* fct partielle surjective *)
+  | PartialBij  (* fct partielle bijective *)
+  | TotalFunc   (* application: fonction totale *)
+  | TotalInj    (* application injective *)
+  | TotalSurj   (* application surjective *)
+  | TotalBij    (* application bijective *)
 ;;
 
 
@@ -104,47 +87,60 @@ type op =
 (* opérateurs arithmétiques *)
     Plus
   | Minus
-  | Multiply
-  | Divide
+  | UMinus    (* moins unaire *)
+  | Mul
+  | Div
+  | Mod       (* modulo *)
+  | Puissance
 
 (* opérateurs relationnels *)
   | Equal
-  | Sup
-  | Low
-  | Supequal
-  | Lowequal
-  | Different
+  | NotEqual
+  | Less
+  | LessEqual
+  | Greater
+  | GreaterEqual
 
 (* opérateurs logiques *)
   | Not
-  | And
   | Or
+  | And
   | Implies
+  | Equiv
 
 (* opérateurs ensemblistes *)
+  | SubSet
+  | NotSubSet
+  | StrictSubSet
+  | NotStrictSubSet
+  | In
+  | NotIn
+
   | Card
   | Is_empty
-  | Belong
-  | Inclusion
-  | Intersection
-  | Union
+  | InterSets
+  | UnionSets
   | Difference
   | Symmdiff          (* différence symétrique: (A union B) - (A inter B) *)
 
 (* opérateurs sur les relations (fonctions) *)
-  | Produit_cartesien (* produit cartésien *)
+  | Identity          (* relation identité *)
+  | CartesianProd     (* produit cartésien *)
   | Closure           (* fermeture transitive et réflexive *)
-  | Resdom            (* restriction de domaine *)
-  | Antirestriction   (* anti-restriction de domaine: *)
+  | ClosureOne        (* fermeture transitive *)
+  | DomRestrict       (* restriction de domaine *)
+  | RanRestrict       (* restriction de co-domaine *)
+  | DomSubstract      (* anti-restriction de domaine: *)
                          (* on conserve les couples dont l'élément de gauche
 			    n'appartient pas à un certain sous-ensemble du domaine *)
-  | CoAntirestriction (* anti-restriction de co-domaine: *)
+  | RanSubstract      (* anti-restriction de co-domaine: *)
                          (* on conserve les couples dont l'élément de droite
 			    n'appartient pas à un certain sous-ensemble du co-domaine *)
-  | Surcharge         (* surcharge: *)
+  | OverRideFwd       (* surcharge: *)
                          (* on conserve tous les couples de la relation écrasante,
 			    plus les couples de la relation écrasée dont l'élément de
 			    gauche n'appartient pas au domaine de la relation écrasante *)
+  | OverRideBck       (* OverRideBck(R1,R2) = OverRideFwd(R2,R1) *)
   | Produit_direct    (* produit direct: *)
                          (* si R1:A<->B et R2:A<->C, alors R = R1><R2 est l'ensemble des
 			    couples (a,(b,c)) tels que (a,b):R1 et (a,c):R2 *)
@@ -152,15 +148,40 @@ type op =
                          (* si R1:A<->B et R2:B<->C, alors R = R1||R2 est l'ensemble des
 			    couples ((a,b1),(b2,c)) tels que (a,b2):R1 et (b1,c):R2 *)
   | Composition       (* composition en avant: f;g = g°f *)
+  | RelFnc            (* transformée en fonction *)
+  | FncRel            (* transformée en relation *)
+  | Prj1              (* Prj1(A,B) = ensemble des couples ((a,b),a) tels que a:A et b:B *)
+  | Prj2              (* Prj2(A,B) = ensemble des couples ((a,b),b) tels que a:A et b:B *)
 
 (* opérateurs sur les suites *)
+  | Size              (* taille d'une suite *)
   | Count             (* nb d'occurrences d'un élément *)
-  | First             (* premier élément *)
+  | Front             (* premier élément *)
+  | Tail              (* queue d'une suite *)
   | Last              (* dernier élément *)
   | At                (* i-ème élément *)
-  | Append            (* ajout à la fin *)
-  | Prepend           (* ajout en tête *)
+  | AppendSeq         (* ajout à la fin *)
+  | PrependSeq        (* ajout en tête *)
+  | PrefixSeq         (* garder la partie suivante de la suite *)
+  | SuffixSeq         (* laisser tomber la partie suivante *)
+  | ConcatSeq         (* concaténation de suites *)
+  | Rev               (* retournement d'une suite *)
 
+(* opérateurs sur les arbres *)
+  | Tree
+  | Btree
+  | Left
+  | Right
+  | Top
+  | Sons
+  | Prefix
+  | Infix
+  | Postfix
+  | SizeT
+  | Rank
+  | Father
+  | SubTree
+  | Arity
 
 (* ??? catégorie?  ??? *)
   | Addition          (* ??? différence avec Union ? ??? *)
@@ -169,105 +190,27 @@ type op =
 ;;
 
 (*
-type op1 = (* !!! blast.ml: opérateurs pour expressions unaires !!! *)
-  | Closure 
-  | ClosureOne 
+type op1 = (* !!! blast.ml: opérateurs restants pour expressions unaires !!! *)
   | Cod 
-  | Perm
   | Min
   | Max
-  | Card
-  | Pow
-  | PowOne
-  | Fin
-  | FinOne
-  | Identity
-  | Dom
-  | Ran
   | UnionGen
   | InterGen
-  | Seq
-  | SeqOne
-  | ISeq
-  | ISeqOne
-  | Size
-  | First
-  | Last
-  | Front
-  | Tail
-  | Rev
   | Conc
-  | RelFnc
-  | FncRel
-  | Tree
-  | Btree
-  | Left
-  | Right
-  | Infix
-  | Top
-  | Sons
-  | Prefix
-  | Postfix
-  | SizeT
   | Mirror
   | Bool
   | Pred
   | Succ
-  | Tilde
-  | UMinus
 ;;
 *)
 
 (*
-type op2 = (* !!! blast.ml: opérateurs pour expressions binaires !!! *)
-    Minus 
-  | Puissance
-  | Mul
-  | Div
-  | Mod
-  | Plus 
-
+type op2 = (* !!! blast.ml: opérateurs restants pour expressions binaires !!! *)
   | NatSetRange
-  
-  | CartesianProd
-  | PartialFunc
-  | TotalFunc
-  | PartialInj
-  | TotalInj
-  | PartialSurj
-  | TotalSurj
-  | PartialBij
-  | TotalBij
-      
-  | OverRideFwd
-  | OverRideBck	
-      
-  | AppendSeq
-  | PrependSeq
-  | PrefixSeq
-  | SuffixSeq
-  | ConcatSeq
-      
-  | DomRestrict
-  | RanRestrict
-  | DomSubstract
-  | RanSubstract
-
-  | InterSets
-  | UnionSets
   | SetMinus
-
   | RelProd
   | ParallelComp
   | Image
-
-  | Prj1
-  | Prj2
-
-  | Rank
-  | Father
-  | SubTree
-  | Arity
 ;;
 *)
 
@@ -300,7 +243,7 @@ type expr_right =
 (* expressions sur les relations (fonctions) *)
   | Dom of expr_right                       (* domaine d'une relation *)
   | Ran of expr_right                       (* range: co-domaine *)
-  | Inv of expr_right                       (* relation réciproque *)
+  | Tilde of expr_right                     (* relation réciproque *)
   | Ima2 of expr_right * expr_right         (* image directe (d'une fonction) *)
   | Ima3 of expr_right * expr_right         (* image relationnelle *)
   | Exp_rel of expr_right * op * expr_right (* ??? expression entre 2 relations ??? *)
@@ -351,8 +294,10 @@ type predicate =
 
 (*** Définition des composants d'une machine B ***)
 
+(*
 (** un INVARIANT est composé d'une liste de prédicats *)
 type invariant = Invariant of predicate list ;;
+*)
 
 (** caractérisation des substitutions en B *)
 type substitution = 
@@ -369,6 +314,9 @@ type substitution =
   | Any of ident list * predicate list * substitution (* substitution de choix non borné *)
 ;;
 
+type event = id * ids * substitution ;; (* blast.ml *)
+
+
 (** définition d'un ensemble *)
 type set =
     Set1 of ident
@@ -381,17 +329,23 @@ type def =
   | Definition2 of predicate
 ;;
 
+(*
 (** la clause DEFINITIONS regroupe toutes les abréviations *)
 type definitions = Definitions of def list ;;
+*)
 
 (** une pré-condition d'une substitution porte sur une liste de prédicats *)
 type precond = Pre of predicate list ;;
 
+(*
 (** substitution d'initialisation *)
 type initialisation = Initialisation of substitution ;;
+*)
 
+(*
 (** la clause VARIABLES regroupe toutes les variables de la machine *)
 type variables = Variables of ident list ;;
+*)
 
 (** une opération est définie par :
 - un identificateur
@@ -406,66 +360,77 @@ type operation = Oper of
   * precond
   * substitution ;;
 
+(*
 (** la clause OPERATIONS regroupe toutes les opérations relatives à la machine *)
 type operations = Operations of operation list ;;
-
+*)
 
 
 (*** Clauses d'architecture ***)
 
+(*
 (** la clause USES stipule le
 partage des données d'une machine incluse *)
 type uses = Uses of ident list ;;
+*)
 
+(*
 (** la clause SETS regroupe les
 définitions des ensembles utilisés dans la machine *)
 type sets = Sets of set list ;;
+*)
 
+(*
 (** la clause INCLUDES stipule le
 partage des données et des opérations d'une autre machine *)
 type includes = Includes of ident list ;;
+*)
 
+(*
 (** la clause EXTENDS énonce l'inclusion et la promotion
 de toutes les opérations de la machine incluse *)
 type extends = Extends of ident list ;;
+*)
 
+(*
 (** avec la clause PROMOTES, la machine incluante s'approprie les opérations
 de la machine incluse (pas de distinction avec ses propres opérations) *)
 type promotes = Promotes of ident list ;;
+*)
 
 
-(*
 (** définition générale d'une clause (blast.ml) *)
 type clause = 
   | Definitions of def list
   | Constraints of predicate
-(*| Invariant of predicate*) (* ??? prédicat ou liste de prédicats ??? *)
-(*| Variant of expr*)        (* ??? que désigne expr dans blast.ml ??? *)
-  | Sets  of set list
+  | Invariant of predicate list      (* !!! différent de blast.ml !!! *)
+  | Variant of expr_right            (* !!! différent de blast.ml !!! *)
+  | Sets of set list
   | Initialisation of substitution
   | ConstantsConcrete of ids
   | ConstantsAbstract of ids
   | ConstantsHidden of ids
   | Properties of predicate
-(*| Values of (id * expr) list*)
+  | Values of (id * expr_right) list (* !!!différent de blast.ml !!! *)
   | VariablesConcrete of ids
-  | VariablesAbstract of ids
+  | VariablesAbstract of ids         (* !!! remplace la clause VARIABLES !!! *)
   | VariablesHidden of ids
   | Promotes of ids
   | Assertions of predicate list
   | Operations of operation list
-(*| Events of event list*)
+  | Events of event list
   | Sees of ids
   | Uses of ids
   | Extends of instance list
   | Includes of instance list
   | Imports of instance list
-*)
+;;
 
 
 (** définition d'une machine B *)
 type amn =
-    Machine of         (* soit une machine abstraite *)
+(*
+    Machine of
       ident
       * sets
       * uses
@@ -477,7 +442,7 @@ type amn =
       * invariant
       * initialisation
       * operations
-  | Refinement of      (* soit un raffinement *)
+  | Refinement of
       ident
       * ident
       * sets
@@ -490,13 +455,19 @@ type amn =
       * invariant
       * initialisation
       * operations
-(*
+*)
+  | Machine of         (* soit une machine abstraite *)
+      head
+      * clause list
+  | Refinement of      (* soit un raffinement *)
+      head
+      * id
+      * clause list
   | Implementation of  (* dernière étape du raffinement *) (* blast.ml *)
       head
       * id
       * clause list
-*)
-  | EmptyTree (* blast.ml *)
+  | EmptyTree          (* blast.ml *)
 ;;
 
 
@@ -511,11 +482,19 @@ let devar (Var a) = a ;;
 
 (** union de 2 clauses INVARIANT
 @return un invariant contenant la fusion des 2 listes de prédicats *)
-let unionI (Invariant a) (Invariant b) = Invariant (a@b) ;;
+let unionI x y =
+  match (x,y) with
+      (Invariant a, Invariant b) -> Invariant (a@b)
+    | _ -> failwith "unionI()"
+;;
 
 (** union de 2 clauses VARIABLES
 @return la fusion des 2 listes d'identificateurs *)
-let unionV (Variables a) (Variables b) =  (a@b) ;;	      
+let unionV x y =
+  match (x,y) with
+      (VariablesAbstract a, VariablesAbstract b) ->  a@b
+    | _ -> failwith "unionV()"
+;;	      
 
 
 
@@ -525,17 +504,100 @@ let unionV (Variables a) (Variables b) =  (a@b) ;;
 @return l'identificateur de la machine *)
 let acces_nom u =
   match u with
-      Machine(x,_,_,_,_,_,_,_,_,_,_)-> x
-    | Refinement (x,_,_,_,_,_,_,_,_,_,_,_)-> x
+      Machine ((x, _), _) -> x
+    | Refinement ((x, _), _, _) -> x
     | _ -> failwith "acces_nom()"
 ;;
+
+(** renvoie la liste des ensembles d'une  liste de clauses 
+(on suppose que la clause SETS n'apparaît qu'une seule fois) *)
+let rec cl_sets l =
+  match l with
+    | [] -> []
+    | (Sets x)::t -> x
+    | _::t -> cl_sets t
+
+(** renvoie la liste des identificateurs de la clause USES 
+(on suppose que la clause USES n'apparaît qu'une seule fois) *)
+and cl_uses l =
+  match l with
+    | [] -> []
+    | (Uses x)::t -> x
+    | _::t -> cl_uses t
+
+(** renvoie la liste des instances de la clause EXTENDS 
+(on suppose que la clause EXTENDS n'apparaît qu'une seule fois) *)
+and cl_extends l =
+  match l with
+    | [] -> []
+    | (Extends x)::t -> x
+    | _::t -> cl_extends t
+
+(** renvoie la liste des instances de la clause INCLUDES 
+(on suppose que la clause INCLUDES n'apparaît qu'une seule fois) *)
+and cl_includes l =
+  match l with
+    | [] -> []
+    | (Includes x)::t -> x
+    | _::t -> cl_includes t
+
+(** renvoie la liste des identificateurs de la clause PROMOTES 
+(on suppose que la clause PROMOTES n'apparaît qu'une seule fois) *)
+and cl_promotes l =
+  match l with
+    | [] -> []
+    | (Promotes x)::t -> x
+    | _::t -> cl_promotes t
+
+(** renvoie la liste des définitions d'une  liste de clauses 
+(on suppose que la clause DEFINITIONS n'apparaît qu'une seule fois) *)
+and cl_definitions l =
+  match l with
+    | [] -> []
+    | (Definitions x)::t -> x
+    | _::t -> cl_definitions t
+
+(** renvoie la liste des identificateurs des variables abstraites 
+(on suppose que la clause VARIABLES n'apparaît qu'une seule fois) *)
+and cl_variables l =
+  match l with
+    | [] -> []
+    | (VariablesAbstract x)::t -> x
+    | _::t -> cl_variables t
+
+(** renvoie la liste des invariants d'une  liste de clauses 
+(on suppose que la clause INVARIANT n'apparaît qu'une seule fois) *)
+and cl_invariant l =
+  match l with
+    | [] -> []
+    | (Invariant x)::t -> x
+    | _::t -> cl_invariant t
+
+(** renvoie la substitution d'initialisation d'une  liste de clauses 
+(on suppose que la clause INITIALISATION n'apparaît qu'une seule fois) *)
+and cl_initialisation l =
+  match l with
+    | [] -> Parallel []
+    | (Initialisation x)::t -> x
+    | _::t -> cl_initialisation t
+
+(** renvoie la liste des opérations d'une  liste de clauses 
+(on suppose que la clause OPERATIONS n'apparaît qu'une seule fois) *)
+and cl_operations l =
+  match l with
+    | [] -> []
+    | (Operations x)::t -> x
+    | _::t -> cl_operations t
+;;
+
+
 
 (** invariant d'une machine
 @return la liste des prédicats composant l'invariant de la machine *)
 let acces_inv u =
   match u with
-      Machine(_,_,_,_,_,_,_,_,Invariant x,_,_)-> x
-    | Refinement(_,_,_,_,_,_,_,_,_,Invariant x,_,_)-> x
+      Machine (_, clauses) -> cl_invariant clauses
+    | Refinement (_, _, clauses)-> cl_invariant clauses
     | _ -> failwith "acces_inv()"
 ;;
 
@@ -543,18 +605,26 @@ let acces_inv u =
 @return la liste des opérations de la  machine *)
 let acces_opers u =
   match u with
-      Machine(_,_,_,_,_,_,_,_,_,_,Operations x) -> x
-    | Refinement(_,_,_,_,_,_,_,_,_,_,_,Operations x) -> x
+      Machine (_, clauses) -> cl_operations clauses
+    | Refinement (_, _, clauses) -> cl_operations clauses
     | _ -> failwith "acces_opers"
 ;;
 
 (** opérations d'une machine
 @return la clause OPERATIONS de la machine B *)
 let acceso u =
-  match u with
-      Machine(_,_,_,_,_,_,_,_,_,_,x)-> x
-    | Refinement (_,_,_,_,_,_,_,_,_,_,_,x)-> x
-    | _ -> failwith "acceso()"
+  (** renvoie la clause OPERATIONS d'une liste de clauses 
+    (on suppose que la clause OPERATIONS n'apparaît qu'une seule fois) *)
+  let rec cl_oper clauses =
+    match clauses with
+      | [] -> Operations []
+      | (Operations x as h)::t -> h
+      | _::t -> cl_oper t
+  in
+    match u with
+	Machine (_, clauses)-> cl_oper clauses
+      | Refinement (_, _, clauses)-> cl_oper clauses
+      | _ -> failwith "acceso()"
 ;;
 
 (** nom d'une opération
@@ -608,7 +678,7 @@ and def_definitions u = Definitions []
         correspondant aux noms de u en minuscules *)
 and def_variables u =
   let u_lc = (List.map String.lowercase u)
-  in Variables (List.map def_ident u_lc)
+  in VariablesAbstract (List.map def_ident u_lc)
 
 (** création de l'INVARIANT
 @param u une liste de prédicats
@@ -639,16 +709,11 @@ and def_operations u =
 ;;
 
 (** création d'une machine B vide *)
-let new_machine = Machine(def_ident "Vide",
-			Sets [],
-			Uses [],
-			Extends [],
-			Includes [],
-			Promotes [],
-			Definitions [],
-			Variables [],
-			Invariant [],
-			Initialisation(Parallel []),
-			Operations [])
+let new_machine =
+  Machine (
+    (def_ident "Vide", []),
+    [ Sets []; Uses []; Extends []; Includes []; Promotes [];
+      Definitions []; VariablesAbstract []; Invariant [];
+      Initialisation(Parallel []); Operations [] ] )
 ;;
 

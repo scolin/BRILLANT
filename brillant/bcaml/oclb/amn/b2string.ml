@@ -81,25 +81,26 @@ let rec code_type u =
     | Entier -> "Z"
     | Var2 v -> v
     | Nat2 v -> v
-    | SEQ(v) -> "seq("^(code_type v)^")" 
-    | SEQ1(v) -> "seq1("^(code_type v)^")" 
-    | POW(v) -> "POW("^(code_type v)^")"
-    | POW1(v) -> "POW1("^(code_type v)^")"
+    | Seq(v) -> "seq("^(code_type v)^")" 
+    | SeqOne(v) -> "seq1("^(code_type v)^")" 
+    | Pow(v) -> "POW("^(code_type v)^")"
+    | PowOne(v) -> "POW1("^(code_type v)^")"
     | Bool -> "BOOL"
+    | _ -> failwith "code_type()"
 ;;
 
 (** codage des relations (fonctions) *)
 let fonct u =
   match u with
-      Function -> "-->"          
-    | Partial_fun -> "+->"
-    | Relation -> "<->"
-    | Partial_inj -> ">+>"
-    | Partial_bij -> ">+>>"
-    | Bijection -> ">->>"
-    | Injection -> ">->"
-    | Surjection -> "-->>"
-    | Partial_sur -> "+->>"
+      Relation -> "<->"
+    | PartialFunc -> "+->"
+    | PartialInj -> ">+>"
+    | PartialSurj -> "+->>"
+    | PartialBij -> ">+>>"
+    | TotalFunc -> "-->"          
+    | TotalInj -> ">->"
+    | TotalSurj -> "-->>"
+    | TotalBij -> ">->>"
 ;;
           
 (** codage des expressions gauches *)
@@ -111,40 +112,47 @@ let exp_gauche u =
 
 (** codage des opérateurs *)
 let code_op = function
-    Closure -> "closure"
+    Or -> " or "
+  | And -> " & "
+  | Implies -> " => "
+  | Equiv -> "<=>"
+  | Equal -> "="
+  | NotEqual -> "/="
+  | Less -> "<"
+  | LessEqual -> "<="
+  | Greater -> ">"
+  | GreaterEqual -> ">="
+  | SubSet -> "<:"
+  | NotSubSet -> "/<:"
+  | StrictSubSet -> "<<:"
+  | NotStrictSubSet -> "/<<:"
+  | In -> ":"
+  | NotIn -> "/:"
+
+  | Closure -> "closure"
   | Card -> "card"
-  | Intersection -> "/\\"
-  | Union -> "\\/"
+  | InterSets -> "/\\"
+  | UnionSets -> "\\/"
   | Difference -> "-"
-  | First -> "first"
+  | Front -> "first"
   | Last -> "tail"
   | Vide -> "{}"
-  | Equal -> "="
-  | Sup -> ">"
-  | Low -> "<"
-  | Supequal -> ">="
-  | Lowequal -> "<="
-  | Different -> "/="
-  | Multiply -> "*"
-  | Divide -> "/"
+  | Mul -> "*"
+  | Div -> "/"
   | Plus -> "+"
   | Minus -> "-"
-  | And -> " & "
-  | Or -> " or "
-  | Implies -> " => "
   | Not -> "not"
-  | Belong -> ":"
-  | Inclusion -> "<:"
+
   | Addition -> "\\/"
-  | Resdom -> "<|"
-  | Produit_cartesien -> "*"
-  | Antirestriction -> "<<|"
   | Soustraction -> "-"
-  | CoAntirestriction -> "|>>"
+  | DomRestrict -> "<|"
+  | CartesianProd -> "*"
+  | DomSubstract -> "<<|"
+  | RanSubstract -> "|>>"
   | Produit_parallel -> "||"
   | Produit_direct -> "><"
   | Composition -> ";"
-  | Surcharge -> "<+"
+  | OverRideFwd -> "<+"
   | _ -> ""
 ;;
 
@@ -155,7 +163,7 @@ let rec exp_droite u =
 	let v = (exp_droite a)^(code_op b)^(exp_droite c) in
 	  begin
 	    match b with
-		Composition | Resdom -> "("^v^")"
+		Composition | DomRestrict -> "("^v^")"
 	      | _ -> v
 	  end
     | Par_list a -> lsep_str (List.map exp_droite a) ","
@@ -163,7 +171,7 @@ let rec exp_droite u =
     | Type_base a -> code_type a
     | Val_av a -> (exp_droite a)^"$0"
     | Dom a -> "dom("^(exp_droite a)^")"
-    | Inv a -> "("^(exp_droite a)^")~" 
+    | Tilde a -> "("^(exp_droite a)^")~" 
     | Ens a ->"{"^(exp_droite a)^"}"
     | Rel(a,b,c) -> "("^(exp_droite a)^(fonct b)^(exp_droite c)^")"
     | Tuple(a,b) -> (exp_droite a)^"|->"^(exp_droite b)
@@ -320,65 +328,67 @@ let code_sets e =
 ;;
 
 (** codage des différentes clauses *)
-let clauses(Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
-		   Variables f, Invariant g, Initialisation h, Operations i) =
+let clauses lst =
   let v1 =
-    match b with
-	[] -> ""
-      | _ -> "SETS\n"^(entree(separateur (List.map code_sets b) " ^"))^"\n"
+    let b = cl_sets lst in
+      match b with
+	  [] -> ""
+	| _ -> "SETS\n"^(entree(separateur (List.map code_sets b) " ^"))^"\n"
   and v2 =
-    match c with
-	[] -> ""
-      | _ -> "\nUSES\n"^(entree(separateur (List.map devar c) ","))^"\n"
+    let c = cl_uses lst in
+      match c with
+	  [] -> ""
+	| _ -> "\nUSES\n"^(entree(separateur (List.map devar c) ","))^"\n"
   and v3 =
-    match c1 with
-	[] -> ""
-      | _ -> "EXTENDS\n"^(entree(separateur (List.map devar c1) ","))^"\n"
+    let c1 = cl_extends lst in
+      match c1 with
+	  [] -> ""
+	| _ -> "EXTENDS\n"^(entree(separateur (List.map devar c1) ","))^"\n"
   and v4 =
-    match d with
-	[] -> ""
-      | _ -> "INCLUDES\n"^(entree(separateur (List.map devar d) ","))^"\n"
+    let d = cl_includes lst in
+      match d with
+	  [] -> ""
+	| _ -> "INCLUDES\n"^(entree(separateur (List.map devar d) ","))^"\n"
   and v5 =
-    match j with
-	[] -> ""
-      | _ -> "PROMOTES\n"^(entree(separateur (List.map devar j) ","))^"\n"    
+    let j = cl_promotes lst in
+      match j with
+	  [] -> ""
+	| _ -> "PROMOTES\n"^(entree(separateur (List.map devar j) ","))^"\n"    
   and v6 =
-    match e with
-	[] -> ""
-      | _ -> "DEFINITIONS\n"^(entree(separateur (code_def e) " ^"))^"\n"
+    let e = cl_definitions lst in
+      match e with
+	  [] -> ""
+	| _ -> "DEFINITIONS\n"^(entree(separateur (code_def e) " ^"))^"\n"
   and v7 =
-    match f with
-	[] -> ""
-      | _ -> "VARIABLES\n"^(entree(separateur (List.map devar f) ","))^"\n"
+    let f = cl_variables lst in
+      match f with
+	  [] -> ""
+	| _ -> "VARIABLES\n"^(entree(separateur (List.map devar f) ","))^"\n"
   and v8 =
-    match g with
-	[] -> ""
-      | _ -> "INVARIANT\n"^(entree(separateur (List.map pred g) "&"))^"\n"
+    let g = cl_invariant lst in
+      match g with
+	  [] -> ""
+	| _ -> "INVARIANT\n"^(entree(separateur (List.map pred g) "&"))^"\n"
   and v9 =
-    match h with
-	Parallel [] -> ""
-      | _ -> "INITIALISATION\n"^(sub h)
+    let h = cl_initialisation lst in
+      match h with
+	  Parallel [] -> ""
+	| _ -> "INITIALISATION\n"^(sub h)
   and v10 =
-    match i with
-	[] -> ""
-      | _ -> "\nOPERATIONS\n"^(liste_oper i)^"\n"
+    let i = cl_operations lst in
+      match i with
+	  [] -> ""
+	| _ -> "\nOPERATIONS\n"^(liste_oper i)^"\n"
   in
     v1^v2^v3^v4^v5^v6^v7^v8^v9^v10^"\nEND\n"   
 
 (** codage d'une machine *)
 let rec machine u =
   match u with
-      Machine(a, Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
-	    Variables f, Invariant g, Initialisation h, Operations i) ->
-	"\nMACHINE "^(devar a)^"\n"^
-	(clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
-			 Variables f, Invariant g, Initialisation h, Operations i))
-
-    | Refinement(a, a1, Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
-		 Variables f, Invariant g, Initialisation h, Operations i) ->
-	"\nREFINEMENT "^(devar a)^"\nREFINES "^(devar a1)^"\n"^
-	(clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
-			 Variables f, Invariant g, Initialisation h, Operations i))
+      Machine ((a, _), lst) ->
+	"\nMACHINE "^(devar a)^"\n"^(clauses lst)
+    | Refinement ((a, _), a1, lst) ->
+	"\nREFINEMENT "^(devar a)^"\nREFINES "^(devar a1)^"\n"^(clauses lst)
     | _ -> failwith "machine()"
 
 
@@ -397,28 +407,33 @@ let rec var_str b =
 (** ??? écriture des opérateurs (-> incomplet ?) ??? *)	
 and op_str = function
     Card -> "Card"
-  | Intersection -> "Intersection"
-  | Union -> "Union"
+  | InterSets -> "InterSets"
+  | UnionSets -> "UnionSets"
   | Difference -> "Difference"
-  | First -> "First"
+  | Front -> "Front"
   | Last -> "Last"
   | Vide -> "Vide"
   | Equal -> "Equal"
-  | Sup -> "Sup"
-  | Low -> "Low"
-  | Supequal -> "Supequal"
-  | Lowequal -> "Lowequal"
-  | Different -> "Different"
-  | Multiply -> "Multiply"
-  | Divide -> "Divide"
+  | NotEqual -> "NotEqual"
+  | Less -> "Less"
+  | LessEqual -> "LessEqual"
+  | Greater -> "Greater"
+  | GreaterEqual -> "GreaterEqual"
+  | SubSet -> "SubSet"
+  | NotSubSet -> "NotSubSet"
+  | StrictSubSet -> "StrictSubSet"
+  | NotStrictSubSet -> "NotStrictSubSet"
+  | In -> "In"
+  | NotIn -> "NotIn"
+  | Mul -> "Mul"
+  | Div -> "Div"
   | Plus -> "Plus"
   | Minus -> "Minus"
-  | And -> "And"
-  | Or -> "Or"
-  | Implies -> "Implies"
   | Not -> "Not"
-  | Belong -> "Belong"
-  | Inclusion -> "Inclusion"
+  | Or -> "Or"
+  | And -> "And"
+  | Implies -> "Implies"
+  | Equiv -> "Equiv"
   | _ -> failwith "op_str()"
 
 (** écriture des expressions gauches *)
@@ -516,22 +531,18 @@ and oper_str (Oper (c,d,e,Pre f,g)) =
 (** écriture d'une machine B *)
 and const_str b =
   match b with
-      Machine(a, Sets c, Uses d, Extends e, Includes f, Promotes g, Definitions h,
-	    Variables i, Invariant j, Initialisation k, Operations l) ->
+      Machine ((a, _), lst) ->
 	"Machine (\n\t"^
 	"Var ("^(devar a)^")\n"^
-(*
-	"Sets ("^(lsep_str (List.map devar c) " ")^")\n\t"^
-*)
-        "SETS\n"^(entree (separateur (List.map code_sets c) " ^"))^"\n"^
-	"Uses ("^(lsep_str (List.map devar d) " ")^")\n\t"^
-	"Extends ("^(lsep_str (List.map devar e) " ")^")\n\t"^
-	"Includes ("^(lsep_str (List.map devar f) " ")^")\n\t"^
-	"Promotes ("^(lsep_str (List.map devar g) " ")^")\n\t"^
-	"Definitions ("^(lsep_str (List.map def_str h) " ")^")\n\t"^
-	"Variables ("^(lsep_str (List.map devar i) " ")^")\n\t"^
-	"Invariant ("^(lsep_str (List.map pred_str j) " ")^")\n\t"^
-	"Initialisation (" (* ??? *) ^")\n\t"^
-	"Operations ("^(lsep_str (List.map oper_str l) " ")^")\n         )"
+        "SETS\n"^(entree (separateur (List.map code_sets (cl_sets lst)) " ^"))^"\n"^
+	"Uses ("^(lsep_str (List.map devar (cl_uses lst)) " ")^")\n\t"^
+	"Extends ("^(lsep_str (List.map devar (cl_extends lst)) " ")^")\n\t"^
+	"Includes ("^(lsep_str (List.map devar (cl_includes lst)) " ")^")\n\t"^
+	"Promotes ("^(lsep_str (List.map devar (cl_promotes lst)) " ")^")\n\t"^
+	"Definitions ("^(lsep_str (List.map def_str (cl_definitions lst)) " ")^")\n\t"^
+	"Variables ("^(lsep_str (List.map devar (cl_variables lst)) " ")^")\n\t"^
+	"Invariant ("^(lsep_str (List.map pred_str (cl_invariant lst)) " ")^")\n\t"^
+	"Initialisation (" (* ??? cl_initialisation lst ??? *) ^")\n\t"^
+	"Operations ("^(lsep_str (List.map oper_str (cl_operations lst)) " ")^")\n         )"
     | _ -> failwith "const_str()"
-	
+

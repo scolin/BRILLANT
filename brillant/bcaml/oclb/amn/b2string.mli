@@ -68,9 +68,7 @@ val liste_oper : B.operation list -> string
 val code_sets : B.set -> string
 
 (** codage des différentes clauses *)
-val clauses :
-  B.sets * B.uses * B.extends * B.includes * B.promotes * B.definitions *
-  B.variables * B.invariant * B.initialisation * B.operations -> string
+val clauses : B.clause list -> string
 
 (** codage d'une machine *)
 val machine : B.amn -> string

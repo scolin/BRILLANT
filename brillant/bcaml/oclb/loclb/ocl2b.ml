@@ -85,17 +85,17 @@ and ocl_b ocl =
     et des opérateurs B ensemblistes ou sur les suites *)
     let map_op = function
 	Ocl.Size  -> B.Card
-      | Ocl.Intersection _ -> B.Intersection
-      | Ocl.Union _ -> B.Union
+      | Ocl.Intersection _ -> B.InterSets
+      | Ocl.Union _ -> B.UnionSets
       | Ocl.Difference _ -> B.Difference
-      | Ocl.Including _ -> B.Union
+      | Ocl.Including _ -> B.UnionSets
       | Ocl.Excluding _ -> B.Difference
       | Ocl.Count -> B.Card
-      | Ocl.First -> B.First
+      | Ocl.First -> B.Front
       | Ocl.Last -> B.Last
       | Ocl.At _ -> B.At
-      | Ocl.Append _ -> B.Append
-      | Ocl.Prepend _ -> B.Prepend
+      | Ocl.Append _ -> B.AppendSeq
+      | Ocl.Prepend _ -> B.PrependSeq
       | _ -> failwith "map_property()"
     in
       match u with
@@ -116,9 +116,9 @@ and ocl_b ocl =
 	| Ocl.Last 
 	    -> B.Op_un (map_op u,ocl_b v)
 	| Ocl.Is_empty -> B.Op_bin (ocl_b v, B.Equal, B.Empty_set)
-	| Ocl.Is_notempty -> B.Op_bin (ocl_b v, B.Different, B.Empty_set)
-	| Ocl.Includes a -> B.Op_bin (ocl_b a, B.Belong, ocl_b v)
-	| Ocl.Includes_all a -> B.Op_bin (ocl_b a, B.Inclusion, ocl_b v)
+	| Ocl.Is_notempty -> B.Op_bin (ocl_b v, B.NotEqual, B.Empty_set)
+	| Ocl.Includes a -> B.Op_bin (ocl_b a, B.In, ocl_b v)
+	| Ocl.Includes_all a -> B.Op_bin (ocl_b a, B.SubSet, ocl_b v)
 	| Ocl.Select  a -> get_obj(); select (a,v)
 	| Ocl.Reject a -> get_obj(); reject (a,v)
 	| Ocl.Collect a -> get_obj(); collect2 (a,v)
@@ -131,11 +131,11 @@ and ocl_b ocl =
   and map_rel_exp (u,v,w) =
     let map_op2 = function
 	Ocl.Equal -> B.Equal
-      | Ocl.Sup -> B.Sup
-      | Ocl.Low -> B.Low
-      | Ocl.Supequal -> B.Supequal
-      | Ocl.Lowequal -> B.Lowequal
-      | Ocl.Different -> B.Different
+      | Ocl.Sup -> B.Greater
+      | Ocl.Low -> B.Less
+      | Ocl.Supequal -> B.GreaterEqual
+      | Ocl.Lowequal -> B.LessEqual
+      | Ocl.Different -> B.NotEqual
     in
       match u with
 	  Ocl.Equal 
@@ -174,8 +174,8 @@ and ocl_b ocl =
   (** traduction des opérateurs multiplicatifs (multiplication et division) *)
   and map_mult_exp (u,v,w) =
     let map_op2 = function
-	Ocl.Multiply -> B.Multiply
-      | Ocl.Divide -> B.Divide
+	Ocl.Multiply -> B.Mul
+      | Ocl.Divide -> B.Div
     in
       match u with
 	  Ocl.Multiply | Ocl.Divide ->
@@ -186,7 +186,7 @@ and ocl_b ocl =
   and map_unary_exp (u,v,w) =
     match u with
 	Ocl.Not -> B.Op_un (B.Not, ocl_b v)
-      | Ocl.Minus_op -> B.Op_un (B.Minus, ocl_b v)
+      | Ocl.Minus_op -> B.Op_un (B.UMinus, ocl_b v)
 (*MG      | _ -> failwith "map_unary_exp()" *)
 
   in
@@ -268,7 +268,7 @@ and decl ocl =
 and decl2 ocl =
   let rec nlist (u,v) =
     match u with
-	Ocl.Name_lit w -> B.Exp_rel (nlit u,B.Belong,B.Type_base(B.Var2 (class_var v)))
+	Ocl.Name_lit w -> B.Exp_rel (nlit u,B.In,B.Type_base(B.Var2 (class_var v)))
       | Ocl.Nlist (x,y) ->  B.Exp_rel (nlist(x,v),B.And,nlist(y,v))
       | _ -> failwith "nlist()"
   in	      
@@ -282,7 +282,7 @@ and decl2 ocl =
 and map_decl_prop (c,d) =
   let rec nlist (u,v) =
     match u with
-	Ocl.Name_lit w -> B.Exp_rel (nlit u,B.Belong,ocl_b v)
+	Ocl.Name_lit w -> B.Exp_rel (nlit u,B.In,ocl_b v)
       | Ocl.Nlist (x,y) -> B.Exp_rel (nlist(x,v),B.And,nlist(y,v))
       | _ -> failwith "nlist()"
   in	      
@@ -314,8 +314,8 @@ and typespec ocl =
 	end
     | Ocl.Coll_type (a,b) -> 
 	begin match a with
-	    Ocl.Set | Ocl.Collection | Ocl.Bag -> B.POW(B.Var2 (get_id b))
-	  | Ocl.Sequence -> B.SEQ(B.Var2 (get_id b))
+	    Ocl.Set | Ocl.Collection | Ocl.Bag -> B.Pow(B.Var2 (get_id b))
+	  | Ocl.Sequence -> B.Seq(B.Var2 (get_id b))
 	end
 
 (*MG     | _ -> failwith "typespec()" *)
@@ -484,12 +484,12 @@ and constraint_conv ocl =
 	      B.Empty_set ->
 		[B.Dev_tq ( [B.Var "res"],
 			    B.Op_bin(B.Type_base(B.Var2 "res"),
-				     B.Belong,
+				     B.In,
 				     B.Type_base(typespec f)) )]
 	    | g -> 
 		[B.Dev_tq ( [B.Var "res"],
 			    B.Op_bin(B.Op_bin(B.Type_base(B.Var2 "res"),
-					      B.Belong,
+					      B.In,
 					      B.Type_base(typespec f)),
 				     B.And,
 				     g) )]
@@ -570,21 +570,29 @@ and constraint_conv ocl =
   in
     match ocl with
 	Ocl.Constraint4 (a,b) -> 
-	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
-		  B.Definitions [], B.Variables [], B.Invariant [eval_context (a,b)],
-		  B.Initialisation(B.Parallel []), B.Operations [] )
+	  B.Machine (
+	    (B.def_ident "OCL", []),
+	    [ B.Sets []; B.Uses []; B.Extends []; B.Includes []; B.Promotes[];
+	      B.Definitions []; B.VariablesAbstract []; B.Invariant [eval_context (a,b)];
+	      B.Initialisation(B.Parallel []); B.Operations [] ] )
       | Ocl.Constraint1 (a,b) -> 
-	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
-		  B.Definitions [], B.Variables [], B.Invariant [],
-		  B.Initialisation(B.Parallel []), B.Operations [eval_pre(a,b,[])] )
+	  B.Machine (
+	    (B.def_ident "OCL", []),
+	    [ B.Sets []; B.Uses []; B.Extends []; B.Includes []; B.Promotes[];
+	      B.Definitions []; B.VariablesAbstract []; B.Invariant [];
+	      B.Initialisation(B.Parallel []); B.Operations [eval_pre(a,b,[])] ] )
       | Ocl.Constraint2 (a,b) ->
-	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
-		  B.Definitions [], B.Variables [], B.Invariant [],
-		  B.Initialisation(B.Parallel []), B.Operations [eval_post(a,b)] )
+	  B.Machine (
+	    (B.def_ident "OCL", []),
+	    [ B.Sets []; B.Uses []; B.Extends []; B.Includes []; B.Promotes[];
+	      B.Definitions []; B.VariablesAbstract []; B.Invariant [];
+	      B.Initialisation(B.Parallel []); B.Operations [eval_post(a,b)] ] )
       | Ocl.Constraint3 (a,b,c) -> 
-	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
-		  B.Definitions [], B.Variables [], B.Invariant [],
-		  B.Initialisation(B.Parallel []), B.Operations [eval_pre(a,b,[c])] )
+	  B.Machine (
+	    (B.def_ident "OCL", []),
+	    [ B.Sets []; B.Uses []; B.Extends []; B.Includes []; B.Promotes[];
+	      B.Definitions []; B.VariablesAbstract []; B.Invariant [];
+	      B.Initialisation(B.Parallel []); B.Operations [eval_pre(a,b,[c])] ] )
       | _ -> failwith "constraint_conv()"
 
 
@@ -770,7 +778,7 @@ and get_subst_vars v =
 	  end
       | B.Val_av a -> get_subst_vars a
       | B.Dom a -> get_subst_vars a
-      | B.Inv a -> get_subst_vars a
+      | B.Tilde a -> get_subst_vars a
       | B.Ens a -> get_subst_vars a
       | B.Rel(a,b,c) -> (get_subst_vars a)@(get_subst_vars c)
       | B.Tuple(a,b) -> (get_subst_vars a)@(get_subst_vars b)
@@ -974,42 +982,42 @@ and assoc (Uml.Association(a,b)) =
   in
     match m_a,m_b with
 	Uml.Multiplicity(Uml.Range("0","1")),Uml.Multiplicity(Uml.Range("0","1")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Partial_inj,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.PartialInj,y))
       | Uml.Multiplicity(Uml.Range("0","1")),Uml.Multiplicity(Uml.Range("1","")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Partial_bij,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.PartialBij,y))
       | Uml.Multiplicity(Uml.Range("0","1")),Uml.Multiplicity(Uml.Range("0","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Partial_fun,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.PartialFunc,y))
       | Uml.Multiplicity(Uml.Range("0","1")),Uml.Multiplicity(Uml.Range("1","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Partial_sur,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.PartialSurj,y))
 
       |	Uml.Multiplicity(Uml.Range("1","")),Uml.Multiplicity(Uml.Range("0","1")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Injection,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.TotalInj,y))
       | Uml.Multiplicity(Uml.Range("1","")),Uml.Multiplicity(Uml.Range("1","")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Bijection,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.TotalBij,y))
       | Uml.Multiplicity(Uml.Range("1","")),Uml.Multiplicity(Uml.Range("0","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Function,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.TotalFunc,y))
       | Uml.Multiplicity(Uml.Range("1","")),Uml.Multiplicity(Uml.Range("1","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Surjection,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.TotalSurj,y))
 
       |	Uml.Multiplicity(Uml.Range("0","*")),Uml.Multiplicity(Uml.Range("0","1")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Partial_fun,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.PartialFunc,y))
       | Uml.Multiplicity(Uml.Range("0","*")),Uml.Multiplicity(Uml.Range("1","")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Function,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.TotalFunc,y))
       | Uml.Multiplicity(Uml.Range("0","*")),Uml.Multiplicity(Uml.Range("0","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
       | Uml.Multiplicity(Uml.Range("0","*")),Uml.Multiplicity(Uml.Range("1","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
 
       |	Uml.Multiplicity(Uml.Range("1","*")),Uml.Multiplicity(Uml.Range("0","1")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Partial_sur,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.PartialSurj,y))
       | Uml.Multiplicity(Uml.Range("1","*")),Uml.Multiplicity(Uml.Range("1","")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Surjection,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.TotalSurj,y))
       | Uml.Multiplicity(Uml.Range("1","*")),Uml.Multiplicity(Uml.Range("0","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
       | Uml.Multiplicity(Uml.Range("1","*")),Uml.Multiplicity(Uml.Range("1","*")) ->
-	  B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
+	  B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
 
-      |	_ -> B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
+      |	_ -> B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
 
 (** traduction des attributs de classes en relations (ou fonctions) B
 @param v un attribut
@@ -1041,12 +1049,12 @@ and attrib (v,w) =
     B.Type_base(B.Var2(class_var(Ocl.Type_lit a_t)))
   in
     match a_m with
-	Uml.Multiplicity(Uml.Range("*","")) -> B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
-      | Uml.Multiplicity(Uml.Range("0","*")) -> B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
-      | Uml.Multiplicity(Uml.Range("0","1")) -> B.Exp_rel(u,B.Belong,B.Rel(x,B.Partial_fun,y))
-      | Uml.Multiplicity(Uml.Range("1","")) -> B.Exp_rel(u,B.Belong,B.Rel(x,B.Function,y))
-      | Uml.Multiplicity(Uml.Range("1","*")) -> B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))
-      | _ -> B.Exp_rel(u,B.Belong,B.Rel(x,B.Relation,y))	
+	Uml.Multiplicity(Uml.Range("*","")) -> B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
+      | Uml.Multiplicity(Uml.Range("0","*")) -> B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
+      | Uml.Multiplicity(Uml.Range("0","1")) -> B.Exp_rel(u,B.In,B.Rel(x,B.PartialFunc,y))
+      | Uml.Multiplicity(Uml.Range("1","")) -> B.Exp_rel(u,B.In,B.Rel(x,B.TotalFunc,y))
+      | Uml.Multiplicity(Uml.Range("1","*")) -> B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))
+      | _ -> B.Exp_rel(u,B.In,B.Rel(x,B.Relation,y))	
 
 
 
@@ -1128,7 +1136,7 @@ and collect1 (u,v) =
 				      B.And,
 				      B.Exp_rel (
 					B.Type_base(B.Var2 "res"),
-					B.Belong,
+					B.In,
 					ocl_b(map_prop(a,b)) ) ) ) ) )
 	  | Ocl.Prim_exp (c) ->
 	      B.Ran ( B.Def_set ( (get_vars a)@[B.Var "res"],
@@ -1137,7 +1145,7 @@ and collect1 (u,v) =
 				    B.And,
 				    B.Exp_rel (
 				      B.Type_base(B.Var2 "res"),
-				      B.Belong,
+				      B.In,
 				      ocl_b(map_prop(a,b)) ) ) ) )
 	  | _ -> failwith "collect()"
 	end
@@ -1217,7 +1225,7 @@ and iterate (u,v) =
 					  B.And,map_decl_prop(a,v)),
 				ocl_b(map_prop(a,b_exp))) in
 		      if acc g<>"1" 
-		      then B.Op_bin(ocl_b g,B.Multiply,mult_exp) 
+		      then B.Op_bin(ocl_b g,B.Mul,mult_exp) 
 		      else mult_exp
 		| _ -> failwith "iterate()"
 	      end
@@ -1248,7 +1256,7 @@ and iterate (u,v) =
 					      map_decl_prop(a,v),
 					      ocl_b(map_prop(a,b_exp)) ) in
 		      if acc g<>"1" 
-		      then B.Op_bin(ocl_b g,B.Multiply,mult_exp) 
+		      then B.Op_bin(ocl_b g,B.Mul,mult_exp) 
 		      else mult_exp
 		| _ -> failwith "iterate()"
 	      end
