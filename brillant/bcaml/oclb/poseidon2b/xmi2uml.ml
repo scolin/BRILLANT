@@ -276,7 +276,7 @@ let get_class_association_list t base =
       Not_found -> []
 
 
-(** renvoit la liste des classes qui héritent de cette classe *)
+(** renvoit la liste des super-classes dont cette classe hérite *)
 and get_inheritance_list id base =
   let rec get_parent_name idp lp =
     match lp with
@@ -310,8 +310,18 @@ and get_inheritance_list id base =
 	      let lst1 = get_list "UML:Class" base false
 	      and lst2 = get_list "UML:AssociationClass" base false in
 	      let n = get_parent_name idp (lst1 @ lst2) in
-		print_endline ("\t\t* Héritage de la classe: "^n);
-		(Uml.Generalization (Uml.Parent n)) :: process_list q
+		if n <> ""
+		then
+		  begin
+		    print_endline ("\t\t* Héritage de la classe: "^n);
+		    (Uml.Generalization (Uml.Parent n)) :: process_list q
+		  end
+		else
+		  begin
+		    print_endline ("\t\t* Héritage non pris en compte "
+		    ^"(la super-classe est anonyme) !");
+		    process_list q
+		  end
 	    else process_list q
   in
     process_list (get_list "UML:Generalization" base false)

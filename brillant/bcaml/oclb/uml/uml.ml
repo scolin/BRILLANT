@@ -26,7 +26,7 @@ and uml_class = Class of
   ( name                   (* nom de la classe *)
     * multiplicity         (* nb d'instances de la classe pouvant être créées *)
     * association list     (* si la classe est une classe-association *)
-    * inheritance list     (* classes qui héritent de cette classe *)
+    * inheritance list     (* super-classes dont cette classe hérite *)
     * attribute list       (* attributs de la classe *)
     * operation list       (* opérations de la classe *)
     * uml_constraint list  (* contraintes OCL liées à cette classe *)

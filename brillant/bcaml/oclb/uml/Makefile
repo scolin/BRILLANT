@@ -15,11 +15,11 @@ RESULT=libUML
 ARCH=byte
 
 
+
 all: $(ARCH)-code-library
+
 
 
 include $(OCAMLMAKEFILE)
 include $(OCDOCMAKEFILE)
-
-#include /usr/share/ocaml-tools/OCamlMakefile
 
