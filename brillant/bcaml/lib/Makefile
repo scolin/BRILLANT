@@ -17,11 +17,14 @@ SOURCES+= benv_basic.ml
 SOURCES+= benv.ml
 #SOURCES+= bgraph_old.ml
 SOURCES+= bgraph.ml
+SOURCES+= bgraph.mli
 SOURCES+= project.ml
 SOURCES+= gsl_adt.ml
 SOURCES+= gsl_acc.ml
 SOURCES+= gsl_lib.ml
+SOURCES+= gsl_lib.mli
 SOURCES+= gsl.ml
+SOURCES+= gsl.mli
 
 
 #####################################################################
@@ -29,9 +32,9 @@ SOURCES+= gsl.ml
 RESULT = libBlib
 
 all: $(ARCH)-code-library
-	@echo " ========================================================"
+#	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
-	@echo " ========================================================"
+#	@echo " ========================================================"
 
 INCDIRS = 
 INCDIRS+= ../messages
@@ -56,3 +59,4 @@ LIBS+= libBparser
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
+include $(TOPPATH)/Makefile.odoc
