@@ -6,7 +6,7 @@ TOPDIR=..
 OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
 
 SOURCES=
-SOURCES+=uml_abs.ml
+SOURCES+=uml.ml
 SOURCES+=pn_exemple.ml
 
 

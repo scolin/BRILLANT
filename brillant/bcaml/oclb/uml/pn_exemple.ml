@@ -10,7 +10,7 @@
 
 
 
-open Uml_abs
+open Uml
 
 
 
