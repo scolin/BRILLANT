@@ -1,0 +1,13 @@
+Source: brillant-studiob
+Section: devel
+Priority: optional
+Maintainer: Georges Mariano <georges.mariano@inrets.fr>
+Build-Depends: debhelper (>= 4.0.0)
+Standards-Version: 3.6.0
+
+Package: brillant-studiob
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Gtkmm GUI over Atelier B (batch mode)
+  StudioB est une interface utilisateur développée par les étudiants du DESS (Master) qui permet de piloter l'atelier B graphiquement à travers son mode Batch.   Ce programme n'est pas fini mais vous disposez déjà des commandes de base de l'atelier B  ainsi que d'un éditeur intégré. 
+  Les sources sont disponibles et vous pouvez les utiliser pour améliorer cette interface. http://cvs.gna.org/viewcvs/brillant/studioB/
