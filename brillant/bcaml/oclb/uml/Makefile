@@ -2,24 +2,19 @@
 
 # $Id$
 
-TOPDIR=..
-OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
-OCDOCMAKEFILE=$(TOPDIR)/Make.gen
 
-SOURCES=
-SOURCES+=uml.ml
-SOURCES+=pn_exemple.ml
 
-RESULT=libUML
-
-ARCH=byte
+IOXMLDIR=../ioXML
 
 
 
-all: $(ARCH)-code-library
+all:
+	ocamlc -I $(IOXMLDIR) -pp "camlp4o $(IOXMLDIR)/pa_ioXML.cmo" -c uml.mli
+	ocamlc -I $(IOXMLDIR) -pp "camlp4o $(IOXMLDIR)/pa_ioXML.cmo" -c uml.ml
+
+	ocamlc uml.cmo -a -o libUML.cma pn_exemple.mli pn_exemple.ml
 
 
-
-include $(OCAMLMAKEFILE)
-include $(OCDOCMAKEFILE)
+clean:
+	-rm -f *.cm?
 
