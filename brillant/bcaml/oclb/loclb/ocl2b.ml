@@ -249,7 +249,7 @@ and nlit v =
 	  | _ -> B.Type_base(B.Var2 u)
 	end
     | Ocl.Path (u,w) -> nlit u
-    | _ -> failwith ("nlit("^(Ocl2string.pathnamelist_string v)^")")
+    | _ -> failwith ("nlit("^(Ocl2string.pathnamelist v)^")")
 
 (** ??? *)
 and decl ocl =
@@ -928,7 +928,7 @@ and map_prop (u,v) =
 @param b un nom d'attribut ou d'association (chaîne de caractères)
 @param c un nom de classe *)
 and is_property_of ((Uml.Model(name,x,y) as a),b,c) =
-  let Uml.Uml_class(d,e,ee,f,g,h,i,j) = Uml.get_class(a,c) in
+  let Uml.Class(d,e,ee,f,g,h,i,j) = Uml.get_class(a,c) in
     match d with
 	"" -> false
       | _ -> Uml.attr_name(Uml.find_attrib1(b,g))<>""
@@ -942,7 +942,7 @@ suivant qu'il s'agit d'un attribut ou d'une association
 and get_type ((Uml.Model(name,x,y) as a),b,c) =
   let d,e = (* nom et attributs de la classe *)
     match Uml.get_class(a,c) with
-	Uml.Uml_class(f,_,_,_,g,_,_,_) -> f,g
+	Uml.Class(f,_,_,_,g,_,_,_) -> f,g
 (*MG      | _-> failwith "get_type()" *)
   in
     match d with

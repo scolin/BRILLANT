@@ -148,12 +148,12 @@ let _ =
                             print_newline(); print_newline();
                             print_string "Arbre de syntaxe abstraite OCL\n";
                             print_string "------------------------------\n";
-			    print_string (Ocl2string.expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
+			    print_string (Ocl2string.expr_str ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
 		    	    let b_abs = Ocl2b.ocl_b ocl_abs in
-			    let b_conc = B2string.code_exp_droite b_abs in
+			    let b_conc = B2string.exp_droite b_abs in
                               print_string "Arbre de syntaxe abstraite B\n";
                               print_string "----------------------------\n";
-			      print_string (B2string.b_exp_string b_abs); print_newline(); flush stdout;
+			      print_string (B2string.exp_str b_abs); print_newline(); flush stdout;
 			      (ocl_conc,ocl_abs,b_abs,b_conc)
 			and
 			  get_ocl2b_constraint tx_ocl =
@@ -162,12 +162,12 @@ let _ =
                             print_newline(); print_newline();
                             print_string "Arbre de syntaxe abstraite OCL\n";
                             print_string "------------------------------\n";
-			    print_string (Ocl2string.expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
+			    print_string (Ocl2string.expr_str ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
 		    	    let b_abs = Ocl2b.constraint_conv ocl_abs in
-			    let b_conc = B2string.string_machine b_abs in
+			    let b_conc = B2string.machine b_abs in
                               print_string "Arbre de syntaxe abstraite B\n";
 			      print_string "----------------------------\n";
-			      print_string (B2string.b_const_string b_abs); print_newline(); flush stdout;
+			      print_string (B2string.const_str b_abs); print_newline(); flush stdout;
 			      (ocl_conc,ocl_abs,b_abs,b_conc)
 			in
 
@@ -189,7 +189,7 @@ let _ =
 				let tex3 = Text.create ~height:30 ~width:80 ~font:"Arial 12 italic" ~foreground:`Blue base5
 				in 
 				  pack ~fill:`Both ~expand:true [base5];
-				  Text.insert ~index:(`End,[]) ~text:((Ocl2string.expr_string b)^"\n") tex3;
+				  Text.insert ~index:(`End,[]) ~text:((Ocl2string.expr_str b)^"\n") tex3;
 				  pack ~fill:`Both ~expand:true [tex3]
 			    | "Constraint" -> 
 				let (a,b,c,d) = get_ocl2b_constraint tx1 in
@@ -198,7 +198,7 @@ let _ =
 				let tex3 = Text.create ~height:30 ~width:80 ~font:"Arial 12 italic" ~foreground:`Blue base5
 				in 
 				  pack ~fill:`Both ~expand:true [base5];
-				  Text.insert ~index:(`End,[]) ~text:((Ocl2string.expr_string b)^"\n") tex3;
+				  Text.insert ~index:(`End,[]) ~text:((Ocl2string.expr_str b)^"\n") tex3;
 				  pack ~fill:`Both ~expand:true [tex3]
 			    | _ -> failwith "display_frame()"
 

@@ -18,34 +18,34 @@ open Uml
 (* EXAMPLE 1  (Geometric figures) *)
 				   
 let fi_classes = [
-  Uml_class("Circle",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("radius",Multiplicity(Range("1","")),Real,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Point",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("px",Multiplicity(Range("1","")),Real,""); 
-	     Attribute("py",
-		       Multiplicity(Range("1","")),
-		       Real,
-		       "")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Polygon",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-            [],
-	    [],
-	    [],
-	    [])
+  Class("Circle",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("radius",Multiplicity(Range("1","")),Real,"")],
+	[],
+	[],
+	[]);
+  Class("Point",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("px",Multiplicity(Range("1","")),Real,""); 
+	 Attribute("py",
+		   Multiplicity(Range("1","")),
+		   Real,
+		   "")],
+	[],
+	[],
+	[]);
+  Class("Polygon",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+        [],
+	[],
+	[],
+	[])
 ]
 		    
 and fi_assocs = [
@@ -74,40 +74,40 @@ and fi_assocs = [
 (* EXAMPLE 2  (Documentation 1.4) *)
 
 and ee_classes = [
-  Uml_class("Person",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("isMarried",Multiplicity(Range("1","")),Boolean,"");
-	     Attribute("isUnemployed",Multiplicity(Range("1","")),Att_type "Date","");
-	     Attribute("birthDate",Multiplicity(Range("1","")),Att_type "Date","");
-	     Attribute("sex",Multiplicity(Range("1","")),Att_type "Sex","");
-	     Attribute("lastName",Multiplicity(Range("1","")),Str,"");
-	     Attribute("firstName",Multiplicity(Range("1","")),Str,"");
-	     Attribute("age",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Company",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("name",Multiplicity(Range("1","")),Str,"");
-	     Attribute("numberOfEmployees",Multiplicity(Range("1","")),Integer,"");
-	     Attribute("stockPrice",Multiplicity(Range("1","")),Real,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Job",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("title",Multiplicity(Range("1","")),Str,"");
-	     Attribute("startDate",Multiplicity(Range("1","")),Att_type "Date","");
-	     Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    [])
+  Class("Person",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("isMarried",Multiplicity(Range("1","")),Boolean,"");
+	 Attribute("isUnemployed",Multiplicity(Range("1","")),Att_type "Date","");
+	 Attribute("birthDate",Multiplicity(Range("1","")),Att_type "Date","");
+	 Attribute("sex",Multiplicity(Range("1","")),Att_type "Sex","");
+	 Attribute("lastName",Multiplicity(Range("1","")),Str,"");
+	 Attribute("firstName",Multiplicity(Range("1","")),Str,"");
+	 Attribute("age",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[]);
+  Class("Company",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("name",Multiplicity(Range("1","")),Str,"");
+	 Attribute("numberOfEmployees",Multiplicity(Range("1","")),Integer,"");
+	 Attribute("stockPrice",Multiplicity(Range("1","")),Real,"")],
+	[],
+	[],
+	[]);
+  Class("Job",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("title",Multiplicity(Range("1","")),Str,"");
+	 Attribute("startDate",Multiplicity(Range("1","")),Att_type "Date","");
+	 Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[])
 ]
 
 and ee_assocs = [
@@ -145,63 +145,63 @@ and ee_assocs = [
 (* EXAMPLE 3  (The Royal and Loyal) *)
 
 and rl_classes = [
-  Uml_class("Customer",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("name",Multiplicity(Range("1","")),Str,"");
-	     Attribute("title",Multiplicity(Range("1","")),Str,"");
-	     Attribute("isMale",Multiplicity(Range("1","")),Boolean,"");
-	     Attribute("dateOfBirth",Multiplicity(Range("1","")),Att_type "Date","");
-	     Attribute("age",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("LoyaltyProgram",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [],
-	    [],
-	    [],
-	    []);
-  Uml_class("Membership",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [],
-	    [],
-	    [],
-	    []);
-  Uml_class("CustomerCard",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("valid",Multiplicity(Range("1","")),Boolean,"");
-	     Attribute("validFrom",Multiplicity(Range("1","")),Att_type "Date","");
-	     Attribute("goodThru",Multiplicity(Range("1","")),Att_type "Date","");
-	     Attribute("color",Multiplicity(Range("1","")),Att_type "enum{silver,gold}","");
-	     Attribute("printedName",Multiplicity(Range("1","")),Str,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("LoyaltyAccount",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("points",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Transaction",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("points",Multiplicity(Range("1","")),Integer,"");
-	     Attribute("date",Multiplicity(Range("1","")),Att_type "Date","")],
-	    [],
-	    [],
-	    [])
+  Class("Customer",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("name",Multiplicity(Range("1","")),Str,"");
+	 Attribute("title",Multiplicity(Range("1","")),Str,"");
+	 Attribute("isMale",Multiplicity(Range("1","")),Boolean,"");
+	 Attribute("dateOfBirth",Multiplicity(Range("1","")),Att_type "Date","");
+	 Attribute("age",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[]);
+  Class("LoyaltyProgram",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[],
+	[],
+	[],
+	[]);
+  Class("Membership",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[],
+	[],
+	[],
+	[]);
+  Class("CustomerCard",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("valid",Multiplicity(Range("1","")),Boolean,"");
+	 Attribute("validFrom",Multiplicity(Range("1","")),Att_type "Date","");
+	 Attribute("goodThru",Multiplicity(Range("1","")),Att_type "Date","");
+	 Attribute("color",Multiplicity(Range("1","")),Att_type "enum{silver,gold}","");
+	 Attribute("printedName",Multiplicity(Range("1","")),Str,"")],
+	[],
+	[],
+	[]);
+  Class("LoyaltyAccount",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("points",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[]);
+  Class("Transaction",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("points",Multiplicity(Range("1","")),Integer,"");
+	 Attribute("date",Multiplicity(Range("1","")),Att_type "Date","")],
+	[],
+	[],
+	[])
 ]
 		   
 and rl_assocs = [
@@ -266,54 +266,54 @@ and rl_assocs = [
 (* EXAMPLE 4  (Company model) *)
 
 and co_classes = [
-  Uml_class("Employee",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("eName",Multiplicity(Range("1","")),Str,"");
-	     Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Department",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("dName",Multiplicity(Range("1","")),Str,"");
-	     Attribute("location",Multiplicity(Range("1","")),Str,"");
-	     Attribute("dBudget",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Project",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("pName",Multiplicity(Range("1","")),Str,"");
-	     Attribute("pBudget",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Company",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("cName",Multiplicity(Range("1","")),Str,"");
-	     Attribute("numberEmployees",Multiplicity(Range("1","")),Integer,"");
-	     Attribute("stockPrice",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    []);
-  Uml_class("Job",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("title",Multiplicity(Range("1","")),Str,"");
-	     Attribute("startDate",Multiplicity(Range("1","")),Att_type "Date","");
-	     Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
-	    [],
-	    [],
-	    [])
+  Class("Employee",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("eName",Multiplicity(Range("1","")),Str,"");
+	 Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[]);
+  Class("Department",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("dName",Multiplicity(Range("1","")),Str,"");
+	 Attribute("location",Multiplicity(Range("1","")),Str,"");
+	 Attribute("dBudget",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[]);
+  Class("Project",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("pName",Multiplicity(Range("1","")),Str,"");
+	 Attribute("pBudget",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[]);
+  Class("Company",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("cName",Multiplicity(Range("1","")),Str,"");
+	 Attribute("numberEmployees",Multiplicity(Range("1","")),Integer,"");
+	 Attribute("stockPrice",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[]);
+  Class("Job",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("title",Multiplicity(Range("1","")),Str,"");
+	 Attribute("startDate",Multiplicity(Range("1","")),Att_type "Date","");
+	 Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
+	[],
+	[],
+	[])
 ]
 	    
 and co_assocs = [
@@ -369,80 +369,80 @@ and co_assocs = [
 (* PASSAGE A NIVEAU *)
 
 and pn_classes = [
-  Uml_class("BarrierSensor",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("state",Multiplicity(Range("1","")),Att_type "BARRIERstate","")],
-	    [Uml_operation("getBarrierState",[],[])],
-	    [],
-	    []);
-  Uml_class("Light",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("state",Multiplicity(Range("1","")),Att_type "LIGHTstate","")],
-	    [Uml_operation("turnOn",[],[]);
-	     Uml_operation("turnOff",[],[])],
-	    [],
-	    []);
-  Uml_class("Barrier",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("state",Multiplicity(Range("1","")),Att_type "BARRIERstate","")],
-	    [Uml_operation("open",[],[]);
-	     Uml_operation("close",[],[])],
-	    [],
-	    []);
-  Uml_class("LevelCrossingCS",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("state",Multiplicity(Range("1","")),Att_type "RLCstate","");
-	    Attribute("trainPosition",Multiplicity(Range("1","")),Att_type "TrainPosition","")],
-	    [Uml_operation("openBarrier",[],[]);
-	     Uml_operation("closeBarrier",[],[]);
-	     Uml_operation("turnOnRedLight",[],[]);
-	     Uml_operation("turnOnYellowLight",[],[]);
-	     Uml_operation("turnOffRedLight",[],[]);
-	     Uml_operation("turnOffYellowLight",[],[]);
-	     Uml_operation("ackRequest",[],[]);
-	     Uml_operation("detectTrain",[],[])],
-	    [],
-	    []);
-  Uml_class("VehicleSensor",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [],
-	    [Uml_operation("sendSignal",[],[])],
-	    [],
-	    []);
-  Uml_class("OperationsCenter",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [],
-	    [],
-	    [],
-	    []);
-  Uml_class("TrainborneCS",
-	    Multiplicity(Range("0","50")),
-	    [],
-	    [],
-	    [Attribute("state",Multiplicity(Range("1","")),Att_type "TRAINstate","")],
-	    [Uml_operation("getStateLC",[],[]);
-	    Uml_operation("applyBreaks",[],[]);
-	    Uml_operation("continueRun",[],[]);
-	    Uml_operation("releaseBreaks",[],[]);
-	    Uml_operation("askAck",[],[]);
-	    Uml_operation("receiveAck",[],[]);
-	    Uml_operation("upSpeed",[],[]);
-	    Uml_operation("downSpeed",[],[]);
-	    Uml_operation("standStill",[],[])],
-	    [],
-	    [])
+  Class("BarrierSensor",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("state",Multiplicity(Range("1","")),Att_type "BARRIERstate","")],
+	[Operation("getBarrierState",[],[])],
+	[],
+	[]);
+  Class("Light",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("state",Multiplicity(Range("1","")),Att_type "LIGHTstate","")],
+	[Operation("turnOn",[],[]);
+	 Operation("turnOff",[],[])],
+	[],
+	[]);
+  Class("Barrier",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("state",Multiplicity(Range("1","")),Att_type "BARRIERstate","")],
+	[Operation("open",[],[]);
+	 Operation("close",[],[])],
+	[],
+	[]);
+  Class("LevelCrossingCS",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("state",Multiplicity(Range("1","")),Att_type "RLCstate","");
+	 Attribute("trainPosition",Multiplicity(Range("1","")),Att_type "TrainPosition","")],
+	[Operation("openBarrier",[],[]);
+	 Operation("closeBarrier",[],[]);
+	 Operation("turnOnRedLight",[],[]);
+	 Operation("turnOnYellowLight",[],[]);
+	 Operation("turnOffRedLight",[],[]);
+	 Operation("turnOffYellowLight",[],[]);
+	 Operation("ackRequest",[],[]);
+	 Operation("detectTrain",[],[])],
+	[],
+	[]);
+  Class("VehicleSensor",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[],
+	[Operation("sendSignal",[],[])],
+	[],
+	[]);
+  Class("OperationsCenter",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[],
+	[],
+	[],
+	[]);
+  Class("TrainborneCS",
+	Multiplicity(Range("0","50")),
+	[],
+	[],
+	[Attribute("state",Multiplicity(Range("1","")),Att_type "TRAINstate","")],
+	[Operation("getStateLC",[],[]);
+	 Operation("applyBreaks",[],[]);
+	 Operation("continueRun",[],[]);
+	 Operation("releaseBreaks",[],[]);
+	 Operation("askAck",[],[]);
+	 Operation("receiveAck",[],[]);
+	 Operation("upSpeed",[],[]);
+	 Operation("downSpeed",[],[]);
+	 Operation("standStill",[],[])],
+	[],
+	[])
 ]
 
 and pn_assocs = [
