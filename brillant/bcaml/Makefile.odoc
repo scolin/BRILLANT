@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+
+# $Id$
+
+# Génération automatique de documentation de code
+# Ajout d'une cible 'odoc' 
+
+ODOCDIR=odoc
+
+ODOC=ocamldoc -v
+
+DOCS=$(SOURCES)
+
+ODOCOPTS=-html -d $(ODOCDIR)  $(INCDIRS:%=-I %) 
+
+ocamldoc:
+	mkdir -p $(ODOCDIR)
+	$(ODOC) $(ODOCOPTS) -sort $(DOCS)
