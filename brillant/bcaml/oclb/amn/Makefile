@@ -5,7 +5,6 @@ TOPDIR=..
 OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
 
 SOURCES=
-#SOURCES+=b_abs_syn.ml
 SOURCES+=amn.ml
 SOURCES+=abs_b_conc.ml
 
