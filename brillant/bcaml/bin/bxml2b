@@ -5,6 +5,7 @@
 
 file=
 
+f=$(file:.xml=)
 
 XSL=/usr/share/brillant/bxml/xsl/bxml2txt.xsl
 
@@ -12,7 +13,7 @@ XSL=/usr/share/brillant/bxml/xsl/bxml2txt.xsl
 XSLT=xsltproc 
 
 all:
-	@$(XSLT) $(XSL) $(file).xml 
+	@$(XSLT) $(XSL) $(f).xml 
 
 usage:
 	@echo "Usage   : bxml2b file=basename_of_bxmlfile"
