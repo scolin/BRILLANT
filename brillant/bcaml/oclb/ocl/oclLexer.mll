@@ -1,4 +1,16 @@
-(* $Id$ *)
+(*** $Id$ ***)
+
+
+(** {5 Fichier OcamlLex (générateur d'analyseur lexical)
+@author
+@version
+@see
+*)
+
+
+
+
+
 {
   open OclParser
   exception Eof
@@ -8,7 +20,9 @@ let rel_op = ['=' '<' '>']
 let name = ['a'-'z'] ['a'-'z' 'A'-'Z' '0'-'9' '_']*
 let number = ['0'-'9']+
 let typename = ['A'-'Z'] ['a'-'z' 'A'-'Z' '0'-'9' '_']*
-(*let string_const = ['\'' '"'] ['a'-'z' 'A'-'Z' '0'-'9' '_' ' ']* ['\'' '"']*)
+(*
+let string_const = ['\'' '"'] ['a'-'z' 'A'-'Z' '0'-'9' '_' ' ']* ['\'' '"']
+*)
 let string_const = ['\'' '"'] [' '-'ý']* ['\'' '"']
 
 rule token = parse
@@ -107,9 +121,6 @@ rule token = parse
   | "oclIsKindOf"	{ OCLISKINDOF }
   | "oclIsTypeOf"	{ OCLISTYPEOF }
   | "oclAsType"   	{ OCLASTYPE }    
-
-    
-         
 
   | name		{ NAME (Lexing.lexeme lexbuf) }
   | typename		{ TYPENAME (Lexing.lexeme lexbuf) }
