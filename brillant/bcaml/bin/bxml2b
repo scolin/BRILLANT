@@ -6,7 +6,7 @@
 file=
 
 
-XSL=/usr/share/brillant/bxml/xsl/amn2txt.xsl
+XSL=/usr/share/brillant/bxml/xsl/bxml2txt.xsl
 
 
 XSLT=xsltproc 
@@ -15,4 +15,5 @@ all:
 	@$(XSLT) $(XSL) $(file).xml 
 
 usage:
-	@echo "Usage : bxml2b file=basename_of_bxmlfile"
+	@echo "Usage   : bxml2b file=basename_of_bxmlfile"
+	@echo "Require : the XSL processor '$(XSLT)' "
