@@ -12,16 +12,26 @@
 (** {3 Types liés au modèle UML } *)
 
 (** modèle UML, au sens d'un diagramme de classes *)
-type model = Model of name * uml_class list * association list
+type model = Model of
+  ( name
+    * uml_class list
+    * association list )
 
 (** classe d'un diagramme UML *)
-and uml_class =
-    Class of name * multiplicity * association list * inheritance list *
-      attribute list * operation list * uml_constraint list *
-      state_machine list
+and uml_class = Class of
+  ( name
+    * multiplicity
+    * association list
+    * inheritance list
+    * attribute list
+    * operation list
+    * uml_constraint list
+    * state_machine list )
 
 (** association de classes *)
-and association = Association of name * role list
+and association = Association of
+  ( name
+    * role list )
 
 
 (** {3 Types liés au concept de classe } *)
@@ -33,8 +43,11 @@ and inheritance = Generalization of parent
 and parent = Parent of name
 
 (** attribut d'une classe *)
-and attribute =
-    Attribute of name * multiplicity * attribute_type * initial_value
+and attribute = Attribute of
+  ( name
+    * multiplicity
+    * attribute_type
+    * initial_value )
 
 (** type d'un attribut *)
 and attribute_type =
@@ -50,10 +63,13 @@ and attribute_type =
 and initial_value = string
 
 (** opération d'une classe *)
-and operation = Operation of name * parameter list * parameter list
+and operation = Operation of
+  ( name
+    * parameter list
+    * parameter list )
 
 (** un paramètre est défini par son nom et son type *)
-and parameter = Parameter of name * attribute_type
+and parameter = Parameter of (name * attribute_type)
 
 (** contrainte OCL *)
 and uml_constraint = string
@@ -62,10 +78,17 @@ and uml_constraint = string
 (** {3 Types liés au concept d'association } *)
 
 (** caractéristiques d'une extrémité d'association  *)
-and role = Role of name * aggregation * multiplicity * role_type
+and role = Role of
+  ( name
+    * aggregation
+    * multiplicity
+    * role_type )
 
 (** type d'association, caractérisant une extrémité d'association *)
-and aggregation = Aggregate | Composite | Ass_end
+and aggregation =
+    Aggregate
+  | Composite
+  | Ass_end
 
 (** type d'un rôle (classe associée à ce rôle) *)
 and role_type = Role_type of name
@@ -74,14 +97,25 @@ and role_type = Role_type of name
 (** {3 Types liés au concept d'automate à états-transitions } *)
 
 (** diagramme d'états-transitions d'une classe *)
-and state_machine = State_machine of name * state list * transition list
+and state_machine = State_machine of
+  ( name
+    * state list
+    * transition list )
 
 (** caractérisation d'un état de l'automate *)
-and state = Simplestate of name | Pseudostate of name | Finalstate of name
+and state =
+    Simplestate of name
+  | Pseudostate of name
+  | Finalstate of name
 
 (** transition entre 2 états de l'automate *)
-and transition =
-    Transition of name * source * target * event * guard * action
+and transition = Transition of
+  ( name
+    * source
+    * target
+    * event
+    * guard
+    * action )
 
 (** état de départ d'une transition *)
 and source = Source of state
@@ -108,7 +142,7 @@ avec la convention: 0..* pour désigner n'importe qu'elle valeur *)
 and multiplicity = Multiplicity of range
 
 (** un intervalle est composé d'une borne inférieure et d'un borne supérieure *)
-and range = Range of lower * upper
+and range = Range of (lower * upper)
 
 (** borne inférieure d'un intervalle *)
 and lower = string

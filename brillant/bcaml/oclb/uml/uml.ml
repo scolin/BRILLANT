@@ -17,25 +17,25 @@
 
 (** modèle UML, au sens d'un diagramme de classes *)
 type model = Model of
-  name               (* nom du modèle *)
-  * uml_class list   (* classes du diagramme *)
-  * association list (* associations du diagramme *)
+  ( name                 (* nom du modèle *)
+    * uml_class list     (* classes du diagramme *)
+    * association list ) (* associations du diagramme *)
 
 (** classe d'un diagramme UML *)
 and uml_class = Class of
-  name                  (* nom de la classe *)
-  * multiplicity        (* nb d'instances de la classe pouvant être créées *)
-  * association list    (* si la classe est une classe-association *)
-  * inheritance list    (* classes qui héritent de cette classe *)
-  * attribute list      (* attributs de la classe *)
-  * operation list      (* opérations de la classe *)
-  * uml_constraint list (* contraintes OCL liées à cette classe *)
-  * state_machine list  (* diagrammes d'états-transitions de cette classe *)
+  ( name                   (* nom de la classe *)
+    * multiplicity         (* nb d'instances de la classe pouvant être créées *)
+    * association list     (* si la classe est une classe-association *)
+    * inheritance list     (* classes qui héritent de cette classe *)
+    * attribute list       (* attributs de la classe *)
+    * operation list       (* opérations de la classe *)
+    * uml_constraint list  (* contraintes OCL liées à cette classe *)
+    * state_machine list ) (* diagrammes d'états-transitions de cette classe *)
 
 (** association de classes *)
 and association = Association of
-  name        (* nom de l'association *)
-  * role list (* définition des rôles de l'association (liste de 2 éléments) *)
+  ( name         (* nom de l'association *)
+    * role list) (* définition des rôles de l'association (liste de 2 éléments) *)
 
 
 
@@ -49,33 +49,32 @@ and parent = Parent of name
 
 (** attribut d'une classe *)
 and attribute = Attribute of
-  name             (* nom de l'attribut *)
-  * multiplicity   (* nb de valeurs que peut avoir l'attribut (en général: 1) *)
-  * attribute_type (* type de l'attribut *)
-  * initial_value  (* valeur de l'attribut à sa création *)
+  ( name              (* nom de l'attribut *)
+    * multiplicity    (* nb de valeurs que peut avoir l'attribut (en général: 1) *)
+    * attribute_type  (* type de l'attribut *)
+    * initial_value ) (* valeur de l'attribut à sa création *)
 
 (** type d'un attribut *)
-and attribute_type = Str
-		   | Char
-		   | Integer
-		   | Real
-		   | Boolean
-		   | Undefined          (* type non défini *)
-		   | Att_type of string (* type défini par l'utilisateur *)
+and attribute_type =
+    Str
+  | Char
+  | Integer
+  | Real
+  | Boolean
+  | Undefined          (* type non défini *)
+  | Att_type of string (* type défini par l'utilisateur *)
 
 (** valeur initiale d'un attribut *)
 and initial_value = string
 
 (** opération d'une classe *)
 and operation = Operation of
-  name             (* nom de l'opération *)
-  * parameter list (* arguments de l'opération *)
-  * parameter list (* valeurs de retour *)
+  ( name               (* nom de l'opération *)
+    * parameter list   (* arguments de l'opération *)
+    * parameter list ) (* valeurs de retour *)
 
 (** un paramètre est défini par son nom et son type *)
-and parameter = Parameter of
-  name
-  * attribute_type
+and parameter = Parameter of (name * attribute_type)
 
 (** contrainte OCL *)
 and uml_constraint = string
@@ -86,10 +85,10 @@ and uml_constraint = string
 
 (** caractéristiques d'une extrémité d'association  *)
 and role = Role of
-  name           (* nom du rôle *)
-  * aggregation  (* type d'association de cette extrémité *)
-  * multiplicity (* multiplicité de cette extrémité de l'association *)
-  * role_type    (* classe associée à ce rôle *)
+  ( name           (* nom du rôle *)
+    * aggregation  (* type d'association de cette extrémité *)
+    * multiplicity (* multiplicité de cette extrémité de l'association *)
+    * role_type )  (* classe associée à ce rôle *)
 
 (** type d'association, caractérisant une extrémité d'association *)
 and aggregation =
@@ -108,23 +107,24 @@ and role_type = Role_type of name
 
 (** diagramme d'états-transitions d'une classe *)
 and state_machine = State_machine of
-  name              (* nom du diagramme d'états-transitions *)
-  * state list      (* ensemble des états de l'automate *)
-  * transition list (* transitions *)
+  ( name                (* nom du diagramme d'états-transitions *)
+    * state list        (* ensemble des états de l'automate *)
+    * transition list ) (* transitions *)
 
 (** caractérisation d'un état de l'automate *)
-and state = Simplestate of name (* état ordinaire (simple ou composé) *)
-	  | Pseudostate of name (* état initial *)
-	  | Finalstate of name  (* état final *)
+and state =
+    Simplestate of name (* état ordinaire (simple ou composé) *)
+  | Pseudostate of name (* état initial *)
+  | Finalstate of name  (* état final *)
 
 (** transition entre 2 états de l'automate *)
 and transition = Transition of
-  name     (* nom de la transition *)
-  * source (* état de départ *)
-  * target (* état d'arrivée *)
-  * event  (* stimulus qui déclenche la transition *)
-  * guard  (* condition de déclenchement (contraint l'exécution de la transition) *)
-  * action (* opération qui s'exécute au moment de la transition *)
+  ( name       (* nom de la transition *)
+    * source   (* état de départ *)
+    * target   (* état d'arrivée *)
+    * event    (* stimulus qui déclenche la transition *)
+    * guard    (* condition de déclenchement (contraint l'exécution de la transition) *)
+    * action ) (* opération qui s'exécute au moment de la transition *)
 
 (** état de départ d'une transition *)
 and source = Source of state
@@ -152,12 +152,8 @@ avec la convention: 0..* pour désigner n'importe qu'elle valeur *)
 and multiplicity = Multiplicity of range
 
 (** un intervalle est composé d'une borne inférieure et d'un borne supérieure *)
-and range = Range of lower * upper
-
-(** borne inférieure d'un intervalle *)
+and range = Range of (lower * upper)
 and lower = string
-
-(** borne supérieure d'un intervalle *)
 and upper = string
 ;;
 
