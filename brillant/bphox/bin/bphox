@@ -66,8 +66,8 @@ trans0:
 	done 
 
 begin:
+	@mkdir -p $(PRFDIR)
 	@printf "\n******* Copying " | tee -a $(LOG)
-	@mkdir -p $(PRFDIR)/
 	@for mch in $(GOPDIR)/* ; do if [ -d $$mch ] ; then cp -r $$mch $(PRFDIR)/ ; printf "*" ; fi ; done 
 	@touch $(LOG)
 
