@@ -9,6 +9,7 @@ SOURCES=
 SOURCES+=oclParser.mly
 SOURCES+=oclLexer.mll
 SOURCES+=ocl.ml
+SOURCES+=ocl2string.ml
 
 ARCH=byte
 
