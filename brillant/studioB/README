@@ -1,0 +1,41 @@
+// README.txt
+
+Fichier d'explication
+
+*----------- Le projet :
+Ce projet a été réalisé dans le cadre du projet de DESS option genie logiciel.
+Son auteur est Thomas Boibessot et il a été réalisé sous la responsabilité
+de Bruno Tatibouet.
+
+*----------- But
+Le but du projet est de refaire une interface pour l'atelierB. Cette interface 
+devra permettre d'effectuer toutes les opérations de base que propcure l'atelierB.
+
+*----------- Etat d'avancement
+Le présent projet est quasi-terminé si on considère les fonctions de bases sour les
+machines, rafinements et implémentations.
+L'utilisation de l'arbre de projet rend possible un bon nombre d'opération par le
+biais de l'utilisation des menus mais également permet d'ouvrir les composants afin
+de les éditer.
+L'utilisation du clic de souris sur l'arbre de projet permet egalement de faire quelques
+actions du genre ouvrir une composant (double-clic) ou encore d'autres.
+
+*----------- Installation
+Ouvrir une console et executer 'make' depuis ce repertoire, puis 'make install'.
+Un repertoire bin sera creee dans ce repertoire et contiendra un ficheir binaire
+nomme atelierB, qui permettra de lancer l'application.
+Nettoyer ensuite les repertoires des fichiers temporaires en excecutant la 
+commande 'make clean'.
+
+*----------- Lancement
+Ouvrir une console et aller dans le repertoire bin contenant le fichier
+binaire aterlierB. Executer la commande './atelierB'.
+Attention, pour des raisons de chemins relatifs a l'interieur du programme,
+le fichier "icons" doit se situer un cran au dessus de 'atelierB' pour que les
+images soient affichees.
+
+*----------- Remarque
+Quelques erreurs apparaissent dans la console indiquant des WARNING dus a des insertions
+de texte dans le buffeur d'un element texte du projet. Ces erreurs n'ont pas d'effet sur
+l'utilisabilite du programme et ne posent aucun probleme d'utilisation si ce n'est dans la
+lisibilite a l'interieur de la console. 
