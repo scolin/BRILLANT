@@ -1,0 +1,1044 @@
+(* This type has been automatically generated from AMN.dtd by dtd2cduce *)
+type BProofObligation = <ProofObligation {||}>[ BPredicate ];;
+type Bnumber = <number {|text=String|}>[  ];;
+type BNumber = <Number {||}>[ ( Char )* ];;
+type BFALSE = <FALSE {||}>[  ];;
+type BTRUE = <TRUE {||}>[  ];;
+type BBoolEvaluation = <BoolEvaluation {||}>[ BPredicate ];;
+type BSetUnionQ = <SetUnionQ {||}>[ (BidList BPredicate BExpr) ];;
+type BSetInterQ = <SetInterQ {||}>[ (BidList BPredicate BExpr) ];;
+type BSetComprPred = <SetComprPred {||}>[ (BidList BPredicate) ];;
+type BSetCompr = <SetCompr {||}>[ BExpr+ ];;
+type BSetEnum = <SetEnum {||}>[ BExpr+ ];;
+type BSetRange = <SetRange {||}>[ (BExpr BExpr) ];;
+type BSet =
+       <Set {||}>[
+          (Bid
+           | (BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+              | BBOOL | BSetEmpty))
+          ];;
+type BSeqEmpty = <SeqEmpty {||}>[  ];;
+type BSeqEnum = <SeqEnum {||}>[ BExpr+ ];;
+type Bstring = <string {|text=String|}>[  ];;
+type BConstant = <Constant {||}>[ (Bnumber | Bstring) ];;
+type Bidrename = <idrename {||}>[ (Bid Bid) ];;
+type Bid = <id {||}>[ ( Char )* ];;
+type BSubstInstanciation =
+       <SubstInstanciation {||}>[
+          (BidList BExprList
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BSubstParallel =
+       <SubstParallel {||}>[
+          ((BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation)
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BWhileBody =
+       <WhileBody {||}>[
+          (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+           | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+           | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+           | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile | BSubstOperCall
+           | BSubstParallel | BSubstSkip | BSubstInstanciation)
+          ];;
+type BWhileVariant = <WhileVariant {||}>[ BExpr ];;
+type BWhileInvariant = <WhileInvariant {||}>[ BPredicate ];;
+type BWhileTest = <WhileTest {||}>[ BPredicate ];;
+type BSubstWhile =
+       <SubstWhile {||}>[
+          (BWhileTest BWhileBody BWhileInvariant BWhileVariant) ];;
+type BSubstOperCall = <SubstOperCall {||}>[ (BidList? BExpr BExprList) ];;
+type BSubstSeq =
+       <SubstSeq {||}>[
+          (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+           | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+           | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+           | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile | BSubstOperCall
+           | BSubstParallel | BSubstSkip | BSubstInstanciation)*
+          ];;
+type BSubstVar =
+       <SubstVar {||}>[
+          (BidList
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BSubstBecome = <SubstBecome {||}>[ (BidList BPredicate) ];;
+type BSubstSetIn = <SubstSetIn {||}>[ (BidList BExpr) ];;
+type BSubstLet =
+       <SubstLet {||}>[
+          (BidList BPredicate
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BSubstAny =
+       <SubstAny {||}>[
+          (BidList BPredicate
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BOrPart =
+       <OrPart {||}>[
+          (BExpr+
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BOrPartList = <OrPartList {||}>[ BOrPart* ];;
+type BSubstCase =
+       <SubstCase {||}>[
+          (BExpr BOrPartList
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation)?)
+          ];;
+type BWhenPart =
+       <WhenPart {||}>[
+          (BPredicate
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BSubstSelect =
+       <SubstSelect {||}>[
+          (BWhenPart+
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation)?)
+          ];;
+type BIfThen =
+       <IfThen {||}>[
+          (BPredicate
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BSubstIf =
+       <SubstIf {||}>[
+          (BIfThen*
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation)?)
+          ];;
+type BSubstChoice =
+       <SubstChoice {||}>[
+          (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+           | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+           | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+           | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile | BSubstOperCall
+           | BSubstParallel | BSubstSkip | BSubstInstanciation)*
+          ];;
+type BSubstAssert =
+       <SubstAssert {||}>[
+          (BPredicate
+           (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation))
+          ];;
+type BTHEN =
+       <THEN {||}>[
+          (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+           | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+           | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+           | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile | BSubstOperCall
+           | BSubstParallel | BSubstSkip | BSubstInstanciation)
+          ];;
+type BPRE = <PRE {||}>[ BPredicate ];;
+type BSubstPre = <SubstPre {||}>[ (BPRE BTHEN) ];;
+type BSetEqualRecord =
+       <SetEqualRecord {||}>[
+          ((BRecordWithFields | BRecord | BRecordAccess) BExpr) ];;
+type BSetEqualFun = <SetEqualFun {||}>[ (BExprFunCall BExpr) ];;
+type BSetEqualIds = <SetEqualIds {||}>[ (BidList BExprList) ];;
+type BSubstSkip = <SubstSkip {||}>[  ];;
+type BSubstBlock =
+       <SubstBlock {||}>[
+          (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+           | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+           | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+           | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile | BSubstOperCall
+           | BSubstParallel | BSubstSkip | BSubstInstanciation)
+          ];;
+type BidList = <idList {||}>[ Bid* ];;
+type BOperBody =
+       <OperBody {||}>[
+          (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+           | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+           | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+           | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile | BSubstOperCall
+           | BSubstParallel | BSubstSkip | BSubstInstanciation)
+          ];;
+type BOperIn = <OperIn {||}>[ BidList ];;
+type BOperOut = <OperOut {||}>[ BidList ];;
+type BOperName = <OperName {||}>[ Bid ];;
+type BOperHead = <OperHead {||}>[ (BOperName BOperOut? BOperIn?) ];;
+type BOperation = <Operation {||}>[ (BOperHead BOperBody) ];;
+type BEVENTS = <EVENTS {||}>[ BOperation* ];;
+type BOPERATIONS = <OPERATIONS {||}>[ BOperation* ];;
+type BAssign = <Assign {||}>[ (Bid BExpr) ];;
+type BExprList = <ExprList {||}>[ BExpr* ];;
+type BExprId = <ExprId {||}>[ Bid ];;
+type BOverRideBck = <OverRideBck {||}>[ (BExpr BExpr) ];;
+type BOverRideFwd = <OverRideFwd {||}>[ (BExpr BExpr) ];;
+type BNatSetRange = <NatSetRange {||}>[ (BExpr BExpr) ];;
+type BExprSequence = <ExprSequence {||}>[ (BExpr BExpr) ];;
+type BInfix = <Infix {||}>[ BExpr ];;
+type BRight = <Right {||}>[ BExpr ];;
+type BLeft = <Left {||}>[ BExpr ];;
+type BBin = <Bin {||}>[ (BExpr (BExpr BExpr)*) ];;
+type BArity = <Arity {||}>[ (BExpr BExpr) ];;
+type BSubtree = <Subtree {||}>[ (BExpr BExpr) ];;
+type BSon = <Son {||}>[ (BExpr BExpr BExpr) ];;
+type BFather = <Father {||}>[ (BExpr BExpr) ];;
+type BRank = <Rank {||}>[ (BExpr BExpr) ];;
+type BMirror = <Mirror {||}>[ BExpr ];;
+type BSizeT = <SizeT {||}>[ BExpr ];;
+type BPostfix = <Postfix {||}>[ BExpr ];;
+type BPrefix = <Prefix {||}>[ BExpr ];;
+type BSons = <Sons {||}>[ BExpr ];;
+type BTop = <Top {||}>[ BExpr ];;
+type BConst = <Const {||}>[ (BExpr BExpr) ];;
+type BBTree = <BTree {||}>[ BExpr ];;
+type BTree = <Tree {||}>[ BExpr ];;
+type BConc = <Conc {||}>[ BExpr ];;
+type BSuffixSeq = <SuffixSeq {||}>[ (BExpr BExpr) ];;
+type BPrefixSeq = <PrefixSeq {||}>[ (BExpr BExpr) ];;
+type BPrependSeq = <PrependSeq {||}>[ (BExpr BExpr) ];;
+type BConcatSeq = <ConcatSeq {||}>[ (BExpr BExpr) ];;
+type BAppendSeq = <AppendSeq {||}>[ (BExpr BExpr) ];;
+type BRev = <Rev {||}>[ BExpr ];;
+type BFront = <Front {||}>[ BExpr ];;
+type BTail = <Tail {||}>[ BExpr ];;
+type BLast = <Last {||}>[ BExpr ];;
+type BFirst = <First {||}>[ BExpr ];;
+type BSize = <Size {||}>[ BExpr ];;
+type BPerm = <Perm {||}>[ BExpr ];;
+type BISeqOne = <ISeqOne {||}>[ BExpr ];;
+type BISeq = <ISeq {||}>[ BExpr ];;
+type BSeqOne = <SeqOne {||}>[ BExpr ];;
+type BSeq = <Seq {||}>[ BExpr ];;
+type BFncRel = <FncRel {||}>[ BExpr ];;
+type BRelFnc = <RelFnc {||}>[ BExpr ];;
+type BExprFunCall = <ExprFunCall {||}>[ (BExpr BExprList) ];;
+type BLambda = <Lambda {||}>[ (BidList BPredicate BExpr) ];;
+type BTotalBij = <TotalBij {||}>[ (BExpr BExpr) ];;
+type BPartialBij = <PartialBij {||}>[ (BExpr BExpr) ];;
+type BTotalSurj = <TotalSurj {||}>[ (BExpr BExpr) ];;
+type BPartialSurj = <PartialSurj {||}>[ (BExpr BExpr) ];;
+type BTotalInj = <TotalInj {||}>[ (BExpr BExpr) ];;
+type BPartialInj = <PartialInj {||}>[ (BExpr BExpr) ];;
+type BTotalFunc = <TotalFunc {||}>[ (BExpr BExpr) ];;
+type BPartialFunc = <PartialFunc {||}>[ (BExpr BExpr) ];;
+type BImage = <Image {||}>[ (BExpr BExpr) ];;
+type BRanRestrict = <RanRestrict {||}>[ (BExpr BExpr) ];;
+type BDomRestrict = <DomRestrict {||}>[ (BExpr BExpr) ];;
+type BRanSubstract = <RanSubstract {||}>[ (BExpr BExpr) ];;
+type BDomSubstract = <DomSubstract {||}>[ (BExpr BExpr) ];;
+type BRan = <Ran {||}>[ BExpr ];;
+type BDom = <Dom {||}>[ BExpr ];;
+type BClosureOne = <ClosureOne {||}>[ BExpr ];;
+type BClosure = <Closure {||}>[ BExpr ];;
+type BRelIter = <RelIter {||}>[ (BExpr BExpr) ];;
+type BRelProd = <RelProd {||}>[ (BExpr BExpr) ];;
+type BParallelComp = <ParallelComp {||}>[ (BExpr BExpr) ];;
+type BRelSeqComp = <RelSeqComp {||}>[ (BExpr BExpr) ];;
+type BPrjTwo = <PrjTwo {||}>[ (BExpr BExpr) ];;
+type BPrjOne = <PrjOne {||}>[ (BExpr BExpr) ];;
+type BTilde = <Tilde {||}>[ BExpr ];;
+type BIdentity = <Identity {||}>[ BExpr ];;
+type BRelSet = <RelSet {||}>[ (BExpr BExpr) ];;
+type BField = <Field {||}>[ (Bid BType) ];;
+type BRecordItem = <RecordItem {||}>[ (Bid BExpr) ];;
+type BRecordWithFields = <RecordWithFields {||}>[ BRecordItem+ ];;
+type BRecordAccess = <RecordAccess {||}>[ (BExpr Bid) ];;
+type BRecord = <Record {||}>[ BExpr* ];;
+type BInterGen = <InterGen {||}>[ BExpr ];;
+type BUnionGen = <UnionGen {||}>[ BExpr ];;
+type BInterQ = <InterQ {||}>[ (BidList BExpr BExpr) ];;
+type BUnionQ = <UnionQ {||}>[ (BidList BExpr BExpr) ];;
+type BUnionSets = <UnionSets {||}>[ (BExpr BExpr) ];;
+type BInterSets = <InterSets {||}>[ (BExpr BExpr) ];;
+type BFinOne = <FinOne {||}>[ BExpr ];;
+type BFin = <Fin {||}>[ BExpr ];;
+type BPowOne = <PowOne {||}>[ BExpr ];;
+type BPow = <Pow {||}>[ BExpr ];;
+type BSTRING = <STRING {||}>[ ( Char )* ];;
+type BBOOL = <BOOL {||}>[  ];;
+type BNATURAL1 = <NATURAL1 {||}>[  ];;
+type BNAT1 = <NAT1 {||}>[  ];;
+type BNATURAL = <NATURAL {||}>[  ];;
+type BNAT = <NAT {||}>[  ];;
+type BINT = <INT {||}>[  ];;
+type BINTEGER = <INTEGER {||}>[  ];;
+type BSetEmpty = <SetEmpty {||}>[  ];;
+type BSetPredefined =
+       <SetPredefined {||}>[
+          (BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+           | BBOOL | BSetEmpty)
+          ];;
+type BMaplet = <Maplet {||}>[ BExpr+ ];;
+type BSIGMA = <SIGMA {||}>[ (BidList BPredicate BExpr) ];;
+type BPI = <PI {||}>[ (BidList BPredicate BExpr) ];;
+type BCard = <Card {||}>[ BExpr ];;
+type BMax = <Max {||}>[ BExpr ];;
+type BMin = <Min {||}>[ BExpr ];;
+type BPred = <Pred {||}>[ BExpr ];;
+type BSucc = <Succ {||}>[ BExpr ];;
+type BPuissance = <Puissance {||}>[ (BExpr BExpr) ];;
+type BModulo = <Modulo {||}>[ (BExpr BExpr) ];;
+type BDiv = <Div {||}>[ (BExpr BExpr) ];;
+type BMul = <Mul {||}>[ (BExpr BExpr) ];;
+type BPlus = <Plus {||}>[ (BExpr BExpr) ];;
+type BUMinus = <UMinus {||}>[ BExpr ];;
+type BMinus = <Minus {||}>[ (BExpr BExpr) ];;
+type BMININT = <MININT {||}>[  ];;
+type BMAXINT = <MAXINT {||}>[  ];;
+type BExprParen =
+       <ExprParen {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           | (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+              | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+              | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+              | BLessEqual | BLess | BGreaterEqual | BGreater))
+          ];;
+type BExpr =
+       <Expr {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           | (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+              | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+              | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+              | BLessEqual | BLess | BGreaterEqual | BGreater))
+          ];;
+type BGreater =
+       <Greater {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BGreaterEqual =
+       <GreaterEqual {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BLess =
+       <Less {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BLessEqual =
+       <LessEqual {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BNotStrictSubSet =
+       <NotStrictSubSet {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BNotSubSet =
+       <NotSubSet {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BStrictSubSet =
+       <StrictSubSet {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BSubSet =
+       <SubSet {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BNotIn =
+       <NotIn {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BIn =
+       <In {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BNotEqual =
+       <NotEqual {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BEqual =
+       <Equal {||}>[
+          ((BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid)
+           (BExprParen | BRecordWithFields | BRecord | BRecordAccess
+            | BPartialFunc | BTotalFunc | BPartialInj | BTotalInj
+            | BPartialSurj | BTotalSurj | BPartialBij | BTotalBij | BTree
+            | BBTree | BExprSequence | BAppendSeq | BConcatSeq | BPrependSeq
+            | BSuffixSeq | BPrefixSeq | BTilde | BSucc | BPred | BRev | BPerm
+            | BISeq | BISeqOne | BSeq | BSeqOne | BSize | BTail | BFront
+            | BFirst | BLast | BIdentity | BClosure | BClosureOne | BPrjOne
+            | BPrjTwo | BExprFunCall | BMinus | BUMinus | BPlus | BMul | BDiv
+            | BModulo | BPuissance | BRelSet | BRelProd | BRelFnc | BFncRel
+            | BRelSeqComp | BParallelComp | BNatSetRange | BMin | BMax
+            | BCard | BPow | BPowOne | BFin | BFinOne | BConc | BSetCompr
+            | BSetComprPred | BSet | BSetEnumDec | BSetAbstract | BSetUnionQ
+            | BSetInterQ | BInterGen | BUnionGen | BInterSets | BUnionSets
+            | BNAT | BINT | BINTEGER | BNATURAL | BNAT1 | BNATURAL1 | BSTRING
+            | BBOOL | BSetEmpty | BNumber | BMAXINT | BMININT | BMaplet
+            | BSeqEnum | BSeqComp | BSeqEmpty | BDom | BRan | BDomSubstract
+            | BRanSubstract | BDomRestrict | BRanRestrict | BImage | BLambda
+            | BOverRideFwd | BOverRideBck | BSetPredefined | BPI | BSIGMA
+            | BBoolEvaluation | Bid))
+          ];;
+type BForAll = <ForAll {||}>[ (BidList BPredicate) ];;
+type BExists = <Exists {||}>[ (BidList BPredicate) ];;
+type BEquiv =
+       <Equiv {||}>[
+          ((BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater)
+           (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater))
+          ];;
+type BImplies =
+       <Implies {||}>[
+          ((BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater)
+           (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater))
+          ];;
+type BOr =
+       <Or {||}>[
+          ((BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater)
+           (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater))
+          ];;
+type BNeg =
+       <Neg {||}>[
+          (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+           | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+           | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+           | BLessEqual | BLess | BGreaterEqual | BGreater)
+          ];;
+type BAnd =
+       <And {||}>[
+          ((BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater)
+           (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater))
+          ];;
+type BPredParen =
+       <PredParen {||}>[
+          (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+           | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+           | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+           | BLessEqual | BLess | BGreaterEqual | BGreater)
+          ];;
+type BSubstApply =
+       <SubstApply {||}>[
+          ((BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+            | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+            | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+            | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+            | BSubstOperCall | BSubstParallel | BSubstSkip
+            | BSubstInstanciation)
+           (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+            | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+            | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+            | BLessEqual | BLess | BGreaterEqual | BGreater))
+          ];;
+type BPredicate =
+       <Predicate {||}>[
+          (BPredParen | BAnd | BNeg | BOr | BImplies | BEquiv | BExists
+           | BForAll | BSubstApply | BEqual | BNotEqual | BIn | BNotIn
+           | BSubSet | BStrictSubSet | BNotSubSet | BNotStrictSubSet
+           | BLessEqual | BLess | BGreaterEqual | BGreater)
+          ];;
+type BExprNatRange = <ExprNatRange {||}>[ (BExpr BExpr) ];;
+type BTypeIdentifier = <TypeIdentifier {||}>[ Bid ];;
+type BType =
+       <Type {||}>[ (BExprNatRange | BPredType | BRecord | BTypeIdentifier) ];;
+type Binstance = <instance {||}>[ (Bid BExprList) ];;
+type BvarTyped = <varTyped {||}>[ (Bid BType) ];;
+type Bvar = <var {||}>[ Bid ];;
+type BHCONSTANTS = <HCONSTANTS {||}>[ BidList ];;
+type BHVARIABLES = <HVARIABLES {||}>[ BidList ];;
+type BAVARIABLES = <AVARIABLES {||}>[ BidList ];;
+type BCVARIABLES = <CVARIABLES {||}>[ BidList ];;
+type BVARIABLES = <VARIABLES {||}>[ BidList ];;
+type BSetAbstract = <SetAbstract {||}>[ Bid ];;
+type BSetEnumDec = <SetEnumDec {||}>[ (Bid BidList) ];;
+type BSETS =
+       <SETS {||}>[
+          (BSetEnumDec | BSetAbstract | BSetUnionQ | BSetInterQ | BInterGen
+           | BUnionGen | BInterSets | BUnionSets)*
+          ];;
+type BDefBodyPred = <DefBodyPred {||}>[ BExpr ];;
+type BDefBodyExpr = <DefBodyExpr {||}>[ BExpr ];;
+type BDefBody =
+       <DefBody {||}>[
+          (BDefBodyExpr | BExprParen | BExprFunCall
+           | (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+              | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+              | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase
+              | BSubstAny | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile
+              | BSubstOperCall | BSubstParallel | BSubstSkip
+              | BSubstInstanciation)
+           | BExpr | BPredicate)
+          ];;
+type BDefHead = <DefHead {||}>[ (Bid BidList) ];;
+type BDefFile = <DefFile {||}>[ BSTRING ];;
+type BDefinition = <Definition {||}>[ (BDefHead BDefBody) ];;
+type BDEFINITIONS = <DEFINITIONS {||}>[ (BDefinition | BDefFile)* ];;
+type BValuation = <Valuation {||}>[ (Bid BExpr) ];;
+type BVALUES = <VALUES {||}>[ BValuation* ];;
+type BIMPORTS = <IMPORTS {||}>[ Binstance* ];;
+type BINCLUDES = <INCLUDES {||}>[ Binstance* ];;
+type BEXTENDS = <EXTENDS {||}>[ Binstance* ];;
+type BINITIALISATION =
+       <INITIALISATION {||}>[
+          (BSubstBlock | BSetEqualIds | BSetEqualFun | BSetEqualRecord
+           | BSubstBecome | BSubstSetIn | BSubstPre | BSubstAssert
+           | BSubstChoice | BSubstIf | BSubstSelect | BSubstCase | BSubstAny
+           | BSubstLet | BSubstVar | BSubstSeq | BSubstWhile | BSubstOperCall
+           | BSubstParallel | BSubstSkip | BSubstInstanciation)
+          ];;
+type BASSERTIONS = <ASSERTIONS {||}>[ BPredicate+ ];;
+type BPROPERTIES = <PROPERTIES {||}>[ BPredicate ];;
+type BVARIANT = <VARIANT {||}>[ BExpr ];;
+type BINVARIANT = <INVARIANT {||}>[ BPredicate ];;
+type BCONSTRAINTS = <CONSTRAINTS {||}>[ BPredicate ];;
+type BUSES = <USES {||}>[ Bid* ];;
+type BSEES = <SEES {||}>[ Bid* ];;
+type BPROMOTES = <PROMOTES {||}>[ Bid* ];;
+type BACONSTANTS = <ACONSTANTS {||}>[ BidList ];;
+type BCCONSTANTS = <CCONSTANTS {||}>[ BidList ];;
+type BCONSTANTS = <CONSTANTS {||}>[ Bid* ];;
+type BREFINES = <REFINES {||}>[ Bid ];;
+type BClausesList =
+       <ClausesList {||}>[
+          (BDEFINITIONS | BCONSTRAINTS | BINVARIANT | BVARIANT | BSETS
+           | BINITIALISATION | BCONSTANTS | BCCONSTANTS | BACONSTANTS
+           | BHCONSTANTS | BPROPERTIES | BVARIABLES | BCVARIABLES
+           | BAVARIABLES | BHVARIABLES | BPROMOTES | BEXTENDS | BASSERTIONS
+           | BOPERATIONS | BEVENTS | BSEES | BUSES | BINCLUDES | BREFINES
+           | BIMPORTS | BVALUES)*
+          ];;
+type BHeadPar = <HeadPar {||}>[ Bid* ];;
+type BHead = <Head {||}>[ (Bid BHeadPar?) ];;
+type BEmptyTree = <EmptyTree {||}>[  ];;
+type BIMPLEMENTATION = <IMPLEMENTATION {||}>[ (BHead BClausesList) ];;
+type BREFINEMENT = <REFINEMENT {||}>[ (BHead BClausesList) ];;
+type BMACHINE = <MACHINE {||}>[ (BHead BClausesList) ];;
+type BAMN =
+       <AMN {||}>[ (BMACHINE | BREFINEMENT | BIMPLEMENTATION | BEmptyTree) ];;

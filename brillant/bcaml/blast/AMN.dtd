@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!-- This is a document type definition for B.                        -->
+<!-- Draft version of a Abstract Machine Notation DTD                 -->
+
+<!-- Copyright 1999,2000,2001,2002,2003 INRETS-ESTAS                  -->
+<!-- georges.mariano@inrets.fr                                        -->
+
+
+<!ENTITY % pred-elems "				PredParen
+					|	And 
+					|	Neg 
+					|	Or 
+					|	Implies 
+					|	Equiv 
+					|	Exists 
+					|	ForAll 
+					|	SubstApply
+					|	Equal
+					|	NotEqual
+					|	In
+					|	NotIn
+					|	SubSet
+					|	StrictSubSet
+					|	NotSubSet
+					|	NotStrictSubSet
+					|	LessEqual
+					|	Less
+					|	GreaterEqual
+					|	Greater 
+">
+
+<!ENTITY % clause "				DEFINITIONS
+					|	CONSTRAINTS
+                                        |       INVARIANT
+                                        |       VARIANT
+                                        |       SETS
+                                        |       INITIALISATION
+                                        |       CONSTANTS
+                                        |       CCONSTANTS
+                                        |       ACONSTANTS
+					|	HCONSTANTS
+                                        |       PROPERTIES
+                                        |       VARIABLES
+                                        |       CVARIABLES
+                                        |       AVARIABLES
+					|	HVARIABLES
+                                        |       PROMOTES
+                                        |       EXTENDS
+                                        |       ASSERTIONS
+                                        |       OPERATIONS
+                                        |       EVENTS
+                                        |       SEES
+                                        |       USES
+                                        |       INCLUDES
+                                        |       REFINES
+                                        |       IMPORTS
+                                        |       VALUES
+">
+
+<!ENTITY % substitution		"
+						SubstBlock
+					|	SetEqualIds
+					|	SetEqualFun
+					|	SetEqualRecord
+					|	SubstBecome
+					|	SubstSetIn
+					|	SubstPre
+					|	SubstAssert
+					|	SubstChoice
+					|	SubstIf
+					|	SubstSelect
+					|	SubstCase
+					|	SubstAny
+					|	SubstLet
+					|	SubstVar
+					|	SubstSeq
+					|	SubstWhile
+					|	SubstOperCall
+					|	SubstParallel
+					|	SubstSkip
+					|	SubstInstanciation
+">
+
+
+<!ENTITY % set-names "
+						NAT
+					|	INT
+					|	INTEGER
+					|	NATURAL
+					|	NAT1
+					|	NATURAL1
+					|	STRING
+					|	BOOL
+                                        |       SetEmpty
+">
+
+<!ENTITY % sets "
+					        SetEnumDec
+					|	SetAbstract
+                                        |       SetUnionQ
+                                        |       SetInterQ
+                                        |       InterGen
+                                        |       UnionGen
+                                        |       InterSets
+                                        |       UnionSets
+">
+
+<!ENTITY % expr-records "
+                                                RecordWithFields
+                                        |       Record
+                                        |       RecordAccess
+">
+
+<!ENTITY % expr-fun "
+					 	PartialFunc
+					|	TotalFunc
+					|	PartialInj
+					|	TotalInj
+					|	PartialSurj
+					|	TotalSurj
+					|	PartialBij
+					|	TotalBij
+">
+	
+<!ENTITY % expr-elems "			
+						ExprParen
+                                        |       %expr-records; 
+                                        |       %expr-fun; 
+                                        |       Tree
+                                        |       BTree
+					|	ExprSequence
+					|	AppendSeq
+					|	ConcatSeq
+					|	PrependSeq
+					|	SuffixSeq
+					|	PrefixSeq
+                                        |       Tilde
+                                        |       Succ
+                                        |       Pred
+                                        |       Rev
+                                        |       Perm
+					|	ISeq
+					|	ISeqOne
+					|	Seq
+					|	SeqOne
+                                        |       Size
+                                        |       Tail
+                                        |       Front
+                                        |       First
+                                        |       Last
+                                        |       Identity
+                                        |       Closure
+                                        |       ClosureOne
+                                        |       PrjOne
+                                        |       PrjTwo
+                                        |	ExprFunCall
+                                        |       Minus
+                                        |       UMinus
+                                        |       Plus
+                                        |       Mul
+                                        |       Div
+                                        |       Modulo
+                                        |       Puissance
+                                        |       RelSet
+                                        |       RelProd
+                                        |       RelFnc
+                                        |       FncRel
+                                        |       RelSeqComp
+					|       ParallelComp
+                                        |       NatSetRange
+                                        |       Min
+                                        |       Max
+                                        |       Card
+                                        |       Pow
+                                        |       PowOne
+                                        |       Fin
+                                        |       FinOne
+                                        |       Conc
+					|	SetCompr
+					|	SetComprPred
+                                        |       Set	
+                                        |       %sets; 
+                                        |       %set-names; 
+					|	Number	
+                                        |       MAXINT
+                                        |       MININT
+                                        |       Maplet
+                                        |       SeqEnum
+                                        |       SeqEmpty
+                                        |       Dom
+                                        |       Ran
+                                        |       DomSubstract
+                                        |       RanSubstract
+                                        |       DomRestrict
+                                        |       RanRestrict
+                                        |       Image
+                                        |       Lambda
+                                        |       OverRideFwd
+                                        |       OverRideBck
+					|	SetPredefined
+                                        |       PI
+                                        |       SIGMA
+                                        |       BoolEvaluation
+                                        |       id
+">
+<!--                    B Components                               -->
+
+
+<!ELEMENT AMN (                                 MACHINE
+                                        |       REFINEMENT
+                                        |       IMPLEMENTATION
+                                        |       EmptyTree                                
+)>
+
+<!ELEMENT MACHINE                   (Head,ClausesList)>
+<!ELEMENT REFINEMENT                (Head,ClausesList)>
+<!ELEMENT IMPLEMENTATION            (Head,ClausesList)>
+<!ELEMENT EmptyTree                 EMPTY>
+
+<!ELEMENT Head                      (id, HeadPar?)>
+
+<!ELEMENT HeadPar                   (id)*>
+
+<!ELEMENT ClausesList               ((%clause;))*>
+
+<!ELEMENT REFINES                   (id)>
+
+<!ELEMENT CONSTANTS                     (id)*>
+<!ELEMENT CCONSTANTS                    (idList)>
+<!ELEMENT ACONSTANTS                    (idList)>
+<!ELEMENT PROMOTES                      (id)*>
+<!ELEMENT SEES                          (id)*>
+<!ELEMENT USES                          (id)*>
+
+<!ELEMENT CONSTRAINTS                   (Predicate)>
+<!ELEMENT INVARIANT                     (Predicate)>
+<!ELEMENT VARIANT                       (Expr)>
+<!ELEMENT PROPERTIES                    (Predicate)>
+<!ELEMENT ASSERTIONS                    (Predicate)+>
+
+<!ELEMENT INITIALISATION                ((%substitution;))>
+
+<!ELEMENT EXTENDS                       (instance)*>
+<!ELEMENT INCLUDES                      (instance)*>
+<!ELEMENT IMPORTS                       (instance)*>
+<!ELEMENT VALUES                        (Valuation)*>
+
+<!ELEMENT Valuation                     (id,Expr)>
+
+
+<!ELEMENT DEFINITIONS                   (Definition|DefFile)*>
+<!ELEMENT Definition                    (DefHead,DefBody)>
+<!ELEMENT DefFile                       (STRING)>
+
+<!ELEMENT DefHead                   (id, idList)>
+
+<!ELEMENT DefBody                       (DefBodyExpr
+                                        |ExprParen
+                                        |ExprFunCall
+                                        |(%substitution;)
+                                        |Expr
+                                        |Predicate)>
+
+<!ELEMENT DefBodyExpr               (Expr)>
+<!ELEMENT DefBodyPred               (Expr)>
+
+<!ELEMENT SETS				(%sets;)*>
+
+
+<!ELEMENT SetEnumDec                    (id,idList)> 
+<!ELEMENT SetAbstract                   (id)> 
+
+
+<!ELEMENT VARIABLES                     (idList)>
+<!ELEMENT CVARIABLES                    (idList)>
+<!ELEMENT AVARIABLES                    (idList)>
+<!ELEMENT HVARIABLES                    (idList)>
+<!ELEMENT HCONSTANTS                    (idList)>
+
+<!ELEMENT var                       (id)>
+<!ELEMENT varTyped                  (id,Type)>
+
+<!ELEMENT instance                  (id,ExprList)>
+
+<!ELEMENT Type (                    ExprNatRange 
+                                  | Record
+                                  | TypeIdentifier)>
+
+<!ELEMENT TypeIdentifier            (id)>
+
+<!ELEMENT ExprNatRange              (Expr, Expr)>
+
+<!--
+    BELOW, SECTION NUMBERING IS RELATED TO THE
+    B REFERENCE MANUAL AS PUBLISHED BY STERIA (ATELIER B)
+-->
+
+<!--	4                                             		-->
+<!--	Predicates                                     		-->
+
+<!ELEMENT Predicate			((%pred-elems;))>
+
+
+<!--	4.1                                           		-->
+<!--	Propositions                                   		-->
+<!ELEMENT SubstApply		((%substitution;), (%pred-elems;))>
+<!ELEMENT PredParen		((%pred-elems;))>
+<!ELEMENT And			((%pred-elems;), (%pred-elems;))>
+<!ELEMENT Neg			((%pred-elems;))>
+<!ELEMENT Or			((%pred-elems;), (%pred-elems;))>
+<!ELEMENT Implies		((%pred-elems;), (%pred-elems;))>
+<!ELEMENT Equiv			((%pred-elems;), (%pred-elems;))>
+
+<!--	4.2                                           		-->
+<!--	Predicats quantifies                           		-->
+<!ELEMENT Exists		(idList, Predicate)>
+<!ELEMENT ForAll		(idList, Predicate)>
+
+<!--	4.3                                           		-->
+<!--	Predicats egalite                              		-->
+<!ELEMENT Equal			((%expr-elems;), (%expr-elems;))>
+<!ELEMENT NotEqual		((%expr-elems;), (%expr-elems;))>
+
+<!--	4.4                                           		-->
+<!--	Predicats d'appartenance                       		-->
+<!ELEMENT In			((%expr-elems;), (%expr-elems;))>
+<!ELEMENT NotIn			((%expr-elems;), (%expr-elems;))>
+
+<!--	4.5                                           		-->
+<!--	Predicats d'inclusion                          		-->
+<!ELEMENT SubSet		((%expr-elems;), (%expr-elems;))>
+<!ELEMENT StrictSubSet		((%expr-elems;), (%expr-elems;))>
+<!ELEMENT NotSubSet		((%expr-elems;), (%expr-elems;))>
+<!ELEMENT NotStrictSubSet	((%expr-elems;), (%expr-elems;))>
+
+<!--	4.6                                           		-->
+<!--	Predicats de comparaison                       		-->
+<!ELEMENT LessEqual		((%expr-elems;), (%expr-elems;))>
+<!ELEMENT Less			((%expr-elems;), (%expr-elems;))>
+<!ELEMENT GreaterEqual		((%expr-elems;), (%expr-elems;))>
+<!ELEMENT Greater		((%expr-elems;), (%expr-elems;))>
+
+
+<!-- EXPRESSIONS                                                 -->
+
+
+<!ELEMENT Expr				((%expr-elems;)|(%pred-elems;))>
+<!ELEMENT ExprParen			((%expr-elems;)|(%pred-elems;))>
+
+<!--	5.3                                           		 -->
+<!--	Expressions arithmetiques                      		 -->
+<!--	Arithmetic expressions                         		 -->
+
+<!ELEMENT MAXINT			EMPTY>
+<!ELEMENT MININT			EMPTY>
+<!ELEMENT Minus		                ((Expr),(Expr))>
+<!ELEMENT UMinus		        (Expr)>
+<!ELEMENT Plus		                ((Expr),(Expr))>
+<!ELEMENT Mul		                ((Expr),(Expr))>
+<!ELEMENT Div		                ((Expr),(Expr))>
+<!ELEMENT Modulo		        ((Expr),(Expr))>
+<!ELEMENT Puissance		        ((Expr),(Expr))>
+<!ELEMENT Succ          	        (Expr)>
+<!ELEMENT Pred          	        (Expr)>
+
+
+<!--	5.4                                         		 -->
+
+<!ELEMENT Min				(Expr)>
+<!ELEMENT Max				(Expr)>
+<!ELEMENT Card				(Expr)>
+<!ELEMENT PI                            (idList,Predicate,Expr)>
+<!ELEMENT SIGMA                         (idList,Predicate,Expr)>
+
+
+<!--	5.5                                         		 -->
+<!--	Expressions de couples                         		 -->
+
+<!ELEMENT Maplet                        (Expr)+>
+
+<!--	5.6                                         		 -->
+<!--	Ensembles predefinis                           		 -->
+<!--	Predefined sets                                		 -->
+
+<!ELEMENT SetPredefined			(%set-names;) >
+<!ELEMENT SetEmpty			EMPTY>
+<!ELEMENT INTEGER                       EMPTY>
+<!ELEMENT INT				EMPTY>
+<!ELEMENT NAT				EMPTY>
+<!ELEMENT NATURAL                       EMPTY>
+<!ELEMENT NAT1				EMPTY>
+<!ELEMENT NATURAL1                      EMPTY>
+<!ELEMENT BOOL				EMPTY>
+<!ELEMENT STRING			(#PCDATA)>
+
+<!--	5.7                                         		 -->
+<!--	Expressions ensemblistes                       		 -->
+<!--	Expressions over sets                          		 -->
+
+<!ELEMENT Pow				(Expr)>
+<!ELEMENT PowOne			(Expr)>
+<!ELEMENT Fin				(Expr)>
+<!ELEMENT FinOne			(Expr)>
+
+<!--	5.8                                         		 -->
+<!--	Expressions ensemblistes                       		 -->
+<!--	Expressions over sets                          		 -->
+
+<!ELEMENT InterSets		        ((Expr),(Expr))>
+<!ELEMENT UnionSets		        ((Expr),(Expr))>
+<!ELEMENT UnionQ			(idList, Expr, Expr)>
+<!ELEMENT InterQ			(idList, Expr, Expr)>
+<!ELEMENT UnionGen 			(Expr)>
+<!ELEMENT InterGen 			(Expr)>
+
+<!--	5.9                                         		 -->
+<!--	Expressions de records                        		 -->
+<!--	Records expressions                          		 -->
+
+<!ELEMENT Record                        (Expr)*>
+<!ELEMENT RecordAccess                  ((Expr),id)>
+<!ELEMENT RecordWithFields              (RecordItem)+>
+<!ELEMENT RecordItem                    (id,(Expr))>
+<!ELEMENT Field                         (id, Type)> 
+
+<!--	5.10                                         		 -->
+<!--	Ensembles de relations                        		 -->
+<!--	Relations sets                          		 -->
+
+<!ELEMENT RelSet		        (Expr,Expr)>
+
+<!--	5.11                                         		 -->
+<!--	Expressions de relations                       		 -->
+<!--	Expressions over relations                     		 -->
+
+<!ELEMENT Identity            	        (Expr)>
+<!ELEMENT Tilde  			(Expr)>
+<!ELEMENT PrjOne  			(Expr,Expr)>
+<!ELEMENT PrjTwo  			(Expr,Expr)>
+<!ELEMENT RelSeqComp			((Expr),(Expr))>
+<!ELEMENT ParallelComp			((Expr),(Expr))>
+<!ELEMENT RelProd		        (Expr,Expr)>
+
+<!--	5.12                                         		 -->
+<!--	Expressions de relations                       		 -->
+<!--	Expressions over relations                     		 -->
+
+<!ELEMENT RelIter			((Expr),(Expr))>
+<!ELEMENT Closure			(Expr)>
+<!ELEMENT ClosureOne			(Expr)>
+
+<!--	5.13                                         		 -->
+<!--	Expressions de relations                       		 -->
+<!--	Expressions over relations                     		 -->
+
+<!ELEMENT Dom			        (Expr)>
+<!ELEMENT Ran			        (Expr)>
+
+<!--	5.14                                         		 -->
+<!--	Expressions de relations                       		 -->
+<!--	Expressions over relations                     		 -->
+
+<!ELEMENT DomSubstract		((Expr),(Expr))>
+<!ELEMENT RanSubstract		((Expr),(Expr))>
+<!ELEMENT DomRestrict		((Expr),(Expr))>
+<!ELEMENT RanRestrict		((Expr),(Expr))>
+
+<!ELEMENT Image		        ((Expr),(Expr))>
+
+<!--	5.15                                                     -->
+<!--	Ensembles de fonctions                                   -->
+<!--	Function Sets                                            -->
+
+<!ELEMENT PartialFunc			((Expr),(Expr))>
+<!ELEMENT TotalFunc			((Expr),(Expr))>
+<!ELEMENT PartialInj   		        ((Expr),(Expr))>
+<!ELEMENT TotalInj			((Expr),(Expr))>
+<!ELEMENT PartialSurj   		((Expr),(Expr))>
+<!ELEMENT TotalSurj			((Expr),(Expr))>
+<!ELEMENT PartialBij    		((Expr),(Expr))>
+<!ELEMENT TotalBij	        	((Expr),(Expr))>
+
+<!--	5.16                                         	        -->
+<!--	Expressions de fonctions                       	        -->
+<!--	Function expressions                          	        -->
+
+<!ELEMENT Lambda                        (idList,Predicate,Expr)>
+<!ELEMENT ExprFunCall                   (Expr,ExprList)>
+<!ELEMENT RelFnc                        (Expr)>
+<!ELEMENT FncRel                        (Expr)>
+
+<!--	5.17                                         		-->
+<!--	Ensembles de sequences                       		-->
+<!--	Sequence Sets                            		-->
+
+<!ELEMENT Seq  	        		(Expr)>
+<!ELEMENT SeqOne  			(Expr)>
+<!ELEMENT ISeq  			(Expr)>
+<!ELEMENT ISeqOne  			(Expr)>
+<!ELEMENT Perm     			(Expr)>
+
+<!--	5.18                            -->
+<!--	Expressions de sequences        -->
+<!--	Sequence Expressions            -->
+
+<!ELEMENT Size  			(Expr)>
+<!ELEMENT First  			(Expr)>
+<!ELEMENT Last  			(Expr)>
+<!ELEMENT Tail  			(Expr)>
+<!ELEMENT Front  			(Expr)>
+<!ELEMENT Rev     			(Expr)>
+
+<!--	5.19                            -->
+<!--	Expressions de sequences        -->
+<!--	Sequence Expressions            -->
+
+<!ELEMENT AppendSeq			((Expr),(Expr))>
+<!ELEMENT ConcatSeq			((Expr),(Expr))>
+<!ELEMENT PrependSeq			((Expr),(Expr))>
+<!ELEMENT PrefixSeq			((Expr),(Expr))>
+<!ELEMENT SuffixSeq			((Expr),(Expr))>
+<!ELEMENT Conc				(Expr)>
+
+<!--	5.20                                                     -->
+<!--	Ensembles d'arbres                                       -->
+<!--	Tree's sets                                              -->
+
+<!ELEMENT Tree				(Expr)>
+<!ELEMENT BTree				(Expr)>
+
+<!--	5.21                                         	        -->
+<!--	Expressions d'arbres                       	        -->
+<!--	Tree's Expressions                             	        -->
+
+<!ELEMENT Const				(Expr,Expr)>
+<!ELEMENT Top				(Expr)>
+<!ELEMENT Sons				(Expr)>
+<!ELEMENT Prefix			(Expr)>
+<!ELEMENT Postfix			(Expr)>
+<!ELEMENT SizeT				(Expr)>
+<!ELEMENT Mirror			(Expr)>
+
+<!--	5.22                                         		-->
+<!--	Expressions de noeud d'arbres                  		-->
+<!--	Tree Node Expressions                         		-->
+
+<!ELEMENT Rank		                ((Expr),(Expr))>
+<!ELEMENT Father		        ((Expr),(Expr))>
+<!ELEMENT Son		                ((Expr),(Expr),(Expr))>
+<!ELEMENT Subtree		        ((Expr),(Expr))>
+<!ELEMENT Arity		                ((Expr),(Expr))>
+
+<!--	5.23                                         		-->
+<!--	Expressions d'arbres  binaires                 		-->
+<!--	Binaries Tree Expressions                      		-->
+
+<!ELEMENT Bin		                ((Expr),((Expr),(Expr))*)>
+<!ELEMENT Left		                (Expr)>
+<!ELEMENT Right		                (Expr)>
+<!ELEMENT Infix		                (Expr)>
+
+
+
+<!ELEMENT ExprSequence			((Expr),(Expr))>
+<!ELEMENT NatSetRange		        ((Expr),(Expr))>
+
+<!ELEMENT OverRideFwd			((Expr),(Expr))>
+<!ELEMENT OverRideBck			((Expr),(Expr))>
+<!ELEMENT ExprId                    (id)>
+
+<!ELEMENT ExprList                  ((Expr)*) >
+<!ELEMENT Assign                    (id, Expr)>
+
+
+<!-- OPERATIONS                                               -->
+
+<!ELEMENT OPERATIONS                    (Operation)*>
+<!ELEMENT EVENTS                        (Operation)*>
+<!ELEMENT Operation                     (OperHead, OperBody)>
+<!ELEMENT OperHead                      (OperName, OperOut?, OperIn?)>
+<!ELEMENT OperName                      (id)>
+<!ELEMENT OperOut                       (idList)>
+<!ELEMENT OperIn		        (idList)>
+<!ELEMENT OperBody                      ((%substitution;))>
+
+<!ELEMENT idList                    (id)*>
+
+
+<!--	6                                        		-->
+<!--	Substitutions                            		-->
+
+<!--	6.1                                        		-->
+<!ELEMENT SubstBlock                ((%substitution;))>
+
+<!--	6.2                                        		-->
+<!ELEMENT SubstSkip			EMPTY>
+
+<!--	6.3                                        		-->
+<!ELEMENT SetEqualIds          (idList, ExprList)>
+<!ELEMENT SetEqualFun          (ExprFunCall, Expr)>
+<!ELEMENT SetEqualRecord       ((%expr-records;), Expr)>
+
+
+
+<!--	6.4                                        		-->
+<!--	Precondition Substitution                          	-->
+<!ELEMENT SubstPre        (PRE, THEN)>
+<!ELEMENT PRE                       (Predicate)>
+<!ELEMENT THEN                      ((%substitution;))>
+
+<!--	6.5                                        		-->
+<!--	ASSERT  Substitution                          		-->
+<!ELEMENT SubstAssert            (Predicate, (%substitution;))>
+
+<!--	6.6                                        		-->
+<!--	CHOICE Substitution                            		-->
+<!ELEMENT SubstChoice               ((%substitution;))*>
+
+<!--	6.7                                        		-->
+<!--	IF Substitution                            		-->
+<!ELEMENT SubstIf                   ((IfThen)*, (%substitution;)?)>
+<!ELEMENT IfThen               (Predicate, (%substitution;))>
+
+<!--	6.8                                        		-->
+<!--	SELECT Substitution                            		-->
+<!ELEMENT SubstSelect              ((WhenPart)+,(%substitution;)?)>
+<!ELEMENT WhenPart                  (Predicate, (%substitution;))>
+ 
+<!--	6.9                                        		-->
+<!--	CASE Substitution                            		-->
+<!ELEMENT SubstCase           (Expr, OrPartList, (%substitution;)?)>
+<!ELEMENT OrPartList          (OrPart)*>
+<!ELEMENT OrPart              ((Expr)+, (%substitution;))>
+
+<!--	6.10                                        		-->
+<!--	ANY Substitution                            		-->
+<!ELEMENT SubstAny                 (idList, Predicate, (%substitution;))>
+
+<!--	6.11                                        		-->
+<!--	LET Substitution                            		-->
+<!ELEMENT SubstLet                 (idList,  Predicate, (%substitution;))> 
+
+<!--	6.12                                        		-->
+<!ELEMENT SubstSetIn               (idList, Expr)>
+
+<!--	6.13                                        		-->
+<!ELEMENT SubstBecome         (idList, Predicate)>
+
+<!--	6.14                                        		-->
+<!--	VAR Substitution                            		-->
+<!ELEMENT SubstVar                 (idList, (%substitution;))>
+
+<!--	6.15                                        		-->
+<!ELEMENT SubstSeq            ((%substitution;))*>
+
+<!--	6.16                                        		-->
+<!ELEMENT SubstOperCall            (idList?, Expr, ExprList)>
+
+<!--	6.17                                        		-->
+<!ELEMENT SubstWhile               (WhileTest,
+                               WhileBody, 
+                               WhileInvariant, 
+                               WhileVariant
+                              )>
+<!ELEMENT WhileTest           (Predicate)>
+<!ELEMENT WhileInvariant      (Predicate)>
+<!ELEMENT WhileVariant        (Expr)>
+<!ELEMENT WhileBody           (%substitution;)>
+
+<!--	6.18                                        		-->
+<!ELEMENT SubstParallel                     ((%substitution;), (%substitution;))>
+
+<!--	6.19                                      		-->
+<!ELEMENT SubstInstanciation		(idList, ExprList, (%substitution;))>
+
+
+
+
+
+<!ELEMENT id                            (#PCDATA)>
+<!ELEMENT idrename                      (id, id)>
+
+<!ELEMENT Constant                      (number | string)>
+
+
+<!ELEMENT string                        EMPTY>
+<!ATTLIST string                        text CDATA #REQUIRED>
+
+
+
+<!ELEMENT SeqEnum			(Expr)+>
+<!ELEMENT SeqEmpty			EMPTY>
+
+
+<!ELEMENT Set                           (id|(%set-names;))>
+
+<!ELEMENT SetRange			((Expr),(Expr)) >
+
+<!ELEMENT SetEnum	      (Expr)+>
+<!ELEMENT SetCompr	      (Expr)+>
+<!ELEMENT SetComprPred	      (idList, Predicate)>
+
+<!ELEMENT SetInterQ           (idList, Predicate, Expr)>
+<!ELEMENT SetUnionQ           (idList, Predicate, Expr)>
+
+<!ELEMENT BoolEvaluation      (Predicate)>
+
+<!ELEMENT TRUE	              EMPTY>
+<!ELEMENT FALSE		      EMPTY>
+
+<!ELEMENT Number              (#PCDATA)>
+<!ELEMENT number              EMPTY>
+<!ATTLIST number              text CDATA #REQUIRED>
+
+
+<!ELEMENT ProofObligation     (Predicate)>
+
+<!--	THE END...                                     		-->

@@ -1,0 +1,2800 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- This is a document type definition for B. -->
+<!-- Draft version of a Abstract Machine Notation DTD -->
+<!-- Copyright 1999,2000,2001,2002,2003 INRETS-ESTAS -->
+<!-- georges.mariano@inrets.fr -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0">
+  <define name="pred-elems">
+    <choice>
+      <ref name="PredParen"/>
+      <ref name="And"/>
+      <ref name="Neg"/>
+      <ref name="Or"/>
+      <ref name="Implies"/>
+      <ref name="Equiv"/>
+      <ref name="Exists"/>
+      <ref name="ForAll"/>
+      <ref name="SubstApply"/>
+      <ref name="Equal"/>
+      <ref name="NotEqual"/>
+      <ref name="In"/>
+      <ref name="NotIn"/>
+      <ref name="SubSet"/>
+      <ref name="StrictSubSet"/>
+      <ref name="NotSubSet"/>
+      <ref name="NotStrictSubSet"/>
+      <ref name="LessEqual"/>
+      <ref name="Less"/>
+      <ref name="GreaterEqual"/>
+      <ref name="Greater"/>
+    </choice>
+  </define>
+  <define name="clause">
+    <choice>
+      <ref name="DEFINITIONS"/>
+      <ref name="CONSTRAINTS"/>
+      <ref name="INVARIANT"/>
+      <ref name="VARIANT"/>
+      <ref name="SETS"/>
+      <ref name="INITIALISATION"/>
+      <ref name="CONSTANTS"/>
+      <ref name="CCONSTANTS"/>
+      <ref name="ACONSTANTS"/>
+      <ref name="HCONSTANTS"/>
+      <ref name="PROPERTIES"/>
+      <ref name="VARIABLES"/>
+      <ref name="CVARIABLES"/>
+      <ref name="AVARIABLES"/>
+      <ref name="HVARIABLES"/>
+      <ref name="PROMOTES"/>
+      <ref name="EXTENDS"/>
+      <ref name="ASSERTIONS"/>
+      <ref name="OPERATIONS"/>
+      <ref name="EVENTS"/>
+      <ref name="SEES"/>
+      <ref name="USES"/>
+      <ref name="INCLUDES"/>
+      <ref name="REFINES"/>
+      <ref name="IMPORTS"/>
+      <ref name="VALUES"/>
+    </choice>
+  </define>
+  <define name="substitution">
+    <choice>
+      <ref name="SubstBlock"/>
+      <ref name="SetEqualIds"/>
+      <ref name="SetEqualFun"/>
+      <ref name="SetEqualRecord"/>
+      <ref name="SubstBecome"/>
+      <ref name="SubstSetIn"/>
+      <ref name="SubstPre"/>
+      <ref name="SubstAssert"/>
+      <ref name="SubstChoice"/>
+      <ref name="SubstIf"/>
+      <ref name="SubstSelect"/>
+      <ref name="SubstCase"/>
+      <ref name="SubstAny"/>
+      <ref name="SubstLet"/>
+      <ref name="SubstVar"/>
+      <ref name="SubstSeq"/>
+      <ref name="SubstWhile"/>
+      <ref name="SubstOperCall"/>
+      <ref name="SubstParallel"/>
+      <ref name="SubstSkip"/>
+      <ref name="SubstInstanciation"/>
+    </choice>
+  </define>
+  <define name="set-names">
+    <choice>
+      <ref name="NAT"/>
+      <ref name="INT"/>
+      <ref name="INTEGER"/>
+      <ref name="NATURAL"/>
+      <ref name="NAT1"/>
+      <ref name="NATURAL1"/>
+      <ref name="STRING"/>
+      <ref name="BOOL"/>
+      <ref name="SetEmpty"/>
+    </choice>
+  </define>
+  <define name="sets">
+    <choice>
+      <ref name="SetEnumDec"/>
+      <ref name="SetAbstract"/>
+      <ref name="SetUnionQ"/>
+      <ref name="SetInterQ"/>
+      <ref name="InterGen"/>
+      <ref name="UnionGen"/>
+      <ref name="InterSets"/>
+      <ref name="UnionSets"/>
+    </choice>
+  </define>
+  <define name="expr-records">
+    <choice>
+      <ref name="RecordWithFields"/>
+      <ref name="Record"/>
+      <ref name="RecordAccess"/>
+    </choice>
+  </define>
+  <define name="expr-fun">
+    <choice>
+      <ref name="PartialFunc"/>
+      <ref name="TotalFunc"/>
+      <ref name="PartialInj"/>
+      <ref name="TotalInj"/>
+      <ref name="PartialSurj"/>
+      <ref name="TotalSurj"/>
+      <ref name="PartialBij"/>
+      <ref name="TotalBij"/>
+    </choice>
+  </define>
+  <define name="expr-elems">
+    <choice>
+      <ref name="ExprParen"/>
+      <ref name="expr-records"/>
+      <ref name="expr-fun"/>
+      <ref name="Tree"/>
+      <ref name="BTree"/>
+      <ref name="ExprSequence"/>
+      <ref name="AppendSeq"/>
+      <ref name="ConcatSeq"/>
+      <ref name="PrependSeq"/>
+      <ref name="SuffixSeq"/>
+      <ref name="PrefixSeq"/>
+      <ref name="Tilde"/>
+      <ref name="Succ"/>
+      <ref name="Pred"/>
+      <ref name="Rev"/>
+      <ref name="Perm"/>
+      <ref name="ISeq"/>
+      <ref name="ISeqOne"/>
+      <ref name="Seq"/>
+      <ref name="SeqOne"/>
+      <ref name="Size"/>
+      <ref name="Tail"/>
+      <ref name="Front"/>
+      <ref name="First"/>
+      <ref name="Last"/>
+      <ref name="Identity"/>
+      <ref name="Closure"/>
+      <ref name="ClosureOne"/>
+      <ref name="PrjOne"/>
+      <ref name="PrjTwo"/>
+      <ref name="ExprFunCall"/>
+      <ref name="Minus"/>
+      <ref name="UMinus"/>
+      <ref name="Plus"/>
+      <ref name="Mul"/>
+      <ref name="Div"/>
+      <ref name="Modulo"/>
+      <ref name="Puissance"/>
+      <ref name="RelSet"/>
+      <ref name="RelProd"/>
+      <ref name="RelFnc"/>
+      <ref name="FncRel"/>
+      <ref name="RelSeqComp"/>
+      <ref name="ParallelComp"/>
+      <ref name="NatSetRange"/>
+      <ref name="Min"/>
+      <ref name="Max"/>
+      <ref name="Card"/>
+      <ref name="Pow"/>
+      <ref name="PowOne"/>
+      <ref name="Fin"/>
+      <ref name="FinOne"/>
+      <ref name="Conc"/>
+      <ref name="SetCompr"/>
+      <ref name="SetComprPred"/>
+      <ref name="Set"/>
+      <ref name="sets"/>
+      <ref name="set-names"/>
+      <ref name="Number"/>
+      <ref name="MAXINT"/>
+      <ref name="MININT"/>
+      <ref name="Maplet"/>
+      <ref name="SeqEnum"/>
+      <ref name="SeqComp"/>
+      <ref name="SeqEmpty"/>
+      <ref name="Dom"/>
+      <ref name="Ran"/>
+      <ref name="DomSubstract"/>
+      <ref name="RanSubstract"/>
+      <ref name="DomRestrict"/>
+      <ref name="RanRestrict"/>
+      <ref name="Image"/>
+      <ref name="Lambda"/>
+      <ref name="OverRideFwd"/>
+      <ref name="OverRideBck"/>
+      <ref name="SetPredefined"/>
+      <ref name="PI"/>
+      <ref name="SIGMA"/>
+      <ref name="BoolEvaluation"/>
+      <ref name="id"/>
+    </choice>
+  </define>
+  <!-- B Components -->
+  <define name="AMN">
+    <element name="AMN">
+      <ref name="attlist-AMN"/>
+      <choice>
+        <ref name="MACHINE"/>
+        <ref name="REFINEMENT"/>
+        <ref name="IMPLEMENTATION"/>
+        <ref name="EmptyTree"/>
+      </choice>
+    </element>
+  </define>
+  <define name="attlist-AMN" combine="interleave">
+    <empty/>
+  </define>
+  <define name="MACHINE">
+    <element name="MACHINE">
+      <ref name="attlist-MACHINE"/>
+      <ref name="Head"/>
+      <ref name="ClausesList"/>
+    </element>
+  </define>
+  <define name="attlist-MACHINE" combine="interleave">
+    <empty/>
+  </define>
+  <define name="REFINEMENT">
+    <element name="REFINEMENT">
+      <ref name="attlist-REFINEMENT"/>
+      <ref name="Head"/>
+      <ref name="ClausesList"/>
+    </element>
+  </define>
+  <define name="attlist-REFINEMENT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="IMPLEMENTATION">
+    <element name="IMPLEMENTATION">
+      <ref name="attlist-IMPLEMENTATION"/>
+      <ref name="Head"/>
+      <ref name="ClausesList"/>
+    </element>
+  </define>
+  <define name="attlist-IMPLEMENTATION" combine="interleave">
+    <empty/>
+  </define>
+  <define name="EmptyTree">
+    <element name="EmptyTree">
+      <ref name="attlist-EmptyTree"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-EmptyTree" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Head">
+    <element name="Head">
+      <ref name="attlist-Head"/>
+      <ref name="id"/>
+      <optional>
+        <ref name="HeadPar"/>
+      </optional>
+    </element>
+  </define>
+  <define name="attlist-Head" combine="interleave">
+    <empty/>
+  </define>
+  <define name="HeadPar">
+    <element name="HeadPar">
+      <ref name="attlist-HeadPar"/>
+      <zeroOrMore>
+        <ref name="id"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-HeadPar" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ClausesList">
+    <element name="ClausesList">
+      <ref name="attlist-ClausesList"/>
+      <zeroOrMore>
+        <ref name="clause"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-ClausesList" combine="interleave">
+    <empty/>
+  </define>
+  <define name="REFINES">
+    <element name="REFINES">
+      <ref name="attlist-REFINES"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-REFINES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="CONSTANTS">
+    <element name="CONSTANTS">
+      <ref name="attlist-CONSTANTS"/>
+      <zeroOrMore>
+        <ref name="id"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-CONSTANTS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="CCONSTANTS">
+    <element name="CCONSTANTS">
+      <ref name="attlist-CCONSTANTS"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-CCONSTANTS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ACONSTANTS">
+    <element name="ACONSTANTS">
+      <ref name="attlist-ACONSTANTS"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-ACONSTANTS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PROMOTES">
+    <element name="PROMOTES">
+      <ref name="attlist-PROMOTES"/>
+      <zeroOrMore>
+        <ref name="id"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-PROMOTES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SEES">
+    <element name="SEES">
+      <ref name="attlist-SEES"/>
+      <zeroOrMore>
+        <ref name="id"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-SEES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="USES">
+    <element name="USES">
+      <ref name="attlist-USES"/>
+      <zeroOrMore>
+        <ref name="id"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-USES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="CONSTRAINTS">
+    <element name="CONSTRAINTS">
+      <ref name="attlist-CONSTRAINTS"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-CONSTRAINTS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="INVARIANT">
+    <element name="INVARIANT">
+      <ref name="attlist-INVARIANT"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-INVARIANT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="VARIANT">
+    <element name="VARIANT">
+      <ref name="attlist-VARIANT"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-VARIANT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PROPERTIES">
+    <element name="PROPERTIES">
+      <ref name="attlist-PROPERTIES"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-PROPERTIES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ASSERTIONS">
+    <element name="ASSERTIONS">
+      <ref name="attlist-ASSERTIONS"/>
+      <oneOrMore>
+        <ref name="Predicate"/>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="attlist-ASSERTIONS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="INITIALISATION">
+    <element name="INITIALISATION">
+      <ref name="attlist-INITIALISATION"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-INITIALISATION" combine="interleave">
+    <empty/>
+  </define>
+  <define name="EXTENDS">
+    <element name="EXTENDS">
+      <ref name="attlist-EXTENDS"/>
+      <zeroOrMore>
+        <ref name="instance"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-EXTENDS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="INCLUDES">
+    <element name="INCLUDES">
+      <ref name="attlist-INCLUDES"/>
+      <zeroOrMore>
+        <ref name="instance"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-INCLUDES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="IMPORTS">
+    <element name="IMPORTS">
+      <ref name="attlist-IMPORTS"/>
+      <zeroOrMore>
+        <ref name="instance"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-IMPORTS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="VALUES">
+    <element name="VALUES">
+      <ref name="attlist-VALUES"/>
+      <zeroOrMore>
+        <ref name="Valuation"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-VALUES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Valuation">
+    <element name="Valuation">
+      <ref name="attlist-Valuation"/>
+      <ref name="id"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Valuation" combine="interleave">
+    <empty/>
+  </define>
+  <define name="DEFINITIONS">
+    <element name="DEFINITIONS">
+      <ref name="attlist-DEFINITIONS"/>
+      <zeroOrMore>
+        <choice>
+          <ref name="Definition"/>
+          <ref name="DefFile"/>
+        </choice>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-DEFINITIONS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Definition">
+    <element name="Definition">
+      <ref name="attlist-Definition"/>
+      <ref name="DefHead"/>
+      <ref name="DefBody"/>
+    </element>
+  </define>
+  <define name="attlist-Definition" combine="interleave">
+    <empty/>
+  </define>
+  <define name="DefFile">
+    <element name="DefFile">
+      <ref name="attlist-DefFile"/>
+      <ref name="STRING"/>
+    </element>
+  </define>
+  <define name="attlist-DefFile" combine="interleave">
+    <empty/>
+  </define>
+  <define name="DefHead">
+    <element name="DefHead">
+      <ref name="attlist-DefHead"/>
+      <ref name="id"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-DefHead" combine="interleave">
+    <empty/>
+  </define>
+  <define name="DefBody">
+    <element name="DefBody">
+      <ref name="attlist-DefBody"/>
+      <choice>
+        <ref name="DefBodyExpr"/>
+        <ref name="ExprParen"/>
+        <ref name="ExprFunCall"/>
+        <ref name="substitution"/>
+        <ref name="Expr"/>
+        <ref name="Predicate"/>
+      </choice>
+    </element>
+  </define>
+  <define name="attlist-DefBody" combine="interleave">
+    <empty/>
+  </define>
+  <define name="DefBodyExpr">
+    <element name="DefBodyExpr">
+      <ref name="attlist-DefBodyExpr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-DefBodyExpr" combine="interleave">
+    <empty/>
+  </define>
+  <define name="DefBodyPred">
+    <element name="DefBodyPred">
+      <ref name="attlist-DefBodyPred"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-DefBodyPred" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SETS">
+    <element name="SETS">
+      <ref name="attlist-SETS"/>
+      <zeroOrMore>
+        <ref name="sets"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-SETS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetEnumDec">
+    <element name="SetEnumDec">
+      <ref name="attlist-SetEnumDec"/>
+      <ref name="id"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-SetEnumDec" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetAbstract">
+    <element name="SetAbstract">
+      <ref name="attlist-SetAbstract"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-SetAbstract" combine="interleave">
+    <empty/>
+  </define>
+  <define name="VARIABLES">
+    <element name="VARIABLES">
+      <ref name="attlist-VARIABLES"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-VARIABLES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="CVARIABLES">
+    <element name="CVARIABLES">
+      <ref name="attlist-CVARIABLES"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-CVARIABLES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="AVARIABLES">
+    <element name="AVARIABLES">
+      <ref name="attlist-AVARIABLES"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-AVARIABLES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="HVARIABLES">
+    <element name="HVARIABLES">
+      <ref name="attlist-HVARIABLES"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-HVARIABLES" combine="interleave">
+    <empty/>
+  </define>
+  <define name="HCONSTANTS">
+    <element name="HCONSTANTS">
+      <ref name="attlist-HCONSTANTS"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-HCONSTANTS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="var">
+    <element name="var">
+      <ref name="attlist-var"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-var" combine="interleave">
+    <empty/>
+  </define>
+  <define name="varTyped">
+    <element name="varTyped">
+      <ref name="attlist-varTyped"/>
+      <ref name="id"/>
+      <ref name="Type"/>
+    </element>
+  </define>
+  <define name="attlist-varTyped" combine="interleave">
+    <empty/>
+  </define>
+  <define name="instance">
+    <element name="instance">
+      <ref name="attlist-instance"/>
+      <ref name="id"/>
+      <ref name="ExprList"/>
+    </element>
+  </define>
+  <define name="attlist-instance" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Type">
+    <element name="Type">
+      <ref name="attlist-Type"/>
+      <choice>
+        <ref name="ExprNatRange"/>
+        <ref name="PredType"/>
+        <ref name="Record"/>
+        <ref name="TypeIdentifier"/>
+      </choice>
+    </element>
+  </define>
+  <define name="attlist-Type" combine="interleave">
+    <empty/>
+  </define>
+  <define name="TypeIdentifier">
+    <element name="TypeIdentifier">
+      <ref name="attlist-TypeIdentifier"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-TypeIdentifier" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ExprNatRange">
+    <element name="ExprNatRange">
+      <ref name="attlist-ExprNatRange"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-ExprNatRange" combine="interleave">
+    <empty/>
+  </define>
+  <!--
+    BELOW, SECTION NUMBERING IS RELATED TO THE
+    B REFERENCE MANUAL AS PUBLISHED BY STERIA (ATELIER B)
+  -->
+  <!-- 4 -->
+  <!-- Predicates -->
+  <define name="Predicate">
+    <element name="Predicate">
+      <ref name="attlist-Predicate"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Predicate" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 4.1 -->
+  <!-- Propositions -->
+  <define name="SubstApply">
+    <element name="SubstApply">
+      <ref name="attlist-SubstApply"/>
+      <ref name="substitution"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-SubstApply" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PredParen">
+    <element name="PredParen">
+      <ref name="attlist-PredParen"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-PredParen" combine="interleave">
+    <empty/>
+  </define>
+  <define name="And">
+    <element name="And">
+      <ref name="attlist-And"/>
+      <ref name="pred-elems"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-And" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Neg">
+    <element name="Neg">
+      <ref name="attlist-Neg"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Neg" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Or">
+    <element name="Or">
+      <ref name="attlist-Or"/>
+      <ref name="pred-elems"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Or" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Implies">
+    <element name="Implies">
+      <ref name="attlist-Implies"/>
+      <ref name="pred-elems"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Implies" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Equiv">
+    <element name="Equiv">
+      <ref name="attlist-Equiv"/>
+      <ref name="pred-elems"/>
+      <ref name="pred-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Equiv" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 4.2 -->
+  <!-- Predicats quantifies -->
+  <define name="Exists">
+    <element name="Exists">
+      <ref name="attlist-Exists"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-Exists" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ForAll">
+    <element name="ForAll">
+      <ref name="attlist-ForAll"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-ForAll" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 4.3 -->
+  <!-- Predicats egalite -->
+  <define name="Equal">
+    <element name="Equal">
+      <ref name="attlist-Equal"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Equal" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NotEqual">
+    <element name="NotEqual">
+      <ref name="attlist-NotEqual"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-NotEqual" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 4.4 -->
+  <!-- Predicats d'appartenance -->
+  <define name="In">
+    <element name="In">
+      <ref name="attlist-In"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-In" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NotIn">
+    <element name="NotIn">
+      <ref name="attlist-NotIn"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-NotIn" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 4.5 -->
+  <!-- Predicats d'inclusion -->
+  <define name="SubSet">
+    <element name="SubSet">
+      <ref name="attlist-SubSet"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-SubSet" combine="interleave">
+    <empty/>
+  </define>
+  <define name="StrictSubSet">
+    <element name="StrictSubSet">
+      <ref name="attlist-StrictSubSet"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-StrictSubSet" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NotSubSet">
+    <element name="NotSubSet">
+      <ref name="attlist-NotSubSet"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-NotSubSet" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NotStrictSubSet">
+    <element name="NotStrictSubSet">
+      <ref name="attlist-NotStrictSubSet"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-NotStrictSubSet" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 4.6 -->
+  <!-- Predicats de comparaison -->
+  <define name="LessEqual">
+    <element name="LessEqual">
+      <ref name="attlist-LessEqual"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-LessEqual" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Less">
+    <element name="Less">
+      <ref name="attlist-Less"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Less" combine="interleave">
+    <empty/>
+  </define>
+  <define name="GreaterEqual">
+    <element name="GreaterEqual">
+      <ref name="attlist-GreaterEqual"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-GreaterEqual" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Greater">
+    <element name="Greater">
+      <ref name="attlist-Greater"/>
+      <ref name="expr-elems"/>
+      <ref name="expr-elems"/>
+    </element>
+  </define>
+  <define name="attlist-Greater" combine="interleave">
+    <empty/>
+  </define>
+  <!-- EXPRESSIONS -->
+  <define name="Expr">
+    <element name="Expr">
+      <ref name="attlist-Expr"/>
+      <choice>
+        <ref name="expr-elems"/>
+        <ref name="pred-elems"/>
+      </choice>
+    </element>
+  </define>
+  <define name="attlist-Expr" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ExprParen">
+    <element name="ExprParen">
+      <ref name="attlist-ExprParen"/>
+      <choice>
+        <ref name="expr-elems"/>
+        <ref name="pred-elems"/>
+      </choice>
+    </element>
+  </define>
+  <define name="attlist-ExprParen" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.3 -->
+  <!-- Expressions arithmetiques -->
+  <!-- Arithmetic expressions -->
+  <define name="MAXINT">
+    <element name="MAXINT">
+      <ref name="attlist-MAXINT"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-MAXINT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="MININT">
+    <element name="MININT">
+      <ref name="attlist-MININT"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-MININT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Minus">
+    <element name="Minus">
+      <ref name="attlist-Minus"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Minus" combine="interleave">
+    <empty/>
+  </define>
+  <define name="UMinus">
+    <element name="UMinus">
+      <ref name="attlist-UMinus"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-UMinus" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Plus">
+    <element name="Plus">
+      <ref name="attlist-Plus"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Plus" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Mul">
+    <element name="Mul">
+      <ref name="attlist-Mul"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Mul" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Div">
+    <element name="Div">
+      <ref name="attlist-Div"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Div" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Modulo">
+    <element name="Modulo">
+      <ref name="attlist-Modulo"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Modulo" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Puissance">
+    <element name="Puissance">
+      <ref name="attlist-Puissance"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Puissance" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Succ">
+    <element name="Succ">
+      <ref name="attlist-Succ"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Succ" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Pred">
+    <element name="Pred">
+      <ref name="attlist-Pred"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Pred" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.4 -->
+  <define name="Min">
+    <element name="Min">
+      <ref name="attlist-Min"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Min" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Max">
+    <element name="Max">
+      <ref name="attlist-Max"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Max" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Card">
+    <element name="Card">
+      <ref name="attlist-Card"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Card" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PI">
+    <element name="PI">
+      <ref name="attlist-PI"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PI" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SIGMA">
+    <element name="SIGMA">
+      <ref name="attlist-SIGMA"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SIGMA" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.5 -->
+  <!-- Expressions de couples -->
+  <define name="Maplet">
+    <element name="Maplet">
+      <ref name="attlist-Maplet"/>
+      <oneOrMore>
+        <ref name="Expr"/>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="attlist-Maplet" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.6 -->
+  <!-- Ensembles predefinis -->
+  <!-- Predefined sets -->
+  <define name="SetPredefined">
+    <element name="SetPredefined">
+      <ref name="attlist-SetPredefined"/>
+      <ref name="set-names"/>
+    </element>
+  </define>
+  <define name="attlist-SetPredefined" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetEmpty">
+    <element name="SetEmpty">
+      <ref name="attlist-SetEmpty"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-SetEmpty" combine="interleave">
+    <empty/>
+  </define>
+  <define name="INTEGER">
+    <element name="INTEGER">
+      <ref name="attlist-INTEGER"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-INTEGER" combine="interleave">
+    <empty/>
+  </define>
+  <define name="INT">
+    <element name="INT">
+      <ref name="attlist-INT"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-INT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NAT">
+    <element name="NAT">
+      <ref name="attlist-NAT"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-NAT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NATURAL">
+    <element name="NATURAL">
+      <ref name="attlist-NATURAL"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-NATURAL" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NAT1">
+    <element name="NAT1">
+      <ref name="attlist-NAT1"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-NAT1" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NATURAL1">
+    <element name="NATURAL1">
+      <ref name="attlist-NATURAL1"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-NATURAL1" combine="interleave">
+    <empty/>
+  </define>
+  <define name="BOOL">
+    <element name="BOOL">
+      <ref name="attlist-BOOL"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-BOOL" combine="interleave">
+    <empty/>
+  </define>
+  <define name="STRING">
+    <element name="STRING">
+      <ref name="attlist-STRING"/>
+      <text/>
+    </element>
+  </define>
+  <define name="attlist-STRING" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.7 -->
+  <!-- Expressions ensemblistes -->
+  <!-- Expressions over sets -->
+  <define name="Pow">
+    <element name="Pow">
+      <ref name="attlist-Pow"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Pow" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PowOne">
+    <element name="PowOne">
+      <ref name="attlist-PowOne"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PowOne" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Fin">
+    <element name="Fin">
+      <ref name="attlist-Fin"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Fin" combine="interleave">
+    <empty/>
+  </define>
+  <define name="FinOne">
+    <element name="FinOne">
+      <ref name="attlist-FinOne"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-FinOne" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.8 -->
+  <!-- Expressions ensemblistes -->
+  <!-- Expressions over sets -->
+  <define name="InterSets">
+    <element name="InterSets">
+      <ref name="attlist-InterSets"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-InterSets" combine="interleave">
+    <empty/>
+  </define>
+  <define name="UnionSets">
+    <element name="UnionSets">
+      <ref name="attlist-UnionSets"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-UnionSets" combine="interleave">
+    <empty/>
+  </define>
+  <define name="UnionQ">
+    <element name="UnionQ">
+      <ref name="attlist-UnionQ"/>
+      <ref name="idList"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-UnionQ" combine="interleave">
+    <empty/>
+  </define>
+  <define name="InterQ">
+    <element name="InterQ">
+      <ref name="attlist-InterQ"/>
+      <ref name="idList"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-InterQ" combine="interleave">
+    <empty/>
+  </define>
+  <define name="UnionGen">
+    <element name="UnionGen">
+      <ref name="attlist-UnionGen"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-UnionGen" combine="interleave">
+    <empty/>
+  </define>
+  <define name="InterGen">
+    <element name="InterGen">
+      <ref name="attlist-InterGen"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-InterGen" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.9 -->
+  <!-- Expressions de records -->
+  <!-- Records expressions -->
+  <define name="Record">
+    <element name="Record">
+      <ref name="attlist-Record"/>
+      <zeroOrMore>
+        <ref name="Expr"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-Record" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RecordAccess">
+    <element name="RecordAccess">
+      <ref name="attlist-RecordAccess"/>
+      <ref name="Expr"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-RecordAccess" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RecordWithFields">
+    <element name="RecordWithFields">
+      <ref name="attlist-RecordWithFields"/>
+      <oneOrMore>
+        <ref name="RecordItem"/>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="attlist-RecordWithFields" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RecordItem">
+    <element name="RecordItem">
+      <ref name="attlist-RecordItem"/>
+      <ref name="id"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RecordItem" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Field">
+    <element name="Field">
+      <ref name="attlist-Field"/>
+      <ref name="id"/>
+      <ref name="Type"/>
+    </element>
+  </define>
+  <define name="attlist-Field" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.10 -->
+  <!-- Ensembles de relations -->
+  <!-- Relations sets -->
+  <define name="RelSet">
+    <element name="RelSet">
+      <ref name="attlist-RelSet"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RelSet" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.11 -->
+  <!-- Expressions de relations -->
+  <!-- Expressions over relations -->
+  <define name="Identity">
+    <element name="Identity">
+      <ref name="attlist-Identity"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Identity" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Tilde">
+    <element name="Tilde">
+      <ref name="attlist-Tilde"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Tilde" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PrjOne">
+    <element name="PrjOne">
+      <ref name="attlist-PrjOne"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PrjOne" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PrjTwo">
+    <element name="PrjTwo">
+      <ref name="attlist-PrjTwo"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PrjTwo" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RelSeqComp">
+    <element name="RelSeqComp">
+      <ref name="attlist-RelSeqComp"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RelSeqComp" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ParallelComp">
+    <element name="ParallelComp">
+      <ref name="attlist-ParallelComp"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-ParallelComp" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RelProd">
+    <element name="RelProd">
+      <ref name="attlist-RelProd"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RelProd" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.12 -->
+  <!-- Expressions de relations -->
+  <!-- Expressions over relations -->
+  <define name="RelIter">
+    <element name="RelIter">
+      <ref name="attlist-RelIter"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RelIter" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Closure">
+    <element name="Closure">
+      <ref name="attlist-Closure"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Closure" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ClosureOne">
+    <element name="ClosureOne">
+      <ref name="attlist-ClosureOne"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-ClosureOne" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.13 -->
+  <!-- Expressions de relations -->
+  <!-- Expressions over relations -->
+  <define name="Dom">
+    <element name="Dom">
+      <ref name="attlist-Dom"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Dom" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Ran">
+    <element name="Ran">
+      <ref name="attlist-Ran"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Ran" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.14 -->
+  <!-- Expressions de relations -->
+  <!-- Expressions over relations -->
+  <define name="DomSubstract">
+    <element name="DomSubstract">
+      <ref name="attlist-DomSubstract"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-DomSubstract" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RanSubstract">
+    <element name="RanSubstract">
+      <ref name="attlist-RanSubstract"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RanSubstract" combine="interleave">
+    <empty/>
+  </define>
+  <define name="DomRestrict">
+    <element name="DomRestrict">
+      <ref name="attlist-DomRestrict"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-DomRestrict" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RanRestrict">
+    <element name="RanRestrict">
+      <ref name="attlist-RanRestrict"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RanRestrict" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Image">
+    <element name="Image">
+      <ref name="attlist-Image"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Image" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.15 -->
+  <!-- Ensembles de fonctions -->
+  <!-- Function Sets -->
+  <define name="PartialFunc">
+    <element name="PartialFunc">
+      <ref name="attlist-PartialFunc"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PartialFunc" combine="interleave">
+    <empty/>
+  </define>
+  <define name="TotalFunc">
+    <element name="TotalFunc">
+      <ref name="attlist-TotalFunc"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-TotalFunc" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PartialInj">
+    <element name="PartialInj">
+      <ref name="attlist-PartialInj"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PartialInj" combine="interleave">
+    <empty/>
+  </define>
+  <define name="TotalInj">
+    <element name="TotalInj">
+      <ref name="attlist-TotalInj"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-TotalInj" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PartialSurj">
+    <element name="PartialSurj">
+      <ref name="attlist-PartialSurj"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PartialSurj" combine="interleave">
+    <empty/>
+  </define>
+  <define name="TotalSurj">
+    <element name="TotalSurj">
+      <ref name="attlist-TotalSurj"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-TotalSurj" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PartialBij">
+    <element name="PartialBij">
+      <ref name="attlist-PartialBij"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PartialBij" combine="interleave">
+    <empty/>
+  </define>
+  <define name="TotalBij">
+    <element name="TotalBij">
+      <ref name="attlist-TotalBij"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-TotalBij" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.16 -->
+  <!-- Expressions de fonctions -->
+  <!-- Function expressions -->
+  <define name="Lambda">
+    <element name="Lambda">
+      <ref name="attlist-Lambda"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Lambda" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ExprFunCall">
+    <element name="ExprFunCall">
+      <ref name="attlist-ExprFunCall"/>
+      <ref name="Expr"/>
+      <ref name="ExprList"/>
+    </element>
+  </define>
+  <define name="attlist-ExprFunCall" combine="interleave">
+    <empty/>
+  </define>
+  <define name="RelFnc">
+    <element name="RelFnc">
+      <ref name="attlist-RelFnc"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-RelFnc" combine="interleave">
+    <empty/>
+  </define>
+  <define name="FncRel">
+    <element name="FncRel">
+      <ref name="attlist-FncRel"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-FncRel" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.17 -->
+  <!-- Ensembles de sequences -->
+  <!-- Sequence Sets -->
+  <define name="Seq">
+    <element name="Seq">
+      <ref name="attlist-Seq"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Seq" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SeqOne">
+    <element name="SeqOne">
+      <ref name="attlist-SeqOne"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SeqOne" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ISeq">
+    <element name="ISeq">
+      <ref name="attlist-ISeq"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-ISeq" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ISeqOne">
+    <element name="ISeqOne">
+      <ref name="attlist-ISeqOne"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-ISeqOne" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Perm">
+    <element name="Perm">
+      <ref name="attlist-Perm"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Perm" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.18 -->
+  <!-- Expressions de sequences -->
+  <!-- Sequence Expressions -->
+  <define name="Size">
+    <element name="Size">
+      <ref name="attlist-Size"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Size" combine="interleave">
+    <empty/>
+  </define>
+  <define name="First">
+    <element name="First">
+      <ref name="attlist-First"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-First" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Last">
+    <element name="Last">
+      <ref name="attlist-Last"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Last" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Tail">
+    <element name="Tail">
+      <ref name="attlist-Tail"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Tail" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Front">
+    <element name="Front">
+      <ref name="attlist-Front"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Front" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Rev">
+    <element name="Rev">
+      <ref name="attlist-Rev"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Rev" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.19 -->
+  <!-- Expressions de sequences -->
+  <!-- Sequence Expressions -->
+  <define name="AppendSeq">
+    <element name="AppendSeq">
+      <ref name="attlist-AppendSeq"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-AppendSeq" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ConcatSeq">
+    <element name="ConcatSeq">
+      <ref name="attlist-ConcatSeq"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-ConcatSeq" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PrependSeq">
+    <element name="PrependSeq">
+      <ref name="attlist-PrependSeq"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PrependSeq" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PrefixSeq">
+    <element name="PrefixSeq">
+      <ref name="attlist-PrefixSeq"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-PrefixSeq" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SuffixSeq">
+    <element name="SuffixSeq">
+      <ref name="attlist-SuffixSeq"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SuffixSeq" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Conc">
+    <element name="Conc">
+      <ref name="attlist-Conc"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Conc" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.20 -->
+  <!-- Ensembles d'arbres -->
+  <!-- Tree's sets -->
+  <define name="Tree">
+    <element name="Tree">
+      <ref name="attlist-Tree"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Tree" combine="interleave">
+    <empty/>
+  </define>
+  <define name="BTree">
+    <element name="BTree">
+      <ref name="attlist-BTree"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-BTree" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.21 -->
+  <!-- Expressions d'arbres -->
+  <!-- Tree's Expressions -->
+  <define name="Const">
+    <element name="Const">
+      <ref name="attlist-Const"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Const" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Top">
+    <element name="Top">
+      <ref name="attlist-Top"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Top" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Sons">
+    <element name="Sons">
+      <ref name="attlist-Sons"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Sons" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Prefix">
+    <element name="Prefix">
+      <ref name="attlist-Prefix"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Prefix" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Postfix">
+    <element name="Postfix">
+      <ref name="attlist-Postfix"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Postfix" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SizeT">
+    <element name="SizeT">
+      <ref name="attlist-SizeT"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SizeT" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Mirror">
+    <element name="Mirror">
+      <ref name="attlist-Mirror"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Mirror" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.22 -->
+  <!-- Expressions de noeud d'arbres -->
+  <!-- Tree Node Expressions -->
+  <define name="Rank">
+    <element name="Rank">
+      <ref name="attlist-Rank"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Rank" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Father">
+    <element name="Father">
+      <ref name="attlist-Father"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Father" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Son">
+    <element name="Son">
+      <ref name="attlist-Son"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Son" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Subtree">
+    <element name="Subtree">
+      <ref name="attlist-Subtree"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Subtree" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Arity">
+    <element name="Arity">
+      <ref name="attlist-Arity"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Arity" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 5.23 -->
+  <!-- Expressions d'arbres  binaires -->
+  <!-- Binaries Tree Expressions -->
+  <define name="Bin">
+    <element name="Bin">
+      <ref name="attlist-Bin"/>
+      <ref name="Expr"/>
+      <zeroOrMore>
+        <ref name="Expr"/>
+        <ref name="Expr"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-Bin" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Left">
+    <element name="Left">
+      <ref name="attlist-Left"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Left" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Right">
+    <element name="Right">
+      <ref name="attlist-Right"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Right" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Infix">
+    <element name="Infix">
+      <ref name="attlist-Infix"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Infix" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ExprSequence">
+    <element name="ExprSequence">
+      <ref name="attlist-ExprSequence"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-ExprSequence" combine="interleave">
+    <empty/>
+  </define>
+  <define name="NatSetRange">
+    <element name="NatSetRange">
+      <ref name="attlist-NatSetRange"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-NatSetRange" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OverRideFwd">
+    <element name="OverRideFwd">
+      <ref name="attlist-OverRideFwd"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-OverRideFwd" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OverRideBck">
+    <element name="OverRideBck">
+      <ref name="attlist-OverRideBck"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-OverRideBck" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ExprId">
+    <element name="ExprId">
+      <ref name="attlist-ExprId"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-ExprId" combine="interleave">
+    <empty/>
+  </define>
+  <define name="ExprList">
+    <element name="ExprList">
+      <ref name="attlist-ExprList"/>
+      <zeroOrMore>
+        <ref name="Expr"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-ExprList" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Assign">
+    <element name="Assign">
+      <ref name="attlist-Assign"/>
+      <ref name="id"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-Assign" combine="interleave">
+    <empty/>
+  </define>
+  <!-- OPERATIONS -->
+  <define name="OPERATIONS">
+    <element name="OPERATIONS">
+      <ref name="attlist-OPERATIONS"/>
+      <zeroOrMore>
+        <ref name="Operation"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-OPERATIONS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="EVENTS">
+    <element name="EVENTS">
+      <ref name="attlist-EVENTS"/>
+      <zeroOrMore>
+        <ref name="Operation"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-EVENTS" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Operation">
+    <element name="Operation">
+      <ref name="attlist-Operation"/>
+      <ref name="OperHead"/>
+      <ref name="OperBody"/>
+    </element>
+  </define>
+  <define name="attlist-Operation" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OperHead">
+    <element name="OperHead">
+      <ref name="attlist-OperHead"/>
+      <ref name="OperName"/>
+      <optional>
+        <ref name="OperOut"/>
+      </optional>
+      <optional>
+        <ref name="OperIn"/>
+      </optional>
+    </element>
+  </define>
+  <define name="attlist-OperHead" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OperName">
+    <element name="OperName">
+      <ref name="attlist-OperName"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-OperName" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OperOut">
+    <element name="OperOut">
+      <ref name="attlist-OperOut"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-OperOut" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OperIn">
+    <element name="OperIn">
+      <ref name="attlist-OperIn"/>
+      <ref name="idList"/>
+    </element>
+  </define>
+  <define name="attlist-OperIn" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OperBody">
+    <element name="OperBody">
+      <ref name="attlist-OperBody"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-OperBody" combine="interleave">
+    <empty/>
+  </define>
+  <define name="idList">
+    <element name="idList">
+      <ref name="attlist-idList"/>
+      <zeroOrMore>
+        <ref name="id"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-idList" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6 -->
+  <!-- Substitutions -->
+  <!-- 6.1 -->
+  <define name="SubstBlock">
+    <element name="SubstBlock">
+      <ref name="attlist-SubstBlock"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-SubstBlock" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.2 -->
+  <define name="SubstSkip">
+    <element name="SubstSkip">
+      <ref name="attlist-SubstSkip"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-SubstSkip" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.3 -->
+  <define name="SetEqualIds">
+    <element name="SetEqualIds">
+      <ref name="attlist-SetEqualIds"/>
+      <ref name="idList"/>
+      <ref name="ExprList"/>
+    </element>
+  </define>
+  <define name="attlist-SetEqualIds" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetEqualFun">
+    <element name="SetEqualFun">
+      <ref name="attlist-SetEqualFun"/>
+      <ref name="ExprFunCall"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SetEqualFun" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetEqualRecord">
+    <element name="SetEqualRecord">
+      <ref name="attlist-SetEqualRecord"/>
+      <ref name="expr-records"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SetEqualRecord" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.4 -->
+  <!-- Precondition Substitution -->
+  <define name="SubstPre">
+    <element name="SubstPre">
+      <ref name="attlist-SubstPre"/>
+      <ref name="PRE"/>
+      <ref name="THEN"/>
+    </element>
+  </define>
+  <define name="attlist-SubstPre" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PRE">
+    <element name="PRE">
+      <ref name="attlist-PRE"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-PRE" combine="interleave">
+    <empty/>
+  </define>
+  <define name="THEN">
+    <element name="THEN">
+      <ref name="attlist-THEN"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-THEN" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.5 -->
+  <!-- ASSERT  Substitution -->
+  <define name="SubstAssert">
+    <element name="SubstAssert">
+      <ref name="attlist-SubstAssert"/>
+      <ref name="Predicate"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-SubstAssert" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.6 -->
+  <!-- CHOICE Substitution -->
+  <define name="SubstChoice">
+    <element name="SubstChoice">
+      <ref name="attlist-SubstChoice"/>
+      <zeroOrMore>
+        <ref name="substitution"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-SubstChoice" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.7 -->
+  <!-- IF Substitution -->
+  <define name="SubstIf">
+    <element name="SubstIf">
+      <ref name="attlist-SubstIf"/>
+      <zeroOrMore>
+        <ref name="IfThen"/>
+      </zeroOrMore>
+      <optional>
+        <ref name="substitution"/>
+      </optional>
+    </element>
+  </define>
+  <define name="attlist-SubstIf" combine="interleave">
+    <empty/>
+  </define>
+  <define name="IfThen">
+    <element name="IfThen">
+      <ref name="attlist-IfThen"/>
+      <ref name="Predicate"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-IfThen" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.8 -->
+  <!-- SELECT Substitution -->
+  <define name="SubstSelect">
+    <element name="SubstSelect">
+      <ref name="attlist-SubstSelect"/>
+      <oneOrMore>
+        <ref name="WhenPart"/>
+      </oneOrMore>
+      <optional>
+        <ref name="substitution"/>
+      </optional>
+    </element>
+  </define>
+  <define name="attlist-SubstSelect" combine="interleave">
+    <empty/>
+  </define>
+  <define name="WhenPart">
+    <element name="WhenPart">
+      <ref name="attlist-WhenPart"/>
+      <ref name="Predicate"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-WhenPart" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.9 -->
+  <!-- CASE Substitution -->
+  <define name="SubstCase">
+    <element name="SubstCase">
+      <ref name="attlist-SubstCase"/>
+      <ref name="Expr"/>
+      <ref name="OrPartList"/>
+      <optional>
+        <ref name="substitution"/>
+      </optional>
+    </element>
+  </define>
+  <define name="attlist-SubstCase" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OrPartList">
+    <element name="OrPartList">
+      <ref name="attlist-OrPartList"/>
+      <zeroOrMore>
+        <ref name="OrPart"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-OrPartList" combine="interleave">
+    <empty/>
+  </define>
+  <define name="OrPart">
+    <element name="OrPart">
+      <ref name="attlist-OrPart"/>
+      <oneOrMore>
+        <ref name="Expr"/>
+      </oneOrMore>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-OrPart" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.10 -->
+  <!-- ANY Substitution -->
+  <define name="SubstAny">
+    <element name="SubstAny">
+      <ref name="attlist-SubstAny"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-SubstAny" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.11 -->
+  <!-- LET Substitution -->
+  <define name="SubstLet">
+    <element name="SubstLet">
+      <ref name="attlist-SubstLet"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-SubstLet" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.12 -->
+  <define name="SubstSetIn">
+    <element name="SubstSetIn">
+      <ref name="attlist-SubstSetIn"/>
+      <ref name="idList"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SubstSetIn" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.13 -->
+  <define name="SubstBecome">
+    <element name="SubstBecome">
+      <ref name="attlist-SubstBecome"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-SubstBecome" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.14 -->
+  <!-- VAR Substitution -->
+  <define name="SubstVar">
+    <element name="SubstVar">
+      <ref name="attlist-SubstVar"/>
+      <ref name="idList"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-SubstVar" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.15 -->
+  <define name="SubstSeq">
+    <element name="SubstSeq">
+      <ref name="attlist-SubstSeq"/>
+      <zeroOrMore>
+        <ref name="substitution"/>
+      </zeroOrMore>
+    </element>
+  </define>
+  <define name="attlist-SubstSeq" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.16 -->
+  <define name="SubstOperCall">
+    <element name="SubstOperCall">
+      <ref name="attlist-SubstOperCall"/>
+      <optional>
+        <ref name="idList"/>
+      </optional>
+      <ref name="Expr"/>
+      <ref name="ExprList"/>
+    </element>
+  </define>
+  <define name="attlist-SubstOperCall" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.17 -->
+  <define name="SubstWhile">
+    <element name="SubstWhile">
+      <ref name="attlist-SubstWhile"/>
+      <ref name="WhileTest"/>
+      <ref name="WhileBody"/>
+      <ref name="WhileInvariant"/>
+      <ref name="WhileVariant"/>
+    </element>
+  </define>
+  <define name="attlist-SubstWhile" combine="interleave">
+    <empty/>
+  </define>
+  <define name="WhileTest">
+    <element name="WhileTest">
+      <ref name="attlist-WhileTest"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-WhileTest" combine="interleave">
+    <empty/>
+  </define>
+  <define name="WhileInvariant">
+    <element name="WhileInvariant">
+      <ref name="attlist-WhileInvariant"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-WhileInvariant" combine="interleave">
+    <empty/>
+  </define>
+  <define name="WhileVariant">
+    <element name="WhileVariant">
+      <ref name="attlist-WhileVariant"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-WhileVariant" combine="interleave">
+    <empty/>
+  </define>
+  <define name="WhileBody">
+    <element name="WhileBody">
+      <ref name="attlist-WhileBody"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-WhileBody" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.18 -->
+  <define name="SubstParallel">
+    <element name="SubstParallel">
+      <ref name="attlist-SubstParallel"/>
+      <ref name="substitution"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-SubstParallel" combine="interleave">
+    <empty/>
+  </define>
+  <!-- 6.19 -->
+  <define name="SubstInstanciation">
+    <element name="SubstInstanciation">
+      <ref name="attlist-SubstInstanciation"/>
+      <ref name="idList"/>
+      <ref name="ExprList"/>
+      <ref name="substitution"/>
+    </element>
+  </define>
+  <define name="attlist-SubstInstanciation" combine="interleave">
+    <empty/>
+  </define>
+  <define name="id">
+    <element name="id">
+      <ref name="attlist-id"/>
+      <text/>
+    </element>
+  </define>
+  <define name="attlist-id" combine="interleave">
+    <empty/>
+  </define>
+  <define name="idrename">
+    <element name="idrename">
+      <ref name="attlist-idrename"/>
+      <ref name="id"/>
+      <ref name="id"/>
+    </element>
+  </define>
+  <define name="attlist-idrename" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Constant">
+    <element name="Constant">
+      <ref name="attlist-Constant"/>
+      <choice>
+        <ref name="number"/>
+        <ref name="string"/>
+      </choice>
+    </element>
+  </define>
+  <define name="attlist-Constant" combine="interleave">
+    <empty/>
+  </define>
+  <define name="string">
+    <element name="string">
+      <ref name="attlist-string"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-string" combine="interleave">
+    <attribute name="text"/>
+  </define>
+  <define name="SeqEnum">
+    <element name="SeqEnum">
+      <ref name="attlist-SeqEnum"/>
+      <oneOrMore>
+        <ref name="Expr"/>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="attlist-SeqEnum" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SeqEmpty">
+    <element name="SeqEmpty">
+      <ref name="attlist-SeqEmpty"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-SeqEmpty" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Set">
+    <element name="Set">
+      <ref name="attlist-Set"/>
+      <choice>
+        <ref name="id"/>
+        <ref name="set-names"/>
+      </choice>
+    </element>
+  </define>
+  <define name="attlist-Set" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetRange">
+    <element name="SetRange">
+      <ref name="attlist-SetRange"/>
+      <ref name="Expr"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SetRange" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetEnum">
+    <element name="SetEnum">
+      <ref name="attlist-SetEnum"/>
+      <oneOrMore>
+        <ref name="Expr"/>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="attlist-SetEnum" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetCompr">
+    <element name="SetCompr">
+      <ref name="attlist-SetCompr"/>
+      <oneOrMore>
+        <ref name="Expr"/>
+      </oneOrMore>
+    </element>
+  </define>
+  <define name="attlist-SetCompr" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetComprPred">
+    <element name="SetComprPred">
+      <ref name="attlist-SetComprPred"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-SetComprPred" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetInterQ">
+    <element name="SetInterQ">
+      <ref name="attlist-SetInterQ"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SetInterQ" combine="interleave">
+    <empty/>
+  </define>
+  <define name="SetUnionQ">
+    <element name="SetUnionQ">
+      <ref name="attlist-SetUnionQ"/>
+      <ref name="idList"/>
+      <ref name="Predicate"/>
+      <ref name="Expr"/>
+    </element>
+  </define>
+  <define name="attlist-SetUnionQ" combine="interleave">
+    <empty/>
+  </define>
+  <define name="BoolEvaluation">
+    <element name="BoolEvaluation">
+      <ref name="attlist-BoolEvaluation"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-BoolEvaluation" combine="interleave">
+    <empty/>
+  </define>
+  <define name="TRUE">
+    <element name="TRUE">
+      <ref name="attlist-TRUE"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-TRUE" combine="interleave">
+    <empty/>
+  </define>
+  <define name="FALSE">
+    <element name="FALSE">
+      <ref name="attlist-FALSE"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-FALSE" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Number">
+    <element name="Number">
+      <ref name="attlist-Number"/>
+      <text/>
+    </element>
+  </define>
+  <define name="attlist-Number" combine="interleave">
+    <empty/>
+  </define>
+  <define name="number">
+    <element name="number">
+      <ref name="attlist-number"/>
+      <empty/>
+    </element>
+  </define>
+  <define name="attlist-number" combine="interleave">
+    <attribute name="text"/>
+  </define>
+  <define name="ProofObligation">
+    <element name="ProofObligation">
+      <ref name="attlist-ProofObligation"/>
+      <ref name="Predicate"/>
+    </element>
+  </define>
+  <define name="attlist-ProofObligation" combine="interleave">
+    <empty/>
+  </define>
+  <define name="PredType" combine="choice">
+    <notAllowed/>
+  </define>
+  <define name="SeqComp" combine="choice">
+    <notAllowed/>
+  </define>
+  <start>
+    <choice>
+      <ref name="InterQ"/>
+      <ref name="ExprId"/>
+      <ref name="RelIter"/>
+      <ref name="UnionQ"/>
+      <ref name="ProofObligation"/>
+      <ref name="Rank"/>
+      <ref name="Assign"/>
+      <ref name="Arity"/>
+      <ref name="Sons"/>
+      <ref name="varTyped"/>
+      <ref name="TRUE"/>
+      <ref name="DefBodyPred"/>
+      <ref name="SetEnum"/>
+      <ref name="Father"/>
+      <ref name="Right"/>
+      <ref name="Son"/>
+      <ref name="AMN"/>
+      <ref name="Left"/>
+      <ref name="Mirror"/>
+      <ref name="Prefix"/>
+      <ref name="Infix"/>
+      <ref name="Const"/>
+      <ref name="idrename"/>
+      <ref name="Field"/>
+      <ref name="Bin"/>
+      <ref name="Subtree"/>
+      <ref name="FALSE"/>
+      <ref name="Postfix"/>
+      <ref name="var"/>
+      <ref name="SizeT"/>
+      <ref name="SetRange"/>
+      <ref name="Constant"/>
+      <ref name="Top"/>
+    </choice>
+  </start>
+</grammar>
+<!-- THE END... -->
