@@ -6,6 +6,7 @@
 %
 % $Id$
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 @String{FACIT = {Formal Approaches to Computing and Information Technology}}
 @String{LNCS = {Lecture Notes in Computer Science (Springer-Verlag)}}
 
@@ -2567,13 +2568,14 @@ keywords = "Formal methods ; railways",
   pages =	 {62--ff}
 }
 
-title = {{E}valuation of the {B} technology for formal requirements expression },
- author = {{M}oulding, {M}.{R}. and {N}ewton, {A}.{R}. and {R}ushton, {T}.{G}.{A}. },
-volume = 1,
- year = 1995, 
+@Article{MouldingAll95,
+  title = {{E}valuation of the {B} technology for formal requirements expression },
+  author = {{M}oulding, {M}.{R}. and {N}ewton, {A}.{R}. and {R}ushton, {T}.{G}.{A}. },
+  volume = 1,
+  year = 1995, 
   pages = {21-9},
- booktitle = { {P}roceedings of the 4th {S}oftware {Q}uality {C}onference },
- abstract = { 
+  booktitle = { {P}roceedings of the 4th {S}oftware {Q}uality {C}onference },
+  abstract = { 
 		  {T}he  {B} technology is a novel
 		  mathematically-formal approach to the  development
 		  of  software, which has been devised  primarily to
@@ -2608,7 +2610,6 @@ volume = 1,
 		  design stages of complex information systems;
 		  notably, in the handling of highly structured data.
 		  (5 {R}efs) }, 
-
  keywords = { 
 		  {B} technology evaluation; formal requirements
 		  expression; mathematically-formal approach; software
@@ -2621,7 +2622,8 @@ volume = 1,
 		  requirements modelling method; short term conflict
 		  alert air traffic control function; complex
 		  information systems;  highly structured data handling } 
- }
+}
+
 @TechReport{Laleau00,
   author =	 {Regine Laleau and Amel Mammar},
   title =	 {Using a Formal Refinement to Derive Relational
@@ -5172,8 +5174,7 @@ volume = 1,
   school =	 {Universit{\'e} de Rennes I},
   type =	 {Th{\`e}se de Doctorat},
   year =	 1998,
-  month =	 jan,
-  type =	 {Th{\`e}se}
+  month =	 jan
 }
 
 @PhdThesis{Mickael03-Phd,
@@ -5316,7 +5317,7 @@ volume = 1,
                   using UML and the B method},
   BOOKTITLE =	 {{8th International Conference on Concurrent
                   Enterprising - ICE 2002, Rome, Italie}},
-  YEAR =	 { 2002},
+  YEAR =	 {2002},
   PAGES =	 {93-101},
   MONTH =	 jun,
   NOTE =	 {ISBN \,: 0 85358 113 4},
@@ -5340,10 +5341,10 @@ volume = 1,
   TITLE =	 {D{\'e}veloppement de fonctions d{\'e}finies
                   r{\'e}cursivement en B \,: Application du B
                   {\'e}v{\'e}nementiel},
-  YEAR =	 { 2002},
+  YEAR =	 {2002},
   TYPE =	 {Rapport de recherche},
   MONTH =	 jan,
-  KEYWORDS =	 { B method, recursiveness, functions, validation,
+  KEYWORDS =	 {B method, recursiveness, functions, validation,
                   event systems},
   ABSTRACT =	 {Le d{\'e}veloppement de syst{\`e}mes en B a
                   {\'e}t{\'e} illustr{\'e} par des exemples traitant
@@ -5370,7 +5371,7 @@ volume = 1,
                   Meaning to Abstract Machines{\ldots} and to Abstract
                   Systems},
   BOOKTITLE =	 {{IFM'99 Integrated Formal Methods 1999, YORK, UK}},
-  YEAR =	 { 1999},
+  YEAR =	 {1999},
   EDITOR =	 {A. Galloway and K. Taguchi},
   ADDRESS =	 {Heidelberg},
   MONTH =	 jun,
@@ -5398,3 +5399,39 @@ volume = 1,
                   on the expressivity of the description language for
                   service properties. }
 }
+
+
+@MastersThesis{Zandin99,
+  author = 	 {Johan Zandin},
+  title = 	 {Non-operational, temporal specification using the B Method - A cruise controller case study},
+  school = 	 {Departement of Computing Science Chalmers University of technology and Gothenburg University},
+  year = 	 {1999},
+  OPTkey = 	 {},
+  type = 	 {Master Thesis in Computing Science},
+  OPTaddress = 	 {},
+  OPTmonth = 	 {},
+  note = 	 {In this thesis, the usefulness of the B method for development 
+                  of embedded software for automotive application is evaluated.
+                  In order to do this evaluation, a simple cruise controller has been specified.
+                  The main part of work is focused on the development of methodologies
+                  for expressing temporal requirements and writing non-operational specifications 
+                  within the B-Method. With the methodologies presented, almost all requiremnts of
+                  the cruise controller can be expressed in a simple and straightforward way.
+                  But some limitations on the B method make it hand to properly merge those requirements
+                  into a complete specification and to refine this specification into an implementation.
+                  The conclusion reached is that the B Method can, in its current form, \textit{not}
+                  be recommended for embedded applications with temporal requirements.},
+  OPTannote = 	 {}
+}
+
+@Misc{Mota99,
+  OPTkey = 	 {},
+  author = 	 {Jean-Marc Mota},
+  title = 	 {Spécification B pour la manipulation géométrique},
+  OPThowpublished = {},
+  month = 	 {Septembre},
+  year = 	 {1999},
+  note = 	 {Stage de DEA, Université d'Evry},
+  OPTannote = 	 {}
+}
+
