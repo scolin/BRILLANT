@@ -2,7 +2,7 @@ Source: phox
 Section: devel
 Priority: optional
 Maintainer: Jerome Rocheteau <jerome.rocheteau@inrets.fr>
-Build-Depends: libc6, libncurses5, locales, ocaml, make, debhelper
+Build-Depends: base-files (>= 3.0.16 ), binutils (>= 2.14.90.0.7-8 ), coreutils (>= 5.0.91-2 ), debhelper (>= 4.2.11 ), debianutils (>= 2.8.3 ), dpkg (>= 1.10.22 ), dpkg-dev (>= 1.10.22 ), fakeroot (>= 0.9.5 ), file (>= 4.09-1 ), gcc-3.3 (>= 1 ), latex2html (>= 2002-2-1-7 ), libacl1 (>= 2.2.23-1 ), libattr1 (>= 2.4.16-1 ), libc6 (>= 2.3.2.ds1-13 ), libc6-dev (>= 2.3.2.ds1-13 ), libc6-i686 (>= 2.3.2.ds1-13 ), libgcc1 (>= 1 ), libkpathsea3 (>= 2.0.2-15 ), libmagic1 (>= 4.09-1 ), libncurses5 (>= 5.4-4 ), libnums-ocaml-dev (>= 3.07-2 ), libstdc++5 (>= 1 ), locales (>= 2.3.2.ds1-13 ), make (>= 3.80-8 ), ocaml (>= 3.07.2a-2 ), ocaml-base (>= 3.07.2a-2 ), tetex-base (>= 2.0.2-9 ), tetex-bin (>= 2.0.2-15 ), tetex-extra (>= 2.0.2-9 ), util-linux-locales (>= 2.12-3 ), zlib1g (>= 1 )
 Standards-Version: 3.6.0
 
 Package: phox
