@@ -1,0 +1,10 @@
+#!/bin/sh
+
+# $Id$
+
+
+
+XMI=$1.xmi
+UML=$1.uml
+java org.apache.xalan.xslt.Process -in $XMI -xsl xmi2uml.xsl -out $UML
+
