@@ -27,13 +27,16 @@ let ucp s = String.uncapitalize s ;;
 
 
 
+
 (*** Fonctions de traduction
      de parties du modèle UML en parties de machines B ***)
+
+(* concepts liés aux classes *)
 
 (** transcrit la multiplicité d'une classe à l'aide d'inégalités
 sur le cardinal de l'ensemble des objets de la classe
 (contrainte injectée par la suite dans un invariant B) *)
-let gen_card multip name =
+let class_card multip name =
   match multip with
       Uml.Multiplicity (Uml.Range (lower, upper)) ->
 	begin
@@ -76,23 +79,26 @@ let gen_card multip name =
 des objets d'une classe : l'ensemble des objets existants (défini comme variable B)
 est inclus dans le l'ensemble de toutes les instances possibles de la classe
 (défini dans la clause SETS) *)
-let gen_invariant_sets n =
+let class_inv n =
   [B.Predicat1 (
      B.Type_base(B.Var2 (lc n)),
      B.Inclus_ou_egal,
      B.Type_base (B.Var2 (uc n)) )]
 ;;
 
+
+(* concepts liés aux attributs *)
+
 (** prend comme argument une liste d'attributs UML
 @return la liste des noms de ces attributs (destinée à une clause VARIABLES) *)
-let gen_attributes attribs =
+let attrib_var attribs =
   let rec gen_attrib (Uml.Attribute (name, _, _, _)) = name
   in List.map gen_attrib attribs
 ;;
 
 (** engendre les substitutions d'initialisation
 des variables B correspondant à des attributs UML *)
-let gen_init_attributes attribs =
+let attrib_init attribs =
   let rec init_attrib (Uml.Attribute (name, _, _, init)) =
     begin
       if init = ""
@@ -105,7 +111,7 @@ let gen_init_attributes attribs =
 (** génère le typage des attributs d'une classe (injecté dans une clause INVARIANT) :
 la variable B correspondante est soit une relation, soit une fonction partielle,
 soit une fonction totale, selon la multiplicité de l'attribut UML *)
-let gen_invariant_attributes attribs class_name =
+let attrib_inv attribs class_name =
   let rec invariant_attributes att =
     match att with
 	[] -> []
@@ -179,10 +185,13 @@ let gen_invariant_attributes attribs class_name =
   in invariant_attributes attribs
 ;;
 
+
+(* notion de généralisation *)
+
 (** produit une partie d'invariant B qui traduit la notion UML de généralisation :
 l'ensemble des objets d'une classe est inclus dans l'ensemble des objets
 de chaque super-classe dont la classe hérite *)
-let gen_invariant_uses class_name inherits =
+let generalization_inv class_name inherits =
   let rec gen_inherits m =
     match m with
 	[] -> []
@@ -194,9 +203,12 @@ let gen_invariant_uses class_name inherits =
   in gen_inherits inherits
 ;;
 
+
+(* opérations d'une classe *)
+
 (** pour chaque classe est générée une opération B
 symbolisant la création d'une nouvelle instance de la classe *)
-let create_operation name =
+let class_create name =
   let gen_precond =
     B.Pre(
       [B.Predicat1 (
@@ -234,7 +246,7 @@ let create_operation name =
 
 (** pour chaque classe est générée une opération B
 symbolisant la destruction d'une instance donnée de la classe *)
-let destroy_operation name =
+let class_destroy name =
   let gen_precond =
     B.Pre (
       [B.Predicat1(
@@ -258,7 +270,7 @@ let destroy_operation name =
 ;;
 
 (** transcription d'une opération UML en une opération B *)
-let gen_class_opers oper =
+let class_oper oper =
   let gen_return_params =
     List.map (fun (Uml.Parameter(param_name, _)) ->
 		if (param_name <> "")
@@ -311,9 +323,12 @@ let gen_class_opers oper =
       gen_substitution )
 ;;
 
+
+(* concepts liés aux associations *)
+
 (** création, dans la machine 'système' (celle qui inclut les autres machines),
 d'une clause VARIABLES traduisant les associations entre classes du modèle UML *)
-let gen_variables_assoc associations =
+let assoc_variables associations =
   let match_assoc agg =
     match agg with
         Uml.Aggregate -> true
@@ -337,7 +352,7 @@ let gen_variables_assoc associations =
 
 (** engendre les substitutions d'initialisation des variables B correspondant
 aux associations UML : à chaque variable est affecté l'ensemble vide *)
-let gen_init_assoc associations =
+let assoc_init associations =
   let match_assoc agg =
     match agg with
         Uml.Aggregate -> true
@@ -361,7 +376,7 @@ let gen_init_assoc associations =
 
 (** créé le typage d'associations UML en fonction de leurs multiplicités
 (injecté ensuite dans un invariant B) *)
-let gen_invariant_assoc associations =
+let assoc_inv associations =
   let predicat1 assoc_name rel first second =
     B.Predicat2 (
       B.Type_base(B.Var2 assoc_name),
@@ -664,9 +679,12 @@ let gen_invariant_assoc associations =
   in process_list associations
 ;;
 
+
+(* notion d'agrégation *)
+
 (** traduction des agrégations UML (destiné à l'invariant
 de la machine 'système', celle qui inclut les autres machines B) *)
-let gen_invariant_aggregate associations =
+let aggregation_inv associations =
   let predicat n =
     B.Predicat (
       B.Forall(
@@ -701,10 +719,13 @@ let gen_invariant_aggregate associations =
   in process_list associations
 ;;
 
+
+(* notion de composition *)
+
 (** prend comme arguments une liste d'associations UML et un nom de classe
 @return les noms des associations qui dénotent des relations de composition
         (destinés à produire des variables B) *)
-let gen_variables_compose associations class_name =
+let compose_var associations class_name =
   let lst =
     let rec process_list l =
       match l with
@@ -733,7 +754,7 @@ let gen_variables_compose associations class_name =
 (** prend comme arguments une liste d'associations UML et un nom de classe
 @return les noms des classes qui composent cette classe
         (destinés à une clause INCLUDES) *)
-let gen_includes_compose associations class_name =
+let compose_includes associations class_name =
   let lst =
     let rec process_list l =
       match l with
@@ -761,7 +782,7 @@ let gen_includes_compose associations class_name =
 
 (** créé les substitutions d'initialisation des variables B
 symbolisant les relations UML de composition *)
-let gen_init_compose associations class_name =
+let compose_init associations class_name =
   let lst =
     let rec process_list l =
       match l with
@@ -790,7 +811,7 @@ let gen_init_compose associations class_name =
 (** génère une partie d'invariant destinée à traduire les compositions
 (produit des relations B, des fonctions partielles ou des fonctions totales,
 selon les cardinalités des associations UML) *)
-let gen_invariant_compose associations class_name =
+let compose_inv associations class_name =
   let predicat1 assoc_name rel first second =
     B.Predicat2 (
       B.Type_base(B.Var2(lc assoc_name)),
@@ -867,9 +888,12 @@ let gen_invariant_compose associations class_name =
   in process_list associations
 ;;
 
+
+(* création de la machine 'système' *)
+
 (** prend comme arguments une liste d'associations et une liste de classes
 @return les noms des machines qu'il faudra inclure dans la machine 'système' *)
-let gen_includes_system associations classes =
+let system_includes associations classes =
   let class_name_list =
     List.map
       (fun x -> match x with Uml.Class(class_name,_,_,_,_,_,_,_) -> class_name)
@@ -907,7 +931,7 @@ let gen_includes_system associations classes =
 (** pour une association UML donnée est générée une opération B
 symbolisant la création d'une instance de l'association
 (entre deux objets existants) *)
-let create_association name type1 type2 =
+let assoc_create name type1 type2 =
   let gen_precond =
     B.Pre (
       [B.Predicat1(
@@ -940,7 +964,7 @@ let create_association name type1 type2 =
 (** pour une association UML donnée est générée une opération B
 symbolisant la destruction d'une instance de l'association
 (entre deux objets existants) *)
-let destroy_association name type1 type2 =
+let assoc_destroy name type1 type2 =
   let gen_precond =
     B.Pre (
       [B.Predicat1 (
@@ -974,7 +998,7 @@ let destroy_association name type1 type2 =
 
 (** engendre une liste d'opérations de création et de destruction d'instances
 à partir d'une liste d'associations UML *)
-let gen_assoc_operations associations =
+let assoc_oper associations =
   let match_assoc agg =
     match agg with
         Uml.Aggregate -> true
@@ -989,18 +1013,21 @@ let gen_assoc_operations associations =
 	     Uml.Role(_, agg2, _, Uml.Role_type type2)]) :: q ->
 	    if (match_assoc agg1) && (match_assoc agg2)
 	    then
-	      [create_association (lc name) (lc type1) (lc type2);
-	       destroy_association (lc name) (lc type1) (lc type2)]
+	      [assoc_create (lc name) (lc type1) (lc type2);
+	       assoc_destroy (lc name) (lc type1) (lc type2)]
 	      @ (process_list q)
 	    else process_list q
 	| _ -> []
   in process_list associations
 ;;
 
+
+(* concepts liés aux diagrammes d'états-transitions *)
+
 (** création, à partir de la liste des diagrammes d'états-transitions
 d'une classe, d'ensembles énumérés représentant les ensembles d'états possibles
 pour les objets de la classe (destinés à une clause SETS) *)
-let rec gen_state_sets class_name states =
+let rec state_sets class_name states =
   let rec process_list lst = 
     match lst with
 	[] -> []
@@ -1021,28 +1048,28 @@ let rec gen_state_sets class_name states =
 		    B.Exp_rel (
 		      B.Type_base(B.Var2("STATE_"^(cp class_name))),
 		      B.Equal,
-		      B.Ens(B.Par_list a) )) )::gen_state_sets class_name q
-            else gen_state_sets class_name q
+		      B.Ens(B.Par_list a) )) )::state_sets class_name q
+            else state_sets class_name q
 	end
 ;;
 
 (** création, à partir de la liste des diagrammes d'états-transitions
 d'une classe, d'une liste de noms destinés à devenir les variables B
 qui symbolisent l'état courant de chaque instance de la classe *)
-let rec gen_states_variables states class_name =
+let rec state_var states class_name =
   match states with
       [] -> []
     | (Uml.State_machine(_,list_states,_))::q ->
 	if list_states <> []
-        then ("state_"^(lc class_name))::gen_states_variables q class_name
-        else gen_states_variables q class_name
+        then ("state_"^(lc class_name))::state_var q class_name
+        else state_var q class_name
 ;;
 
 (** typage des variables B représentant l'état courant des instances de classes :
 il s'agit, pour chaque diagramme d'états-transitions, d'une fonction totale
 de l'ensemble des objets existants vers l'ensemble des états possibles
 (prédicats injectés par la suite dans un invariant B) *)
-let rec gen_invariant_states states class_name =
+let rec state_inv states class_name =
   match states with
       [] -> []
     | (Uml.State_machine(_,list_states,_))::q ->
@@ -1054,26 +1081,26 @@ let rec gen_invariant_states states class_name =
 	     B.Type_base(B.Var2(lc class_name)),
 	     B.TotalFunc,
 	     B.Type_base(B.Var2("STATE_"^(cp class_name))) )
-	  )::gen_invariant_states q class_name
-        else gen_invariant_states q class_name
+	  )::state_inv q class_name
+        else state_inv q class_name
 ;;
 
 (** substitutions d'initialisation des variables B
 symbolisant l'état courant des instances de classes :
 à chaque variable est affecté l'ensemble vide *)
-let rec gen_init_states states class_name =
+let rec state_init states class_name =
   match states with
       [] -> []
     | (Uml.State_machine(_,list_states,_))::q ->
 	if list_states <> []
         then (B.Sub (
 		B.Val(B.def_ident ("state"^(lc class_name))),
-		B.Empty_set) )::gen_init_states q class_name
-        else gen_init_states q class_name
+		B.Empty_set) )::state_init q class_name
+        else state_init q class_name
 ;;
 
 (** renvoie le nom d'un état UML (état atomique, initial ou final) *)
-let match_state stt =
+let state_name stt =
   match stt with
       Uml.Simplestate name -> name
     | Uml.Pseudostate name -> name
@@ -1084,14 +1111,14 @@ let match_state stt =
 des diagrammes d'états-transitions d'une classe
 (précondition: l'objet est dans l'état source,
 substitution: on affecte l'état destination à l'objet) *)
-let rec gen_oper_states states class_name =
+let rec state_oper states class_name =
   let rec process_list lst = 
     match lst with
 	[] -> []
       | (Uml.Transition(_, Uml.Source src, Uml.Target trg, _, _, _))::q ->
 	  B.Oper(
 	    [],
-	    B.def_ident("transition_"^lc(match_state src)^"_"^lc(match_state trg)),
+	    B.def_ident("transition_"^lc(state_name src)^"_"^lc(state_name trg)),
 	    [B.def_ident "obj"],
 	    B.Pre(
 	      [B.Predicat1 (
@@ -1103,13 +1130,13 @@ let rec gen_oper_states states class_name =
 		   B.Type_base(B.Var2("state_"^(lc class_name))),
 		   B.Type_base(B.Var2 "obj") ),
 		 B.Egal,
-		 B.Type_base(B.Var2 (lc (match_state src))) )
+		 B.Type_base(B.Var2 (lc (state_name src))) )
 	      ]),
 	    B.Sub (
 	      B.Ima (
 		B.def_ident("state_"^(lc class_name)),
 		B.def_ident("obj") ),
-	      B.Type_base(B.Var2(lc(match_state trg))) )
+	      B.Type_base(B.Var2(lc(state_name trg))) )
 	  )::process_list q
   in match states with
       [] -> []
@@ -1118,8 +1145,8 @@ let rec gen_oper_states states class_name =
 	  let a = process_list list_transit
 	  in
 	    if a <> []
-            then a @ gen_oper_states q class_name
-            else gen_oper_states q class_name
+            then a @ state_oper q class_name
+            else state_oper q class_name
 	end
 ;;
 
@@ -1183,30 +1210,30 @@ let fact_event lst =
 
 (** prend comme argument une liste de triplets issue de la fonction fact_event,
 et supprime de cette liste les événements anonymes *)
-let rec clean_lst_1 lst =
+let rec clean1 lst =
   match lst with
       [] -> []
     | ((event, _, _) as t)::q ->
 	if event <> ""
-	then t::clean_lst_1 q
-	else clean_lst_1 q
+	then t::clean1 q
+	else clean1 q
 ;;
 
 (** prend comme argument une liste de couples issue de la fonction flat_event,
 et supprime de cette liste les transitions dont l'action est anonyme *)
-let rec clean_lst_2 lst =
+let rec clean2 lst =
   match lst with
       [] -> []
     | ((_,Uml.Transition(_,_,_,_,_,action)) as t)::q ->
 	if action <> ""
-	then t::clean_lst_2 q
-	else clean_lst_2 q
+	then t::clean2 q
+	else clean2 q
 ;;
 
 (** génère les opérations B traduisant les événements UML,
 qui fonctionnent comme des déclencheurs de transitions
 (opérations destinées à la machine 'système' incluant les autres machines) *)
-let gen_oper_event classes =
+let event_oper classes =
   let process_list_1 elem =
     let gen_sub_hd class_name lst =
       match lst with (Uml.Source src, Uml.Target trg,guard,action) ->
@@ -1219,7 +1246,7 @@ let gen_oper_event classes =
 		    B.Type_base(B.Var2("state_"^(lc class_name))),
 		    B.Type_base(B.Var2 "obj") ),
 		  B.Egal,
-		  B.Type_base(B.Var2 (lc (match_state src))) ),
+		  B.Type_base(B.Var2 (lc (state_name src))) ),
 		B.Predicat4 guard )
             else
 	      B.Predicat1 (
@@ -1227,11 +1254,11 @@ let gen_oper_event classes =
 		  B.Type_base(B.Var2("state_"^(lc class_name))),
 		  B.Type_base(B.Var2 "obj") ),
 		B.Egal,
-		B.Type_base(B.Var2 (lc (match_state src))) ) )
+		B.Type_base(B.Var2 (lc (state_name src))) ) )
 	   ,
 	   B.Parallel (
 	     [B.Appel1 (
-		B.def_ident("transition_"^(lc (match_state src))^"_"^(lc (match_state trg))),
+		B.def_ident("transition_"^(lc (state_name src))^"_"^(lc (state_name trg))),
 		[B.def_ident "obj"] )]
 	     @ ( if action <> ""
 		 then
@@ -1250,14 +1277,14 @@ let gen_oper_event classes =
 	       B.Type_base(B.Var2("state_"^(lc class_name))),
 	       B.Type_base(B.Var2 "obj") ),
 	     B.Egal,
-	     B.Type_base(B.Var2 (lc (match_state src))) )]
+	     B.Type_base(B.Var2 (lc (state_name src))) )]
 	  @ ( if guard <> ""
 	      then [B.Predicat4 guard]
 	      else [] )
 	   ,
 	   B.Parallel (
 	     [B.Appel1 (
-		B.def_ident("transition_"^(lc (match_state src))^"_"^(lc (match_state trg))),
+		B.def_ident("transition_"^(lc (state_name src))^"_"^(lc (state_name trg))),
 		[B.def_ident "obj"] )]
 	     @ ( if action <> ""
 		 then
@@ -1306,13 +1333,16 @@ let gen_oper_event classes =
 	B.Pre[B.Predicat4("precondition_"^action)],
 	B.Appel1(B.def_ident("substitution_"^action), []) )
   in
-    (List.map process_list_1 (clean_lst_1(fact_event (flat_event classes))))
-    @ (List.map process_list_2 (clean_lst_2(flat_event classes)))
+    (List.map process_list_1 (clean1(fact_event (flat_event classes))))
+    @ (List.map process_list_2 (clean2(flat_event classes)))
 ;;
+
+
+(* concepts liés aux contraintes OCL *)
 
 (** convertit des invariants OCL en prédicats B
 (injectés ensuite dans une clause INVARIANT) *)
-let rec gen_invariant_constraint consts =
+let rec constraint_inv consts =
   match consts with
       [] -> []
     | t::q ->
@@ -1335,12 +1365,12 @@ let rec gen_invariant_constraint consts =
 		    
 	in
 	let inv = B.acces_inv b_abs in
-	  inv @ (gen_invariant_constraint q)
+	  inv @ (constraint_inv q)
 ;;
 
 (** convertit des pré et post-conditions OCL en pré-conditions et substitutions B
 et les incorpore aux opérations B appropriées *)
-let gen_oper_constraint lst consts =
+let constraint_oper lst consts =
   let rec process_oper consts =
     match consts with
 	[] -> []
@@ -1402,6 +1432,7 @@ let merge_oper t y =
 
 
 
+
 (*** Fonction principale de traduction d'un modèle UML en machines B ***)
 
 (** convertit un modèle UML en une liste de machines B *)
@@ -1411,18 +1442,18 @@ let gen_b_ast ast =
     let gen_system_machine =
       let gen_name = B.def_ident(cp name)
       and gen_includes =
-	let lst = gen_includes_system associations classes
+	let lst = system_includes associations classes
 	in B.def_includes lst
-      and gen_variables = gen_variables_assoc associations
+      and gen_variables = assoc_variables associations
       and gen_initialisation =
-	B.Initialisation (B.Parallel (gen_init_assoc associations))
+	B.Initialisation (B.Parallel (assoc_init associations))
       and gen_invariant =
-	let lst = (gen_invariant_assoc associations)
-	          @ (gen_invariant_aggregate associations)
+	let lst = (assoc_inv associations)
+	          @ (aggregation_inv associations)
 	in B.Invariant lst
       and gen_operations =
-	let lst = (gen_assoc_operations associations)
-		  @ (gen_oper_event classes)
+	let lst = (assoc_oper associations)
+		  @ (event_oper classes)
 	in B.Operations lst
       in B.Machine (
 	  (gen_name, []),
@@ -1437,7 +1468,7 @@ let gen_b_ast ast =
 	  let lst = (if (List.length inherits = 0)
 		     then [B.Set1 (B.def_ident(uc class_name))]
 		     else [])
-	            @ (gen_state_sets class_name states)
+	            @ (state_sets class_name states)
           in B.Sets lst
 	and gen_uses =
 	  let rec gen_inherits m =
@@ -1456,41 +1487,41 @@ let gen_b_ast ast =
 	  in gen_assocs class_assoc
         and gen_variables =
 	  let lst = [class_name]
-	            @ (gen_attributes attribs)
-	            @ (gen_variables_compose associations class_name)
-		    @ (gen_states_variables states class_name)
+	            @ (attrib_var attribs)
+	            @ (compose_var associations class_name)
+		    @ (state_var states class_name)
           in B.def_variables lst
 	and gen_includes =
-	  let lst = gen_includes_compose associations class_name
+	  let lst = compose_includes associations class_name
 	  in B.def_includes lst
 	and gen_invariant =
 	  let lst = ( if (List.length inherits = 0) && (class_assoc = [])
-		      then gen_invariant_sets class_name
+		      then class_inv class_name
 		      else [] )
                     @ ( if List.length class_assoc <> 0
-			then gen_invariant_assoc class_assoc
+			then assoc_inv class_assoc
 			else [])
-	            @ (gen_invariant_attributes attribs class_name)
-	            @ (gen_invariant_uses class_name inherits)
-	            @ (gen_card multip class_name)
-		    @ (gen_invariant_compose associations class_name)
-		    @ (gen_invariant_constraint consts)
-		    @ (gen_invariant_states states class_name)
+	            @ (attrib_inv attribs class_name)
+	            @ (generalization_inv class_name inherits)
+	            @ (class_card multip class_name)
+		    @ (compose_inv associations class_name)
+		    @ (constraint_inv consts)
+		    @ (state_inv states class_name)
 	  in B.Invariant lst
         and gen_initialisation =
 	  let lst = [B.Sub (B.Val (B.def_ident (lc class_name)), B.Empty_set)]
-	            @ (gen_init_attributes attribs)
-		    @ (gen_init_compose associations class_name)
-		    @ (gen_init_states states class_name)
+	            @ (attrib_init attribs)
+		    @ (compose_init associations class_name)
+		    @ (state_init states class_name)
           in B.Initialisation (B.Parallel lst)
 	and gen_operations opers class_assoc =
 	  let lst =
 	    ( if class_assoc=[]
-	      then [create_operation class_name; destroy_operation class_name]
+	      then [class_create class_name; class_destroy class_name]
 	      else [])
-	    @ (List.map gen_class_opers opers)
-	    @ (gen_oper_states states class_name)
-	  in B.Operations (gen_oper_constraint lst consts)
+	    @ (List.map class_oper opers)
+	    @ (state_oper states class_name)
+	  in B.Operations (constraint_oper lst consts)
 	in begin
 	    if class_assoc = []
             then
@@ -1507,7 +1538,7 @@ let gen_b_ast ast =
 		  gen_variables; gen_invariant; gen_initialisation;
 		  merge_oper
 		    (gen_operations opers class_assoc)
-		    (gen_assoc_operations class_assoc) ] )
+		    (assoc_oper class_assoc) ] )
 	  end
       in
 	match uml_class with
@@ -1524,6 +1555,7 @@ let gen_b_ast ast =
 	  Ocl2b.model_assocs := associations;
 	  gen_machines name classes associations
 ;;
+
 
 
 
@@ -1549,6 +1581,7 @@ let rec store directory lst =
 	  end
   in to_file lst
 ;;
+
 
 
 
@@ -1607,6 +1640,7 @@ in match ast2 with
 	process_classes_ast2 classes classes_names1,
 	process_assocs_ast2 assocs classes_names1 )
 ;;
+
 
 
 
@@ -1728,6 +1762,7 @@ let resolve_name_conflicts (Uml.Model (name, cl, assoc)) =
 
 
 
+
 (*** Chargement du modèle UML ***)
 
 (** prend en argument un fichier XML susceptible d'être parsé par ioXML
@@ -1759,6 +1794,7 @@ let uml_to_b filename solution directory =
 		       ^"avoir appliqué sur le fichier XMI que génère Poseidon\n"
 		       ^"la feuille de style xmi2uml.xsl: `run <nom>`) !\n")
 ;;
+
 
 
 

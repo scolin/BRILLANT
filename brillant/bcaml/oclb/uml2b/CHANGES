@@ -1,0 +1,41 @@
+$Id$
+
+
+
+Renommage des fonctions du module Uml2b
+(convention adoptée : <conceptUML>_<conceptB>)
+##################################################
+
+gen_card		-> class_card
+gen_invariant_sets	-> class_inv
+gen_attributes		-> attrib_var
+gen_init_attributes	-> attrib_init
+gen_invariant_attributes-> attrib_inv
+gen_invariant_uses	-> generalization_inv
+create_operation	-> class_create
+destroy_operation	-> class_destroy
+gen_class_opers		-> class_oper
+gen_variables_assoc	-> assoc_variables
+gen_init_assoc		-> assoc_init
+gen_invariant_assoc	-> assoc_inv
+gen_invariant_aggregate	-> aggregation_inv
+gen_variables_compose	-> compose_var
+gen_includes_compose	-> compose_includes
+gen_init_compose	-> compose_init
+gen_invariant_compose	-> compose_inv
+gen_includes_system	-> system_includes
+create_association	-> assoc_create
+destroy_association	-> assoc_destroy
+gen_assoc_operations	-> assoc_oper
+gen_state_sets		-> state_sets
+gen_states_variables	-> state_var
+gen_invariant_states	-> state_inv
+gen_init_states		-> state_init
+match_state		-> state_name
+gen_oper_states		-> state_oper
+clean_lst_1		-> clean1
+clean_lst_2		-> clean2
+gen_oper_event		-> event_oper
+gen_invariant_constraint-> constraint_inv
+gen_oper_constraint	-> constraint_oper
+
