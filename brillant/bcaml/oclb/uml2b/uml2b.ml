@@ -1541,6 +1541,127 @@ in match ast2 with
 ;;
 
 
+
+(*** Ajout d'un préfixe devant les noms d'attributs et d'opérations
+qui apparaissent dans plusieurs classes du modèle ***)
+
+(** prend comme argument une liste de classes
+@return un couple formé de la liste des noms qui apparaissent
+        dans plusieurs classes, et de la liste de toutes les classes *)
+let rec find_identical lst ident cl_list =
+  (** cl_n désigne la classe dans laquelle apparaît n *)
+  let add_name n cl_n ident =
+    if List.mem_assoc n ident
+    then
+      let occ = List.assoc n ident in
+      let ident2 = List.remove_assoc n ident in
+	(n, occ+1)::ident2
+    else (n, 1)::ident
+  in
+  (** ajout d'un nom d'attribut *)
+  let rec add_attr cl_n l ident =
+    match l with
+	[] -> ident
+      | (Uml.Attribute (name, m, y, i))::t ->
+	  add_attr cl_n t (add_name name cl_n ident)
+  (** ajout d'un nom d'opération *)
+  and add_oper cl_n l ident =
+    match l with
+	[] -> ident
+      | (Uml.Operation (name, pa, pr))::t ->
+	  add_oper cl_n t (add_name name cl_n ident)
+  in
+    match lst with
+	[] ->
+	  (* à la fin, on ne garde que les associations pour lesquelles
+	     la liste contient plusieurs noms de classe *)
+	  let elim_single (x,y) l = if y>=2 then x::l else l in
+	  let ident2 = List.fold_right elim_single ident [] in
+	    (ident2, cl_list)
+      | (Uml.Class (name, m, a, i, attr, oper, c, s))::t ->
+	  let ident2 = add_attr name attr ident in
+	  let ident3 = add_oper name oper ident2 in
+	    find_identical t ident3 (name::cl_list)
+;;
+
+(** prend comme argument une liste de noms de classes
+@return une liste associative (nom_de_classe, préfixe_correspondant),
+        tous les préfixes étant différents *)
+let find_all_prefixes lst =
+  let rec find_prefixe n l len =
+    match l with
+	[] -> (lc (String.sub n 0 len))^"_"
+      | h::t ->
+	  if (String.length h >= len
+	      && String.sub h 0 len = String.sub n 0 len)
+	  then find_prefixe n l (len+1)
+	  else find_prefixe n t len
+  in
+  let rec process_list l =
+    match l with
+	[] -> []
+      | h::t -> (h, find_prefixe h t 1)::(process_list t)
+  in
+  let cmp_length x y = String.length y - String.length x in
+  let sorted_lst = List.fast_sort cmp_length lst in
+    process_list sorted_lst
+;;
+
+(** prend comme argument une liste de classes,
+une liste de noms qui apparaissent dans plusieurs classes
+et une liste associative (nom_de_classe, préfixe_correspondant)
+@return la liste de classes, dans lesquelles les noms
+        d'attributs et/ou d'opérations qui apparaissaient
+        dans d'autres classes ont été préfixés *)
+let rec modif_identical lst ident prefixes =
+  (** applique les modifications à une liste d'attributs *)
+  let rec modif_attr cl_n l =
+    match l with
+	[] -> []
+      | (Uml.Attribute (name, m, y, i) as h)::t ->
+	  let new_attr =
+	    if List.mem name ident
+	    then
+	      let new_name = (List.assoc cl_n prefixes)^name in
+	      Uml.Attribute (new_name, m, y, i)
+	    else h
+	  in new_attr::(modif_attr cl_n t)
+  (** applique les modifications à une liste d'opérations *)
+  and modif_oper cl_n l =
+    match l with
+	[] -> []
+      | (Uml.Operation (name, pa, pr) as h)::t ->
+	  let new_oper =
+	    if List.mem name ident
+	    then
+	      let new_name = (List.assoc cl_n prefixes)^name in
+	      Uml.Operation (new_name, pa, pr)
+	    else h
+	  in new_oper::(modif_oper cl_n t)
+in
+  match lst with
+      [] -> []
+    | (Uml.Class (name, m, a, i, attr, oper, c, s))::t ->
+	let new_attr = modif_attr name attr
+	and new_oper = modif_oper name oper in
+	let new_cl = Uml.Class (name, m, a, i, new_attr, new_oper, c, s) in
+	  new_cl::(modif_identical t ident prefixes)
+;;
+
+(** ajout d'un préfixe devant les noms d'attributs et d'opérations
+qui apparaissent de façon identique dans plusieurs classes
+(afin d'éviter les conflits de noms lors de la traduction en machines B) *)
+let resolve_name_conflicts (Uml.Model (name, cl, assoc)) =
+  let (ident, all_cl) = find_identical cl [] [] in
+  let prefixes = find_all_prefixes all_cl in
+  let new_cl = modif_identical cl ident prefixes in
+    Uml.Model (name, new_cl, assoc)
+;;
+
+
+
+(*** Chargement du modèle UML ***)
+
 (** prend en argument un fichier XML susceptible d'être parsé par ioXML
 (il faut au préalable avoir appliqué sur le fichier XMI que génère Poseidon
 la feuille de style xmi2uml.xsl: `run <nom>.xmi`) *)
@@ -1549,13 +1670,15 @@ let uml_to_b filename solution directory =
     let ic = open_in filename in
     let strm = Stream.of_channel ic in
     let uml_ast = Uml.xparse_model (IoXML.parse_xml strm) in
-    let b_ast = gen_b_ast uml_ast in
+    let uml_ast_renamed = resolve_name_conflicts uml_ast in
+    let b_ast = gen_b_ast uml_ast_renamed in
       if solution <> ""
       then
 	let ic = open_in filename in
 	let strm = Stream.of_channel ic in
 	let uml_ast2 = Uml.xparse_model (IoXML.parse_xml strm) in
-	let b_ast2 = gen_b_ast uml_ast2 in
+	let uml_ast2_renamed = resolve_name_conflicts uml_ast2 in
+	let b_ast2 = gen_b_ast uml_ast2_renamed in
 	let b_ast3 = gen_ref b_ast b_ast2 in
 	  store directory (b_ast @ b_ast3)
       else
@@ -1569,7 +1692,9 @@ let uml_to_b filename solution directory =
 ;;
 
 
-(** traitement des arguments passés en ligne de commande *)
+
+(*** Traitement des arguments passés en ligne de commande ***)
+
 let _ =
   let file = ref None
   and directory = ref None
