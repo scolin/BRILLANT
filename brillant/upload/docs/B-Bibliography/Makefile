@@ -15,6 +15,9 @@ AUTHORS+= Bert
 AUTHORS+= Petit
 AUTHORS+= Boulanger
 AUTHORS+= Mariano
+AUTHORS+= Colin
+AUTHORS+= Petit
+AUTHORS+= Butler
 
 
 HTMLDIR=.
@@ -23,18 +26,30 @@ BIB2BIB = bib2bib -q
 BIB2BIB = bib2bib -d
 
 bib:
-	cp /sphinx/mariano/texmf/bibtex/Bmethod.bib .
+	cp $(HOME)/texmf/bibtex/Bmethod.bib Bmethod2.bib
 
-all: latex latex-all prosper hevea  bibtex2html all-clean
-	gzip -f $(FILE).ps
-	cp $(HOME)/texmf/Makefile.source .
-
+all: latex latex-all prosper hevea  web bibtex2html all-clean
+	-gzip -f $(FILE).ps
+	-cp $(HOME)/texmf/Makefile.source .
+	-cd ../.. ; make do-it
 
 authors:
 	-@for author in $(AUTHORS); do \
 	echo $$author ;\
 	make -f make.author AUTHOR=$$author ;\
 	done
+
+bibs: zb2003
+
+
+zb2003:
+	-$(BIB2BIB) -d -ob Bmethod-ZB2003.bib -oc ZB2003 -c 'crossref : "ZB03"' Bmethod.bib
+	-bibtex2html -t "B-Method @ ZB'2003 (Turku, Finland)" Bmethod-ZB2003.bib
+
+afadl2004:
+	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2004"
+	-$(BIB2BIB) -d -ob Bmethod-AFADL2004.bib -oc AFADL2004 -c 'crossref : "AFADL2004"' Bmethod.bib
+	-bibtex2html -t "B-Method @ AFADL'2004 (Besançon)" Bmethod-AFADL2004.bib
 
 bibtex2html:
 	-$(BIB2BIB)  -ob Bmethod-protocol.bib -oc protocol -c 'title : "protocol"' Bmethod.bib
@@ -66,21 +81,25 @@ bibtex2html:
 #UML
 	-$(BIB2BIB) -ob Bmethod-UML.bib -oc UML -c 'keywords : "UML"' Bmethod.bib
 	-bibtex2html -t "B-Method / Protocols" Bmethod-UML.bib
+
+#UML
+	-$(BIB2BIB) -ob Bmethod-UML2B.bib -oc UML2B -c 'keywords : "UML2B"' Bmethod.bib
+	-bibtex2html -t "B-Method / From UML to B" Bmethod-UML2B.bib
+
 #Railway
 	-$(BIB2BIB) -ob Bmethod-Railway.bib -oc Railway -c 'keywords : "railway"' Bmethod.bib
-	-bibtex2html -t "B-Method / Railway systels" Bmethod-Railway.bib
-
+	-bibtex2html -t "B-Method / Railway systems" Bmethod-Railway.bib
+#Event-B
+	-$(BIB2BIB) -ob Bmethod-EventB.bib -oc EventB -c 'keywords : "Event-B"' Bmethod.bib
+	-bibtex2html -t "B-Method / Event B " Bmethod-EventB.bib
 
 #Distributed systems
 	-$(BIB2BIB) -ob Bmethod-distributed.bib -oc Distributed -c 'keywords : "distributed"' Bmethod.bib
 	-bibtex2html -t "B-Method / Distributed systems&problems" Bmethod-distributed.bib
-#ZB2003
-	-$(BIB2BIB) -d -ob Bmethod-ZB2003.bib -oc ZB2003 -c 'crossref : "ZB2003"' Bmethod.bib
-	-bibtex2html -t "B-Method @ ZB'2003 (Turku, Finland)" Bmethod-ZB2003.bib
-
-	-$(BIB2BIB) -d -ob Bmethod-ZB2002.bib -oc ZB2002 -c 'key : "ZB2002"' Bmethod.bib
+#ZB2002
+	-$(BIB2BIB) -d -ob Bmethod-ZB2002.bib -oc ZB2002 -c 'key : "ZB02"' Bmethod.bib
 	-bibtex2html -t "B-Method @ ZB'2002 (Grenoble, France)" Bmethod-ZB2002.bib
-
+#ZB2000
 	-$(BIB2BIB) -d -ob Bmethod-ZB2000.bib -oc ZB2000 -c 'crossref : "ZB00"' Bmethod.bib
 
 	-bibtex2html -t "B-Method @ ZB'2000 (Oxford)" Bmethod-ZB2000.bib
@@ -101,9 +120,6 @@ bibtex2html:
 	-$(BIB2BIB) -d -ob Bmethod-AFADL2003.bib -oc AFADL2003 -c 'crossref : "AFADL2003"' Bmethod.bib
 	-bibtex2html -t "B-Method @ AFADL'2003 (Rennes)" Bmethod-AFADL2003.bib
 
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2004"
-	-$(BIB2BIB) -d -ob Bmethod-AFADL2004.bib -oc AFADL2004 -c 'crossref : "AFADL2004"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2004 (Besançon)" Bmethod-AFADL2004.bib
 
 	@echo "@@@@@@@@@@@@@@@@@@@@@@@ Bmethod'1997"
 	-$(BIB2BIB) -d -ob Bmethod-1997.bib -oc B1997.oc -c 'year : "1997"' Bmethod.bib
