@@ -37,6 +37,10 @@ elim B subseteq A.
 axiom H0.
 save.
 
+theorem subset004 /\A,B,x (A subseteq B -> x in A -> x in B).
+trivial.
+save.
+
 (* emptyset *)
 
 theorem emptyset001 /\x ~ emptyset x.
@@ -661,5 +665,68 @@ theorem finite003 /\X:finite /\Y finite (X inter Y).
 theorem finite1001 /\A (finite1 A) = (finite A) minus emptyset .
 *)
 
+new_intro subset001 subset001.
+new_intro subset002 subset002. (* /\A,B,C (A subseteq B -> B subseteq C -> A subseteq C). *)
+(* new_equation subset003. *) (* /\A,B (A subseteq B -> B subseteq A -> A = B). *)
+new_elim $subseteq subset004 subset004.
+
+new_intro emptyset001 emptyset001. (* /\x ~ emptyset x. *)
+new_intro emptyset002 emptyset002. (* /\A (emptyset subseteq A). *)
+
+new_equation cs001.
+new_intro cs002 cs002. (* /\X,A { x | A x & X } subseteq A. *)
+new_intro cs003 cs003. (* /\X,A,B (A subseteq B -> { x | A x & X } subseteq { x | B x & X }). *)
+
+new_equation singleton001.
+new_equation singleton002.
+new_elim $= singleton003 singleton003.
+new_intro singleton004 singleton004.
+
+new_equation union001.
+new_equation union002.
+new_equation union003. 
+new_equation union004.
+new_equation union005.
+new_equation union006.
+new_intro union007 union007. (* /\A,B (A subseteq (A union B)). *)
+new_intro union008 union008. (* /\A,B (B subseteq (A union B)). *)
+new_intro union009 union009. (* /\A,B,C (A subseteq C -> B subseteq C -> A union B subseteq C). *)
+new_intro union010 union010. (* /\A,B,C (B subseteq C -> (A union B subseteq A union C)). *)
+
+new_equation inter001.
+new_equation inter002.
+new_equation inter003.
+new_equation inter004.
 new_equation inter005.
+new_equation inter006.
+new_intro inter007 inter007. (* /\A,B ((A inter B) subseteq A). *)
+new_intro inter008 inter008. (* /\A,B ((A inter B) subseteq B). *)
+new_intro inter009 inter009. (* /\A,B,C (A subseteq C -> A inter B subseteq C). *)
+new_intro inter010 inter010. (* /\A,B,C (B subseteq C -> A inter B subseteq C). *)
+new_intro inter011 inter011. (* /\A,B,C (B subseteq C -> (A inter B subseteq A inter C)). *)
+new_equation inter012.
+new_equation inter013.
+new_equation inter014.
+new_equation inter015.
+new_equation inter016.
+new_equation inter017.
+new_equation inter018.
+new_equation inter019.
+
+new_equation minus001.
+new_equation minus003. 
+new_equation minus004.
+new_equation minus005.
+new_intro minus006 minus006. (* /\A,B,C (B subseteq C -> (B minus A subseteq C minus A)). *)
+new_intro minus007 minus007. (* /\A,B,C (B subseteq C -> (A minus C subseteq A minus B)). *)
+new_intro minus008 minus008. (* /\A,B,C (A subseteq C -> A minus B subseteq C). *)
+new_equation minus009.
+new_equation minus010.
 new_equation minus011.
+
+new_equation Union001.
+
+new_equation Inter001.
+
+new_equation part001.
+new_intro part002 part002. (* /\A,B (A subseteq B -> part A subseteq part B). *)

@@ -1244,66 +1244,49 @@ save.
 
 (* card *)
 
-claim card001 /\X \/!n (cardP X n).
+claim card001 card emptyset = zero.
+new_equation card001 card001.
 
-claim card002 card emptyset = zero.
-new_equation card002 card002.
-
-(* unsolved
-lemma card002 card emptyset = zero.
-elim Def.lemma.
-intro.
-intro 3.
-axiom H.
-intro 2.
-elim H.
-intro.
-
-intro 3.
-axiom H.
-save. new_equation card002 card002.
-*)
+claim card002 card emptyset <= one. 
+new_intro card002 card002.
 
 claim card003 /\x (card (singleton x) = one).
-new_equation card003 card003.
+new_equation card003.
 
-claim card004 /\X (X = emptyset -> card X = zero).
-
-claim card005 /\X (X = emptyset -> card X <= zero).
-
-claim card006 /\X (\/x (X = (singleton x)) -> card X = one).
-
-claim card007 /\X (X = emptyset or \/x (X = (singleton x)) -> card X <= one).
-
-claim card008 /\X /\n:N (/\x:X (card (X minus singleton x) = n) -> card X = succ n).
+claim card004 /\X /\n:N ((card X = n) or (card X <= n) -> card X <= (succ n)).
+new_intro card004 card004.
 
 (* <= *)
 
-theorem leq001 /\m,n:Z (zero <= one).
-intro 4.
-intro 3.
-elim H2.
-axiom H1.
-save. 
-
-theorem leq002 /\m,n:Z (one <= two).
-intro 4.
-intro 3.
-elim H2.
-axiom H1.
-save. 
-
-theorem leq003 /\n:Z n <= n.
+theorem leq001 /\n:Z n <= n.
 intro 2.
+unfold $<=.
 intro 3.
 axiom H0.
-save.
+save. new_intro leq001 leq001.
+
+theorem leq002 /\m,n:Z (zero <= one).
+intro 4.
+unfold $<=.
+intro 3.
+elim H2.
+axiom H1.
+save. new_intro leq002 leq002.
+
+theorem leq003 /\m,n:Z (one <= two).
+intro 4.
+unfold $<=.
+intro 3.
+elim H2.
+axiom H1.
+save. new_intro leq003 leq003.
 
 claim leq004 /\m,n:Z (m <= n -> succ m <= succ n).
 
 claim leq005 /\m,n:Z (m <= n -> pred m <= pred n).
 
 claim leq006 /\m,n:Z (m <= n -> m <= succ n).
+new_intro leq006 leq006.
 
 claim leq007 /\m,n:Z (m <= n -> pred m <= n).
 
@@ -1315,14 +1298,18 @@ claim leq009 /\m,n:Z (m <= n or n <= m).
 
 theorem lneq001 /\m,n:Z (zero < one).
 intro 4.
-intro 3.
-axiom H1.
+unfold $<.
+intro.
+intro.
+intro.
 save.
 
 theorem lneq002 /\m,n:Z (one < two).
 intro 4.
-intro 3.
-axiom H1.
+unfold $<.
+intro.
+intro.
+intro.
 save.
 
 (* <> *)
@@ -1357,8 +1344,5 @@ claim max001 /\x,y:Z (x <= y -> (max x y = y)).
 
 (* set of implementables integers diffrents from zero *)
 
-(****************** rules **********************)
 
-new_intro leq001 leq001.
-new_intro leq002 leq002.
-new_intro leq003 leq003.
+
