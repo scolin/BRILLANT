@@ -1,8 +1,21 @@
-(* *)
+(*** $Id$ ***)
+
+
+
+(** {5 Interface graphique en labltk }
+@author
+@version
+@see
+*)
+
+
+
 open Ocl2b
 open Tk
 
-(* *)
+
+
+
 
 let _ =
   
@@ -122,7 +135,7 @@ let _ =
 			pack ~side:`Left ~fill:`Both ~expand:true rads;
 			
 		
-			(****** parsing an OCL expression and transforming it into a B expression ******)
+			(***** parsing an OCL expression and transforming it into a B expression *****)
 
 			let set_colors (tx, b, a) =
 			  let acol = (fun background -> Text.configure ~background tx)
@@ -215,4 +228,4 @@ let _ =
 			  (* Main Loop *)   
 			  Printexc.print mainLoop ()
 ;;
-(* *)
+
