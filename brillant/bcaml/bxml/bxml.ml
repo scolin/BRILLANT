@@ -192,7 +192,7 @@ and
 	 @[substitution subst])
 
     | SubstSequence(subst1,subst2) ->      
-	balise "SubstSeq" [] 
+	balise "SubstSequence" [] 
 	([(substitution subst1)
 	 ; (substitution subst2)])
 
@@ -343,8 +343,8 @@ and
       balise  "ASSERTIONS"  [] (List.map pred_top predlist)
   |  Operations(operationlist) ->
       balise  "OPERATIONS"  [] (List.map operation operationlist)
-  |  Events(eventlist) ->
-      balise  "EVENTS"  [] (List.map event eventlist)
+(*  |  Events(eventlist) ->
+      balise  "EVENTS"  [] (List.map event eventlist) *)
   |  Sees(idlist) ->
       balise "SEES"  [] (List.map id idlist)
   |  Uses(idlist) ->
@@ -481,7 +481,12 @@ and
     
 let doc r =
   let d = Xml.XMLDecl("1.0",Some(false),Some("ISO-8859-1")) in
-  let dtd = Some(Xml.DTD("AMN",Some(Xml.DTDsys("./AMN.dtd")))) in
+(* *) 
+let dtd = Some(Xml.DTD("AMN",Some(Xml.DTDsys("AMN.dtd")))) in 
+(* *)
+(* MG
+    let dtd = None in 
+*)
   let p = Xml.Prolog(Some(d),dtd,[]) in 
   Xml.XML(p,r,[]) 
 
