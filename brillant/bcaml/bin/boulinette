@@ -8,8 +8,8 @@ imps=$(wildcard *.imp)
 
 
 MKDIR=@mkdir -p
-BPARSER=@bparser
-MV=@-mv -u
+BPARSER=-@bparser
+MV=-mv -u
 RM=@rm -f
 
 xmldir=../xml
@@ -18,14 +18,24 @@ texdir=../tex
 
 txtdir=../txt
 
+gopdir=../bgop
 
-all: parsing latex texte clean
+
+all: dirs parsing latex texte gop clean
+
+dirs:
+	mkdir -p $(gopdir)
+	mkdir -p $(xmldir)
+	mkdir -p $(texdir)
+	mkdir -p $(txtdir)
 
 parsing: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
 
 latex: $(mchs:.mch=.tex) $(refs:.ref=.tex) $(imps:.imp=.tex)
 
 texte: $(mchs:.mch=.mcht) $(refs:.ref=.reft) $(imps:.imp=.impt)
+
+gop: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 
 clean:
 	$(MKDIR) -p $(texdir)
@@ -35,28 +45,43 @@ clean:
 	$(MKDIR) -p $(txtdir)
 	-$(MV) *.*t $(txtdir)
 
-.SUFFIXES: .mch .ref .imp .xml .tex .mcht .reft .impt
+.SUFFIXES: .mch .ref .imp .xml .tex .mcht .reft .impt .gop
 
 .xml.mcht .xml.reft .xml.impt: $<
 	$(RM) $(txtdir)/$@
-	@bxml2b file=$< > $@
+	-@bxml2b file=$< > $@ 2> $<.log
+#	@echo $<
 
 .xml.tex: $<
 	$(RM) $(texdir)/$@
-	@bxml2tex file=$< > $@
-
+	-@bxml2tex file=$< > $@ 2> $<.log
+#	@echo $<
 
 .mch.xml: $<
+	@echo $<
 	$(RM) $(xmldir)/$@
 	$(BPARSER) $< > $@
+
 
 
 .ref.xml: $<
+	@echo $<
 	$(RM) $(xmldir)/$@
 	$(BPARSER) $< > $@
+
 
 
 .imp.xml: $<
+	@echo $<
 	$(RM) $(xmldir)/$@
 	$(BPARSER) $< > $@
 
+.mch.gop: $<
+	@echo $<
+	-bgop --dest $(gopdir)  $<
+
+.ref.gop: $<
+	-bgop --dest $(gopdir)  $<
+
+.imp.gop: $<
+	-bgop --dest $(gopdir)  $<
