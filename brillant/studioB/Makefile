@@ -25,9 +25,8 @@ install-bin:
 
 install-share:
 	mkdir -p $(SHAREDIR)/icons
-	cp icons/atelierb.gif icons/logob.bm $(SHAREDIR)/icons
+	cp icons/atelierb.gif icons/logob.bm icons/iconeb.bm $(SHAREDIR)/icons
 	cp -R icons/iconsB $(SHAREDIR)/icons
 	cp -R icons/icons_ed $(SHAREDIR)/icons
-
 clean:
 	@ cd $(srcdir); make clean; echo "Clean done."
