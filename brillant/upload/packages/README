@@ -1,0 +1,11 @@
+$Id$
+
+DEB  
+
+file :	/etc/apt/sources.list
+
+line :	deb http://download.gna.org/brillant/packages/ ./
+
+* apt-cache search brillant
+
+RPM
