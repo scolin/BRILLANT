@@ -10,11 +10,13 @@ MAKE = make -s
 
 #-----------------------------------------------------------
 DIRS =
+DIRS+=ioXML
 DIRS+=amn
 DIRS+=ocl
 DIRS+=uml
 DIRS+=loclb
-DIRS+=gui 
+#DIRS+=gui
+DIRS+=uml2b
 
 
 0help:
@@ -24,16 +26,15 @@ DIRS+=gui
 
 all: 				# Build all tools
 	@for i in $(DIRS); do \
-	(echo "compiling	[$$i]" ;\
-	$(MAKE) -C $$i TOPPATH=.. ARCH=byte all;\
-	$(MAKE) -C $$i TOPPATH=.. ARCH=native all);\
+	echo "compiling	[$$i]" ;\
+	$(MAKE) -C $$i TOPPATH=.. ARCH=byte all ;\
 	done
 
 clean:				# Cleaning
 	@for i in $(DIRS); do\
-	(echo "cleaning	[$$i]" ;\
+	echo "cleaning	[$$i]" ;\
 	$(MAKE) -C $$i TOPPATH=.. ARCH=byte clean ;\
-	$(MAKE) -C $$i TOPPATH=.. ARCH=native clean) ;\
+	$(MAKE) -C $$i TOPPATH=.. ARCH=native clean ;\
 	done
 
 veryclean: clean		# Cleaning and purging
