@@ -1,0 +1,486 @@
+\documentclass[dvips,portrait]{seminar}
+
+\usepackage{semcolor}
+\usepackage{slidesec}
+\usepackage{pst-grad}
+\usepackage{epsfig}
+\usepackage{times}
+\usepackage{amssymb}
+\usepackage{prooftree}
+\usepackage{composed}
+\usepackage{local}
+
+
+\newcmykcolor{JungleGreen}{0.5 0 0.22 0}
+
+\author{Christophe Raffalli}
+\date{December 2000, TYPES meeting in Durham}
+
+%\PiedDePage{PhoX: Proofs in Higher Order eXtensible Logic}
+%	{C. Raffalli, TYPES 2000 in Durham}
+
+\renewcommand{\slidetopmargin}{2in}
+\renewcommand{\paperheight}{297mm}
+\renewcommand{\paperwidth}{210mm}
+\slidewidth=205mm
+\renewcommand{\slidetopmargin}{40mm}
+\renewcommand{\slidebottommargin}{32mm}
+\newpagestyle{mypagestyle}
+{{\vspace{-10mm}\hfil\epsffile{LAMA.eps}\hfil}}
+{{\epsffile{CNRS.eps}\hfil
+\normalsize\begin{tabular}{r}\theslideheading\cr\thepage\end{tabular}}}
+\pagestyle{mypagestyle}
+
+\renewcommand{\makeslideheading}[1]{\myframebox{yellow}{\blue}{\Large
+\theslidesection. #1}\vspace{3mm}}
+\renewcommand{\makeslidesubheading}[1]{\myframebox{yellow}{\blue}{\large
+#1}\vspace{2mm}}
+
+\makeatletter
+\def\slide@subheading[#1]#2{%
+  \stepcounter{slidesubsection}%
+  \addtocontents{los}{\protect\l@subslide
+    {\the\c@slidesubsection}{\ignorespaces#1}{\@SCTR}}%
+  \gdef\theslidesubheading{#1}%
+  \def\@tempa{#2}%
+  \ifx\@tempa\@empty\else
+    {\edef\@currentlabel{\csname p@slidesubsection\endcsname
+      \theslidesubsection}\makeslidesubheading{#2}}%
+  \fi}
+\makeatother
+
+\newcommand{\myframebox}[3]{{%
+	\centerline{\psframebox[fillstyle=solid,fillcolor=#1,framearc=.2,framesep=2mm]%
+	{#2 #3}}}}
+
+\slideframe[\psset{gradangle=45,gradbegin=white,gradend=JungleGreen,fillstyle=gradient}]{scplain}
+
+\newcommand{\mycolorbox}[3]{\hbox{%
+	\psframebox[fillstyle=solid,fillcolor=#1,framesep=.2mm]%
+	{#2 #3}}}
+
+\slideframe[\psset{gradangle=45,gradbegin=white,gradend=JungleGreen,fillstyle=gradient}]{scplain}
+
+\def\verbatimfile#1{%
+  \def\bverbatim{\begin{verbatim}}%
+  \def\inputf{\input{#1}\endverbatim}%
+  \expandafter\bverbatim\inputf}
+
+\begin{document}
+
+\begin{slide*}
+
+\myframebox{green}{\black}{
+\begin{tabular}{c}
+\Huge PhoX \cr
+\rule{5cm}{1mm} \cr
+\large Proofs \cr in \cr Higher Order eXtensible Logic
+\end{tabular}}
+
+\vspace{2cm}
+
+\myframebox{yellow}{\blue}{
+\begin{tabular}{c}
+\large Christophe Raffalli \cr
+\large LAMA, Savoie University \cr
+\large TYPES 2000
+\end{tabular}}
+
+\end{slide*}
+
+\begin{slide*}
+\slideheading{Plan}
+\vspace{2cm}
+\begin{enumerate}
+\item Plan / Introduction
+\item The underlying logic
+\item Basic tactics
+\item Extending the tactics
+\item Equational reasoning
+\begin{itemize}
+\item Rewriting
+\item Automated
+\end{itemize}
+\item Advanced examples
+\end{enumerate}
+\end{slide*}
+
+\begin{slide*}
+\slideheading{The underlying logic}
+
+\slidesubheading{Higher Order Polymorphic Logic}
+
+Formulas are lambda-terms:
+\begin{itemize}
+\item Typed using Milner's algorithm.
+\item Using two constants: 
+$$-> : o -> o -> o$$
+$$\forall : (\alpha -> o) -> o$$
+where $o$ is the sort of proposition.
+\item Typing is decidable: \\
+we omit sorts !
+\end{itemize}
+
+Examples:
+\begin{center}$\begin{array}{rcl}
+\exists &:= & \lambda F \forall X (\forall x (F x -> X) -> X) :  (\alpha
+-> o) -> o \cr
+Eq &:= & \lambda x \lambda y \forall X (X x -> X y) : \alpha -> \alpha ->
+o 
+\end{array}$\end{center}
+\end{slide*}
+
+\begin{slide*}
+
+\slidesubheading{The rules}
+
+$$
+\begin{prooftree}
+\using ax
+\justifies %---------------
+\Gamma, A |- A
+\end{prooftree}
+$$
+
+$$
+\begin{prooftree}
+\Gamma, A |- B
+\using ->_i
+\justifies %---------------
+\Gamma |- A -> B
+\end{prooftree}
+\hspace{1cm}
+\begin{prooftree}
+\mycolorbox{red}{\black}{$\Gamma |- A -> B$} \hop \Gamma |- A
+\using ->_e
+\justifies %---------------
+\Gamma |- B
+\end{prooftree}
+$$
+
+$$
+\begin{prooftree}
+\Gamma |- A \hspace{0.5cm}\hbox{$x$ not free in $\Gamma$} 
+\using \forall_i
+\justifies %---------------
+\Gamma |- \forall x\,A
+\end{prooftree}
+\hspace{1cm}
+\begin{prooftree}
+\mycolorbox{red}{\black}{$\Gamma |- \forall x\,A$}
+\using \forall_e
+\justifies %---------------
+\Gamma |- A[x:=t]
+\end{prooftree}
+$$
+
+In $\forall_e$, $t$ and $x$ have same sort.
+$x$.
+
+Red: principal premises of $->_e$ and $\forall_e$
+\end{slide*}
+
+\begin{slide*}
+
+\slideheading{Basic tactics}
+
+\begin{description}
+
+\item[\tt axiom H]: one axiom rule.
+
+\item[\tt intro]: one introduction rule.
+
+\item[\tt elim F]: a sequence of elimination rules 
+starting form $F$ ending on the goal.
+
+\item[\tt elim H]: idem {\tt elim F} but with an hypothesis.
+
+\item[\tt trivial]: try to solve the goal using  {\tt intro} and {\tt elim H}.
+\end{description}
+
+Note: {\tt axiom} and {\tt elim} require higher order unification. 
+\end{slide*}
+
+\begin{slide*}
+
+\slidesubheading{Example}
+
+The goal is 
+$$H := \forall X (X 0 -> \forall y (X y -> X S y) -> X x)
+|- P x$$
+
+\begin{center}
+{\Huge $\Downarrow$}
+\end{center}
+\begin{center}
+{\tt elim} $H$
+\end{center}
+\begin{center}
+{\Huge $\Downarrow$}
+\end{center}
+
+\begin{center}
+\begin{prooftree}
+\[\[\[
+\using\axiom \justifies
+\mycolorbox{red}{\black}{$H$}
+\]
+\using\forall_e \justifies
+\mycolorbox{red}{\black}{$P 0 -> \dots$}
+\]
+P 0
+\using ->_e \justifies
+\mycolorbox{red}{\black}{$\forall y (P y -> \dots$}
+\]
+\forall y (P y -> P S y)
+\using ->_e \justifies
+P x
+\end{prooftree}
+\end{center}
+\end{slide*}
+
+\begin{slide*}
+\slideheading{Extending the tactics}
+
+\begin{center}
+$ A \et B = \forall X ((A -> B -> X) -> X) $
+
+How to extend the tactics ?
+
+\vspace{5mm}
+\hrule
+\vspace{5mm}
+
+\slidesubheading{Extending \intro}
+
+\myframebox{red}{\black}{
+Introduction rule for $P$ = theorem ending by $P \overline t$}
+
+$ T := \forall A \forall B (A -> B -> A \et B)$
+
+represents the rule
+
+\begin{prooftree}
+\Gamma |- A \hop \Gamma |- B
+\using T \justifies 
+\Gamma |- A \et B
+\end{prooftree}
+
+\vspace{5mm}
+\hrule
+\vspace{5mm}
+
+
+Easy to implement:
+
+For conjunction $\intro = \elim\;  T$.
+
+\end{center}
+ 
+\end{slide*}
+
+\begin{slide*}
+\begin{center}
+\slidesubheading{Extending \elim}
+
+\myframebox{red}{\black}{
+Elimination rule for $P$ = theorem ending by $P \overline t -> C$}
+
+$ 
+\begin{array}{rcl}
+T_l &:= & \forall A\forall B (A \et B -> A) \cr
+
+T_r &:= & \forall A\forall B (A \et B -> B) \cr
+
+T' &:= & \forall A\forall B\forall X ((A -> B -> X) -> A \et B -> X)
+\end{array}
+$
+
+\vspace{5mm}
+represent the rules
+\vspace{5mm}
+
+\begin{prooftree}
+\mycolorbox{red}{\black}{$\Gamma |- A \et B$}
+\using T_l\justifies m
+\Gamma |- A
+\end{prooftree}
+$\hop$
+\begin{prooftree}
+\mycolorbox{red}{\black}{$\Gamma |- A \et B$}
+\using T_r\justifies 
+\Gamma |- B
+\end{prooftree}
+
+\begin{prooftree}
+\mycolorbox{red}{\black}{$\Gamma |- A \et B$}
+\hop
+\Gamma, A, B |- C
+ \using T'
+\justifies
+\Gamma |- C
+\end{prooftree}
+
+\vspace{5mm}
+\hrule
+\vspace{3mm}
+
+\myframebox{red}{\black}{
+If $C$ is variable , the theorem is a left rule}
+
+$T$ is the left rule for $\et$
+
+\end{center}
+\end{slide*}
+
+\begin{slide*}
+\slidesubheading{Example}
+
+The goal is 
+$$H := A -> ((B -> C) \et D)
+|- C$$
+
+\begin{center}
+{\Huge $\Downarrow$}
+\end{center}
+\begin{center}
+{\tt elim} $H$
+\end{center}
+\begin{center}
+{\Huge $\Downarrow$}
+\end{center}
+
+\begin{center}
+\begin{prooftree}
+\[\[\[
+\using\axiom \justifies
+\mycolorbox{red}{\black}{$H$}
+\]
+A
+\using ->_e \justifies
+\mycolorbox{red}{\black}{$(B -> C) \et D$}
+\]
+\using T_l \justifies
+\mycolorbox{red}{\black}{$B -> C$}
+\]
+B
+\using ->_e \justifies
+C
+\end{prooftree}
+\end{center}
+\end{slide*}
+
+\begin{slide*}
+
+\slideheading{Equational reasoning}
+
+\myframebox{red}{\black}{
+Conditional equation = introduction rule for $=$}
+
+\vspace{2cm}
+
+\slidesubheading{Rewriting}
+
+\begin{itemize}
+\item Rewriting using conditional equations.
+\item Rewriting on hypothesis and conclusion.
+\item Condition are proved by \trivial.
+\end{itemize}
+
+\end{slide*}
+
+\begin{slide*}
+
+\slidesubheading{Example}
+
+The goal is 
+$$H := \non (Union (Adh A) (Adh B) x)
+|- C$$
+
+\begin{center}
+{\Huge $\Downarrow$}
+\end{center}
+\begin{center}
+{$\rewrite + \hbox{\tt left}$}
+\end{center}
+\begin{center}
+{\Huge $\Downarrow$}
+\end{center}
+
+$$
+\begin{array}{l}
+\exists y > 0 \, \forall z \in A  (\non |x - z| < y) \cr
+\exists y > 0 \, \forall z \in B  (\non |x - z| < y) \cr
+\hop |- C
+\end{array}
+$$
+\end{slide*}
+
+\begin{slide*}
+\slidesubheading{Automated equational reasoning}
+
+\begin{center}
+\myframebox{red}{\black}{Conditional equations added to unification}
+
+Unification modulo equation + proving conditions
+
+{\Huge $\Downarrow$}
+
+Very hard problem
+\end{center}
+
+\vspace{1cm}
+Solution:
+\begin{itemize}
+\item Distance on terms.
+\item Search guided by the distance.
+\end{itemize}
+
+\end{slide*}
+
+\begin{slide*}
+
+\slidesubheading{Example}
+
+\verbatimfile{test.phx}
+\end{verbatim}
+
+\end{slide*}
+
+\begin{slide*}
+
+\slideheading{Advanced example}
+
+Introduction rule for $\leq$:
+
+$\begin{array}{lr}
+\forall x:N (x \leq x)                          &* \cr 
+\forall x:N (N0 \leq x)                         &*\cr 
+\forall x:N\forall y (x \leq y -> S x \leq S y)         &* \cr 
+\forall x:N\forall y (x \leq y -> x \leq S y)     \cr
+
+\forall x,y:N (x \leq x + y)                    &*\cr 
+\forall x,y:N (x \leq y + x)                    &*\cr 
+\forall x,y,x',y':N (x \leq x' -> y \leq y' -> \cr
+\hop\hop x + y \leq x' + y')\cr 
+
+\forall x,y:N (y \neq N0 -> x \leq x * y)         &*\cr 
+\forall x,y:N (y \neq N0 -> x \leq y * x)         &*\cr 
+\forall x,y,x',y':N (x \leq x' -> y \leq y' -> \cr
+\hop\hop x * y \leq x' * y')\cr 
+\end{array}
+$
+
+\hfill *: invertible
+\end{slide*}
+
+\begin{slide*}
+
+\slidesubheading{Example (end)}
+
+\verbatimfile{test2.phx}
+\end{verbatim}
+
+\end{slide*}
+
+\end{document}

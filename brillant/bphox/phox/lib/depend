@@ -1,0 +1,17 @@
+set.phi: ../src/phoxopt prop.phi 
+bin_rel.phi: ../src/phoxopt prop.phi 
+bool.phi: ../src/phoxopt prop.phi 
+nat_def.phi: ../src/phoxopt prop.phi 
+nat_ax.phi: ../src/phoxopt prop.phi nat_def.phi bin_rel.phi 
+nat.phi: ../src/phoxopt prop.phi nat_def.phi nat_ax.phi 
+product.phi: ../src/phoxopt prop.phi bin_rel.phi 
+sum.phi: ../src/phoxopt prop.phi 
+list.phi: ../src/phoxopt prop.phi nat.phi 
+list_nat_ax.phi: ../src/phoxopt prop.phi list.phi nat_ax.phi 
+list_nat.phi: ../src/phoxopt prop.phi list.phi nat.phi list_nat_ax.phi 
+quotient.phi: ../src/phoxopt prop.phi bin_rel.phi 
+rel_def.phi: ../src/phoxopt prop.phi quotient.phi nat.phi product.phi 
+ac.phi: ../src/phoxopt prop.phi set.phi bin_rel.phi 
+all: prop.phi set.phi bin_rel.phi bool.phi nat_def.phi nat_ax.phi nat.phi \
+    product.phi sum.phi list.phi list_nat_ax.phi list_nat.phi quotient.phi \
+    rel_def.phi ac.phi 

@@ -1,0 +1,80 @@
+\section{Preliminaries}
+
+We use here higher-order logic which can be defined as follows:
+\begin{itemize}
+\item Given a set ${\cal S}_0$ of basic sorts, the set $\cal S$ of all
+sorts if defined by the following grammars:
+$$
+\cal S = o | {\cal S}_0 | {\cal S} -> {\cal S}
+$$
+
+\item The set of terms is the set of simply types $\lambda$-terms
+using the following constants: $->$ of sort $o -> o -> o$ and
+$\forall^s$ of sort $(\alpha -> o) -> o$. We consider terms up to
+$\alpha\beta\eta$-equivalence.
+
+We will write $A -> B$ instead of $(-> A B)$ and $\forall^s x\,A$ for
+$\forall^s (\lambda x\,A)$. Moreover, we will not write the sorts in
+terms has they can be computed using Millner algorithm.
+
+\item Formulas are terms of sort $o$.
+\end{itemize}
+
+The basic rules of the system are
+$$
+\begin{prooftree}
+\using ax
+\justifies %---------------
+\Gamma, A |- A
+\end{prooftree}
+$$
+
+$$
+\begin{prooftree}
+\Gamma, A |- B
+\using ->_i
+\justifies %---------------
+\Gamma |- A -> B
+\end{prooftree}
+\hspace{1cm}
+\begin{prooftree}
+\Gamma |- A -> B \hop \Gamma |- A
+\using ->_e
+\justifies %---------------
+\Gamma |- B
+\end{prooftree}
+$$
+
+$$
+\begin{prooftree}
+\Gamma |- A \hspace{0.5cm}\hbox{$x$ not free in $\Gamma$} 
+\using \forall_i
+\justifies %---------------
+\Gamma |- \forall x\,A
+\end{prooftree}
+\hspace{1cm}
+\begin{prooftree}
+\Gamma |- \forall x\,A
+\using \forall_e
+\justifies %---------------
+\Gamma |- A[x:=t]
+\end{prooftree}
+$$
+
+In the $\forall_e$ rule, $t$ must have the same sort that the variable
+$x$.
+
+To describe our algorithm, we need to distinguish two kinds of
+variables: {\em constant} variables and {\em unification} variables.
+We assume that for each sort $s$ we have an infinite set of variables
+of each kind. We will denote unification  variables using greek
+letters.
+
+We will also use an unification algorithm on terms. We know that
+higher-order unification is undecidable, but we can use Huet\cite{?}
+semi-algorithm to generate all unifiers\footnote{practically, our
+implementation only tries one unifier obtaines by trying the
+projection first in Huet's algorithm. One should note that there does
+not exists a notion a most projected unifiers. Therefore, the unifier
+we obtain this way depends on the strategie.}.
+ 

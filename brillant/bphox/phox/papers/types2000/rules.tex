@@ -1,0 +1,157 @@
+\section{Theorem as rules.}
+
+
+We need to extend our logic with new identifiers, like connectives and
+predicats, for instance :
+
+$$A\et B ::= \forall X((A -> B -> X)-> X)$$
+
+the first order existential quantifier :
+
+$$\exists x\ A::=\forall X(\forall x(Ax -> X) -> X)$$
+
+the set of Church integers ($0$ and $s$ are new symbols) 
+$$
+\N x::=\forall X(X 0, \forall y (X y -> X sy) -> X x)\ .
+$$
+
+Adding only definitions of connectives or predicates donnot modifies
+the tactics defined above. We could simply use a mecanism to expand the
+definitions, and that is the default behavior. But it is often useful
+to add new rules for these identifiers for various reasons like hiding
+the definition and obtain more ``natural'' proofs, adding new rules
+more powerful than the ones given by the definition \dots
+
+
+Let us give first some easy definitions.
+
+
+\begin{definition}
+We call {\em head of a formula} $A$, we note, $\head(A)$ the rightmost
+formula of $A$, that is :
+\begin{itemize}
+\item  $\head(X\overline t)=X\overline t$ for  $X\overline t$  an atom ;
+\item $\head(\forall \chi A)=\head(A)$ ;
+\item $\head(B -> A)=\head(A)$.
+\end{itemize}
+
+We call { tail of a formula} $A$, we note $\tail(A)$, the sequence of
+formulae that occurs strictly left in $A$, that is :
+
+\begin{itemize}
+\item  $\tail(X\overline t)=\emptyset$ for  $X\overline t$  an atom ;
+\item $\tail(\forall \chi A)=A$ ;
+\item $\tail(B -> A)= (B_0,\dots,B_k,B)$, for $\tail(A)=(B_0,\dots,B_k)$
+  ;
+\end{itemize}
+\end{definition}
+
+Note that any formula $A$, with $\tail(A)=(B_0,\dots,B_n)$, is
+trivially equivalent to a formula
+
+$$\forall \chi_1\dots\chi_p(B_0,\dots,B_n -> \head(A)).$$
+
+\begin{definition}[Introduction rules.]
+An {\em introduction rule for the identifier } $P$ of arity $n$ is
+always defined by a theorem $T$ which head is $P \tau_1,\dots,\tau_n$.
+The premisses of the rules are the tail of $T$ and the conclusion of
+the rule is the head of $T$ with quantified variables as parameters.
+We consider that the theorem $T$ represents the following derivable
+introduction rule (where $\tail(T)=(H_0,\dots,H_n)$, $\head(T)=C$):
+
+$$
+\begin{prooftree}
+            \Gamma|-H_0\hop\dots\hop\Gamma|-H_n
+\justifies %-----------------------------------
+                   \Gamma|-C
+\end{prooftree}
+$$
+\end{definition}
+
+For instance we can prove that $\forall A,B (A ,B -> A\et B)$ and this
+theorem represents the rule :
+$$
+\begin{prooftree}
+                             \Gamma|- A\hop \Gamma|- B
+\using \et_{i} \justifies %---------------------------------- 
+                               \Gamma|- A\et B
+\end{prooftree}
+\ .
+$$
+
+Similarly the fact : $\forall x(Ax ->\exists\  x A x)$ represents the rule :
+$$
+\begin{prooftree}
+                                \Gamma |- A t
+\using \exists_{i} \justifies %----------------- 
+                               \Gamma|- \exists x\ Ax
+\end{prooftree}
+$$
+and the facts $\N 0\ \mbox{ and }\ \forall x(\N x -> \N sx)$ represents the rule :
+$$
+\begin{prooftree}
+ \justifies %----------------- 
+             \Gamma|- \N 0
+\end{prooftree}
+\hspace{2em}
+\begin{prooftree}
+                         \Gamma |- \N x
+        \justifies %--------------------------------------------- 
+                         \Gamma |- \N sx
+\end{prooftree}
+\ .
+$$
+
+\begin{definition}[Elimination rules]
+An {\em elimination rule for the identifier } $P$ of arity $n$ is
+defined by a theorem $T$ which tail contains  of $P
+t_1,\dots,t_n$. If there are several occurrences of such formulae,
+only the last one is concerned. Suppose that
+$\tail(T)=(B_0,\dots,B_n)$, $\head(T)=A$, $B_k=P\overline t$, and none 
+formula $B_i,\ 1<i \leq n$ is of this form. We can write $T$ as :
+$$
+T=_{def}\forall \overline{\chi_0}(B_0 -> \cdots -> 
+\forall\overline{\chi_{k-1}}(B_{k-1}->
+\forall\overline{\chi_k}(P\overline t -> C)\dots)
+$$
+then $T$ represents the following derivable elimination rule :
+$$
+\begin{prooftree}
+            |-_p P\overline t \hop B_{0}\hop\dots B_{k-1}
+\justifies %--------------------------------------
+                            C
+\end{prooftree}
+$$
+\end{definition}
+
+For instance we can prove that 
+$\forall A,B (A \et B -> A)$ which represents the following rule :
+$$
+\begin{prooftree}
+                             \Gamma|- A\et B
+\using \et_{e_l} \justifies %---------------------------------- 
+                               \Gamma|- A
+\end{prooftree}\ .
+$$
+
+Similarly the fact $
+\forall C(\forall x(Ax -> C) , \exists\  x A x ->C)$ represents the usual rule for first order existential :
+$$
+\begin{prooftree}
+                                \Gamma |- \forall x(A x -> C)
+\using \exists_{e} \justifies %---------------------------------- 
+                                      \Gamma|- C
+\end{prooftree}
+$$
+and the fact $
+\forall (X 0, \forall y(\N y,X y -> X sy), N x -> X x)
+$ represents the induction  rule for integers :
+$$
+\begin{prooftree}
+            \Gamma |- \N x \hop 
+            \Gamma |- A 0  \hop \Gamma |- \forall y(\N y,A y-> A sy)
+\justifies %---------------------------------------------
+                         \Gamma |- A x
+\end{prooftree}
+\ .
+$$

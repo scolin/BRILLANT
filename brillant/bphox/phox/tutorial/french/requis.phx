@@ -1,0 +1,28 @@
+
+
+def Infix[5] x "in" A = A x.
+def Infix[5] x "notin" A = ~ x in A.
+def Infix[5] A "subset" B = /\x (x in A -> x in B).
+
+goal /\A,B (A subset B -> B subset A  -> A = B).
+trivial +equal.extensional.
+save equal.extensional.intro.
+new_intro ext equal.extensional.intro .
+
+def Prefix "{" \B\ "|" B "}" = B.
+ 
+def Infix[4.5] A "inter" B = { x | x in A & x in B}.
+def Infix[4.7] A "union" B = { x | x in A or x in B}.
+def Infix[4.7] A "minus" B = { x | x in A & x notin B}.
+
+goal /\P,x (P x -> x in { x | P x }).
+trivial.
+save in_intro.
+
+new_intro n in_intro.
+
+goal /\X,P,x ((P x -> X) -> x in { x | P x } -> X).
+trivial.
+save in_left.
+
+new_elim -i $in n in_left.

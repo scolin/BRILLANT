@@ -1,0 +1,107 @@
+\section{Basic Tactics.}
+
+\begin{definition}[State and tactics]
+A state is a list of sequents. Moreover, we assume that the hypothesis
+of each sequent have a unique name.
+
+We say that a state $\cal E$ is feasible if
+there exists a substitutions of the {\em unification} variables such
+that all sequents in $\cal E$ are provable. We consider that the empty
+list is feasible.
+
+A tactic is a
+relation that associates to a state $\cal E$ another state $\cal E'$
+such that ${\cal E'}$ feasible implies ${\cal E}$ feasible.
+We write ${\cal E} =>_\tau {\cal E'}$ when
+the tactics $\tau$ associates ${\cal E}'$ to ${\cal E}$. Note: $\cal E'$ is not unique in general, so we consider
+that tactics are relations and not function. The actual implementation
+uses function (because it chooses only one unifier). 
+
+We say that a set of tactics is complete if one can associate the
+empty list to ${\cal E}$ using a sequence of tactics from this set.
+\end{definition}
+
+
+\begin{definition}[Basic tactics] Here are the basic tactics of the
+PhoX system:
+\begin{description}
+\item[$\axiom(H)$]
+$(\Gamma |- A)::{\cal E} =>_{\axiom(H)} {\cal E}\sigma$ if  $\sigma$
+unifies $A$ and the element of $\Gamma$ named $H$. If $H$ is not the
+name of an hypothesis or if the unification fails then $\axiom(H)$
+associates nothing to ${\cal
+S}::{\cal E}$ and we say that the tactic fails.
+
+\item[$\intro$] This tactics is defined by distinguishing the following cases:
+\begin{itemize}
+\item $(\Gamma |- A -> B)::{\cal E} =>_{\intro} (\Gamma, A |- B)::{\cal E}$.
+
+\item $(\Gamma |- \forall x\,A)::{\cal E} =>_{\intro} (\Gamma |-
+A[x:=y])::{\cal E}$ if $y$ is a fresh variable not occuring in ${\cal
+E}$ Moreover, we need to keep the constraints\footnote{We will not
+give details on the way we manage such constraints because it is not
+difficult and if would make everything heavier to write.}  that the
+unification variables in $\Gamma$ can not be instanciated later with
+terms using the variable $y$.
+
+\item The tactic fails in the cases.
+\end{itemize}
+
+\item[$\elim(n,F)$] First we define the n$^{th}$ decomposition of a
+formula $F$. It is a partial function associating to a formula a list
+of formula and a formula. We write is $\delta^n(F) = \Gamma, A$ and we
+define is as follows:
+\begin{itemize}
+\item $\delta^0(F) = \emptyset, F$
+\item $\delta^{n+1}(A->F) = A::\Gamma, B$  if $\delta^{n}(F) = \Gamma, B$
+\item $\delta^{n+1}(\forall x\,F) = \delta^{n}(F[x:=\chi]) = \Gamma,
+B$ if $\chi$ is a fresh unification variable not occuring in the state
+we consider.
+\end{itemize}
+
+Then $\elim(n,F)$ is defined by
+$(\Gamma |- A)::{\cal E} => [(\Gamma |- F)::(\Gamma |- A_1)::\dots::
+(\Gamma |- A_p)::{\cal E}]\sigma$ if $\delta^{n}(F) =
+(A_1::\dots::A_n), A'$ and $\sigma$ unifies $A'$ and $A$.
+
+\item[$\elim(F)$] ${\cal E} =>_{\elim(F)} {\cal E}'$ if there exists
+$n$ such that ${\cal E} =>_{\elim(n,F)} {\cal E}'$
+
+\item[$\use(F)$] $(\Gamma |- A)::{\cal E} =>_{\use(F)} (\Gamma |- F)::(\Gamma, F |- A)::{\cal E}$.
+
+\item[$\elim(H)$] 
+$(\Gamma |- A)::{\cal E} =>_{\elim(F)} {\cal E}'$ if $H$ is the name
+of an hypothesis $F$ in $\Gamma$ and if there exists
+${\cal E}''$ such that 
+${\cal E} =>_{\elim(n,F)} {\cal E}'' =>_{\axiom(H)} {\cal E}'$
+
+\item[$\trivial$]
+is defined as all the composition of the $\intro$ and $\elim(H)$ tactics
+ending on the empty list. That is ${\cal E} =>_{\trivial} \emptyset$ if
+there exists a sequence $\tau_1,\dots,\tau_n$ where $\tau_i$ is either
+$\intro$ either $\elim(H)$ such that 
+${\cal E} =>_{\tau_1} {\cal E}_1 =>_{\tau_2} \dots =>_{\tau_n}
+\emptyset$.
+
+\end{description}
+\end{definition}
+
+\begin{theorem}
+The relations define above are tactics.
+\end{theorem}
+
+\begin{proof}
+The $\axiom$ tactic corresponds to applying an axiom and the $\cut$
+tactics is the cut rule which is derivable in natural deduction.
+We just need to
+remark that the $\intro$ tactic corresponds to applying an
+introduction rule and the various form of the $\elim$ tactics corresponds to applying a
+(possibly empty) sequence
+of elimination.  \qed
+\end{proof}
+
+This completeness of the $\trivial$ tactic fails because we did not
+define anything for $\elim(n,\chi(t_1,\dots,t_n)$ when $\chi$ is a
+unification variable. To gain completeness, one would need to
+enumerate all the possible instanciation of $\chi$ which is not
+pratically feasible.

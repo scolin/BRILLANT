@@ -1,0 +1,132 @@
+\documentclass[dvips,portrait]{seminar}
+
+\usepackage{myslides}
+\usepackage{prooftree}
+\usepackage{composed}
+\usepackage{local}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+
+\author{Christophe Raffalli}
+\date{December 2000, TYPES meeting in Durham}
+
+
+\begin{document}
+
+\begin{slide*}
+
+\myframebox{green}{\black}{
+\begin{tabular}{c}
+\Huge PhoX \cr
+\rule{5cm}{1mm} \cr
+\large Un Assistant de Preuve \cr pour \cr l'Enseignement des Mathématiques
+\end{tabular}}
+
+\vspace{2cm}
+
+\myframebox{yellow}{\blue}{
+\begin{tabular}{c}
+\large Christophe Raffalli \cr
+\large LAMA, Université de Savoie \cr
+\large SYSCOM 2001
+\end{tabular}}
+
+\end{slide*}
+
+\begin{slide*}
+\slideheading{Plan}
+\vspace{2cm}
+\begin{enumerate}
+\item Contexte: Qu'est ce que c'est, à quoi ça sert ?
+\item Concepts (ayant guidé la réalisation).
+\item Application à l'enseignement.
+\item Démo.
+\item Collaboration ?
+\end{enumerate}
+\end{slide*}
+
+\begin{slide*}
+\slideheading{Contexte}
+
+Démonstration automatique : NON !
+
+Démonstration assistée par ordinateur : pas vraiment !
+
+\'Editeur de démonstration : OUI.
+
+Les plus connus :
+\begin{center}
+COQ, Isabelle, PVS, nqthm et ACL2
+\end{center}
+
+\end{slide*}
+
+\begin{slide*}
+
+\slidesubheading{Contexte : Principe d'utilisation}
+
+\begin{itemize}
+\item Constantes (0 et S)
+\item Définitions ($\leq$)
+\item Axiomes  ($0 \neq S 0$)
+\item Théorèmes (Fermat)
+\item Preuves (en exercice)
+\end{itemize}
+
+Preuve = succession de tactiques (commandes)
+
+\end{slide*}
+
+\begin{slide*}
+
+\slidesubheading{Contexte : Applications}
+
+\begin{enumerate}
+\item Informatique : preuve de circuits et de programmes
+\item Mathématiques : vérification de preuves (science-fiction)
+\item Enseignement des Maths : un outil d'avenir ?
+\end{enumerate}
+\end{slide*}
+
+\begin{slide*}
+\slideheading{Concepts}
+
+Rendre les preuves simples.
+
+Proches des preuves informelles.
+
+2 idées: 
+
+\begin{enumerate}
+\item Petit nombre de tactiques puissantes.
+\item Et aussi extensibles (programmables).
+\end{enumerate}
+
+
+\end{slide*}
+
+\begin{slide*}
+\slideheading{Application à l'enseignement}
+
+Premières expériences d'enseignement:
+
+\begin{center}
+Satisfaisantes.
+\end{center}
+
+Reste quelques problèmes:
+
+\begin{enumerate}
+\item Commandes non intuitives : apprentissage trop long
+\item Problème de gestion d'une séance de TP sur machine
+\end{enumerate}
+
+Solutions:
+
+\begin{enumerate}
+\item Interface adaptée ?
+\item Collecticiel ?
+\end{enumerate}
+\end{slide*}
+
+\end{document}

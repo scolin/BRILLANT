@@ -1,0 +1,276 @@
+21/12/2000
+   Un démonstrateur interactif pour l'enseignement des mathématiques.
+
+       Projet PPS Université Paris 7 -- Lama Université Chambéry.
+
+		       (version très provisoire)
+
+
+I. Usage.
+
+Le démonstrateur est construit comme un outil d'aide à la recherche et à
+la rédaction de preuves correctes.
+
+Le démonstrateur manipule des énoncés mathématiques formalisés. Il
+permet à l'utilisateur de démontrer des énoncés en interaction avec la
+machine. La machine vérifie que la preuve est correcte et effectue
+automatiquement une partie de la preuve. Le programme de mathématiques
+des premier et second cycle doit être en principe accessible.
+
+Le démonstrateur doit pouvoir être utilisable par des étudiants de
+mathématiques, dès le premier cycle, avec une faible formation logique
+(analogue à celle fournie au début de certains cours de mathématiques
+de deug I ou classes préparatoires).
+
+Dans un premier temps au moins, les preuves ne sont pas rédigées, mais
+les articulations logiques des preuves doivent apparaître, et être
+vérifiées par la machine. Cela écarte des orientations comme celles de
+Boyer-Moore ou de Mizar.
+
+
+II. Principes.
+
+II.1. Architecture de base.
+
+
+ Noyau  <------------------> Interfaces utilisateur  -- texte
+              protocole                              -- graphique
+	         de
+	    communication
+	  strictement défini
+
+
+
+Le noyau est le démonstrateur qui fonctionne sur le principe d'une
+boucle avec interruptions.
+
+Le protocole est un protocole binaire réseau (à motiver).
+
+A étudier : Le parsing.
+
+ Sous quelles formes les objets sont-ils communiqués (texte ?  Structure
+?) Qui fait le parsing ?  Proposition de P. M. Une syntaxe texte
+abstraite est communiquée. Le parsing pour cette structure abstraite est
+fait du côté de l'interface. Le noyau analyse la structure
+abstraite. Sous quelle forme les scripts de preuve sont-ils alors
+conservés ? Faut-il conserver un langage texte interprétable par le
+noyau et compréhensible par l'utilisateur (comme actuellement dans CoQ
+ou PhoX) ? A discuter.
+
+
+A étudier : La documentation
+
+Ce qui est du ressort du noyau et ce qui est du ressort de l'interface
+n'est pas forcément très clair en ce qui concerne l'aide et la
+documentation. Un certain nombre d'informations sur l'état du
+démonstrateur (théorèmes disponibles ...) ne peuvent être traitées que
+par le noyau. Pour d'autres tâches, par exemple l'affichage ou le nom
+d'un théorème de la librairie, la recherche de théorèmes, cela peut
+avoir un sens de les faire traiter par ou en interaction avec le noyau
+(théorèmes disponibles) ou non (théorèmes que l'on peut charger).
+
+Faut-il prévoir tout de suite un troisième partenaire pour traiter la
+documentation ?
+
+
+
+A compléter :
+
+I.1. Ce qui concerne le noyau 
+
+
+I.2. Ce qui concerne l'interface utilisateur
+
+
+
+II. Protocole (Legrandgérard -- Manoury -- Baro).
+
+La version de base est binaire et doit peu évoluer.
+Des protocoles texte sont définis par dessus (voir ci-dessus).
+
+III. Noyau.
+
+
+III.1. Principes.
+
+-- Types et formules sont distincts, pas de types dépendant des preuves.
+
+    Le système logique a une sémantique "tarskienne" claire.
+
+-- Le système construit des objets preuves dans un système logique de
+   base simple. 
+
+   Le fait d'avoir un système de base simple dans lequel sont
+   construites les preuves permet de dissocier la recherche de preuve et
+   la vérification (idée de Huet (?)).  C'est ce qui existe dans coq ou
+   Isabelle.
+
+   Le fait de construire effectivement les preuves autorise à envisager
+   de les utiliser : modularité, extraction ...
+   Sur ce point on se sépare d'Isabelle et de la tradition LCF.
+
+-- Le système permet à l'utilisateur l'ajout de nouveaux identifieurs,
+   et de nouvelles règles logiques (en particulier concernant les
+   nouveaux identifieurs) modifiant ou augmentant les commandes de
+   preuves à sa disposition.
+
+   Un parseur incrémental est indispensable.
+
+   On peut s'inspirer de ce qui est fait dans PhoX ou Isabelle.
+   Question : le méta-langage doit-il rester implicite (PhoX) ou être
+   explicite (Isabelle) ? A priori l'option est de le laisser implicite
+   (plus simple et plus clair pour l'utilisateur), mais le méta-langage
+   explicite offre probablement plus de souplesse expressive. Il faut
+   vérifier que l'on n'en a pas besoin.
+
+
+__ Le système permet de développer des théories axiomatiques de façon
+   indépendante avec un interfaçage entre les théories.
+
+   questions, problèmes :  
+       + définir précisément une théorie (signature +
+         axiomes + ?). Par exemple l'ordre.
+
+         Possibilités : dans phox de Raffalli actuellement une théorie
+         est essentiellement une signature plus des axiomes le tout
+         plongé à l'ordre supérieur. Veut-on être plus fin ?
+
+
+       + Veut-on un langage pour manipuler les théories, par exemple
+         comment dire que Z est un groupe, ou tout groupe commutatif
+         fini vérifie .... Veut-on que cela puisse être explicite ? A
+         quel niveau ? Même si cela reste implicite un minimum de
+         réflexion théorique sur le système est indispensable.
+
+       + Un peu plus d'expérimentation est nécessaire pour avoir une vue
+         claire de ce qui est nécessaire. On peut regarder ce qui est
+         fait ailleurs (Mizar, Isabelle). Proposition de C. R. :
+         développer les nombres jusqu'aux réels dans PhoX, avec une
+         version axiomatique interfacée avec une version
+         construite. Probablement faudrait-il faire aussi un peu plus
+         d'algèbre.
+
+
+-- Le système est typé. Appelons ces types sortes pour éviter des
+   confusions. Le sortage est utilisé pour l'analyse syntaxique. Il doit
+   être automatique.
+
+   Il capture la notion intuitive et informelle "d'expression ayant un
+   sens " en mathématiques naturelles. Par exemple Si D est une droite 2
+   = D n'a pas de sens, le système permet d'interdire de l'écrire. Par
+   contre on peut écrire 2 = 3. 
+
+   C'est une notion relative. 0 appartient à 1 n'a pas de sens en
+   arithmétique, il en a un en théorie des ensembles.
+
+   "Implémentation" (à discuter ?)  Les termes et formules sont des
+   lambda-termes simplement typés. Le sortage se fait à la
+   Hindley-Milner.
+
+
+-- Le sortage est dissocié de la totalité (ainsi que cela est
+   expérimenté dans phox actuellement). 
+
+   Cela permet de traiter la partialité tout en gardant un sortage
+   automatique. Par exemple la soustraction sur les entiers construits
+   sur une sorte 'nat est sortée 'nat -> 'nat -> 'nat. L'inconvénient
+   est que la totalité doit être traitée par la preuve. 
+
+   Pour y remédier une proposition est d'avoir un système de preuve
+   interactive de totalité analogue au typage de PVS (dans un fragment
+   de celui-ci). Bien-sûr si l'on ne manipule que des fonctions totales
+   c'est automatique.
+
+
+   Question : peut-on essayer d'avoir à la fois : 
+
+   la possibilité qu'une théorie soit définie sur tous les objets d'une
+   sorte :
+
+     inconvénients : pas de partialité
+
+     avantages : formules plus simples, pas de preuves de totalités.
+
+   Cela semble naturel pour des théories simples comme les groupes.
+
+   la possibilité qu'une théorie ne soit pas définie sur tous les objets
+   d'une sorte (cf. ci-dessus), cela semble naturel pour les entiers,
+   réels, ...
+
+   et un  système d'interfaçage qui permette la traduction des types en
+   formules (ex. /\x:nat ... devient /\x:rel(Nx -> ...)).
+
+
+-- Sortage dissocié de la cohérence : A discuter
+
+   L'option actuelle des systèmes typés comme coq Isabelle PhoX est
+   d'utiliser un système de base (qui peut changer dans le cas
+   d'Isabelle) pour assurer la cohérence de ce qui est développé. 
+
+   L'option de certains systèmes de spécifications formelles (Z B, ...)
+   est de travailler dans une théorie des ensembles à la ZF en se
+   restreignant aux formules stratifiées (ce qui n'est donc pas
+   nécessaire pour la cohérence). 
+
+   Dans PhoX une théorie est la théorie des types d'ordre supérieur avec
+   extensionalité dans le langage introduit par la signature de la
+   théorie et avec les axiomes de la théorie. La cohérence d'un telle
+   théorie peut se faire relativement à une autre grâce à la modularité
+   (interfaçage entre les théories). Idéalement on peut penser que
+   toutes les théories développées seront montrées cohérentes
+   relativement à une théorie privilégiée (on ajoute l'équivalent de
+   l'axiome de l'infini). Sur le plan théorique c'est probablement
+   suffisant.
+
+   Proposition : si on a une notion de théorie plus fine (par exemple on
+   peut définir l'ordre de la théorie), on veut pouvoir montrer la
+   cohérence relativement à une théorie privilégiée par exemple d'ordre
+   1 (ZF). Inconvénient : ceci requiert un mécanisme d'interfaçage plus
+   sophistiqué (traduction de sortes en formules). Avantage : on peut
+   espérer plus de souplesse dans les "entre-codages" de théorie.
+   Autres arguments : de toute façon cet interfaçage est utile
+   (paragraphe sortage dissocié de totalité) ; il peut être utile de
+   savoir précisément que l'on a travaillé au premier ordre, ou dans tel
+   langage. A résoudre : comment exprimer de façon assez naturelle les
+   restrictions d'ordre ? Définir la classe des sortes autorisées ?
+
+
+-- La logique, et le système de preuves sous-jaccent ?
+
+   Logique classique ou possibilité de choix entre logique intuitionniste
+   et classique.
+
+   Plusieurs formules à droite ou logique intuitionniste + raisonnement
+   par l'absurde
+
+   Déduction naturelle (PhoX) ?  déduction libre (proposition Baro-
+   Manoury) ? Un système permettant de définir plusieurs systèmes de
+   déduction (cf. Isabelle)
+
+
+			       +++++++++
+
+
+
+Vrac et détails
+
+++ La surcharge (indispensable à moyen terme vu l'objectif
+   éducation).
+
+   Remarque de C. R. : la surcharge ne conserve pas l'arité, 
+   exemple 2 - 3, -5.
+
+++ Les variables d'équations, ou variables existentielles ou
+   méta-variables. Il est indispensable de pouvoir les manipuler
+   explicitement (preuves d'énoncés existentiels, comme les preuves
+   d'analyse élémentaire). Elles doivent pouvoir être contrôlées par
+   l'utilisateur, par exemple protégées des tactiques automatiques
+   "locales" (une instanciation peut trivialement donner le résultat
+   dans une branche de la preuve, mais ne pas convenir aux autres
+   branches). 
+
+++ Le undo : faut-il, sous une forme ou une autre de la substitution
+   explicite ?
+
+
+

@@ -1,0 +1,36 @@
+(* On définit une sorte d'objet réels. *)
+Sort reel.
+
+(* On se donne les prédicats d'inégalité *) 
+Cst Infix[5] x "<=" y : reel -> reel -> prop.
+Cst Infix[5] x "<" y : reel -> reel -> prop.
+def Infix[5] x ">" y = y < x.
+def Infix[5] x ">=" y = y <= x.
+(* Ainsi qu'une fonction distance *)
+Cst d : reel -> reel -> reel.
+(* et le réel zéro. *)
+Cst R0 : reel.
+
+(* Voici nos deux définition de continuité *)
+def continue1 f x = /\e > R0 \/a > R0 /\y ((d x y) < a -> (d (f x)
+(f y)) < e).
+def continue2 f x = /\e > R0 \/a > R0 /\y ((d x y) <= a -> (d (f
+x) (f y)) <= e).
+(* et les deux lemmes que l'on va utiliser. *)
+claim lemme1 /\x,y (x < y -> x <= y).
+claim lemme2 /\x > R0 \/y > R0 /\z (z <= y -> z < x).
+
+(* on commence la preuve *)
+goal /\f,x (continue1 f x -> continue2 f x).
+intros.
+intros.
+apply H with H0.
+rmh H H0.
+lefts G $\/ $&.
+apply lemme2 with H.
+lefts G $\/ $&.
+rename y a'.
+intros $& $\/ $/\ $->.
+axiom H1.
+auto +lemme1.
+save th.

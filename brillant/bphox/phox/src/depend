@@ -1,0 +1,160 @@
+version.cmo: version.cmi 
+version.cmx: version.cmi 
+restart.cmo: restart.cmi 
+restart.cmx: restart.cmi 
+basic.cmo: basic.cmi 
+basic.cmx: basic.cmi 
+myhashtbl.cmo: myhashtbl.cmi 
+myhashtbl.cmx: myhashtbl.cmi 
+undo.cmo: undo.cmi 
+undo.cmx: undo.cmi 
+flags.cmo: flags.cmi 
+flags.cmx: flags.cmi 
+data_base.cmo: basic.cmi myhashtbl.cmi data_base.cmi 
+data_base.cmx: basic.cmx myhashtbl.cmx data_base.cmi 
+cache.cmo: myhashtbl.cmi cache.cmi 
+cache.cmx: myhashtbl.cmx cache.cmi 
+data.cmo: data.cmi 
+data.cmx: data.cmi 
+types.cmo: basic.cmi data.cmi data_base.cmi myhashtbl.cmi types.cmi 
+types.cmx: basic.cmx data.cmx data_base.cmx myhashtbl.cmx types.cmi 
+local.cmo: basic.cmi data_base.cmi types.cmi typunif.cmi local.cmi 
+local.cmx: basic.cmx data_base.cmx types.cmx typunif.cmx local.cmi 
+files.cmo: basic.cmi types.cmi version.cmi files.cmi 
+files.cmx: basic.cmx types.cmx version.cmx files.cmi 
+lexer.cmo: files.cmi local.cmi lexer.cmi 
+lexer.cmx: files.cmx local.cmx lexer.cmi 
+typunif.cmo: basic.cmi data_base.cmi types.cmi undo.cmi typunif.cmi 
+typunif.cmx: basic.cmx data_base.cmx types.cmx undo.cmx typunif.cmi 
+lambda_util.cmo: basic.cmi cache.cmi data.cmi data_base.cmi local.cmi \
+    types.cmi typunif.cmi undo.cmi lambda_util.cmi 
+lambda_util.cmx: basic.cmx cache.cmx data.cmx data_base.cmx local.cmx \
+    types.cmx typunif.cmx undo.cmx lambda_util.cmi 
+print.cmo: basic.cmi data.cmi data_base.cmi flags.cmi lambda_util.cmi \
+    lexer.cmi local.cmi types.cmi typunif.cmi print.cmi 
+print.cmx: basic.cmx data.cmx data_base.cmx flags.cmx lambda_util.cmx \
+    lexer.cmx local.cmx types.cmx typunif.cmx print.cmi 
+typing.cmo: basic.cmi data.cmi data_base.cmi lambda_util.cmi local.cmi \
+    print.cmi types.cmi typunif.cmi undo.cmi typing.cmi 
+typing.cmx: basic.cmx data.cmx data_base.cmx lambda_util.cmx local.cmx \
+    print.cmx types.cmx typunif.cmx undo.cmx typing.cmi 
+parser.cmo: basic.cmi data.cmi flags.cmi lambda_util.cmi lexer.cmi local.cmi \
+    print.cmi types.cmi typing.cmi parser.cmi 
+parser.cmx: basic.cmx data.cmx flags.cmx lambda_util.cmx lexer.cmx local.cmx \
+    print.cmx types.cmx typing.cmx parser.cmi 
+safe_add.cmo: basic.cmi data_base.cmi lambda_util.cmi local.cmi print.cmi \
+    types.cmi typing.cmi typunif.cmi safe_add.cmi 
+safe_add.cmx: basic.cmx data_base.cmx lambda_util.cmx local.cmx print.cmx \
+    types.cmx typing.cmx typunif.cmx safe_add.cmi 
+hilbert.cmo: basic.cmi data_base.cmi types.cmi hilbert.cmi 
+hilbert.cmx: basic.cmx data_base.cmx types.cmx hilbert.cmi 
+data_info.cmo: basic.cmi data_base.cmi lambda_util.cmi print.cmi types.cmi \
+    typunif.cmi data_info.cmi 
+data_info.cmx: basic.cmx data_base.cmx lambda_util.cmx print.cmx types.cmx \
+    typunif.cmx data_info.cmi 
+af2_basic.cmo: basic.cmi data.cmi data_base.cmi files.cmi lambda_util.cmi \
+    local.cmi parser.cmi print.cmi safe_add.cmi types.cmi typing.cmi \
+    typunif.cmi af2_basic.cmi 
+af2_basic.cmx: basic.cmx data.cmx data_base.cmx files.cmx lambda_util.cmx \
+    local.cmx parser.cmx print.cmx safe_add.cmx types.cmx typing.cmx \
+    typunif.cmx af2_basic.cmi 
+pattern.cmo: af2_basic.cmi basic.cmi data.cmi data_base.cmi flags.cmi \
+    lambda_util.cmi local.cmi myhashtbl.cmi print.cmi types.cmi typing.cmi \
+    typunif.cmi undo.cmi pattern.cmi 
+pattern.cmx: af2_basic.cmx basic.cmx data.cmx data_base.cmx flags.cmx \
+    lambda_util.cmx local.cmx myhashtbl.cmx print.cmx types.cmx typing.cmx \
+    typunif.cmx undo.cmx pattern.cmi 
+module.cmo: af2_basic.cmi basic.cmi data_base.cmi data_info.cmi files.cmi \
+    flags.cmi lambda_util.cmi local.cmi print.cmi safe_add.cmi types.cmi \
+    typing.cmi typunif.cmi module.cmi 
+module.cmx: af2_basic.cmx basic.cmx data_base.cmx data_info.cmx files.cmx \
+    flags.cmx lambda_util.cmx local.cmx print.cmx safe_add.cmx types.cmx \
+    typing.cmx typunif.cmx module.cmi 
+bindlib.cmo: bindlib.cmi 
+bindlib.cmx: bindlib.cmi 
+lambda.cmo: bindlib.cmi lambda.cmi 
+lambda.cmx: bindlib.cmx lambda.cmi 
+parse_lambda.cmo: af2_basic.cmi bindlib.cmi lambda.cmi lambda_util.cmi \
+    lexer.cmi types.cmi parse_lambda.cmi 
+parse_lambda.cmx: af2_basic.cmx bindlib.cmx lambda.cmx lambda_util.cmx \
+    lexer.cmx types.cmx parse_lambda.cmi 
+type_check.cmo: af2_basic.cmi basic.cmi flags.cmi lambda_util.cmi local.cmi \
+    print.cmi types.cmi typing.cmi typunif.cmi type_check.cmi 
+type_check.cmx: af2_basic.cmx basic.cmx flags.cmx lambda_util.cmx local.cmx \
+    print.cmx types.cmx typing.cmx typunif.cmx type_check.cmi 
+compile.cmo: af2_basic.cmi basic.cmi bindlib.cmi lambda.cmi lambda_util.cmi \
+    parse_lambda.cmi parser.cmi print.cmi type_check.cmi types.cmi typing.cmi \
+    compile.cmi 
+compile.cmx: af2_basic.cmx basic.cmx bindlib.cmx lambda.cmx lambda_util.cmx \
+    parse_lambda.cmx parser.cmx print.cmx type_check.cmx types.cmx typing.cmx \
+    compile.cmi 
+interact.cmo: af2_basic.cmi basic.cmi data.cmi data_base.cmi flags.cmi \
+    lambda_util.cmi local.cmi myhashtbl.cmi parser.cmi pattern.cmi print.cmi \
+    safe_add.cmi type_check.cmi types.cmi typing.cmi typunif.cmi undo.cmi \
+    interact.cmi 
+interact.cmx: af2_basic.cmx basic.cmx data.cmx data_base.cmx flags.cmx \
+    lambda_util.cmx local.cmx myhashtbl.cmx parser.cmx pattern.cmx print.cmx \
+    safe_add.cmx type_check.cmx types.cmx typing.cmx typunif.cmx undo.cmx \
+    interact.cmi 
+rewrite.cmo: af2_basic.cmi basic.cmi data_base.cmi flags.cmi interact.cmi \
+    lambda_util.cmi local.cmi pattern.cmi print.cmi safe_add.cmi types.cmi \
+    typing.cmi typunif.cmi undo.cmi rewrite.cmi 
+rewrite.cmx: af2_basic.cmx basic.cmx data_base.cmx flags.cmx interact.cmx \
+    lambda_util.cmx local.cmx pattern.cmx print.cmx safe_add.cmx types.cmx \
+    typing.cmx typunif.cmx undo.cmx rewrite.cmi 
+inductive.cmo: af2_basic.cmi basic.cmi data_base.cmi flags.cmi interact.cmi \
+    lambda_util.cmi lexer.cmi local.cmi parser.cmi pattern.cmi print.cmi \
+    safe_add.cmi type_check.cmi types.cmi typing.cmi typunif.cmi undo.cmi \
+    inductive.cmi 
+inductive.cmx: af2_basic.cmx basic.cmx data_base.cmx flags.cmx interact.cmx \
+    lambda_util.cmx lexer.cmx local.cmx parser.cmx pattern.cmx print.cmx \
+    safe_add.cmx type_check.cmx types.cmx typing.cmx typunif.cmx undo.cmx \
+    inductive.cmi 
+tex.cmo: af2_basic.cmi basic.cmi flags.cmi interact.cmi lexer.cmi parser.cmi \
+    print.cmi types.cmi tex.cmi 
+tex.cmx: af2_basic.cmx basic.cmx flags.cmx interact.cmx lexer.cmx parser.cmx \
+    print.cmx types.cmx tex.cmi 
+new_cmd.cmo: af2_basic.cmi interact.cmi lambda_util.cmi lexer.cmi local.cmi \
+    parser.cmi print.cmi types.cmi new_cmd.cmi 
+new_cmd.cmx: af2_basic.cmx interact.cmx lambda_util.cmx lexer.cmx local.cmx \
+    parser.cmx print.cmx types.cmx new_cmd.cmi 
+parse_cmd.cmo: af2_basic.cmi basic.cmi compile.cmi data_info.cmi files.cmi \
+    flags.cmi inductive.cmi interact.cmi lambda.cmi lambda_util.cmi lexer.cmi \
+    local.cmi module.cmi new_cmd.cmi parse_lambda.cmi parser.cmi pattern.cmi \
+    print.cmi rewrite.cmi safe_add.cmi tex.cmi type_check.cmi types.cmi \
+    typing.cmi parse_cmd.cmi 
+parse_cmd.cmx: af2_basic.cmx basic.cmx compile.cmx data_info.cmx files.cmx \
+    flags.cmx inductive.cmx interact.cmx lambda.cmx lambda_util.cmx lexer.cmx \
+    local.cmx module.cmx new_cmd.cmx parse_lambda.cmx parser.cmx pattern.cmx \
+    print.cmx rewrite.cmx safe_add.cmx tex.cmx type_check.cmx types.cmx \
+    typing.cmx parse_cmd.cmi 
+main.cmo: af2_basic.cmi basic.cmi files.cmi flags.cmi inductive.cmi \
+    interact.cmi lexer.cmi module.cmi parse_cmd.cmi print.cmi restart.cmi \
+    tex.cmi types.cmi version.cmi main.cmi 
+main.cmx: af2_basic.cmx basic.cmx files.cmx flags.cmx inductive.cmx \
+    interact.cmx lexer.cmx module.cmx parse_cmd.cmx print.cmx restart.cmx \
+    tex.cmx types.cmx version.cmx main.cmi 
+cache.cmi: myhashtbl.cmi 
+types.cmi: basic.cmi data.cmi data_base.cmi 
+local.cmi: basic.cmi data_base.cmi types.cmi typunif.cmi 
+typunif.cmi: types.cmi 
+lambda_util.cmi: basic.cmi data_base.cmi types.cmi 
+print.cmi: data_base.cmi types.cmi 
+typing.cmi: data_base.cmi types.cmi 
+parser.cmi: lexer.cmi types.cmi 
+safe_add.cmi: data_base.cmi types.cmi 
+hilbert.cmi: basic.cmi data_base.cmi types.cmi 
+data_info.cmi: data_base.cmi types.cmi 
+af2_basic.cmi: types.cmi 
+pattern.cmi: basic.cmi data_base.cmi local.cmi types.cmi 
+module.cmi: types.cmi 
+lambda.cmi: bindlib.cmi 
+parse_lambda.cmi: lambda.cmi lexer.cmi 
+type_check.cmi: types.cmi 
+compile.cmi: lambda.cmi types.cmi 
+interact.cmi: local.cmi pattern.cmi types.cmi 
+rewrite.cmi: data_base.cmi interact.cmi local.cmi pattern.cmi types.cmi 
+inductive.cmi: basic.cmi data_base.cmi lexer.cmi types.cmi 
+tex.cmi: lexer.cmi types.cmi 
+new_cmd.cmi: interact.cmi lexer.cmi types.cmi 
+parse_cmd.cmi: flags.cmi lexer.cmi 

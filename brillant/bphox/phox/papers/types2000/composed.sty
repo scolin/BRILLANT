@@ -1,0 +1,185 @@
+% Copmposed charactere in math mode (like -> = \rightarrow)
+% Dont use it for &, # and all other characteres with catcode <> 12
+
+\let\pcal=\cal
+\def\cal{\protect\pcal}
+
+\catcode`\@=11
+\let\@opengroupchar={
+\let\@closegroupchar=}
+\def\@setNormalChars{\catcode32=12\catcode9=10\catcode10=10\catcode13=10
+\catcode`\&=12\relax}
+
+\def\def@mathx@prefix#1#2{%
+  \expandafter\def\csname @mathx@@default\string#1\endcsname{#2}%
+  \def#1{%
+    \edef\@mathx@fun{\string#1}%
+    \global\def\@mathx@default{#2}%
+    \begingroup%
+    \@setNormalChars\global\futurelet\@mathx@char\@mathx}}
+
+\def\def@mathx@two#1#2#3{%
+  \expandafter\def\csname @mathx@\string#1\string#2\endcsname{\relax%
+    \edef\@mathx@fun{\string#1\string#2}\relax%
+    \global\def\@mathx@default{#3}\relax%
+    \begingroup%
+    \@setNormalChars\global\futurelet\@mathx@char\@mathx}}
+
+\def\def@mathx@three#1#2#3#4{%
+  \expandafter\def\csname @mathx@\string#1\string#2\string#3\endcsname{\relax%
+    \edef\@mathx@fun{\string#1\string#2\string#3}\relax%
+    \global\def\@mathx@default{#4}\relax%
+    \begingroup%
+    \@setNormalChars\global\futurelet\@mathx@char\@mathx}}
+
+\def\def@mathx@four#1#2#3#4{%
+  \expandafter\def\csname @mathx@\string#1\string#2\string#3\string#4\endcsname
+}
+
+\def\@mathx{\endgroup%
+  \ifcat\noexpand\@mathx@char\@opengroupchar%
+    \def\@mathx@Action{\endgroup\@mathx@default}\else%
+  \ifcat\noexpand\@mathx@char\@closegroupchar%
+    \def\@mathx@Action{\endgroup\@mathx@default}\else%
+  \let\@mathx@Action=\@mathx@\fi\fi%
+  \begingroup\@setNormalChars\@mathx@Action}%
+\def\@mathx@#1{\endgroup%
+  \expandafter%
+  \ifx\csname @mathx@\expandafter\string\@mathx@fun\string#1\endcsname\relax%
+    \def\@mathx@Action{\endgroup\@mathx@default}%
+  \else\let\@mathx@Action=\@mathx@Call\fi%
+  \begingroup\@setNormalChars\@mathx@Action#1}%
+\def\@mathx@Call#1{\endgroup%
+    \def\@mathx@@Call{\endgroup%
+      \csname @mathx@\expandafter\string\@mathx@fun\string#1\endcsname}%
+    \begingroup\@setNormalChars\@mathx@@Call}
+
+\def\olddash{\mathchar"207B\relax}
+\def\oldldash{\mathchar"207C\relax}
+\def\oldmoins{\mathchar"2200\relax}
+\catcode`\-13 
+\def@mathx@prefix -{\oldmoins}
+\catcode`\-12
+\mathcode`\-"8000
+\def@mathx@two ->{\rightarrow}
+\def@mathx@two -|{\neg}
+\def@mathx@two --{\olddash}
+\def@mathx@three -->{\longrightarrow}
+\def@mathx@three ---{\oldldash}
+
+\def\oldmid{\mathchar"026A\relax}
+\catcode`\|13 
+\def@mathx@prefix |{\vert}
+\catcode`\|12
+\mathcode`\|"8000
+\def@mathx@two |-{\vdash}
+\def@mathx@two |={\mathrel{\models}}
+\def@mathx@two |/{\exists}
+\def@mathx@two |&{\wedge}  %don't use in array !
+\def@mathx@two ||{\vee}
+\def@mathx@three ||-{\Vdash} %ams symbol
+\def@mathx@three |->{\mapsto}
+
+%\nofrenchguillemets
+\def\oldinf{\mathchar"313C\relax}
+\catcode`\<13
+\def@mathx@prefix <{\oldinf}
+%\catcode`\<12
+\mathcode`\<"8000
+\def@mathx@two <<{\ifmmode\subset\else\@@@OG\fi}
+\def@mathx@two <-{\leftarrow}
+\def@mathx@two <={\Leftarrow}
+\def@mathx@three <--{\longleftarrow}
+\def@mathx@three <=={\Longleftarrow}
+\def@mathx@three <->{\leftrightarrow}
+\def@mathx@three <=>{\Leftrightarrow}
+\def@mathx@three <<<{\ll}
+\def@mathx@four <-->{\longleftrightarrow}
+\def@mathx@four <==>{\Longleftrightarrow}
+\def@mathx@four <<<<{\lll}
+
+\def\oldeq{\mathchar"303D\relax}
+\def\longeq{{\Relbar\joinrel\Relbar}}
+\catcode`\=13 
+\def@mathx@prefix ={\oldeq}
+\catcode`\=12
+\mathcode`\="8000
+\def@mathx@two =>{\Rightarrow}
+\def@mathx@two =={\longeq}
+\def@mathx@three ==>{\Longrightarrow}
+
+\def\oldslash{\mathchar"013D\relax}
+\catcode`\/13 
+\def@mathx@prefix /{\oldslash}
+\catcode`\/12
+\mathcode`\/"8000
+\def@mathx@two /|{\forall}
+
+\def\oldexcl{\mathchar"5021\relax}
+\catcode`\§13 
+\def@mathx@prefix §{\oldexcl}
+\catcode`\§12
+\mathcode`\§"8000
+\def@mathx@two §a{\alpha}
+\def@mathx@two §A{\hbox{\rm A}}
+\def@mathx@two §b{\beta}
+\def@mathx@two §B{\hbox{\rm B}}
+\def@mathx@two §c{\chi}
+\def@mathx@two §C{\hbox{\rm X}}
+\def@mathx@two §d{\delta}
+\def@mathx@two §D{\Delta}
+\def@mathx@two §e{\epsilon}
+\def@mathx@two §E{\hbox{\rm E}}
+\def@mathx@two §f{\theta}
+\def@mathx@two §F{\Theta}
+\def@mathx@two §g{\gamma}
+\def@mathx@two §G{\Gamma}
+\def@mathx@two §h{\eta}
+\def@mathx@two §H{\hbox{\rm H}}
+\def@mathx@two §i{\iota}
+\def@mathx@two §I{\hbox{\rm I}}
+\def@mathx@two §k{\kappa}
+\def@mathx@two §K{\hbox{\rm K}}
+\def@mathx@two §l{\lambda}
+\def@mathx@two §L{\Lambda}
+\def@mathx@two §m{\mu}
+\def@mathx@two §M{\hbox{\rm m}}
+\def@mathx@two §n{\nu}
+\def@mathx@two §N{\hbox{\rm N}}
+\def@mathx@two §o{\hbox{\rm o}}
+\def@mathx@two §O{\hbox{\rm O}}
+\def@mathx@two §p{\pi}
+\def@mathx@two §P{\Pi}
+\def@mathx@two §r{\rho}
+\def@mathx@two §R{\hbox{\rm R}}
+\def@mathx@two §s{\sigma}
+\def@mathx@two §S{\Sigma}
+\def@mathx@two §t{\tau}
+\def@mathx@two §T{\hbox{\rm t}}
+\def@mathx@two §u{\upsilon}
+\def@mathx@two §U{\Upsilon}
+\def@mathx@two §v{\phi}
+\def@mathx@two §V{\Phi}
+\def@mathx@two §w{\omega}
+\def@mathx@two §W{\Omega}
+\def@mathx@two §x{\xi}
+\def@mathx@two §X{\Xi}
+\def@mathx@two §y{\psi}
+\def@mathx@two §Y{\Psi}
+\def@mathx@two §z{\zeta}
+\def@mathx@two §Z{\hbox{\rm Z}}
+\def@mathx@two §={\neq}
+
+%few thing to be redefine ...
+\def\relbar{\mathrel{\smash\oldmoins}}
+\def\Relbar{\mathrel{\oldeq}}
+\def\models{{\mathrel\oldmid\joinrel\oldeq}}
+\def\rightarrowfill{$\m@th\mathord\oldmoins\mkern-6mu%
+  \cleaders\hbox{$\mkern-2mu\mathord\oldmoins\mkern-2mu$}\hfill
+  \mkern-6mu\mathord\rightarrow$}
+\def\leftarrowfill{$\m@th\mathord\leftarrow\mkern-6mu%
+  \cleaders\hbox{$\mkern-2mu\mathord\oldmoins\mkern-2mu$}\hfill
+  \mkern-6mu\mathord\oldmoins$}
+\def\doteq{{\buildrel\textstyle.\over\oldeq}}
+
+\catcode`\@=12

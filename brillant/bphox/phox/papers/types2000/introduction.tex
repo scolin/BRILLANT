@@ -1,0 +1,73 @@
+\section{introduction}
+
+PhoX logic (it used to be called AF2) uses very few tactics like
+\verb#intro#, \verb#elim# and \verb#left#, but they are
+extensible. This simplifies proof development in various ways:
+\begin{enumerate}
+\parskip 0pt
+\itemsep 0pt
+\item Few tactics: specialised tactics are in general not
+necessary. This is important when learning the system.
+\item A lot of lemmas can be integrated in these tactics and the user
+may forget their names. 
+\item When one extend the tactics with theorem concerning some
+predicates, we can hide
+completely the way the predicates have been defined. This simplifies a
+lot proof development: one can just develop a theory {\em like in the
+books} regardless of technical consideration. It is just a matter of
+proving the right lemmas to extend the tactics. Compared with inductive
+data-types, the main difference is that we can have overlapping
+and/or redundant rules. One can even use incomplete rules in some
+cases!
+\item The main automatic tactic of PhoX (called \verb#trivial# or
+\verb#auto#) is implemented using \verb#intro#, \verb#elim# and
+\verb#left#. Therefore extending these tactics allows to program the
+automated reasoning (it is similar to programming in PROLOG). Using
+some hints (like saying if a rule is invertible) one can get reasonable performance for
+the automatic tactic. Compared to specialised tactic, it is less
+powerful but it is easy to implement, easy to understand for the user
+and it is flexible.
+\end{enumerate}
+
+\paragraph*{Definition of the tactics.}
+The base system uses Higher Order Logic with only $\forall$ and
+$\rightarrow$ connective. Theories extend the base system with new
+primitives and possibly new axioms. To define new theories it is
+possible to import existing one.
+
+%We introduce {\em structural equivalence} as
+%the smallest contextual equivalence relation $\equiv$ such that 
+% $\forall X_1 \forall X_2 \, B \equiv \forall X_2 \forall X_1 \,
+%B$ and $\forall X (A \rightarrow B) \equiv (A \rightarrow \forall
+%X\, B)$ is $X$ does not occur free in $A$.
+
+An introduction rule for a predicate $P$ 
+is a theorem which is 
+%structurally equivalent to a formula 
+of the shape
+$\forall X_1,\dots,\forall X_n (A_1 \rightarrow \dots A_p \rightarrow
+P(\tau_1,\dots,\tau_n))$. An elimination rule for a predicate $P$ 
+ is a theorem which is 
+%structurally equivalent to a formula 
+of the shape
+$\forall X_1,\dots,\forall X_n (A_1 \rightarrow \dots A_p \rightarrow
+P(\tau_1,\dots,\tau_n) \rightarrow C)$. Moreover, we say that an elimination
+rule is a left rule if $C$ is one of the $X_i$.
+
+Using this definition we can easily define the basic tactics: for
+instance \verb#intro# is obtain by applying $\forall$ of $\rightarrow$
+introduction rule or trying to use a theorem $T$ which is an
+introduction rule
+for $P$, which formally means applying the \verb#elim# tactic on the
+current goal with $T$.
+
+We will give complete and formal definition of these tactics and show
+on examples how some theorems can be considered as rules.
+
+\paragraph*{An automatic tactic.}
+The \verb#trivial# tactics is obtain by applying freely the \verb#intro#
+tactic or the \verb#elim# tactic on hypothesis. We will present
+its definition and a few optimisations (mainly using the notion of
+invertible rules) and show how it performs on examples. We will
+explain for instance how to choose the good rules for the ordering
+relations on naturals numbers.

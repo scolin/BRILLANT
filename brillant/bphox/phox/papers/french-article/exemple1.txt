@@ -1,0 +1,141 @@
+
+*************************************************
+*                                               *
+*  This is PhoX Logic, version 0.7.010220 février 2001 *
+*               By C. Raffalli.                 *
+*                                               *
+*************************************************
+
+Here is the path list:
+/usr/local/lib/phox
+
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+>PhoX> >PhoX> Sort reel defined
+>PhoX> >PhoX> >PhoX> $<= : reel -> reel -> prop
+>PhoX> $< : reel -> reel -> prop
+>PhoX> $> = \x,y (y < x) : reel -> reel -> prop
+>PhoX> $>= = \x,y (y <= x) : reel -> reel -> prop
+>PhoX> >PhoX> d : reel -> reel -> reel
+>PhoX> >PhoX> R0 : reel
+>PhoX> >PhoX> >PhoX> >PhoX> continue1 = \f,x /\e > R0  \/a > R0  /\y (d x y < a -> d (f x) (f y) < e)
+ : (reel -> reel) -> reel -> prop
+>PhoX> >PhoX> continue2 = \f,x /\e > R0  \/a > R0  /\y (d x y <= a -> d (f x) (f y) <= e)
+ : (reel -> reel) -> reel -> prop
+>PhoX> >PhoX> lemme1 = /\x,y (x < y -> x <= y) : theorem
+>PhoX> lemme2 = /\x > R0  \/y > R0  /\z <= y  z < x : theorem
+>PhoX> >PhoX> Here is the goal:
+goal 1/1
+   |- /\f /\x:(continue1 f)  continue2 f x
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+H := continue1 f x
+   |- continue2 f x
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+H := continue1 f x
+H0 := e > R0
+   |- \/a > R0  /\y (d x y <= a -> d (f x) (f y) <= e)
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+H := continue1 f x
+H0 := e > R0
+G := \/a > R0  /\y (d x y < a -> d (f x) (f y) < e)
+   |- \/a > R0  /\y (d x y <= a -> d (f x) (f y) <= e)
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+G := \/a > R0  /\y (d x y < a -> d (f x) (f y) < e)
+   |- \/a > R0  /\y (d x y <= a -> d (f x) (f y) <= e)
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+H := a > R0
+H0 := /\y (d x y < a -> d (f x) (f y) < e)
+   |- \/a0 > R0  /\y (d x y <= a0 -> d (f x) (f y) <= e)
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+H := a > R0
+H0 := /\y (d x y < a -> d (f x) (f y) < e)
+G := \/y > R0  /\z <= y  z < a
+   |- \/a0 > R0  /\y (d x y <= a0 -> d (f x) (f y) <= e)
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+H := a > R0
+H0 := /\y0 (d x y0 < a -> d (f x) (f y0) < e)
+H1 := y > R0
+H2 := /\z <= y  z < a
+   |- \/a0 > R0  /\y0 (d x y0 <= a0 -> d (f x) (f y0) <= e)
+
+%PhoX% 1 goal created.
+
+New goal is:
+goal 1/1
+H := a > R0
+H0 := /\y (d x y < a -> d (f x) (f y) < e)
+H1 := a' > R0
+H2 := /\z <= a'  z < a
+   |- \/a0 > R0  /\y (d x y <= a0 -> d (f x) (f y) <= e)
+
+%PhoX% 2 goals created.
+
+New goals are:
+goal 2/2
+H := a > R0
+H0 := /\y0 (d x y0 < a -> d (f x) (f y0) < e)
+H1 := a' > R0
+H2 := /\z <= a'  z < a
+H3 := d x y <= ?1
+   |- d (f x) (f y) <= e
+
+goal 1/2
+H := a > R0
+H0 := /\y (d x y < a -> d (f x) (f y) < e)
+H1 := a' > R0
+H2 := /\z <= a'  z < a
+   |- ?1 > R0
+
+%PhoX% 0 goal created.
+
+Old goal is:
+goal 1/1
+H := a > R0
+H0 := /\y0 (d x y0 < a -> d (f x) (f y0) < e)
+H1 := a' > R0
+H2 := /\z <= a'  z < a
+H3 := d x y <= a'
+   |- d (f x) (f y) <= e
+
+%PhoX% Trying depth 0 ... Failed
+Trying depth 4 ... Failed
+Trying depth 8 ... succeed
+0 goal created.
+
+%PhoX% Building proof .... 
+Typing proof .... 
+Verifying proof .... 
+Saving proof ....
+th = /\f /\x:(continue1 f)  continue2 f x : theorem
+
+>PhoX> 
+bye

@@ -1,0 +1,73 @@
+ackerman.phi: ../src/phoxopt ../lib/list.phi ../lib/list_nat.phi ../lib/bool.phi \
+    ../lib/prop.phi ../lib/nat.phi 
+cnp.phi: ../src/phoxopt ../lib/prop.phi ../lib/nat.phi 
+com_field.phi: ../src/phoxopt field.phi ../lib/prop.phi com_ring.phi 
+com_group.phi: ../src/phoxopt ../lib/prop.phi com_monoid.phi group.phi 
+com_monoid.phi: ../src/phoxopt ../lib/prop.phi monoid.phi 
+complete.math.dvi: complete.math.tex
+complete.math.tex: complete.phi
+complete.phi: ../src/phoxopt ../lib/prop.phi 
+com_ring.phi: ../src/phoxopt ring.phi ../lib/prop.phi com_monoid.phi 
+euclide.math.dvi: euclide.math.tex
+euclide.math.tex: euclide.phi
+euclide.phi: ../src/phoxopt ../lib/prop.phi ../lib/nat.phi 
+fibonacci.phi: ../src/phoxopt ../lib/prop.phi ../lib/nat.phi 
+field.phi: ../src/phoxopt ring.phi ../lib/prop.phi group.phi 
+group.math.dvi: group.math.tex
+group.math.tex: group.phi
+group.doc.dvi: group.doc.tex
+group.doc.tex: group.phi
+group.phi: ../src/phoxopt ../lib/prop.phi monoid.phi 
+higman.phi: ../src/phoxopt ../lib/list.phi ../lib/list_nat.phi ../lib/prop.phi \
+    ../lib/bin_rel.phi ../lib/nat.phi ramsey.phi 
+icomplete.phi: ../src/phoxopt ../lib/prop.phi 
+list_bool.math.dvi: list_bool.math.tex
+list_bool.math.tex: list_bool.phi
+list_bool.doc.dvi: list_bool.doc.tex
+list_bool.doc.tex: list_bool.phi
+list_bool.phi: ../src/phoxopt ../lib/list.phi ../lib/bool.phi ../lib/prop.phi 
+minimal_logic.math.dvi: minimal_logic.math.tex
+minimal_logic.math.tex: minimal_logic.phi
+minimal_logic.phi: ../src/phoxopt ../lib/list.phi ../lib/prop.phi ../lib/nat.phi 
+mi.zf.math.dvi: mi.zf.math.tex
+mi.zf.math.tex: mi.zf.phi
+mi.zf.phi: ../src/phoxopt ../lib/prop.phi 
+monoid.math.dvi: monoid.math.tex
+monoid.math.tex: monoid.phi
+monoid.doc.dvi: monoid.doc.tex
+monoid.doc.tex: monoid.phi
+monoid.phi: ../src/phoxopt semigroup.phi ../lib/prop.phi 
+mono_ring.phi: ../src/phoxopt ../lib/prop.phi com_monoid.phi nat_monoid.phi monoid.phi 
+nat_euclide.phi: ../src/phoxopt ../lib/prop.phi ../lib/nat.phi 
+nat_monoid.phi: ../src/phoxopt ../lib/prop.phi ../lib/nat.phi monoid.phi 
+pgcd_new.math.dvi: pgcd_new.math.tex
+pgcd_new.math.tex: pgcd_new.phi
+pgcd_new.phi: ../src/phoxopt ../lib/bool.phi ../lib/prop.phi ../lib/nat.phi 
+pgcd.math.dvi: pgcd.math.tex
+pgcd.math.tex: pgcd.phi
+pgcd.phi: ../src/phoxopt ../lib/bool.phi ../lib/prop.phi ../lib/nat.phi 
+ramsey.phi: ../src/phoxopt ../lib/bool.phi ../lib/prop.phi ../lib/ac.phi ../lib/nat.phi 
+ring.phi: ../src/phoxopt com_group.phi ../lib/prop.phi mono_ring.phi 
+semigroup.math.dvi: semigroup.math.tex
+semigroup.math.tex: semigroup.phi
+semigroup.doc.dvi: semigroup.doc.tex
+semigroup.doc.tex: semigroup.phi
+semigroup.phi: ../src/phoxopt ../lib/prop.phi 
+sqrt2.math.dvi: sqrt2.math.tex
+sqrt2.math.tex: sqrt2.phi
+sqrt2.phi: ../src/phoxopt ../lib/prop.phi ../lib/nat.phi 
+square-root-2.math.dvi: square-root-2.math.tex
+square-root-2.math.tex: square-root-2.phi
+square-root-2.phi: ../src/phoxopt ../lib/prop.phi ../lib/nat.phi 
+zf-2zf.phi: ../src/phoxopt ../lib/prop.phi 
+all: ackerman.phi cnp.phi com_field.phi com_group.phi com_monoid.phi \
+    complete.phi com_ring.phi euclide.phi fibonacci.phi field.phi group.phi \
+    higman.phi icomplete.phi list_bool.phi minimal_logic.phi mi.zf.phi \
+    monoid.phi mono_ring.phi nat_euclide.phi nat_monoid.phi pgcd_new.phi \
+    pgcd.phi ramsey.phi ring.phi semigroup.phi sqrt2.phi square-root-2.phi \
+    zf-2zf.phi 
+alldvi: complete.math.dvi euclide.math.dvi group.math.dvi group.doc.dvi \
+    list_bool.math.dvi list_bool.doc.dvi minimal_logic.math.dvi \
+    mi.zf.math.dvi monoid.math.dvi monoid.doc.dvi pgcd_new.math.dvi \
+    pgcd.math.dvi semigroup.math.dvi semigroup.doc.dvi sqrt2.math.dvi \
+    square-root-2.math.dvi 

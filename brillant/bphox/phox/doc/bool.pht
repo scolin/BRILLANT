@@ -1,0 +1,180 @@
+ 1998/09/08
+
+	title = "The boolean"
+	author = "Christophe Raffalli, Paul Roziere"
+	institute = "Paris VII, Paris XII university"
+
+
+1. Properties of basic operations and predicates on the booleans. 
+
+1.1.  Basic definitions. 
+  
+To define the booleans, we extend the language with two
+contant symbols [ TT ] and [ FF ].
+Then the booleans are defined by the following predicate [B x] :
+
+
++++++
+Definition   Booleans
+---------------------
+def  B x = /\X (X True -> X False -> X x).
+-----
+ 
+
+1.2.  The introduction rules for $B. 
+
++++++
+Fact   $True and $False are booleans
+------------------------------------
+fact  True.total.B
+	B True.
+fact  False.total.B
+	B False.
+-----
+ 
+new_intro  -i -c True True.total.B.
+new_intro  -i -c False False.total.B.
+fact  is_True.total.B
+	/\b (b -> B b).
+new_intro  is_True is_True.total.B.
+fact  is_False.total.B
+	/\b (~ b -> B b).
+new_intro  is_False is_False.total.B.
+
+1.3.  Elimination rules for $B. 
+fact  (* Case analysis on $B *) case.B
+	/\X /\b ((~b -> b = False -> X False) ->
+               (b -> b = True -> X True) -> B b -> X b ).
+new_elim  B case case.B.
+ 
+These theorems are added respectively as introduction and
+elimination rules for the predicate [ B ] with the given
+abbreviation (This implies for instance that #elim True.total.B# is
+equivalent to #intro True#). Moreover the last rule is invertible
+and the third rule is not necessary for completeness. 
+
+
+1.4.  Left rules for $B. 
+proposition  (* $True and $False are distinct *) True_not_False.B
+	True != False.
+fact  (* The previous proposition as left rule *) True_not_False_left.B
+	/\X (True = False -> X).
+new_elim  -i -n $= True_not_False True_not_False_left.B.
+fact  (* The previous proposition as left rule *) False_not_True_left.B
+	/\X (False = True -> X).
+new_elim  -i -n $= False_not_True False_not_True_left.B.
+fact  (* Left rule for True *) equal_True_left.B
+	/\X/\b ((b -> X) -> b = True -> X).
+new_elim  -i -n $= equal_True_left equal_True_left.B.
+fact  (* Left rule for True *) True_equal_left.B
+	/\X/\b ((b -> X) -> True = b -> X).
+new_elim  -i -n $= left_True True_equal_left.B.
+fact  (* Left rule for False *) equal_False_left.B
+	/\X/\b ((~b -> X) -> b = False -> X).
+new_elim  -i -n $= equal_False_left equal_False_left.B.
+fact  (* Left rule for False *) False_equal_left.B
+	/\X/\b ((~b -> X) -> False = b -> X).
+new_elim  -i -n $= left_False False_equal_left.B.
+fact  (* Left rule for $B *) elim.B
+	/\X/\b ((b -> b = True -> X) -> (~ b -> b = False -> X) -> B b -> X).
+new_elim  -n B elim elim.B.
+theorem  B_is_excluded_middle.B
+	/\x (B x <-> x or ~ x).
+
+1.5.  Boolean equality. 
+ 
+Using the previous axiom, we can prove (instuitionistically) the decidability
+of the equality on booleans.
+
+fact  eq_dec.B
+	equal.decidable B.
+new_intro  -i -t B eq_dec.B.
+
+2. Definition of functions on booleans. 
+
+2.1.  if ... then ... else ... 
+def  (* graph of a function defined by a test *)
+	ifP b x y z = (b & z = x) or (~ b & z = y).
+def  (* function defined by a test *)
+	Prefix[4.0] "if" b "then" x "else" y = Def \z (ifP b x y z).
+  
+Using the definite description operator, we can introduce a new function symbol
+[ if b then x else y ].
+
+
++++++
+Fact   Basic properties of $if
+------------------------------
+fact  True.if.B /\X/\c1/\c2 (X -> if X then c1 else c2 = c1).
+new_equation  True.if.B.
+fact  False.if.B /\X/\c1/\c2 (~X -> if X then c1 else c2 = c2).
+new_equation  False.if.B.
+-----
+ 
+ 
+An alternative would be to add [ if b then x else y ] as a constant
+and replace the previous theorems by axioms. We prefer to limit the
+number of axioms because this should help to detect a contradiction in
+our assumptions. Moreover, we are not replacing two axioms by a more
+powerful one, because the definite description principle is a
+conservative axiom.
+
+fact  (* Totality of $if *) total.if.B
+	/\X/\b:B/\c1,c2:X X(if b then c1 else c2).
+fact  (* Totality of $if a better version *) case.if.B
+	/\X/\b:B/\c1,c2 ((b -> X c1) -> (~ b -> X c2)
+                           -> X(if b then c1 else c2)).
+new_intro  -t if case.if.B.
+ 
+The [ case.if.B ] theorem can not be added as an introduction rule
+because it would be an introduction rule for any predicate !
+Nevertheless it is added as a "totality rule" (using the command 
+#new_intro -t#. This tells the #trivial# tactic to use it when the goal is
+of the form [ P(if b then c1 else c2) ] with [ P ] atomic. This is
+useful to prove that functions using $if are total.
+
+
+2.2.  Boolean functions. 
+
++++++
+Fact   We prove the totality of these functions
+-----------------------------------------------
+fact  and.total.B /\x,y:B B(x & y).
+fact  or.total.B /\x,y:B B(x or y).
+fact  neg.total.B /\x:B B ~x.
+new_intro  -i -t and and.total.B.
+new_intro  -i -t or or.total.B.
+new_intro  -i -t neg neg.total.B.
+-----
+ 
+
++++++
+Fact   The equation for $&
+--------------------------
+fact  and.lTrue.B /\x ((True & x) = x).
+fact  and.rTrue.B /\x:B ((x & True) = x).
+fact  and.lFalse.B /\x ((False & x) = False).
+fact  and.rFalse.B /\x:B ((x & False) = False).
+new_equation  and.lTrue.B and.rTrue.B and.lFalse.B and.rFalse.B.
+-----
+ 
+
++++++
+Fact   The equation for $or
+---------------------------
+fact  or.lFalse.B /\x ((False or x) = x).
+fact  or.rFalse.B /\x:B ((x or False) = x).
+fact  or.lTrue.B /\x ((True or x) = True).
+fact  or.rTrue.B /\x:B ((x or True) = True).
+new_equation  or.lTrue.B or.rTrue.B or.lFalse.B or.rFalse.B.
+-----
+ 
+
++++++
+Fact   The equation for $~
+--------------------------
+fact  neg.True.B (~True) = False.
+fact  neg.False.B (~False) = True.
+new_equation  neg.True.B neg.False.B.
+-----
+ 

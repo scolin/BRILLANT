@@ -1,0 +1,16 @@
+Source: phox
+Section: devel
+Priority: optional
+Maintainer: Jerome Rocheteau <jerome.rocheteau@inrets.fr>
+Build-Depends: libc6, libncurses5, locales, ocaml, make, debhelper
+Standards-Version: 3.6.0
+
+Package: phox
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: The PhoX Proof Assistant
+ PhoX is a proof assistant based on High Order logic and it is eXtensible.
+ One of the principle of this proof assistant is to be as user friendly
+ as possible and so to need a minimal learning time. The current version
+ is still expirimental but starts to be really usable. It is a good idea
+ to try it and make comments to improve the final version.
