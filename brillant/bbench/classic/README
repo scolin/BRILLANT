@@ -1,0 +1,22 @@
+$Id$
+
+Project naming scheme
+=====================
+
+
+basename					boiler
+
+original 
+(usptream) 
+release		_0				boiler_0
+
+B' patch	_1 (==')			boiler_1
+
+definition
+expansion 	_X (eXpansed)			boiler_X
+
+thus
+
+upstream release after expansion	=>	boiler_0X
+
+B' patched release after expansion	=>	boiler_1X
