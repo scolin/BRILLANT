@@ -97,7 +97,9 @@
 //         Add Module variable
 //         Correct Error traitement
 //
-
+// November  2004
+//      Version 1.4
+//         Add XML printer for PO
 
 /**
  * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
@@ -1178,6 +1180,10 @@ class ABTools {
 	 {
 	     // XML serialize the tree, 
 
+System.out.println("BEGIN -- XML serialized");
+System.out.println("BEGIN -- V1\n");
+
+
 	     Writer w = new OutputStreamWriter(System.out);
 
 	     // V1 on utilise ANTLR	     
@@ -1187,6 +1193,25 @@ class ABTools {
 
 	     w.write("\n");
 	     w.flush();
+
+// Novembre 2004
+
+System.out.println("\nBEGIN -- V2 \n");
+
+	     BXML b2xml = new BXML();
+	     b2xml.setDebug(debugging);
+	     b2xml.setErrors(errors);
+	     b2xml.setASTNodeType(MyNode.class.getName());
+
+	     b2xml.composant(ast);
+
+System.out.println("Sortie : "+b2xml.toString()+"\n");
+
+
+// Fin Novembre 2004
+System.out.println("END -- XML serialized");
+
+
 	 }
 	 catch (Exception e) 
 	 {
@@ -1350,30 +1375,39 @@ class ABTools {
 	    MyNode aa = gg.getPO();
 	    if (aa != null)
 	    {
-		System.out.println("Demande affichage");
+		System.out.println("Demande affichage  des POs :");
+		System.out.println(" sous forme de list :");
 		System.out.println(aa.toStringList());
+
+		System.out.println("GOP Reduction");
+		Substitution tt = new Substitution();
+		tt.setASTNodeType(MyNode.class.getName());
+	    
+		tt.traitement(aa);
+		AST bb = tt.getAST();
+		System.out.println(" After GOP Reduction: "+bb.toStringList());
+	
+		System.out.println("GSL Reduction");
+
+		GSL uu = new GSL();
+		uu.setASTNodeType(MyNode.class.getName());
+
+		uu.traitement(bb);
+		AST cc = uu.getAST();
+		System.out.println("After treatment :"+ cc.toStringList());
+	
+		System.out.println(" sous forme XML :");
+		POWalker pow = new POWalker();
+		pow.setASTNodeType(MyNode.class.getName());
+		pow.analyze_PO(cc);
+		System.out.println(pow.toString());
+
 		System.out.println("Fin affichage");
 	    }
 	    else
 		System.out.println("No PO");
 	
-	    System.out.println("GOP Reduction");
-	    Substitution tt = new Substitution();
-	    tt.setASTNodeType(MyNode.class.getName());
-	    
-	    tt.traitement(aa);
-	    AST bb = tt.getAST();
-	    System.out.println(" After GOP Reduction: "+bb.toStringList());
-	
-	    System.out.println("GSL Reduction");
 
-	    GSL uu = new GSL();
-	    uu.setASTNodeType(MyNode.class.getName());
-
-	    uu.traitement(bb);
-	    AST cc = uu.getAST();
-	    System.out.println(cc.toStringList());
-	
 	    System.out.println("GOP finished");
 	}
 	catch (Exception e) 
