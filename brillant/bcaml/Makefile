@@ -45,8 +45,7 @@ DIRS+=bunfold
 
 #DIRS+=bphox
 
-#SC: 
-DIRS+=bhll
+#SC: DIRS+=bhll
 
 #		# la conversion UML->B
 #MG#DIRS+=umlb 
