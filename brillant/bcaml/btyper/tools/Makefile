@@ -46,3 +46,6 @@ LIBS+= libBtypertyping
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
+
+include $(TOPPATH)/Makefile.odoc
+

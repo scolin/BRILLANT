@@ -3,7 +3,7 @@
 # Setting default values for variables, allowing work in a single directory
 TOPPATH=../..
 include $(TOPPATH)/make/Make.gen
-include $(TOPPATH)/Makefile.odoc
+
 
 
 SOURCES = 
@@ -50,7 +50,9 @@ LIBS+= libBtypertxt
 
 ############################################################################
 
-
-include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
 
+include $(TOPPATH)/make/make.dotty
+
+
+include $(TOPPATH)/Makefile.odoc

@@ -26,3 +26,5 @@ all: $(ARCH)-code-library
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
+include $(TOPPATH)/Makefile.odoc
+
