@@ -228,7 +228,7 @@ let create_operation name =
   in
     B.Oper (
       [B.def_ident "obj"],
-      B.def_ident("create_"^(lc name)),
+      B.def_ident((lc name)^"_create"),
       [],
       gen_precond,
       gen_substitution )
@@ -252,7 +252,7 @@ let destroy_operation name =
   in
     B.Oper (
       [],
-      B.def_ident("destroy_"^(lc name)),
+      B.def_ident((lc name)^"_destroy"),
       [B.def_ident "obj"],
       gen_precond,
       gen_substitution )
@@ -918,7 +918,7 @@ let create_association name type1 type2 =
   in
     B.Oper (
       [],
-      B.def_ident("create_" ^ name),
+      B.def_ident(name^"_create"),
       [B.def_ident "obj1"; B.def_ident "obj2"],
       gen_precond,
       gen_substitution )
@@ -951,7 +951,7 @@ let destroy_association name type1 type2 =
   in
     B.Oper (
       [],
-      B.def_ident("destroy_" ^ name),
+      B.def_ident(name^"_destroy"),
       [B.def_ident "obj1"; B.def_ident "obj2"],
       gen_precond,
       gen_substitution)
