@@ -24,13 +24,15 @@ save.
 </xsl:template>
 
 <xsl:template match="idList" mode="variables">
-  <xsl:text>/\</xsl:text>
-  <xsl:for-each select="child::id" mode="variables">
-    <xsl:value-of select="." />
-    <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
-    </xsl:if>
-  </xsl:for-each>
+ <xsl:if test="count(child::node())>0">
+   <xsl:text>/\</xsl:text>
+   <xsl:for-each select="child::id" mode="variables">
+     <xsl:value-of select="." />
+     <xsl:if test="position()!=last()">
+       <xsl:text>,</xsl:text>
+     </xsl:if>
+   </xsl:for-each>
+ </xsl:if>
 </xsl:template>
 
 <xsl:template match="id" mode="variables">
