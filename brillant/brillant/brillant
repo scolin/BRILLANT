@@ -1,0 +1,203 @@
+#!/usr/bin/make -f
+
+
+# $Id$
+# You may have to edit the following lines
+
+
+DATE = $(shell date -I)
+
+
+CP = cp
+ECHO = echo
+MAKE = make -s
+
+-include ./cvsdev.conf
+
+-include /etc/brillant.conf
+
+-include $(HOME)/.brillantrc
+
+
+#NAMES="BOILER"
+
+
+# Pour un projet
+# répertoires définis de manière relative
+ 
+XMLDIR = $(OUTBASE)/$(PROJECT)/xml
+TCDIR = $(OUTBASE)/$(PROJECT)/tc
+GOPDIR = $(OUTBASE)/$(PROJECT)/gop
+TEXDIR = $(OUTBASE)/$(PROJECT)/tex
+
+AMN2TEXCMD = $(XSLTNAME) $(XSLBTOTEX)
+
+##                            ----------------------------------
+## Ne pas modifier ci-dessous ----------------------------------
+##                            ----------------------------------
+
+
+LOG = "| grep syntax > $(DATE).err"
+
+status:
+	@echo "Projets		$(PRJS0)"
+	@echo "CLASS		$(CLASS)"
+#	@echo "NAMES		$(NAMES)"
+	@echo "PROJECT		$(PROJECT)"
+	@echo "BBENCHBASE	$(BBENCHBASE)"
+	@echo "OUTBASE		$(OUTBASE)"
+	@echo "BINDIR		$(BINDIR)"
+	@echo "XSLDIR		$(XSLDIR)"
+	@echo "BPARSER  	$(BPARSER)"
+	@echo "BPARSER  	$(BPARSER_OPTS)"
+	@echo "BTYPER 	 	$(BTYPER)"
+	@echo "BGOP  		$(BGOP)"
+	@echo "MCHs  		$(MCH)"
+	@echo "Actions 		bench parse type gop xmlcheck prove results"
+
+
+
+bench:
+	for p in $(PROJECT); do\
+	$(BRILLANT) -s NAME=$$p parse ;\
+	$(BRILLANT) -s NAME=$$p xmlcheck ;\
+	$(BRILLANT) -s NAME=$$p latex ;\
+	$(BRILLANT) -s NAME=$$p type ;\
+	$(BRILLANT) -s NAME=$$p gop ;\
+	$(BRILLANT) -s NAME=$$p prove ;\
+	done
+
+run: diffuse parse  xmlcheck  texte
+
+
+parse: 
+	@mkdir -p $(XMLDIR)
+	@cp $(AMNDTD) $(XMLDIR)
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.mch; do\
+	echo $$m;\
+	 $(BPARSER) $$m > $(XMLDIR)/$$m.xml  ;\
+	done
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.ref; do\
+	echo $$m;\
+	 $(BPARSER) $$m > $(XMLDIR)/$$m.xml  ;\
+	done	
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.imp; do\
+	echo $$m;\
+	 $(BPARSER) $$m > $(XMLDIR)/$$m.xml  ;\
+	done;	
+
+type: 
+	$(ECHO) "Typing des fichiers B originaux..."
+	@mkdir -p $(TCDIR) 
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.mch; do\
+	echo $$m;\
+	 $(BTYPER) $$m > $(TCDIR)/$$m.xml  ;\
+	done
+
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.ref; do\
+	echo $$m;\
+	 $(BTYPER) $$m > $(TCDIR)/$$m.xml  ;\
+	done	
+
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.imp; do\
+	echo $$m;\
+	 $(BTYPER) $$m > $(TCDIR)/$$m.xml  ;\
+	done;	
+
+gop: 
+	mkdir -p  $(GOPDIR)
+	rm -rf  $(GOPDIR)/*
+	-cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.mch; do\
+	echo $$m;\
+	$(BGOP) --dest $(GOPDIR)  $$m   ;\
+	done
+
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.ref; do\
+	echo $$m;\
+	 $(BGOP) --dest $(GOPDIR)  $$m   ;\
+	done	
+
+	-@cd $(BBENCHBASE)/$(PROJECT)/spec ;\
+	for m in *.imp; do\
+	echo $$m;\
+	 $(BGOP) --dest $(GOPDIR)  $$m   ;\
+	done;	
+
+
+xmlcheck:
+	-@cd $(XMLDIR) ;\
+	for m in *.mch.xml; do\
+	echo $$m;\
+	$(XMLCHECK)   $$m   ;\
+	done
+	-@cd $(XMLDIR) ;\
+	for m in *.ref.xml; do\
+	echo $$m;\
+	$(XMLCHECK)   $$m   ;\
+	done
+	-@cd $(XMLDIR) ;\
+	for m in *.imp.xml; do\
+	echo $$m;\
+	$(XMLCHECK)   $$m  ;\
+	done
+
+
+latex:
+	mkdir -p $(TEXDIR)
+	-@cd $(XMLDIR) ;\
+	for m in *.mch.xml; do\
+	echo $$m;\
+	$(AMN2TEXCMD)   $$m  > $(TEXDIR)/$$m.tex ;\
+	done
+	-@cd $(XMLDIR) ;\
+	for m in *.ref.xml; do\
+	echo $$m;\
+	$(AMN2TEXCMD)   $$m   > $(TEXDIR)/$$m.tex ;\
+	done
+	-@cd $(XMLDIR) ;\
+	for m in *.imp.xml; do\
+	echo $$m;\
+	$(AMN2TEXCMD)   $$m > $(TEXDIR)/$$m.tex  ;\
+	done
+
+# --------------------------------------
+# Mise en place des fichiers auxiliaires
+# --------------------------------------
+diffuse:
+	@for p in $(PRJS1); do\
+	$(ECHO) "--- Diffusion $$p ---";\
+	mkdir -p $(BCAMLDEST1)/$$p/xsl;\
+	mkdir -p $(BCAMLDEST1)/$$p/xml;\
+	mkdir -p $(BCAMLDEST1)/$$p/tex;\
+	$(CP)  $(XSLSTYLESHEETS) $(BCAMLDEST1)/$$p/xsl;\
+	$(CP)  $(AMNDTD) $(BCAMLDEST1)/$$p/xml;\
+	$(CP)  $(AMNSTY) $(BCAMLDEST1)/$$p/tex;\
+	$(CP)  $(PRJREAD) $(BCAMLDEST1)/$$p;\
+	$(CP)  $(XMLMAKE) $(BCAMLDEST1)/$$p;\
+	$(CP)  $(TEXMAKE) $(BCAMLDEST1)/$$p;\
+	chmod ug+rwx  $(BCAMLDEST1)/$$p/Makefile* ;\
+	$(CP)  $(TEXMAIN) $(BCAMLDEST1)/$$p/tex/$$p.tex;\
+	done;	
+
+
+# ------------------------------
+# Appliquation de B/PhoX 
+# ------------------------------
+
+prove: 
+	@bphox -s default 2> /dev/null 
+
+results:
+	@bphox -s show
+
+#MG Last line
+
+
