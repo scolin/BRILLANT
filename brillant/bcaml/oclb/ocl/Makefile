@@ -4,6 +4,7 @@
 
 TOPDIR=..
 OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
+OCDOCMAKEFILE=$(TOPDIR)/Make.gen
 
 SOURCES=
 SOURCES+=oclParser.mly
@@ -18,5 +19,7 @@ RESULT=libOCL
 all: $(ARCH)-code-library
 
 include $(OCAMLMAKEFILE)
+include $(OCDOCMAKEFILE)
 
 #include /usr/share/ocaml-tools/OCamlMakefile
+

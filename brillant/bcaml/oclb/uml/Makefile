@@ -4,11 +4,11 @@
 
 TOPDIR=..
 OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
+OCDOCMAKEFILE=$(TOPDIR)/Make.gen
 
 SOURCES=
 SOURCES+=uml.ml
 SOURCES+=pn_exemple.ml
-
 
 RESULT=libUML
 
@@ -19,7 +19,7 @@ all: $(ARCH)-code-library
 
 
 include $(OCAMLMAKEFILE)
+include $(OCDOCMAKEFILE)
 
 #include /usr/share/ocaml-tools/OCamlMakefile
-
 

@@ -4,7 +4,6 @@
 (** {5 Fichier OcamlLex (générateur d'analyseur lexical)
 @author 
 @version 
-@see 
 *)
 
 

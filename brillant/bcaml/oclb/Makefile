@@ -36,7 +36,6 @@ clean:				# Cleaning
 	$(MAKE) -C $$i TOPPATH=.. ARCH=native clean) ;\
 	done
 
-
 veryclean: clean		# Cleaning and purging
 	cd bin && rm -rf */*
 	-find . -name "*.output" | xargs rm -rf

@@ -3,6 +3,7 @@
 
 TOPDIR=..
 OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
+OCDOCMAKEFILE=$(TOPDIR)/Make.gen
 
 SOURCES=
 SOURCES+=b.ml
@@ -15,6 +16,8 @@ all: $(ARCH)-code-library
 
 
 include $(OCAMLMAKEFILE)
+include $(OCDOCMAKEFILE)
 
 # ocaml-tools debian package
 #include /usr/share/ocaml-tools/OCamlMakefile
+

@@ -7,7 +7,6 @@
 (** {5 Traduction de l'arbre OCL en un chaîne de caractères }
 @author 
 @version 
-@see 
 *)
 
 

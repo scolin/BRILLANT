@@ -5,7 +5,6 @@
 (** {5 Interface graphique en labltk }
 @author 
 @version 
-@see 
 *)
 
 

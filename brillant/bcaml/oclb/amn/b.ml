@@ -5,7 +5,6 @@
 (** {5 Syntaxe abstraite B }
 @author 
 @version 
-@see 
 *)
 
 

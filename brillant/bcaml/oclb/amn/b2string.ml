@@ -5,7 +5,6 @@
 (** {5 Décompilateur d'expressions B }
 @author 
 @version 
-@see 
 *)
 
 

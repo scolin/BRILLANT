@@ -7,7 +7,6 @@
 (** {5 Règles de transformation d'UML/OCL vers B }
 @author 
 @version 
-@see 
 *)
 
 
@@ -1112,7 +1111,7 @@ and reject (u,v) =
 (résultat de l'application d'une expression à tous les éléments de la collection source)
 @return définition d'un ensemble en compréhension décrit à l'aide d'une union généralisée :
 @return une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
-@return par: union(obj).(obj:T[source] & T[expression(obj)]:Type | {T[expression(obj)]})
+@return par: union(obj).(obj:T[source] & T[expression(obj)]:Type | \{T[expression(obj)]\}),
 @return T étant le morphisme de transformation d'une expression OCL en une expression B *)
 and collect1 (u,v) =
   match u with
@@ -1145,11 +1144,11 @@ and collect1 (u,v) =
 	end
     | _ -> failwith "collect()"
 
-(** ??? conversion de l'expression de requête Collect (-> différence avec collect1 ?) ???
+(** ??? conversion de l'expression de requête Collect (-> différence avec collect1 ?) ??? 
 (résultat de l'application d'une expression à tous les éléments de la collection source)
 @return définition d'un ensemble en compréhension décrit à l'aide d'une union généralisée :
 @return une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
-@return par: union(obj).(obj:T[source] & T[expression(obj)]:Type | {T[expression(obj)]})
+@return par: union(obj).(obj:T[source] & T[expression(obj)]:Type | \{T[expression(obj)]\}),
 @return T étant le morphisme de transformation d'une expression OCL en une expression B *)
 and collect2 (u,v) =
   match u with

@@ -5,7 +5,6 @@
 (** {5 Fichier d'exemples de modèles UML }
 @author 
 @version 
-@see 
 *)
 
 

@@ -5,7 +5,6 @@
 (** {5 Syntaxe abstraite OCL }
 @author 
 @version 
-@see 
 *)
 
 

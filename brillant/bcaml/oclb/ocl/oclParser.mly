@@ -5,7 +5,6 @@
 /** {5 Fichier OcamlYacc (générateur d'analyseur syntaxique) }
 @author 
 @version 
-@see 
 */
 
 
