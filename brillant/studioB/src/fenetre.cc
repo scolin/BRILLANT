@@ -22,8 +22,8 @@ Fenetre::Fenetre()
 	_currentProject("")
 {
   set_title("Atelier B ;    ( Pas de projet ouvert )");
-	m_iconFenetre = Gdk::Pixbuf::create_from_file("../icons/logob.bm");
-	m_iconFenetreAux = Gdk::Pixbuf::create_from_file("../icons/iconeb.bm");
+	m_iconFenetre = Gdk::Pixbuf::create_from_file("/usr/share/brillant/studioB/icons/logob.bm");
+	m_iconFenetreAux = Gdk::Pixbuf::create_from_file("/usr/share/brillant/studioB/icons/iconeb.bm");
 	set_icon(m_iconFenetre);
 	set_default_size(800, 710);
 	m_Layout.set_homogeneous(false);
@@ -157,7 +157,7 @@ Fenetre::Fenetre()
 	m_CommandB.set_text("");
 	m_CommandB.signal_activate().connect( SigC::slot(*this, &Fenetre::on_entry_commandB));
 	m_toolBox.pack_start(m_CommandB, Gtk::PACK_EXPAND_WIDGET);
-	m_button_execute.add_pixlabel("../icons/icons_ed/runcmd.gif","");
+	m_button_execute.add_pixlabel("/usr/share/brillant/studioB/icons/icons_ed/runcmd.gif","");
 	m_button_execute.set_size_request(22,22);
 	m_button_execute.signal_clicked().connect( SigC::slot(*this, &Fenetre::on_entry_commandB));
 	m_toolBox.pack_start(m_button_execute, Gtk::PACK_SHRINK);
@@ -1425,7 +1425,7 @@ int result;
 			layout->set_col_spacings(10);
 			dialogBox.add(*layout);
 
-			Glib::RefPtr<Gdk::Pixbuf> pix = Gdk::Pixbuf::create_from_file("../icons/atelierb.gif");
+			Glib::RefPtr<Gdk::Pixbuf> pix = Gdk::Pixbuf::create_from_file("/usr/share/brillant/studioB/icons/atelierb.gif");
 			Image imageB(pix);
 			layout->attach(imageB, 0, 2, 0, 2, FILL, FILL, Gtk::AttachOptions(2));
 

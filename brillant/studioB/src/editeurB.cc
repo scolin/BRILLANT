@@ -35,7 +35,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_ButtonFrame.add(*m_Layout);
 
 	Gtk::Button* andButton = Gtk::manage(new Gtk::Button());;
-	andButton->add_pixlabel("../icons/iconsB/icons/And.xpm","");
+	andButton->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/And.xpm","");
 	andButton->set_size_request(width,height);
 	andButton->set_border_width(0);
 	andButton->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_and));
@@ -44,7 +44,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*andButton, 0, 1, 0, 1, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* appendSequence = Gtk::manage(new Gtk::Button());;
-	appendSequence->add_pixlabel("../icons/iconsB/icons/AppendSequence.xpm","");
+	appendSequence->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/AppendSequence.xpm","");
 	appendSequence->set_size_request(width,height);
 	appendSequence->set_border_width(0);
 	appendSequence->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_appendSequence));
@@ -53,7 +53,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*appendSequence, 3, 4, 7, 8, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* becomeEqual = Gtk::manage(new Gtk::Button());;
-	becomeEqual->add_pixlabel("../icons/iconsB/icons/BecomeEqual.xpm","");
+	becomeEqual->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/BecomeEqual.xpm","");
 	becomeEqual->set_size_request(width,height);
 	becomeEqual->set_border_width(0);
 	becomeEqual->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_becomeEqual));
@@ -62,7 +62,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*becomeEqual, 3, 4, 4, 5, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* braces = Gtk::manage(new Gtk::Button());;
-	braces->add_pixlabel("../icons/iconsB/icons/Braces.xpm","");
+	braces->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Braces.xpm","");
 	braces->set_size_request(width,height);
 	braces->set_border_width(0);
 	braces->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_braces));
@@ -71,7 +71,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*braces, 3, 4, 14, 15, Gtk::FILL, Gtk::FILL, xx, yy);
 	
 	Gtk::Button* cartesianProduct = Gtk::manage(new Gtk::Button());;
-	cartesianProduct->add_pixlabel("../icons/iconsB/icons/CartesianProduct.xpm","");
+	cartesianProduct->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/CartesianProduct.xpm","");
 	cartesianProduct->set_size_request(width,height);
 	cartesianProduct->set_border_width(0);
 	cartesianProduct->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_cartesianProduct));
@@ -80,7 +80,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*cartesianProduct, 2, 3, 1, 2, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* composition = Gtk::manage(new Gtk::Button());;
-	composition->add_pixlabel("../icons/iconsB/icons/Composition.xpm","");
+	composition->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Composition.xpm","");
 	composition->set_size_request(width,height);
 	composition->set_border_width(0);
 	composition->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_composition));
@@ -89,7 +89,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*composition, 2, 3, 3, 4, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* concatSequence = Gtk::manage(new Gtk::Button());;
-	concatSequence->add_pixlabel("../icons/iconsB/icons/ConcatSequence.xpm","");
+	concatSequence->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/ConcatSequence.xpm","");
 	concatSequence->set_size_request(width,height);
 	concatSequence->set_border_width(0);
 	concatSequence->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_concatSequence));
@@ -98,7 +98,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*concatSequence, 3, 4, 1, 2, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* curly = Gtk::manage(new Gtk::Button());;
-	curly->add_pixlabel("../icons/iconsB/icons/Curly.xpm","");
+	curly->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Curly.xpm","");
 	curly->set_size_request(width,height);
 	curly->set_border_width(0);
 	curly->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_curly));
@@ -107,7 +107,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*curly, 3, 4, 13, 14, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* definitionOperation = Gtk::manage(new Gtk::Button());;
-	definitionOperation->add_pixlabel("../icons/iconsB/icons/DefinitionOperation.xpm","");
+	definitionOperation->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/DefinitionOperation.xpm","");
 	definitionOperation->set_size_request(width,height);
 	definitionOperation->set_border_width(0);
 	definitionOperation->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_definitionOperation));
@@ -116,7 +116,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*definitionOperation, 3, 4, 6, 7, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* directProduct = Gtk::manage(new Gtk::Button());;
-	directProduct->add_pixlabel("../icons/iconsB/icons/DirectProduct.xpm","");
+	directProduct->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/DirectProduct.xpm","");
 	directProduct->set_size_request(width,height);
 	directProduct->set_border_width(0);
 	directProduct->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_directProduct));
@@ -125,7 +125,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*directProduct, 2, 3, 4, 5, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* domainRestriction = Gtk::manage(new Gtk::Button());;
-	domainRestriction->add_pixlabel("../icons/iconsB/icons/DomainRestriction.xpm","");
+	domainRestriction->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/DomainRestriction.xpm","");
 	domainRestriction->set_size_request(width,height);
 	domainRestriction->set_border_width(0);
 	domainRestriction->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_domainRestriction));
@@ -134,7 +134,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*domainRestriction, 1, 2, 14, 15, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* domainSubstraction = Gtk::manage(new Gtk::Button());;
-	domainSubstraction->add_pixlabel("../icons/iconsB/icons/DomainSubstraction.xpm","");
+	domainSubstraction->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/DomainSubstraction.xpm","");
 	domainSubstraction->set_size_request(width,height);
 	domainSubstraction->set_border_width(0);
 	domainSubstraction->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_domainSubstraction));
@@ -143,7 +143,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*domainSubstraction, 1, 2, 15, 16, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* emptySet = Gtk::manage(new Gtk::Button());;
-	emptySet->add_pixlabel("../icons/iconsB/icons/EmptySet.xpm","");
+	emptySet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/EmptySet.xpm","");
 	emptySet->set_size_request(width,height);
 	emptySet->set_border_width(0);
 	emptySet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_emptySet));
@@ -152,7 +152,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*emptySet, 1, 2, 1, 2, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* equivalence = Gtk::manage(new Gtk::Button());;
-	equivalence->add_pixlabel("../icons/iconsB/icons/Equivalence.xpm","");
+	equivalence->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Equivalence.xpm","");
 	equivalence->set_size_request(width,height);
 	equivalence->set_border_width(0);
 	equivalence->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_equivalence));
@@ -161,7 +161,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*equivalence, 0, 1, 6, 7, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* exists = Gtk::manage(new Gtk::Button());;
-	exists->add_pixlabel("../icons/iconsB/icons/Exists.xpm","");
+	exists->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Exists.xpm","");
 	exists->set_size_request(width,height);
 	exists->set_border_width(0);
 	exists->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_exists));
@@ -170,7 +170,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*exists, 0, 1, 3, 4, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* finitePowerSet = Gtk::manage(new Gtk::Button());;
-	finitePowerSet->add_pixlabel("../icons/iconsB/icons/FinitePowerSet.xpm","");
+	finitePowerSet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/FinitePowerSet.xpm","");
 	finitePowerSet->set_size_request(width,height);
 	finitePowerSet->set_border_width(0);
 	finitePowerSet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_finitePowerSet));
@@ -179,7 +179,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*finitePowerSet, 2, 3, 7, 8, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* forall = Gtk::manage(new Gtk::Button());;
-	forall->add_pixlabel("../icons/iconsB/icons/Forall.xpm","");
+	forall->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Forall.xpm","");
 	forall->set_size_request(width,height);
 	forall->set_border_width(0);
 	forall->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_forall));
@@ -188,7 +188,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*forall, 0, 1, 4, 5, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* greatherThanOrEqual = Gtk::manage(new Gtk::Button());;
-	greatherThanOrEqual->add_pixlabel("../icons/iconsB/icons/GreatherThanOrEqual.xpm","");
+	greatherThanOrEqual->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/GreatherThanOrEqual.xpm","");
 	greatherThanOrEqual->set_size_request(width,height);
 	greatherThanOrEqual->set_border_width(0);
 	greatherThanOrEqual->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_greatherThanOrEqual));
@@ -197,7 +197,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*greatherThanOrEqual, 3, 4, 12, 13, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* implication = Gtk::manage(new Gtk::Button());;
-	implication->add_pixlabel("../icons/iconsB/icons/Implication.xpm","");
+	implication->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Implication.xpm","");
 	implication->set_size_request(width,height);
 	implication->set_border_width(0);
 	implication->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_implication));
@@ -206,7 +206,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*implication, 0, 1, 7, 8, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* intergerSet = Gtk::manage(new Gtk::Button());;
-	intergerSet->add_pixlabel("../icons/iconsB/icons/IntegerSet.xpm","");
+	intergerSet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/IntegerSet.xpm","");
 	intergerSet->set_size_request(width,height);
 	intergerSet->set_border_width(0);
 	intergerSet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_intergerSet));
@@ -215,7 +215,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*intergerSet, 2, 3, 14, 15, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* intersection = Gtk::manage(new Gtk::Button());;
-	intersection->add_pixlabel("../icons/iconsB/icons/Intersection.xpm","");
+	intersection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Intersection.xpm","");
 	intersection->set_size_request(width,height);
 	intersection->set_border_width(0);
 	intersection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_intersection));
@@ -224,7 +224,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*intersection, 1, 2, 5, 6, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* interval = Gtk::manage(new Gtk::Button());;
-	interval->add_pixlabel("../icons/iconsB/icons/Interval.xpm","");
+	interval->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Interval.xpm","");
 	interval->set_size_request(width,height);
 	interval->set_border_width(0);
 	interval->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_interval));
@@ -233,7 +233,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*interval, 2, 3, 11, 12, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* inverse = Gtk::manage(new Gtk::Button());;
-	inverse->add_pixlabel("../icons/iconsB/icons/Inverse.xpm","");
+	inverse->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Inverse.xpm","");
 	inverse->set_size_request(width,height);
 	inverse->set_border_width(0);
 	inverse->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_inverse));
@@ -242,7 +242,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*inverse, 2, 3, 5, 6, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* in = Gtk::manage(new Gtk::Button());;
-	in->add_pixlabel("../icons/iconsB/icons/In.xpm","");
+	in->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/In.xpm","");
 	in->set_size_request(width,height);
 	in->set_border_width(0);
 	in->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_in));
@@ -251,7 +251,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*in, 1, 2, 2, 3, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* lambda = Gtk::manage(new Gtk::Button());;
-	lambda->add_pixlabel("../icons/iconsB/icons/Lambda.xpm","");
+	lambda->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Lambda.xpm","");
 	lambda->set_size_request(width,height);
 	lambda->set_border_width(0);
 	lambda->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_lambda));
@@ -260,7 +260,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*lambda, 2, 3, 6, 7, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* lessThanOrEqual = Gtk::manage(new Gtk::Button());;
-	lessThanOrEqual->add_pixlabel("../icons/iconsB/icons/LessThanOrEqual.xpm","");
+	lessThanOrEqual->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/LessThanOrEqual.xpm","");
 	lessThanOrEqual->set_size_request(width,height);
 	lessThanOrEqual->set_border_width(0);
 	lessThanOrEqual->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_lessThanOrEqual));
@@ -269,7 +269,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*lessThanOrEqual, 3, 4, 11, 12, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* maplet = Gtk::manage(new Gtk::Button());;
-	maplet->add_pixlabel("../icons/iconsB/icons/Maplet.xpm","");
+	maplet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Maplet.xpm","");
 	maplet->set_size_request(width,height);
 	maplet->set_border_width(0);
 	maplet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_maplet));
@@ -278,7 +278,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*maplet, 0, 1, 5, 6, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* naturalSet = Gtk::manage(new Gtk::Button());;
-	naturalSet->add_pixlabel("../icons/iconsB/icons/NaturalSet.xpm","");
+	naturalSet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NaturalSet.xpm","");
 	naturalSet->set_size_request(width,height);
 	naturalSet->set_border_width(0);
 	naturalSet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_naturalSet));
@@ -287,7 +287,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*naturalSet, 2, 3, 12, 13, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* notEmptyFinitePowerSet = Gtk::manage(new Gtk::Button());;
-	notEmptyFinitePowerSet->add_pixlabel("../icons/iconsB/icons/NotEmptyFinitePowerSet.xpm","");
+	notEmptyFinitePowerSet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NotEmptyFinitePowerSet.xpm","");
 	notEmptyFinitePowerSet->set_size_request(width,height);
 	notEmptyFinitePowerSet->set_border_width(0);
 	notEmptyFinitePowerSet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_notEmptyFinitePowerSet));
@@ -296,7 +296,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*notEmptyFinitePowerSet, 2, 3, 8, 9, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* notEmptyNatural = Gtk::manage(new Gtk::Button());;
-	notEmptyNatural->add_pixlabel("../icons/iconsB/icons/NotEmptyNatural.xpm","");
+	notEmptyNatural->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NotEmptyNatural.xpm","");
 	notEmptyNatural->set_size_request(width,height);
 	notEmptyNatural->set_border_width(0);
 	notEmptyNatural->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_notEmptyNatural));
@@ -305,7 +305,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*notEmptyNatural, 2, 3, 13, 14, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* notEmptySubset = Gtk::manage(new Gtk::Button());;
-	notEmptySubset->add_pixlabel("../icons/iconsB/icons/NotEmptySubset.xpm","");
+	notEmptySubset->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NotEmptySubset.xpm","");
 	notEmptySubset->set_size_request(width,height);
 	notEmptySubset->set_border_width(0);
 	notEmptySubset->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_notEmptySubset));
@@ -314,7 +314,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*notEmptySubset, 2, 3, 10, 11, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* notEqual = Gtk::manage(new Gtk::Button());;
-	notEqual->add_pixlabel("../icons/iconsB/icons/NotEqual.xpm","");
+	notEqual->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NotEqual.xpm","");
 	notEqual->set_size_request(width,height);
 	notEqual->set_border_width(0);
 	notEqual->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_notEqual));
@@ -323,7 +323,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*notEqual, 3, 4, 10, 11, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* notIn = Gtk::manage(new Gtk::Button());;
-	notIn->add_pixlabel("../icons/iconsB/icons/NotIn.xpm","");
+	notIn->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NotIn.xpm","");
 	notIn->set_size_request(width,height);
 	notIn->set_border_width(0);
 	notIn->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_notIn));
@@ -332,7 +332,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*notIn, 1, 2, 3, 4, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* notSubset = Gtk::manage(new Gtk::Button());;
-	notSubset->add_pixlabel("../icons/iconsB/icons/NotSubset.xpm","");
+	notSubset->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NotSubset.xpm","");
 	notSubset->set_size_request(width,height);
 	notSubset->set_border_width(0);
 	notSubset->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_notSubset));
@@ -341,7 +341,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*notSubset, 1, 2, 9, 10, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* notStrictSubset = Gtk::manage(new Gtk::Button());;
-	notStrictSubset->add_pixlabel("../icons/iconsB/icons/NotStrictSubset.xpm","");
+	notStrictSubset->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/NotStrictSubset.xpm","");
 	notStrictSubset->set_size_request(width,height);
 	notStrictSubset->set_border_width(0);
 	notStrictSubset->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_notStrictSubset));
@@ -350,7 +350,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*notStrictSubset, 1, 2, 8, 9, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* bnot = Gtk::manage(new Gtk::Button());;
-	bnot->add_pixlabel("../icons/iconsB/icons/Not.xpm","");
+	bnot->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Not.xpm","");
 	bnot->set_size_request(width,height);
 	bnot->set_border_width(0);
 	bnot->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_not));
@@ -359,7 +359,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*bnot, 0, 1, 2, 3, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* bor = Gtk::manage(new Gtk::Button());;
-	bor->add_pixlabel("../icons/iconsB/icons/Or.xpm","");
+	bor->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Or.xpm","");
 	bor->set_size_request(width,height);
 	bor->set_border_width(0);
 	bor->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_or));
@@ -368,7 +368,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*bor, 0, 1, 1, 2, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* override = Gtk::manage(new Gtk::Button());;
-	override->add_pixlabel("../icons/iconsB/icons/Override.xpm","");
+	override->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Override.xpm","");
 	override->set_size_request(width,height);
 	override->set_border_width(0);
 	override->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_override));
@@ -377,7 +377,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*override, 2, 3, 0, 1, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* parallelProduct = Gtk::manage(new Gtk::Button());;
-	parallelProduct->add_pixlabel("../icons/iconsB/icons/ParallelProduct.xpm","");
+	parallelProduct->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/ParallelProduct.xpm","");
 	parallelProduct->set_size_request(width,height);
 	parallelProduct->set_border_width(0);
 	parallelProduct->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_parallelProduct));
@@ -386,7 +386,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*parallelProduct, 2, 3, 2, 3, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* parenthesis = Gtk::manage(new Gtk::Button());;
-	parenthesis->add_pixlabel("../icons/iconsB/icons/Parenthesis.xpm","");
+	parenthesis->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Parenthesis.xpm","");
 	parenthesis->set_size_request(width,height);
 	parenthesis->set_border_width(0);
 	parenthesis->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_parenthesis));
@@ -395,7 +395,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*parenthesis, 3, 4, 15, 16, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* partialBijection = Gtk::manage(new Gtk::Button());;
-	partialBijection->add_pixlabel("../icons/iconsB/icons/PartialBijection.xpm","");
+	partialBijection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/PartialBijection.xpm","");
 	partialBijection->set_size_request(width,height);
 	partialBijection->set_border_width(0);
 	partialBijection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_partialBijection));
@@ -404,7 +404,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*partialBijection, 0, 1, 15, 16, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* partialFunction = Gtk::manage(new Gtk::Button());;
-	partialFunction->add_pixlabel("../icons/iconsB/icons/PartialFunction.xpm","");
+	partialFunction->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/PartialFunction.xpm","");
 	partialFunction->set_size_request(width,height);
 	partialFunction->set_border_width(0);
 	partialFunction->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_partialFunction));
@@ -413,7 +413,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*partialFunction, 0, 1, 9, 10, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* partialInjection = Gtk::manage(new Gtk::Button());;
-	partialInjection->add_pixlabel("../icons/iconsB/icons/PartialInjection.xpm","");
+	partialInjection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/PartialInjection.xpm","");
 	partialInjection->set_size_request(width,height);
 	partialInjection->set_border_width(0);
 	partialInjection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_partialInjection));
@@ -422,7 +422,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*partialInjection, 0, 1, 11, 12, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* partialSurjection = Gtk::manage(new Gtk::Button());;
-	partialSurjection->add_pixlabel("../icons/iconsB/icons/PartialSurjection.xpm","");
+	partialSurjection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/PartialSurjection.xpm","");
 	partialSurjection->set_size_request(width,height);
 	partialSurjection->set_border_width(0);
 	partialSurjection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_partialSurjection));
@@ -431,7 +431,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*partialSurjection, 0, 1, 13, 14, Gtk::FILL, Gtk::FILL, xx, yy);
 	
 	Gtk::Button* powerSet = Gtk::manage(new Gtk::Button());;
-	powerSet->add_pixlabel("../icons/iconsB/icons/PowerSet.xpm","");
+	powerSet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/PowerSet.xpm","");
 	powerSet->set_size_request(width,height);
 	powerSet->set_border_width(0);
 	powerSet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_powerSet));
@@ -440,7 +440,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*powerSet, 2, 3, 9, 10, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* prefixSequence = Gtk::manage(new Gtk::Button());;
-	prefixSequence->add_pixlabel("../icons/iconsB/icons/PrefixSequence.xpm","");
+	prefixSequence->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/PrefixSequence.xpm","");
 	prefixSequence->set_size_request(width,height);
 	prefixSequence->set_border_width(0);
 	prefixSequence->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_prefixSequence));
@@ -449,7 +449,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*prefixSequence, 3, 4, 2, 3, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* prependSequence = Gtk::manage(new Gtk::Button());;
-	prependSequence->add_pixlabel("../icons/iconsB/icons/PrependSequence.xpm","");
+	prependSequence->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/PrependSequence.xpm","");
 	prependSequence->set_size_request(width,height);
 	prependSequence->set_border_width(0);
 	prependSequence->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_prependSequence));
@@ -458,7 +458,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*prependSequence, 3, 4, 0, 1, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* product = Gtk::manage(new Gtk::Button());;
-	product->add_pixlabel("../icons/iconsB/icons/Product.xpm","");
+	product->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Product.xpm","");
 	product->set_size_request(width,height);
 	product->set_border_width(0);
 	product->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_product));
@@ -467,7 +467,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*product, 3, 4, 8, 9, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* quantifiedIntersection = Gtk::manage(new Gtk::Button());;
-	quantifiedIntersection->add_pixlabel("../icons/iconsB/icons/QuantifiedIntersection.xpm","");
+	quantifiedIntersection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/QuantifiedIntersection.xpm","");
 	quantifiedIntersection->set_size_request(width,height);
 	quantifiedIntersection->set_border_width(0);
 	quantifiedIntersection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_quantifiedIntersection));
@@ -476,7 +476,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*quantifiedIntersection, 1, 2, 11, 12, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* quantifiedUnion = Gtk::manage(new Gtk::Button());;
-	quantifiedUnion->add_pixlabel("../icons/iconsB/icons/QuantifiedUnion.xpm","");
+	quantifiedUnion->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/QuantifiedUnion.xpm","");
 	quantifiedUnion->set_size_request(width,height);
 	quantifiedUnion->set_border_width(0);
 	quantifiedUnion->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_quantifiedUnion));
@@ -485,7 +485,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*quantifiedUnion, 1, 2, 10, 11, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* rangeRestriction = Gtk::manage(new Gtk::Button());;
-	rangeRestriction->add_pixlabel("../icons/iconsB/icons/RangeRestriction.xpm","");
+	rangeRestriction->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/RangeRestriction.xpm","");
 	rangeRestriction->set_size_request(width,height);
 	rangeRestriction->set_border_width(0);
 	rangeRestriction->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_rangeRestriction));
@@ -494,7 +494,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*rangeRestriction, 1, 2, 12, 13, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* rangeSubstraction = Gtk::manage(new Gtk::Button());;
-	rangeSubstraction->add_pixlabel("../icons/iconsB/icons/RangeSubstraction.xpm","");
+	rangeSubstraction->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/RangeSubstraction.xpm","");
 	rangeSubstraction->set_size_request(width,height);
 	rangeSubstraction->set_border_width(0);
 	rangeSubstraction->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_rangeSubstraction));
@@ -503,7 +503,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*rangeSubstraction, 1, 2, 13, 14, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* relation = Gtk::manage(new Gtk::Button());;
-	relation->add_pixlabel("../icons/iconsB/icons/Relation.xpm","");
+	relation->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Relation.xpm","");
 	relation->set_size_request(width,height);
 	relation->set_border_width(0);
 	relation->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_relation));
@@ -512,7 +512,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*relation, 0, 1, 8, 9, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* resultOperation = Gtk::manage(new Gtk::Button());;
-	resultOperation->add_pixlabel("../icons/iconsB/icons/ResultOperation.xpm","");
+	resultOperation->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/ResultOperation.xpm","");
 	resultOperation->set_size_request(width,height);
 	resultOperation->set_border_width(0);
 	resultOperation->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_resultOperation));
@@ -521,7 +521,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*resultOperation, 2, 3, 15, 16, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* setIn = Gtk::manage(new Gtk::Button());;
-	setIn->add_pixlabel("../icons/iconsB/icons/SetIn.xpm","");
+	setIn->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/SetIn.xpm","");
 	setIn->set_size_request(width,height);
 	setIn->set_border_width(0);
 	setIn->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_setIn));
@@ -530,7 +530,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*setIn, 3, 4, 5, 6, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* sigma = Gtk::manage(new Gtk::Button());;
-	sigma->add_pixlabel("../icons/iconsB/icons/Sigma.xpm","");
+	sigma->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Sigma.xpm","");
 	sigma->set_size_request(width,height);
 	sigma->set_border_width(0);
 	sigma->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_sigma));
@@ -539,7 +539,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*sigma, 3, 4, 9, 10, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* strictSubset = Gtk::manage(new Gtk::Button());;
-	strictSubset->add_pixlabel("../icons/iconsB/icons/StrictSubset.xpm","");
+	strictSubset->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/StrictSubset.xpm","");
 	strictSubset->set_size_request(width,height);
 	strictSubset->set_border_width(0);
 	strictSubset->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_strictSubset));
@@ -548,7 +548,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*strictSubset, 1, 2, 6, 7, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* subSet = Gtk::manage(new Gtk::Button());;
-	subSet->add_pixlabel("../icons/iconsB/icons/Subset.xpm","");
+	subSet->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Subset.xpm","");
 	subSet->set_size_request(width,height);
 	subSet->set_border_width(0);
 	subSet->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_subset));
@@ -557,7 +557,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*subSet, 1, 2, 7, 8, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* suffixSequence = Gtk::manage(new Gtk::Button());;
-	suffixSequence->add_pixlabel("../icons/iconsB/icons/SuffixSequence.xpm","");
+	suffixSequence->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/SuffixSequence.xpm","");
 	suffixSequence->set_size_request(width,height);
 	suffixSequence->set_border_width(0);
 	suffixSequence->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_suffixSequence));
@@ -566,7 +566,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*suffixSequence, 3, 4, 3, 4, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* totalBijection = Gtk::manage(new Gtk::Button());;
-	totalBijection->add_pixlabel("../icons/iconsB/icons/TotalBijection.xpm","");
+	totalBijection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/TotalBijection.xpm","");
 	totalBijection->set_size_request(width,height);
 	totalBijection->set_border_width(0);
 	totalBijection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_totalBijection));
@@ -575,7 +575,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*totalBijection, 1, 2, 0, 1, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* totalFunction = Gtk::manage(new Gtk::Button());;
-	totalFunction->add_pixlabel("../icons/iconsB/icons/TotalFunction.xpm","");
+	totalFunction->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/TotalFunction.xpm","");
 	totalFunction->set_size_request(width,height);
 	totalFunction->set_border_width(0);
 	totalFunction->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_totalFunction));
@@ -584,7 +584,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*totalFunction, 0, 1, 10, 11, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* totalInjection = Gtk::manage(new Gtk::Button());;
-	totalInjection->add_pixlabel("../icons/iconsB/icons/TotalInjection.xpm","");
+	totalInjection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/TotalInjection.xpm","");
 	totalInjection->set_size_request(width,height);
 	totalInjection->set_border_width(0);
 	totalInjection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_totalInjection));
@@ -593,7 +593,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*totalInjection, 0, 1, 12, 13, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* totalSurjection = Gtk::manage(new Gtk::Button());;
-	totalSurjection->add_pixlabel("../icons/iconsB/icons/TotalSurjection.xpm","");
+	totalSurjection->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/TotalSurjection.xpm","");
 	totalSurjection->set_size_request(width,height);
 	totalSurjection->set_border_width(0);
 	totalSurjection->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_totalSurjection));
@@ -602,7 +602,7 @@ EditeurB::EditeurB(Gtk::Widget* parent)
 	m_Layout->attach(*totalSurjection, 0, 1, 14, 15, Gtk::FILL, Gtk::FILL, xx, yy);
 
 	Gtk::Button* bunion = Gtk::manage(new Gtk::Button());;
-	bunion->add_pixlabel("../icons/iconsB/icons/Union.xpm","");
+	bunion->add_pixlabel("/usr/share/brillant/studioB/icons/iconsB/icons/Union.xpm","");
 	bunion->set_size_request(width,height);
 	bunion->set_border_width(0);
 	bunion->signal_clicked().connect( SigC::slot(*this, &EditeurB::on_symbole_union));
