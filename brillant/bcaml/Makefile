@@ -67,15 +67,15 @@ all: 				# Build all tools
 	$(MAKE) -C $$i TOPPATH=.. ARCH=byte all;\
 	$(MAKE) -C $$i TOPPATH=.. ARCH=native all);\
 	done
+	-cp bparser/$(PARSEREXEC) bin/bparser
+	-cp bgop/$(GOPEXEC) bin/bgop
+	-cp btyper/tools/$(TYPEREXEC) bin/btyper
 
 install: 0install		# Installation
 
 0install: 0install-bin 0install-share
 
 0install-bin:
-	-mv bparser/$(PARSEREXEC) bin/bparser
-	-mv bgop/$(GOPEXEC) bin/bgop
-	-mv btyper/tools/$(TYPEREXEC) bin/btyper
 	-cp bin/bparser $(BINDIR)/$(PARSERNAME)
 	-cp bin/bgop $(BINDIR)/$(GOPNAME)
 	-cp bin/btyper $(BINDIR)/$(TYPERNAME)
