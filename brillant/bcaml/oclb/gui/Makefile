@@ -22,9 +22,7 @@ INCDIRS+=../amn
 INCDIRS+=../loclb
 INCDIRS+=../ocl
 
-LIBDIRS+=../amn
-LIBDIRS+=../loclb
-LIBDIRS+=../ocl
+LIBDIRS+= $(INCDIRS)
 
 LIBS= labltk ocl2b
 
