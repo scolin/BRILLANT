@@ -1,0 +1,45 @@
+tex
+  title = "Cartesian Products Library"
+  institute = "B/PhoX".
+
+(* type for catesian products *)
+
+Sort prod['a,'b].
+
+(* couple *)
+
+Cst lInfix [3.5] x "," y : 'a -> 'b -> product['a,'b].
+
+(* first projection *)
+
+def fstP z x = \/y (z = x,y).
+def Prefix [4.0] "fst" z = Def (\x (fstP z x)).
+
+(* second projection *)
+
+def sndP z y = \/x (z = x,y).
+def Prefix [4.0] "snd" z = Def \x (sndP z x).
+
+(* cartesian product *)
+
+def Infix [4.5] A "times" B = \x /\X (/\a:A /\b:B X (a,b) -> X x).
+
+(* injective couple *)
+
+claim prod001 /\x,y,x',y' (x,y = x',y' -> x = x' & y = y').
+
+(* prj1 *)
+
+def Prefix [4.75] "prj1" C = \x /\c:C (x = (fst c)).
+
+(* prj2 *)
+
+def Prefix [4.75] "prj2" C = \y /\c:C (y = (snd c)).
+
+(* direct product *)
+
+def rInfix R "><" S = \c /\x \/y,z  (R (x,y) & S (x,z) -> c = y,z).
+
+(* parallel product *)
+
+def Infix h "||" k =  \c /\x,a \/y,b (h (x,y) & k (a,b) -> c = y,b).

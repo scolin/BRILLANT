@@ -1,0 +1,233 @@
+ (* $Id$ *)
+
+tex
+  title = "B booleans theorems library"
+  institute = "B/PhoX".
+
+Import Bbool_def.
+
+goal /\b (b -> B b). 
+intros.
+prove b = TRUE.
+intro.
+trivial.
+trivial.
+save is.true.total.
+new_intro is.true.total is.true.total.
+
+goal /\b (~ b -> B b). 
+intros.
+prove b = FALSE.
+intro.
+trivial.
+trivial.
+save is.false.total.
+new_intro is.false is.false.total.
+
+goal /\X /\b ((~b -> b = FALSE -> X FALSE) -> (b -> b = TRUE -> X TRUE) -> B b -> X b).
+intros.
+elim (~b -> b = FALSE -> X FALSE) -> (b -> b = TRUE -> X TRUE) -> X b .
+elim H1.
+trivial.
+trivial.
+trivial.
+trivial.
+save case.bool.
+new_elim $B case.bool case.bool.
+
+goal TRUE != FALSE.
+intros.
+rewrite_hyp H $TRUE $FALSE.
+rewrite -r H.
+intro.
+save true.not.false.
+
+goal /\X (TRUE = FALSE -> X).
+trivial +true.not.false.
+save true.not.false.left.
+new_elim -i -n $= true.not.false.left true.not.false.left.
+
+goal /\X (FALSE = TRUE -> X).
+trivial +true.not.false.
+save false.not.true.left.
+new_elim -i -n $= false.not.true.left false.not.true.left.
+
+goal /\X/\b ((b -> X) -> b = TRUE -> X).
+intros.
+elim H.
+rewrite H0.
+intro.
+save equal.true.left.
+new_elim -i -n $= equal.true.left equal.true.left.
+
+goal /\X/\b ((b -> X) -> TRUE = b -> X).
+trivial +equal.true.left.
+save true.equal.left.
+new_elim -i -n $= left.true true.equal.left.
+
+goal /\X/\b ((~b -> X) -> b = FALSE -> X).
+intros.
+elim H.
+rewrite H0.
+trivial.
+save equal.false.left.
+new_elim -i -n $= equal.false.left equal.false.left.
+
+goal /\X/\b ((~b -> X) -> FALSE = b -> X).
+trivial +equal.false.left.
+save false.equal.left.
+new_elim -i -n $= left.false false.equal.left.
+
+goal /\X/\b ((b -> b = TRUE -> X) -> (~ b -> b = FALSE -> X) -> B b -> X).
+intro 5.
+elim (b -> b = TRUE -> X) -> (~ b -> b = FALSE -> X) -> X.
+elim H1.
+trivial.
+trivial.
+trivial.
+trivial.
+save elim.
+new_elim -n B elim elim.
+
+goal /\x (B x <-> x or ~ x).
+trivial.
+save bool.excluded.middle.
+
+goal equal.decidable B.
+auto.
+save eq.dec.
+new_intro -i -t B eq.dec.
+
+(* SC : définition de la conditionnelle, pas vraiment utile, elle n'apparaît jamais
+
+def ifP b x y z = (b & z = x) or (~ b & z = y).
+
+goal /\b:B/\x,y\/!z ifP b x y z.
+intros.
+left H.
+intros.
+intro r.
+trivial.
+intros.
+left H2.
+elim H2 with [r].
+elim H0.
+elim H2.
+intros.
+intro l.
+trivial.
+intros.
+left H2.
+elim H2.
+elim H2.
+trivial.
+trivial.
+save ifP.unique.
+
+def Prefix[4.0] "if" b "then" x "else" y = Def \z (ifP b x y z).
+
+goal /\X/\c1/\c2 (X -> if X then c1 else c2 = c1).
+intros.
+prove ifP X c1 c2 (if X then c1 else c2).
+intro.
+elim ifP.unique.
+trivial +equal.proposition.
+trivial +equal.proposition.
+save true.if.
+new_equation true.if.
+
+goal /\X/\c1/\c2 (~X -> if X then c1 else c2 = c2).
+intros.
+prove ifP X c1 c2 (if X then c1 else c2).
+intro.
+elim ifP.unique.
+trivial +equal.proposition.
+trivial +equal.proposition.
+save false.if.
+new_equation false.if.
+
+goal /\X/\b:B/\c1,c2:X X(if b then c1 else c2).
+trivial.
+save total.if.
+
+goal /\X/\b:B/\c1,c2 ((b -> X c1) -> (~ b -> X c2) -> X(if b then c1 else c2)).
+intro 3.
+trivial.
+save case.if.
+new_intro -t if case.if.
+*)
+
+goal /\x,y:B B(x & y).
+trivial 8.
+save and.total.
+new_intro -i -t and and.total.
+
+goal /\x ((TRUE & x) = x).
+trivial +equal.proposition.
+save and.ltrue.
+new_equation and.ltrue.
+
+goal /\x:B ((x & TRUE) = x).
+trivial +equal.proposition.
+save and.rtrue.
+new_equation and.rtrue.
+
+goal /\x ((FALSE & x) = FALSE).
+trivial +equal.proposition.
+save and.lfalse.
+new_equation and.lfalse.
+
+goal /\x:B ((x & FALSE) = FALSE).
+trivial +equal.proposition.
+save and.rfalse.
+new_equation and.rfalse.
+
+goal /\x,y:B B(x or y).
+trivial 8.
+save or.total.
+new_intro -i -t or or.total.
+
+goal /\x:B B ~ x.
+trivial 8.
+save neg.total.
+new_intro -i -t neg neg.total.
+
+goal (~ TRUE) = FALSE.
+trivial +equal.proposition.
+save neg.true.
+new_equation neg.true.
+
+goal (~ FALSE) = TRUE.
+trivial +equal.proposition.
+save neg.false.
+new_equation neg.false.
+
+goal /\x ((FALSE or x) = x).
+trivial +equal.proposition.
+save or.lfalse.
+new_equation or.lfalse.
+
+goal /\x:B ((x or FALSE) = x).
+trivial +equal.proposition.
+save or.rfalse.
+new_equation or.rfalse.
+
+goal /\x ((TRUE or x) = TRUE).
+trivial +equal.proposition.
+save or.ltrue.
+new_equation or.ltrue.
+
+goal /\x:B ((x or TRUE) = TRUE).
+trivial +equal.proposition.
+save or.rtrue.
+new_equation or.rtrue.
+
+goal /\x,y:B (B (x=y)).
+intros.
+elim eq.dec with x and y.
+axiom H.
+axiom H0.
+trivial.
+trivial.
+save eq.total.
+new_intro -i -t eq eq.total.

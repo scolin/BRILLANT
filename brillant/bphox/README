@@ -1,0 +1,20 @@
+$Id$
+
+
+Attention : cette version est expérimentale.
+
+
+*******************************************************************
+
+Utilisation de bphox:
+Soit à prouyver l'OP toto.xml
+
+
+1)copier toto.xml dans XML_FILES de Makefile
+2)pour générer simplement un fichier toto.phx, taper make
+3)pour effacer ce qu'on a fait, taper make clean
+4)pour tenter de résoudre automatiquement, taper make unsolved
+les fichiers non compilés (i.e. non prouvés) sont copiés dans un sous répertoitre
+unsolved/
+
+**********************************************************************

@@ -1,0 +1,8 @@
+(* $Id$ *)
+
+tex
+  title = "B finite sequences library"
+  institute = "B/PhoX".
+
+Import Bseq_def.
+

@@ -1,0 +1,45 @@
+ (* $Id$ *)
+
+tex
+  title = "B boolean definitions library"
+  institute = "B/PhoX".
+
+(* les booléens *)
+
+Sort bool = prop.
+
+def TRUE = True.
+def FALSE = False.
+
+def B x = /\X (X TRUE -> X FALSE -> X x).
+
+def BOOL = B.
+
+goal B TRUE.
+trivial.
+save true.total.
+new_intro -i -c true.total true.total.
+
+goal B FALSE.
+rewrite $B.
+intro 3.
+axiom H0.
+save false.total.
+new_intro -i -c false.total false.total.
+
+goal /\X /\x (X TRUE -> X FALSE -> B x -> X x).
+intros.
+elim H1.
+axiom H.
+axiom H0.
+save rec.bool.
+new_elim -n $B rec.bool rec.bool.
+
+goal /\x:B (x = TRUE or x = FALSE).
+intros.
+elim H.
+intro l.
+intro.
+intro r.
+intro.
+save case.b.

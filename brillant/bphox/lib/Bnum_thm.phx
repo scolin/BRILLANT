@@ -1,0 +1,1364 @@
+(* $Id$ *)
+
+tex
+  title = "B numerical theorems library"
+  institute = "B/PhoX".
+
+Import Bnum_def.
+
+(* zero *)
+
+theorem nat010 N zero.
+intro 3.
+axiom H.
+save.
+
+theorem int010 Z zero.
+intro 4.
+axiom H.
+save.
+
+(* successor *)
+
+theorem nat011 /\n:N N (succ n).
+intro 2.
+intro 3.
+elim H1.
+elim H.
+axiom H0.
+axiom H1.
+save.
+
+theorem int011 /\n:Z Z (succ n).
+intro 2.
+intro 4.
+elim H1.
+elim H.
+axiom H0.
+axiom H1.
+axiom H2.
+save.
+
+theorem succ001 /\X /\x,y:Z ((x = y -> X) -> succ x = succ y -> X).
+intro 7.
+elim H1.
+elim int001.
+axiom H.
+axiom H0.
+axiom H2.
+save.
+
+(* predecessor *)
+
+theorem int012 /\n:Z Z (pred n).
+intro 2.
+intro 4.
+elim H2.
+elim H.
+axiom H0.
+axiom H1.
+axiom H2.
+save.
+
+theorem pred001 /\X /\x,y:Z ((x = y -> X) -> pred x = pred y -> X).
+intro 7.
+elim H1.
+elim int002.
+axiom H.
+axiom H0.
+axiom H2.
+save.
+
+(* naturals are part of integers *)
+
+theorem int013 /\n:N Z n.
+intro 2.
+intro 4.
+elim H.
+axiom H0.
+axiom H1.
+save.
+
+(* integers normal form *)
+
+theorem int014 /\X /\n (X zero -> /\m:Z (X m -> X (succ m)) -> /\m:Z  (X m -> X (pred m)) ->  Z n -> X n).
+intro 6.
+elim -1 [r] Z n & X n.
+elim H2.
+trivial.
+trivial.
+trivial.
+save.
+
+(* unsolved
+theorem int015 /\X /\n ((n = zero -> X zero) -> /\m:Z  (n = succ m -> X (succ m)) -> /\m:Z  (n = pred m -> X (pred m)) -> Z n -> X n).
+intro 6.
+elim H2 with /\n:Z (n = n -> X n).
+intro 3.
+trivial.
+trivial.
+trivial.
+intro.
+save.
+*)
+
+new_intro -i -t -c nat010 nat010.
+new_intro -i -t -c nat011 nat011.
+new_intro -i -t -c int010 int010.
+new_intro -i -t -c int011 int011.
+new_intro -i -t -c int012 int012.
+new_elim $Z int014 int014.
+
+(* unicity of the last element of a relation defined by induction on integers *)
+
+claim recint000 /\c,f,g /\n:Z \/!z (recintP c f g n z).
+
+(* unsoved
+lemma recint000 /\c,f,g /\n:Z \/!z (recintP c f g n z).
+intro 5.
+intro.
+intro 4.
+elim H.
+axiom H0.
+
+save.
+*)
+
+(* function defined by induction on integers *)
+
+theorem recint001 /\f,g,c recint c f g zero = c.
+intro 3.
+elim Def.lemma.
+elim recint000.
+intro.
+intro 4.
+axiom H.
+save. new_equation recint001 recint001.
+
+theorem recint002 /\f,g,c /\n:Z recint c f g (succ n) = f n (recint c f g n).
+intro 5.
+elim Def.lemma.
+elim recint000.
+intro.
+axiom H.
+intro 4.
+elim H1.
+axiom H.
+save. new_equation recint002 recint002.
+
+theorem recint003 /\f,g,c /\n:Z recint c f g (pred n) = g n (recint c f g n).
+intro 5.
+elim Def.lemma.
+elim recint000.
+intro.
+axiom H.
+intro 4.
+elim H2.
+axiom H.
+save.  new_equation recint003 recint003.
+
+claim recint004 /\X,Y /\f,g:(Z => X => X) /\c:X /\n:Z X (recint c f g n).
+
+(* unsolved 
+theorem recint004 /\X,Y /\f,g:(Z => X => X) /\c:X /\n:Z X (recint c f g n).
+intro 10.
+elim H2.
+rewrite recint001.
+axiom H1.
+intro 2.
+rewrite recint002.
+
+save. new_intro -i -t recint004 recint004.
+*)
+
+(* successor and predecessor *)
+
+theorem succpred001 /\n:Z succ (pred n) = pred (succ n). 
+intro 2.
+elim int002.
+intro 2.
+axiom H.
+rewrite int004.
+axiom H.
+rewrite int004.
+intro.
+save. new_equation succpred001 succpred001.
+
+theorem succpred002 /\n:Z (succ n != n).
+intro 3.
+elim int003.
+axiom H.
+elim int001.
+intro.
+axiom H.
+intro.
+axiom H.
+rewrite H0.
+rewrite succpred001.
+rewrite int004.
+intro.
+save. new_elim $= succpred002 succpred002.
+
+theorem succpred003 /\n:Z (pred n != n).
+intro 3.
+elim int003.
+axiom H.
+elim int002.
+intro.
+axiom H.
+intro.
+axiom H.
+rewrite H0.
+rewrite int004.
+intro.
+save. new_elim $= succpred003 succpred003.
+
+theorem succpred004 /\n:Z (succ (succ n) != n).
+intro 3.
+elim int003.
+axiom H.
+elim int001.
+intro.
+axiom H.
+intro.
+axiom H.
+rewrite H0.
+rewrite succpred001.
+rewrite int004.
+intro.
+save. new_elim $= succpred004 succpred004.
+
+theorem succpred005 /\n:Z (pred (pred n) != n).
+intro 3.
+elim int003.
+axiom H.
+elim int002.
+intro.
+axiom H.
+intro.
+axiom H.
+rewrite H0.
+rewrite int004.
+intro.
+save. new_elim $= succpred005 succpred005.
+
+(* one *)
+
+theorem one001 Z one.
+intro 2.
+save. new_intro -i -t one001 one001.
+
+theorem one002 one != zero.
+elim succpred002.
+intro.
+save. new_elim $= one002 one002.
+
+(* two *)
+
+theorem two001 Z two.
+intro 3. 
+save. new_intro -i -t two001 two001.
+
+theorem two002 two != one.
+elim succpred002.
+intro.
+save. new_elim $= two002 two002.
+
+theorem two003 two != zero.
+elim succpred004.
+intro.
+save. new_elim $= two002 two002.
+
+(* addition *)
+
+theorem plus001 /\n:Z n plus zero = n.
+intro 2.
+rewrite recint001.
+intro.
+save. new_equation plus001 plus001.
+
+theorem plus002 /\n,m:Z (n plus succ m = succ (n plus m)).
+intro 4.
+rewrite recint002.
+intro.
+save. new_equation plus002 plus002.
+
+theorem plus003 /\n,m:Z (n plus pred m = pred (n plus m)).
+intro 4.
+rewrite recint003.
+intro.
+save. new_equation plus003 plus003.
+
+theorem plus004 /\n,m:Z Z (n plus m).
+intro 4.
+elim recint004.
+intro 4.
+elim int011.
+axiom H2.
+intro 4..
+elim int012.
+axiom H2.
+axiom H.
+axiom H0.
+save. new_intro -i -t plus004 plus004.
+
+theorem plus005 /\n:Z zero plus n = n.
+intro 2.
+elim H.
+rewrite plus001.
+intro.
+rewrite plus002.
+rewrite H1.
+intro.
+rewrite plus003.
+rewrite H1.
+intro.
+save. new_equation plus005 plus005.
+
+theorem plus006 /\n,m:Z (succ m plus n = succ (m plus n)).
+intro 4.
+elim H.
+rewrite plus001.
+intro.
+rewrite plus002.
+rewrite H2.
+intro.
+rewrite plus003.
+rewrite H2.
+rewrite succpred001.
+intro.
+save. new_equation plus006 plus006.
+
+theorem plus007 /\n,m:Z (pred m plus n = pred (m plus n)).
+intro 4.
+elim H.
+rewrite plus001.
+intro.
+rewrite plus002.
+rewrite H2.
+intro.
+rewrite plus003.
+rewrite H2.
+intro.
+save. new_equation plus007 plus007.
+
+theorem plus008 /\n,m:Z (n plus m = m plus n).
+intro 4.
+elim H.
+rewrite plus001.
+rewrite plus005.
+intro.
+rewrite plus002.
+rewrite plus006.
+intro.
+rewrite plus003.
+rewrite plus007.
+intro.
+save. new_equation -b plus008 plus008.
+
+theorem plus010 /\m,n,v:Z (v plus m = v plus n -> m = n).
+intro 6.
+elim H1.
+rewrite plus005.
+intro.
+axiom H2.
+rewrite plus006.
+intro.
+elim H3.
+elim int001.
+intro.
+axiom H2.
+axiom H.
+intro.
+axiom H2.
+axiom H0.
+axiom H4.
+rewrite plus007.
+intro.
+elim H3.
+elim int002.
+intro.
+axiom H2.
+axiom H.
+intro.
+axiom H2.
+axiom H0.
+axiom H4.
+save. 
+
+theorem plus011 /\X /\m,n,v:Z ((m = n -> X) -> v plus m = v plus n -> X).
+intro 9.
+elim H2.
+elim plus010.
+axiom H.
+axiom H0.
+axiom H1.
+axiom H3.
+save. new_elim $= plus011 plus011.
+
+theorem plus012 /\m,n,v:Z (m plus v = n plus v -> m = n).
+intro 6.
+elim H1.
+rewrite plus001.
+intro.
+axiom H2.
+rewrite plus002.
+intro.
+elim H3.
+elim int001.
+intro.
+axiom H.
+axiom H2.
+intro.
+axiom H0.
+axiom H2.
+axiom H4.
+rewrite plus003.
+intro.
+elim H3.
+elim int002.
+intro.
+axiom H.
+axiom H2.
+intro.
+axiom H0.
+axiom H2.
+axiom H4.
+save. 
+
+theorem plus013 /\X /\m,n,v:Z ((m = n -> X) -> m plus v = n plus v -> X).
+intro 9.
+elim H2.
+elim plus012.
+axiom H.
+axiom H0.
+axiom H1.
+axiom H3.
+save. new_elim $= plus013 plus013.
+
+theorem plus014 /\x:Z x plus one = succ x.
+intro 2.
+rewrite plus002.
+rewrite plus001.
+intro.
+save. new_equation plus014 plus014.
+
+theorem plus015 /\x:Z one plus x = succ x.
+intro 2.
+rewrite plus006.
+rewrite plus005.
+intro.
+save. new_equation plus015 plus015.
+
+theorem plus016 /\x:Z x plus two = succ (succ x).
+intro 2.
+rewrite plus002.
+rewrite plus001.
+intro.
+save. new_equation plus016 plus016.
+
+theorem plus017 /\x:Z two plus x = succ (succ x).
+intro 2.
+rewrite plus006.
+rewrite plus005.
+intro.
+save. new_equation plus017 plus017.
+
+theorem plus018 /\x,y,z:Z (x = y -> x plus z = y plus z).
+intro 7.
+rewrite H2.
+intro.
+save. new_elim $= plus018 plus018.
+
+theorem plus019 /\x,y,z:Z (x = y -> z plus x = z plus y).
+intro 7.
+rewrite H2.
+intro.
+save. new_elim $= plus019 plus019.
+
+theorem plus020 /\m,n,v:Z m plus (n plus v) = (m plus n) plus v.
+intro 6..
+elim H.
+rewrite plus005.
+intro.
+rewrite plus006.
+rewrite H3.
+intro.
+rewrite plus007.
+rewrite H3.
+intro.
+save. new_equation plus020 plus020.
+
+theorem plus021 /\m,n,v:Z m plus (n plus v) = (n plus m) plus v.
+intro 6..
+elim H.
+rewrite plus005.
+intro.
+rewrite plus006.
+rewrite H3.
+intro.
+rewrite plus007.
+rewrite H3.
+intro.
+save. new_equation plus021 plus021.
+
+theorem plus022 /\m,n,v:Z m plus (n plus v) = (m plus v) plus n.
+intro 6..
+elim H.
+rewrite plus005.
+intro.
+rewrite plus006.
+rewrite H3.
+intro.
+rewrite plus007.
+rewrite H3.
+intro.
+save. new_equation plus022 plus022.
+
+theorem plus023 /\m,n,v:Z m plus (n plus v) = (v plus m) plus n.
+intro 6..
+elim H.
+rewrite plus005.
+rewrite plus001.
+intro.
+rewrite plus006.
+rewrite H3.
+intro.
+rewrite plus007.
+rewrite H3.
+intro.
+save. new_equation plus023 plus023.
+
+theorem plus024 /\m,n,v:Z m plus (n plus v) = (n plus v) plus m.
+intro 6..
+elim H.
+rewrite plus005.
+intro.
+rewrite plus006.
+rewrite H3.
+intro.
+rewrite plus007.
+rewrite H3.
+intro.
+save. new_equation plus024 plus024.
+
+theorem plus025 /\m,n,v:Z m plus (n plus v) = (v plus n) plus m.
+intro 6..
+elim H.
+rewrite plus005.
+intro.
+rewrite plus006.
+rewrite H3.
+intro.
+rewrite plus007.
+rewrite H3.
+intro.
+save. new_equation plus025 plus025.
+
+theorem plus026 /\m,n,v:Z (m plus n plus v = m plus v plus n).
+intro 6.
+intro.
+save. new_equation plus026 plus026.
+
+theorem plus027 /\m,n,v:Z (m plus n plus v = n plus m plus v).
+intro 6.
+intro.
+save. new_equation plus027 plus027.
+
+theorem plus028 /\m,n,v:Z (m plus n plus v = n plus v plus m).
+intro 6.
+intro.
+save. new_equation plus028 plus028.
+
+theorem plus029 /\m,n,v:Z (m plus n plus v = v plus m plus n).
+intro 6.
+intro.
+save. new_equation plus029 plus029.
+
+theorem plus030 /\m,n,v:Z (m plus n plus v = v plus n plus m).
+intro 6.
+intro.
+save. new_equation plus030 plus030.
+
+(* subtraction *)
+
+theorem sub001 /\n:Z n sub zero = n.
+intro 2.
+rewrite recint001.
+intro.
+save. new_equation sub001 sub001.
+
+theorem sub002 /\n,m:Z (n sub succ m = pred (n sub m)).
+intro 4.
+rewrite recint002.
+intro.
+save. new_equation sub002 sub002.
+
+theorem sub003 /\n,m:Z (n sub pred m = succ (n sub m)).
+intro 4.
+rewrite recint003.
+intro.
+save. new_equation sub003 sub003.
+
+theorem sub004 /\n,m:Z Z (n sub m).
+intro 4.
+elim recint004.
+intro 4.
+elim int012.
+axiom H2.
+intro 4..
+elim int011.
+axiom H2.
+axiom H.
+axiom H0.
+save. new_intro -i -t sub004 sub004.
+
+theorem sub005 /\n:Z zero sub n = opp n.
+intro 2.
+elim H.
+rewrite sub001.
+intro.
+rewrite sub002.
+rewrite H1.
+intro.
+rewrite sub003.
+rewrite H1.
+intro.
+save. new_equation sub005 sub005.
+
+theorem sub006 /\m,n:Z succ m sub n = succ (m sub n).
+intro 4.
+elim H0.
+rewrite sub001.
+intro.
+rewrite sub002.
+rewrite succpred001.
+rewrite H2.
+intro.
+rewrite sub003.
+rewrite H2.
+intro.
+save. new_equation sub006 sub006.
+
+theorem sub007 /\m,n:Z pred m sub n = pred (m sub n).
+intro 4.
+elim H0.
+rewrite sub001.
+intro.
+rewrite sub002.
+rewrite H2.
+intro.
+rewrite sub003.
+rewrite H2.
+rewrite succpred001.
+intro.
+save. new_equation sub007 sub007.
+
+theorem sub008 /\m,n,v:Z (m plus n) sub v = (m sub v) plus n.
+intro 6..
+elim H1.
+rewrite sub001.
+intro.
+rewrite sub002.
+rewrite plus007.
+intro.
+rewrite sub003.
+rewrite plus006.
+rewrite H3.
+intro.
+save. new_equation sub008 sub008.
+
+theorem sub009 /\m,n,v:Z (m sub n) plus v = m sub (n sub v).
+intro 6.
+elim H1.
+rewrite sub001.
+rewrite plus001.
+intro.
+rewrite plus002.
+rewrite sub002.
+rewrite sub003.
+rewrite H3.
+intro.
+rewrite plus003.
+rewrite sub003.
+rewrite sub002.
+rewrite H3.
+intro.
+save. new_equation sub009 sub009.
+
+theorem sub010 /\m,n,v:Z (m sub n) sub v = m sub (n plus v).
+intro 6.
+elim H1.
+rewrite sub001.
+rewrite plus001.
+intro.
+rewrite sub002.
+rewrite plus002.
+rewrite sub002.
+rewrite H3.
+intro.
+rewrite sub003.
+rewrite plus003.
+rewrite sub003.
+rewrite H3.
+intro.
+save. new_equation sub010 sub010.
+
+theorem sub011 /\m,n,v:Z (v sub m sub n = v sub n sub m).
+intro 6.
+elim H0.
+rewrite sub001.
+intro.
+rewrite sub002.
+rewrite sub007.
+rewrite H3.
+intro.
+rewrite sub003.
+rewrite sub006.
+rewrite H3.
+intro.
+save. new_equation sub011 sub011.
+
+theorem sub012 /\m,n,v:Z (v sub (m sub n) = v sub m plus n).
+intro 6.
+elim H0.
+rewrite sub001.
+rewrite plus001.
+intro.
+rewrite sub002.
+rewrite sub003.
+rewrite plus002.
+rewrite H3.
+intro.
+rewrite sub003.
+rewrite sub002.
+rewrite plus003.
+rewrite H3.
+intro.
+save. new_equation sub012 sub012.
+
+theorem sub013 /\m,n,v:Z (v sub (m plus n) = v sub m sub n).
+intro 6.
+elim H0.
+rewrite sub001.
+rewrite plus001.
+intro.
+rewrite plus002.
+rewrite sub002.
+rewrite H3.
+intro.
+rewrite plus003.
+rewrite sub003.
+rewrite H3.
+intro.
+save. new_equation sub013 sub013.
+
+theorem sub014 /\m,n,v:Z (v plus (m sub n) = v plus m sub n).
+intro 6.
+elim H0.
+rewrite sub001.
+intro.
+rewrite sub002.
+rewrite plus003.
+rewrite H3.
+intro.
+rewrite sub003.
+rewrite plus002.
+rewrite H3.
+intro.
+save. new_equation sub014 sub014.
+
+theorem sub015 /\m,n,v:Z (m = n -> m sub v = n sub v).
+intro 7.
+rewrite H2.
+intro.
+save. new_elim $= sub015 sub015.
+
+theorem sub016 /\m,n,v:Z (m = n -> m sub v = n sub v).
+intro 7.
+rewrite H2.
+intro.
+save. new_elim $= sub016 sub016.
+
+(* multiplication *)
+
+theorem mult001 /\n:Z n mult zero = zero.
+intro 2.
+rewrite recint001.
+intro.
+save. new_equation mult001 mult001.
+
+theorem mult002 /\n,m:Z (n mult succ m = n mult m plus n).
+intro 4.
+rewrite recint002.
+intro.
+save. new_equation mult002 mult002.
+
+theorem mult003 /\n,m:Z (n mult pred m = n mult m sub n).
+intro 4.
+rewrite recint003.
+intro.
+save. new_equation mult003 mult003.
+
+theorem mult004 /\n,m:Z Z (n mult m).
+intro 4.
+elim recint004.
+intro 4.
+elim plus004.
+axiom H2.
+axiom H.
+intro 4..
+elim sub004.
+axiom H2.
+axiom H.
+intro.
+axiom H0.
+save. new_intro -i -t mult004 mult004.
+
+theorem mult005 /\n:Z (zero mult n = zero).
+intro 2.
+elim H.
+rewrite mult001.
+intro.
+rewrite mult002.
+rewrite plus001.
+rewrite H1.
+intro.
+rewrite mult003.
+rewrite sub001.
+rewrite H1.
+intro.
+save. new_equation mult005 mult005.
+
+theorem mult006 /\m,n:Z (succ m mult n = m mult n plus n).
+intro 4.
+elim H0.
+rewrite mult001.
+rewrite plus001.
+intro.
+rewrite mult002.
+rewrite plus002.
+rewrite H2.
+intro.
+rewrite mult003.
+rewrite sub002.
+rewrite plus003.
+rewrite H2.
+intro.
+save. new_equation mult006 mult006.
+
+theorem mult007 /\m,n:Z (pred m mult n = m mult n sub n).
+intro 4.
+elim H0.
+rewrite mult001.
+rewrite sub001.
+intro.
+rewrite mult002.
+rewrite plus003.
+rewrite sub002.
+rewrite H2.
+intro.
+rewrite mult003.
+rewrite sub003.
+rewrite H2.
+intro.
+save. new_equation mult007 mult007.
+
+theorem mult008 /\m,n:Z (m mult n = n mult m).
+intro 4.
+elim H0.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult006.
+rewrite H2.
+intro.
+rewrite mult003.
+rewrite mult007.
+rewrite H2.
+intro.
+save. new_equation -b mult008 mult008.
+
+theorem mult009 /\m,n,v:Z m mult (n plus v) = m mult n plus m mult v.
+intro 6.
+elim H.
+rewrite mult005.
+rewrite plus001.
+intro.
+rewrite mult006.
+rewrite H3.
+rewrite plus020.
+elim plus019. axiom H1. axiom H1. intro. intro. intro. axiom H2. axiom H0. intro. axiom H2. axiom H1. axiom H0. intro.
+rewrite mult007. 
+rewrite H3.
+rewrite sub013.
+rewrite sub014.
+elim sub015. intro. intro. intro. axiom H2. axiom H0. intro. axiom H2. axiom H1. axiom H0. intro. intro. intro. axiom H2. 
+axiom H0. axiom H0. intro. axiom H2. axiom H1. axiom H1. rewrite sub008. intro.
+save. new_equation mult009 mult009.
+
+theorem mult010 /\m,n,v:Z (n plus v) mult m = n mult m plus v mult m.
+intro 6.
+elim H.
+rewrite mult001.
+rewrite plus001.
+intro.
+rewrite mult002.
+rewrite H3.
+rewrite plus020.
+elim plus019. axiom H1. axiom H1. intro. intro. intro. axiom H0. axiom H2. intro. axiom H1. axiom H2. axiom H0. intro.
+rewrite mult003. 
+rewrite H3.
+rewrite sub013.
+rewrite sub014.
+elim sub015. intro. intro. intro. axiom H0. axiom H2. intro. axiom H1. axiom H2. axiom H0. intro. intro. intro. axiom H0. 
+axiom H2. axiom H0. intro. axiom H1. axiom H2. axiom H1. rewrite sub008. intro.
+save. new_equation mult010 mult010.
+
+theorem mult011 /\m,n,v:Z m mult (n sub v) = m mult n sub m mult v.
+intro 6.
+elim H1.
+rewrite mult001.
+rewrite sub001.
+intro.
+rewrite mult002.
+rewrite sub002.
+rewrite mult003.
+rewrite H3.
+rewrite sub013.
+intro.
+rewrite mult003.
+rewrite sub003.
+rewrite mult002.
+rewrite H3.
+rewrite sub012.
+intro.
+save. new_equation mult011 mult011.
+
+theorem mult012 /\m,n,v:Z (m sub n) mult v = m mult v sub n mult v.
+intro 6.
+elim H1.
+rewrite mult001.
+rewrite sub001.
+intro.
+rewrite mult002.
+rewrite H3.
+rewrite sub013.
+rewrite sub014.
+intro.
+rewrite mult003.
+rewrite H3.
+rewrite sub012.
+intro.
+save. new_equation mult012 mult012.
+
+theorem mult013 /\m,n,v:Z m mult (n mult v) = (m mult n) mult v.
+intro 6.
+elim H1.
+rewrite mult001.
+intro.
+rewrite mult002.
+rewrite mult009.
+rewrite H3.
+intro.
+rewrite mult003.
+rewrite mult011.
+rewrite H3.
+intro.
+save. new_equation mult013 mult013.
+
+theorem mult014 /\m,n,v:Z m mult (n mult v) = (m mult v) mult n.
+intro 6.
+elim H1.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult009.
+rewrite H3.
+rewrite mult010.
+intro.
+rewrite mult003.
+rewrite mult011.
+rewrite H3.
+rewrite mult012.
+intro.
+save. new_equation mult014 mult014.
+
+theorem mult015 /\m,n,v:Z m mult (n mult v) = (n mult m) mult v.
+intro 6.
+elim H1.
+rewrite mult001.
+intro.
+rewrite mult002.
+rewrite mult009.
+rewrite H3.
+intro.
+rewrite mult003.
+rewrite mult011.
+rewrite H3.
+intro.
+save. new_equation mult015 mult015.
+
+theorem mult016 /\m,n,v:Z m mult (n mult v) = (n mult v) mult m.
+intro 6.
+elim H1.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult009.
+rewrite H3.
+rewrite mult010.
+intro.
+rewrite mult003.
+rewrite mult011.
+rewrite H3.
+rewrite mult012.
+intro.
+save. new_equation mult016 mult016.
+
+theorem mult017 /\m,n,v:Z m mult (n mult v) = (v mult m) mult n.
+intro 6.
+elim H1.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult006.
+rewrite mult009.
+rewrite H3.
+rewrite mult010.
+intro.
+rewrite mult003.
+rewrite mult011.
+rewrite H3.
+rewrite mult007.
+rewrite mult012.
+intro.
+save. new_equation mult017 mult017.
+
+theorem mult018 /\m,n,v:Z m mult (n mult v) = (v mult n) mult m.
+intro 6.
+elim H1.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult009.
+rewrite H3.
+rewrite mult006.
+rewrite mult010.
+intro.
+rewrite mult003.
+rewrite mult011.
+rewrite H3.
+rewrite mult007.
+rewrite mult012.
+intro.
+save. new_equation mult018 mult018.
+
+theorem mult019 /\m,n,v:Z m mult n mult v = m mult v mult n.
+intro 6.
+elim H.
+rewrite mult005.
+intro.
+rewrite mult006.
+rewrite mult010.
+rewrite H3.
+intro.
+rewrite mult007.
+rewrite mult012.
+rewrite H3.
+intro.
+save. new_equation mult019 mult019.
+
+theorem mult020 /\m,n,v:Z m mult n mult v = n mult m mult v.
+intro 6.
+elim H.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult006.
+rewrite mult010.
+rewrite H3.
+intro.
+rewrite mult003.
+rewrite mult007.
+rewrite mult012.
+rewrite H3.
+intro.
+save. new_equation mult020 mult020.
+
+theorem mult021 /\m,n,v:Z m mult n mult v = n mult v mult m.
+intro 6.
+elim H.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult006.
+rewrite mult010.
+rewrite H3.
+intro.
+rewrite mult003.
+rewrite mult007.
+rewrite mult012.
+rewrite H3.
+intro.
+save. new_equation mult021 mult021.
+
+theorem mult022 /\m,n,v:Z m mult n mult v = v mult m mult n.
+intro 6.
+elim H.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult006.
+rewrite mult010.
+rewrite H3.
+intro.
+rewrite mult003.
+rewrite mult007.
+rewrite mult012.
+rewrite H3.
+intro.
+save. new_equation mult022 mult022.
+
+theorem mult023 /\m,n,v:Z m mult n mult v = v mult n mult m.
+intro 6.
+elim H.
+rewrite mult001.
+rewrite mult005.
+intro.
+rewrite mult002.
+rewrite mult006.
+rewrite mult010.
+rewrite H3.
+intro.
+rewrite mult003.
+rewrite mult007.
+rewrite mult012.
+rewrite H3.
+intro.
+save. new_equation mult023 mult023.
+
+(* opposite *)
+
+theorem opp001 opp zero = zero.
+rewrite recint001.
+intro.
+save.
+
+theorem opp002 /\n:Z opp succ n = pred (opp n).
+intro 2.
+elim recint002.
+axiom H.
+save.
+
+theorem opp003 /\n:Z opp pred n = succ (opp n).
+intro 2.
+elim recint003.
+axiom H.
+save.
+
+theorem opp004 /\n:Z Z (opp n).
+intro 2.
+elim recint004.
+intro 4.
+elim int012.
+axiom H1.
+intro 4.
+elim int011.
+axiom H1.
+intro.
+axiom H.
+save.
+
+theorem opp005 /\n:Z opp n = zero sub n.
+intro 2.
+rewrite sub005.
+intro.
+save. new_equation opp005 opp005.
+
+theorem opp006 /\n:Z opp (opp n) = n.
+intro 2.
+rewrite opp005.
+elim H.
+rewrite sub001.
+intro.
+rewrite sub002.
+rewrite sub003.
+rewrite H1.
+intro.
+rewrite sub003.
+rewrite sub002.
+rewrite H1.
+intro.
+save. new_equation opp006 opp006.
+
+claim opp007 /\m,n:Z (opp m) plus (opp n) = opp (m plus n).
+claim opp008 /\m,n:Z opp m plus n = opp (m sub n).
+claim opp009 /\m,n:Z m plus opp n = m sub n.
+
+claim opp010 /\m,n:Z opp m sub opp n = n sub m.
+claim opp011 /\m,n:Z opp m sub n = m plus n.
+claim opp012 /\m,n:Z m sub opp n = opp (m plus n).
+
+claim opp013 /\m,n:Z opp m mult opp n = m mult n.
+claim opp014 /\m,n:Z opp m mult n = opp (m mult n).
+claim opp015 /\m,n:Z m mult opp n = opp (m mult n).
+
+(* division *)
+
+claim div000 /\x,y:Z \/!z:Z (divP x y z).
+
+(* exponentiation *)
+
+theorem exp001 /\n:Z n exp zero = one.
+intro 2.
+rewrite recint001.
+intro.
+save.
+
+theorem exp002 /\n,m:Z (n exp succ m = n exp m mult n).
+intro 4.
+elim recint002.
+axiom H0.
+save.
+
+theorem exp003 /\n,m:Z (n exp pred m = n exp m div n).
+intro 4.
+elim recint003.
+axiom H0.
+save.
+
+(* modulo *)
+
+(* odd *)
+
+(* even *)
+
+(* card *)
+
+claim card001 /\X \/!n (cardP X n).
+
+claim card002 card emptyset = zero.
+new_equation card002 card002.
+
+(* unsolved
+lemma card002 card emptyset = zero.
+elim Def.lemma.
+intro.
+intro 3.
+axiom H.
+intro 2.
+elim H.
+intro.
+
+intro 3.
+axiom H.
+save. new_equation card002 card002.
+*)
+
+claim card003 /\x (card (singleton x) = one).
+new_equation card003 card003.
+
+claim card004 /\X (X = emptyset -> card X = zero).
+
+claim card005 /\X (X = emptyset -> card X <= zero).
+
+claim card006 /\X (\/x (X = (singleton x)) -> card X = one).
+
+claim card007 /\X (X = emptyset or \/x (X = (singleton x)) -> card X <= one).
+
+claim card008 /\X /\n:N (/\x:X (card (X minus singleton x) = n) -> card X = succ n).
+
+(* <= *)
+
+theorem leq001 /\m,n:Z (zero <= one).
+intro 4.
+intro 3.
+elim H2.
+axiom H1.
+save. 
+
+theorem leq002 /\m,n:Z (one <= two).
+intro 4.
+intro 3.
+elim H2.
+axiom H1.
+save. 
+
+theorem leq003 /\n:Z n <= n.
+intro 2.
+intro 3.
+axiom H0.
+save.
+
+claim leq004 /\m,n:Z (m <= n -> succ m <= succ n).
+
+claim leq005 /\m,n:Z (m <= n -> pred m <= pred n).
+
+claim leq006 /\m,n:Z (m <= n -> m <= succ n).
+
+claim leq007 /\m,n:Z (m <= n -> pred m <= n).
+
+claim leq008 /\m,n,v:Z (m <= n -> n <= v -> m <= v).
+
+claim leq009 /\m,n:Z (m <= n or n <= m).
+
+(* < *)
+
+theorem lneq001 /\m,n:Z (zero < one).
+intro 4.
+intro 3.
+axiom H1.
+save.
+
+theorem lneq002 /\m,n:Z (one < two).
+intro 4.
+intro 3.
+axiom H1.
+save.
+
+(* <> *)
+
+(* inf *)
+
+claim inf001 /\X \/!x (infP X x).
+
+(* sup *)
+
+claim sup001 /\X \/!x (supP X x).
+
+(* min *)
+
+claim min001 /\x,y:Z (x <= y -> (min x y = x)).
+
+(* max *)
+
+claim max001 /\x,y:Z (x <= y -> (max x y = y)).
+
+(* interval *)
+
+(* maximum implementable integer *)
+
+(* minimum implementable integer *)
+
+(* set of implementables naturals *)
+
+(* set of implementables naturals diffrents from zero *)
+
+(* set of implementables integers *)
+
+(* set of implementables integers diffrents from zero *)
+
+(****************** rules **********************)
+
+new_intro leq001 leq001.
+new_intro leq002 leq002.
+new_intro leq003 leq003.

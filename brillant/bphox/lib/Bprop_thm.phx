@@ -1,0 +1,111 @@
+(* $Id$ *)
+
+tex 
+  title = "Bprop theorems library"
+  institute = "B/PhoX".
+
+Import Bprop_def.
+
+(* imply *)
+
+theorem imply001 /\X,Y,Z (X -> (Y -> Z) -> (X -> Y) -> Z).
+intro 6.
+elim H0.
+elim H1.
+axiom H.
+save.
+
+(* equiv *)
+
+theorem equiv001 /\X,Y ((X -> Y) -> (Y -> X) -> (X <-> Y)).
+intro 4.
+intro.
+axiom H.
+axiom H0.
+save.
+
+theorem equiv002 /\X,Y (X <-> Y -> (X -> Y)).
+intro 4.
+elim H.
+axiom H0.
+save.
+
+theorem equiv003 /\X,Y ((X <-> Y) -> (Y -> X)).
+intro 4.
+elim H.
+axiom H0.
+save.
+
+theorem equiv004 /\X,Y,Z (((X -> Y) -> (Y -> X) -> Z) -> ((X <-> Y) -> Z)).
+intro 5.
+elim H.
+elim H0.
+elim H0.
+save.
+
+(* or *)
+
+theorem or001 /\A,B,C ((A or (B or C)) <-> ((A or B) or C)).
+intro 3. 
+intro.
+intro.
+elim H.
+intro l.
+intro l.
+axiom H0.
+elim H0.
+intro l.
+intro r.
+axiom H1.
+intro r.
+axiom H1.
+intro.
+elim H.
+elim H0.
+intro l.
+axiom H1.
+intro r.
+intro l.
+axiom H1.
+intro r.
+intro r.
+axiom H0.
+save.
+
+(* and *)
+
+theorem and001 /\A,B,C ((A & (B & C)) <-> ((A & B) & C)).
+intro 3.
+intro.
+intro.
+left H.
+left H0.
+intro.
+intro.
+axiom H.
+axiom H0.
+axiom H1.
+intro.
+left H.
+left H.
+intro.
+axiom H.
+intro.
+axiom H1.
+axiom H0.
+save.
+
+(* choice *)
+
+theorem choice001 /\X /\x:X (/\y:X y = x -> Def (\z X z) = x).
+intro 4.
+elim Def.lemma.
+intro.
+axiom H.
+intro 2.
+elim X y -> y = x.
+elim /\y (X y -> y = x).
+axiom H0.
+axiom H1.
+axiom H.
+save.

@@ -1,0 +1,78 @@
+(* $Id$ *)
+
+tex
+  title = "B set definitions library"
+  institute = "B/PhoX".
+
+(* in *)
+
+def Infix [4.90] x "in" X = X x.
+
+(* notin *)
+
+def Infix [4.90] x "notin" X = ~ x in X.
+
+(* subseteq *)
+
+def lInfix [4.95] X "subseteq" Y = /\x:X x in Y.
+
+(* subset *)
+
+def lInfix [4.95] X "subset" Y = X subseteq Y & X != Y.
+
+(* nsubseteq *)
+
+def lInfix [4.95] X "nsubseteq" Y = \/x:X x notin Y.
+
+(* nsubset *)
+
+def lInfix [4.95] X "nsubset" Y = \/x:X x notin Y or (X = Y).
+
+(* emptyset *)
+
+def Prefix [1.0] "emptyset" = \x False .
+
+(* schéma de compréhension *)
+
+def Prefix [7.25] "{" \F\ "|" F "}" = F.
+
+(* singleton *)
+
+def Prefix [3.0] "singleton" x = \y (y = x).
+
+(* union *)
+
+def lInfix [4.5] A "union" B = \x (A x or B x).
+
+(* inter *)
+
+def lInfix [4.5] A "inter" B = \x (A x & B x).
+
+(* minus *)
+
+def lInfix [4.5] A "minus" B = \x (A x & ~ B x).
+
+(* Union *)
+
+def Prefix [4.75] "Union" A = \x (\/B:A (B x)).
+
+(* Inter *)
+
+def Prefix [4.75] "Inter" A = \x (/\B:A (B x)).
+
+(* part *)
+
+def Prefix [4.75] "part" A = \X (X subseteq A).
+
+(* part1 *)
+
+def Prefix [4.75] "part1" A = \X (X subseteq A & X != emptyset).
+
+(* finite *)
+
+def Prefix [4.75] "finite" X = /\Y (/\X:Y /\a  Y (X union singleton a) -> Y emptyset -> Y X).
+
+(* finite1 *)
+
+def Prefix [4.75] "finite1" X = /\Y (/\X:Y /\a  Y (X union singleton a) -> Y X).
+

@@ -1,0 +1,44 @@
+2003-08-18  Samuel Colin  <scolin@debian>
+
+	* Les "constantes" des ensembles énumérés doivent être dans
+	l'entête de quantification universelle des POs. Elles y sont pour
+	le moment, mais les ensembles énumérés prennent des expressions,
+	et pour le moment l'extraction des variables à quantifier se
+	contente de faire une correspondance au niveau SetEnum/Expr/id.
+
+2003-02-25  Georges Mariano  <mariano@sphinx.inrets.fr>
+
+	* Les régles XSL de B/Phox doivent être commentées (aspect tutorial de
+	l'écriture de ces feuilles de styles).
+
+2003-02-24  Georges Mariano  <mariano@sphinx.inrets.fr>
+
+	* Utiliser les fonctionnamités d'auto-documentation (LaTeX) de
+	Phox pour documenter les librairies spécifiques B.
+	(si possible en anglais)
+	Placer cette documentation automatique en annexe de bphox.tex
+	
+	* Définir proprement les transformations syntaxiques
+
+	* Créer une librairie pour les opérateurs ensemblistes B.
+
+2003-07-03 Stéphane Leitao-Louro <...>
+	
+[FAIT]	* Pour le fonctionnement du makefile "principal", voir pour 
+	remonter les informations communes à tous les makefiles 
+	(dans /bphox/bin) dans un makefile "importable" par tous 
+	(ce qui réduira la taille et supprimera les doublons...).
+
+[FAIT: marche même avec l'ancienne]	
+	* Vérifier que la première cible fonctionne avec la prochaine 
+	version du gop puisqu'elle ne fonctionne pas avec la version actuelle.
+
+
+
+
+$Id$
+
+
+
+
+
