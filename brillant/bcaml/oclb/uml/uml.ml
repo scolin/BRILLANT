@@ -11,7 +11,7 @@
 
 
 
-(*** DEFINITION DES TYPES ***)
+(* DEFINITION DES TYPES *)
 
 (*** Types liés au modèle UML ***)
 
@@ -25,7 +25,7 @@ type model = Model of
 and uml_class = Class of
   name                  (* nom de la classe *)
   * multiplicity        (* nb d'instances de la classe pouvant être créées *)
-  * association list    (* ??? associations en rapport avec cette classe ??? *)
+  * association list    (* si la classe est une classe-association *)
   * inheritance list    (* classes qui héritent de cette classe *)
   * attribute list      (* attributs de la classe *)
   * operation list      (* opérations de la classe *)
@@ -44,7 +44,7 @@ and association = Association of
 (** une classe B hérite d'une classe A ssi A est une généralisation de B *)
 and inheritance = Generalization of parent
 
-(** ??? indique la classe de laquelle on hérite ??? *)
+(** indique la classe de laquelle on hérite *)
 and parent = Parent of name
 
 (** attribut d'une classe *)
@@ -113,8 +113,8 @@ and state_machine = State_machine of
   * transition list (* transitions *)
 
 (** caractérisation d'un état de l'automate *)
-and state = Simplestate of name (* ??? état atomique (non composé) ??? *)
-	  | Pseudostate of name (* ??? ??? *)
+and state = Simplestate of name (* état ordinaire (simple ou composé) *)
+	  | Pseudostate of name (* état initial *)
 	  | Finalstate of name  (* état final *)
 
 (** transition entre 2 états de l'automate *)
@@ -165,7 +165,7 @@ and upper = string
 
 
 
-(*** DEFINITION DES FONCTIONS ***)
+(* DEFINITION DES FONCTIONS *)
 
 (** fonction destinée à s'assurer qu'un identificateur a au moins 2 caractères
 @param a une chaîne de caractères
@@ -184,7 +184,7 @@ let rename a =
 let class_name (Class(a, _, _, _, _, _, _, _)) = a
 				
 (** renvoie le nom de l'association
-@return le nom de l'association *)    
+@return le nom de l'association *)
 let assoc_name (Association(a,_)) = a
 				
 (** renvoie le nom de l'attribut
@@ -348,8 +348,7 @@ let rec replace_assoc (a,b) =
 
 (** ajoute une 'classe vide' à un modèle UML
 @param a le nom de la nouvelle classe
-@param b le modèle UML
-*)
+@param b le modèle UML *)
 let new_class (a,b) = set_class(b, Class(a, Multiplicity(Range("0","*")), [], [], [], [], [], []))
 
 (** renvoie un attribut
