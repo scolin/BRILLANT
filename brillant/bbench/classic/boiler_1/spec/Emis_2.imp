@@ -1,0 +1,54 @@
+/*? **************************** STERIA ************************************
+ *
+ * File : $Id$
+ *
+ *
+ * Type	:	MACHINE
+ *
+ * Object : Interface between the B software and the C software
+ *
+ * Copyright : (C) 1996 Jean-Raymond ABRIAL / DIGILOG - STERIA Mediterranee
+ *
+ *   Permission is granted to make and distribute verbatim copies of
+ *   this file provided the copyright notice and this permission notice
+ *   are preserved on all copies.
+ *
+ *   Permission is granted to copy and distribute modified versions of
+ *   this file under the conditions for verbatim copying, provided also
+ *   that the entire resulting derived work is distributed under the terms
+ *   of a permission notice identical to this one.
+ *
+ *   Permission is granted to copy and distribute translations of this
+ *   manual into another language, under the above conditions for modified
+ *   versions
+ *
+ *	 This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ *   This program can be redistributed or modified under the terms of
+ *   the GNU General Public License. The General Public License can be
+ *	 found in the file COPYING tha accompanies the source code.
+ *
+ * History : $Log$
+ * History : Revision 1.1  2004/05/10 10:18:56  gmariano
+ * History : (MG) bbench / classic / boiler_1 (1 == B')
+ * History :
+ * History : Revision 1.1  2003/02/05 14:29:53  gmariano
+ * History : *** empty log message ***
+ * History :
+ *
+ ************************************************************************* ?*/
+
+IMPLEMENTATION
+	Emis_2
+REFINES
+	Emis_1
+
+OPERATIONS
+	main_Emission =
+		BEGIN
+			skip
+		END
+END
+

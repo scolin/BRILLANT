@@ -1,0 +1,186 @@
+/*? **************************** STERIA  ************************************
+ *
+ * File : $Id$
+ *
+ *
+ * Type	:	MACHINE
+ *
+ * Object : Interface between B software and C software
+ *
+ * Copyright : (C) 1996 Jean-Raymond ABRIAL / DIGILOG - STERIA Mediterranee
+ *
+ *   Permission is granted to make and distribute verbatim copies of
+ *   this file provided the copyright notice and this permission notice
+ *   are preserved on all copies.
+ *
+ *   Permission is granted to copy and distribute modified versions of
+ *   this file under the conditions for verbatim copying, provided also
+ *   that the entire resulting derived work is distributed under the terms
+ *   of a permission notice identical to this one.
+ *
+ *   Permission is granted to copy and distribute translations of this
+ *   manual into another language, under the above conditions for modified
+ *   versions
+ *
+ *	 This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ *   This program can be redistributed or modified under the terms of
+ *   the GNU General Public License. The General Public License can be
+ *	 found in the file COPYING tha accompanies the source code.
+ *
+ * History : $Log$
+ * History : Revision 1.1  2004/05/10 10:18:56  gmariano
+ * History : (MG) bbench / classic / boiler_1 (1 == B')
+ * History :
+ * History : Revision 1.1  2003/02/05 14:29:53  gmariano
+ * History : *** empty log message ***
+ * History :
+ *
+ *            -------------------------------------------------
+ *             THIS COMPONENT IS NOT A VALID IMPLEMENTATION 
+ *                       FOR THE BASIC MACHINE
+ *            
+ ************************************************************************* ?*/
+
+IMPLEMENTATION
+	Acq_2
+REFINES
+
+	Acq_1
+
+SEES
+	Constants_L_1
+
+/*
+INVARIANT
+	acq_lim : BOOL &
+	acq_lfam : BOOL &
+	acq_lrm : BOOL &
+	acq_qr : NAT &
+	
+	acq_sim : BOOL &
+	acq_sfam : BOOL &
+	acq_srm : BOOL &
+	acq_vr : NAT &
+		
+	acq_wim : 1..NB_PUMP --> BOOL &
+	acq_wfam : 1..NB_PUMP --> BOOL &
+	acq_wrm : 1..NB_PUMP --> BOOL  &
+	acq_pr : 1..NB_PUMP --> NAT &
+	acq_pr(1) : {0, PNOMINAL} &
+	acq_pr(2) : {0, PNOMINAL} &
+	acq_pr(3) : {0, PNOMINAL} &
+	acq_pr(4) : {0, PNOMINAL} &
+			
+	acq_rim : 1..NB_PUMP --> BOOL &
+	acq_rfam : 1..NB_PUMP --> BOOL  &
+	acq_rrm : 1..NB_PUMP --> BOOL  &
+	acq_rr : 1..NB_PUMP --> BOOL &
+
+	acq_pop_0 : BOOL &
+	acq_pcl_0 : BOOL &
+	acq_wpop_1 : BOOL &
+	acq_wpcl_0 : BOOL
+ */
+
+
+OPERATIONS
+	main_Acquisition =
+		BEGIN skip	END;
+
+	bb <--read_lim =
+		BEGIN
+			bb:= FALSE
+		END;
+
+	bb <--read_lfam =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_lrm =
+		BEGIN
+			bb := FALSE
+		END;
+
+	measure <--read_qr =
+		BEGIN
+			measure := 0
+		END;
+
+	bb <--read_sim =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_sfam =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_srm =
+		BEGIN
+			bb := FALSE
+		END;
+
+	measure <--read_vr =
+		BEGIN
+			measure := 0
+		END;
+
+	bb <--read_wim(number) =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_wfam(number) =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_wrm(number) =
+		BEGIN
+			bb := FALSE
+		END;
+
+	measure <--read_pr(number) =
+		BEGIN
+			measure := 0
+		END;
+
+	bb <--read_rim(number) =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_rfam(number) =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_rrm(number) =
+		BEGIN
+			bb := FALSE
+		END;
+
+	bb <--read_rr(number) =
+		BEGIN
+			bb := FALSE
+		END;
+
+	pop_0_a, pcl_0_a <--read_cmd_pompe =
+		BEGIN
+			pop_0_a := FALSE ;
+			pcl_0_a := FALSE
+		END;
+
+	wpop_1_a, wpcl_0_a <--read_cmd_moniteur =
+		BEGIN
+			wpop_1_a := FALSE ;
+			wpcl_0_a := FALSE
+		END
+
+END
+
