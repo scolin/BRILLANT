@@ -1,0 +1,52 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jl.boulanger@wanadoo.fr
+//
+// File           : NATURAL.java
+// Description    : 
+//
+
+
+// June 2000
+//       Creation
+// March 2003
+//       Add Reduce operation 
+                 
+public class NATURAL extends Type
+{
+    /** Fonction de creation de base
+     */
+    public NATURAL()  
+    {
+	setType("NATURAL");
+    }
+
+
+    /**
+     ** Methode demandant la normalisation du sous arbre.
+       Dans le cas des types 
+            NAT 
+	    NATURAL
+	    NATURAL1
+	    INT
+	    INTEGER1 
+       on onbtient POW(INTEGER)
+
+       Elle sera heritee par tous les descendants
+    */
+    public Type normalize ()
+    {
+        return new POW(new INTEGER()); 
+    }
+
+    /** 
+     * Fonction de Reduction
+     **/
+
+    public Type reduce (ErrorMessage err)
+    {
+	return new INTEGER();
+    }
+
+
+}

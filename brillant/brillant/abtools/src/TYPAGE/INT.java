@@ -1,0 +1,44 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jl.boulanger@wanadoo.fr
+//
+// File           : INT.java
+// Description    : 
+//
+
+
+// June 2000
+//       Creation
+
+                 
+public class INT extends INTEGER 
+{
+    /** Fonction de creation de base
+     */
+    public INT()  
+    {
+	setType("INT");
+    }
+
+    /** 
+     * Methode demandant la normalisation du sous arbre.
+     * Dans le cas des types simples, elle n'a aucun effet
+     **/
+
+    public Type normalize ()
+    {
+	return  new POW(new INTEGER());
+    }
+
+
+    /** 
+     * Fonction de Reduction
+     **/
+
+    public Type reduce (ErrorMessage err)
+    {
+	return this;
+    }
+
+
+}

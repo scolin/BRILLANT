@@ -1,0 +1,44 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jl.boulanger@wanadoo.fr
+//
+// File           : EMPTYSEQ.java
+// Description    : 
+//
+
+
+// June 2000
+//       Creation
+
+                 
+public class EMPTYSEQ extends Type
+{
+    /** Fonction de creation de base
+     */
+    public EMPTYSEQ()  
+    {
+	setType("EMPTYSEQ");
+    }
+
+
+   /** Methode demandant la normalisation du sous arbre.
+        Dans le cas des types simples, elle n'a aucun effet
+    */
+
+    // Le type de [] est P(T*Z) avec T et Z qcq
+    // dans notre cas on met T=Z={}
+
+    public Type normalize ()
+    {
+	/** Le type de [] est P(T*Z) avec T et Z qcq
+	    dans notre cas on met T=Z={}
+	*/
+
+	Type empty = new EMPTYSET();
+
+        return new POW ( new PROD(empty,empty) );
+    }
+
+
+
+}

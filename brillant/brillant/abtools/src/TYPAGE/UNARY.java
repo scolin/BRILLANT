@@ -1,0 +1,56 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jl.boulanger@wanadoo.fr
+//
+// File           : UNARY.java
+// Description    : 
+//
+
+
+// June 2000
+//       Creation
+
+                 
+public class UNARY extends Type
+
+{
+    Type membre1;
+
+    /** Fonction de creation de base
+     */
+    public UNARY()  
+    {
+	super("UNARY");
+	membre1 = new Type();
+    }
+
+    public UNARY( Type t1)  
+    {
+	membre1 = t1;
+    }
+
+    /** Les informations utiles sont transformees en chaine de caractere
+     */
+    public String toString ()
+    {
+        return getType()+"("+membre1.toString()+")";
+    }
+
+    /** Methode demandant la normalisation du sous arbre.
+	Dans le cas des types simples, elle n'a aucun effet
+    */
+    public Type normalize ()
+    {
+
+	membre1 = membre1.normalize();
+	return this;
+    }
+
+    /** Va cherche le membre
+     */
+    public Type getMembre ()
+    {
+	return membre1;
+    }
+
+}   // End of File UNARY.java

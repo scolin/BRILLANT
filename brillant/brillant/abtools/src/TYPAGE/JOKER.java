@@ -1,0 +1,32 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jl.boulanger@wanadoo.fr
+//
+// File           : JOKER.java
+// Description    : Cette classe definit un type compatible avec tous les autres 
+//		    types. 
+//
+
+
+// December 2001
+//       Creation
+
+                 
+public class JOKER extends Type
+{
+    /** Fonction de creation de base
+     */
+    public JOKER()  
+    {
+	setType("JOKER");
+    }
+
+   /** Methode demandant la normalisation du sous arbre.
+        Dans le cas des types simples, elle n'a aucun effet
+    */
+    public Type normalize ()
+    {
+        return new POW (this);
+    }
+                    
+}   // End of File JOKER.java

@@ -1,0 +1,53 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jl.boulanger@wanadoo.fr
+//
+// File           : Typing_ERROR.java
+// Description    : A Bad type is introduced and generate an error.
+//                  This error is propagate ....
+
+
+// June 2000
+//       Creation
+
+
+// This file is provided WITHOUT ANY WARRANTY either expressed or implied.
+// You may study, use, modify, and distribute it for non-commercial purposes.  
+//
+
+/**
+ * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ **/
+  
+public class Typing_ERROR extends Type
+
+{
+
+    String Message;
+
+    /** 
+     * Fonction de creation de base
+     **/
+
+    public Typing_ERROR()  
+    {
+	super("Typing ERROR");
+    }
+
+    public Typing_ERROR(String error)  
+    {
+	super("Typing ERROR");
+	Message = error;
+    }
+
+    /** 
+     * Les informations utiles sont transformees en chaine de caractere
+     * We specalize the inherited method
+     **/
+
+    public String toString ()
+    {
+	return getType() + "("+Message+")";
+    }
+
+} /* End of class Typing_ERROR */
