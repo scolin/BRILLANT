@@ -97,9 +97,11 @@ options
 	public static   MyNode INIT;
 
 // The Proof obligations
-	public static   MyNode POinit 	=	 null;
+	public static   MyNode POinit 	=   null;
+    public static   MyNode POop     =   null;
 
 // Basics Operations
+
 	private void generateContext()
 	{
 // ATTENTION
@@ -175,18 +177,21 @@ options
 			tmp1	= #([BTRUE,"BTRUE"]) ;
 
 		if (context != null)
-			POinit = #( [B_IMPLIES,"=>"], astFactory.dupTree(#context), #tmp1);
+			POinit = #([APO,"APO"],#( [B_IMPLIES,"=>"], astFactory.dupTree(#context), #tmp1));
 		else
-			POinit = #tmp1;
+			POinit = #([APO,"APO"],#tmp1);
 
+// La PO de base:
 //			POinit	= #([B_IMPLIES,"=>"]
 //					, 	#([B_AND, "&"  ] , #C   , #P)
 //					, 	#([APPLY_TO,"["] , #INIT, #I) 
-//				); 
+//				       ); 
 	}
 
     private void poOPmch()
     {
+		MyNode tmp1 = null;
+
     }
 
 	public  void generate()
@@ -195,15 +200,21 @@ options
 		astFactory.setASTNodeType("MyNode");
 
 System.out.println("Début du processus de génération");
-//		generateContext();
+
+		generateContext();
 		poINITmch();
+        poOPmch();
+
 System.out.println("Fin du processus de génération");
 	}
 
 // Fournit les PO
 	public MyNode getPO()
 	{
-		return (MyNode) POinit;
+        if (POop != null)
+		    return (MyNode) #([PO,"PO"], POinit, POop);
+        else
+		    return (MyNode) POinit;
 	}
 }
 
@@ -214,7 +225,8 @@ rule :
 
 // Somes imaginaries tokens for manipulate PO
 dummy	:
-		APO
+        PO
+	|	APO
 	|	BTRUE
 ;
 

@@ -1,12 +1,12 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis	
-//	EMAIL		:	jl.boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	BXML.g
-//	Date		:	Creation 27/03/2000
+
 //	Descripton	:	Tree Walker that generate BXML written in ANTLR
 //	
-//	Copyright 2000-2003 Boulanger Jean-Louis
+//	Copyright 2000-2004 Boulanger Jean-Louis
 //
 
 // Releases
@@ -24,8 +24,11 @@
 //
 //  August 2004         v 0.4
 //      - Restructuring and Packaging
-
-
+//
+//  November 2004       v 1.1
+//      - splitting with POWalker for predicate parsing
+//      - pretty pretting
+//      - finalisation
 
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -33,11 +36,11 @@
 //
 
 // /**
-//  * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+//  * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
 //  **/
 header 
 {
-    package GRAMMAR;
+    package abtools.GRAMMAR;
 }
 
 // Import the necessary classes 
@@ -51,13 +54,15 @@ header
 	import antlr.debug.misc.*;
 	import antlr.DumpASTVisitor;
 
-    import abtools.PRINTING.*,
+    import abtools.ANTLR_TOOLS.*;
+    import abtools.PRINTING.*;
+    import abtools.DEBUGGING.*;
 }
 
 // Define a Tree Walker
 //-----------------------------------------------------------------------------
 
-class BXML extends TreeParser;
+class BXML extends POWalker;
 options
 {
 	importVocab 	= BSystem;
@@ -74,9 +79,8 @@ options
 // Indtroduce some behaviours....
 
 {
-
-// Tabulation Management
-	private static INDEX index = new INDEX();
+// module
+    private String module ="BXML.g";
 
 // Error Management
 	ErrorMessage errors = new ErrorMessage();
@@ -92,27 +96,16 @@ options
 	}
 
 // For enabling or disabling the debug MODE
-	private static DEBUG debug ;
+	private static DEBUG debug = new DEBUG();
 
 	public void setDebug (DEBUG newdebug)
 	{
 		debug = newdebug;
 	}
 
-
-	// Le printer courant
-	public		Writer 	file;
-	private 	OUT 	out ;
-
-	public void	selectTargetFile (Writer newfile)
-	{
-		file = newfile;
-	}
-
-
 // Section for printing 
 	
-	protected	StringBuffer myBuffer;
+	public	StringBuffer myBuffer;
 
     public String toString()
     {
@@ -126,39 +119,21 @@ options
 
 	void finalizeString()
 	{
-	
+
+        System.out.println(myBuffer.toString());
 		// au cas ou ....
 	}
 
 	void printToString(String st)
 	{
-	 debug.print(st);
-
-	 if (st.compareTo("")!=0)
-         myBuffer.append(st);
-	 else
-         myBuffer.append(index.toString());
+        debug.print(st);
+        myBuffer.append(st);
  	}
-
-	void printToStringln()
-	{
-		myBuffer.append("\n"+index.toString());
-	}
 
 	void printToStringln(String st)
 	{
-	 debug.println(st);
-
-	 if (st.compareTo("")!=0)
-	 {
-         myBuffer.append(st+"\n");
-         myBuffer.append(index.toString());
-	 }
-	 else
-	 {
-         myBuffer.append("\n");
-         myBuffer.append(index.toString());
-	 }
+        debug.println(st);
+        myBuffer.append(st+"\n");
 	}
 
 	void printToString(MyNode node)
@@ -167,7 +142,7 @@ options
 
 	 if (node==null)
 	 {
-	     errors.Internal("BXML.g", " Treewalker PB it's a null node");
+	     errors.Internal(module, " Treewalker PB it's a null node");
 	 }
 	 else 
 	 {
@@ -181,12 +156,11 @@ options
 
 	 if (node==null)
 	 {
-	     errors.Internal("BXML.g", " Treewalker PB it's a null node");
+	     errors.Internal(module, " Treewalker PB it's a null node");
 	 }
 	 else 
 	 {
          myBuffer.append(node.getText()+"\n");
-	     myBuffer.append(index.toString());
 	 }
  	}
 
@@ -201,7 +175,6 @@ options
 composant 	:
 {
 	initializeString();
-	index.init();
 	printToStringln("<AMN>");
 }
 				(
@@ -220,43 +193,47 @@ composant 	:
  * Three types of B composants: simple name or with one or more parameters
  **/
 
-machine         :	#("MACHINE"
+machine:
+    #("MACHINE"
 {
-	index.Add();
+	
 	printToStringln("<MACHINE>");
+
 }
-                entete_composant
-				clauses
+        entete_composant
+        clauses
 {
 	printToString("</MACHINE>");
 }
-                	)
+    )
 ;
 
-refinement      :	#("REFINEMENT"
+refinement      :
+    #("REFINEMENT"
 {
-	index.Add();
+	
 	printToStringln("<REFINEMENT>");
 }
-                entete_composant
- 				clauses
+        entete_composant
+        clauses
 {
 	printToString("</REFINEMENT>");
 }
- 			)
+    )
 ;
 
-implementation  :	#("IMPLEMENTATION"                   
+implementation  :	
+    #("IMPLEMENTATION"                   
 {
-	index.Add();
+	
 	printToStringln("<IMPLEMENTATION>");
 }
-                entete_composant
- 				clauses
+        entete_composant
+        clauses
 {
 	printToString("</IMPLEMENTATION>");
 }
-          		)
+    )
 ;
 
 entete_composant :
@@ -273,18 +250,18 @@ entete_composant :
  *  For all Name with parameters
  **/
 
-paramName	:	#(B_LPAREN 
-				paramName
+paramName	:
+    #(B_LPAREN 
+        paramName
 {
 	printToString("<Parameters>");
 } 
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToString("</Parameters>");
 }
-			)			
-			|
-				name1:an_id
+    )			
+|   name1:an_id
 {
 	printToString("<NAME>");
 	printToString(name1);
@@ -292,254 +269,255 @@ paramName	:	#(B_LPAREN
 }
 ;
 
-
-
-
-
-
-
 clauses		: 
-				clause clauses
-			|	clause
+        (   
+            clause
+        )*
 ;
 
 clause		:
-                        (
-                        	    constraints
-                        |	    refines 
-                    	|      	link
-                        |	    sets
-                        |      	values
-                        |      	constants
-                        |      	properties
-                        |      	variables
-                        |      	invariant
-                        |      	assertions
-                        |      	definitions
-                        |      	initialisation
-                        |      	operations  
-			)
+                constraints
+        |	    refines 
+        |      	link
+        |	    sets
+        |      	values
+        |      	constants
+        |      	properties
+        |      	variables
+        |      	invariant
+        |      	assertions
+        |      	definitions
+        |      	initialisation
+        |      	operations  
 ;
 
 
-listTypedIdentifier: 	#(B_COMMA
+listTypedIdentifier: 	
+    #(B_COMMA
 {
 	printToString("<ListIdent>");
 }
-				listTypedIdentifier
-			 	listTypedIdentifier
+        listTypedIdentifier
+        listTypedIdentifier
 {
 	printToString("</ListIdent>");
 }	
-			)	
-			|	typedIdentifier
+    )	
+|	typedIdentifier
 ;
 
 /**
  * a voir avec GM
  **/
 typedIdentifier	:
-			#(B_INSET
-				nameRenamed
-				predicate 
-			)	
-			|	nameRenamed
+    #(B_INSET
+        nameRenamed
+        predicate 
+    )	
+|	nameRenamed
 ;
 
-constraints	:	#("CONSTRAINTS"
+constraints	:	
+    #("CONSTRAINTS"
 {
 	printToStringln("<Constraints>");
 }
-				predicate
+        predicate
 {
 	printToStringln("</Constraints>");
 }
-			)
+    )
 ;
 
 link		:		
-                uses 
-			|	includes
-			|	sees
-			|	extendeds
-			|	promotes
-			|	imports
+    uses 
+|	includes
+|	sees
+|	extendeds
+|	promotes
+|	imports
 ;
 
-extendeds	:	#("EXTENDS"
+extendeds	:	
+    #("EXTENDS"
 {
 	printToStringln("<Extends>");
 }
-				listInstanciation
+        listInstanciation
 {
 	printToStringln("</Extends>");
 }
-			)
+    )
 ;
 
-uses		:	#("USES"
+uses:
+	#("USES"
 {
 	printToStringln("<Uses>");
 }
-				listNames			
+        listNames			
 {
 	printToStringln("</Uses>");
 }
-			)
+    )
 ;
 
-includes	:	#("INCLUDES"
+includes	:
+    #("INCLUDES"
 {
 	printToStringln("<Includes>");
 }
-				listInstanciation
+        listInstanciation
 {
 	printToStringln("</Includes>");
 }
-			)
-		;
+    )
+;
 
-sees		:	#("SEES"
+sees:
+	#("SEES"
 {
 	printToStringln("<Sees>");
 }
-				listNames
+        listNames
 {
 	printToStringln("</Sees>");
 }
-			)
-		;
+    )
+;
 
-listNames	:	#(B_COMMA 
-				listNames
+// BJL
+// A vérifier l'impression des listes
+listNames	:	
+    #(B_COMMA 
+        listNames
 {
-	index.Retract();
-	printToStringln("");
-	printToString(out.Separator(",")+index.getOne());
-	index.Add();
+	printToString(",");
 } 
-				nameRenamed
-			)
-			|	nameRenamed
-		;
+        nameRenamed
+)
+|	nameRenamed
+;
 
-listInstanciation:	#(B_COMMA 
-				listInstanciation
-				paramRenameValuation
-			)
-			|
-				paramRenameValuation
-		;
+listInstanciation:	
+    #(B_COMMA 
+        listInstanciation
+        paramRenameValuation
+    )
+|
+    paramRenameValuation
+;
 
 paramRenameValuation :
 {
 	printToStringln("<Declaration>");
 }
-			#(t3:B_LPAREN 
-				paramRenameValuation
-				list_New_Predicate
-			)
-			|	nameRenamed
+    #(B_LPAREN 
+            paramRenameValuation
+            list_New_Predicate
+     )
+|	nameRenamed
 {
 	printToStringln("</Declaration>");
 }
- 		;
+;
 
-imports		:	#("IMPORTS"
+imports		:	
+    #("IMPORTS"
 {
 	printToStringln("<Imports>");
 }
-				  listInstanciation
+        listInstanciation
 {
 	printToStringln("</Imports>");
 }
-			)
-		;
+    )
+;
 
-promotes	:	#("PROMOTES"
+promotes	:	
+    #("PROMOTES"
 {
 	printToStringln("<Promotes>");
 }
-			  	listNames
+        listNames
 {
 	printToStringln("</Promotes>");
 }
-			)
-		;
+    )
+;
 
-refines		:	#("REFINES"				
+refines		:	
+    #("REFINES"				
 {
 	printToStringln("<Refine>");
 }
-				 name:an_id
+        name:an_id
 {
 	printToStringln(name);
 	printToStringln("</Refine>");
 }
-			)
-		;
+    )
+;
 
-constants	:	#("CONSTANTS"
+constants	:	
+    #("CONSTANTS"
 {
 	printToStringln("<ConcreteConstants>");
 }
-				listTypedIdentifier		
+        listTypedIdentifier		
 {
 	printToStringln("</ConcreteConstants>");
 }
-			)
-			|
-			#("CONCRETE_CONSTANTS"
+    )
+|	#("CONCRETE_CONSTANTS"
 {
 	printToStringln("<ConcreteConstants>");
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</ConcreteConstants>");
 }
-			)
-			|
-			#("VISIBLE_CONSTANTS"
+    )
+|	#("VISIBLE_CONSTANTS"
 {
 	printToStringln("<AbstractConstants>");
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</AbstractConstants>");
 }
-			)
-			|
-			#("ABSTRACT_CONSTANTS"
+    )
+|	#("ABSTRACT_CONSTANTS"
 {
 	printToStringln("<AbstractConstants>");
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</AbstractConstants>");
 }
-			)
-			|
-			#("HIDDEN_CONSTANTS"
+    )
+|	#("HIDDEN_CONSTANTS"
 {
 	printToStringln("<ConcreteConstants>");
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</ConcreteConstants>");
 }
-			)
-		;
+    )
+;
 
-sets		:	#("SETS"
+sets :	
+#("SETS"
 {
 	printToStringln("<Sets>");
 }
-				  sets_declaration
+        sets_declaration
 {
 	printToStringln("</Sets>");
 }
-			)
-		;
+    )
+;
 
 
 // Extension B', on autorise soit le caractere ; ou le caractere , 
@@ -566,213 +544,218 @@ sets_declaration:
 }
 		;
 
-set_declaration :	#(B_EQUAL 
-				  set:an_id
+set_declaration :	
+    #(B_EQUAL 
+        set:an_id
 {
 	printToString(set);
-	printToString(out.Separator("="));
+	printToString("=");
 }
-				  valuation_set
-			)
-			|	
-				name:an_id
+        valuation_set
+    )
+|	
+    name:an_id
 {
 	printToString(name);
 }
-		;
+;
+
 // (01/2001)
 is_record	:
-			#(t1:"rec"
+    #(t1:"rec"
 {
-	printToString(out.KeyWord(t1.getText()));
-	printToString(out.Separator("("));
+	printToString(t1.getText());
+	printToString("(");
 }
-				listrecord
+        listrecord
 {
-	printToString(out.Separator(")"));
+	printToString(")");
 }
-			)
-			|
-			#(t01:"struct"
+    )
+|
+    #(t01:"struct"
 {
-	printToString(out.KeyWord(t01.getText()));
-	printToString(out.Separator("("));
+	printToString(t01.getText());
+	printToString("(");
 }
-				listrecord
+        listrecord
 {
-	printToString(out.Separator(")"));
+	printToString(")");
 }
-			)
-		;
+    )
+;
 
-valuation_set	:	#(B_CURLYOPEN
+valuation_set	:	
+    #(B_CURLYOPEN
 {
-	printToString(out.Separator("{"));
+	printToString("{");
 }
-				  list_couple
+        list_couple
 {
-	printToString(out.Separator("}"));
+	printToString("}");
 }
-			)
-			|
-			 is_record
-			|
-			#(t2:B_MULT 
-				valuation_set
+)
+|   is_record
+|	#(t2:B_MULT 
+        valuation_set
 {
-	printToString(out.KeyWord(t2.getText()));
+	printToString(t2.getText());
 }
-				valuation_set
-			)
-			|
-			#(t3:B_ADD 
-				valuation_set
+        valuation_set
+)
+|   #(t3:B_ADD 
+        valuation_set
 {
-	printToString(out.KeyWord(t3.getText()));
+	printToString(t3.getText());
 }
-				valuation_set
-			)
-			|
-			#(t4:B_MINUS 
-				valuation_set
+        valuation_set
+    )
+|	#(t4:B_MINUS 
+        valuation_set
 {
-	printToString(out.KeyWord(t4.getText()));
+	printToString(t4.getText());
 }
-				valuation_set
-			)
-			|	t5:an_id
+        valuation_set
+    )
+|	t5:an_id
 {
 	printToString(t5);
 }
-			|	basic_sets
-		;
+|	basic_sets
+;
 
-listrecord	:	#(tt:B_COMMA 
-				listrecord
+listrecord	:	
+    #(tt:B_COMMA 
+        listrecord
 {
-	printToString("\n"+out.Separator(","));
+	printToString("\n"+",");
 }
-				a_record
-			)
-			|	a_record
-		;
+        a_record
+    )
+|	a_record
+;
 
-list_couple	: 	#(tt:B_COMMA 
-				list_couple
+list_couple	: 	
+    #(tt:B_COMMA 
+        list_couple
 {
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 }
-				couple 
-			)
-			|	couple
-		;
+        couple 
+    )
+|	couple
+;
 
-couple		:	#(t1:B_MAPLET 
-				a_set_value
+couple		:	
+    #(t1:B_MAPLET 
+        a_set_value
 {
-	printToString(out.Separator(t1.getText()));
+	printToString(t1.getText());
 }
-				a_set_value
-			)
-			|
-			#(t2:B_LPAREN
+        a_set_value
+    )
+|   #(t2:B_LPAREN
 {
-	printToString(out.Separator(t2.getText()));
+	printToString(t2.getText());
 }
-				parent_couple
+        parent_couple
 {
-	printToString(out.Separator(")"));
+	printToString(")");
 }
-			)
-			|	a_set_value
-		;
+    )
+|	a_set_value
+;
 
-parent_couple	:	#(t1:B_MAPLET 
-				a_set_value
+parent_couple	:	
+    #(t1:B_MAPLET 
+        a_set_value
 {
-	printToString(out.Separator(t1.getText()));
+	printToString(t1.getText());
 }
-				a_set_value
-			)
-			|
-			#(t2:B_COMMA  
-				a_set_value
+        a_set_value
+    )
+|
+    #(t2:B_COMMA  
+        a_set_value
 {
-	printToString(out.Separator(t2.getText()));
+	printToString(t2.getText());
 }
-				a_set_value
-			)
-			|	a_set_value
-		;
+        a_set_value
+    )
+|	a_set_value
+;
 
-a_set_value	:		name:an_id
+a_set_value	:
+    name:an_id
 {
 	printToString(name);
 }
-			|	
-			#(mi:B_MINUS 	
-				val1:B_NUMBER
+|   #(mi:B_MINUS 	
+            val1:B_NUMBER
 {
-	printToString(out.Separator(mi.getText()));
+	printToString(mi.getText());
 	printToString(val1);
 }
-			)
-			|	val:B_NUMBER
+    )
+|	val:B_NUMBER
 {
 	printToString(val);
 }
-			|	tr:"TRUE"
+|	tr:"TRUE"
 {
-	printToString(out.KeyWord(tr.getText()));
+	printToString(tr.getText());
 }
-			|	fa:"FALSE"
+|	fa:"FALSE"
 {
-	printToString(out.KeyWord(fa.getText()));
+	printToString(fa.getText());
 }
-		;
+;
 
-a_record	:	#(B_SELECTOR 
-				name:an_id
+a_record	:	
+    #(B_SELECTOR 
+        name:an_id
 {
 	printToString(name);
-	printToString(out.Separator(":"));
+	printToString(":");
 }
-				predicate
-			)
-			|	predicate			
-		;
+        predicate
+    )
+|	predicate			
+;
 
-values		:	#(tt:"VALUES"
+values		:	
+    #(tt:"VALUES"
 {
 	printToStringln("<Values>");
 }
-			 	list_valuation
+        list_valuation
 {
 	printToStringln("</Values>");
 }
-			)
-		;
+    )
+;
 
-list_valuation	:	#(tt:B_SEMICOLON 
-				list_valuation 
+list_valuation	:	
+    #(tt:B_SEMICOLON 
+        list_valuation 
 {
-	printToStringln("");
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 }
-				set_valuation
-			)
-			|	set_valuation
-		;
+        set_valuation
+    )
+|	set_valuation
+;
 
-set_valuation	:	#(tt:B_EQUAL 
-				name:an_id
+set_valuation	:
+    #(tt:B_EQUAL 
+        name:an_id
 {
 	printToString(name);
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 }
-				new_set_or_constant_valuation
-			)
-		;
+        new_set_or_constant_valuation
+    )
+;
 
 // On prend en compte le fait qu'on ait 
 //	un ensemble de base
@@ -780,136 +763,141 @@ set_valuation	:	#(tt:B_EQUAL
 //	un intervalle avec ou sans parenthese		=> (1..5) est surement du B'
 
 new_set_or_constant_valuation:
-			 	predicate
+    predicate
 ;
 
-set_interval_value:	#(tt:B_EQUAL 
-				a:an_id
+set_interval_value:	
+    #(tt:B_EQUAL 
+        a:an_id
 {
 	printToString(a);
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 }
-				interval_declaration
-			)
-		;
+        interval_declaration
+    )
+;
 
-interval_declaration:	#(tt:B_RANGE 
-				predicate
+interval_declaration:	
+    #(tt:B_RANGE 
+        predicate
 {
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 }
-				predicate
-			)
-		;
+        predicate
+    )
+;
 
-set_rename_value:	#(tt:B_EQUAL 
-				name1:an_id
+set_rename_value:
+	#(tt:B_EQUAL 
+        name1:an_id
 {
 	printToStringln(name1);
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 }
-				name2:an_id
+        name2:an_id
 {
 	printToStringln(name2);
 }
-			)
+    )
+;
 
-		;
-
-properties	:	#("PROPERTIES"
+properties	:	
+    #("PROPERTIES"
 {
 	printToStringln("<Properties>");
 }
-				predicate
+        predicate
 {
 	printToStringln("</Properties>");
 }
-			)
-		;
+    )
+;
 
-variables	:	#("VARIABLES"
+variables	:	
+    #("VARIABLES"
 {
 	printToStringln("<ConcreteVariables>");
 } 
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</ConcreteVariables>");
 }
-			)
-			|
-			#("ABSTRACT_VARIABLES"
+    )
+|	#("ABSTRACT_VARIABLES"
 {
 	printToStringln("<AbstractVariables>");
 } 
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</AbstractVariables>");
 }
-			)
-			|
-			#("VISIBLE_VARIABLES"
+    )
+|	#("VISIBLE_VARIABLES"
 {
 	printToStringln("<AbstractVariables>");
 } 
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</AbstractVariables>");
 }
-			)
-			|
-			#("CONCRETE_VARIABLES"
+    )
+|   #("CONCRETE_VARIABLES"
 {
 	printToStringln("<ConcreteVariables>");
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</ConcreteVariables>");
 }
-			)
-			|
-			#("HIDDEN_VARIABLES"
+    )
+|   #("HIDDEN_VARIABLES"
 {
-	printToStringln("<ConcreteVariables>"));
+	printToStringln("<ConcreteVariables>");
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	printToStringln("</ConcreteVariables>");
 }
-			)
-		;
+    )
+;
 
-invariant	:	#("INVARIANT"
+invariant	:	
+    #("INVARIANT"
 {
 	printToStringln("<Invariant>");
+
+
 }
-				predicate
+        predicate
 {
 	printToStringln("</Invariant>");
 }
-			)
-		;
+    )
+;
 
-definitions	:	#("DEFINITIONS"
+definitions	:	
+    #("DEFINITIONS"
 {
 	printToStringln("<Definitions>");
 }
-				list_def
+        list_def
 {
 	printToStringln("</Definitions>");
 }
-			)
-		;
+    )
+;
 
-list_def	:	#(tt:LIST_DEF
-				list_def
+list_def	:	
+    #(tt:LIST_DEF
+        list_def
 {
 	printToStringln("");
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 } 
-				definition
-			)
-			|	definition
-		;
+        definition
+    )
+|	definition
+;
 
 /**
  *  Attention deux cas
@@ -917,103 +905,105 @@ list_def	:	#(tt:LIST_DEF
  *     - un acces a un fichier de definition
  **/
 
-definition	:	#(t1:B_DOUBLE_EQUAL 
+definition	:	
+    #(B_DOUBLE_EQUAL 
 {
 	printToString("<Definition>");
 	printToString("<Header>");
 }
-				paramName
+        paramName
 {
 	printToString("</Header>");
 }
-				formalText
+        formalText
 {
 	printToString("</Definition>");
 }
-			)
-			|	t3:B_ASTRING
+    )
+|	t3:B_ASTRING
 {
 	printToStringln("\""+t3+"\"");
 }
-		;
-
-formalText	:
-        #(EXP_DEF   predicate)
-    |	#(SUBST_DEF instruction)
-    |	operation
     ;
 
+formalText	:
+    #(EXP_DEF   predicate)
+|	#(SUBST_DEF instruction)
+|	operation
+    ;
 
-
-assertions	:	#("ASSERTIONS"
+assertions	:	
+    #("ASSERTIONS"
 {
 	printToStringln("<Assertions>");
 }
-				list_assertions
+        list_assertions
 {
 	printToStringln("</Assertions>");
 }
-			)
-		;
+    )
+;
 
-list_assertions	:	#(tt:B_SEMICOLON  
-				list_assertions
+list_assertions	:	
+    #(tt:B_SEMICOLON  
+        list_assertions
 {
-	printToStringln("");
-	printToString(out.Separator(tt.getText()));
+	printToString(tt.getText());
 }
-				list_assertions
-			)
-			|	predicate
-		;
+        list_assertions
+)
+|	predicate
+;
 
-initialisation	:	#("INITIALISATION"
+initialisation	:	
+    #("INITIALISATION"
 {
 	printToStringln("<Initialisation>");
 }
-				  instruction
+        instruction
 {
 	printToStringln("</Initialisation>");
 }
-			)
-		;
+    )
+;
 
-operations	:	#("OPERATIONS"
+operations	:	
+    #("OPERATIONS"
 {
 	printToStringln("<Operations>");
+
+System.out.println(myBuffer.toString());
 }
-				listOperation
+        listOperation
 {
 	printToStringln("</Operations>");
 }
-			)
-		;
+    )
+;
 
-listOperation	:	#(tt:B_SEMICOLON 
-				listOperation
+listOperation	:	
+    #(tt:B_SEMICOLON 
+        listOperation
 {
-	index.Retract();
-	printToStringln("");
-	printToString(out.Separator(tt.getText())+index.getOne());
-	index.Add();
+	printToString(tt.getText());
 }
-				operation
-			)
-			|	operation
-		;
+        operation
+    )
+|	operation
+;
 
 operation	:
 {
 	printToStringln("<Operation>");
 }
-			#(tt:OP_DEF
-				operationHeader
-				instruction
-			)
+    #(OP_DEF
+            operationHeader
+            instruction
+     )
 {
 	printToStringln("</Operation>");
 }
-		;
+;
 
 operationHeader	:
 {
@@ -1035,272 +1025,300 @@ operationHeader	:
 {
 	printToStringln("</Header>");
 }
-		;
+;
 
 /**
  * The Generalised Substitution Language
  **/
 
 instruction	:
-            #(PARALLEL
+    #(PARALLEL
 {
 	printToStringln("<Parallel>");
 }
-				instruction
-			 	instruction
+        instruction
+        instruction
 {
-	printToStringln("<\Parallel>");
+	printToStringln("</Parallel>");
 }
-			)
-			|
-			#(SEQUENTIAL	
+    )
+|   #(SEQUENTIAL	
 {
 	printToStringln("<Sequence>");
 }
-				instruction
-				instruction
+        instruction
+        instruction
 {
 	printToStringln("</Sequence>");
 }
-			)
-			|
-			#(t3:"skip"
+    )
+|   #("skip"
 {
-	printToString("<Skip> </Skip>);
+	printToString("<Skip> </Skip>");
 }
-			)
-			|
-			#(t4:"BEGIN"
+    )
+|   #("BEGIN"
 {
-	printToStringln("<Block>);
+	printToStringln("<Block>");
 }
-				instruction
+        instruction
 {
 	printToString("</Block>");
 } 
-			)
-			|
-			#(t5:"PRE"
+    )
+|   #("PRE"
 {
 	printToStringln("<Pre>");
 }
-				predicate
+        predicate
+        instruction
 {
-	printToStringln();
-} 
-				instruction
-{
-	printToStringln("<\Pre>");
+	printToStringln("</Pre>");
 }
-			)
-			|
-			#(t6:"ASSERT" 				{printToStringln(out.KeyWord(t6.getText()));}
-				predicate 			{printToStringln("");
-								 printToStringln(out.KeyWord("THEN"));} 
-				instruction			{printToStringln("");
-								 printToString(out.KeyWord("END"));}
-			)
-			|	
-			#(t7:"IF" 				{printToStringln(out.KeyWord(t7.getText()));}
+    )
+|
+    #("ASSERT"
+{
+    printToStringln("<Assert>");
+}
+        predicate
+        instruction			
+{
+    printToString("</Assert>");
+}
+    )
+|	#("IF"
+{
+    printToStringln("<If>");
+}
  				predicate
 				branche_then
 				(branche_elsif)*
 				(branche_else)?
-								{printToStringln("");
-								 printToString(out.KeyWord("END"));}
-				)
-			|
-			#(t8:"CHOICE"
 {
-	printToStringln(out.KeyWord(t8.getText()));
-	index.Retract();
+	printToString("</If>");
+}
+    )
+|   #("CHOICE"
+{
+	printToStringln("<Choice>");
 }
 				list_or
 {
-	printToStringln();
-	printToString(out.KeyWord("END"));
+	printToString("</Choice>");
 }
-			)
-			|
-			#(t9:"CASE"				{printToStringln(out.KeyWord(t9.getText()));}
-				predicate 
-								{printToStringln("");
-								 printToStringln(out.KeyWord("OF"));} 
-				branche_either
-				(branche_or)*
-				(branche_else)?
-								{printToStringln("");
-								 printToStringln(out.KeyWord("END"));}
-								{printToStringln("");
-								 printToStringln(out.KeyWord("END"));}
-			)
-			|
-			#(t10:"ANY" 
+    )
+|   #("CASE"
 {
-	printToStringln(out.KeyWord(t10.getText()));
-	index.Retract();
+    printToStringln("<Case>");
 }
-				listTypedIdentifier 
+        predicate 
+        branche_either
+        (branche_or)*
+        (branche_else)?
 {
-	printToStringln();
-	index.Add();
-	printToStringln(out.KeyWord("WHERE"));
-	index.Retract();
+   printToStringln("</Case>");
 }
-				predicate
+    )
+|   #("ANY" 
 {
-	printToStringln();
-	index.Add();
-	printToStringln(out.KeyWord("THEN"));
-	index.Retract();}
-				instruction
-{
-	printToStringln();
-	printToStringln(out.KeyWord("END"));
+	printToStringln("<Any>");
 }
-			)
-			|
-			#(t11:"LET"				{printToStringln(out.KeyWord(t11.getText()));}
-				listTypedIdentifier 
-								{printToStringln("");
-								 printToStringln(out.KeyWord("BE"));}
-				list_equal 
-								{printToStringln("");
-								 printToStringln(out.KeyWord("IN"));}
-				instruction
-								{printToStringln("");
-								 printToStringln(out.KeyWord("END"));}
-				)
-			|
-			#(t12:"SELECT" 				{printToStringln(out.KeyWord(t12.getText()));}
-				predicate 
-				branche_then 
-				(branche_when)*
-				(branche_else)?
-								{printToStringln("");
-								 printToString(out.KeyWord("END"));}
-			)
-			|
-			#(t13:"WHILE"				{printToStringln(out.KeyWord(t13.getText()));}
-				predicate  			{printToStringln("");
-								 printToStringln(out.KeyWord("DO"));}
-				instruction
-				variant_or_no
-								{printToStringln("");
-								 printToString(out.KeyWord("END"));}
-			)
-			|
-			#(tt:"VAR"				{printToStringln("");
-								 printToStringln(out.KeyWord(tt.getText()));}
 				listTypedIdentifier
-								{printToStringln("");
-								 printToStringln(out.KeyWord("IN"));}
-				instruction
-								{printToStringln("");
-								 printToString(out.KeyWord("END"));}
-			)
-			|	simple_affect
-		;
-
-list_or         :       #(t1:"OR"
-                                list_or                         
-{
-	printToStringln();
-	index.Add();
-	printToStringln(out.KeyWord(t1.getText()));
-	index.Retract();
-}
-                                instruction
-                        )
-                        |       instruction
-                ;
-
-
-branche_when	:	#(tt:"WHEN" 				{printToStringln("");
-								 printToStringln(out.KeyWord(tt.getText()));}
-				predicate 			{printToStringln("");
-								 printToStringln(out.KeyWord("THEN"));}
-				instruction
-			)
-		;
-
-branche_either	:	#(tt:"EITHER" 				{printToStringln("");
-								 printToStringln(out.KeyWord(tt.getText()));}
-				predicate 			{printToStringln("");
-								 printToStringln(out.KeyWord("THEN"));}
-				instruction 
-				)
-		;
-
-branche_or	:	#(tt:"OR"				{printToStringln("");
-								 printToStringln(out.KeyWord(tt.getText()));}
-				predicate 			{printToStringln("");
-								 printToStringln(out.KeyWord("THEN"));}
-				instruction
-			)
-		;
-
-branche_then	:	#(tt:"THEN"				
-{
-	printToStringln("");
-	printToStringln(out.KeyWord(tt.getText()));
-	index.Add();
-}
-				instruction
-{
-	index.Retract();
-}
-			)
-		;
-
-branche_else	:	#(tt:"ELSE"				{printToStringln("");
-								 printToStringln(out.KeyWord(tt.getText()));}
-				instruction
-			)
-		;
-
-branche_elsif	:	#(t1:"ELSIF"				{printToStringln("");
-								 printToStringln(out.KeyWord(t1.getText()));}
-				predicate			{printToStringln("");
-								 printToStringln(out.KeyWord("THEN"));}
-				instruction
-			)
-		;
-
-
-variant_or_no	:	t1:"VARIANT" 				{printToStringln("");
-								 printToStringln(out.KeyWord(t1.getText()));}
-				predicate 
-			t2:"INVARIANT" 				{printToStringln("");
-								 printToStringln(out.KeyWord(t2.getText()));}
 				predicate
-			|
-			t3:"INVARIANT"				{printToStringln("");
-								 printToStringln(out.KeyWord(t3.getText()));}
-				predicate
-			t4:"VARIANT" 				{printToStringln("");
-								 printToStringln(out.KeyWord(t4.getText()));}
-				predicate 
-		;
-
-list_equal	: 	#(tt:B_AND 	
-				list_equal 			{printToStringln("");
-								 printToString(out.Separator("&"));}
-				an_equal
+				instruction
+{
+	printToStringln("</Any>");
+}
+    )
+|   #("LET"
+{
+    printToStringln("<Let>");
+}
+        listTypedIdentifier
+        list_equal
+        instruction
+{
+	printToStringln("</Let>");
+}
+    )
+|   #("SELECT"
+{
+    printToStringln("<Select>");
+}
+        predicate 
+        branche_then 
+        (branche_when)*
+        (branche_else)?
+{
+    printToStringln("</Select>");
+}
+    )
+|   #("WHILE"
+{
+    printToStringln("<While>");
+}
+        predicate
+        instruction
+        variant_or_no
+{
+   printToStringln("</While>");
+}
+    )
+|   #("VAR"
+{
+    printToStringln("<Var>");
+}
+        listTypedIdentifier
+        instruction
+{
+    printToStringln("</Var>");
+}
 			)
-			|	an_equal	
-		;
+|	simple_affect
+;
 
+list_or:
+    #("OR"
+{
+    printToStringln("<Or>");
+}
+        list_or
+        instruction
+{
+    printToStringln("</Or>");
+}
+    )
+|   instruction
+;
 
-an_equal	:	#(tt:B_EQUAL 	
-				n1:an_id
+branche_when:
+    #("WHEN"
+{
+    printToStringln("<When>");
+}
+        predicate
+        instruction
+{
+    printToStringln("</When>");
+}
+    )
+;
+
+branche_either :
+    #("EITHER"
+{
+    printToStringln("<Either>");
+}
+        predicate
+        instruction 
+{
+    printToStringln("</Either>");
+}
+   )
+;
+
+branche_or	:
+    #(tt:"OR"
+        predicate
+        instruction
+    )
+;
+
+branche_then:
+    #("THEN"
+{
+    printToStringln("<Then>");
+}
+        instruction
+{
+    printToStringln("</Then>");
+}
+    )
+;
+
+branche_else:
+    #("ELSE"
+{
+    printToStringln("<Else>");
+}
+        instruction
+{
+    printToStringln("</Else>");
+}
+    )
+;
+
+branche_elsif:
+    #("ELSIF"
+{
+    printToStringln("<Elsif>");
+}
+        predicate
+        instruction
+{
+    printToStringln("</Elsif>");
+}
+    )
+;
+
+variant_or_no:
+    #("VARIANT"
+{
+    printToStringln("<Variant>");
+}
+        predicate 
+{
+    printToStringln("</Variant>");
+}
+       #("INVARIANT"
+{
+    printToStringln("<Invariant>");
+}
+            predicate
+{
+    printToStringln("</Invariant>");
+}
+        )
+    )
+|   #("INVARIANT"
+{
+    printToStringln("<Invariant>");
+}
+        predicate
+{
+    printToStringln("</Invariant>");
+}
+        #("VARIANT" 
+{
+    printToStringln("<Variant>");
+}
+            predicate
+{
+    printToStringln("</Variant>");
+}
+        )
+    ) 
+;
+
+list_equal	: 	
+    #(tt:B_AND 	
+        list_equal 
+        an_equal
+    )
+|	an_equal	
+;
+
+an_equal:
+    #(tt:B_EQUAL 	
+        n1:an_id
 {
 	printToString(n1);
-	printToString(out.Separator("="));
+	printToString("=");
 }
-		 		predicate
-			)
-		;
+        predicate
+    )
+;
 
 // afin de prendre en compte 
 //	soit f (x,y,z)
@@ -1308,125 +1326,60 @@ an_equal	:	#(tt:B_EQUAL
 //	soit f~(x) [z]
 //	soit f (x)~
 
-func_call	: 	#(t1:B_TILDE
-		 		func_call 			{printToString(out.Separator("~"));}
- 			)
-			|
-			#(t2:APPLY_TO
-				func_call 			{printToString(out.Separator("["));} 
-				list_New_Predicate 		{printToString(out.Separator("]"));}
-			)
-			|
-		 	#(t3:B_LPAREN
-		 		func_call 			{printToString(out.Separator("("));}
-				list_New_Predicate		{printToString(out.Separator(")"));}
-			)
-			|
-			#(t4:B_QUOTEIDENT
-				func_call 			{printToString(out.Separator("'"));}
-				func_call
-			)
-			|
-			nameRenamed 
-		;
+func_call	: 	
+    #(t1:B_TILDE
+        func_call 			{printToString("~");}
+    )
+|   #(t2:APPLY_TO
+        func_call 			{printToString("[");} 
+        list_New_Predicate 		{printToString("]");}
+    )
+|   #(t3:B_LPAREN
+        func_call 			{printToString("(");}
+        list_New_Predicate		{printToString(")");}
+    )
+|   #(t4:B_QUOTEIDENT
+        func_call 			{printToString("'");}
+        func_call
+    )
+|   nameRenamed 
+;
 
-func_param	:	list_New_Predicate
-		;
+func_param	:
+    list_New_Predicate
+;
 
-list_New_Predicate:	#(tt:B_COMMA 
-				list_New_Predicate  		{printToString(out.Separator(tt.getText()));}
-				new_predicate
-			)
-			|	new_predicate
-		;
 
-new_predicate	:	#(t1:B_SEMICOLON 
-				new_predicate 			{printToString(out.Separator(t1.getText()));}
-				predicate
-			)
-			|
-			#(t2:B_PARALLEL  
-				new_predicate			{printToString(out.Separator(t2.getText()));}
-				predicate
-			)
-			|
-			predicate
-		;
 
-/**
- * Ne pas utiliser de fonction d'impression pour le renommage ....
- **/
+a_func_call	:
+//    #(A_FUNC_CALL
+        afc
+//    )	
+;
 
-nameRenamed	:	n1:an_id
-{
-	printToString(n1);
-}
-			|
-			#(tt:B_POINT 
-				nameRenamed
+afc	:
+    #(FUNC_CALL_PARAM
+        afc 				{printToString("(");}
+        listPredicate 			{printToString(")");}
+     )
+|
+    #(t1:B_QUOTEIDENT
+        afc 				{printToString(t1.getText());}
+        afc
+    )
+|	nameRenamed
+;
+
+list_func_call	:
+    #(tt:B_COMMA
+        list_func_call
 {
 	printToString(tt.getText());
 }
-				nameRenamed
-			)
-		;
-
-nameRenamedDecorated:	#(tt:B_CPRED 
-				nameRenamed
-{
-	printToString(out.Separator(tt.getText()));
-}
-			)
-			|
-			nameRenamed
-		;
-
-nameRenameDecoratedInverted:	#(tt:B_TILDE 
-					nameRenamedDecorated 	{printToString(out.Separator(tt.getText()));}
-				)
-			|	nameRenamedDecorated
-		;
-
-list_identifier	: 	#(tt:B_COMMA
-		 		list_identifier 		{printToString(out.Separator(tt.getText()));}
-				n1:an_id		{printToString(n1);}
-			)
-			|	n2:an_id		{printToString(n2);}
-		;
-
-listPredicate	:	#(tt:B_COMMA
-		 		listPredicate			{printToString(out.Separator(tt.getText()));}
-			 	predicate
-			)
-			|	predicate
-		;
-
-a_func_call	:	#(A_FUNC_CALL
-				afc
-			)	
-		;
-
-afc		:	#(FUNC_CALL_PARAM
-			 	afc 				{printToString(out.Separator("("));}
-			 	listPredicate 			{printToString(out.Separator(")"));}
-		 	)
-			|
-			#(t1:B_QUOTEIDENT
-				afc 				{printToString(out.Separator(t1.getText()));}
-				afc
-			)
-			|	nameRenamed
-		;
-
-list_func_call	:	#(tt:B_COMMA
-		  		list_func_call
-{
-	printToString(out.Separator(tt.getText()));
-}
-			 	a_func_call
-			)
-			|	a_func_call
-		;
+        a_func_call
+    )
+|	a_func_call
+;
 
 // Quatre cas 
 //	soit 	a,b,c := f(), g(), h()
@@ -1436,10 +1389,11 @@ list_func_call	:	#(tt:B_COMMA
 //	soit	P.R (xx,yy)
 //	soit 	P.R
 
-simple_affect	:	#(t1:B_SIMPLESUBST 	
+simple_affect	:	
+        #(t1:B_SIMPLESUBST 	
 				list_func_call
 {
-	printToString(out.Separator(t1.getText()));
+	printToString(t1.getText());
 }
 				predicate
 			)
@@ -1447,7 +1401,7 @@ simple_affect	:	#(t1:B_SIMPLESUBST
 			#(t2:B_OUT	 	
 				list_func_call
 {
-	printToString(out.Separator(t2.getText()));
+	printToString(t2.getText());
 }
 				func_call
 			)
@@ -1455,18 +1409,18 @@ simple_affect	:	#(t1:B_SIMPLESUBST
 			#(t3:INSET
 				list_func_call
 {
-	printToString(out.Separator(":("));
+	printToString(":(");
 }
 				predicate
 {
-	printToString(out.Separator(")"));
+	printToString(")");
 }
 			)
 			|
 			#(t4:B_BECOME_ELEM
 			 	list_func_call
 {
-	printToString(out.Separator(t4.getText()));
+	printToString(t4.getText());
 }
 				predicate
 			)
@@ -1474,391 +1428,6 @@ simple_affect	:	#(t1:B_SIMPLESUBST
 			a_func_call
 		;
 
-
-
-/** 
- *  PREDICATE 
- **/
-
-predicate	:	#(t1:B_AND			
-{
-//	index.Add();
-}
-				predicate
-{
-//	index.Retract();
-	printToStringln("");	
-//	index.Add();
-	printToString(out.Separator(t1.getText()));
-
-}
-				predicate
-			)	
-			|	
-			#(t2:"or"
- 				predicate
-{
-	printToString(out.Separator(t2.getText()));
-}	
-				predicate
-			)
-			|
-			#(t3:B_IMPLIES
-				predicate		{printToString(out.Separator(t3.getText()));}	
-				predicate
-			)
-			|
-			#(t4:B_EQUIV
-	 			predicate    		{printToString(out.Separator(t4.getText()));}
-				predicate
-			)
-			|
-			#(t5:B_MULT
-		 		predicate 		{printToString(out.Separator(t5.getText()) );}
-			 	predicate
-			)
-			|	
-			#(t6:B_POWER
-				predicate 		{printToString(out.Separator(t6.getText()) );}
-			 	predicate
-			)
-			|
-			#(t7:B_DIV
-	  			predicate 		{printToString(out.Separator(t7.getText()) );}
-			 	predicate
-			)
-			|
-			#(t8:"mod"
-	  			predicate 		{printToString(out.Separator(t8.getText()) );}
-			 	predicate
-			)
-			|
-			#(t9:UNARY_ADD   		{printToString(out.Separator(t9.getText()) );}
-			 	predicate
-			)
-			|
-			#(t10:UNARY_MINUS 		{printToString(out.Separator(t10.getText()));}
-			 	predicate
-			)
-			|
-		 	#(t11:B_ADD 
-	  			predicate 		{printToString(out.Separator(t11.getText()));}
-			 	predicate
-			)
-			|
-			#(t12:B_MINUS
-		 		predicate 		{printToString(out.Separator(t12.getText()));}
-			 	predicate
-			)
-			|
-			#(t13:B_EQUAL
-	 			predicate 		{printToString(out.Separator(t13.getText()));}
-			 	predicate
-			)
-			|
-			#(t14:B_LESS
-		 		predicate 		{printToString(out.Separator(t14.getText()));} 	
-				predicate
-			)
-			|
-			#(t15:B_GREATER
-	 			predicate 		{printToString(out.Separator(t15.getText()));} 	
-				predicate
-)
-			|
-			#(t16:B_NOTEQUAL
-				predicate 		{printToString(out.Separator(t16.getText()));} 	
-				predicate
-			)
-			|
-			#(t17:B_LESSTHANEQUAL
-		 		predicate 		{printToString(out.Separator(t17.getText()));}	
-				predicate
-			)
-			|
-			#(t18:B_GREATERTHANEQUAL
-				predicate 		{printToString(out.Separator(t18.getText()));} 	
-				predicate
-			)
-			|
-			#(t19:B_INSET
-				predicate
-{
-	printToString(out.Separator(t19.getText()));
-}
-				predicate
-			)
-			|
-			#(t20:B_NOTINSET
-				predicate
-{
-	printToString(out.Separator(t20.getText()));
-}
-				predicate
-			)
-			|
-			#(t21:B_SUBSET
-				predicate
-{
-	printToString(out.Separator(t21.getText()));
-}
-				predicate
-			)
-			|
-			#(t22:B_NOTSUBSET
-				predicate 	{			printToString(out.Separator(t22.getText()));}
-				predicate
-			)
-			|
-			#(t23:B_STRICTSUBSET
-				predicate 	{			printToString(out.Separator(t23.getText()));}
-				predicate
-			)
-			|
-			#(t24:B_NOTSTRICTSBSET
-				predicate 	{			printToString(out.Separator(t24.getText()));}
-				predicate
-			)
-			|
-			#(t25:B_CONCATSEQ
-				predicate 	{			printToString(out.Separator(t25.getText()));}
-				predicate
-			)
-			|
-			#(t26:B_PREAPPSEQ
-				predicate 	{			printToString(out.Separator(t26.getText()));}
-				predicate
-			)
-			|
-			#(t27:B_APPSEQ
-				predicate 	{			printToString(out.Separator(t27.getText()));}
-				predicate
-			)
-			|
-			#(t28:B_PREFIXSEQ
-				predicate 	{			printToString(out.Separator(t28.getText()));}	
-				predicate
-			)
-			|
-			#(t29:B_SUFFIXSEQ
-		 		predicate
-{
-	printToString(out.Separator(t29.getText()));
-}
-				predicate
-			)
-			|	#(t30:B_RELATION		predicate 	{			printToString(out.Separator(t30.getText()));} 	predicate)
-			|	#(t31:B_PARTIAL			predicate 	{			printToString(out.Separator(t31.getText()));} 	predicate)
-			|	#(t32:B_TOTAL			predicate 	{			printToString(out.Separator(t32.getText()));} 	predicate)
-			|	#(t33:B_PARTIAL_INJECT		predicate 	{			printToString(out.Separator(t33.getText()));} 	predicate)
-			|	#(t34:B_TOTAL_INJECT		predicate 	{			printToString(out.Separator(t34.getText()));} 	predicate)
-			|	#(t35:B_PARTIAL_SURJECT		predicate 	{			printToString(out.Separator(t35.getText()));} 	predicate)
-			|	#(t36:B_TOTAL_SURJECT		predicate 	{			printToString(out.Separator(t36.getText()));} 	predicate)
-			|	#(t37:B_BIJECTION 		predicate 	{			printToString(out.Separator(t37.getText()));} 	predicate)
-			|	#(t38:B_DOMAINRESTRICT		predicate 	{			printToString(out.Separator(t38.getText()));} 	predicate)
-			|	#(t39:B_RANGERESTRICT		predicate 	{			printToString(out.Separator(t39.getText()));} 	predicate)
-			|	#(t40:B_DOMAINSUBSTRACT		predicate 	{			printToString(out.Separator(t40.getText()));} 	predicate)
-			|	#(t41:B_RANGESUBSTRACT		predicate 	{			printToString(out.Separator(t41.getText()));} 	predicate)
-			|	#(t42:B_OVERRIDEFORWARD		predicate 	{			printToString(out.Separator(t42.getText()));} 	predicate)
-			|	#(t43:B_OVERRIDEBACKWARD 	predicate	{			printToString(out.Separator(t43.getText()));} 	predicate)
-			|	#(t44:B_RELPROD 		predicate 	{			printToString(out.Separator(t44.getText()));} 	predicate)
-			|	#(t45:B_UNION 			predicate 	{			printToString(out.Separator(t45.getText()));} 	predicate)
-			|	#(t46:B_INTER 			predicate 	{			printToString(out.Separator(t46.getText()));} 	predicate)
-			|	#(t48:B_MAPLET 			predicate	{			printToString(out.Separator(t48.getText()));}	predicate)
-			|	#(t49:LIST_VAR
-			 			predicate
-{
-	printToString(out.Separator(t49.getText()));
-}
-						predicate
-				)
-			|	cset_description
-			;
-
-cset_description :
-				basic_sets 
-			|	cbasic_value
-			|	#("bool"
-{
-	printToString(out.KeyWord("bool"));
-	printToString(out.Separator("("));
-}
-					 predicate
-{
-	printToString(out.Separator(")"));
-}	
-				)
-			|
-				#(t5:B_BRACKOPEN				{printToString(out.Separator(t5.getText()));}
-					listPredicate 				{printToString(out.Separator("]"));}	
-				)
-			|
-				#(t2:B_RANGE 		predicate 		{printToString(out.Separator(t2.getText()));}
-				 			predicate
-				)
-			|	t3:B_EMPTYSET 					{printToString(out.Separator(t3.getText()));}
-			|
-				#(t4:B_CURLYOPEN 				{printToString(out.Separator(t4.getText()));}
-				 			cvalue_set 		{printToString(out.Separator("}"));}	
-				)
-			|
-				t1:B_SEQEMPTY					{printToString(out.Separator(t1.getText()));}
-			|	is_record 
-			|	quantification
-			|	q_lambda
-		;
-
-// Dans un ensemble il peut y avoir 
-cvalue_set	:		#(t1:B_SUCH
-			 		list_var		{printToString(out.Separator(t1.getText()));}
-			 		predicate
-				)
-			|	#(t2:B_COMMA
-			 		cvalue_set 		{printToString(out.Separator(t2.getText()));}
-			 		predicate
-				)
-			|	predicate
-		;
-
-cbasic_value	:		t1:B_ASTRING
-{
-	printToString("\""+t1+"\"");
-}
-			|	t2:B_NUMBER
-{
-	printToString(out.Separator(t2.getText()));
-}
-			|	#(t3:B_TILDE 		predicate 		{printToString(out.Separator(t3.getText()));}
-				)
-			|	nameRenamedDecorated
-			|	#(B_LPAREN 		predicate		{printToString(out.Separator("("));}
-					 		list_New_Predicate 	{printToString(out.Separator(")"));}
-				)
-			|	#(PARENT 					{printToString(out.Separator("("));} 
-					pred_func_composition 			{printToString(out.Separator(")"));}
-				)
-			|	#(t4:B_QUOTEIDENT 
-		 			predicate	 			{printToString(out.Separator(t4.getText()));} 
-		 			predicate 		
-		 		 )
-			|	#(APPLY_TO		predicate		{printToString(out.Separator("["));}
-					 		predicate		{printToString(out.Separator("]"));}
-				)
-			|	t6:"TRUE"					{printToString(out.Separator(t6.getText()));}
-			|	t7:"FALSE"					{printToString(out.Separator(t7.getText()));}
-		;
-
-pred_func_composition:		#(t1:B_SEMICOLON pred_func_composition 		{printToString(out.Separator(t1.getText()));} predicate)
-			|	#(t2:B_PARALLEL  
-					pred_func_composition 		{printToString(out.Separator(t2.getText()));} 
-					predicate
-				)
-			|	#(t3:B_COMMA	 
-					pred_func_composition 		{printToString(out.Separator(t3.getText()));} 
-					predicate
-				)
-			|	predicate
-		;
-
-basic_sets	:
-		        t1:"INT"
-{printToString(out.KeyWord(t1.getText()));}
-			|	t2:"INT1"			
-{printToString(out.KeyWord(t2.getText()));}
-			|	t3:"INTEGER"			
-{printToString(out.KeyWord(t3.getText()));}
-			|	t4:"INTEGER1"			
-{printToString(out.KeyWord(t4.getText()));}
-			|	t5:"BOOL"			
-{printToString(out.KeyWord(t5.getText()));}
-			|	t6:"NAT"			
-{printToString(out.KeyWord(t6.getText()));}
-			|	t7:"NAT1"			
-{printToString(out.KeyWord(t7.getText()));}
-			|	t8:"NATURAL"			
-{printToString(out.KeyWord(t8.getText()));}
-			|	t9:"NATURAL1"			
-{printToString(out.KeyWord(t9.getText()));}
-		;
-
-quantification	:
-		        #(t70:B_FORALL 			{printToString(out.Separator(t70.getText()));}	
-					list_var 		{printToString(out.Separator(".("));} 
-					predicate 		{printToString(out.Separator(")"));} 
-				)
-			|	#(t71:B_EXISTS 			{printToString(out.Separator(t71.getText()));}	
-					list_var 		{printToString(out.Separator(".("));} 
-					predicate 		{printToString(out.Separator(")"));}
-				)
-		;
-
-// Attention il peut y avoir des parentheses
-// Mais on les gardes pas
-
-q_lambda	:		#(t1:B_LAMBDA
-{
-	printToString(out.Separator(t1.getText()));
-} 
-					q_operande
-				)
-			|	#(t2:"PI"
-{
-	printToString(out.KeyWord(t2.getText()));
-} 
-					q_operande
-				)
-			|	#(t3:"SIGMA"
-{
-	printToString(out.KeyWord(t3.getText()));
-}
-					q_operande
-				)
-			|	#(t4:"UNION"
-{
-	printToString(out.KeyWord(t4.getText()));
-}
-					 q_operande
-				)
-			|	#(t5:"INTER"
-{
-	printToString(out.KeyWord(t5.getText()));
-}
-					 q_operande
-				)
-		;
-
-q_operande	:	#(t1:B_SUCH
-				list_var 
-{
-	printToString(out.Separator(".("));
-}
-				predicate
-{
-	printToString(out.Separator(t1.getText()));
-}
-				predicate
-{
-	printToString(out.Separator(")"));
-}
-			)
-		;
-
-// Dans le second cas il y a un blanc car pas de ( pour separer
-list_var	:	#(B_LPAREN
-{
-	printToString(out.Separator("("));
-}
-				list_identifier
-{
-	printToString(out.Separator(")"));
-} 
-			)
-			|
-{
-	printToString(out.Separator(" "));
-}
-				list_identifier 
-		;
 
 an_id 	:
 {

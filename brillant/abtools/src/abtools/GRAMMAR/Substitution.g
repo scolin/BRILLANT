@@ -27,6 +27,9 @@
 //      - Packaging
 //  October     2004    v 1.2
 //      - Debugging
+//  November    2004
+//      - Add PO and APO token 
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -128,8 +131,10 @@ buildAndEvalGoal [MyNode pp, MyNode ii] returns [MyNode res]
 }   :
 {
 System.out.println("BEGIN : buildAndEZvalGoal");
-   MyNode newgoal = #([SUBST_TO,"[["], #pp,  #ii); 
+
+   MyNode newgoal = #(#[APO,"APO"], #([SUBST_TO,"[["], #pp,  #ii));
    res = agoal(newgoal);
+
 System.out.println("END : buildAndEZvalGoal");
 }
     ;
@@ -146,22 +151,40 @@ agoal returns [MyNode res]
 		res = #(SUBST_TO, #pp,  #ii);
 }
 			)
+|
+!           #(BTRUE
+{
+   res = ##;
+}
+            )
 ;
-
-
-
-
 
 /** 
  *  Root Rule
  **/
 
 
-traitement 	:	#(B_IMPLIES predicate goal)
-	;
+traitement 	:
+    #(PO 
+        traitement
+        traitement
+    )
+    | a_PO
+;
 
-goal!		:
-			#(SUBST_TO ii:instruction pp:predicate
+a_PO :
+    #(APO info)
+;
+
+info :
+    #(B_IMPLIES 
+        predicate 
+        goal
+    )
+;
+
+goal!:
+        #(SUBST_TO ii:instruction pp:predicate
 {
 	if (ii == null)
 		// cas du skip qui produit null
@@ -169,7 +192,12 @@ goal!		:
 	else	// cas general
 		#goal = #(SUBST_TO, #pp,  #ii);
 }
-			)
+        )
+    |   #(t:BTRUE
+{
+    #goal = #t;
+}
+        )
 ;
 
 instruction	:

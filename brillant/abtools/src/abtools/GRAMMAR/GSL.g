@@ -27,6 +27,10 @@
 //      - Packaging
 //  October   2004      v 1.2
 //      - Debugging
+//  November  2004 
+//      - Add PO and APO token
+
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -111,12 +115,24 @@ options
 
 
 traitement 	:
+    #(PO
+            traitement
+            traitement
+     )
+    | apo
+;
+
+apo:
+    #(APO structure)
+;
+
+structure:
 !
-       	#(B_IMPLIES pr:predicate gg:goal
+    #(B_IMPLIES pr:predicate gg:goal
 {
-	#traitement = #(B_IMPLIES ,#pr ,#gg);
+	#structure = #(B_IMPLIES ,#pr ,#gg);
 }
-			)
+    )
 	;
 
 goal
@@ -138,6 +154,12 @@ goal
 	System.out.println("GSL-goal : on finit avec " + #res.toStringList());
 }
 			)
+    |
+        #(t:BTRUE
+{
+    #goal = #t;
+}
+        )
 	;
 
 gsl [MyNode pr]  returns [MyNode result]

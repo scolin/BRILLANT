@@ -1886,19 +1886,7 @@ new_predicate:
 
 
 // Somes imaginaries tokens for conflict
-dummy 		:
-        UNARY_ADD
-    |	UNARY_MINUS
-        
-    |	APPLY_TO
-    |	B_SELECTOR
-    |	LIST_VAR
-    |	PARENT
-        
-    |	B_NOT
-    |	B_DOM
-    |	B_RAN
-
+dummy :
     |   PARALLEL
     |   OP_DEF
     |   INSET

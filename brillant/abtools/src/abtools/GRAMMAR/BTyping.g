@@ -90,6 +90,9 @@
 //
 //                      v 1.3
 //              - add some trace
+//
+// November     2004    v 1.4
+//              - Add basic functor
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -2518,17 +2521,25 @@ predicate 	returns [Type theType]
  	Type tmpType 	= new Type();
 }
 		:
-				#(t0:B_NOT 
-					newType1 = predicate
+    #(t0:B_NOT 
+            newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t0, new BOOL(), newType1);
 
 	theType.setLineNumber(#t0.getLineNum());				// On reaffecte le numero de ligne
 	#t0.setBType(theType);	
 }
-				)
-			|
-				#(o0:B_RAN 
+    )
+|    #(a0:B_MAX 
+        newType1 = predicate
+{ 
+ 	theType = compatibilityReduceType (#a0, new SET(), newType1);
+
+	theType.setLineNumber(#a0.getLineNum());				// On reaffecte le numero de ligne
+	#a0.setBType(theType);	
+}
+    )
+|   #(o0:B_RAN 
 					newType1 = predicate
 { 
 // A FAIRE
@@ -2537,10 +2548,9 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#o0.getLineNum());				// On reaffecte le numero de ligne
 	#o0.setBType(theType);	
 }
-				)
-			|
-				#(o1:B_DOM 
-					newType1 = predicate
+    )
+|	#(o1:B_DOM 
+        newType1 = predicate
 { 
 // A FAIRE
  	theType = compatibilityReduceType (#o1, new BOOL(), newType1);
@@ -2548,18 +2558,18 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#o1.getLineNum());				// On reaffecte le numero de ligne
 	#o1.setBType(theType);	
 }
-				)
-			|	#(t1:B_AND
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t1:B_AND
+        newType  = predicate
+        newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t1, newType, newType1);
 
 	theType.setLineNumber(#t1.getLineNum());				// On reaffecte le numero de ligne
 	#t1.setBType(theType);	
 }
-				)	
-			|	#(t2:"or" 
+    )	
+|	#(t2:"or" 
 					newType  = predicate
 					newType1 = predicate
 { 

@@ -18,6 +18,8 @@
 //  September 2004          v 0.3
 //      - Pretty Print
 //      - Change LExpression in Expression
+//  November 2004
+//      - Add basic functor
 
 
 //
@@ -469,9 +471,12 @@ predInvertedParam:
 // in some case I can write ran(f) or ran f
 protected
 predParentInverted:	
-                    r:"ran"^ {#r.setType(B_RAN);}  	pred_parent (B_TILDE^)? 
-				|   n:"not"^ {#n.setType(B_NOT);}  	pred_parent (B_TILDE^)?
-				|   d:"dom"^ {#d.setType(B_DOM);}  	pred_parent (B_TILDE^)?
+                    r:"ran"^  {#r.setType(B_RAN);}  	pred_parent (B_TILDE^)? 
+				|   n:"not"^  {#n.setType(B_NOT);}  	pred_parent (B_TILDE^)?
+				|   d:"dom"^  {#d.setType(B_DOM);}  	pred_parent (B_TILDE^)?
+                |   e:"min"^  {#e.setType(B_MIN);}  	pred_parent (B_TILDE^)?
+                |   f:"max"^  {#f.setType(B_MAX);}  	pred_parent (B_TILDE^)?
+                |   g:"card"^ {#g.setType(B_CARD);}  	pred_parent (B_TILDE^)?
                 |   				                pred_parent (B_TILDE^)?
 						 
 ;
@@ -839,17 +844,21 @@ list_var	:
 
 // Somes imaginaries tokens for conflict
 dummy 		:
-				UNARY_ADD
-			|	UNARY_MINUS
+        UNARY_ADD
+    |	UNARY_MINUS
+        
+    |	APPLY_TO
+    |	B_SELECTOR
+    |	LIST_VAR
+    |	PARENT
 
-			|	APPLY_TO
-			|	B_SELECTOR
-			|	LIST_VAR
-			|	PARENT
-
-			|	B_NOT
-			|	B_DOM
-			|	B_RAN
+// Basic Functor        
+    |	B_NOT
+    |	B_DOM
+    |	B_RAN
+    |   B_MIN
+    |   B_MAX
+    |   B_CARD
 ;
 
 // My Expression lexer

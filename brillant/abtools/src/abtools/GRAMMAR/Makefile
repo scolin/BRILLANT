@@ -36,6 +36,8 @@
 #       June            2004    Change CodeGenerator to BCodeGenerator			V 0.12
 
 #       September       2004    Change LExpression in Expression                        V 0.13
+#	November	2004    Introduce PO						V 0.14
+#                               separate Treewalker in Two part
 
 # ABTools is free software; you can redistribute it and/or modify it
 # under the terms of the GNU Lesser General Public License as published
@@ -80,36 +82,45 @@ javafiles =  		\
 		BLexer.java  				BParser.java							\
 		BPrimeTokenTypes.java			BPrimeLexer.java   			BPrimeParser.java	\
 		BEventTokenTypes.java 			BEventLexer.java 			BEventParser.java 	\
+		BSystemTokenTypes.java			BSystemLexer.java 			BSystemParser.java 	\
+		ExpressionTreeWalkerTokenTypes.java	ExpressionTreeWalker.java    					\
 		TreeWalkerTokenTypes.java		TreeWalker.java    						\
+		POWalker.java				POWalkerTokenTypes.java						\
+		BXML.java 				BXMLTokenTypes.java						\
 		BTypingTokenTypes.java 			BTyping.java 							\
 		POTokenTypes.java 			generic.java							\
 		PO_GSLTokenTypes.java			Substitution.java						\
 		GSLTokenTypes.java			GSL.java 		\
-		BSystemTokenTypes.java			BSystemLexer.java 			BSystemParser.java 	\
 		BEventTokenTypes.java 			BEventLexer.java 			BEventParser.java 	\
 		EventTreeWalkerTokenTypes.java		EventTreeWalker.java  					\
 		NormalizeTokenTypes.java 		Normalize.java 						\
 		SystemTreeWalkerTokenTypes.java 	SystemTreeWalker.java 		                       \
 		BCodeGeneratorTokenTypes.java		BCodeGenerator.java 					\
-		GeneralisedSubstitutionLanguageTokenTypes.java 	GeneralisedSubstitutionLanguageLexer.java	GeneralisedSubstitutionLanguageParser.java
+		GeneralisedSubstitutionLanguageTokenTypes.java 	GeneralisedSubstitutionLanguageLexer.java	\
+		GeneralisedSubstitutionLanguageParser.java							
 
 classfiles =  		\
 		ExpressionTokenTypes.class		ExpressionLexer.class		ExpressionParser.class	\
 		BTokenTypes.class			BLexerTokenTypes.class	 				\
 		BLexer.class                    	BParser.class						\
+		ExpressionTreeWalkerTokenTypes.class	ExpressionTreeWalker.class    				\
+		BSystemTokenTypes.class			BSystemLexer.class       	BSystemParser.class	\
 		BPrimeTokenTypes.class   		BPrimeLexer.class		BPrimeParser.class	\
 		BEventTokenTypes.class 			BEventLexer.class       	BEventParser.class	\
+		TreeWalkerTokenTypes.class		TreeWalker.class                 			\
+		POWalker.class				POWalkerTokenTypes.class				\
+		BXML.class 				BXMLTokenTypes.class						\
 		POTokenTypes.class  			generic.class		\
-		PO_GSLTokenTypes.class			Substitution.class       				\
-		BSystemTokenTypes.class			BSystemLexer.class       	BSystemParser.class	\
+		PO_GSLTokenTypes.class			Substitution.class      				\
 		GSLTokenTypes.class		GSL.class		\
 		SystemTreeWalkerTokenTypes.class	SystemTreeWalker.class           	                \
 		NormalizeTokenTypes.class		Normalize.class            	 			\
-		TreeWalkerTokenTypes.class		TreeWalker.class                 			\
 		EventTreeWalkerTokenTypes.class		EventTreeWalker.class           			\
 		BTypingTokenTypes.class			BTyping.class						\
 		BCodeGeneratorTokenTypes.class		BCodeGenerator.class 			\
-		GeneralisedSubstitutionLanguageTokenTypes.class	GeneralisedSubstitutionLanguageLexer.class 	GeneralisedSubstitutionLanguageParser.class
+		GeneralisedSubstitutionLanguageTokenTypes.class		GeneralisedSubstitutionLanguageLexer.class 	\
+		GeneralisedSubstitutionLanguageParser.class	
+
 
 include ../../make/make.inc
 
@@ -184,10 +195,10 @@ BSystemLexer.java BSystemParser.java BSystemTokenTypes.java : B.g BSystem.g
 	$(ANTLR) -glib "expandedB.g" BSystem.g 2> BSystem.g.err
 #	$(ANTLR) -trace -glib "expandedB.g" BSystem.g 2> BSystem.g.err
 
-SystemTreeWalker.java SystemTreeWalkerTokenTypes.java : TreeWalker.g SystemTreeWalker.g
+SystemTreeWalker.java SystemTreeWalkerTokenTypes.java : ExpressionTreeWalker.g TreeWalker.g SystemTreeWalker.g
 	@echo "Generation du TreeWalker pour le BSystem"
-	$(ANTLR) -glib "TreeWalker.g" SystemTreeWalker.g 2> SystemTreeWalker.g.err
-#	$(ANTLR) -trace -glib "TreeWalker.g" SystemTreeWalker.g 2> SystemTreeWalker.g.err
+	$(ANTLR) -glib "expandedTreeWalker.g" SystemTreeWalker.g 2> SystemTreeWalker.g.err
+#	$(ANTLR) -trace -glib "expandedTreeWalker.g" SystemTreeWalker.g 2> SystemTreeWalker.g.err
 
 # Generation du BEvent 
 # ---------------------
@@ -196,10 +207,6 @@ BEventLexer.java BEventParser.java BEventTokenTypes.java : B.g BEvent.g
 	$(ANTLR) -glib "expandedB.g" BEvent.g 2> BEvent.g.err
 #	$(ANTLR) -trace -glib "expandedB.g" BEvent.g
 
-EventTreeWalker.java EventTreeWalkerTokenTypes.java : TreeWalker.g EventTreeWalker.g
-	@echo "Generation du TreeWalker pour le B Event"
-	$(ANTLR) -glib "TreeWalker.g" EventTreeWalker.g 2> EventTreeWalker.g.err 
-#	$(ANTLR) -trace -glib "TreeWalker.g" EventTreeWalker.g 2> EventTreeWalker.g.err 
 
 # Generation des parcoureurs d'arbre 
 # ----------------------------------
@@ -215,17 +222,28 @@ NormalizeTokenTypes.java Normalize.java : BTokenTypes.java Normalize.g
 normTrace: Normalize.g
 	$(ANTLR) -debug Normalize.g
 
+# Imprimeurs
+# ----------
+ExpressionTreeWalkerTokenTypes.java ExpressionTreeWalker.java : BPrimeTokenTypes.java ExpressionTreeWalker.g
+	@echo "Generation du TreeWalker pour le langage d'expression"
+	$(ANTLR) ExpressionTreeWalker.g 2> ExpressionTreeWalker.g.err
+#	$(ANTLR) -trace ExpressionTreeWalker.g 2> ExpressionTreeWalker.g.err
 
-# Imprimeur
-TreeWalkerTokenTypes.java TreeWalker.java : BTokenTypes.java TreeWalker.g
+TreeWalkerTokenTypes.java TreeWalker.java : EventTreeWalker.g TreeWalker.g
 	@echo "Generation du TreeWalker pour le langage B"
-	$(ANTLR) TreeWalker.g 2> TreeWalker.g.err
-#	$(ANTLR) -trace TreeWalker.g 2> TreeWalker.g.err
+	$(ANTLR) -glib "ExpressionTreeWalker.g" TreeWalker.g 2> TreeWalker.g.err
+#	$(ANTLR) -trace -glib "ExpressionTreeWalker.g" TreeWalker.g 2> TreeWalker.g.err
 
-# Imprimeur
-#BXMLTokenTypes.java BXML.java : BSystemTokenTypes.java BXML.g
-BXML: BSystemTokenTypes.java BXML.g
-	$(ANTLR) BXML.g 2> BXML.g.err
+EventTreeWalker.java EventTreeWalkerTokenTypes.java : TreeWalker.g EventTreeWalker.g
+	@echo "Generation du TreeWalker pour le B Event"
+	$(ANTLR) -glib "expandedTreeWalker.g" EventTreeWalker.g 2> EventTreeWalker.g.err 
+#	$(ANTLR) -trace -glib "expandedTreeWalker.g" EventTreeWalker.g 2> EventTreeWalker.g.err 
+
+# Imprimeur 
+BXML.java BXMLTokenTypes.java : POWalker.g BXML.g
+	@echo "Génération du générateur de XML pour les machines B"
+#	$(ANTLR) -glib "POWalker.g" BXML.g 2> BXML.g.err
+	$(ANTLR) -trace -glib "POWalker.g" BXML.g 2> BXML.g.err
 
 # Typage 
 BTyping.java BTypingTokenTypes.java : BTokenTypes.java BTyping.g
@@ -245,6 +263,13 @@ PO_GSLTokenTypes.java Substitution.java : BTokenTypes.java  POTokenTypes.java Su
 
 GSLTokenTypes.java GSL.java : PO_GSLTokenTypes.java GSL.g
 	$(ANTLR) GSL.g 2> GSL.g.err
+
+# Impression de PO
+# -----------------
+POWalker.java POWalkerTokenTypes.java : POWalker.g
+	@echo "Generateur d'imprimeur de PO"
+#	$(ANTLR) POWalker.g 2> POWalker.g.err
+	$(ANTLR) -trace POWalker.g 2> POWalker.g.err
 
 # Generation du BCodeGenerator
 # ----------------------------
