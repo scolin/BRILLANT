@@ -7,6 +7,7 @@ Standards-Version: 3.0.1
 Package: brillant-bcaml
 Architecture: any
 Depends: ${shlibs:Depends}
+Suggests: rxp
 Description: Bparser and Bgop for B formal specifications
  The Bparser module is a software designed to implement
   - a lexical analysis 
