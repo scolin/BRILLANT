@@ -333,7 +333,7 @@ let clauses lst =
     let b = cl_sets lst in
       match b with
 	  [] -> ""
-	| _ -> "SETS\n"^(entree(separateur (List.map code_sets b) " ^"))^"\n"
+	| _ -> "SETS\n"^(entree(separateur (List.map code_sets b) " ;"))^"\n"
   and v2 =
     let c = cl_uses lst in
       match c with
