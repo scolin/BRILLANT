@@ -12,7 +12,7 @@ CP = cp
 ECHO = echo
 MAKE = make -s
 
--include ./brillant.conf
+-include ./cvsdev.conf
 
 -include /etc/brillant.conf
 
@@ -42,7 +42,7 @@ LOG = "| grep syntax > $(DATE).err"
 status:
 	@echo "Projets		$(PRJS0)"
 	@echo "CLASS		$(CLASS)"
-	@echo "NAMES		$(NAMES)"
+#	@echo "NAMES		$(NAMES)"
 	@echo "PROJECT		$(PROJECT)"
 	@echo "BBENCHBASE	$(BBENCHBASE)"
 	@echo "OUTBASE		$(OUTBASE)"
@@ -58,7 +58,7 @@ status:
 
 
 bench:
-	for p in $(NAMES); do\
+	for p in $(PROJECT); do\
 	$(BRILLANT) -s NAME=$$p parse ;\
 	$(BRILLANT) -s NAME=$$p xmlcheck ;\
 	$(BRILLANT) -s NAME=$$p latex ;\
