@@ -18,9 +18,11 @@ all: $(ARCH)-code
 
 
 INCDIRS+= +labltk
+INCDIRS+=../amn
 INCDIRS+=../loclb
 INCDIRS+=../ocl
 
+LIBDIRS+=../amn
 LIBDIRS+=../loclb
 LIBDIRS+=../ocl
 
