@@ -20,6 +20,11 @@ Problem		how it looks like in the B source
 Solution	how can ot be corrected (aka workaround)
 ----------------
 
+Tag		bug_prj1
+Explanation	Projection are badly defined in the Bparser... 
+Problem		prj1(setB,setC)(xx)  do not parse
+Solution	no (we should take the time to investigate!)
+
 Tag		syn_deftoken
 Explanation	A definition "token" (call/id) can occure everywhere !!
 Problem		... & def2 & def3 &
