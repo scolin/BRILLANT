@@ -351,7 +351,7 @@ type predicate =
 
 (*** Définition des composants d'une machine B ***)
 
-(** un INVARIANT est composé d'une liste de prédicats *)              
+(** un INVARIANT est composé d'une liste de prédicats *)
 type invariant = Invariant of predicate list ;;
 
 (** caractérisation des substitutions en B *)
@@ -638,7 +638,7 @@ and def_operations u =
   in Operations(List.map def_op u)
 ;;
 
-(* création d'une machine B vide *)
+(** création d'une machine B vide *)
 let new_machine = Machine(def_ident "Vide",
 			Sets [],
 			Uses [],

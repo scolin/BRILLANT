@@ -422,7 +422,7 @@ and op_str = function
   | _ -> failwith "op_str()"
 
 (** écriture des expressions gauches *)
-and exp_gauche b =
+and exp_gauche_str b =
   match b with
       Ima (u,v) -> "Ima (Var("^(devar u)^") "^"Var("^(devar v)^") )"
     | Val u -> "Val ("^(devar u)^") "
@@ -493,7 +493,7 @@ and pred_str b =
 (** écriture des alias *)
 and def_str b =
   match b with
-      Definition1 (u,v) -> (exp_gauche u)^(exp_str v)
+      Definition1 (u,v) -> (exp_gauche_str u)^(exp_str v)
     | Definition2 u -> pred_str u
 
 (** écriture des opérations *)
