@@ -1,0 +1,48 @@
+$Id$
+
+
+
+================================================
+Diagrammes UML explicatifs (créés avec Poseidon)
+================================================
+
+
+
+
+
+Diagramme d'activité : ocl2b.zuml
+---------------------------------
+   --> description du processus de conversion d'un modèle UML
+       (accompagné de contraintes OCL) en machines B
+
+
+
+Diagrammes de classes
+---------------------
+
+* uml.zuml : méta-modèle de la syntaxe abstraite d'UML
+  ----------------------------------------------------
+   --> seuls les aspects d'UML utiles à la conversion vers B sont modélisés
+       (à savoir les diagrammes de classes
+        et les diagrammes d'états-transitions)
+
+   --> un modèle UML est composé d'une ou plusieurs classes
+       et d'un nombre quelconque d'associations ;
+       à une classe donnée, on peut associer
+       (en plus des attributs, opérations, et de la multiplicité) :
+       - les éventuelles classes qui héritent de cette classe
+       - un nb quelconque de diagrammes d'états-transitions
+       - un ensemble de contraintes OCL (cf. fichier ocl.zuml)
+
+
+* ocl.zuml : méta-modèle de la syntaxe abstraite d'OCL
+  ----------------------------------------------------
+   --> ce diagramme est relié à celui de syntaxe abstraite d'UML
+       (cf. fichier uml.zuml) par le biais d'OCL_Expression
+
+
+* b.zuml : méta-modèle de la syntaxe abstraite de B
+  -------------------------------------------------
+   --> seule la partie de B pouvant résulter de la traduction
+       d'une contrainte OCL est modélisée
+
