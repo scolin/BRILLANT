@@ -47,7 +47,12 @@ TYPER = ./tools/$(TYPEREXEC)
 
 MCHS = $(wildcard $(TEST)/*.mch)
 
+localtest:
+	cp $(TYPER) /usr/local/bin/btyper
+
 tunit:
 	for m in $(MCHS); do\
 	$(TYPER) $$m;\
 	done
+
+include Makefile.odoc
