@@ -13,3 +13,4 @@ BBENCHDIR=bbench
 install:
 	mkdir -p $(BRILLANT)/$(BBENCHDIR)/
 	cp -R classic/ $(BRILLANT)/$(BBENCHDIR)/
+	find $(BRILLANT)/$(BBENCHDIR)/ -name CVS | xargs rm -rf

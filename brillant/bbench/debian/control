@@ -1,12 +1,15 @@
 Source: brillant-bbench
-Section: unknown
+Section: libs
 Priority: optional
-Maintainer: Georges Mariano <mariano@comix>
+Maintainer: Georges Mariano <georges.mariano@inrets.fr>
 Build-Depends: debhelper (>= 4.0.0)
 Standards-Version: 3.6.0
 
 Package: brillant-bbench
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}
-Description: <insert up to 60 chars description>
- <insert long description, indented with spaces>
+Description: The B Bench for the BRILLANT project
+ This package provides B projects for the BRILLANT platform's tools. 
+ This version contains: 
+ * the boiler project
+ * a process scheduler project
