@@ -77,7 +77,7 @@ and
       set = 
   | SetAbstDec of id
   | SetEnumDec of id * ids  
-  | SetRecordsDec of id * recordsItem list
+  | SetRecordsDec of id * B.recordsItem list
 and
       instance = path * expr list 
 and 

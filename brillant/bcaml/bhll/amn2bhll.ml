@@ -280,130 +280,20 @@ and operation (oper_name,oper_out,oper_in,body) =
   BMod.Value_str (id oper_name,B.Operations ([],[],substitution body)) (* provisoire *)
 						    
 (* voir pb sur l'oper_out *)	  
-						    
+
+(*DP Grand netoyage...*)						    
 and predicate p = p
-(*DP 30/9/03
-  match p with
-    | Blast.PredParen p' -> B.PredParen (predicate p')
-    | Blast.PredNegation p' -> B.PredNegation (predicate p')
-    | Blast.PredExists (id_list,p') -> B.PredExists ((List.map id id_list),predicate p')
-    | Blast.PredForAll (id_list,p') -> B.PredForAll ((List.map id id_list),predicate p')
-    | Blast.PredBin (op2,p1,p2) -> B.PredBin (op2,predicate p1,predicate p2)
-    | Blast.PredAtom (op2,e1,e2) -> B.PredAtom (op2,expr e1,expr e2)
-*)
 
 and instance (pathident,expr_list) = pathident (* pour l instant....*)
-  
 and expr exp = exp
-(*DP 30/9/03
-  match exp with
-    | Blast.ExprParen exp' -> B.ExprParen (expr exp')
-    | Blast.ExprId i -> B.ExprId (Pident (id i))
-    | Blast.ExprFunCall (exp',expr_list) -> B.ExprFunCall (expr exp',List.map expr expr_list)
-    | Blast.ExprBin (op2,exp1,exp2) -> B.ExprBin (op2,expr exp1,expr exp2)  
-    | Blast.ExprUn (op1,exp') -> B.ExprUn (op1,expr exp')
-    | Blast.ExprSeq expr_seq -> B.ExprSeq (exprSeq expr_seq)
-    | Blast.ExprSet expr_set -> B.ExprSet (exprSet expr_set)
-    | Blast.RelSet (exp1,exp2) -> B.RelSet (expr exp1,expr exp2) 
-    | Blast.RelSeqComp (exp1,exp2) -> B.RelSeqComp [expr exp1;expr exp2]
-    | Blast.ExprNumber num -> B.ExprNumber (number num) 
-    | Blast.ExprString s -> B.ExprString s
-    | Blast.ExprRecords exprec -> B.ExprRecords (exprRecords exprec) 
-    | Blast.ExprNuplet expr_list -> B.ExprNuplet (List.map expr expr_list) 
-    | Blast.ExprSIGMA (id_list,pred,exp) -> B.ExprSIGMA (List.map id id_list,predicate pred,expr exp)
-    | Blast.ExprPI (id_list,pred,exp) -> B.ExprSIGMA (List.map id id_list,predicate pred,expr exp)
-    | Blast.ExprLambda (id_list,pred,exp) -> B.ExprSIGMA (List.map id id_list,predicate pred,expr exp)
-    | Blast.ExprBool b -> B.ExprBool (boolConstant b)
-*)
-
-and boolConstant b = 
-  match b with
-      Blast.TrueConstant -> true
-    | Blast.FalseConstant -> false
-      
 and exprSeq exp =
   match exp with
-    | B.SeqEnum expr_list -> B.SeqEnum (List.map expr expr_list) 
-    | B.SeqEmpty -> B.SeqEmpty
-
+  | B.SeqEnum expr_list -> B.SeqEnum (List.map expr expr_list) 
+  | B.SeqEmpty -> B.SeqEmpty
 and exprSet exp = exp
-(*DP 30/9/03
-  match exp with
-   | Blast.SetEmpty -> B.SetEmpty
-   | Blast.SetRange (expr1,expr2) -> B.SetRange (expr expr1,expr expr2)
-   | Blast.SetPredefined set_name -> B.SetPredefined (setname set_name)
-   | Blast.SetEnum expr_list -> B.SetEnum (List.map expr expr_list) 
-   | Blast.SetCompr expr_list -> B.SetCompr (List.map expr expr_list) 
-   | Blast.SetComprPred (id_list,pred) -> B.SetComprPred (List.map id id_list,predicate pred) 
-   | Blast.SetUnionQuantify (id_list,pred,exp) -> B.SetUnionQuantify (List.map id id_list,predicate pred,expr exp)
-   | Blast.SetInterQuantify (id_list,pred,exp) -> B.SetInterQuantify (List.map id id_list,predicate pred,expr exp)
-*)
-
 and setname s = s
-(*DP 30/9/03
-  match s with
-    | Blast.NAT -> B.NAT
-    | Blast.NATURAL -> B.NATURAL
-    | Blast.NAT1 -> B.NAT1
-    | Blast.NATURAL1 -> B.NATURAL1
-    | Blast.INTEGER -> B.INTEGER
-    | Blast.INT -> B.INT
-    | Blast.STRING -> B.STRING
-    | Blast.BOOL -> B.BOOL
-*)
-and exprRecords exp =
-  match exp with
-    | Blast.RecordsWithField recordsItem_list -> raise (NotYetImplemented ("exprRecords","RecordsWithField"))
-    | Blast.Records expr_list -> B.Records (List.map expr expr_list) 
-    | Blast.RecordsAccess (exp,i) -> B.RecordsAccess (expr exp,Pident (id i))
-
-and number num =
-  match num with
-    | Blast.MinNumber -> B.MinNumber
-    | Blast.Number i -> B.Number i
-    | Blast.MaxNumber -> B.MaxNumber
-
+and number num = num
 and substitution subst = subst
-(*  match subst with
-    | Blast.SubstOperCall (id_list,i,expr_list) -> B.SubstOperCall(List.map path id_list,Pident (id i),List.map expr expr_list)
-    | Blast.SubstBlock sub -> B.SubstBlock (substitution sub)
-    | Blast.SubstPrecondition (pred,subst) -> B.SubstPrecondition (predicate pred,substitution subst)
-    | Blast.SubstAssertion (pred,subst) -> B.SubstAssertion (predicate pred,substitution subst)
-    | Blast.SubstChoice subst_list -> B.SubstChoice (List.map substitution subst_list)
-    | Blast.SubstIf (l,subst_opt) ->
-	let sub =
-	  match subst_opt with
-	    | Some s -> Some (substitution s)
-	    | None -> None 
-	in
-	  B.SubstIf (List.map (fun (x1,x2) -> (predicate x1,substitution x2)) l,sub)
-    | Blast.SubstSelect (l,subst_opt) ->
-	let sub =
-	  match subst_opt with
-	    | Some s -> Some (substitution s)
-	    | None -> None 
-	in
-	  B.SubstSelect (List.map (fun (x1,x2) -> (predicate x1,substitution x2)) l,sub)
-    | Blast.SubstCase (exp,l,subst_opt) ->
-	let sub =
-	  match subst_opt with
-	    | Some s -> Some (substitution s)
-	    | None -> None 
-	in
-	B.SubstCase (expr exp,List.map (fun (x1,x2) -> (List.map expr x1,substitution x2)) l,sub)
-    | Blast.SubstAny (id_list,pred,subst) -> B.SubstAny (List.map id id_list,predicate pred,substitution subst)
-    | Blast.SubstLet (id_list,pred,subst) -> B.SubstLet (List.map id id_list,predicate pred,substitution subst)
-    | Blast.SubstVar (id_list,subst) -> B.SubstVar (List.map id id_list,substitution subst)
-    | Blast.SubstWhile (pred1,subst,exp,pred2) -> B.SubstWhile (predicate pred1,substitution subst,expr exp,predicate pred2)
-    | Blast.SubstSkip -> B.SubstSkip
-    | Blast.SubstSequence (subst1,subst2) -> B.SubstSequence (substitution subst1,substitution subst2)
-    | Blast.SubstParallel (subst1,subst2) -> B.SubstSequence (substitution subst1,substitution subst2)
-    | Blast.SubstBecomeSuch (id_list,pred) -> B.SubstBecomeSuch (List.map path id_list,predicate pred)
-    | Blast.SubstSetEqualIds (id_list,expr_list ) -> B.SubstSetEqualIds (List.map path id_list,List.map expr expr_list)
-    | Blast.SubstSetEqualFun (expr1,expr_list,expr2) -> B.SubstSetEqualFun (expr expr1,List.map expr expr_list,expr expr2)
-    | Blast.SubstSetEqualRecords (expr_rec,exp) -> raise (NotYetImplemented ("substitution","SubsSetEqualFun"))
-    | Blast.SubstSetIn (id_list,exp) -> B.SubstSetIn (List.map path id_list,expr exp)
-*)
 and set s =
   match s with
     | Blast.SetAbstDec i -> 
