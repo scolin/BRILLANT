@@ -1,0 +1,34 @@
+$Id$
+
+Ce répertoire est destiné à recueillir des exemples de spécifications 
+formelles B à utiliser comme jeux de tests pour les outils.
+
+Afin de préserver une organisation minimale, il est convenu de respecter 
+dans la mesure du possible les conventions suivantes:
+
+Ce répertoire est consacré au langage B «prime».
+
+Le langage B prime est définit dans le rapport technique suivant:
+ Georges Mariano, Jean-Louis Boulanger et Bruno Tatibouet
+ Revisiting B language syntax
+ Laboratoire CEDRIC-CNAM
+ 1999
+ TR 99-07
+
+Chaque contribution doit présenter une structure uniforme de projet :
+
+	* un répertoire maître donnant le nom de la contribution
+
+	* un répertoire 'spec' contenant les spécifications formelles
+
+	* les autres répertoires nécessaires
+
+	* un certain ensemble de noms de répertoires auxiliaires 
+	devraient être considérés comme «réservés» (à discuter)
+
+	bdp lang	compatibilité Atelier B
+	xml, tex, gop	 
+
+
+Contacts :	mailto:georges.mariano@inrets.fr
+========	mailto:jean-louis.boulanger@utc.fr
