@@ -313,202 +313,202 @@ and replace_id x e i=
 (* This function replaces identifier x by identifier y in the third
 parameter. Very useful indeed when including or using a prefixed machine *)
 
-let rec idchange_expr x y expression=
+let rec id_subst_expr x y expression=
   match expression with
     | ExprUn(op,e1) ->
-	ExprUn(op, idchange_expr x y e1)
+	ExprUn(op, id_subst_expr x y e1)
     | ExprBin(op,e1,e2) ->
-	ExprBin(op, idchange_expr x y e1, idchange_expr x y e2 )
+	ExprBin(op, id_subst_expr x y e1, id_subst_expr x y e2 )
     | ExprParen(exp) ->
-	ExprParen(idchange_expr x y exp)   
+	ExprParen(id_subst_expr x y exp)   
     | ExprId(i) ->
-	ExprId( idchange_id x y i)
+	ExprId( id_subst_id x y i)
     | ExprFunCall(expr,exprlist) ->
-	let e1 = idchange_expr x y expr in
-	let e2 = List.map (idchange_expr x y) exprlist in
+	let e1 = id_subst_expr x y expr in
+	let e2 = List.map (id_subst_expr x y) exprlist in
 	  ExprFunCall(e1,e2)
     | ExprSeq(expseq) ->
-	ExprSeq( idchange_exprSeq x y expseq )
+	ExprSeq( id_subst_exprSeq x y expseq )
     | ExprSet(expset) ->
-	ExprSet( idchange_exprSet x y expset )
+	ExprSet( id_subst_exprSet x y expset )
     | RelSet(e1, e2) ->
-	RelSet( idchange_expr x y e1, idchange_expr x y e2 )
+	RelSet( id_subst_expr x y e1, id_subst_expr x y e2 )
     | RelSeqComp(e1,e2) -> 
-	RelSeqComp( idchange_expr x y e1, idchange_expr x y e2 )
+	RelSeqComp( id_subst_expr x y e1, id_subst_expr x y e2 )
     | ExprRecords(exprec) ->
-	ExprRecords( idchange_exprRecords x y exprec )
+	ExprRecords( id_subst_exprRecords x y exprec )
     | ExprNuplet(exprs) ->
-	ExprNuplet( List.map (idchange_expr x y) exprs )	
+	ExprNuplet( List.map (id_subst_expr x y) exprs )	
     | ExprSIGMA(idents, e1, e2) ->
-	ExprSIGMA( idchange_ids x y idents, 
-		   idchange_pred x y e1, 
-		   idchange_expr x y e2)
+	ExprSIGMA( id_subst_ids x y idents, 
+		   id_subst_pred x y e1, 
+		   id_subst_expr x y e2)
     | ExprPI(idents, e1, e2) ->
-	ExprPI( idchange_ids x y idents, 
-		idchange_pred x y e1, 
-		idchange_expr x y e2)
+	ExprPI( id_subst_ids x y idents, 
+		id_subst_pred x y e1, 
+		id_subst_expr x y e2)
     | ExprLambda(idents, e1, e2) ->
-	ExprLambda( idchange_ids x y idents, 
-		    idchange_pred x y e1, 
-		    idchange_expr x y e2)
+	ExprLambda( id_subst_ids x y idents, 
+		    id_subst_pred x y e1, 
+		    id_subst_expr x y e2)
     | ExprBool(p) -> 
-	ExprBool( idchange_pred x y p)
+	ExprBool( id_subst_pred x y p)
     | ExprBoolConstant(_) | ExprNumber(_) | ExprString (_) -> expression 
 
 and 
-  idchange_exprSeq x y expseq=
+  id_subst_exprSeq x y expseq=
   match expseq with
     | SeqEnum(exps) -> 
-	SeqEnum( List.map (idchange_expr x y) exps )
+	SeqEnum( List.map (id_subst_expr x y) exps )
     | SeqEmpty -> 
 	expseq
 and 
-  idchange_exprSet x y expset=
+  id_subst_exprSet x y expset=
   match expset with
 
     | SetPredefined(_) -> 
 	expset
     | SetEnum(exps) ->
-	SetEnum( List.map (idchange_expr x y) exps )
+	SetEnum( List.map (id_subst_expr x y) exps )
     | SetCompr(exps) ->
-	SetCompr( List.map (idchange_expr x y) exps )
+	SetCompr( List.map (id_subst_expr x y) exps )
     | SetComprPred(ids, e1) ->
-	SetComprPred( idchange_ids x y ids , idchange_pred x y e1)
+	SetComprPred( id_subst_ids x y ids , id_subst_pred x y e1)
     | SetEmpty ->
 	expset
     | SetUnionQ(idents, e1, e2) ->
-	SetUnionQ(idchange_ids x y idents, 
-		  idchange_pred x y e1, 
-		  idchange_expr x y e2)
+	SetUnionQ(id_subst_ids x y idents, 
+		  id_subst_pred x y e1, 
+		  id_subst_expr x y e2)
     | SetInterQ(idents, e1, e2) ->
-	SetInterQ(idchange_ids x y idents, 
-		  idchange_pred x y e1, 
-		  idchange_expr x y e2)
+	SetInterQ(id_subst_ids x y idents, 
+		  id_subst_pred x y e1, 
+		  id_subst_expr x y e2)
 
-and idchange_exprRecords x y exprec=
+and id_subst_exprRecords x y exprec=
   match exprec with
     | RecordsWithField( recitemlist ) ->
 	let (idents, exps)=List.split recitemlist in
-	let identsdone=idchange_ids x y idents in 
-	let expsdone=List.map (idchange_expr x y) exps in
+	let identsdone=id_subst_ids x y idents in 
+	let expsdone=List.map (id_subst_expr x y) exps in
 	  RecordsWithField( List.combine identsdone  expsdone )
     | Records(exps) ->
-	Records( List.map (idchange_expr x y) exps )
+	Records( List.map (id_subst_expr x y) exps )
     | RecordsAccess(expr, ident) ->      
-	RecordsAccess( idchange_expr x y expr, idchange_id x y ident)
+	RecordsAccess( id_subst_expr x y expr, id_subst_id x y ident)
         
-and idchange_pred x y pred=
+and id_subst_pred x y pred=
   match pred with
     | PredParen(p) ->
-	mk_PredParen (idchange_pred x y p)
+	mk_PredParen (id_subst_pred x y p)
     | PredNegation(_) ->
 	let p=Pred_acc.pred_from pred in
-	  mk_PredNegation (idchange_pred x y p)
+	  mk_PredNegation (id_subst_pred x y p)
     | PredExists(_) ->
 	let v=Pred_acc.vars_from pred in
 	let p=Pred_acc.pred_from pred in
 	  mk_PredExists 
-   	    (idchange_ids x y v )
-   	    (idchange_pred x y p)
+   	    (id_subst_ids x y v )
+   	    (id_subst_pred x y p)
     | PredForAll(_) ->
 	let v=Pred_acc.vars_from pred in
 	let p=Pred_acc.pred_from pred in
 	  mk_PredForAll 
-   	    (idchange_ids x y v )
-   	    (idchange_pred x y p)
+   	    (id_subst_ids x y v )
+   	    (id_subst_pred x y p)
     | PredBin(op,p1,p2) ->
-	mk_PredBin op (idchange_pred x y p1) (idchange_pred x y p2)
+	mk_PredBin op (id_subst_pred x y p1) (id_subst_pred x y p2)
     | PredAtom(op,e1,e2) ->
-	mk_PredAtom op (idchange_expr x y e1) (idchange_expr x y e2)
+	mk_PredAtom op (id_subst_expr x y e1) (id_subst_expr x y e2)
 (* SC : à investiguer *)
-    | SubstApply(_) -> invalid_arg "idchange_pred : SubstApply construction"
-    | PredCall(_) -> invalid_arg "idchange_pred : PredCall construction"
+    | SubstApply(_) -> invalid_arg "id_subst_pred : SubstApply construction"
+    | PredCall(_) -> invalid_arg "id_subst_pred : PredCall construction"
 
 and 
-  idchange_subst x y subst=
+  id_subst_subst x y subst=
   match subst with
     | SubstOperCall(ids,id,exprlist) ->
 	mk_SubstOperCall 
-        (idchange_ids x y ids)
-        (idchange_id x y id)
-        (List.map (idchange_expr x y) exprlist)
+        (id_subst_ids x y ids)
+        (id_subst_id x y id)
+        (List.map (id_subst_expr x y) exprlist)
 
     | SubstBlock(_) ->
-	mk_SubstBlock (idchange_subst x y (subst_from subst))
+	mk_SubstBlock (id_subst_subst x y (subst_from subst))
     | SubstSetEqualIds(_) ->
 	let idents=allids_from subst in
 	let exprs=allexprs_from subst in
 	  mk_SubstSetEqualIds 
-	    (idchange_ids x y idents )
-	    (List.map (idchange_expr x y) exprs)
+	    (id_subst_ids x y idents )
+	    (List.map (id_subst_expr x y) exprs)
     | SubstSetEqualFun(expr1,exprlist,expr2) ->
 	mk_SubstSetEqualFun
-        (idchange_expr x y expr1)
-	(List.map (idchange_expr x y) exprlist)
-	(idchange_expr x y expr2)
+        (id_subst_expr x y expr1)
+	(List.map (id_subst_expr x y) exprlist)
+	(id_subst_expr x y expr2)
     | SubstSetEqualRecords(_) ->
 	let exprec=exprRecords_from subst in
 	let exp=expr_from subst in
 	  mk_SubstSetEqualRecords
-	    (idchange_exprRecords x y exprec)
-	    (idchange_expr x y exp)
+	    (id_subst_exprRecords x y exprec)
+	    (id_subst_expr x y exp)
     | SubstBecomeSuch(_) ->
 	let vars=allids_from subst in
 	let p=cond_from subst in
 	  mk_SubstBecomeSuch
-	    (idchange_ids x y vars)
-	    (idchange_pred x y p)
+	    (id_subst_ids x y vars)
+	    (id_subst_pred x y p)
     | SubstSetIn(_) ->
 	let vars=allids_from subst in
 	let exp=expr_from subst in 
 	  mk_SubstSetIn
-	    (idchange_ids x y vars)
-	    (idchange_expr x y exp)
+	    (id_subst_ids x y vars)
+	    (id_subst_expr x y exp)
     | SubstPrecondition(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
 	  mk_SubstPrecondition
-	    (idchange_pred x y c)
-	    (idchange_subst x y s)
+	    (id_subst_pred x y c)
+	    (id_subst_subst x y s)
     | SubstPost(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
 	  mk_SubstPost
-	    (idchange_subst x y s)
-	    (idchange_pred x y c)
+	    (id_subst_subst x y s)
+	    (id_subst_pred x y c)
     | SubstAssertion(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
 	  mk_SubstAssertion
-	    (idchange_pred x y c)
-	    (idchange_subst x y s)
+	    (id_subst_pred x y c)
+	    (id_subst_subst x y s)
     | SubstChoice(_) ->
 	let sl=allsubsts_from subst in
-	  mk_SubstChoice (List.map (idchange_subst x y) sl)
+	  mk_SubstChoice (List.map (id_subst_subst x y) sl)
     | SubstSkip ->
 	mk_SubstSkip
     | SubstSequence(_) ->
 	let (s1, s2)=twosubsts_from subst in
 	  mk_SubstSequence
-	    (idchange_subst x y s1)
-	    (idchange_subst x y s2)
+	    (id_subst_subst x y s1)
+	    (id_subst_subst x y s2)
     | SubstParallel(_) ->
 	let (s1, s2)=twosubsts_from subst in
 	  mk_SubstParallel
-	    (idchange_subst x y s1)
-	    (idchange_subst x y s2)
+	    (id_subst_subst x y s1)
+	    (id_subst_subst x y s2)
     | SubstIf(_) ->
 	let conds=allconds_from subst in
 	let thens=allsubsts_from subst in
 	let newelse=
 	  match (elsepart_from subst) with
 	    | None -> None
-	    | Some(s) -> Some( idchange_subst x y s)
+	    | Some(s) -> Some( id_subst_subst x y s)
 	in
 	  mk_SubstIf
 	    ( List.combine
-		(List.map (idchange_pred x y) conds)
-		(List.map (idchange_subst x y) thens)
+		(List.map (id_subst_pred x y) conds)
+		(List.map (id_subst_subst x y) thens)
 	    )
 	    newelse
     | SubstSelect(_) ->
@@ -517,27 +517,27 @@ and
 	let newelse=
 	  match (elsepart_from subst) with
 	    | None -> None
-	    | Some(s) -> Some( idchange_subst x y s)
+	    | Some(s) -> Some( id_subst_subst x y s)
 	in
 	  mk_SubstSelect
 	    ( List.combine
-		(List.map (idchange_pred x y) whens)
-		(List.map (idchange_subst x y) thens)
+		(List.map (id_subst_pred x y) whens)
+		(List.map (id_subst_subst x y) thens)
 	    )
 	    newelse
     | SubstCase(_) ->
 	let newcaseexpr=
-	  idchange_expr x y (expr_from subst) in
+	  id_subst_expr x y (expr_from subst) in
 	let neweithers=
 	  List.map 
-	    (List.map (idchange_expr x y) )
+	    (List.map (id_subst_expr x y) )
 	    (allexprLists_from subst) in
 	let newthens=
-	  List.map (idchange_subst x y) (allsubsts_from subst) in
+	  List.map (id_subst_subst x y) (allsubsts_from subst) in
 	let newelse=
 	  match (elsepart_from subst) with
 	    | None -> None
-	    | Some(s) -> Some( idchange_subst x y s)
+	    | Some(s) -> Some( id_subst_subst x y s)
 	in
 	  mk_SubstCase
 	    newcaseexpr
@@ -548,155 +548,155 @@ and
 	let cond=cond_from subst in
 	let s=subst_from subst in
 	  mk_SubstAny
-	    (idchange_ids x y idents)
-	    (idchange_pred x y cond)
-	    (idchange_subst x y s)
+	    (id_subst_ids x y idents)
+	    (id_subst_pred x y cond)
+	    (id_subst_subst x y s)
     | SubstLet(idents,conds,s) ->
 	mk_SubstLet
-	(idchange_ids x y idents)
-        (idchange_pred x y conds)
-	(idchange_subst x y s)
+	(id_subst_ids x y idents)
+        (id_subst_pred x y conds)
+	(id_subst_subst x y s)
 
     | SubstVar(_) ->
 	let idents=allids_from subst in
 	let s=subst_from subst in
 	  mk_SubstVar
-	    (idchange_ids x y idents)
-	    (idchange_subst x y s)
+	    (id_subst_ids x y idents)
+	    (id_subst_subst x y s)
     | SubstWhile(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
 	let (i,v)=whilepreds_from subst in
 	  mk_SubstWhile
-	    (idchange_pred x y c)
-	    (idchange_subst x y s)
-	    (idchange_expr x y i)
-	    (idchange_pred x y v)
+	    (id_subst_pred x y c)
+	    (id_subst_subst x y s)
+	    (id_subst_expr x y i)
+	    (id_subst_pred x y v)
 
 (* We can do replacement in such a construction, but we choose not to do it,
    because it makes rules unclear : it already denotes a replacement, and
    defining replacement of replacement of replacement... is complicated *)
 
-    | SubstInstanciation(_) -> invalid_arg "idchange_subst : SubstInstanciation construction"
+    | SubstInstanciation(_) -> invalid_arg "id_subst_subst : SubstInstanciation construction"
 
-and idchange_ids x y idents=
-  List.map (idchange_id x y) idents
+and id_subst_ids x y idents=
+  List.map (id_subst_id x y) idents
 
-and idchange_id x y i=
+and id_subst_id x y i=
   if x=i then y else i
 
-let idchange_operation x y (name, params_out, params_ini, body)=
+let id_subst_operation x y (name, params_out, params_ini, body)=
     Blast_mk.mk_operation
-      (idchange_id x y name)
-      (idchange_ids x y params_out)
-      (idchange_ids x y params_ini)
-      (idchange_subst x y body)
+      (id_subst_id x y name)
+      (id_subst_ids x y params_out)
+      (id_subst_ids x y params_ini)
+      (id_subst_subst x y body)
 
-let idchange_instance x y (mchid, exprs)=
+let id_subst_instance x y (mchid, exprs)=
   Blast_mk.mk_instance
-    (idchange_id x y mchid)
-    (List.map (idchange_expr x y) exprs)
+    (id_subst_id x y mchid)
+    (List.map (id_subst_expr x y) exprs)
 
-let idchange_defBody x y body=
+let id_subst_defBody x y body=
 match body with
   | PredDefBody(pred) -> 
-      Blast_mk.mk_PredDefBody (idchange_pred x y pred)
+      Blast_mk.mk_PredDefBody (id_subst_pred x y pred)
   | ExprDefBody(expr) -> 
-      Blast_mk.mk_ExprDefBody (idchange_expr x y expr)
+      Blast_mk.mk_ExprDefBody (id_subst_expr x y expr)
   | SubstDefBody(subst) -> 
-      Blast_mk.mk_SubstDefBody (idchange_subst x y subst)
+      Blast_mk.mk_SubstDefBody (id_subst_subst x y subst)
 
-let idchange_def x y defin=
+let id_subst_def x y defin=
   match defin with
     | Def(name, ids, body) -> 
 	Blast_mk.mk_Def 
-	(idchange_id x y name) 
-	(idchange_ids x y ids) 
-	(idchange_defBody x y body)
+	(id_subst_id x y name) 
+	(id_subst_ids x y ids) 
+	(id_subst_defBody x y body)
     | FileDef(_) -> defin
 
-let idchange_recordsItem x y (rid,rexpr)=
+let id_subst_recordsItem x y (rid,rexpr)=
   Blast_mk.mk_recordsItem 
-    (idchange_id x y rid)
-    (idchange_expr x y rexpr)
+    (id_subst_id x y rid)
+    (id_subst_expr x y rexpr)
 
-let idchange_set x y set=
+let id_subst_set x y set=
   match set with
-  | SetAbstDec(id) -> Blast_mk.mk_SetAbstDec (idchange_id x y id)
+  | SetAbstDec(id) -> Blast_mk.mk_SetAbstDec (id_subst_id x y id)
   | SetEnumDec(id, idlist) ->
       Blast_mk.mk_SetEnumDec
-      (idchange_id x y id)
-      (idchange_ids x y idlist)
+      (id_subst_id x y id)
+      (id_subst_ids x y idlist)
   | SetRecordsDec(id, records) ->
       Blast_mk.mk_SetRecordsDec
-      (idchange_id x y id)
-      (List.map (idchange_recordsItem x y) records)
+      (id_subst_id x y id)
+      (List.map (id_subst_recordsItem x y) records)
 
-let idchange_clause x y clause=
+let id_subst_clause x y clause=
   match clause with
     | Definitions(deflist) -> 
-	Blast_mk.mk_Definitions (List.map (idchange_def x y) deflist)
-    | Constraints(pred) -> Blast_mk.mk_Constraints (idchange_pred x y pred)
-    | Invariant(pred) -> Blast_mk.mk_Invariant (idchange_pred x y pred)
+	Blast_mk.mk_Definitions (List.map (id_subst_def x y) deflist)
+    | Constraints(pred) -> Blast_mk.mk_Constraints (id_subst_pred x y pred)
+    | Invariant(pred) -> Blast_mk.mk_Invariant (id_subst_pred x y pred)
 (* SC: Variant?... *)
-    | Variant(expr) -> Blast_mk.mk_Variant (idchange_expr x y expr)
-    | Sets(sets)-> Blast_mk.mk_Sets  (List.map (idchange_set x y) sets)
+    | Variant(expr) -> Blast_mk.mk_Variant (id_subst_expr x y expr)
+    | Sets(sets)-> Blast_mk.mk_Sets  (List.map (id_subst_set x y) sets)
     | Initialisation(subst) -> 
-	Blast_mk.mk_Initialisation (idchange_subst x y subst)
+	Blast_mk.mk_Initialisation (id_subst_subst x y subst)
     | ConstantsConcrete(ids) -> 
-	Blast_mk.mk_ConstantsConcrete (idchange_ids x y ids) 
+	Blast_mk.mk_ConstantsConcrete (id_subst_ids x y ids) 
     | ConstantsAbstract(ids) -> 
-	Blast_mk.mk_ConstantsAbstract (idchange_ids x y ids) 
+	Blast_mk.mk_ConstantsAbstract (id_subst_ids x y ids) 
     | ConstantsHidden(ids) -> 
-	Blast_mk.mk_ConstantsHidden (idchange_ids x y ids) 
-    | Properties(pred) -> Blast_mk.mk_Properties (idchange_pred x y pred)
+	Blast_mk.mk_ConstantsHidden (id_subst_ids x y ids) 
+    | Properties(pred) -> Blast_mk.mk_Properties (id_subst_pred x y pred)
     | Values(idexprs) ->
 	let (ids, exprs)=List.split idexprs in
 	  Blast_mk.mk_Values 
 	    (List.combine 
-	       (idchange_ids x y ids) 
-	       (List.map (idchange_expr x y) exprs))
+	       (id_subst_ids x y ids) 
+	       (List.map (id_subst_expr x y) exprs))
     | VariablesConcrete(ids) -> 
-	Blast_mk.mk_VariablesConcrete (idchange_ids x y ids)
+	Blast_mk.mk_VariablesConcrete (id_subst_ids x y ids)
     | VariablesAbstract(ids) -> 
-	Blast_mk.mk_VariablesAbstract (idchange_ids x y ids)
+	Blast_mk.mk_VariablesAbstract (id_subst_ids x y ids)
     | VariablesHidden(ids) -> 
-	Blast_mk.mk_VariablesHidden (idchange_ids x y ids)
+	Blast_mk.mk_VariablesHidden (id_subst_ids x y ids)
     | Assertions(preds) -> 
-	Blast_mk.mk_Assertions (List.map (idchange_pred x y) preds)
-    | Sees(ids) -> Blast_mk.mk_Sees (idchange_ids x y ids)
-    | Uses(ids) -> Blast_mk.mk_Uses (idchange_ids x y ids)
+	Blast_mk.mk_Assertions (List.map (id_subst_pred x y) preds)
+    | Sees(ids) -> Blast_mk.mk_Sees (id_subst_ids x y ids)
+    | Uses(ids) -> Blast_mk.mk_Uses (id_subst_ids x y ids)
     | Includes(insts) -> 
-	Blast_mk.mk_Includes (List.map (idchange_instance x y) insts)
+	Blast_mk.mk_Includes (List.map (id_subst_instance x y) insts)
     | Imports(insts) ->
-	Blast_mk.mk_Imports (List.map (idchange_instance x y) insts)
+	Blast_mk.mk_Imports (List.map (id_subst_instance x y) insts)
     | Operations(ops) -> 
-	Blast_mk.mk_Operations (List.map (idchange_operation x y) ops)
+	Blast_mk.mk_Operations (List.map (id_subst_operation x y) ops)
 (*MG
-    | Events(_) -> invalid_arg "idchange_clause : got events. Is it formally defined then, or are you only giving BCaml a try?" 
+    | Events(_) -> invalid_arg "id_subst_clause : got events. Is it formally defined then, or are you only giving BCaml a try?" 
 *)
-    | Promotes(ids) -> Blast_mk.mk_Promotes (idchange_ids x y ids)
+    | Promotes(ids) -> Blast_mk.mk_Promotes (id_subst_ids x y ids)
     | Extends(insts) ->
-	Blast_mk.mk_Extends (List.map (idchange_instance x y) insts)
+	Blast_mk.mk_Extends (List.map (id_subst_instance x y) insts)
 
-let idchange_head x y (id_head, ids)=
-  Blast_mk.mk_head (idchange_id x y id_head) (idchange_ids x y ids)
+let id_subst_head x y (id_head, ids)=
+  Blast_mk.mk_head (id_subst_id x y id_head) (id_subst_ids x y ids)
 
-let idchange_machine x y ast=
+let id_subst_machine x y ast=
   match ast with
     | Machine(head, cl) -> 
-	let newhead=idchange_head x y head in
-	let newclauses=List.map (idchange_clause x y) cl in
+	let newhead=id_subst_head x y head in
+	let newclauses=List.map (id_subst_clause x y) cl in
 	  Blast_mk.mk_Machine newhead newclauses
     | Refinement(head, refining, cl) ->
-	let newhead=idchange_head x y head in
-	let newrefining=idchange_id x y refining in
-	let newclauses=List.map (idchange_clause x y) cl in
+	let newhead=id_subst_head x y head in
+	let newrefining=id_subst_id x y refining in
+	let newclauses=List.map (id_subst_clause x y) cl in
 	  Blast_mk.mk_Refinement newhead newrefining newclauses
     | Implementation(head, implementing, cl) ->
-	let newhead=idchange_head x y head in
-	let newimplementing=idchange_id x y implementing in
-	let newclauses=List.map (idchange_clause x y) cl in
+	let newhead=id_subst_head x y head in
+	let newimplementing=id_subst_id x y implementing in
+	let newclauses=List.map (id_subst_clause x y) cl in
 	  Blast_mk.mk_Implementation newhead newimplementing newclauses
     | EmptyTree -> Blast_mk.mk_EmptyTree
 
@@ -768,7 +768,7 @@ let prefix_machine getPrefixables prefix ast=
 
   let update_machine aprefix someast id=
     let newid=prefix_id aprefix id in
-      idchange_machine id newid someast
+      id_subst_machine id newid someast
   in
     
     List.fold_left (update_machine prefix) ast prefixables

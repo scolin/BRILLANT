@@ -166,7 +166,7 @@ let subst_to_gsl ids_to_avoid_set substB=
 	let hugerenaming=List.combine (beforeids@idents) (idents@newids) in
 	let newpred=
 	  List.fold_right
-             ( fun (x,xnew) p -> Instanciation.idchange_pred x xnew p)
+             ( fun (x,xnew) p -> Instanciation.id_subst_pred x xnew p)
 	    hugerenaming
 	    pred
 	in
@@ -200,7 +200,7 @@ let gsl_apply substgsl predicate=
   let forbidden_set= ref 
       (Id_handling.Idset.union
 	 (Variables.all_vars_pred predicate)
-	 (Gsl_lib.all_vars_gsl substgsl)
+	 (Gsl_lib.all_vars substgsl)
       )
   in
   
@@ -363,7 +363,7 @@ let gsl_apply substgsl predicate=
       	  let uz=Gsl_acc.allids_from s2 in
       	  let us=Gsl_acc.gsl_from s2 in
 	  let uidset=Id_handling.set_from_ids uz in
-	  let s1_idset=Gsl_lib.all_vars_gsl s1 in
+	  let s1_idset=Gsl_lib.all_vars s1 in
 	    if (Id_handling.Idset.inter uidset s1_idset) = Id_handling.Idset.empty
 	    then Gsl_acc.mkGsl_uChoice uz (propagate_parallel s1 us)
 	    else
@@ -375,7 +375,7 @@ let gsl_apply substgsl predicate=
 				     newuz 
 				     !forbidden_set
 		  ;
-		  let newus=List.fold_right2 Gsl_lib.idchange_gsl olduz newuz us in
+		  let newus=List.fold_right2 Gsl_lib.id_subst olduz newuz us in
 		    Gsl_acc.mkGsl_uChoice newuz (propagate_parallel s1 newus)
 	      end
 
