@@ -1,0 +1,159 @@
+% $Id$ 
+\documentclass[a4paper,twoside]{article}
+                                %\documentclass[draft,a4paper]{report}
+
+\usepackage{estas}
+
+%\usepackage{hevea}
+
+%\usepackage[latin1]{inputenc}
+
+%\usepackage[T1]{fontenc}
+
+%
+\usepackage{times}
+
+%
+\usepackage{fullpage}
+
+%\usepackage{fancyhdr}
+
+%\usepackage[frenchb]{babel}
+
+\title{The $B$ Formal Method Bibliography}
+\author{\ahref{mailto:georges.mariano@inrets.fr}{\texttt{georges.mariano@inrets.fr}}}
+
+
+\usepackage{makeidx}
+\makeindex
+
+%\input{../macros}
+
+\begin{document}
+\pagestyle{fancy}
+\fancyfoot[]{}
+\fancyhead[]{}
+\fancyhead[R]{Georges Mariano}
+\fancyhead[C]{\small{\texttt{http://www3.inrets.fr/B-bibliography.html}}}
+\fancyhead[L]{$B$ Method Bibliography}
+\fancyfoot[C]{\copyright 1999--2005 INRETS-ESTAS}
+\fancyfoot[L]{\texttt{georges.mariano@inrets.fr}}
+\fancyfoot[R]{\thepage /\pageref{lastpage}}
+\maketitle
+\begin{htmlonly}
+  \begin{center}
+%    \begin{Large}
+      \begin{tabular}{c}
+        The  \footurl{B-Bibliography.ps}{PS version}\\
+        The  \footurl{B-Bibliography.pdf}{PDF version}\\
+        The  \footurl{B-Bibliography.dvi}{DVI version}\\
+        The \footurl{Bmethod.bib}{BibTeX file}\\
+        \footurl{Bmethod-online.html}{Online papers}
+      \end{tabular}
+%    \end{Huge}
+      \begin{large}
+        \begin{tabular}{lll}
+          \\
+          \ahref{Bmethod-AFADL2004.html}{B @ AFADL'2004} 
+          & 6 Papers
+          & \ahref{http://lifc.univ-fcomte.fr/afadl2004/}{AFADL'2004 Site}
+          \\
+          \ahref{Bmethod-ZB2003.html}{B @ ZB'2003} 
+          & 10 Papers 
+          & \ahref{http://www.tucs.fi/ZB2003/zb2003.html}{ZB'2003 Site} 
+          \\
+          \ahref{Bmethod-AFADL2003.html}{B @ AFADL'2003} 
+          & 7 Papers 
+          \\
+          \ahref{Bmethod-ZB2002.html}{B @ ZB'2002} 
+          & 15 Papers 
+          & \ahref{http://www-lsr.imag.fr/groups/scop/ZB2002/ZB2002.html}{ZB'2002 Site}
+          \\
+          \ahref{Bmethod-AFADL2001.html}{B @ AFADL'2001} 
+          & 10 Papers 
+          \\
+          \ahref{Bmethod-ZB2000.html}{B @ ZB'2000} 
+          & 11 Papers 
+          \\
+          \ahref{Bmethod-AFADL2000.html}{B @ AFADL'2000} 
+          & 8 Papers 
+          \\
+          \ahref{Bmethod-FM99.html}{B @ FM'1999}<
+          & 10 Papers
+          \\
+          \ahref{Bmethod-online.html}{Online papers about B} 
+          & More than 80 papers 
+          \\
+        \end{tabular}
+      \end{large}
+  \end{center}
+\end{htmlonly}
+
+%\tableofcontents\newpage
+
+
+\begin{center}\large
+  Contenu de ce document
+
+Ce document est le résultat d'une veille bibliographique 
+relative à la méthode B menée au sein de 
+l'équipe ESTAS depuis 1993. 
+
+Ce document a été  diffusé sous diverses formes électroniques dans le 
+cadre du «B Users Group» afin de faciliter la diffusion de l'information
+scientifique concernant la méthode B. 
+
+L'adresse internet de référence
+est désormais 
+\begin{center}
+\ahrefurl{http://download.gna.org/brillant/docs/B-Bibliography/}
+\end{center}
+
+\end{center}
+
+% \section{Miscellaneous}
+
+% \begin{center}
+%   \begin{tabular}{ll}
+% \ahref{Bmethod-online.html}{Online papers about B} 
+% & More than 50 papers related to $B$ are available online 
+% \\
+% \ahref{Bmethod-AFADL00.html}{B @ AFADL'2000} 
+% & 8 Papers related with  $B$
+% \\
+% \ahref{Bmethod-ZB00.html}{B @ ZB'2000} 
+% & 9 Papers related with
+%   $B$ 
+% \\
+% \ahref{Bmethod-FM99.html}{B @ FM'1999}
+% & 10 Papers related with
+%   $B$ 
+% \\
+%   \end{tabular}
+% \end{center}
+
+
+
+%\input{Bthesis.tex}
+\newpage
+
+%\input{lettreB}
+%\input{bug-bmethod-bib.tex}
+
+%
+\bibliographystyle{abstract}
+%\bibliographystyle{frealfullname}
+%\bibliographystyle{plain}
+\nocite{*}
+\bibliography{Bmethod}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "B-Bibliography"
+%%% End: 
+
+
+\label{lastpage}
+\end{document}
+
+
