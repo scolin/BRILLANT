@@ -16,7 +16,7 @@ open Ocl
 open Amn
 open Abs_b_conc
 (* open Char *)
-open String
+(* open String *)
 open Uml_abs
 
 
@@ -106,12 +106,14 @@ and declarator_string u =
     | Decl4 (v,w,x,y,z) ->
 	"Decl4("^(pathnamelist_string v)^(typespec_string w)
 	^(pathnamelist_string x)^(typespec_string y)^(expr_string z)^")"
+    | _ -> failwith "declarator_string()"
 
 (** ??? *)
 and actplist_string u =
   match u with
       Act_p_list v -> "Act_p_list("^(expr_string v)^")"
     | Act_p_list1 (v,w) -> "Act_p_list1("^(expr_string v)^(expr_string w)^")"
+    | _ -> failwith "actplist_string()"
 
 (** ??? *)
 and propcallparam_string u =
@@ -120,6 +122,7 @@ and propcallparam_string u =
     | Prop_call_par2 v -> "Prop_call_par2("^(expr_string v)^")"
     | Prop_call_par3 (v,w) -> "Prop_call_par3("^(expr_string v)^(typespec_string w)^")"
     | Prop_call_par4 (v,w) -> "Prop_call_par4("^(expr_string v)^(expr_string w)^")"
+    | _ -> failwith "propcallparam_string()"
 
 (** ??? *)
 and formalplist_string u =
@@ -212,6 +215,7 @@ let rec b_var_string b =
   match b with
       Var2 u -> "Var2( "^u^" )"
     | Nat2 u -> "Nat2( "^u^" )"
+    | _ -> failwith "b_var_string()"
 
 (** ??? écriture des opérateurs (-> incomplet ?) ??? *)	
 and b_op_string = function
@@ -238,6 +242,7 @@ and b_op_string = function
   | Not_b -> "Not_b"
   | Belong_b -> "Belong_b"
   | Inclusion_b -> "Inclusion_b"
+  | _ -> failwith "b_op_string()"
 
 (** écriture des expressions gauches *)
 and b_exp_gauche b =
@@ -293,6 +298,7 @@ and b_relation_string b =
     | Est_def -> "Est_def"
     | Inferieure -> "Inferieure"
     | No_appart -> "No_appart"
+    | Intersection -> "Intersection"
 
 (** écriture des prédicats *)
 and b_pred_string b =
@@ -351,6 +357,7 @@ and b_const_string b =
 	"Invariant ("^(list_string (separateur (List.map b_pred_string j) " "))^")\n\t"^
 	"Initialisation (" (* ??? *) ^")\n\t"^
 	"Operations ("^(list_string (separateur (List.map b_oper_string l) " "))^")\n         )"
+    | Refinement(_,_,_,_,_,_,_,_,_,_,_,_) -> failwith "b_const_string()"
 	
 
 
@@ -459,6 +466,7 @@ and ocl_b ocl =
       | Ocl.At _ -> At_b
       | Ocl.Append _ -> Append_b
       | Ocl.Prepend _ -> Prepend_b
+      | _ -> failwith "map_property()"
     in
       match u with
 	  Ocl.Intersection a | Ocl.Union a | Ocl.Difference a 
@@ -492,7 +500,7 @@ and ocl_b ocl =
 	  Ocl.Equal | Ocl.Sup | Ocl.Low
 	| Ocl.Supequal |Ocl.Lowequal | Ocl.Different ->
 	    Op_bin (ocl_b v, map_op2 u, ocl_b w)
-	| _ -> failwith "map_rel_exp()"
+	(* | _ -> failwith "map_rel_exp()" *)
 
   (** traduction des opérateurs logiques binaires: et, ou, => *)
   and map_log_exp (u,v,w) =
@@ -500,6 +508,7 @@ and ocl_b ocl =
 	Ocl.And -> And_b
       | Ocl.Or -> Or_b
       | Ocl.Implies -> Implies_b
+      | Ocl.Xor -> failwith "map_op2(Xor)" (* ??? (comment traduire XOR en B ?) ??? *)
     in
       match u with
 	  Ocl. And | Ocl.Or | Ocl.Implies ->
@@ -515,7 +524,7 @@ and ocl_b ocl =
       match u with
 	  Ocl. Plus | Ocl.Minus ->
 	    Op_bin (ocl_b v, map_op2 u, ocl_b w)
-	| _ -> failwith"map_add_exp()"
+	(* | _ -> failwith"map_add_exp()" *)
 
   (** traduction des opérateurs multiplicatifs (multiplication et division) *)
   and map_mult_exp (u,v,w) =
@@ -526,14 +535,14 @@ and ocl_b ocl =
       match u with
 	  Ocl.Multiply | Ocl.Divide ->
 	    Op_bin (ocl_b v, map_op2 u, ocl_b w)
-	| _ -> failwith "map_mult_exp()"
+	(* | _ -> failwith "map_mult_exp()" *)
 
   (** traduction des opérateurs unaires (moins unaire et négation logique) *)
   and map_unary_exp (u,v,w) =
     match u with
 	Ocl.Not -> Op_un (Not_b, ocl_b v)
       | Ocl.Minus_op -> Op_un (Minus_b, ocl_b v)
-      | _ -> failwith "map_unary_exp()"
+      (* | _ -> failwith "map_unary_exp()" *)
 
   in
     (* traduction des expressions OCL composées *)
@@ -600,6 +609,7 @@ and ocl_b_decl ocl =
     match u with
 	Ocl.Name_lit w -> Predicat1(ocl_b_nlit u,Appartient,Type_base(Var2 (class_var v)))
       | Nlist (x,y) -> AND (ocl_b_nlist(x,v),ocl_b_nlist(y,v))
+      | _ -> failwith "ocl_b_nlist()"
   in	      
     match ocl with
 	Decl1 (a,Simp_type b) -> ocl_b_nlist (a,b) 
@@ -612,6 +622,7 @@ and ocl_b_decl2 ocl =
     match u with
 	Ocl.Name_lit w -> Exp_rel (ocl_b_nlit u,Belong_b,Type_base(Var2 (class_var v)))
       | Nlist (x,y) ->  Exp_rel (ocl_b_nlist(x,v),And_b,ocl_b_nlist(y,v))
+      | _ -> failwith "ocl_b_nlist()"
   in	      
     match ocl with
 	Decl1 (a,Simp_type b) -> ocl_b_nlist (a,b) 
@@ -625,6 +636,7 @@ and map_decl_prop (c,d) =
     match u with
 	Ocl.Name_lit w -> Exp_rel (ocl_b_nlit u,Belong_b,ocl_b v)
       | Nlist (x,y) -> Exp_rel (ocl_b_nlist(x,v),And_b,ocl_b_nlist(y,v))
+      | _ -> failwith "ocl_b_nlist()"
   in	      
     match c with
 	Decl1 (a,Simp_type b) -> ocl_b_nlist (a,d) 
@@ -657,7 +669,7 @@ and ocl_b_typespec ocl =
 	    Set | Collection | Bag -> POW(Var2 (get_id b))
 	  | Sequence -> SEQ(Var2 (get_id b))
 	end
-    | _ -> failwith "ocl_b_typespec()"
+    (* | _ -> failwith "ocl_b_typespec()" *)
 
 (** fonction qui créé un nouvel identificateur
 @param un identificateur (chaîne de caractères)
@@ -692,6 +704,7 @@ and get_vars v =
     match u with
 	    Ocl.Name_lit w -> if String.length(w)=1 then [Var (w^w)] else [Var w]
 	  | Nlist (x,y) -> (get_vars_nlist x)@(get_vars_nlist y)
+	  | _ -> failwith "get_vars_nlist()"
   in
     match v with
 	Decl1 (a,_) -> get_vars_nlist a 
@@ -706,10 +719,14 @@ and get_vars v =
 - soit la clause OPERATIONS, si la contrainte est une pré- ou une post-condition *)
 and ocl_b_constraint ocl =
   (** ??? renvoit un nom ? *)
-  let rec get_name (Path (Ocl.Name_lit v,_)) = v 
+  let rec get_name = function
+      (Path (Ocl.Name_lit v,_)) -> v 
+    | _ -> failwith "get_name()"
 
   (** ??? renvoit un type ??? *)
-  and get_type (Path (_,v)) = v
+  and get_type = function
+      (Path (_,v)) -> v
+    | _ -> failwith "get_type()"
 
   (** ??? crée un nouvel identificateur B  ??? *)
   and new_obj u = Var (new_ident(get_type u)) 
@@ -740,6 +757,7 @@ and ocl_b_constraint ocl =
 			Predicat(ocl_b d) )
 	      | Inv3 (c,d) -> 
 		  AND(eval_context(a,c),eval_context(a,d))
+	      | _ -> failwith "eval_context()"
 	    end
       | _ -> failwith "eval_context()"
 
@@ -753,12 +771,14 @@ and ocl_b_constraint ocl =
 	    Pre2 w -> Predicat(ocl_b w)
 	  | Pre1 (w,x) -> Predicat (ocl_b x)
 	  | Pre3 (w,x) -> AND(get_pre(u,w),get_pre(u,x))
+	  | _ -> failwith "get_pre()"
 
     (** ??? *)
     and post(u,v,w) =
       match w with
 	  [] -> SKIP
 	| [x] -> get_post(u,v,x)
+	| _ -> failwith "post()"
     in
       match a with
 	  Context1 (Prop_call4 (c,d)) -> 
@@ -795,7 +815,9 @@ and ocl_b_constraint ocl =
 			       (new_obj c)::(get_vars e),
 			       Pre((obj_type c)::[AND(ocl_b_decl e,get_pre(c,b))]),
 			       post(c,d,i) )
+		    | _ -> failwith "eval_pre()"
 		  end
+	      | _ -> failwith "eval_pre()"
 	    end
 	| _ -> failwith "eval_pre()"
 
@@ -818,6 +840,7 @@ and ocl_b_constraint ocl =
 				 And_b,
 				 g) )]
 	  end
+      | _ -> failwith "get_result()"
 
   (** ??? *)
   and pred_subst u = 
@@ -827,10 +850,11 @@ and ocl_b_constraint ocl =
 
   (** retourne l'expression d'une post-condition *)
   and get_exp post = 
-    match post with 
+    match post with
 	Post2 c -> c 
       | Post1 (c,d) -> d 
       | Post3 (c,d) -> Log_exp2 (And,get_exp c,get_exp d)
+      | _ -> failwith "get_exp()"
 
   (** ??? retourne le prédicat B correspondant à une post-condition OCL ??? *)
   and get_post (u,v,w) =
@@ -883,7 +907,9 @@ and ocl_b_constraint ocl =
 			     (new_obj c)::(get_vars e),
 			     Pre((obj_type c)::[ocl_b_decl e]),
 			     get_post(c,d,b) )
+		  | _ -> failwith "eval_post()"
 		end
+	    | _ -> failwith "eval_post()"
 	  end
       | _ -> failwith "eval_post()"
 
@@ -905,6 +931,7 @@ and ocl_b_constraint ocl =
 	  Mache ( def_ident "OCL", Sets [], Uses [], Extendes [], Includes [], Promote[],
 		  Definition [], Variables [], Invariant [],
 		  Initialisation(Parallel []), Operation [eval_pre(a,b,[c])] )
+      | _ -> failwith "ocl_b_constraint()"
 
 
 
@@ -941,6 +968,7 @@ and context_from_type u =
   match u with
       Type_lit a -> a
     | Tlist (a,b) -> context_from_type a
+    | _ -> failwith "context_from_type()"
 
 (** ??? remplace les occurrences du mot-clé 'self' dans une expression OCL,
 en fonction du contexte de la contrainte ??? *)
@@ -1245,7 +1273,7 @@ and get_type ((Model(name,x,y) as a),b,c) =
   let d,e = (* nom et attributs de la classe *)
     match get_class(a,c) with
 	Uml_class(f,_,_,_,g,_,_,_) -> f,g
-      | _ -> failwith "get_type()"
+      (* | _ -> failwith "get_type()" *)
   in
     match d with
 	"" -> []
@@ -1315,6 +1343,8 @@ and ocl_b_assoc (Association(a,b)) =
       |	_ -> Exp_rel(u,Belong_b,Rel(x,Relation,y))
 
 (** traduction des attributs de classes en relations (ou fonctions) B
+@param v un attribut
+@param w ???
 @return une relation, une fonction partielle ou une fonction totale
 @return suivant la multiplicité de l'attribut *)
 and ocl_b_attrib (v,w) =
@@ -1323,6 +1353,7 @@ and ocl_b_attrib (v,w) =
 	Str -> "String"
       | Char -> "Char"
       | Integer -> "Integer"
+      | Real -> "Real"           (* ??? (rajouté) ??? *)
       | Boolean -> "Boolean"
       | Undefined -> "Undefined"
       | Att_type x -> x
@@ -1330,7 +1361,7 @@ and ocl_b_attrib (v,w) =
   in let a_n,a_m,a_t,a_i =
     match v with
 	Attribute(a,b,c,d) -> a,b,(attribute_type c),d
-      | _ -> "undef",Multiplicity(Range("","")), "Undef", ""
+      (* | _ -> "undef",Multiplicity(Range("","")), "Undef", "" *)
   and a_c =
     match w with
 	x -> x
@@ -1375,6 +1406,7 @@ and ocl_b_select (u,v) =
 			  map_decl_prop (a,v),
 			  And_b,
 			  ocl_b(map_prop(a,b)) ) )
+	  | _ -> failwith "select()"
 	end
     | _ -> failwith "select()"
 
@@ -1401,6 +1433,7 @@ and ocl_b_reject (u,v) =
 			  map_decl_prop(a,v),
 			  And_b,
 			  Op_un(Not_b,ocl_b(map_prop(a,b))) ) )
+	  | _ -> failwith "reject()"
 	end
     | _ -> failwith "reject()"
 
@@ -1437,6 +1470,7 @@ and ocl_b_collect1 (u,v) =
 				  Type_base(Var2 "res"),
 				  Belong_b,
 				  ocl_b(map_prop(a,b)) ) ) ) )
+	  | _ -> failwith "collect()"
 	end
     | _ -> failwith "collect()"
 
@@ -1463,6 +1497,7 @@ and ocl_b_collect2 (u,v) =
 	      Union_q ( get_vars a,
 			map_decl_prop(a,v),
 			Ens(ocl_b(map_prop(a,b))) )
+	  | _ -> failwith "collect()"
 	end
     | _ -> failwith "collect()"
 
@@ -1471,6 +1506,10 @@ and ocl_b_collect2 (u,v) =
 @return Classe.allInstances()->iterate(cl:Classe; sum:Integer=0 | sum+cl.attribut)
 @return est traduite en B par l'expression 0 + SIGMA(cl).(cl:classe | attribut(cl)) *)
 and ocl_b_iterate (u,v) =
+  let acc = function
+      (Prim_exp(Number_lit x)) -> x
+    | _ -> failwith "iterate.acc()"
+  in
   match u with
     | Prop_call_par4 (a,b) ->
 	begin match a with
@@ -1489,7 +1528,6 @@ and ocl_b_iterate (u,v) =
 					    And_b,
 					    map_decl_prop(a,v) ),
 					  ocl_b(map_prop(a,b_exp)) ) in
-		    let acc (Prim_exp(Number_lit x)) = x in
 		      if acc g<>"0"
 		      then Op_bin(ocl_b g,Plus_b,sum_exp)
 		      else sum_exp
@@ -1506,10 +1544,10 @@ and ocl_b_iterate (u,v) =
 					      And_b,
 					      map_decl_prop(a,v) ),
 					    ocl_b(map_prop(a,b_exp)) ) in
-		    let acc (Prim_exp(Number_lit x)) = x in
 		      if acc g<>"1"
 		      then Op_bin(ocl_b g,Multiply_b,mult_exp)
 		      else mult_exp
+		| _ -> failwith "iterate()"
 	      end
 	  | Decl3 (c,e,f,g) -> 
 	      begin match b with
@@ -1523,7 +1561,6 @@ and ocl_b_iterate (u,v) =
 		    let sum_exp = Sum_g ( get_vars a,
 					  map_decl_prop(a,v),
 					  ocl_b(map_prop(a,b_exp)) ) in
-		    let acc (Prim_exp(Number_lit x)) = x in
 		      if acc g<>"0"
 		      then Op_bin(ocl_b g,Plus_b,sum_exp)
 		      else sum_exp
@@ -1538,11 +1575,12 @@ and ocl_b_iterate (u,v) =
 		    let mult_exp = Prod_g ( get_vars a,
 					    map_decl_prop(a,v),
 					    ocl_b(map_prop(a,b_exp)) ) in
-		    let acc (Prim_exp(Number_lit x)) = x in
 		      if acc g<>"1" 
 		      then Op_bin(ocl_b g,Multiply_b,mult_exp) 
 		      else mult_exp
+		| _ -> failwith "iterate()"
 	      end
+	  | _ -> failwith "iterate()"
 	end
     | _ -> failwith "iterate()" 
 
@@ -1567,6 +1605,7 @@ and ocl_b_forall (u,v) =
 			 ocl_b(map_prop(a,b)) )
 	  | Prim_exp (c) ->
 	      Forall_b ( get_vars a, map_decl_prop(a,v), ocl_b(map_prop(a,b)) )
+	  | _ -> failwith "forall()"
 	end
     | _ -> failwith "forall()"
 
@@ -1591,6 +1630,7 @@ and ocl_b_exists (u,v) =
 			 ocl_b(map_prop(a,b)) )
 	  | Prim_exp (c) ->
 	      Exists_b ( get_vars a, map_decl_prop(a,v), ocl_b(map_prop(a,b)) )
+	  | _ -> failwith "exists()"
 	end
     | _ -> failwith "exists()"
 
