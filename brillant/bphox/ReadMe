@@ -1,20 +1,24 @@
 $Id$
 
+Warning 
+-------
 
-Attention : cette version est expérimentale.
-
-
-*******************************************************************
-
-Utilisation de bphox:
-Soit à prouyver l'OP toto.xml
+This is an experimental version
 
 
-1)copier toto.xml dans XML_FILES de Makefile
-2)pour générer simplement un fichier toto.phx, taper make
-3)pour effacer ce qu'on a fait, taper make clean
-4)pour tenter de résoudre automatiquement, taper make unsolved
-les fichiers non compilés (i.e. non prouvés) sont copiés dans un sous répertoitre
-unsolved/
+Installation
+------------
 
-**********************************************************************
+ * make build
+ * make install
+
+Usage
+-----
+
+Suppose you get the bcaml module from brillant's cvs or the brillant-bcaml package. 
+Imagine you define the BBENCHBASE, OUTPUT and PROJECT environment variables into 
+your ~/.brillantrc or at least into /etc/brillant.conf. Then just launch:
+
+ * bphox time=n 
+
+where n is a positive integer defining the time-out for proofs.

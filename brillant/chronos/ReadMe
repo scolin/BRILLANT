@@ -1,0 +1,38 @@
+$Id$
+
+
+Informations sur le programme OCaml permettant de surveiller le déroulment d'un autre programme en le tuer si besoins au bout d'un certain temps.
+
+
+COMPILATION
+===========
+
+1) En mode <<classique>> :
+
+- compilation des sources :
+	ocamlc -c str.cma unix.cma chronos.ml
+
+- édition de liens et création de l'exécutable :
+	ocamlc -o chronos str.cma unix.cma chronos.cmo
+
+L'exécutable créé se nome donc <<chronos>>.
+
+2) En utilisant le Makefile à <<OCamlMakefile>> associé :
+
+	<<make all>>		 pour compiler un exécutable natif
+	
+	<<make all ARCH=byte>>   pour compiler un exécutable interprétable
+REMARQUE: par défaut, la compilation se fait en mode natif
+
+
+
+UTILISATION
+===========
+Afin de voir les options d'utilisation du programme, saisir en ligne de commande :
+	./chronos --help
+ou	./chronos -help
+
+
+L'utilisation classique de l'outil se fait par un appel du type :
+	./chronos --time nb_secondes "ligne de commande"
+où <<nb_secondes>> est le temps en seconde au delà duquel le programme arrêtra le processus lancé avec la <<ligne de commade>>. 

@@ -1,0 +1,13 @@
+Source: chronos
+Section: devel
+Priority: optional
+Maintainer: Jerome Rocheteau <jerome.rocheteau@inrets.fr>
+Build-Depends: ocaml, debhelper (>= 4.0.0)
+Standards-Version: 3.6.0
+
+Package: chronos
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: A process killer
+ Launchs commandline during a given time (see --help for possible options)
+ Note the command line should be protected by quotes or double quotes.
