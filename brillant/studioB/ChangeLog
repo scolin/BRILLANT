@@ -3,3 +3,11 @@
 	* Studio B has been patched to compile with libgtkmm 2.2.11
 	[FIX] Changed typing of clipboard according to gtkmm 2.1 and later
 	libraries. (Thanks Samuel ;-) 
+
+2004-10-03  Boulanger Jean-Louis <jean-louis.boulanger@utc.fr >
+
+	* Paramétrage de studioB ave une variable indiquant le répertoire
+	contenant les images.
+	* Ajout d'un répertoire bin
+	* Modification des Makefiles pour meilleure prise en compte de 
+	la structure.
