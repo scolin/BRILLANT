@@ -55,4 +55,4 @@ tunit:
 	$(TYPER) $$m;\
 	done
 
-include Makefile.odoc
+include ../Makefile.odoc
