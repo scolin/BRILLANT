@@ -1303,7 +1303,7 @@ struct(
 
 <!-- 6.2 -->
 
-<xsl:template match="Skip">
+<xsl:template match="SubstSkip">
   <xsl:text> \Bskip </xsl:text>
 </xsl:template>
 
@@ -1349,7 +1349,7 @@ struct(
 <!-- 6.5 -->
 <!-- ASSERT Substitution -->
 
-<xsl:template match="Assertion">
+<xsl:template match="SubstAssert">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
@@ -1357,7 +1357,7 @@ struct(
 <!-- 6.6 -->
 <!-- CHOICE Substitution -->
 
-<xsl:template match="CHOICE">
+<xsl:template match="SubstChoice">
   <xsl:text>
     \BCHOICE
   </xsl:text>
@@ -1375,7 +1375,7 @@ struct(
 <!-- 6.7 -->
 <!-- IF Substitution -->
 
-<xsl:template match="IF">
+<xsl:template match="SubstIF">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::IfThen and position()=1">
@@ -1422,7 +1422,7 @@ struct(
 <!-- 6.8 -->
 <!-- SELECT Substitution -->
 
-<xsl:template match="SELECT">
+<xsl:template match="SubstSelect">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::WhenPart and position()=1">
@@ -1461,7 +1461,7 @@ struct(
 <!-- 6.9 -->
 <!-- CASE Substitution -->
 
-<xsl:template match="CASE">
+<xsl:template match="SubstCase">
   <xsl:text>
     \BCASE
   </xsl:text>
@@ -1531,7 +1531,7 @@ struct(
 <!-- 6.10 -->
 <!-- ANY Substitution -->
 
-<xsl:template match="ANY">
+<xsl:template match="SubstAny">
   <xsl:text> \BANY 
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
@@ -1551,7 +1551,7 @@ struct(
 <!-- 6.11 -->
 <!-- LET Substitution -->
 
-<xsl:template match="LET">
+<xsl:template match="SubstLet">
   <xsl:text> \BLET </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text>
@@ -1584,7 +1584,7 @@ struct(
   <xsl:text>)</xsl:text>
 </xsl:template>
 
-<xsl:template match="ASSERT">
+<xsl:template match="SubstAssert">
   <xsl:text> \BASSERT </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> \BTHEN </xsl:text>
@@ -1597,7 +1597,7 @@ struct(
 <!-- 6.14 -->
 <!-- VAR Substitution -->
 
-<xsl:template match="VAR">
+<xsl:template match="SubstVar">
   <xsl:text> \BVAR </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text>
@@ -1611,7 +1611,7 @@ struct(
 
 <!-- 6.15 -->
 
-<xsl:template match="Sequence">
+<xsl:template match="SubstSequence">
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
@@ -1646,7 +1646,7 @@ struct(
 </xsl:template>
   
 <!-- 6.17 -->
-<xsl:template match="WHILE">
+<xsl:template match="SubstWhile">
   <xsl:text> 
       \BWHILE 
   </xsl:text>
@@ -1685,7 +1685,7 @@ struct(
 </xsl:template>
   
 <!-- 6.18 -->
-<xsl:template match="Parallel">
+<xsl:template match="SubstParallel">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> \Bpara </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
