@@ -5,8 +5,8 @@ TOPDIR=..
 OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
 
 SOURCES=
-SOURCES+=amn.ml
-SOURCES+=abs_b_conc.ml
+SOURCES+=b.ml
+SOURCES+=b2string.ml
 
 ARCH=byte
 RESULT=libAMN
