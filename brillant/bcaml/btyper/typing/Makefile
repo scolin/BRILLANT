@@ -1,0 +1,51 @@
+# $Id$ 
+
+# Setting default values for variables, allowing work in a single directory
+TOPPATH=../..
+include $(TOPPATH)/make/Make.gen
+
+
+SOURCES = 
+SOURCES+= except.ml
+SOURCES+= id.ml
+SOURCES+= tyenv.ml 
+SOURCES+= lecteur.ml 
+SOURCES+= typing.ml 
+SOURCES+= typer.ml 
+SOURCES+= ty2expr.ml
+
+############################################################################
+
+RESULT= libBtypertyping
+
+all:  $(ARCH)-code-library
+	@echo " ========================================================"
+	@echo " Library : OK for $(ARCH) $(RESULT)"
+	@echo " ========================================================"
+
+INCDIRS = 
+INCDIRS+= ../lib
+INCDIRS+= ../blast
+INCDIRS+= ../parser
+INCDIRS+= ../txt
+
+LIBDIRS = 
+LIBDIRS+= ../lib
+LIBDIRS+= ../blast 
+LIBDIRS+= ../parser 
+LIBDIRS+= ../txt
+
+LIBS = 
+LIBS+= unix 
+LIBS+= str 
+LIBS+= libBtyperlib 
+LIBS+= libBtyperblast 
+LIBS+= libBtyperparser
+LIBS+= libBtypertxt
+
+
+############################################################################
+
+
+include $(TOPPATH)/make/make.dotty
+include $(TOPPATH)/make/OCamlMakefile
