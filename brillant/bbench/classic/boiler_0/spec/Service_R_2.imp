@@ -1,0 +1,106 @@
+/*? **************************** DIGILOG ************************************
+ * Date : @(#) sccs get 6/7/96
+ *
+ * File : Service_R_2.imp
+ *
+ * Version : 1.7
+ *
+ * Directory : /home/IPSN/ebt/DEMON/Control/spec/SCCS/s.Service_R_2.imp
+ *
+ * Type	:	IMPLEMENTATION
+ *
+ * Object : Service concerning the pumps
+ *
+ * Copyright : (C) 1996 Jean-Raymond ABRIAL / DIGILOG - STERIA Mediterranee
+ *
+ *   Permission is granted to make and distribute verbatim copies of
+ *   this file provided the copyright notice and this permission notice
+ *   are preserved on all copies.
+ *
+ *   Permission is granted to copy and distribute modified versions of
+ *   this file under the conditions for verbatim copying, provided also
+ *   that the entire resulting derived work is distributed under the terms
+ *   of a permission notice identical to this one.
+ *
+ *   Permission is granted to copy and distribute translations of this
+ *   manual into another language, under the above conditions for modified
+ *   versions
+ *
+ *	 This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ *   This program can be redistributed or modified under the terms of
+ *   the GNU General Public License. The General Public License can be
+ *	 found in the file COPYING tha accompanies the source code.
+ *
+ *---------------------------------------------------------------------------
+ *
+ * Functions :
+ *		read_pump
+ *		calculate_previous_pump
+ *		pump_test
+ *---------------------------------------------------------------------------
+ *
+ * Modifications :
+ *
+ ************************************************************************* ?*/
+
+IMPLEMENTATION
+	Service_R_2(pump_number)
+
+REFINES
+	Service_R_1
+
+SEES
+	Acq_1, Constants_L_1
+
+INITIALISATION
+	rim := TRUE ; 
+	rrm := FALSE ;
+	rr := FALSE ; /* TRUE => open FALSE => close */
+	rpop_0 := FALSE ; /* open send at previous cycle */
+	rpcl_0 := FALSE ; /* close send at previous cycle */
+	rc := FALSE ; /* TRUE => pump open , FALSE => pump close */
+	rfm := FALSE ;
+	rram := FALSE ;
+	rfam := FALSE ;
+	rok := TRUE ;
+	rtk := FALSE 
+
+OPERATIONS
+	read_pump =
+		BEGIN
+			rim <-- read_rim(pump_number);
+			rrm <-- read_rrm(pump_number);
+			rfam <-- read_rfam(pump_number);
+			rr <-- read_rr(pump_number);
+			rpop_0, rpcl_0 <-- read_cmd_pompe
+		END;
+
+	calculate_previous_pump = 
+		BEGIN
+			IF (rok = FALSE & rrm = TRUE) THEN
+				rc := rr
+			ELSIF (rpop_0 = TRUE) THEN
+				rc := TRUE
+			ELSIF (rpcl_0 = TRUE) THEN
+				rc := FALSE
+			END
+		END;
+
+	pump_test = 
+		BEGIN
+			rtk := bool (rim = TRUE & 
+						(rok = FALSE or rrm = FALSE) &
+						(rfam = FALSE or rfm = TRUE)) ;
+			rfm := bool (((rr /= rc) &
+						(rok = TRUE or rrm = TRUE)) or
+						(rfm = TRUE & rfam = FALSE)) ;
+
+			rok := bool ((rr = rc) &
+						 (rok = TRUE or rrm = TRUE));
+			rram := rrm
+		END
+END
+
