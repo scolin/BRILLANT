@@ -420,7 +420,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="BOOL">
-  <xsl:text>B</xsl:text>
+  <xsl:text>BOOL</xsl:text>
 </xsl:template>
 
 <xsl:template match="INTEGER">
@@ -742,6 +742,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
   <xsl:text>)</xsl:text> 
 </xsl:template>
 
+<!-- SC: normally this tag should never appear. Left for compatibility -->
 <xsl:template match="BoolEvaluation">
  <xsl:apply-templates select="child::*"/>
 </xsl:template>
@@ -1105,20 +1106,7 @@ struct(
 -->
 
 <xsl:template match="id">
-  <xsl:choose> 
-  <xsl:when test="self::node()=TRUE">
-    <xsl:text>True</xsl:text>
-  </xsl:when>
-  <xsl:when test="self::node()=FALSE">
-    <xsl:text>False</xsl:text>
-  </xsl:when>
-  <xsl:when test="self::node()=BOOL">
-    <xsl:text>B</xsl:text>
-  </xsl:when>
-  <xsl:otherwise>
-    <xsl:value-of select="self::node()" />
-    </xsl:otherwise>
-  </xsl:choose> 
+  <xsl:value-of select="self::node()" />
 </xsl:template>
 
 <xsl:template match="idList">
@@ -1146,5 +1134,14 @@ struct(
     </xsl:otherwise>
   </xsl:choose> 
 </xsl:template>
+
+<xsl:template match="TRUE">
+  <xsl:text>TRUE</xsl:text>
+</xsl:template>
+
+<xsl:template match="FALSE">
+  <xsl:text>FALSE</xsl:text>
+</xsl:template>
+
 
 </xsl:stylesheet>
