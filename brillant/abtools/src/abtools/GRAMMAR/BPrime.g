@@ -1,11 +1,10 @@
 // 
-// 	Author		:	Boulanger Jean-Louis	(jl.boulanger@wanadoo.fr)
+// 	Author		:	Boulanger Jean-Louis	(jean.louis.boulanger@wanadoo.fr)
 // 	File		:	BPrime.g
 //	Date		:	Creation 01/01/2001
 //	Descripton	:	Another B Parser written in ANTLR
-//	Version		:	0.1
 //	
-//	Copyright 2001-2002 Boulanger Jean-Louis
+//	Copyright 2001-2004 Boulanger Jean-Louis
 //
 
 //	0.1	1/01/2001	Creation de cette version pour BPRIME
@@ -22,6 +21,10 @@
 //  0.3.2   July    2003
 //  - Pretty Printing
 //  - module variable
+//  0.4     July    2004
+//  - Packaging and Finalizing 
+//  1.1     October 2004
+//  - Introduced the POST substitution from Samuel Colin Work's
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -29,7 +32,8 @@
 //
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @version
  **/
 
 header 
@@ -60,9 +64,9 @@ class BPrimeParser extends BParser;
 options 
 {
     importVocab                 = B;
-    exportVocab                 = BPrime;				// Call its vocabulary "BPRIME" 
+    exportVocab                 = BPrimeLexer;		// Call its vocabulary "BPRIME" 
 
-    k                           = 10 ;						// k tokens lookahead
+    k                           = 10 ;				// k tokens lookahead
 
     codeGenMakeSwitchThreshold  = 2;  		// Some optimizations
     codeGenBitsetTestThreshold  = 3;
@@ -146,100 +150,154 @@ options
 // For all Name with parameters
 protected
 paramName	:
-		        B_IDENTIFIER 
-				(
-					B_LPAREN^
-						listTypedIdentifier
-					B_RPAREN!
-				)?
-		;
+        B_IDENTIFIER 
+        (
+            B_LPAREN^
+            listTypedIdentifier
+            B_RPAREN!
+        )?
+    ;
 
 protected
 paramRename	:
-		        nameRenamed 
-				(
-					B_LPAREN^
-						listTypedIdentifier
-					B_RPAREN!
-				)?
-		;
+        nameRenamed 
+        (
+            B_LPAREN^
+            listTypedIdentifier
+            B_RPAREN!
+        )?
+    ;
 
 protected	
 listTypedIdentifier:
-		        typedIdentifier ( B_COMMA^ typedIdentifier  )*
-		;
+        typedIdentifier ( B_COMMA^ typedIdentifier  )*
+    ;
 
 // An extension due to B'
 protected
 typedIdentifier :
-                nameRenamed (B_INSET^ cbases)?
-		;
+        nameRenamed (B_INSET^ cbases)?
+    ;
 
 // Extension B', on autorise soit le caractere ; ou le caractere , 
 // cela permet de rendre uniforme la notation B
 protected
 sets_declaration:
-		        set_declaration 
-				( 
-					(	B_SEMICOLON^ 
-					 | 	B_COMMA^
-					) 
-					set_declaration
-				)*
-		;
+        set_declaration 
+        ( 
+            (	B_SEMICOLON^ 
+            | 	B_COMMA^
+            ) 
+            set_declaration
+        )*
+    ;
 
 // He oui il y a trois valeurs pour la clause CONSTANTS
 protected
 constants	:
-		        (
-					"CONSTANTS"^
-				| 	"CONCRETE_CONSTANTS"^
-				|	"VISIBLE_CONSTANTS"^
-				)
-				listTypedIdentifier
-		;
+        (
+            "CONSTANTS"^
+        | 	"CONCRETE_CONSTANTS"^
+        |	"VISIBLE_CONSTANTS"^
+        )
+        listTypedIdentifier
+    ;
 
 protected
 aconstants	:
-		        (
-					"ABSTRACT_CONSTANTS"^
-				| 	"HIDDEN_CONSTANTS"^
-				)
-			 	listTypedIdentifier
-		;
+        (
+            "ABSTRACT_CONSTANTS"^
+        | 	"HIDDEN_CONSTANTS"^
+        )
+        listTypedIdentifier
+    ;
 
 protected
 variables	:
-		        (
-					"VARIABLES"^
-				|	"ABSTRACT_VARIABLES"^
-				|	"VISIBLE_VARIABLES"^
-				) 
-					listTypedIdentifier
-		;
+        (
+            "VARIABLES"^
+        |	"ABSTRACT_VARIABLES"^
+        |	"VISIBLE_VARIABLES"^
+        ) 
+        listTypedIdentifier
+    ;
 
 
 protected
 operationHeader :
-		        paramName
-			|	listTypedIdentifier B_OUT^ paramName
+        paramName
+    |	listTypedIdentifier B_OUT^ paramName
+    ;
+
+
+
+// Substitution
+// Adding POST
+
+protected
+subst_mch	:
+                identite
+			|	substitution_block_mch
+			|	substitution_precondition_mch
+			|	assert_mch
+			|	anif_mch
+			|	choice_mch
+			|	substitution_unbounded_choice_mch
+			|	substitution_selection_mch
+			|	let_mch
+			|	case_mch
+			|	simple_affect_ref
+    ;
+
+protected
+subst_ref	:
+                identite
+			|	substitution_block_ref
+			|	substitution_precondition_ref
+			|	assert_ref
+			|	anif_ref
+			|	choice_ref
+			|	substitution_unbounded_choice_ref
+			|	substitution_selection_ref
+			|	case_ref
+			|	let_ref
+			|	simple_affect_ref
+			|	var_ref
+;
+
+protected
+subst_imp	:
+                identite
+			|	substitution_block_imp
+			|	assert_imp
+			|	anif_imp
+			|	case_imp
+			|	var_imp
+			|	while_loop
+			|	simple_affect
 		;
 
 protected
 any_mch		:
-		        "ANY"^ listTypedIdentifier 
-				"WHERE"! expression 
-				"THEN"!  substitution_mch
-				"END"!
-		;
+        "ANY"^ 
+            listTypedIdentifier 
+        "WHERE"! 
+            expression 
+        "THEN"!  
+            substitution_mch
+        "END"!
+    ;
 
 protected
 any_ref		:
-		        "ANY"^ listTypedIdentifier 
-				"WHERE"! expression 
-				"THEN"!  parallele_ref
-				"END"!
-		;
+        "ANY"^ 
+            listTypedIdentifier 
+        "WHERE"! 
+            expression 
+        "THEN"!  
+            parallele_ref
+        "END"!
+    ;
 
 // extension B'
 // 	VAR x,y,z IN ...
@@ -247,35 +305,78 @@ any_ref		:
 
 protected
 var_ref		:
-		        "VAR"^
-					listTypedIdentifier
-				"IN"!
-					parallele_ref
-				"END"!
-		;
+        "VAR"^
+            listTypedIdentifier
+        "IN"!
+            parallele_ref
+        "END"!
+    ;
 
 protected
 var_imp		:
-		        "VAR"^
-					listTypedIdentifier
-				"IN"!
-					sequential
-				"END"!
-		;
-
-// WHILE xx:INT DO 
+        "VAR"^
+            listTypedIdentifier
+        "IN"!
+            sequential
+        "END"!
+    ;
 
 protected
-while_loop	:
-		        "WHILE"^	
-					expression
-				"DO"!
-					sequential
-				variant_or_no
-				"END"!
-		;
+substitution_block_mch	
+{
+    boolean i = false;
+}:
+        rr:"BEGIN"^
+            substitution_mch
+        ("POST"!
+            predicate
+{
+    i = true;
+}
+        )?
+        "END"!
+{
+    if (i==true)
+      #rr.setType(B_BEGIN_POST);
+}
+    ;
 
-// My B lexer
+protected
+substitution_block_ref
+{ 
+    boolean i = false;
+}:
+        rr:"BEGIN"^
+            parallele_ref
+        ("POST"!
+            predicate
+{
+    i = true;
+}
+        )?
+        "END"!
+{
+    if (i==true)
+      #rr.setType(B_BEGIN_POST);
+} 
+    ;
+
+// WHILE xx:INT DO 
+protected
+while_loop	:
+        "WHILE"^	
+            expression
+        "DO"!
+            sequential
+            variant_or_no
+        "END"!
+    ;
+
+dummy   :
+    B_BEGIN_POST
+;
+
+// My BPrime lexer
 //--------------
 {
 	import java.io.*;
@@ -291,14 +392,18 @@ while_loop	:
 class BPrimeLexer extends BLexer;
 options 
 {
-    importVocab             =   B;
+    importVocab             =   BPrimeLexer;
     exportVocab		        =	BPrime	;		// Call its vocabulary "BPrime" 
 
 	caseSensitive		    =	true	;		// In B, the case is signifiant
 	caseSensitiveLiterals	=	true	;		// In B, the case is signifiant
 
+    //charVocabulary            = '\0' .. '\u00FF';
+	charVocabulary              =   '\u0003' .. '\uFFFF';
+	codeGenBitsetTestThreshold  =   20;
+
 	testLiterals		    =	true	;		// automatically test for literals
-    k			            =	5	;               // k characters of lookahead
+    k			            =	5	;           // k characters of lookahead
 }
 
 
@@ -306,8 +411,9 @@ CPPComment
 options {
   	paraphrase = "a comment";
 }           :
-                "//" 
+        "//" 
 		( ~('\n') )* 
-        	{ $setType(Token.SKIP); newline(); }		// avant a virer des que possible         {_ttype = Token.SKIP;}
-        ;
+        { $setType(Token.SKIP); newline(); }		// avant a virer des que possible         {_ttype = Token.SKIP;}
+;
 
+// End of file BPrime.g

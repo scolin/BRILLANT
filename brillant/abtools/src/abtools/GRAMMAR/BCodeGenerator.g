@@ -192,7 +192,7 @@ machine
 {
     System.err.println(errors.NotImplementation (tmp)); 
 }
-         clauses
+        
     )
 ;
 
@@ -205,7 +205,7 @@ refinement
 {
     System.err.println(errors.NotImplementation (tmp)); 
 }           
-         clauses
+      
     )
 ;
 

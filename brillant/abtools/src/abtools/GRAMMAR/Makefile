@@ -145,8 +145,8 @@ GeneralisedSubstitutionLanguageLexer.java GeneralisedSubstitutionLanguageTokenTy
 
 BTokenTypes.java BLexer.java BLexerTokenTypes.java BParser.java: B.g Expression.g
 	@echo "Generation du langage B"
-#	$(ANTLR) -glib "Expression.g" B.g 2> B.g.err
-	$(ANTLR) -traceParser -glib "Expression.g" B.g 2> B.g.err
+	$(ANTLR) -glib "Expression.g" B.g 2> B.g.err
+#	$(ANTLR) -traceParser -glib "Expression.g" B.g 2> B.g.err
 
 
 # Les TRACES et le DEBUG
@@ -219,8 +219,8 @@ normTrace: Normalize.g
 # Imprimeur
 TreeWalkerTokenTypes.java TreeWalker.java : BTokenTypes.java TreeWalker.g
 	@echo "Generation du TreeWalker pour le langage B"
-#	$(ANTLR) TreeWalker.g 2> TreeWalker.g.err
-	$(ANTLR) -trace TreeWalker.g 2> TreeWalker.g.err
+	$(ANTLR) TreeWalker.g 2> TreeWalker.g.err
+#	$(ANTLR) -trace TreeWalker.g 2> TreeWalker.g.err
 
 # Imprimeur
 #BXMLTokenTypes.java BXML.java : BSystemTokenTypes.java BXML.g

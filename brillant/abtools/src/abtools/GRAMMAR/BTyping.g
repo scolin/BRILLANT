@@ -87,7 +87,9 @@
 // September    2004    v 0.6 
 //              - Pretty Printing
 //              - enable errors management in SymbolTable
-
+//
+//                      v 1.3
+//              - add some trace
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -176,6 +178,7 @@ options
 	private boolean local_variable_valide		= false;
 	private	boolean	constant_valide			    = false;
 
+    private boolean machine   = false;
 
 	private boolean typant    = false;
 
@@ -381,7 +384,9 @@ options
 
 			// Recherche si il existe dans la table des symboles
  			MyNode current = symbolTable.lookupNameInCurrentScope(name.getText());
+
 System.out.println("A pour type :"+current.getBType().toString());
+
             debug.println("CLASS Typing, OP searchId, son type est  =" +current.toString());
 
 			// Si il existe et qu'il n'est pas type on le complete
@@ -429,13 +434,13 @@ System.out.println("il y a des machines");
 // Si Clause sauf REFINES => c'est une MACHINE
                     String currentname = lam.getAM().getName();
 
-System.out.println("on regarde: "+ currentname);
+System.out.println("on regarde la machine : "+ currentname);
 
 				 	AbstractMachine aml = currentProject.lookupName(currentname+".mch");
 					if (aml != null)
 					{
 
-System.out.println("on a trouve la machine");
+System.out.println("on a trouve la machine : " + currentname+".mch");
 
 // Pour deboggage ...
 //                        DEBUG db = new DEBUG();
@@ -456,7 +461,17 @@ System.out.println("on a trouve la machine");
 
                             if (node != null)
                             {
-                                    System.out.println("la variable est trouvee ");
+                                    System.out.println(" la variable est trouvee " + currentname+"::"+name.getText());
+
+                                    trouve  = true;
+                                    current = node.getBType();
+                            }
+
+                            node = sm.lookupScopedName(currentname+"::"+ symbolTable.currentScopeWithoutComponent()+"::"+name.getText());
+
+                            if (node != null)
+                            {
+                                    System.out.println(" la variable est trouvee " + currentname+"::"+name.getText());
 
                                     trouve  = true;
                                     current = node.getBType();
@@ -685,6 +700,7 @@ machine         :
 {
 	// on active la memorisation des parametres pour typage en fin de constraints.
 	param_module = true;
+    machine      = true;
 }
                                 	 paramName
 {
@@ -712,7 +728,7 @@ machine         :
 
 	popScope(); 				// Celui la c'est celui associe au paramName 
 
-
+    machine = false;
 }
 
                  	 )
@@ -894,19 +910,34 @@ typedIdentifier
 	// Question : que fait-on comme verification sur newCurrent ??
 	// Reponse  : Aucune car AddTypeToId verifie l'unicite avant ajout a la table.
 
-	newType.setLineNumber(#t1.getLineNum());			// On reaffecte le numero de ligne
-	#name.setBType(newType);
-  	#t1.setBType(newType);						// Il faut typer les deux noeuds pour la decompilation
-	addIdInCurrentScope(name,newType);
+        newType.setLineNumber(#t1.getLineNum());			// On reaffecte le numero de ligne
+        #name.setBType(newType);
+        #t1.setBType(newType);						// Il faut typer les deux noeuds pour la decompilation
+        addIdInCurrentScope(#name,newType);
+
 }
 				 )	
 			|
 					newCurrent 	= name1:nameRenamed
 {
-	newType = new Type();
-	addIdInCurrentScope(#name1,newType); 
+ 	newType = new Type();
+
+    if (machine == true)
+    {
+
+    }
+    else
+    {
+System.out.println("\n II -- on cherche un Id "+#name1.getText()+" context "+symbolTable.currentScopeWithoutComponent());
+      newType = searchId(name1, newType);
+System.out.println("on a trouver Id "+#name1.getText()+" "+newType.toString()+"\n");
+System.out.println("-- II \n");
+    }
+
 	newType.setLineNumber(#name1.getLineNum());			// On reaffecte le numero de ligne
  	#name1.setBType(newType);
+	addIdInCurrentScope(#name1,newType); 
+
 }
 		;
 
@@ -3287,7 +3318,7 @@ System.out.println("On cherche cc= "+cc+" t2= "+t2.toString());
 
 		type = searchId(t2, new Type());
 	}
-System.out.println("type "+ type.toString());
+System.out.println("Attention on a le type "+ type.toString());
 
 	type.setLineNumber(#t2.getLineNum());				// On reaffecte le numero de ligne
 	#t2.setBType(type);
@@ -3674,7 +3705,7 @@ id_bis    :
 	{
 
 		String StrTmp = errors.IdNotDefined(#name.getText()+"(line "+name.getLineNum()+")");
-		System.out.println(StrTmp);				// Impression a l'ecran de l'erreur
+		System.err.println(StrTmp);				// Impression a l'ecran de l'erreur
         tmp = new Typing_ERROR(StrTmp);		    // On a un PB,on construit le type adequat
 
 	}
@@ -3690,3 +3721,5 @@ id_bis    :
             B_IDENTIFIER
         )
 ;
+
+// End of file BTyping.g

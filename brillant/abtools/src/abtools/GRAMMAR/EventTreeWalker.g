@@ -446,7 +446,7 @@ modality :		#(t1:"ANY"
 				)
 {
 	printToStringln("");
-	printToStringln("END");
+	printToStringln(out.Clause("END"));
 }
 			)
 		|
@@ -460,7 +460,7 @@ modality :		#(t1:"ANY"
 				)
 {
 	printToStringln("");
-	printToStringln("END");
+	printToStringln(out.Clause("END"));
 }
 			)
 		|
@@ -476,7 +476,7 @@ modality :		#(t1:"ANY"
 				establish
 {
 	printToStringln("");
-	printToStringln("END");
+	printToStringln(out.Clause("END"));
 }
 			)
 	;
@@ -506,11 +506,12 @@ maintain :		#(tt:"MAINTAIN"
 			)
 	;
 
-event_list :		#(tt:"ALL"
+event_list :
+		#(tt:"ALL"
 {
 	printToStringln(out.Clause(tt.getText()));
 }
-			)
+        )
 		|	listTypedIdentifier 
 	;
 

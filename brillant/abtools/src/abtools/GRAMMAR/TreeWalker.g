@@ -71,6 +71,8 @@
 //              - Packaging
 //  September 2004  v 0.3.5.1
 //              - correct some commentary
+//  October   2004  v 1.2
+//              - Add POST
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -108,7 +110,7 @@ header
 class TreeWalker extends TreeParser;
 options
 {
-	importVocab 	= B;
+	importVocab 	= BPrime;
     buildAST 	    = false;
     ASTLabelType 	= "MyNode";
  
@@ -1212,6 +1214,23 @@ instruction	:
 } 
 			)
         |
+			#(t40:B_BEGIN_POST
+{
+//	index.Add();
+	printToStringln(out.KeyWord(t40.getText()));
+}
+                instruction
+{
+	printToStringln("");
+	printToString(out.KeyWord("POST"));
+} 
+                predicate
+{
+//	index.Retract();
+	printToStringln("");
+	printToString(out.KeyWord("END"));
+} 
+			)        |
 			#(t5:"PRE"
 {
 	index.Add();

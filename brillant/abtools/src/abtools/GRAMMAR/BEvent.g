@@ -64,7 +64,7 @@ class BEventParser extends BParser;
 options 
 {
     importVocab			        = B;
-    exportVocab			        = BEvent;	            // Call its vocabulary "BEvent"
+    exportVocab			        = BEventLexer;	            // Call its vocabulary "BEvent"
 
     k                           =7;                     // k tokens lookahead
 
@@ -354,9 +354,11 @@ protected
 substitution_block_mch	:
 				rr:"BEGIN"^
 					substitution_mch
-				("POST"
+				("POST"!
 					predicate
-                       {#rr.setType(B_BEGIN_POST);}
+{
+    #rr.setType(B_BEGIN_POST);
+}
 				)?
 				"END"!
 		;
@@ -367,7 +369,9 @@ substitution_block_ref	:
 					parallele_ref
 				("POST"!
 					predicate
-                        {#rr.setType(B_BEGIN_POST);}
+{
+    #rr.setType(B_BEGIN_POST);
+}
 				)?
 				"END"!
 		;
@@ -380,7 +384,9 @@ substitution_precondition_mch:
 					substitution_mch
 				("POST"!
 					predicate
-                       {#rr.setType(B_PRE_POST);}
+{
+#rr.setType(B_PRE_POST);
+}
 				)?
 				"END"!
 		;
@@ -393,7 +399,9 @@ substitution_precondition_ref:
 					parallele_ref
 				("POST"!
 					predicate
-                       {#rr.setType(B_PRE_POST);}
+{
+    #rr.setType(B_PRE_POST);
+}
 				)?
 				"END"!
 		;
@@ -421,7 +429,9 @@ substitution_selection_ref:
 					parallele_ref
 				("POST"!
 					predicate
-                       {#rr.setType(B_SELECT_POST);}
+{
+    #rr.setType(B_SELECT_POST);
+}
 				)?
 				"END"!
 		;
@@ -478,7 +488,7 @@ dummy 		:
     |       B_SELECT_POST
     |       B_PRE_POST
     |       B_BEGIN_POST
-		;
+;
 
 // My B Event lexer
 //------------------
@@ -501,8 +511,8 @@ dummy 		:
 class BEventLexer extends BLexer;
 options 
 {
-        importVocab             = B   ;
-        exportVocab		        = BEvent	;		    // Call its vocabulary "BEvent" 
+        importVocab             =   BEventLexer   ;
+        exportVocab		        =   BEvent	;		    // Call its vocabulary "BEvent" 
 
         caseSensitive		    =	true	;		    // In B, the case is signifiant
         caseSensitiveLiterals	=	true	;		    // In B, the case is signifiant
@@ -513,7 +523,8 @@ options
 
 //Introduce some behaviours....
 
-{String module = "BEvent.g";
+{
+    String module = "BEvent.g";
 
     ErrorMessage errors = new ErrorMessage();
     

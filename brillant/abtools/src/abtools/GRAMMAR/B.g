@@ -1941,7 +1941,7 @@ options
 // Introduce some behaviours....
 
 {
- 
+ 	String module = "B.g";
 
 	protected int 	  tokcolumn   		= 1 ;
 	protected int 	  column 	    	= 1 ;
