@@ -1,0 +1,16 @@
+$Id$
+
+
+
+Modifications de ioXML (version 0.6)
+------------------------------------
+
+--> prise en compte des types-produit de 6, 7 et 8 éléments
+    (limité avant à des tuples de 5 éléments)
+
+--> fonctions créées:  xpa_tup6, xpa_tup7, xpa_tup8
+    (dans ioXML)       xpr_tup6, xpr_tup7, xpr_tup8
+
+--> fonction modifiée: expr_of_type
+    (dans pa_ioXML)    l.106: List.length e1 <= 8 (au lieu de 5)
+
