@@ -7,12 +7,15 @@ include $(TOPPATH)/make/Make.gen
 
 SOURCES = 
 SOURCES+= except.ml
+SOURCES+= id.mli
 SOURCES+= id.ml
+SOURCES+= tyenv.mli
 SOURCES+= tyenv.ml 
-SOURCES+= lecteur.ml 
+SOURCES+= lecteur.ml
+SOURCES+= typing.mli 
 SOURCES+= typing.ml 
 SOURCES+= typer.ml 
-SOURCES+= ty2expr.ml
+#SOURCES+= ty2expr.ml
 
 ############################################################################
 
@@ -49,3 +52,4 @@ LIBS+= libBtypertxt
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
+include Makefile.odoc
