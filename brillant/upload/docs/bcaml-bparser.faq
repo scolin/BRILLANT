@@ -19,3 +19,8 @@ Explanation	";" susbt. seq ";" relation comp. may conflict
 Problem		dom(ff ; (gg~)) ...
 Solution	dom((ff ; (gg~))) ...
 
+Tag		bug_cardpar 
+Explanation 	??
+Problem		>c<ard(ran(ff)) = size(ff)	
+Solution	Add ( )
+		(card(ran(ff)) = size(ff))  
