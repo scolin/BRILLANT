@@ -18,10 +18,10 @@ OPTLIBS=ioXML.cmx libAMN.cmxa libOCL.cmxa libUML.cmxa ocl2b.cmxa
 
 all:
 	#production du binaire uml2b (code-octet)
-	ocamlc $(LIBDIRS) $(LIBS) -o uml2b uml2b.ml
+	ocamlc $(LIBDIRS) $(LIBS) -o uml2b uml2b.mli uml2b.ml
 
 	#production du binaire uml2b (natif)
-	ocamlopt $(LIBDIRS) $(OPTLIBS) -o uml2bopt uml2b.ml
+	ocamlopt $(LIBDIRS) $(OPTLIBS) -o uml2bopt uml2b.mli uml2b.ml
 
 
 clean:

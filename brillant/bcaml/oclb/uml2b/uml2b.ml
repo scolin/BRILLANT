@@ -2,7 +2,7 @@
 
 
 
-(** {5 Traduction du modèle UML en une machine B }
+(** {5 Traduction du modèle UML en machines B }
 @author 
 @version 
 *)
@@ -27,9 +27,12 @@ let ucp s = String.uncapitalize s ;;
 
 
 
-(*** Fonctions de traduction du modèle UML en une machine B ***)
+(*** Fonctions de traduction
+     de parties du modèle UML en parties de machines B ***)
 
-(** ??? *)
+(** transcrit la multiplicité d'une classe à l'aide d'inégalités
+sur le cardinal de l'ensemble des objets de la classe
+(contrainte injectée par la suite dans un invariant B) *)
 let gen_card multip name =
   match multip with
       Uml.Multiplicity (Uml.Range (lower, upper)) ->
@@ -69,7 +72,10 @@ let gen_card multip name =
 	end
 ;;
 
-(** ??? *)
+(** génère une partie d'invariant B correspondant au typage de l'ensemble
+des objets d'une classe : l'ensemble des objets existants (défini comme variable B)
+est inclus dans le l'ensemble de toutes les instances possibles de la classe
+(défini dans la clause SETS) *)
 let gen_invariant_sets n =
   [B.Predicat1 (
      B.Type_base(B.Var2 (lc n)),
@@ -77,13 +83,15 @@ let gen_invariant_sets n =
      B.Type_base (B.Var2 (uc n)) )]
 ;;
 
-(** ??? *)
+(** prend comme argument une liste d'attributs UML
+@return la liste des noms de ces attributs (destinée à une clause VARIABLES) *)
 let gen_attributes attribs =
   let rec gen_attrib (Uml.Attribute (name, _, _, _)) = name
   in List.map gen_attrib attribs
 ;;
 
-(** ??? *)
+(** engendre les substitutions d'initialisation
+des variables B correspondant à des attributs UML *)
 let gen_init_attributes attribs =
   let rec init_attrib (Uml.Attribute (name, _, _, init)) =
     begin
@@ -94,7 +102,9 @@ let gen_init_attributes attribs =
   in List.map init_attrib attribs
 ;;
 
-(** ??? *)
+(** génère le typage des attributs d'une classe (injecté dans une clause INVARIANT) :
+la variable B correspondante est soit une relation, soit une fonction partielle,
+soit une fonction totale, selon la multiplicité de l'attribut UML *)
 let gen_invariant_attributes attribs class_name =
   let rec invariant_attributes att =
     match att with
@@ -169,7 +179,9 @@ let gen_invariant_attributes attribs class_name =
   in invariant_attributes attribs
 ;;
 
-(** ??? *)
+(** produit une partie d'invariant B qui traduit la notion UML de généralisation :
+l'ensemble des objets d'une classe est inclus dans l'ensemble des objets
+de chaque super-classe dont la classe hérite *)
 let gen_invariant_uses class_name inherits =
   let rec gen_inherits m =
     match m with
@@ -182,7 +194,8 @@ let gen_invariant_uses class_name inherits =
   in gen_inherits inherits
 ;;
 
-(** ??? *)
+(** pour chaque classe est générée une opération B
+symbolisant la création d'une nouvelle instance de la classe *)
 let create_operation name =
   let gen_precond =
     B.Pre(
@@ -219,7 +232,8 @@ let create_operation name =
       gen_substitution )
 ;;
 
-(** ??? *)
+(** pour chaque classe est générée une opération B
+symbolisant la destruction d'une instance donnée de la classe *)
 let destroy_operation name =
   let gen_precond =
     B.Pre (
@@ -243,7 +257,7 @@ let destroy_operation name =
       gen_substitution )
 ;;
 
-(** ??? *)
+(** transcription d'une opération UML en une opération B *)
 let gen_class_opers oper =
   let gen_return_params =
     List.map (fun (Uml.Parameter(param_name, _)) ->
@@ -297,7 +311,8 @@ let gen_class_opers oper =
       gen_substitution )
 ;;
 
-(** ??? *)
+(** création, dans la machine 'système' (celle qui inclut les autres machines),
+d'une clause VARIABLES traduisant les associations entre classes du modèle UML *)
 let gen_variables_assoc associations =
   let match_assoc agg =
     match agg with
@@ -320,7 +335,8 @@ let gen_variables_assoc associations =
   in B.def_variables lst
 ;;
 
-(** ??? *)
+(** engendre les substitutions d'initialisation des variables B correspondant
+aux associations UML : à chaque variable est affecté l'ensemble vide *)
 let gen_init_assoc associations =
   let match_assoc agg =
     match agg with
@@ -343,7 +359,8 @@ let gen_init_assoc associations =
   in process_list associations
 ;;
 
-(** ??? *)
+(** créé le typage d'associations UML en fonction de leurs multiplicités
+(injecté ensuite dans un invariant B) *)
 let gen_invariant_assoc associations =
   let predicat1 assoc_name rel first second =
     B.Predicat2 (
@@ -647,7 +664,8 @@ let gen_invariant_assoc associations =
   in process_list associations
 ;;
 
-(** ??? *)
+(** traduction des agrégations UML (destiné à l'invariant
+de la machine 'système', celle qui inclut les autres machines B) *)
 let gen_invariant_aggregate associations =
   let predicat n =
     B.Predicat (
@@ -683,7 +701,9 @@ let gen_invariant_aggregate associations =
   in process_list associations
 ;;
 
-(** ??? *)
+(** prend comme arguments une liste d'associations UML et un nom de classe
+@return les noms des associations qui dénotent des relations de composition
+        (destinés à produire des variables B) *)
 let gen_variables_compose associations class_name =
   let lst =
     let rec process_list l =
@@ -710,7 +730,9 @@ let gen_variables_compose associations class_name =
   in lst
 ;;
 
-(** ??? *)
+(** prend comme arguments une liste d'associations UML et un nom de classe
+@return les noms des classes qui composent cette classe
+        (destinés à une clause INCLUDES) *)
 let gen_includes_compose associations class_name =
   let lst =
     let rec process_list l =
@@ -737,7 +759,8 @@ let gen_includes_compose associations class_name =
   in lst
 ;;
 
-(** ??? *)
+(** créé les substitutions d'initialisation des variables B
+symbolisant les relations UML de composition *)
 let gen_init_compose associations class_name =
   let lst =
     let rec process_list l =
@@ -764,7 +787,9 @@ let gen_init_compose associations class_name =
   in lst
 ;;
 
-(** ??? *)
+(** génère une partie d'invariant destinée à traduire les compositions
+(produit des relations B, des fonctions partielles ou des fonctions totales,
+selon les cardinalités des associations UML) *)
 let gen_invariant_compose associations class_name =
   let predicat1 assoc_name rel first second =
     B.Predicat2 (
@@ -842,7 +867,8 @@ let gen_invariant_compose associations class_name =
   in process_list associations
 ;;
 
-(** ??? *)
+(** prend comme arguments une liste d'associations et une liste de classes
+@return les noms des machines qu'il faudra inclure dans la machine 'système' *)
 let gen_includes_system associations classes =
   let class_name_list =
     List.map
@@ -878,7 +904,9 @@ let gen_includes_system associations classes =
   in appartient class_name_list
 ;;
 
-(** ??? *)
+(** pour une association UML donnée est générée une opération B
+symbolisant la création d'une instance de l'association
+(entre deux objets existants) *)
 let create_association name type1 type2 =
   let gen_precond =
     B.Pre (
@@ -909,7 +937,9 @@ let create_association name type1 type2 =
       gen_substitution )
 ;;
 
-(** ??? *)
+(** pour une association UML donnée est générée une opération B
+symbolisant la destruction d'une instance de l'association
+(entre deux objets existants) *)
 let destroy_association name type1 type2 =
   let gen_precond =
     B.Pre (
@@ -942,7 +972,8 @@ let destroy_association name type1 type2 =
       gen_substitution)
 ;;
 
-(** ??? *)
+(** engendre une liste d'opérations de création et de destruction d'instances
+à partir d'une liste d'associations UML *)
 let gen_assoc_operations associations =
   let match_assoc agg =
     match agg with
@@ -966,7 +997,9 @@ let gen_assoc_operations associations =
   in process_list associations
 ;;
 
-(** ??? *)
+(** création, à partir de la liste des diagrammes d'états-transitions
+d'une classe, d'ensembles énumérés représentant les ensembles d'états possibles
+pour les objets de la classe (destinés à une clause SETS) *)
 let rec gen_state_sets class_name states =
   let rec process_list lst = 
     match lst with
@@ -993,7 +1026,9 @@ let rec gen_state_sets class_name states =
 	end
 ;;
 
-(** ??? *)
+(** création, à partir de la liste des diagrammes d'états-transitions
+d'une classe, d'une liste de noms destinés à devenir les variables B
+qui symbolisent l'état courant de chaque instance de la classe *)
 let rec gen_states_variables states class_name =
   match states with
       [] -> []
@@ -1003,7 +1038,10 @@ let rec gen_states_variables states class_name =
         else gen_states_variables q class_name
 ;;
 
-(** ??? *)
+(** typage des variables B représentant l'état courant des instances de classes :
+il s'agit, pour chaque diagramme d'états-transitions, d'une fonction totale
+de l'ensemble des objets existants vers l'ensemble des états possibles
+(prédicats injectés par la suite dans un invariant B) *)
 let rec gen_invariant_states states class_name =
   match states with
       [] -> []
@@ -1020,7 +1058,9 @@ let rec gen_invariant_states states class_name =
         else gen_invariant_states q class_name
 ;;
 
-(** ??? *)
+(** substitutions d'initialisation des variables B
+symbolisant l'état courant des instances de classes :
+à chaque variable est affecté l'ensemble vide *)
 let rec gen_init_states states class_name =
   match states with
       [] -> []
@@ -1032,7 +1072,7 @@ let rec gen_init_states states class_name =
         else gen_init_states q class_name
 ;;
 
-(** ??? *)
+(** renvoie le nom d'un état UML (état atomique, initial ou final) *)
 let match_state stt =
   match stt with
       Uml.Simplestate name -> name
@@ -1040,7 +1080,10 @@ let match_state stt =
     | Uml.Finalstate name -> name
 ;;
 
-(** ??? *)
+(** génère les opérations B correspondant aux transitions
+des diagrammes d'états-transitions d'une classe
+(précondition: l'objet est dans l'état source,
+substitution: on affecte l'état destination à l'objet) *)
 let rec gen_oper_states states class_name =
   let rec process_list lst = 
     match lst with
@@ -1080,25 +1123,39 @@ let rec gen_oper_states states class_name =
 	end
 ;;
 
-(** ??? *)
+(** prend comme argument une liste de classes UML
+@return une liste de couples (x,y) où :
+        - x est le nom d'une classe de la liste
+        - y est la liste des diagrammes d'états-transitions liés à cette classe *)
 let flat_classes classes =
   List.map 
     (fun (Uml.Class(class_name, _, _, _, _, _, _, states)) -> (class_name, states))
     classes
 ;;
 
-(** ??? *)
+(** prend comme arguments un nom de classe
+et une liste de diagrammes d'états-transitions
+@return une liste de couples (x,y) où :
+        - x est toujours le nom de classe passé en paramètre
+        - y est la liste des transitions d'un des diagrammes d'états-transitions *)
 let flat_states class_name lst =
   List.map
     (fun (Uml.State_machine(_,_,transit_list)) -> (class_name, transit_list))
     lst
 ;;
 
-(** ??? *)
+(** prend comme arguments un nom de classe et une liste de transitions UML
+@return une liste de couples (x,y) où :
+        - x est toujours le nom de classe passé en paramètre
+        - y est l'une des transitions de la liste *)
 let flat_transit class_name lst =
   List.map (fun x -> (class_name, x)) lst ;;
 
-(** ??? *)
+(** prend comme argument une liste de classes UML et applique
+successivement les fonctions flat_classes, flat_states et flat_transit
+@return une liste de couples (x,y) où :
+        - x est le nom d'une classe de la liste
+        - y est l'une des transitions de cette classe *)
 let flat_event classes =
   let rec a lst =
     match lst with
@@ -1111,7 +1168,10 @@ let flat_event classes =
   in a (b (flat_classes classes))
 ;;
 
-(** ??? *)
+(** prend comme argument une liste de couples (x,y),
+où x est un nom de classe UML et y l'une des transitions de cette classe,
+et extrait l'événement, l'état source, l'état destination,
+la garde et l'action de chaque transition *)
 let fact_event lst =
   let rec a lst1 =
     match lst1 with
@@ -1121,7 +1181,8 @@ let fact_event lst =
   in a lst
 ;;
 
-(** ??? *)
+(** prend comme argument une liste de triplets issue de la fonction fact_event,
+et supprime de cette liste les événements anonymes *)
 let rec clean_lst_1 lst =
   match lst with
       [] -> []
@@ -1131,7 +1192,8 @@ let rec clean_lst_1 lst =
 	else clean_lst_1 q
 ;;
 
-(** ??? *)
+(** prend comme argument une liste de couples issue de la fonction flat_event,
+et supprime de cette liste les transitions dont l'action est anonyme *)
 let rec clean_lst_2 lst =
   match lst with
       [] -> []
@@ -1141,7 +1203,9 @@ let rec clean_lst_2 lst =
 	else clean_lst_2 q
 ;;
 
-(** ??? *)
+(** génère les opérations B traduisant les événements UML,
+qui fonctionnent comme des déclencheurs de transitions
+(opérations destinées à la machine 'système' incluant les autres machines) *)
 let gen_oper_event classes =
   let process_list_1 elem =
     let gen_sub_hd class_name lst =
@@ -1205,7 +1269,7 @@ let gen_oper_event classes =
 	)
     in
     match elem with (event, class_name, lst) ->
-      if 2 <= (List.length lst)
+      if List.length lst >= 2
       then
         B.Oper (
 	  [],
@@ -1246,7 +1310,8 @@ let gen_oper_event classes =
     @ (List.map process_list_2 (clean_lst_2(flat_event classes)))
 ;;
 
-(** ??? *)
+(** convertit des invariants OCL en prédicats B
+(injectés ensuite dans une clause INVARIANT) *)
 let rec gen_invariant_constraint consts =
   match consts with
       [] -> []
@@ -1273,7 +1338,8 @@ let rec gen_invariant_constraint consts =
 	  inv @ (gen_invariant_constraint q)
 ;;
 
-(** ??? *)
+(** convertit des pré et post-conditions OCL en pré-conditions et substitutions B
+et les incorpore aux opérations B appropriées *)
 let gen_oper_constraint lst consts =
   let rec process_oper consts =
     match consts with
@@ -1327,7 +1393,7 @@ let gen_oper_constraint lst consts =
     insert_oper (process_oper consts) lst
 ;;
 
-(** ??? *)
+(** introduit dans une clause OPERATIONS une liste d'opérations B *)
 let merge_oper t y =
   match t with
     | B.Operations x -> B.Operations (x@y)
@@ -1336,9 +1402,9 @@ let merge_oper t y =
 
 
 
-(*** ??? ***)
+(*** Fonction principale de traduction d'un modèle UML en machines B ***)
 
-(** ? *)
+(** convertit un modèle UML en une liste de machines B *)
 let gen_b_ast ast =
   let gen_machines name classes associations =
 
@@ -1461,9 +1527,10 @@ let gen_b_ast ast =
 
 
 
-(*** Print B Machines (B Ocaml AST -> B Ocaml CST -> String) ***)
+(*** Décompilation des machines B ***)
 
-(** ??? *)
+(** sauvegarde dans le répertoire spécifié un jeu de machines B
+(fichiers .mch et .ref) *)
 let rec store directory lst =
   let rec to_file l =
     match l with
@@ -1485,9 +1552,10 @@ let rec store directory lst =
 
 
 
-(*** Refinement ***)
+(*** Création d'un raffinement ***)
 
-(** ??? *)
+(** prend en arguments deux machines B
+et fait de la seconde un raffinement de la première *)
 let gen_ref ast1 ast2 =
   match ast2 with
       B.Machine (name, lst)::q ->
@@ -1495,7 +1563,7 @@ let gen_ref ast1 ast2 =
     | _ -> []
 ;;
 
-(** ??? *)
+(** ??? (non utilisé) ??? *)
 let gen_ref_ast ast1 ast2 =
 let classes_names1 =
   List.map
@@ -1607,7 +1675,7 @@ let find_all_prefixes lst =
     process_list sorted_lst
 ;;
 
-(** prend comme argument une liste de classes,
+(** prend comme arguments une liste de classes,
 une liste de noms qui apparaissent dans plusieurs classes
 et une liste associative (nom_de_classe, préfixe_correspondant)
 @return la liste de classes, dans lesquelles les noms
@@ -1664,7 +1732,8 @@ let resolve_name_conflicts (Uml.Model (name, cl, assoc)) =
 
 (** prend en argument un fichier XML susceptible d'être parsé par ioXML
 (il faut au préalable avoir appliqué sur le fichier XMI que génère Poseidon
-la feuille de style xmi2uml.xsl: `run <nom>.xmi`) *)
+la feuille de style xmi2uml.xsl: `run <nom>.xmi`) ;
+le deuxième paramètre sert éventuellement à produire des raffinements *)
 let uml_to_b filename solution directory =
   try
     let ic = open_in filename in
@@ -1712,17 +1781,17 @@ let _ =
 	   None -> file := Some x
          | Some _ -> raise (Arg.Bad "Multiple argument not allowed"))
       "usage : uml2b [-v] [-help] problem.uml [-sol] [solution.uml] [-d] [output directory]";
-    let fn =
+    let fn = (* fichier qui sera converti en machines abstraites *)
       match !file with
 	  None ->
 	    prerr_endline "uml2b : no input";
 	    exit 1
 	| Some s -> s
-    and sol =
+    and sol = (* fichier qui sera converti en raffinements *)
       match !solution with
 	  None -> ""
 	| Some s -> s
-    and dr =
+    and dr = (* répertoire de stockage des machines B *)
       match !directory with
 	  None -> ""
 	| Some s -> s
