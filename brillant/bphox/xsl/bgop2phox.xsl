@@ -34,17 +34,7 @@ save.
 </xsl:template>
 
 <xsl:template match="id" mode="variables">
-  <xsl:choose> 
-  <xsl:when test="self::node()=TRUE">
-  </xsl:when>
-  <xsl:when test="self::node()=FALSE">
-  </xsl:when>
-  <xsl:when test="self::node()=BOOL">
-  </xsl:when>
-  <xsl:otherwise>
-    <xsl:value-of select="self::node()" />
-    </xsl:otherwise>
-  </xsl:choose> 
+  <xsl:value-of select="self::node()" />
 </xsl:template>
 
 <!-- We want to replace the big conjunction in hypothesis (if there's
