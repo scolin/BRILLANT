@@ -256,7 +256,9 @@ let get_association base =
 		print_endline ("\t- Association non prise en compte "
 		^"(pas de nom, et l'une des classes associées est anonyme) !");
 		process_list q
-	    | _ -> process_list q
+	    | _ ->
+		(* Association liée à une autre entité (acteur, use-case, ...) *)
+		process_list q
   in
     print_endline "\n* Traitement des associations";
     process_list (get_list "UML:Association" base false)
@@ -291,39 +293,43 @@ and get_inheritance_list id base =
     match lst with
 	[] -> []
       | t::q ->
-	  let ugc = find_element "UML:Generalization.child" t in
-	  let ucc =
-	    try
-	      find_element "UML:Class" ugc
-	    with
-		Not_found -> find_element "UML:AssociationClass" ugc	  
-	  in
-	    if value_of (ucc # attribute "xmi.idref") = id
-	    then
-	      let ugp = find_element "UML:Generalization.parent" t in
-	      let ucp =
-		try
-		  find_element "UML:Class" ugp
-		with
-		    Not_found -> find_element "UML:AssociationClass" ugp
-	      in
-	      let idp = value_of (ucp # attribute "xmi.idref") in
-	      let lst1 = get_list "UML:Class" base false
-	      and lst2 = get_list "UML:AssociationClass" base false in
-	      let n = get_parent_name idp (lst1 @ lst2) in
-		if n <> ""
-		then
-		  begin
-		    print_endline ("\t\t* Héritage de la classe: "^n);
-		    (Uml.Generalization (Uml.Parent n)) :: process_list q
-		  end
-		else
-		  begin
-		    print_endline ("\t\t* Héritage non pris en compte "
-		    ^"(la super-classe est anonyme) !");
-		    process_list q
-		  end
-	    else process_list q
+	  try
+	    let ugc = find_element "UML:Generalization.child" t in
+	    let ucc =
+	      try
+		find_element "UML:Class" ugc
+	      with
+		  Not_found -> find_element "UML:AssociationClass" ugc	  
+	    in
+	      if value_of (ucc # attribute "xmi.idref") = id
+	      then
+		let ugp = find_element "UML:Generalization.parent" t in
+		let ucp =
+		  try
+		    find_element "UML:Class" ugp
+		  with
+		      Not_found -> find_element "UML:AssociationClass" ugp
+		in
+		let idp = value_of (ucp # attribute "xmi.idref") in
+		let lst1 = get_list "UML:Class" base false
+		and lst2 = get_list "UML:AssociationClass" base false in
+		let n = get_parent_name idp (lst1 @ lst2) in
+		  if n <> ""
+		  then
+		    begin
+		      print_endline ("\t\t* Héritage de la classe: "^n);
+		      (Uml.Generalization (Uml.Parent n)) :: process_list q
+		    end
+		  else
+		    begin
+		      print_endline ("\t\t* Héritage non pris en compte "
+				     ^"(la super-classe est anonyme) !");
+		      process_list q
+		    end
+	      else process_list q
+	  with
+	      (* Généralisation liée à une autre entité (acteur, use-case, ...) *)
+	      _ -> process_list q
   in
     process_list (get_list "UML:Generalization" base false)
 
@@ -639,6 +645,7 @@ let get_transitions s base =
 	      print_endline ("\t\t\t- Ajout de la transition: ");
 	      ( Uml.Transition(nt, s, t, e, g, a) ) :: process_transitions qt
 	  with
+	      (* Transition liée à un super-état *)
 	      _ -> process_transitions qt
   in
     try
@@ -696,7 +703,7 @@ let get_class base =
 		  and inheritances = get_inheritance_list id base
 		  and ocl_constraints = get_constraint_list id base
 		  and state_machines = get_state_machine id base
-		
+
 		  in
 		    try (* Recherche des composants de la classe *)
 		      let ucf = find_element "UML:Classifier.feature" t in
