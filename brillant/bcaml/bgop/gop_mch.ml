@@ -247,21 +247,26 @@ let po_Includes_invariant project mchid=
       Gop_lib.initializations_instanciations project (Blast.Includes([])) mchid
     in
 
-    let build_po id=
-      { hypos = Po_acc.mkHypothesis (hyprequest@(increq id)) project mchid ;
+    let (idInsts, substInsts)=List.split allinstanciations in
+
+    let totalInstanciation=
+      Blast_mk.mk_SubstSequence_from_list substInsts in
+    let allincreqs=List.flatten (List.map increq idInsts) in
+
+    let finalpo=
+      { 
+	hypos = Po_acc.mkHypothesis (hyprequest@allincreqs) project mchid;
 	goal = Blast_mk.mk_SubstApply
 		 (Blast_mk.mk_SubstSequence
-		    (List.assoc id allinstanciations)
+		    totalInstanciation
 		    mchinit
 		 )
-		 invgoal ;
+		 invgoal ;      
+	trace = "Includes_invariant";
 	filename = (Id_acc.name_of mchid) ^ ".mch";
-	trace="Includes_invariant";
-      } 
+      }
     in
-    let allpos=List.map build_po (fst (List.split allinstanciations)) in
-      if allpos=[] then raise No_po
-      else allpos
+      [finalpo]
 
 
 (* \section{Uses/Invariant} *)
