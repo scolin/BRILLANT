@@ -16,6 +16,7 @@ Pré-requis
 ----------
 
 * Atelier B
+  L'atelier B doit être installé et le gestionnaire de license doit être en cours d'exécution.
 * GTKmm >= 2.2.
 
 
