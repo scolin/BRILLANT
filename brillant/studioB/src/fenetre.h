@@ -18,7 +18,7 @@ class Fenetre : public Gtk::Window
 {
 public:
 	// Constructeur
-  Fenetre();
+  Fenetre(std::string icon);
 	// Desctructeur
   virtual ~Fenetre();
 
@@ -30,6 +30,7 @@ private:
 	std::vector<SVector> _vComposantsProjet;
 	bool _dependancesActivees;
 	Glib::RefPtr<Gdk::Pixbuf> m_iconFenetre, m_iconFenetreAux;
+	std::string dir_icon;
 
 	// Composants graphiques
 	Gtk::ScrolledWindow m_Window, m_scrConsole;

@@ -1,8 +1,9 @@
-exec = atelierB
+exec = studioB-linux
 CC = g++
 
 all: main.o fenetre.o editeurB.o notebookB.o pageEditeurB.o B.o annexes.o
 	$(CC) -o ./$(exec) main.o fenetre.o editeurB.o notebookB.o pageEditeurB.o annexes.o B.o `pkg-config gtkmm-2.0 --cflags --libs`  -Wno-deprecated
+	mv $(exec) ../bin
 
 main.o: main.cc
 	$(CC) -c -o main.o main.cc `pkg-config gtkmm-2.0 --cflags` -Wno-deprecated
@@ -26,6 +27,6 @@ annexes.o : annexes.cc
 	$(CC) -c -o annexes.o annexes.cc `pkg-config gtkmm-2.0 --cflags` -Wno-deprecated
 
 clean:
-	@ rm -f *.o atelierB
+	@ rm -f *.o $(exec) 
 
 

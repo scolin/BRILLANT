@@ -12,7 +12,7 @@
 #include <string.h>
 #include <fstream.h>
 
-Fenetre::Fenetre()
+Fenetre::Fenetre(std::string icon)
 : m_HBox(false,0),
 	m_Layout(2,4),
 	m_toolBox(false,5),
@@ -21,9 +21,11 @@ Fenetre::Fenetre()
 	m_Button_Paste(Gtk::Stock::PASTE),
 	_currentProject("")
 {
+  dir_icon = icon;
+
   set_title("Atelier B ;    ( Pas de projet ouvert )");
-	m_iconFenetre = Gdk::Pixbuf::create_from_file("/usr/share/brillant/studioB/icons/logob.bm");
-	m_iconFenetreAux = Gdk::Pixbuf::create_from_file("/usr/share/brillant/studioB/icons/iconeb.bm");
+	m_iconFenetre = Gdk::Pixbuf::create_from_file(dir_icon+"/logob.bm");
+	m_iconFenetreAux = Gdk::Pixbuf::create_from_file(dir_icon+"/iconeb.bm");
 	set_icon(m_iconFenetre);
 	set_default_size(800, 710);
 	m_Layout.set_homogeneous(false);
@@ -157,7 +159,7 @@ Fenetre::Fenetre()
 	m_CommandB.set_text("");
 	m_CommandB.signal_activate().connect( SigC::slot(*this, &Fenetre::on_entry_commandB));
 	m_toolBox.pack_start(m_CommandB, Gtk::PACK_EXPAND_WIDGET);
-	m_button_execute.add_pixlabel("/usr/share/brillant/studioB/icons/icons_ed/runcmd.gif","");
+	m_button_execute.add_pixlabel(dir_icon+"/icons_ed/runcmd.gif","");
 	m_button_execute.set_size_request(22,22);
 	m_button_execute.signal_clicked().connect( SigC::slot(*this, &Fenetre::on_entry_commandB));
 	m_toolBox.pack_start(m_button_execute, Gtk::PACK_SHRINK);
@@ -187,7 +189,7 @@ Fenetre::Fenetre()
 	_raffinementBranche[m_Columns.m_col_name] = "Raffinement";
 
 	/** Editeur de fichiers **/
-	m_EditeurB = Gtk::manage(new EditeurB(this));
+	m_EditeurB = Gtk::manage(new EditeurB(this,dir_icon));
 	m_Layout.attach(*m_EditeurB, 1, 2, 2, 3, Gtk::FILL | Gtk::EXPAND, Gtk::FILL | Gtk::EXPAND, Gtk::AttachOptions(0));
 
 	/** Afficheur de messages **/
@@ -1425,7 +1427,7 @@ int result;
 			layout->set_col_spacings(10);
 			dialogBox.add(*layout);
 
-			Glib::RefPtr<Gdk::Pixbuf> pix = Gdk::Pixbuf::create_from_file("/usr/share/brillant/studioB/icons/atelierb.gif");
+			Glib::RefPtr<Gdk::Pixbuf> pix = Gdk::Pixbuf::create_from_file(dir_icon+"/atelierb.gif");
 			Image imageB(pix);
 			layout->attach(imageB, 0, 2, 0, 2, FILL, FILL, Gtk::AttachOptions(2));
 

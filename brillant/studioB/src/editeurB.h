@@ -16,7 +16,7 @@ class EditeurB : public Gtk::Frame
 {
 public:
 	// Contructeur
-  EditeurB(Gtk::Widget*);
+  EditeurB(Gtk::Widget*, std::string);
 	// Destructeur
   virtual ~EditeurB();
 	// Fonction : attribue le texte a l'editeur courant

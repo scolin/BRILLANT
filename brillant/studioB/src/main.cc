@@ -21,9 +21,13 @@ int main (int argc, char *argv[])
 {
   Gtk::Main kit(argc, argv);
 
-  Fenetre fenetre;
-
-  kit.run(fenetre);
-  return 0;
+  if (argc != 0)
+    {
+      Fenetre fenetre(argv[1]);
+      kit.run(fenetre);
+      return 0;
+    }
+  else
+    return -1;
 }
 
