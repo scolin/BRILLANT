@@ -77,7 +77,8 @@ JARNAME         = GRAMMAR.jar
 
 
 javafiles =  		\
-		ExpressionTokenTypes.java		ExpressionLexer.java			ExpressionParser.java	\
+		ExpressionTokenTypes.java		ExpressionLexerTokenTypes.java					\
+		ExpressionLexer.java			ExpressionParser.java	\
 		BTokenTypes.java			BLexerTokenTypes.java						\
 		BLexer.java  				BParser.java							\
 		BPrimeTokenTypes.java			BPrimeLexer.java   			BPrimeParser.java	\
@@ -85,11 +86,11 @@ javafiles =  		\
 		BSystemTokenTypes.java			BSystemLexer.java 			BSystemParser.java 	\
 		ExpressionTreeWalkerTokenTypes.java	ExpressionTreeWalker.java    					\
 		TreeWalkerTokenTypes.java		TreeWalker.java    						\
-		POWalker.java				POWalkerTokenTypes.java						\
 		BXML.java 				BXMLTokenTypes.java						\
 		BTypingTokenTypes.java 			BTyping.java 							\
 		POTokenTypes.java 			generic.java							\
 		PO_GSLTokenTypes.java			Substitution.java						\
+		POWalker.java				POWalkerTokenTypes.java						\
 		GSLTokenTypes.java			GSL.java 		\
 		BEventTokenTypes.java 			BEventLexer.java 			BEventParser.java 	\
 		EventTreeWalkerTokenTypes.java		EventTreeWalker.java  					\
@@ -100,7 +101,8 @@ javafiles =  		\
 		GeneralisedSubstitutionLanguageParser.java							
 
 classfiles =  		\
-		ExpressionTokenTypes.class		ExpressionLexer.class		ExpressionParser.class	\
+		ExpressionTokenTypes.class		ExpressionLexerTokenTypes.class					\
+		ExpressionLexer.class			ExpressionParser.class	\
 		BTokenTypes.class			BLexerTokenTypes.class	 				\
 		BLexer.class                    	BParser.class						\
 		ExpressionTreeWalkerTokenTypes.class	ExpressionTreeWalker.class    				\
@@ -108,11 +110,11 @@ classfiles =  		\
 		BPrimeTokenTypes.class   		BPrimeLexer.class		BPrimeParser.class	\
 		BEventTokenTypes.class 			BEventLexer.class       	BEventParser.class	\
 		TreeWalkerTokenTypes.class		TreeWalker.class                 			\
-		POWalker.class				POWalkerTokenTypes.class				\
 		BXML.class 				BXMLTokenTypes.class						\
 		POTokenTypes.class  			generic.class		\
 		PO_GSLTokenTypes.class			Substitution.class      				\
 		GSLTokenTypes.class		GSL.class		\
+		POWalker.class				POWalkerTokenTypes.class				\
 		SystemTreeWalkerTokenTypes.class	SystemTreeWalker.class           	                \
 		NormalizeTokenTypes.class		Normalize.class            	 			\
 		EventTreeWalkerTokenTypes.class		EventTreeWalker.class           			\

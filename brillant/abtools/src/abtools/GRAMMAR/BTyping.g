@@ -131,7 +131,7 @@ header
 class BTyping extends TreeParser;
 options
 {
-	    importVocab 	= B;					// The language is imported and not exported
+	    importVocab 	= BPrime;					// The language is imported and not exported
         buildAST 	    = false;				// We write, we don't build tree
         ASTLabelType 	= "MyNode";
  
@@ -2521,7 +2521,34 @@ predicate 	returns [Type theType]
  	Type tmpType 	= new Type();
 }
 		:
-    #(t0:B_NOT 
+    #(a2:B_CARD 
+            newType1 = predicate
+{ 
+ 	theType = compatibilityReduceType (#a2, new SET(), newType1);
+
+	theType.setLineNumber(#a2.getLineNum());				// On reaffecte le numero de ligne
+	#a2.setBType(theType);	
+}
+    )
+|    #(a1:B_MIN 
+            newType1 = predicate
+{ 
+ 	theType = compatibilityReduceType (#a1, new SET(), newType1);
+
+	theType.setLineNumber(#a1.getLineNum());				// On reaffecte le numero de ligne
+	#a1.setBType(theType);	
+}
+    )
+|    #(a0:B_MAX 
+            newType1 = predicate
+{ 
+ 	theType = compatibilityReduceType (#a0, new SET(), newType1);
+
+	theType.setLineNumber(#a0.getLineNum());				// On reaffecte le numero de ligne
+	#a0.setBType(theType);	
+}
+    )
+|    #(t0:B_NOT 
             newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t0, new BOOL(), newType1);
@@ -2530,13 +2557,13 @@ predicate 	returns [Type theType]
 	#t0.setBType(theType);	
 }
     )
-|    #(a0:B_MAX 
+|    #(b0:B_MAX 
         newType1 = predicate
 { 
- 	theType = compatibilityReduceType (#a0, new SET(), newType1);
+ 	theType = compatibilityReduceType (#b0, new SET(), newType1);
 
-	theType.setLineNumber(#a0.getLineNum());				// On reaffecte le numero de ligne
-	#a0.setBType(theType);	
+	theType.setLineNumber(#b0.getLineNum());				// On reaffecte le numero de ligne
+	#b0.setBType(theType);	
 }
     )
 |   #(o0:B_RAN 

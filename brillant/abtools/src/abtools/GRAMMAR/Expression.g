@@ -56,7 +56,7 @@ header
 class ExpressionParser extends Parser;
 options 
 {
-    exportVocab			        =	Expression;	    // Call its vocabulary "predicate" 
+    exportVocab			        =	ExpressionLexer;// Call its vocabulary "predicate" 
     k				            =	1;		        // k tokens lookahead
 
     codeGenMakeSwitchThreshold 	= 	2;  		    // Some optimizations
@@ -134,17 +134,11 @@ nameRenamedDecorated:
 		    nameRenamed (B_CPRED^)?
 ;
 
-/**
- * Is_rec 	    is applicable for no typing predicate
- * Is_record    is applicable for    typing predicate (expression)
- **/
+
 is_struct	:
 		    "struct"^ B_LPAREN! listRecord B_RPAREN!
 ;
 
-is_rec		:
-            "rec"^    B_LPAREN! listRecord B_RPAREN!
-;
 
 is_record		:
             "rec"^    B_LPAREN! listRecord B_RPAREN!
@@ -426,7 +420,7 @@ cbasic_value	:
 			|	b:B_MINUS^ {#b.setType(UNARY_MINUS);} 	cunary_basic_value_inverted
 			|						                    cunary_basic_value_inverted
 			|	B_ASTRING
-			|	is_rec
+			|	is_record
 			|	"TRUE"^ 
 			|	"FALSE"^
 ;
@@ -729,6 +723,9 @@ expParentInverted	:
                     r:"ran"^ {#r.setType(B_RAN);} 	expression_parent (B_TILDE^)?
 				| 	n:"not"^ {#n.setType(B_NOT);} 	expression_parent (B_TILDE^)?
 				|	d:"dom"^ {#d.setType(B_DOM);} 	expression_parent (B_TILDE^)?
+                |   e:"min"^  {#e.setType(B_MIN);}  expression_parent (B_TILDE^)?
+                |   f:"max"^  {#f.setType(B_MAX);}  expression_parent (B_TILDE^)?
+                |   g:"card"^ {#g.setType(B_CARD);} expression_parent (B_TILDE^)?
 				|					                expression_parent (B_TILDE^)?
 		;
 
@@ -878,6 +875,7 @@ dummy 		:
 class ExpressionLexer extends Lexer;
 options 
 {
+    importVocab             =   ExpressionLexer;
     exportVocab		        =	Expression;		
 	caseSensitive		    =	true	;
 	caseSensitiveLiterals	=	true	;

@@ -1296,8 +1296,9 @@ protected
 anif_mch	:
 	"IF"^ 
         expression
-    then_branch_mch 
-    (elsif_branch_mch)
+        then_branch_mch 
+        (elsif_branch_mch)*
+        (e_branch_mch)?
     "END"!
 ;
 
@@ -1308,14 +1309,11 @@ then_branch_mch	:
 ;
 
 protected
-elsif_branch_mch:	
-    (
-        tt:"ELSIF"^
-            expression 
-        "THEN"!
-            substitution_mch
-    )*
-    (e_branch_mch)?
+elsif_branch_mch:
+    "ELSIF"^
+        expression 
+    "THEN"!
+        substitution_mch
 ;
 
 protected
@@ -1331,24 +1329,24 @@ protected
 then_branch_ref	:
     "THEN"^
         parallele_ref
-		;
+;
 
 protected
 elsif_branch_ref:
-                "ELSIF"^ 
-					expression  
-				"THEN"! 
-					parallele_ref
-		;
+    "ELSIF"^ 
+        expression  
+    "THEN"! 
+        parallele_ref
+;
 
 protected
 anif_imp	:
-                "IF"^ expression
-				then_branch_imp
-				(elsif_branch_imp)*
-				(e_branch_imp)?
-				"END"!
-		;
+    "IF"^ expression
+        then_branch_imp
+        (elsif_branch_imp)*
+        (e_branch_imp)?
+    "END"!
+;
 
 protected
 then_branch_imp	:
