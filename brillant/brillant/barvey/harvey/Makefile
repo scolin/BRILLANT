@@ -10,7 +10,8 @@
 # the maintainer of the package. If do not want to have this message
 # sent to us, please set option SNITCH to no.
 INSTALL_BIN_DIR  = ${HOME}/bin
-REPORT           = yes
+REPORT           = no
+
 
 # do not change below
 #
