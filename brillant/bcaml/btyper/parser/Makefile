@@ -3,6 +3,7 @@
 # Setting default values for variables, allowing work in a single directory
 TOPPATH=../..
 include $(TOPPATH)/make/Make.gen
+include $(TOPPATH)/Makefile.odoc
 
 
 SOURCES =

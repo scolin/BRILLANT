@@ -1,3 +1,7 @@
+(* $Id *)
+
+(** Capture et affichage des erreurs de typage *)
+
 open Blast
 
 

@@ -1,5 +1,7 @@
 (* $Id$ *)
 
+(** Lecture et analyse syntaxique des composants *)
+
 let mylexer = ref  Blexer.token
 
 let parsing_success file =
