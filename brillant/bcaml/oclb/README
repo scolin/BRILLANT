@@ -1,5 +1,71 @@
 $Id$
 
+Dernière modification de OCL2B : 18/06/04
+--------------------------------------------------
+
+
+
+
+
+Nature des modifications :
+--------------------------------------------------
+* séparation des fonctions de décompilation
+  et des règles de transformation
+* renommage de certains types et fonctions
+  et introduction de la notation pointée
+* factorisation de portions de code OCaml
+* ajout de commentaires (incomplet)
+
+
+
+
+
+Détail des modifications :
+--------------------------------------------------
+
+[amn]
+* renommage de amn.ml en b.ml
+* renommage de abs_conc_b.ml en b2string.ml
+* modifications de certains identificateurs du type abstrait B :
+ -- dans les types operateur, expression_droite et substitution,
+    les constructeurs de la forme <nom>_b deviennent de la forme <nom>
+ -- corrections d'orthographe dans le type elem_rel,
+    Different devient Different_rel
+    et Intersection devient Intersection_rel
+    pour éviter les conflits de nom avec le type operateur
+
+[gui]
+* notation pointée
+* répercussion des modifications des différents modules
+
+[loclb]
+* notation pointée
+* factorisation de portions de code OCaml
+* les fonctions de décompilation d'expressions OCL
+  sont mises dans le module Ocl2string
+* les fonctions de décompilation d'expressions B
+  (écriture de l'arbre de syntaxe abstraite)
+  sont incorporées au module B2string
+* renommage des règles de traduction d'OCL vers B :
+  les fonctions de la forme ocl_b_<nom> deviennent de la forme <nom>
+
+[ocl]
+création de ocl2string.ml
+
+[uml]
+renommage de uml_abs.ml en uml.ml
+
+
+
++ modification des Makefile...
+
+
+
+
+
+######################################################################
+######################################################################
+
 Dernière modification de OCL2B : 11/06/04
 --------------------------------------------------
 
