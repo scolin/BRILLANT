@@ -19,18 +19,18 @@ val model_sys : Uml.model ref
 
 (** {3 Arbre de syntaxe abstraite B (UML2B) } *)
 
-(** ??? teste si une expression OCL désigne un attribut
-faisant partie de la liste des classes du modèle ??? *)
+(** teste si une expression OCL désigne un attribut
+faisant partie d'une classe du modèle UML *)
 val is_attribute : Ocl.expr -> bool
 
-(** ??? teste si une expression OCL désigne un attribut
-(faisant partie de la liste des classes du modèle)
-dont la multiplicité est 1 ou 0..1 ??? *)
+(** teste si une expression OCL désigne un attribut
+(faisant partie d'une classe du modèle UML)
+dont la multiplicité est 1 ou 0..1 *)
 val mult_un_zero : Ocl.expr -> bool
 
-(** ??? teste si une expression OCL fait référence à un rôle
-(faisant partie de la liste des associations du modèle)
-dont la multiplicité est 1 ou 0..1 ??? *)
+(** teste si une expression OCL fait référence à un rôle
+(faisant partie d'une association du modèle UML)
+dont la multiplicité est 1 ou 0..1 *)
 val is_unary : Ocl.expr -> bool
 
 (** ??? *)
@@ -55,8 +55,8 @@ val decl2 : Ocl.expr -> B.expr_right
 val map_decl_prop :
   Ocl.expr * Ocl.expr -> B.expr_right
 
-(** ??? retourne un identificateur ??? *)
-val get_id : Ocl.path_name_list -> Uml.name
+(** retourne l'identificateur d'un type OCL *)
+val get_id : Ocl.path_name_list -> string
 
 (** conversion des types simples et des types collection *)
 val typespec : Ocl.type_spec -> B.uml_type
@@ -68,15 +68,15 @@ val typespec : Ocl.type_spec -> B.uml_type
         - sinon, on retourne les deux premières lettres de l'identificateur de départ  *)
 val new_ident : Ocl.path_name_list -> string
 
-(** ??? *)
-val class_var : Ocl.path_name_list -> Uml.name
+(** correspondance entre un type OCL et un nom de type B *)
+val class_var : Ocl.path_name_list -> string
 
-(** ??? *)
+(** extrait d'une expression OCL une liste d'identificateurs B *)
 val get_vars : Ocl.expr -> B.ident list
 
 (** convertit une contrainte OCL en une machine B, en remplissant :
 - soit la clause INVARIANT, si la contrainte est un invariant
-- soit la clause OPERATIONS, si la contrainte est une pré- ou une post-condition *)
+- soit la clause OPERATIONS, si la contrainte est une pré ou post-condition *)
 val constraint_conv : Ocl.expr -> B.amn
 
 
@@ -95,20 +95,20 @@ val init_obj : unit -> unit
 val obj_n : unit -> string
 
 
-(** contexte d'une contrrainte OCL *)
-val context : Uml.name ref
+(** contexte d'une contrainte OCL *)
+val context : string ref
 
 (** retourne le contexte de la contrainte OCL *)
-val get_context : unit -> Uml.name
+val get_context : unit -> string
 
 (** assigne le contexte de la contrainte OCL *)
-val set_context : Uml.name -> unit
+val set_context : string -> unit
 
 (** ??? *)
 val context_from_type : Ocl.path_name_list -> string
 
-(** ??? remplace les occurrences du mot-clé 'self' dans une expression OCL,
-en fonction du contexte de la contrainte ??? *)
+(** remplace les occurrences du mot-clé 'self' dans une expression OCL,
+en fonction du contexte de la contrainte *)
 val map_self_context :
   Ocl.path_name_list * Ocl.expr -> Ocl.expr
 
@@ -130,7 +130,7 @@ val get_subst_vars : B.expr_right -> B.ident list
 (** ??? *)
 val get_res : Ocl.expr -> B.expr_right
 
-(** ??? *)
+(** ??? teste si une expression OCL est un "résultat" ??? *)
 val is_res : Ocl.expr -> bool
 
 (** valeur d'une liste d'identificateurs
@@ -167,7 +167,7 @@ val assoc : Uml.association -> B.expr_right
 
 (** traduction des attributs de classes en relations (ou fonctions) B
 @param v un attribut
-@param w ???
+@param w un nom de classe
 @return une relation, une fonction partielle ou une fonction totale,
         suivant la multiplicité de l'attribut *)
 val attrib : Uml.attribute * Uml.name -> B.expr_right

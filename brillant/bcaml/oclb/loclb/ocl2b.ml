@@ -21,37 +21,37 @@ let model_sys = ref (Uml.Model("",[],[])) (* classes + associations *)
 
 (*** Arbre de syntaxe abstraite B (UML2B) ***)
 
-(** ??? teste si une expression OCL désigne un attribut
-faisant partie de la liste des classes du modèle ??? *)
+(** teste si une expression OCL désigne un attribut
+faisant partie d'une classe du modèle UML *)
 let rec is_attribute u =
   match u with
       Ocl.Prim_exp(Ocl.Name_lit a) 
     | Ocl.Prop_call2 (Ocl.Name_lit a) -> 
-	begin match Uml.find_attrib2(a,!(model_classes)) with 
+	begin match Uml.find_attrib2(a,!model_classes) with 
 	    Uml.Attribute("",_,_,_) -> false
 	  | _ -> true
 	end
     | _ -> false
 
-(** ??? teste si une expression OCL désigne un attribut
-(faisant partie de la liste des classes du modèle)
-dont la multiplicité est 1 ou 0..1 ??? *)
+(** teste si une expression OCL désigne un attribut
+(faisant partie d'une classe du modèle UML)
+dont la multiplicité est 1 ou 0..1 *)
 and mult_un_zero u =
   match u with 
       Ocl.Prim_exp(Ocl.Name_lit a) 
     | Ocl.Prop_call2 (Ocl.Name_lit a) -> 
-	let Uml.Attribute(b,c,d,e) = Uml.find_attrib2(a,!(model_classes)) in
+	let Uml.Attribute(b,c,d,e) = Uml.find_attrib2(a,!model_classes) in
 	  (c=Uml.Multiplicity(Uml.Range("1","")) or c=Uml.Multiplicity(Uml.Range("0","1")))
     | _ -> false
 
-(** ??? teste si une expression OCL fait référence à un rôle
-(faisant partie de la liste des associations du modèle)
-dont la multiplicité est 1 ou 0..1 ??? *)
+(** teste si une expression OCL fait référence à un rôle
+(faisant partie d'une association du modèle UML)
+dont la multiplicité est 1 ou 0..1 *)
 and is_unary u =
   match u with 
       Ocl.Prim_exp(Ocl.Name_lit v) 
     | Ocl.Prop_call2 (Ocl.Name_lit v) ->
-	let (x,y) = Uml.find_assoc(v,!(model_assocs)) in 
+	let (x,y) = Uml.find_assoc(v,!model_assocs) in 
 	  begin match y with
 	      Uml.Multiplicity(Uml.Range("1",""))
 	    | Uml.Multiplicity(Uml.Range("0","1")) -> true
@@ -63,16 +63,16 @@ and is_unary u =
 and find_assoc_end u =
   match u with
       Ocl.Prim_exp (Ocl.Name_lit v) ->
-	let (x,y) = Uml.find_assoc(v,!(model_assocs)) in 
+	let (x,y) = Uml.find_assoc(v,!model_assocs) in 
 	  begin match x with 
-	      "" -> nlit (Ocl.Name_lit (v))
-	    | _ -> nlit (Ocl.Name_lit (x))
+	      "" -> nlit (Ocl.Name_lit v)
+	    | _ -> nlit (Ocl.Name_lit x)
 	  end
     | Ocl.Prop_call2 (Ocl.Name_lit v) ->
-	let (x,y) = Uml.find_assoc(v,!(model_assocs)) in 
+	let (x,y) = Uml.find_assoc(v,!model_assocs) in 
 	  begin match x with 
-	      "" -> B.Val_av(nlit (Ocl.Name_lit (v)))
-	    | _ -> B.Val_av(nlit (Ocl.Name_lit (x)))
+	      "" -> B.Val_av(nlit (Ocl.Name_lit v))
+	    | _ -> B.Val_av(nlit (Ocl.Name_lit x))
 	  end
     | Ocl.Prop_call4 _ -> ocl_b u
     | _ -> failwith "find_assoc_end()"
@@ -244,7 +244,7 @@ and const v =
 and nlit v =
   match v with
       Ocl.Name_lit u ->
-	begin match String.length(u) with
+	begin match String.length u with
 	    1 -> B.Type_base(B.Var2 (u^u))
 	  | _ -> B.Type_base(B.Var2 u)
 	end
@@ -294,7 +294,7 @@ and map_decl_prop (c,d) =
       | Ocl.Act_p_list1 (a,b) -> B.Exp_rel (map_decl_prop(a,d),B.And,map_decl_prop(b,d))
       | _ -> failwith "map_decl_prop()"
 
-(** ??? retourne un identificateur ??? *)
+(** retourne l'identificateur d'un type OCL *)
 and get_id w =
     match w with
 	Ocl.Type_lit x -> x
@@ -333,7 +333,7 @@ and new_ident v =
 	1 -> Char.escaped(Char.lowercase(x.[0]))^Char.escaped(Char.lowercase(x.[0])) 
       | _ -> Char.escaped(Char.lowercase(x.[0]))^Char.escaped(Char.lowercase(x.[1]))
 
-(** ??? *)
+(** correspondance entre un type OCL et un nom de type B *)
 and class_var v =
   let x = get_id v
   in 
@@ -348,12 +348,12 @@ and class_var v =
 	    | _ -> x.[0]<-Char.lowercase(x.[0]);x
 	  end
 
-(** ??? *)
+(** extrait d'une expression OCL une liste d'identificateurs B *)
 and get_vars v =
   let rec get_vars_nlist u =
     match u with
 	    Ocl.Name_lit w ->
-	      if String.length(w)=1
+	      if String.length w = 1
 	      then [B.Var (w^w)]
 	      else [B.Var w]
 	  | Ocl.Nlist (x,y) -> (get_vars_nlist x)@(get_vars_nlist y)
@@ -369,7 +369,7 @@ and get_vars v =
 
 (** convertit une contrainte OCL en une machine B, en remplissant :
 - soit la clause INVARIANT, si la contrainte est un invariant
-- soit la clause OPERATIONS, si la contrainte est une pré- ou une post-condition *)
+- soit la clause OPERATIONS, si la contrainte est une pré ou post-condition *)
 and constraint_conv ocl =
   (** ??? renvoit un nom ? *)
   let rec get_name = function
@@ -633,8 +633,8 @@ and context_from_type u =
     | Ocl.Tlist (a,b) -> context_from_type a
     | _ -> failwith "context_from_type()"
 
-(** ??? remplace les occurrences du mot-clé 'self' dans une expression OCL,
-en fonction du contexte de la contrainte ??? *)
+(** remplace les occurrences du mot-clé 'self' dans une expression OCL,
+en fonction du contexte de la contrainte *)
 and map_self_context (u,v) = 
   let rec map_self_pnlist (u,v) =
     match v with
@@ -759,7 +759,7 @@ and get_type_vars v =
   let rec type_vars v =
     match v with
 	[] -> []
-      | (B.Var a)::b -> get_type(!(model_sys),a,!context)@type_vars b
+      | (B.Var a)::b -> get_type(!model_sys,a,!context)@(type_vars b)
   in
     and_list(type_vars v)
 
@@ -771,7 +771,7 @@ and get_subst_vars v =
       | B.Type_base a -> 
 	  begin match a with
 	      B.Var2 b ->
-		if is_property_of(!(model_sys),b,!context)
+		if is_property_of(!model_sys,b,!context)
 		then [B.Var b]
 		else []
 	    | _ -> []
@@ -814,7 +814,7 @@ and get_res v =
 	then ocl_b v
 	else B.Empty_set
 
-(** ??? *)
+(** ??? teste si une expression OCL est un "résultat" ??? *)
 and is_res v =
   let rec is_res_pnlist v =
     match v with
@@ -1021,7 +1021,7 @@ and assoc (Uml.Association(a,b)) =
 
 (** traduction des attributs de classes en relations (ou fonctions) B
 @param v un attribut
-@param w ???
+@param w un nom de classe
 @return une relation, une fonction partielle ou une fonction totale,
         suivant la multiplicité de l'attribut *)
 and attrib (v,w) =
