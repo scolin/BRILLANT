@@ -162,7 +162,23 @@ let get_role_type ae base =
   in
   let lst1 = get_list "UML:Class" base false
   and lst2 = get_list "UML:AssociationClass" base false in
-    process_list (lst1 @ lst2)
+    try
+      process_list (lst1 @ lst2)
+    with
+	Not_found ->
+	  let p_lst = get_list "UML:Package" base true in
+	  let rec process_package lst =
+	    match lst with
+		[] -> raise Not_found
+	      | p::pl ->
+		  let uno = find_element "UML:Namespace.ownedElement" p in
+		  let lst1 = get_list "UML:Class" uno false
+		  and lst2 = get_list "UMl:AssociationClass" uno false in
+		    try
+		      process_list (lst1 @ lst2)
+		    with
+			Not_found -> process_package pl
+	  in process_package p_lst
 ;;
 
 
@@ -242,7 +258,7 @@ let get_role_list n base =
 	  
 (** renvoit la liste des associations (les associations sans nom
 et en relation avec une classe anonyme ne sont pas traitées) *)
-let get_association base =
+let rec get_association base =
   let rec process_list lst =
     match lst with
 	[] -> []
@@ -260,8 +276,16 @@ let get_association base =
 		(* Association liée à une autre entité (acteur, use-case, ...) *)
 		process_list q
   in
-    print_endline "\n* Traitement des associations";
-    process_list (get_list "UML:Association" base false)
+    let lst = get_list "UML:Association" base false
+    and p_lst = get_list "UML:Package" base false in
+    let rec process_package lst =
+      match lst with
+	  [] -> []
+	| p::pl ->
+	    let uno = find_element "UML:Namespace.ownedElement" p in
+	      (get_association uno) @ (process_package pl)
+    in
+      (process_list lst) @ (process_package p_lst)
 ;;
 
 
@@ -686,7 +710,7 @@ let get_state_machine id base =
 
 (** renvoit la liste des classes du diagramme
 (si une classe n'a pas de nom, elle n'est pas prise en compte) *)
-let get_class base =
+let rec get_class base =
   let rec process_list lst =
     match lst with
 	[] -> []
@@ -734,10 +758,17 @@ let get_class base =
 		process_list q
 	      end
   in
-    print_endline "\n* Traitement des classes";
     let lst1 = get_list "UML:Class" base false
     and lst2 = get_list "UML:AssociationClass" base false
-    in (process_list lst1) @ (process_list lst2)
+    and p_lst = get_list "UML:Package" base false in
+    let rec process_package lst =
+      match lst with
+	  [] -> []
+	| p::pl ->
+	    let uno = find_element "UML:Namespace.ownedElement" p in
+	      (get_class uno) @ (process_package pl)
+    in
+      (process_list (lst1 @ lst2)) @ (process_package p_lst)
 ;;
 
 
@@ -774,6 +805,13 @@ let get_uml_ast base =
   in
   let n = get_name um in
     print_endline ("Ajout du modèle: "^n);
-    Uml.Model (n, get_class uno, get_association uno)
+    let class_lst =
+      print_endline "\n* Traitement des classes";
+      get_class uno
+    and assoc_lst =
+      print_endline "\n* Traitement des associations";
+      get_association uno
+    in
+      Uml.Model (n, class_lst, assoc_lst)
 ;;
 

@@ -50,16 +50,43 @@
     <ti>
       <!-- ajout des classes -->
       <list>
-        <xsl:apply-templates select="UML:Class"/>
-        <xsl:apply-templates select="UML:AssociationClass"/>
+        <xsl:apply-templates
+          select="UML:Class | UML:AssociationClass | UML:Package">
+          <xsl:with-param name="entity" select="'class'"/>
+        </xsl:apply-templates>
       </list>
     </ti>
     <ti>
       <!-- ajout des associations -->
       <list>
-        <xsl:apply-templates select="UML:Association"/>
+        <xsl:apply-templates select="UML:Association | UML:Package">
+          <xsl:with-param name="entity" select="'assoc'"/>
+        </xsl:apply-templates>
       </list>
     </ti>
+  </xsl:template>
+
+<!-- ====================================================================== -->
+  <!-- Traitement des classes ou des associations d'un package
+       (suivant la valeur du parametre 'entity') -->
+  <xsl:template match="UML:Package">
+    <xsl:param name="entity"/>
+    <xsl:variable name="uno" select="UML:Namespace.ownedElement"/>
+    <xsl:choose>
+      <xsl:when test="$entity='class'">
+        <xsl:apply-templates
+          select="$uno/UML:Class | $uno/UML:AssociationClass
+            | $uno/UML:Package">
+          <xsl:with-param name="entity" select="'class'"/>
+        </xsl:apply-templates>
+      </xsl:when>
+      <xsl:when test="$entity='assoc'">
+        <xsl:apply-templates
+          select="$uno/UML:Association | $uno/UML:Package">
+          <xsl:with-param name="entity" select="'assoc'"/>
+        </xsl:apply-templates>
+      </xsl:when>
+    </xsl:choose>
   </xsl:template>
 
 
@@ -68,6 +95,7 @@
 <!-- TRAITEMENT DES CLASSES DU MODELE
      (les classes-associations sont vues commes des classes)                -->
 <!-- ###################################################################### -->
+
   <xsl:template match="UML:Class | UML:AssociationClass">
 
     <xsl:variable name="className" select="string(@name)"/>
@@ -638,8 +666,8 @@
             | $assocPath/UML:AssociationEnd[position()=1]
             /UML:AssociationEnd.participant/UML:AssociationClass/@xmi.idref"/>
         <xsl:for-each
-          select="$assocPath/../../UML:Class
-            | $assocPath/../../UML:AssociationClass">
+          select="$assocPath/../..//UML:Class
+            | $assocPath/../..//UML:AssociationClass">
           <xsl:if test="@xmi.id=$r1Idref">
             <xsl:call-template name="assoc">
               <xsl:with-param name="roleType1" select="@name"/>
@@ -661,8 +689,8 @@
             | $assocPath/UML:AssociationEnd[position()=2]
             /UML:AssociationEnd.participant/UML:AssociationClass/@xmi.idref"/>
         <xsl:for-each
-          select="$assocPath/../../UML:Class
-          | $assocPath/../../UML:AssociationClass">
+          select="$assocPath/../..//UML:Class
+          | $assocPath/../..//UML:AssociationClass">
           <xsl:if test="@xmi.id=$r2Idref">
             <xsl:call-template name="assoc">
               <xsl:with-param name="roleType1" select="$roleType1"/>
