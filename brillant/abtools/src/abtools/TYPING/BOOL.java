@@ -1,0 +1,36 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jl.boulanger@wanadoo.fr
+//
+// File           : BOOL.java
+// Description    : 
+//
+
+
+// June  2000
+//       Creation
+// April 2004
+//       Restructuration and Packaging
+
+package abtools.TYPING;
+
+import abtools.DEBUGGING.*;
+                 
+public class BOOL extends Type
+{
+    /** Fonction de creation de base
+     */
+    public BOOL()  
+    {
+	setType("BOOL");
+    }
+
+   /** Methode demandant la normalisation du sous arbre.
+        Dans le cas des types simples, elle n'a aucun effet
+    */
+    public Type normalize ()
+    {
+        return new POW (this);
+    }
+                    
+}   // End of File BOOL.java

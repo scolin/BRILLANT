@@ -1,0 +1,184 @@
+//
+// Author         : Boulanger Jean-Louis
+// Email          : jean.louis.boulanger@wanadoo.fr
+//
+// File           : ErrorMessage.java
+// Description    : Cette classe a pour fonction de gerer et de generer 
+//                  les messages d'erreurs dit "Classique"
+//
+
+
+// July   2000  v 0.1
+//       Creation 
+// April  2001 v 0.1.1
+//       Add new ERRORS "INTERNAL ERROR"
+// August 2001 v 0.1.2
+//       Add new ERRORS "Is not Inversible"
+// September 2002 v 0.1.3
+//       Add new ERRORS "Clause X is needing"
+// October   2003 v 0.1.4
+//       Add Errors Inhibition
+// July      2003 v 0.1.5
+//       Add Errors B file not found
+// April     2004 v 0.2
+//       Packaging and Restructuring
+// July      2004 v 0.3
+//       Stabilized
+
+
+// This file is provided WITHOUT ANY WARRANTY either expressed or implied.
+// You may study, use, modify, and distribute it for non-commercial purposes.
+
+/**
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ **/
+
+package abtools.DEBUGGING;
+
+public class ErrorMessage 
+{
+
+
+    // Variable for Managing Error Messages
+    static String[] currentMessageError  ;
+    static int      NB_MAX_ERRORS = 2000 ; 
+    static int      currentError         ;
+
+    // enable or not
+    static boolean  enable = true;
+
+
+
+    /** 
+     * Fonction de creation de base
+     **/
+
+    public ErrorMessage()  
+    {
+          currentMessageError = new String[NB_MAX_ERRORS];
+	  currentError        = 0;
+    }
+
+
+    // Enabling or not
+    // ===============
+
+    public void Enabling()
+    {
+	enable = true;
+    }
+
+    public void Disabling()
+    {
+	enable = false;
+    }
+
+    // Add error or warning
+    //
+
+    public String Add (String msg)
+    {
+	if (enable)
+	{
+	    currentMessageError[currentError] = msg ;
+	    return currentMessageError[currentError++];
+	}
+	else
+	    return "";
+    }
+
+    // WARNING
+    // =======
+   // AN INTERNAL WARNING CAN NOT DISABLE ...
+    public String Warning (String module,String msg)
+    {
+	    currentMessageError[currentError] = "WARNING : Module " + module + " msg :" + msg ;
+	    return currentMessageError[currentError++];
+    }
+
+    // SYNTAXIC
+    // ========
+
+    public String WSyntaxic (String module,String msg)
+    {
+ 	return Add("Syntaxic WARNING : Module " + module + " msg :" + msg );
+    }
+
+    // APPLICATION ERROR
+    // =================
+    
+    // AN INTERNAL CAN NOT DISABLE ...
+    public String Internal (String module,String msg)
+    {
+	currentMessageError[currentError] = "Internal ERROR : Module " + module + " msg :" + msg ;
+	return currentMessageError[currentError++];
+    }
+
+    // PROJECT ERROR
+    // =============
+
+    public String FileNotFound (String id)
+    {
+	return Add("Project ERROR : The B file <" + id +"> is not found");
+    }
+
+
+    // SEMANTIC ERROR
+    // ==============
+
+    public String IdMultipleDefined (String id)
+    {
+	return Add("Semantic ERROR : The identificater <" + id +"> is always defined");
+    }
+
+    public String IdNotDefined (String id)
+    {
+	return Add("Semantic ERROR : The identificater <" + id +"> is not defined");
+    }
+
+    public String ListIncompleted (int ligne)
+    {
+	return Add("Semantic ERROR : The number of terme in affectation is not correct in line :"+ligne);
+    }
+
+    public String IsNeeding (String id)
+    {
+	return Add("Semantic ERROR : Clause :"+id+" is needing.");
+    }
+
+    // TYPING ERROR
+    // ============
+
+    public String TypeIncompatible (String id1, String id2)
+    {
+	return Add("Typing   ERROR : The type <" + id1 + "> is not compatible with the type " + id2);
+    }
+
+    public String TypeIncompatible (String id1, String id2, String msg)
+    {
+	return Add("Typing   ERROR : The type <" + id1 + "> is not compatible with the type " + id2 +" "+msg);
+    }
+
+    public String IsNotFunction (String id1)
+    {
+	return Add("Typing   ERROR : The type <" + id1 + "> is not inversible");
+    }
+
+    /** 
+     * Convert this table to a string 
+     **/
+
+    public String toString() 
+    {
+	StringBuffer buff = new StringBuffer(300);
+	int          j    = currentError - 1;
+
+	while(j >= 0) 
+	{
+	    buff.append(currentMessageError[j--]+"\n");
+	}
+
+	return buff.toString();
+    }
+
+} // End of file ErrorMessage.java

@@ -1,0 +1,21 @@
+//
+//	AUTHOR 		: Boulanger Jean-Louis
+//	EMAIL		: jean.louis.boulanger@wanadoo.fr
+//	FILE		: README.txt
+//	
+
+// RELEASES
+//	December 2000	Creation	v 0.1
+//      July     2004   Stabilized      v 0.2
+
+
+Ce repertoire contient l'ensemble des sources permettant de realiser 
+le debuggage au sein de l'environnement ABTools.
+
+	ErrorMessage.java :
+         Gestion des messages d'erreurs et génération du fichier
+
+	DEBUG.java :
+         Active/desactive le mode "débugging"
+
+// End of file README.txt
