@@ -3,11 +3,13 @@
 
 LIBDIR = $(DESTDIR)/usr/share/brillant/bxml/xsl
 
-all:
+LIBRARIES = bgop2phox
+
+build:
 
 install:
 	mkdir -p $(LIBDIR)
-	cp bgop2phox.xsl $(LIBDIR)
+	cp $(LIBRARIES:=.xsl) $(LIBDIR)
 
 clean:
-	rm -f *~
+	rm -f Makefile~ $(LIBRARIES:=.xsl~)

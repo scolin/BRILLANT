@@ -7,7 +7,7 @@ Standards-Version: 3.6.0
 
 Package: brillant-bphox
 Architecture: any
-Depends: phox (>= 0.84), xsltproc (>= 1.0.16), ${shlibs:Depends}, ${misc:Depends}
+Depends: phox (>= 0.84), xsltproc (>= 1.0.16), chronos, ${shlibs:Depends}, ${misc:Depends}
 Suggests: brillant-bcaml (>= 0.3)
 Description: The B/PhoX project for BRILLANT
  This package provides
