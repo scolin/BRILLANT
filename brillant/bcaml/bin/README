@@ -1,0 +1,39 @@
+$Id$
+
+La boulinette  (moulinette pour B)
+=============
+
+La boulinette est destinée à être appelé dans le répertoire 'spec'.
+
+Son rôle est d'appeler les utilitaires pour générer automatiquement le maximum de fichiers dérivés des specs B.
+
+Actuellement:
+
+* Parsing 
+	production des B/XML (.xml) 
+		à partir des .mch .ref .imp 
+	en utilisant le bparser
+
+* LaTeX
+	production des .tex
+		à partir des .xml (bxml)
+	en utilisant bxml2tex
+
+* Texte
+	production des .mcht .reft .impt
+		à partir des .xml (bxml)
+	en utilisant bxml2b
+
+Utilisation 
+===========
+	> cd chemin/du/projet/spec
+	> boulinette
+
+(avec boulinette dans le chemin d'exécution évidemment)
+
+
+NB  
+==
+
+La boulinette est donc une version allégée (ou mature??) 
+de 'brillant'
