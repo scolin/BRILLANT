@@ -5,6 +5,7 @@
 #load "pa_extend.cmo";
 #load "q_MLast.cmo";
 #load "pa_ifdef.cmo";
+#load "pa_macro.cmo";
 
 value version = "0.6";
 
@@ -36,7 +37,8 @@ value fun_name meta_name type_name = meta_name ^ "_" ^ type_name;
 
 value error loc s = <:expr< IoXML.error loc $str:s$ >>;
 
-exception NotImpl of (int * int);
+(*MG exception NotImpl of (int * int); *)
+ exception NotImpl of (Lexing.position  * Lexing.position);
 
 value gen_xprint_format loc c xpri el =
   let str =
@@ -107,6 +109,7 @@ value expr_of_type is_parser name sname =
         else if is_parser then gen_pa_tup loc tname el
         else gen_pr_tup loc tname el
     | _ -> raise (NotImpl loc) ]
+
 ;
 
 value xparse_of_type = expr_of_type True "xparse" "pa";
@@ -469,7 +472,8 @@ Pcaml.parse_implem.val :=
     let sil =
       if first.val then
         let _ = do { first.val := False } in
-        let loc = (0, 0) in
+(*MG        let loc = (0, 0) in *)
+        let loc = (Lexing.dummy_pos, Lexing.dummy_pos) in 
         [(<:str_item< open IoXML >>, loc) :: sil]
       else sil
     in
@@ -482,7 +486,7 @@ Pcaml.parse_interf.val :=
     let sil =
       if first.val then
         let _ = do { first.val := False } in
-        let loc = (0, 0) in
+        let loc = (Lexing.dummy_pos, Lexing.dummy_pos) in
         [(<:sig_item< open IoXML >>, loc) :: sil]
       else sil
     in
