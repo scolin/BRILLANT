@@ -1,7 +1,10 @@
 (* $Id$ *)
 
 open Parser_lib
-open Bgraph
+
+(* *)
+open Bgraph 
+(* *)
 
 (* This module provides functions that allows to deal with B \emph{projects},
    that is gives us ways to treat dependencies between B machines. It is still
@@ -24,7 +27,7 @@ end
 
 module MachineSet=Set.Make(OrderedMachineAssoc)
 
-type project = { graph : Blast.id bgraph; machines : MachineSet.t }
+type project = { graph : Blast.id Bgraph.t; machines : MachineSet.t }
 let emptyProject = {graph=Bgraph.emptyGraph; machines=MachineSet.empty}
 
 
@@ -137,13 +140,13 @@ let merge proj1 proj2=
 
 let replace proj x newproj=
   let oldsubgraph=Bgraph.subgraph proj.graph x in
-  let newgraph=List.fold_left remove proj.graph (Bgraph.to_list oldsubgraph) in  
+  let newgraph=List.fold_left Bgraph.remove proj.graph (Bgraph.to_list oldsubgraph) in  
 
   let deps_to_change=Bgraph.filter_target newgraph x in
   let newlocalroot=fst (get_root_machine newproj) in
     
   let change_target y edge=
-    mk_edge (source edge) (dependency edge) y
+    Bgraph.mk_edge (source edge) (dependency edge) y
   in
 
   let newdeps=List.map (change_target newlocalroot) deps_to_change in
