@@ -62,6 +62,11 @@ let number num =
   | MaxNumber -> empty "MAXINT"
   | Number(n) -> balise "Number" [] [Xml.Echunk(string_of_int n)]
 	
+(* XML output for boolean constants *)
+let booleanConstant boolcst =
+  match boolcst with
+    | TrueConstant -> empty "TRUE"
+    | FalseConstant -> empty "FALSE"
 	
 let rec expr expression =
   match expression with
@@ -89,6 +94,8 @@ let rec expr expression =
       balise "RelSet" [] [(expr_top expr1);(expr_top expr2)]
   | ExprNumber(num) ->
       number num
+  | ExprBoolConstant(bcst) ->
+      booleanConstant bcst 
   | ExprBool(pred1) ->
       balise "BoolEvaluation" []  [pred_top pred1]
   | ExprString(str) ->

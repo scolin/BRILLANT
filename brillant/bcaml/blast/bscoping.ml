@@ -617,6 +617,9 @@ and
     | ExprNumber(number) as e ->    
 	(e,
 	 scope_env)
+    | ExprBoolConstant(bcst) as e ->    
+	(e,
+	 scope_env)
     | ExprBool(pred) -> 
 	let (newpred, newscope)=scope_predicate scope_env pred in
 	(ExprBool(newpred), newscope)

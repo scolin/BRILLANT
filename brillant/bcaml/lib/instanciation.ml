@@ -73,7 +73,8 @@ let rec replace_expr x e expression=
       ExprLambda(idents, replace_pred x e e1, replace_expr x e e2)
 
   | ExprNumber(_) 
-  | ExprBool(_) 
+  | ExprBoolConstant(_) 
+  | ExprBool(_) (* SC: Warning : should be corrected *)
   | ExprString (_) -> expression 
         
 and replace_funCall x e (expr,exprlist) =
@@ -352,7 +353,7 @@ let rec idchange_expr x y expression=
 		    idchange_expr x y e2)
     | ExprBool(p) -> 
 	ExprBool( idchange_pred x y p)
-    | ExprNumber(_) | ExprString (_) -> expression 
+    | ExprBoolConstant(_) | ExprNumber(_) | ExprString (_) -> expression 
 
 and 
   idchange_exprSeq x y expseq=
@@ -1088,7 +1089,8 @@ and
       map_expr map_id st_table rename_list expr2
                 )
   | ExprNumber(number) as e -> e
-  | ExprBool(boolConstant) as e -> e
+  | ExprBoolConstant(boolcst) as e -> e
+  | ExprBool(boolConstant) as e -> e (* SC: Warning : should be corrected *)
   | ExprString(string) as e -> e
   | ExprRecords(exprRecords) -> 
       ExprRecords(map_exprRecords map_id st_table rename_list exprRecords)
@@ -1477,8 +1479,11 @@ and
       RelSeqComp(replace_operCall_expr opl expr1,replace_operCall_expr opl expr2)
   | ExprNumber(number) -> 
       ExprNumber(number)
-  | ExprBool(boolConstant) -> 
-      ExprBool(boolConstant)
+  | ExprBoolConstant(boolcst) -> 
+      ExprBoolConstant(boolcst)
+(* SC: Normally, no operation call might appear in a predicate inside a bool() function *)
+  | ExprBool(predValue) -> 
+      ExprBool(predValue)
   | ExprString(string) -> 
       ExprString(string)
   | ExprRecords(exprRecords) -> 

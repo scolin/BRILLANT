@@ -110,9 +110,27 @@ let subst_to_gsl ids_to_avoid_set substB=
       	auxsubst_to_gsl s
 	  
 (* \gsltab{SETEQUALS} *)
-    | SubstSetEqualIds(v,e) -> 
-	Gsl_acc.mkGsl_Affect (List.combine v e)
-	  
+    | SubstSetEqualIds(v,e) ->
+(* The infamous "actually it's syntactical bool()" transformation *)
+	begin
+	  match e with
+	    | [ExprBool(predValue)] -> 
+		let x=
+		  match v with
+		    | [y] -> y
+		    | _ -> invalid_arg "subst_to_gsl: Bad number of left variables"
+		in
+      		mkGsl_bChoice 
+		  (mkGsl_Guard predValue (Gsl_acc.mkGsl_Affect [(x, (Blast_mk.mk_ExprBoolConstant 
+								     (Blast_mk.mk_boolConstant 
+									Blast_mk.mk_TrueConstant)))]) )
+		  (mkGsl_Guard (Blast_mk.mk_PredNegation predValue) (Gsl_acc.mkGsl_Affect [(x,  
+								       (Blast_mk.mk_ExprBoolConstant 
+									   (Blast_mk.mk_boolConstant 
+									      Blast_mk.mk_FalseConstant)))]) )
+	    | _ ->
+		Gsl_acc.mkGsl_Affect (List.combine v e)
+	end
 (* \gsltab{SETIN} *)
     | SubstSetIn(v,e) ->
 	let (realids, newids)=

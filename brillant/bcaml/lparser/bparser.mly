@@ -1850,6 +1850,7 @@ ExprLevel3 :
 | Var		        {$1}
 | SetEmpty	        {ExprSet($1)}
 | Number	        {ExprNumber($1)}	
+| BoolConstant	        {ExprBoolConstant($1)}	
 | String	        {$1}
 | SeqExpr	        {$1}
 | UnionQ                {$1}
@@ -2074,6 +2075,12 @@ Number :
 	 {MinNumber}
          ;
 
+BoolConstant :
+         B_true 
+         {TrueConstant}
+     |   B_false
+	 {FalseConstant}
+	 ;
 String : 
 	 B_STRING                
 	 {ExprString($1)}

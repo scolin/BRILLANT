@@ -107,7 +107,8 @@ let rec vars_expr vartype expr=
 	| Modified -> Idset.empty
       end
   | ExprNumber(_) 
-  | ExprBool(_) 
+  | ExprBoolConstant(_) 
+  | ExprBool(_)  (* SC: Warning : no variables are gathered here. Should be corrected *)
   | ExprString (_) -> Idset.empty
 
 and 

@@ -160,6 +160,7 @@ and
    | ExprPI of ids * predicate * expr
    | ExprLambda of ids * predicate * expr
    | ExprBool of predicate (* bool() *) 
+   | ExprBoolConstant of boolConstant
 
  and
 
