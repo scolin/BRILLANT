@@ -12,8 +12,8 @@ type linkType =
   | RefinedBy
   | Renames
 
-type 'a bgraph_edge = 'a * linkType * 'a
-type 'a bgraph = 'a bgraph_edge list
+type 'a edge = 'a * linkType * 'a
+type 'a t = 'a edge list
 
 
 val emptyGraph : 'a list

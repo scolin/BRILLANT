@@ -19,8 +19,8 @@ type linkType =
   | Renames
 
 
-type 'a bgraph_edge =  'a * linkType * 'a
-type 'a bgraph = ('a bgraph_edge) list
+type 'a edge =  'a * linkType * 'a
+type 'a t = ('a edge) list
 
 (* By construction, all the edges in the graph will be different. We don't use
    sorted lists, because B projects usually aren't huge *)
