@@ -1,0 +1,156 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[latin1]{inputenc}
+\usepackage{fullpage}
+\usepackage{hevea}
+\usepackage{color}
+\usepackage{graphicx}
+
+\title{}
+\author{}
+\date{}
+
+\bibliographystyle{plain}
+
+\begin{document}
+
+\begin{center}
+  \begin{Huge}
+    \textbf{B/PhoX}
+  \end{Huge}
+\end{center}
+
+B/PhoX was born with the idea of using PhoX to prove the B proof obligations 
+generated from B abstract machines, refinments and implementations 
+by the BCaml module of the 
+\ahref{https://gna.org/projects/brillant}{BRILLANT project}.
+It raises two challenges: 
+\begin{itemize}
+\item to use a proof assistant, e.g. designed for interactive use, 
+  for automatic theorem proving;
+\item to use a tool based on high order logic, e.g. type theory, 
+  where the B formal method's foundation is a ZFC like set theory. 
+\end{itemize}
+B/PhoX is also the name of the high order theory that matchs the B set theory. 
+There is a translation such that every translation of a B theorem is a B/PhoX theorem. 
+See \cite{RocheteauColinMarianoPoirriez04} for more details (french manuscript). 
+
+\section*{Installation}
+\label{sec:installation}
+
+The BRILLANT platform runs under Linux operating systems. 
+Two ways to get B/PhoX: 
+\begin{itemize}
+\item download, compile and install B/PhoX from scratch 
+\item download and install B/PhoX for GNU/Linux Debian boxes
+\end{itemize}
+
+You can download brillant-bphox as a tarball archive 
+\ahref{http://download.gna.org/brillant/bphox/brillant-bphox_0.1-2.tar.gz}{here}
+or you can get it from the Gna's CVS repository by the command line: 
+\begin{quote} 
+  cvs -d\string:pserver\string:anonymous@cvs.gna.org:/cvs/brillant co bphox
+\end{quote}
+
+To build the module brillant-bphox, you need: 
+\begin{itemize}
+\item GNU Make
+\item OCaml version 3.04 or later
+\item PhoX version 0.84 or later
+\end{itemize}
+
+Then, you just have to run the GNU Make script: 
+\begin{quote}  
+  make build ~\\
+  make install
+\end{quote}
+to compile and install brillant-bphox on your GNU/Linux box.
+
+The B/PhoX script depends on the following programs during its execution: 
+\begin{itemize}
+\item GNU Make
+\item Xsltproc version 1.0 or later
+\item PhoX version 0.84 or later
+\item Chronos 
+\end{itemize}
+Please check that you get all of them. 
+
+If you have a GNU/Linux Debian box, put the following line into your /etc/apt/source.list file: 
+\textcolor{blue}{deb http\string://www3.inrets.fr/kernelpanix ./ } and then run: 
+\begin{quote}  
+  apt-get install brillant-bphox
+\end{quote}
+
+\section*{Utilisation}
+\label{sec:utilisatin}
+
+If the BCaml and B/PhoX modules of BRILLANT are installed 
+then you may have a B bench composed by the \emph{boiler} project. 
+For exemple, this B project is a same-name directory containing a sub-directory 
+named \emph{spec} with the abstract machines, refinments and implementations. 
+The command lines:
+\begin{quote}  
+    brillant gop ~\\
+    brillant prove time=5
+\end{quote}
+will parse the entire project, generate its proof obligations according 
+to the B Book \cite{Abrial96}, translate all these B proof obligations, 
+try to prove each during 5 seconds at least and display 
+this results at 2004/05/19:
+
+\begin{center}
+  \begin{tabular}{|l|r|}
+    \hline
+    Proof Obligations Number : & 2295 \\
+    Succed Proof Obligations : & 1955 \\
+    Failed Proof Obligations : & 0 \\
+    Looped Proof Obligations : & 340 \\
+    \hline\hline
+    Proof Rate : & 85\% \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\noindent 
+It will create two new sub-directory: the first named \emph{gop} that contains 
+the B proof obligations and the other named \emph{phox} that contains 
+the translated proof obligations and the proof session's results. 
+After a proof session, we divide proof obligations into 3 categories. The first contains those 
+that have been proved by PhoX. The second contains those that PhoX fails to prove. 
+The third contains those that PhoX were still proving at the time-out. 
+
+The following figure descibes this kind of session and 
+points out how we can work easily with another prover. 
+We just have to define a translation for this other prover 
+and set which prover is used into the BRILLANT script. 
+
+\begin{figure}
+  \begin{center}
+    \includegraphics[width=.375\textwidth,height=.25\textheight]{bphox}
+  \end{center}
+  \caption{BRILLANT proof session}
+\end{figure}
+
+\section*{Documentation}
+\label{sec:documentation}
+
+Please visit the 
+\ahref{http://www.lama.univ-savoie.fr/sitelama/Membres/pages_web/RAFFALLI/phox.html}
+{PhoX web site}. 
+You will find the prover's documentation \cite{RaffalliRoziere} 
+and its libraries's one \cite{Raffalli}. 
+\noindent 
+You could also find tutorials but only french manuscripts: 
+\cite{RaffalliDavidRoziere} and \cite{RaffalliDavid}. 
+
+Actually, B/PhoX don't have sufficient documentation. All apologies. 
+You could have an idea about its genesis in this paper: 
+\cite{RocheteauColinMarianoPoirriez04}. 
+
+We provide a small documentation about the library: 
+\input{library}
+
+\bibliography{bphox}
+
+\end{document}

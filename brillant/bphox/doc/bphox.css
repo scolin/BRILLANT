@@ -1,0 +1,59 @@
+html 	
+{ 
+	margin-left: 0%; 
+	margin-right: 0%; 
+	margin-top: 0%; 
+	margin-bottom: 0%; 
+	border-top-width : 2.5em;
+	border-right-width : 2.5em;
+	border-bottom-width : 2.5em;
+	border-left-width : 2.5em;
+	border-style : solid;
+	border-color : darkblue;
+}
+
+body
+{
+	margin-left: 3em; 
+	margin-right: 3em; 
+	margin-top: 0em; 
+	margin-bottom: 0em; 
+	text-align: justify; 
+	background-color : #FFFFFF;
+}
+
+a 
+{ 
+	text-decoration: none; 
+	background : transparent; 
+} 
+
+a:link 
+{ 
+	color: blue; 
+	background : transparent; 
+} 
+
+a:visited 
+{ 
+	color: blue; 
+	background : transparent;
+} 
+
+a:active 
+{ 
+	color: blue; 
+	background : transparent; 
+} 
+
+a:hover 
+{ 
+	color: blue; 
+	background : transparent; 
+} 
+
+hr 
+{ 
+	color: blue; 
+	background : transparent; 
+} 
