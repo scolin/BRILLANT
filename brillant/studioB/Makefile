@@ -26,17 +26,19 @@ install-bin:
 		echo "Installation done."
 
 install-share:
-	mkdir -p $(SHAREDIR)/icons
-	cp icons/atelierb.gif icons/logob.bm icons/iconeb.bm $(SHAREDIR)/icons
-	cp -R icons/iconsB $(SHAREDIR)/icons
-	cp -R icons/icons_ed $(SHAREDIR)/icons
+	@ mkdir -p $(SHAREDIR)/icons
+#	cp icons/atelierb.gif icons/logob.bm icons/iconeb.bm $(SHAREDIR)/icons
+	@ cp icons/logob.bm icons/iconeb.bm $(SHAREDIR)/icons
+	@ cp -R icons/iconsB $(SHAREDIR)/icons
+	@ cp -R icons/icons_ed $(SHAREDIR)/icons
 
 generate-script:
 	@ if test -e $(bindir)/$(script) ; then rm $(bindir)/$(script) ; fi ; 
-	@echo "#!/bin/sh" > $(bindir)/$(script) ;
-	@echo "" >> $(bindir)/$(script) ;
-	@echo '$(bindir)/$(exec) " " $(SHAREDIR)' >> $(bindir)/$(script)
-	echo "Script studioB generated."
-		
+	@ echo "#!/bin/sh" > $(bindir)/$(script) ;
+	@ echo "" >> $(bindir)/$(script) ;
+	@ echo '$(bindir)/$(exec) $(SHAREDIR)/icons' >> $(bindir)/$(script)
+	@ chmod gou+x  $(bindir)/$(script)
+	@ echo "Script studioB generated."
+
 clean:
 	@ cd $(srcdir); make clean; echo "Clean done."
