@@ -1,0 +1,88 @@
+Description of changes made to the BDD library for inclusion in the ebdd
+project.
+
+----------------------------------------------------------------------------
+
+ Number: 1
+Comment: As MTBDDs are used to encode 'symbolic' terms, the terminal values
+         are literals. When compared for equality, when they are not equal,
+	 a propositional variable is created.
+
+   File: mtbdd.c
+Routine: mtbdd_equal_step
+   Desc: When two terminals are compared, a new BDD variable is created 
+         at the end of the ordering.
+
+----------------------------------------------------------------------------
+
+ Number: 2
+Comment: In order to avoid superfluous string storing, the printing mechanism
+         has been altered.
+
+   File: bddprprofile.c
+Routine: <all of them>
+   Desc: Removed
+
+   File: bddmisc.c
+Routine: bdd_var_name, bdd_terminal_id
+   Desc: Passed an additional argument (FILE *) where the string is
+         directly printed
+
+   File: bddint.c
+   Desc: Changed accordingly declarations of bdd_var_name and bdd_terminal_id
+
+   File: bddprint.c
+Routine: bdd_print_bdd, bdd_print_bdd_step
+   Desc: Changed accordingly calls to bdd_var_name and bdd_terminal_id,
+         fixed signature of bdd_print_bdd and bdd_print_bdd_step.
+
+   File: bdduser.h
+   Desc: Changed accordingly declarations of macros bdd_terminal_id_fn_none
+         and bdd_naming_fn_none, as well as the signature of bdd_print_bdd.
+
+----------------------------------------------------------------------------
+
+ Number: 3
+Comment: simplification
+
+   File: bddmisc.c
+   Desc: Removed unused static variables.
+
+----------------------------------------------------------------------------
+ Number: 4
+Comment: Extension to associate metrics to BDD nodes (height and subtree size)
+
+   File: bddsize.c
+   Desc: Modified to bddmetrics.c. The implementation of the existing
+   routine 'bdd_size' has been changed to avoid recomputations (there is
+   a permanent hash table in each bdd manager). Additional routine
+   'bdd_height' has been incorporated to this file (there is also a 
+   permanent hash table in each bdd manager to store bdd heights).
+
+   File: bddint.h
+   Desc: The hash tables were added to the definition of bdd_manager.
+   The declaration of routines bdd_purge and bdd_purge_hash_table were added.
+
+   File: bdd.c
+   Desc: The bdd_manager initialization has been modified to accomodate
+   the additions to bdd_manager. A routine bdd_purge was added. It purges
+   the hash tables and caches.
+
+   File: bdduser.h
+   Desc: Added declaration of bdd_height.
+
+   File: bddhash.h
+   Desc: Added definition of bdd_purge_hash_table and modified bdd_free_hash_table
+   to make use of it.
+
+   File: bddunique.c
+   Desc: The garbage collection routine bdd_gc now calls bdd_purge.
+
+----------------------------------------------------------------------------
+
+ Number: 5
+Comment: new feature
+
+   File: bdduser.h bddint.h bddreorder.c
+   Desc: New ordering methods (somehow incompatible with existing methods).
+
