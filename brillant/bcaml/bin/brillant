@@ -57,7 +57,7 @@ status:
 	@echo "BTYPER 	 	$(BTYPER)"
 	@echo "BGOP  		$(BGOP)"
 	@echo "MCHs  		$(MCH)"
-	@echo "Actions 		bench parse type gop xmlcheck prove"
+	@echo "Actions 		bench parse type gop xmlcheck prove results"
 
 
 
@@ -68,7 +68,6 @@ bench:
 	brillant -s NAME=$$p latex ;\
 	brillant -s NAME=$$p type ;\
 	brillant -s NAME=$$p gop ;\
-	brillant -s NAME=$$p translate ;\
 	brillant -s NAME=$$p prove ;\
 	done
 
@@ -197,11 +196,8 @@ diffuse:
 # Appliquation de B/PhoX 
 # ------------------------------
 
-prove:
+prove: 
 	@bphox -s default 2> /dev/null 
-
-prove-again:
-	@bphox -s quick 2> /dev/null 
 
 results:
 	@bphox -s show
