@@ -1,0 +1,10 @@
+2003-09-03  Samuel Colin  <scolin@debian>
+
+	* Ajouter des fonctions d'élimination des Extends et des Promotes dans
+	le module de gestion de projets.
+
+2003-05-30  Samuel Colin  <scolin@debian>
+
+	* Pour les préfixages de machines dans project2.ml : utiliser les
+	fonctions de renommage de bunfold.
+

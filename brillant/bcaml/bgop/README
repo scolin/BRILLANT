@@ -1,0 +1,73 @@
+$Id$
+
+Bgop	«Générateur d'Obligation de Preuve»
+====
+	OCaml implementation of the proof obligation generation
+
+Authors
+=======
+	Samuel Colin
+	David Dubois
+
+
+Needed tools
+============
+- A CVS client to retrieve the latest snapshot from the repository
+- An XSLT processor (e.g. xsltproc, sablotron, xalan,etc)
+- The latest OCaml version to compile the project (previous versions may work
+but it hasn't ve tested -- if you manage to compile with a quite old version
+of OCaml, let us know)
+- A theorem prover. At the moment we're planning to support PhoX as such a
+theorem prover.
+
+Building the GOP
+================ 
+
+cvs -d:pserver:anoncvs@subversions.gnu.org:/cvsroot/brillant login
+	[no password, simply hit return]
+
+cvs -z3 -d:pserver:anoncvs@subversions.gnu.org:/cvsroot/brillant co bcaml
+	[a "bcaml" directory is created, and the whole project is
+retrieved. Well, if you read this, chances are that it's already done :-)]
+
+cd bcaml
+make all
+	[The bparser is built at the same time. the bgop includes a parser so
+building the application that makes the parsing doesn't hurt. This may change
+when bgop will accept only XML as input]
+
+
+Testing the GOP
+===============
+
+cd bgop
+./bgop-2003-02-03 --dest tests ../docs/examples/BOILER/spec/*.*
+	[ The POs are generated and saved in tests/, with one directory per
+treated machine. Please note that the name of the executable may change,
+depending on the date when it was built]
+
+cd tests/Cycle_A_1/
+cp ../../../blast/AMN.dtd .
+	[this step shall become facultative, provided AMN.dtd is in a
+directory known by the XSLT processor]
+
+xsltproc ../../../bxml/xsl/amn2html.xsl Op-main_A-00002.xml >test.html
+	[the PO is transformed from xml to html, so you can see it in your
+favorite browser. This proof obilgation is trivial to solve :-)]
+
+
+Remarks
+=======
+- Other XSLT processors haven't been tested yet. If you know of one that
+works, let us know.
+- There are other style sheets that can transform XML POs into ascii text,
+LaTeX for pretty printing. Don't hesitate to write your own! 
+The XSL language is Turing-complete, so there's no limit to imagination.
+- The testing step above is not really easy to achieve : it is planned that
+all those tasks (from the B machine to html, for example) will be handled
+through scripts/wrappers/makefile.
+
+
+Contact 
+=======
+	georges.mariano@inrets.fr

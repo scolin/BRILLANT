@@ -1,0 +1,6 @@
+Copyright (C) INRETS-ESTAS -- contact georges.mariano@inrets.fr
+
+bcaml/xml -- XML parser and abstract data type
+
+The content of this directory should not depend on
+Bcaml material. Just dealing with XML and only XML...

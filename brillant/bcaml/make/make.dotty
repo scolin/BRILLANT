@@ -1,0 +1,44 @@
+# $Id$
+# Génération des graphes de dépendances OCaml
+
+# par utilisation de 
+OCAMLDOT = @ocamldot
+
+# en intégrant les répertoires (cf Makefile)
+IDEPS = $(INCDIRS:%=-I %)
+
+# Options de génération
+DOTOPTS =
+DOTOPTS+= -fullgraph 
+#DOTOPTS+= -landscape
+
+OCAMLWEB = ocamlweb
+
+OWEBOPTS = 
+OWEBOPTS+= --header
+OWEBOPTS+= --no-web
+OWEBOPTS+= --no-preamble
+#
+OWEBOPTS+= --no-index
+
+
+
+DOCDIR = ../docs/bcaml-dev/$(THISDIR)
+
+
+docs: ocamlweb dotty
+	@ls -l $(DOCDIR)
+
+dotty:
+	@mkdir -p $(DOCDIR)
+	@ocamldep $(IDEPS) $(SOURCES) > $(DOCDIR)/deps ;
+	$(OCAMLDOT) $(DOTOPTS) $(DOCDIR)/deps > $(DOCDIR)/dots ;
+	@dot -Tps -o $(DOCDIR)/dots.ps $(DOCDIR)/dots
+
+ocamlweb:
+	mkdir -p $(DOCDIR)
+	@for i in $(SOURCES); do\
+	echo $$i ;\
+	$(OCAMLWEB) $(OWEBOPTS) $$i -o $(DOCDIR)/$$i.tex ;\
+	done
+

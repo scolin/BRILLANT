@@ -1,0 +1,13 @@
+Problèmes en suspens
+====================
+
+* Les listes de variables en corps de définitions :
+	liste == id1, id2, ..., idn
+
+* L'appartenance à un produit cartésien 
+  	wml, wmh : NAT*NAT
+	or
+	(wml, wmh) : NAT*NAT passe ...
+
+* Appel de définition en prédicat
+	... & defcall(x,..) & ...

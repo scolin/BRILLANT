@@ -1,0 +1,125 @@
+(* $Id$ *)
+ 
+  
+
+open Project
+  
+(* 
+   Variables <<d'environnements>> et fonctions utiles pour les options 
+*)
+    
+let output_directory = 
+  try
+    ref (Sys.getenv "BCAML_DEST")
+  with
+    Not_found -> ref("./")
+        
+        
+let to_stdout = ref true
+let from_stdin = ref true
+let verbose = ref false
+
+let dest_set path = 
+  output_directory := path; 
+  to_stdout:=false
+        
+let bparser_version = "0.35"
+let usage_message = 
+  "Bparser " ^ bparser_version
+  ^ "\n If no file is given in the command line, assumes reading from stdin (except for some specific options, see --help)\n"
+
+
+let filenames=ref []
+let projectnames=ref []
+
+let add_filename str=
+  Error.debug ("Adding to filenames : " ^ str);
+  from_stdin:=false;
+  filenames:=str::(!filenames)
+
+let add_projectname str=
+  Error.debug ("Adding to projectnames : " ^ str);
+  from_stdin:=false;
+  projectnames:=str::(!projectnames)
+
+
+let rec args = 
+  [
+   ("--help",
+    Arg.Unit(fun () -> 
+      Arg.usage args usage_message; raise Exit),
+    "\t\t\t display this help")
+     ;
+   ("-help",
+    Arg.Unit(fun () -> 
+      Arg.usage args usage_message; raise Exit),
+    "\t\t\t See --help")
+     ;
+   ("--dest",
+    Arg.String(dest_set),
+    "<dir>,  \t\t output the generated files in directory <dir> (deactivates output to stdout), \n\t\t\t\t and defaults to the current directory if other options activate it")
+     ;
+   ("--debug",
+    Arg.Unit(Error.debug_set),
+    ", \t\t\t debug mode (default to false)")
+     ;
+   ("--verbose",
+    Arg.Set(verbose),
+    ", \t\t\t display statistical information")
+     ;
+    ("--project",
+    Arg.String(add_projectname),
+    "<filename>,  \t Parses and scopes <filename> and all machines it depends on (deactivates reading from stdin and output to stdout). \n\t\t\t\t Used for the debugging of the scoping phase.")
+     ;
+]
+    
+
+let save_ast dir ast=
+  let mchname=Id_acc.name_of (Blast_acc.get_name ast) in
+  let filename=dir ^ "/" ^ mchname ^ "." ^ Bfile.xml_extension in
+    Bfile.mkpath dir;
+    let out=open_out filename in
+      try
+	Bxml.to_chan out ast;
+	close_out out
+      with
+	  err -> close_out out; raise err
+
+
+let out_ast ast=
+  if !to_stdout
+  then Bxml.to_chan stdout ast
+  else
+    save_ast !output_directory ast
+
+
+let out_project proj=
+  let projid=Project.get_project_id proj in
+  let projname=Id_acc.name_of projid in
+  let imchconts=Project.MachineSet.elements proj.machines in
+  let machines=List.map (fun imc -> (snd imc).machine) imchconts in
+  let save_path=(!output_directory) ^ "/" ^ projname in
+    List.iter (save_ast save_path) machines
+
+
+let do_parsing ()=
+  let (ast_list, project_list)=
+    if !from_stdin
+    then ([(Parser_lib.parse_channel stdin)], [])
+    else 
+      let allasts=List.map Parser_lib.retrieve_ast_from !filenames in
+      let allprojgroups=List.map (Parser_lib.overParse []) !projectnames in
+      let allprojects=List.map Project.buildProject allprojgroups in
+	(allasts, allprojects)
+  in
+    List.iter out_ast ast_list;
+    List.iter out_project project_list
+
+let _ = 
+  try
+    Arg.parse args add_filename usage_message; 
+    do_parsing ();
+    print_string "\n"; 
+    flush stdout 
+(* Gui.process  files_list *)
+  with Exit -> ()

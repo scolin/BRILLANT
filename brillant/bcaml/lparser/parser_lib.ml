@@ -1,0 +1,194 @@
+(* $Id$ *)
+
+(* Miscellaneous functions related to parsing *)
+
+
+let parse_channel chan=
+  let lexbuf = Lexing.from_channel chan in
+    Bparser.amn Blexer.token lexbuf
+      
+
+let parse_string str=
+  let lexbuf = Lexing.from_string str in
+    Bparser.amn Blexer.token lexbuf
+
+
+let repository=Hashtbl.create 50
+
+let retrieve_ast_from filename =
+  Error.debug ("Retrieving : " ^ filename);
+  if Hashtbl.mem repository filename
+  then 
+    let _=Error.debug ("Found already parsed " ^ filename) in
+    Hashtbl.find repository filename 
+  else
+    try  
+      let cin = 
+	try
+	  if Bfile.isBfile filename
+	  then open_in filename
+	  else invalid_arg ("retrieve_ast_from : Not a B file : " ^ filename)
+	with 
+	    Not_found -> invalid_arg ("retrieve_ast_from : file not found : " ^ filename)
+	  | err -> raise err
+      in 
+      (* Parsing of the found file *)
+	begin
+	  try
+	    Error.debug ("Parsing of "^ filename);
+	    let res=parse_channel cin in
+	      close_in cin; 
+	      Hashtbl.add repository filename res;
+	      res
+	  with 
+	      Blast.Parse_error(nb,errmsg) -> 
+		let (string_error,line,col) = Linenum.for_position filename nb  in
+		  close_in cin;
+		  Error.parsing_failure filename line col errmsg;
+		  invalid_arg ("retrieve_ast_from : parse error :" ^ errmsg)
+	    | err-> close_in cin; 
+		raise err
+	end
+    with 
+      | Sys_error s ->  
+	  ( Error.warning ("retrieve_ast_from : "^s); raise (Sys_error s) )
+      | err -> ( Error.warning "retrieve_ast_from : error"; raise err )
+
+
+
+(*
+let machineStock = Hashtbl.create 50
+
+
+let retrieve_machines dirs filename=
+
+  let stock=ref [] in
+  let newdirs=(Filename.dirname filename)::dirs in
+  let newmchname=Filename.chop_extension (Filename.basename filename) in
+
+  let rec aux_retrieve_machines dirs mchname=
+    if List.mem_assoc mchname !stock
+    then ()
+    else
+      let topmachine=
+	if Hashtbl.mem machineStock mchname 
+	then Hashtbl.find machineStock mchname 
+	else 
+	  begin
+	    let retrmch=retrieve_ast_from (Bfile.find_filename dirs mchname) in
+	      Hashtbl.add machineStock mchname retrmch;
+	      retrmch
+	  end
+      in
+    
+      let includedids=Blast_acc.get_included_mchids topmachine in
+      let usedids=Blast_acc.get_used_mchids topmachine in
+      let seenids=Blast_acc.get_seen_mchids topmachine in
+      let importedids=Blast_acc.get_imported_mchids topmachine in
+      let extendedids=Blast_acc.get_extended_mchids topmachine in
+      let refinedid=
+	if Blast_acc.is_abstract_machine topmachine then None 
+	else Some(Blast_acc.get_refined_name topmachine)
+      in
+
+      let modsnames=List.map
+		      Id_acc.name_without_prefix
+		      (includedids@usedids@seenids@importedids@extendedids)
+      in
+      let allnames=
+	match refinedid with
+	  | None -> modsnames
+	  | Some(refid) -> (Id_acc.name_without_prefix refid)::modsnames
+      in
+	begin
+	  stock:=(mchname, topmachine)::!stock;
+	  List.iter (aux_retrieve_machines dirs) allnames
+	end
+  in
+    begin
+      aux_retrieve_machines newdirs newmchname;
+      snd (List.split !stock)
+    end
+ *)
+
+
+let retrieve_all_machines dir=
+  let allFiles=Bfile.listOfDirectory dir in
+  let fullPathFiles=List.map (fun s -> dir ^ "/" ^ s) allFiles in
+  let goodFiles=List.filter Bfile.isBfile fullPathFiles in
+    List.map retrieve_ast_from goodFiles
+
+
+let getNeededNames machine=
+  let includedids=Blast_acc.get_included_mchids machine in
+  let usedids=Blast_acc.get_used_mchids machine in
+  let seenids=Blast_acc.get_seen_mchids machine in
+  let importedids=Blast_acc.get_imported_mchids machine in
+  let extendedids=Blast_acc.get_extended_mchids machine in
+  let refinedid=
+    if Blast_acc.is_abstract_machine machine then None 
+    else Some(Blast_acc.get_refined_name machine)
+  in
+
+  let modsnames=List.map
+		  Id_acc.name_without_prefix
+		  (includedids@usedids@seenids@importedids@extendedids)
+  in
+  let allnames=
+    match refinedid with
+      | None -> modsnames
+      | Some(refid) -> (Id_acc.name_without_prefix refid)::modsnames
+  in
+    allnames
+
+
+let overParse dirs filename=
+  let newdirname=Filename.dirname filename in
+  let newdirs=
+    if List.mem newdirname dirs then dirs
+    else (Filename.dirname filename)::dirs
+  in
+  let mchname=Filename.chop_extension (Filename.basename filename) in
+
+  let overMachines=List.concat (List.map retrieve_all_machines newdirs) in
+  let assocMachines=
+    List.map (fun m -> ((Id_acc.name_of (Blast_acc.get_name m)), m)) 
+      overMachines 
+  in 
+  let startMachine=List.assoc mchname assocMachines in
+
+  let rec getConnexPart connexMachines assocMachines=
+    let neededMachines=
+      List.fold_left 
+	(fun list nameMch -> 
+	   let thisNeeded=getNeededNames (snd nameMch) in
+	   let notPresent=List.filter 
+			    (fun n -> not (List.mem_assoc n connexMachines)) 
+			    thisNeeded in
+	     notPresent@list
+	)
+	[]
+	connexMachines
+    in
+    let gotNeededMachines=List.map (fun x -> (x, (List.assoc x assocMachines)) ) neededMachines in
+    let refinements=List.filter (fun (_, mch) -> not (Blast_acc.is_abstract_machine mch) ) assocMachines in
+    let relevantRefinements=
+      List.filter
+	(fun (x, mch) -> 
+	   let refinedName=Id_acc.name_of (Blast_acc.get_refined_name mch) in
+	     List.mem_assoc refinedName connexMachines)
+	refinements
+    in
+    let toRemove=neededMachines@(fst (List.split relevantRefinements)) in
+      if toRemove=[]
+	(* We have found all the refinements and the needed machines *)
+      then connexMachines
+      else 
+	let shrinkedAssoc=List.fold_left (fun l x -> List.remove_assoc x l) assocMachines toRemove in
+	let grownConnex=gotNeededMachines@relevantRefinements@connexMachines in
+	  getConnexPart grownConnex shrinkedAssoc
+  in
+
+  let gotAllMachines=getConnexPart [(mchname, startMachine)] assocMachines in
+    snd (List.split gotAllMachines)
+	  

@@ -1,0 +1,24 @@
+2001-08-02  Methode B  <methodeb@sphinx.inrets.fr>
+
+	* Style XML (simplification <SetPredefined>) ??
+	<NAT1/> 
+	au lieu de 
+        <SetPredefined> <NAT1/> </SetPredefined> 
+
+	* Style XML (simplification <Number>) ??
+	<Number  VALUE="2">
+	au lieu de 
+	<Number>2</Number>
+	
+
+2001-07-25    <methodeb@terre.inrets.fr>
+	
+	* avons nous besoins de sous-DTD ??
+
+	* étudier le remplacement des DTD par des Schemas
+	Exemple : http://www.xml-cml.org/
+
+--------------------------------------------------------
+Idées, suggestions, évolutions pour la manipulation
+des formats XML dans le "contexte" B.
+--------------------------------------------------------

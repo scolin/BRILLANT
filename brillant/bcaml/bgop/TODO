@@ -1,0 +1,31 @@
+2003-06-13  Samuel Colin  <scolin@debian>
+
+	* Corriger pour le Refines_params et Implements_params
+
+2003-06-05  Georges Mariano  <mariano@sphinx.inrets.fr> [FAIT]
+
+	* Éliminer les tests sur le type de composant à partir du nom des
+	fichiers (.mch/.ref.imp) [appels à isBfile]
+	(Remplacer par des test sur le blast ?)
+	
+[FAIT] : les fonctions de gop_*.ml font les tests grâce à des fonctions de blast_acc
+
+
+2003-06-04  Samuel Colin  <scolin@debian> [FAIT]
+
+	* Bug dans l'application des substitutions aux prédicats : la nature
+du type abstrait fait qu'il peut y avoir plusieurs substitutions imbriquées
+dans un "predicate". La solution sera probablement de rendre toutes les
+fonctions de gsl.ml mutuellement récursives.
+
+2003-05-30  Samuel Colin  <scolin@debian> [FAIT]
+
+	* Corriger le bgop pour les initialisations et les opérations : quand
+il n'y a pas d'invariant, le considérer comme TRUE.
+
+2003-02-28  Georges Mariano  <mariano@sphinx.inrets.fr>
+
+	* Le GOP devrait prendre en entrée du B/XML.
+
+$Id$
+

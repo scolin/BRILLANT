@@ -1,0 +1,10 @@
+
+
+* Valider la generation de XML et la DTD
+a)
+	- xmllint
+	- rxp
+b)
+	- regenerer le texte initial
+	- reboucler dans Bparser
+	- AtelierB ??
