@@ -43,7 +43,7 @@ and collkind u =
     | Sequence -> "Sequence"
     | Collection -> "Collection"
 
-(** écriture des opérateurs unaires (moins unaire et négation logique) *)	
+(** écriture des opérateurs unaires (moins unaire et négation logique) *)
 and unaryop u =
   match u with
       Minus_op -> "Minus"
