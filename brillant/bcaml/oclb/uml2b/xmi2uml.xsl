@@ -3,9 +3,10 @@
 
 <!-- $Id$ -->
 
-<!-- ====================================================================== -->
-<!-- Transformation d'un XMI de Poseidon en un fichier reconnu par ioXML    -->
-<!-- ====================================================================== -->
+<!-- ==============================
+Transformation d'un XMI de Poseidon
+  en un fichier reconnu par ioXML
+=============================== -->
 
 
 
@@ -16,21 +17,29 @@
 	xmlns:UML="org.omg.xmi.namespace.UML">
 
   <xsl:output method="xml" omit-xml-declaration="yes" indent="yes"/>
-  <xsl:namespace-alias stylesheet-prefix="UML" result-prefix="#default"/>
 
-<!-- ====================================================================== -->
+  <!-- instruction attendue par XSLTProc -->
+  <xsl:namespace-alias stylesheet-prefix="UML" result-prefix="xsl"/>
+
+  <!-- instruction attendue par Xalan -->
+  <!--
+  <xsl:namespace-alias stylesheet-prefix="UML" result-prefix="#default"/>
+  -->
+
+
+
   <!-- noeud XMI -->
   <xsl:template match="XMI">
     <xsl:apply-templates select="XMI.content"/>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- noeud XMI.content -->
   <xsl:template match="/XMI/XMI.content">
     <xsl:apply-templates select="UML:Model"/>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- noeud UML:Model -->
   <xsl:template match="UML:Model">
     <Model>
@@ -44,7 +53,7 @@
     </Model>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- noeud UML:Namespace.ownedElement -->
   <xsl:template match="UML:Namespace.ownedElement">
     <ti>
@@ -66,7 +75,7 @@
     </ti>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Traitement des classes ou des associations d'un package
        (suivant la valeur du parametre 'entity') -->
   <xsl:template match="UML:Package">
@@ -91,10 +100,10 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES CLASSES DU MODELE
-     (les classes-associations sont vues commes des classes)                -->
-<!-- ###################################################################### -->
+<!-- ##################################################
+           TRAITEMENT DES CLASSES DU MODELE
+(les classes-associations sont vues commes des classes)
+################################################### -->
 
   <xsl:template match="UML:Class | UML:AssociationClass">
 
@@ -184,7 +193,7 @@
 
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Debranchement sur les attributs ou sur les operations
        (suivant la valeur du parametre 'type') -->
   <xsl:template match="UML:Classifier.feature">
@@ -201,9 +210,10 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES ATTRIBUTS D'UNE CLASSE                                  -->
-<!-- ###################################################################### -->
+<!-- ################################
+TRAITEMENT DES ATTRIBUTS D'UNE CLASSE
+################################# -->
+
   <xsl:template match="UML:Attribute">
 
     <xsl:variable name="attrName" select="string(@name)"/>
@@ -254,13 +264,13 @@
 
   </xsl:template>
 
-<!-- ====================================================================== -->
+
 <!-- Traitement de la multiplicite d'un attribut -->
   <xsl:template match="UML:StructuralFeature.multiplicity">
     <xsl:apply-templates select="UML:Multiplicity"/>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
 <!-- Traitement de la valeur initiale de l'attribut -->
   <xsl:template match="UML:Attribute.initialValue">
     <xsl:apply-templates select="UML:Expression"/>
@@ -268,9 +278,10 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES OPERATIONS D'UNE CLASSE                                 -->
-<!-- ###################################################################### -->
+<!-- #################################
+TRAITEMENT DES OPERATIONS D'UNE CLASSE
+################################## -->
+
   <xsl:template match="UML:Operation">
 
     <xsl:variable name="operName" select="string(@name)"/>
@@ -305,7 +316,7 @@
 
   </xsl:template>
 
-<!-- ====================================================================== -->
+
 <!-- Traitement des arguments et des valeurs de retour de l'operation
        (selon la valeur du parametre 'kind') -->
   <xsl:template match="UML:BehavioralFeature.parameter">
@@ -315,7 +326,7 @@
     </xsl:apply-templates>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <xsl:template match="UML:Parameter">
     <xsl:param name="kind2"/>
 
@@ -350,9 +361,10 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES SUPER-CLASSES DONT UNE CLASSE HERITE                    -->
-<!-- ###################################################################### -->
+<!-- ##############################################
+TRAITEMENT DES SUPER-CLASSES DONT UNE CLASSE HERITE
+############################################### -->
+
   <xsl:template match="UML:Generalization">
     <xsl:param name="id"/>
 
@@ -388,9 +400,10 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES CONTRAINTES OCL D'UNE CLASSE                            -->
-<!-- ###################################################################### -->
+<!-- ######################################
+TRAITEMENT DES CONTRAINTES OCL D'UNE CLASSE
+####################################### -->
+
   <!-- Traitement des commentaires attaches a une classe -->
   <xsl:template match="UML:Comment">
     <xsl:param name="id"/>
@@ -409,7 +422,7 @@
 
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Traitement des contraintes relatives a une classe -->
   <xsl:template match="UML:Constraint">
     <xsl:param name="id"/>
@@ -432,9 +445,10 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES DIAGRAMMES D'ETATS-TRANSITIONS D'UNE CLASSE             -->
-<!-- ###################################################################### -->
+<!-- #####################################################
+TRAITEMENT DES DIAGRAMMES D'ETATS-TRANSITIONS D'UNE CLASSE
+###################################################### -->
+
   <xsl:template match="UML:StateMachine">
     <xsl:param name="id"/>
 
@@ -474,7 +488,7 @@
 
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Traitement des etats du diagramme -->
   <xsl:template match="UML:StateMachine.top">
     <xsl:for-each
@@ -491,7 +505,7 @@
     </xsl:for-each>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- traitement d'un etat particulier
        (en fonction de son nom 'sName' et de son type 'sType') -->
   <xsl:template name="get_state">
@@ -520,7 +534,7 @@
   </xsl:template>
 
 
-<!-- ====================================================================== -->
+
   <!-- Traitement des transitions du diagramme -->
   <xsl:template match="UML:StateMachine.transitions">
     <xsl:param name="statesNode"/>
@@ -529,7 +543,7 @@
     </xsl:apply-templates>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- traitement d'une transition particuliere -->
   <xsl:template match="UML:Transition">
     <xsl:param name="statesNode"/>
@@ -586,7 +600,7 @@
     </xsl:if>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Traitement de l'etat de depart ou d'arrivee d'une transition -->
   <xsl:template match="UML:Transition.source | UML:Transition.target">
     <xsl:param name="statesNode"/>
@@ -606,7 +620,7 @@
     </xsl:for-each>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Traitement du declencheur  d'une transition -->
   <xsl:template match="UML:Transition.trigger">
     <xsl:variable name="eventIdref" select="./UML:CallEvent/@xmi.idref"/>
@@ -619,13 +633,13 @@
     </xsl:for-each>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Traitement de la garde d'une transition -->
   <xsl:template match="UML:Transition.guard">
     <xsl:value-of select="./UML:Guard/@name"/>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- Traitement de l'action associee a une transition -->
   <xsl:template match="UML:Transition.effect">
     <xsl:value-of select="./UML:CallAction/@name"/>
@@ -634,10 +648,11 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES ASSOCIATIONS DU MODELE
-     (les classes-associations ne sont pas vues comme des associations)     -->
-<!-- ###################################################################### -->
+<!-- #############################################################
+              TRAITEMENT DES ASSOCIATIONS DU MODELE
+(les classes-associations ne sont pas vues comme des associations)
+############################################################## -->
+
   <xsl:template match="UML:Association" name="get_assoc">
     <xsl:apply-templates select="UML:Association.connection">
       <xsl:with-param name="roleType1" select="'???undefined???'"/>
@@ -646,7 +661,7 @@
     </xsl:apply-templates>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- noeud UML:Association.connection
        (comporte deux appels recursifs) -->
   <xsl:template match="UML:Association.connection" name="assoc">
@@ -678,7 +693,7 @@
         </xsl:for-each>
       </xsl:when>
 
-    <!-- .................................................................. -->
+
       <!-- identification de la classe associee au second role
            (deuxieme appel du template = premier appel recursif) -->
       <xsl:when test="$roleType2='???undefined???'">
@@ -701,7 +716,7 @@
         </xsl:for-each>
       </xsl:when>
 
-    <!-- .................................................................. -->
+
       <!-- fin du traitement de l'association
            (troisieme appel du template = second appel recursif) -->
       <xsl:otherwise>
@@ -767,7 +782,7 @@
     </xsl:choose>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
 <!-- Traitement des roles d'une association -->
   <xsl:template match="UML:AssociationEnd">
     <xsl:param name="roleType"/>
@@ -808,7 +823,7 @@
     </li>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
 <!-- Traitement de la multiplicite d'un role -->
   <xsl:template match="UML:AssociationEnd.multiplicity">
     <xsl:apply-templates select="UML:Multiplicity"/>
@@ -816,21 +831,22 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- TRAITEMENT DES MULTIPLICITES                                           -->
-<!-- ###################################################################### -->
+<!-- #######################
+TRAITEMENT DES MULTIPLICITES
+######################## -->
+
   <!-- noeud UML:Multiplicity -->
   <xsl:template match="UML:Multiplicity">
     <xsl:apply-templates select="UML:Multiplicity.range"/>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- noeud UML:Multiplicity.range -->
   <xsl:template match="UML:Multiplicity.range">
     <xsl:apply-templates select="UML:MultiplicityRange"/>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- noeud UML:MultiplicityRange -->
   <xsl:template match="UML:MultiplicityRange">
     <Multiplicity>
@@ -853,7 +869,7 @@
     </Multiplicity>
   </xsl:template>
 
-<!-- ====================================================================== -->
+
   <!-- conversion de -1 en * dans la multiplicite -->
   <xsl:template name="conv_mult">
     <xsl:param name="mult"/>
@@ -869,18 +885,20 @@
 
 
 
-<!-- ###################################################################### -->
-<!-- RECUPERATION DU CORPS D'UNE EXPRESSION                                 -->
-<!-- ###################################################################### -->
+<!-- #################################
+RECUPERATION DU CORPS D'UNE EXPRESSION
+################################## -->
+
   <xsl:template match="UML:Expression">
     <xsl:value-of select="@body"/>
   </xsl:template>
 
 
 
-<!-- ###################################################################### -->
-<!-- RECUPERATION DU TYPE D'UN ATTRIBUT OU D'UN PARAMETRE D'OPERATION       -->
-<!-- ###################################################################### -->
+<!-- ###########################################################
+RECUPERATION DU TYPE D'UN ATTRIBUT OU D'UN PARAMETRE D'OPERATION
+############################################################ -->
+
   <xsl:template match="UML:StructuralFeature.type | UML:Parameter.type">
     <xsl:param name="basePath"/>
 

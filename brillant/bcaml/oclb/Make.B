@@ -12,18 +12,27 @@ BDIR=$(XMIDIR)/B
 
 UML2BDIR=./uml2b
 
+
 # XMI -> format ioXML
 ioXML=$(XMI).ioXML
 XMI2UML=$(UML2BDIR)/xmi2uml.xsl
-XSLTPROC=java org.apache.xalan.xslt.Process
-XSLTOPTIONS=-in $(XMI) -xsl $(XMI2UML) -out $(ioXML)
+
+# XSLTProc
+XSLTPROC=xsltproc
+XSLTOPTIONS=-o $(ioXML) $(XMI2UML) $(XMI)
+
+# Xalan
+#XSLTPROC=java org.apache.xalan.xslt.Process
+#XSLTOPTIONS=-in $(XMI) -xsl $(XMI2UML) -out $(ioXML)
+
 
 # production des machines B
 UML2B=$(UML2BDIR)/uml2b
 UML2BOPTIONS=-d $(BDIR) $(ioXML)
 
 
-test:
+
+all:
 	# XMI -> format ioXML
 	$(XSLTPROC) $(XSLTOPTIONS)
 
