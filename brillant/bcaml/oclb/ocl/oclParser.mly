@@ -1,4 +1,16 @@
-/* $Id$ */
+/*** $Id$ ***/
+
+
+
+/** {5 Fichier OcamlYacc (générateur d'analyseur syntaxique) }
+@author
+@version
+@see
+*/
+
+
+
+
 
 %{
 open Ocl
@@ -23,6 +35,8 @@ open Ocl
 %token IF THEN ELSE ENDIF
 %token SELECT COLLECT REJECT ITERATE EXISTS FORALL SIZE INTERSECTION UNION DIFFERENCE SYMMDIFF ISEMPTY ISNOTEMPTY INCLUDING EXCLUDING INCLUDES INCLUDESALL COUNT FIRST LAST AT APPEND PREPEND OCLTYPE OCLISKINDOF OCLISTYPEOF OCLASTYPE
 %token EOL
+
+
 
 /**************** Precedence rules ******************/
 
@@ -81,6 +95,8 @@ open Ocl
 %start main
 %type <Ocl.expr> main
 %%
+
+
 
 /*************** entry point ****************/
 
@@ -159,6 +175,8 @@ typeSpecifier :
   { Coll_type ($1,$3) }
 ;
 
+
+
 /*************** Ocl expression ****************/
 
 expression :
@@ -192,6 +210,8 @@ expression :
   { Lit_coll1 $1 }
 | collectionKind OACCOLADE expression CACCOLADE
   { Lit_coll2 ($1,$3) }
+
+
 
 /**************** Property call ******************/
 
@@ -229,6 +249,8 @@ expression :
   { Prop_call8 ($1,Qualif $5,Prop_call_par2 $8) }
 | pathNameList TIME PRE OHOOK expression CHOOK OPARENTHESIS expression BAR expression CPARENTHESIS %prec PRC8
   { Prop_call8 ($1,Qualif $5,Prop_call_par4($8,$10)) }
+
+
 
 /**************** Property call - operations ******************/
 | SIZE
@@ -275,6 +297,7 @@ expression :
   { Oclastype (Prop_call_par2 $3) }
 
 
+
 /**************** Property call - query expression ******************/
 
 | SELECT OPARENTHESIS expression CPARENTHESIS
@@ -302,6 +325,8 @@ expression :
 | FORALL OPARENTHESIS expression BAR expression CPARENTHESIS
   { Forall (Prop_call_par4($3,$5)) }
 
+
+
 /**************** postfix expression ******************/
 
 | expression DOT expression
@@ -310,6 +335,8 @@ expression :
   { Postf_exp4 ($1,$3) }
 | typeNameList DOT ALLINSTANCES %prec AI
   { Allinstances ($1) }
+
+
 
 /**************** arithmetic expression ******************/
 
@@ -324,11 +351,15 @@ expression :
 | expression logicalOperator expression %prec LOGOP
   { Log_exp2 ($2,$1,$3) }
 
+
+
 /**************** if-then-else expression ******************/
 
 | IF expression THEN expression ELSE expression ENDIF
   { If_exp ($2,$4,$6) }
 ;
+
+
 
 /**************** context declaration ******************/
 
@@ -338,6 +369,8 @@ contextDeclaration :
 | CONTEXT typeSpecifier
   { Context2 $2 }
 ;
+
+
 
 /**************** OCL constraint: invariant, precondition, postcondition ******************/
 
@@ -378,21 +411,4 @@ oclConstraint :
 | contextDeclaration invariant
   { Constraint4 ($1,$2) }
 ;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
