@@ -1,5 +1,5 @@
 
-open B_abs_syn;;
+open Amn;;
 
 (**********syntaxe abs -->syntaxe concrete des types*****************)
 

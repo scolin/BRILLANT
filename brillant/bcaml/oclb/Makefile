@@ -12,7 +12,9 @@ DIRS =
 DIRS+=amn
 DIRS+=ocl
 DIRS+=uml
-DIRS+=tool
+DIRS+=loclb
+#MG# DIRS+=gui 
+
 
 0help:
 	@echo "Targets				Builds"
