@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+
+OCAMLDOC=ocamldoc
+
+ODDIR=odoc
+ODFMT=-html # -latex -o doc.tex
+OPTS= -v $(ODFMT) -d $(ODDIR) -sort $(SOURCES) $(INCDIRS:%=-I %)
+
+
+ocamldoc:
+	-mkdir -p $(ODDIR)
+	$(OCAMLDOC) $(OPTS)
+
