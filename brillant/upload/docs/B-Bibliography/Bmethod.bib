@@ -4247,7 +4247,7 @@ url = {http://www.prism.uvsq.fr/~nlevy/www/LMO2000.ps},
   author = 	 {Julliand J. and Masson P-A. and Mountassir H.},
   title = 	 {V{\'e}rification par model-checking modulaire des propri{\'e}t{\'e}s dynamiques 
 introduites en {B}},
-  journal = 	 {TSI},
+  journal = 	 {TSI(Technique et Science Informatiques)},
   year = 	 2001,
   volume =	 20,
   number =	 7,
@@ -5378,5 +5378,207 @@ telles que la robustesse, l'atteignabilité, l'insistance sont
 vérifiées grâce à l'utilisation de ces techniques. Nous discutons
 également les avantages et inconvénients de ces deux techniques.},
  keywords = {IHM, méthode B, robustesse, atteignabilité, vérification}
+}
+
+
+
+@PhdThesis{Masson-2001,
+  author = 	 { Pierre-Alain Masson},
+  title = 	 {Vérification par model-checking modulaire de propriétés dynamiques PLTL exprimées dans le cadre de spécifications B événementielles.},
+  school = 	 {UFR des Sciences et Techniques de Besançon, Université de Franche-Comté},
+  year = 	 2001,
+  month =	 {décembre},
+  keywords   = {Vérification formelle, model-checking, systèmes d'événements B, logique temporelle, automates de Büchi, vérification modulaire. },
+
+  abstract = {Le travail présenté dans cette thèse prend pour cadre la
+  spécification de systèmes réactifs sous forme d'événements B. A une
+  spécification B événementielle, on intègre l'expression de
+  propriétés dynamiques décrites en termes de formules de logique
+  temporelle linéaire propositionnelle (PLTL). La vérification de ces
+  propriétés par une technique de preuve n'est pas automatisable,
+  aussi nous proposons d'effectuer leur vérification par model-
+  checking.
+  Afin de faire face au problème de l'explosion combinatoire lié à
+l'utilisation du model- checking, nous proposons de découper par
+partition le graphe d'accessibilité issu de la spécification en un
+ensemble de modules de petite taille, et de mener la vérification sur
+chacun des modules de manière séparée. Cette méthode est appelée
+Vérification Modulaire. Nous voulons être en mesure, à partir de la
+vérification séparée d'une propriété sur chacun des modules, de
+décider si la propriété est vérifiée globalement.
+ Toutes les propriétés ne se prêtent pas à une telle vérification car
+certaines d'entre elles peuvent être fausses globalement bien que
+vraies sur chacun des modules. Nous définissons alors les propriétés
+qui se prêtent à une telle vérification de la maniêre suivante (ces
+propriétés sont dites modulaires) : une propriété est modulaire si et
+seulement si le fait qu'elle est vraie sur chaque module implique
+qu'elle est vraie globalement.
+ Il faut noter également que tous les découpages n'auront pas la même
+efficacité relativement à la vérification des propriétés. En effet, la
+propriété a besoin d'être vraie sur chaque module pour que nous
+puissions conclure. Or, un découpage aléatoire aurait de fortes
+chances de voir échouer la vérification d'une propriété dans un ou
+plusieurs modules, du fait que certains chemins qui rendent la
+propriété vraie pourraient être coupés. Le problème est donc de
+produire un découpage modulaire en accord avec les propriétés que l'on
+cherche à vérifier.
+ En résumé, nous tentons de répondre aux questions suivantes :
+    * Quelles sont les propriétés vérifiables modulairement ?
+    * Comment produire un "bon" découpage modulaire ?
+
+ En réponse à la première question, nous prouvons formellement que les
+propriétés PLTL issues des 3 schémas de contraintes dynamiques
+introduits par J.-R. Abrial et L. Mussat sont vérifiables de manière
+modulaire. Nous prouvons également que tout une classe de propriétés
+PLTL, incluant les 3 schémas précités, est vérifiable de manière
+modulaire. Nous exhibons une condition suffisante de modularité d'une
+propriété. Cette condition de modularité repose sur l'analyse
+syntaxique de l'automate de Büchi qui code la négation d'une propriété
+PLTL. Elle est donc facilement automatisable.
+ Afin de répondre à la deuxième question, nous proposons de guider la
+décomposition modulaire par le raffinement B, ce qui offre l'avantage
+de produire un découpage sémantique du graphe d'accessibilité à chaque
+niveau du raffinement. Nous faisons alors la distinction entre les
+nouvelles propriétés, introduites à un niveau donné de raffinement, et
+les anciennes propriétés, établies aux niveaux précédents de
+raffinement et conservées par celui-ci. La vérification modulaire
+porte sur les nouvelles propriétés. 
+}
+
+}
+
+
+@InProceedings{Snook-2003,
+  author = 	 {Snook, C. and Sandstrom, K.},
+  title = 	 {Using UML-B and U2B for formal refinement of digital components},
+  booktitle =	 {In Proceedings of Forum on specification \& design languages, Frankfurt},
+  year =	 2003,
+  organization = {FDL2003},
+  abstract = {In this paper we look at using formal methods to verify
+  the transformation of a digital design from abstract functional
+  specification to bit level implementation. As both authors are
+  in-experienced in formal proof we saw this as a test of the
+  practicality of introducing proof tools in an industrial setting
+  rather than an exemplar of such methods Rigorous verification is
+  desirable in digital design because mistakes can be extremely
+  costly. However, there are drawbacks and barriers to introducing
+  formal notations. Formal notations are abstraction hungry, viscous
+  and require insight, experience and look-ahead. Hence we specialise
+  the UML to alleviate these problems by providing a semi-graphical
+  form of the formal notation B based on existing visual modelling
+  tools. With a small case study, we show the use of B-UML using an
+  event style of modelling to refine a macro level function into a
+  cascade of single bit cells. We attempt to prove the refinement with
+  the assistance of available proof tools but find that the problem is
+  deceptively difficult},
+  keywords = { UML, B method, B-UML}
+}
+
+@InProceedings{Snook-2002,
+  author = 	 {Snook, C.},
+  title = 	 {Combining UML and B},
+  booktitle =	 {In Proceedings of Forum on specification \& design languages, Marseille},
+  year =	 2002,
+  organization = {FDL 2002},
+  abstract ={Formal specification is recognised as a difficult task
+  (Snook & Harrison, 2001) and the adaptation of semi-formal object
+  oriented modelling tools has been proposed by several authors
+  including Meyer & Souquieres (1999). Here we give an overview of a
+  prototype tool for converting annotated UML (OMG, 2001) class and
+  state diagrams into the B notation. The tool was developed during
+  the "MATISSE" project in a healthcare case study (Petre,
+  Troubitsyna, and Waldén, 2002). In this case study, B-Action systems
+  were used to analyse the safety of a pharmaceutical laboratory
+  instrument in several stages of refinement. B-Action systems (Butler
+  and Waldén, 1998, Waldén and Sere, 1998) are specifications of
+  distributed systems written in the B Method (Abrial, 1996) using a
+  style based on stepwise refinement of event based models. The tool
+  enabled each stage of refinement to be specified in a clear visual
+  (UML based) form prior to conversion to B for verification. The U2B
+  translator converts Rational Rose (Rational 2000) UML Class diagrams
+  and attached state charts, into the B notation.},
+  keywords = { UML, B method, B-UML, Rational Rose, U2B, Action system}
+}
+
+
+@InProceedings{Bert-2002,
+  author = 	 {Didier Bert},
+  title = 	 {Event System Specification in B and Representation as Finite Labelled Transition Systems},
+  booktitle =	 {IFIP WG1.3, L'Alpe d'Huez (France)},
+  year =	 2002,
+  month =	 {5th-9th January},
+abstract = { The talk first introduces the B specification method. B
+belongs to model-oriented specification methods. Data specification
+relies upon Set Theory, static and invariant properties are written in
+First-Order Logic and actions (operations) are described by predicate
+transformers. A specification unit is called a "machine" which
+encapsulates a state and provides exported operations. A machine can
+be refined by another kind of unit called "refinement". The last
+refinement in a development chain is called an "implementation". These
+units must fulfill syntactic conditions. For example, operations in
+implementations must be fully deterministic. Moreover, it is possible
+to combine machines by the way of aggregating links "includes" and
+"uses". A complex development can be split in a structured way by
+means of "imports" and "sees" primitives. Validation conditions
+(called proof obligations) ensures that operations preserve the
+invariant of the state and that a refinement preserves the observable
+effect of the machine (or the refinement) that it refines.
+
+Event systems are an extension of the formalism that allow the user to
+specify systems evolving by means of "events". The events may be
+triggered only if their guard is true. The theoretical framework of
+Event-B is the same as the one of classical B. Nevertheless,
+refinement conditions are more flexible because they allow
+introduction of new events which are not present (or not perceptible)
+at a more abstract level. So, it is admitted that Event-B is more
+powerful than classical B from a user point of view. For a
+presentation of Event-B.
+
+The second part of the talk is devoted to the presentation of the
+construction of finite labelled transition systems (LTS) from B
+abstract systems. This work is done in our team to investigate the
+benefits of a (sometimes partial) representation of the behaviour of B
+event systems. We choose to decompose the state of an abstract system
+in several disjunctive predicates. These predicates provide the basis
+for defining a set of states which are the nodes of the LTS, while the
+events are the transitions. We illustrate the method by developing the
+SCSI-2 (Small Computer Systems Interface) input-output system. We
+intend to carry out a connection between the B environment (Atelier B)
+and the Caesar/Aldebaran Development Package (CADP) which is able to
+deal with finite LTS.}
+}
+
+
+@InProceedings{sekerinski2002,
+  author = 	 {E. Sekerinski and R. Zurob.},
+  title = 	 {Translating Statecharts to B},
+  booktitle =	 {Proceedings of Integrated Formal Methods, Turku, Finland},
+  year =	 2002,
+  month =	 {May},
+  organization = {IFM 2002},
+  publisher =	 {Lecture Notes in Computer Science, Springer-Verlag},
+  abstract ={We present algorithms for the translation of statecharts
+to the Abstract Machine Notation of the B method. These algorithms
+have been implemented in iState, a tool for translating statecharts to
+various programming languages. The translation proceeds in several
+phases. We give a model of statecharts, a model of the code in AMN, as
+well as the intermediate representations in terms of class diagrams
+and their textual counterpart. The translation algorithms are
+expressed in terms of these models. We also discuss optimizations of
+the generated code. The translation scheme is motivated by making the
+generated code comprehensible.}  
+}
+
+
+ @InProceedings{sekerinski2001,
+  author = 	 {E. Sekerinski and R. Zurob},
+  title = 	 {iState: A Statechart Translator},
+  booktitle =	 {UML 2001 - The Unified Modeling Language, Toronto, Canada},
+  pages =	 {376 - 390},
+  year =	 2001,
+  editor =	 {In M. Gogolla, C. Kobryn (Eds.)},
+  number =	 2185,
+  month =	 {October},
+  publisher =	 {Lecture Notes in Computer Science, Springer-Verlag}
 }
 
