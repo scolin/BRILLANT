@@ -77,42 +77,42 @@ and typespec_string u =
 and declarator_string u =
   match u with
       Decl1 (v,w) -> "Decl1("^pathnamelist_string v^typespec_string w^")"
-    | Decl3 (v,w,x,y) -> "Decl3("^pathnamelist_string v^pathnamelist_string w^typespec_string x^expression_string y^")"
-    | Decl4 (v,w,x,y,z) -> "Decl4("^pathnamelist_string v^typespec_string w^pathnamelist_string x^typespec_string y^expression_string z^")"
+    | Decl3 (v,w,x,y) -> "Decl3("^pathnamelist_string v^pathnamelist_string w^typespec_string x^expr_string y^")"
+    | Decl4 (v,w,x,y,z) -> "Decl4("^pathnamelist_string v^typespec_string w^pathnamelist_string x^typespec_string y^expr_string z^")"
 	
 and actplist_string u =
   match u with
-      Act_p_list v -> "Act_p_list("^expression_string v^")"
-    | Act_p_list1 (v,w) -> "Act_p_list1("^expression_string v^expression_string w^")"
+      Act_p_list v -> "Act_p_list("^expr_string v^")"
+    | Act_p_list1 (v,w) -> "Act_p_list1("^expr_string v^expr_string w^")"
 	
 and propcallparam_string u =
   match u with
       Prop_call_par1 -> "Prop_call_par1"
-    | Prop_call_par2 v -> "Prop_call_par2("^expression_string v^")"
-    | Prop_call_par3 (v,w) -> "Prop_call_par3("^expression_string v^typespec_string w^")"
-    | Prop_call_par4 (v,w) -> "Prop_call_par4("^expression_string v^expression_string w^")"
+    | Prop_call_par2 v -> "Prop_call_par2("^expr_string v^")"
+    | Prop_call_par3 (v,w) -> "Prop_call_par3("^expr_string v^typespec_string w^")"
+    | Prop_call_par4 (v,w) -> "Prop_call_par4("^expr_string v^expr_string w^")"
 
 and formalplist_string u =
   match u with
       Formal_par1 (v,w) -> "Formal_par1("^v^typespec_string w^")"
     | Formal_par2 (v,w,x) -> "Formal_par2("^v^typespec_string w^formalplist_string x^")"
 
-and expression_string u =
+and expr_string u =
   match u with
       Prim_exp v -> "Prim_exp("^pathnamelist_string v^")"
     | Decl1 (v,w) -> "Decl1("^pathnamelist_string v^typespec_string w^")"
-    | Decl3 (v,w,x,y) -> "Decl3("^pathnamelist_string v^pathnamelist_string w^typespec_string x^expression_string y^")"
-    | Decl4 (v,w,x,y,z) -> "Decl4("^pathnamelist_string v^typespec_string w^pathnamelist_string x^typespec_string y^expression_string z^")"   
+    | Decl3 (v,w,x,y) -> "Decl3("^pathnamelist_string v^pathnamelist_string w^typespec_string x^expr_string y^")"
+    | Decl4 (v,w,x,y,z) -> "Decl4("^pathnamelist_string v^typespec_string w^pathnamelist_string x^typespec_string y^expr_string z^")"   
 
-    | Act_p_list v -> "Act_p_list("^expression_string v^")"
-    | Act_p_list1 (v,w) -> "Act_p_list1("^expression_string v^expression_string w^")"
+    | Act_p_list v -> "Act_p_list("^expr_string v^")"
+    | Act_p_list1 (v,w) -> "Act_p_list1("^expr_string v^expr_string w^")"
 
-    | Qualif v -> "Qualifiers("^expression_string v^")"
+    | Qualif v -> "Qualifiers("^expr_string v^")"
 
     | Prop_call_par1 -> "Prop_call_par1"
-    | Prop_call_par2 v -> "Prop_call_par2("^expression_string v^")"
-    | Prop_call_par3 (v,w) -> "Prop_call_par3("^expression_string v^typespec_string w^")"
-    | Prop_call_par4 (v,w) -> "Prop_call_par4("^expression_string v^expression_string w^")"
+    | Prop_call_par2 v -> "Prop_call_par2("^expr_string v^")"
+    | Prop_call_par3 (v,w) -> "Prop_call_par3("^expr_string v^typespec_string w^")"
+    | Prop_call_par4 (v,w) -> "Prop_call_par4("^expr_string v^expr_string w^")"
 
     | Forall v -> "Forall("^propcallparam_string v^")"
     | Exists v -> "Exist("^propcallparam_string v^")"
@@ -122,42 +122,42 @@ and expression_string u =
     | Select v -> "Select("^propcallparam_string v^")"
     | Prop_call1 v -> "Prop_call1("
     | Prop_call2 v -> "Prop_call2("^pathnamelist_string v^")"
-    | Prop_call3 (v,w) -> "Prop_call3("^pathnamelist_string v^expression_string w^")"
-    | Prop_call4 (v,w) -> "Prop_call4("^pathnamelist_string v^expression_string w^")"
-    | Prop_call5 (v,w) -> "Prop_call5("^pathnamelist_string v^expression_string w^")"
-    | Prop_call6 (v,w) -> "Prop_call6("^pathnamelist_string v^expression_string w^")"
-    | Prop_call7 (v,w,x) -> "Prop_call7("^pathnamelist_string v^expression_string w^expression_string x^")"
-    | Prop_call8 (v,w,x) -> "Prop_call8("^pathnamelist_string v^expression_string w^expression_string x^")"
-    | Coll_item2 (v,w) -> "Coll_item2("^expression_string v^expression_string w^")"
+    | Prop_call3 (v,w) -> "Prop_call3("^pathnamelist_string v^expr_string w^")"
+    | Prop_call4 (v,w) -> "Prop_call4("^pathnamelist_string v^expr_string w^")"
+    | Prop_call5 (v,w) -> "Prop_call5("^pathnamelist_string v^expr_string w^")"
+    | Prop_call6 (v,w) -> "Prop_call6("^pathnamelist_string v^expr_string w^")"
+    | Prop_call7 (v,w,x) -> "Prop_call7("^pathnamelist_string v^expr_string w^expr_string x^")"
+    | Prop_call8 (v,w,x) -> "Prop_call8("^pathnamelist_string v^expr_string w^expr_string x^")"
+    | Coll_item2 (v,w) -> "Coll_item2("^expr_string v^expr_string w^")"
     | Lit_coll1 v -> "Lit_coll1("^collkind_string v^")"
-    | Lit_coll2 (v,w) -> "Lit_coll2("^collkind_string v^expression_string w^")"
+    | Lit_coll2 (v,w) -> "Lit_coll2("^collkind_string v^expr_string w^")"
 
-    | Postf_exp3 (v,w) -> "Postf_exp3("^expression_string v^expression_string w^")"
-    | Postf_exp4 (v,w) -> "Postf_exp4("^expression_string v^expression_string w^")"
+    | Postf_exp3 (v,w) -> "Postf_exp3("^expr_string v^expr_string w^")"
+    | Postf_exp4 (v,w) -> "Postf_exp4("^expr_string v^expr_string w^")"
 
-    | Unary_exp1 (v,w) -> "Unary_exp1("^unaryop_string v^expression_string w^")"
-    | Mult_exp2 (v,w,x) -> "Mult_exp2("^multop_string v^expression_string w^expression_string x^")"
-    | Add_exp2 (v,w,x) -> "Add_exp2("^addop_string v^expression_string w^expression_string x^")"    
-    | Rel_exp2 (v,w,x) -> "Rel_exp2("^relop_string v^expression_string w^expression_string x^")"
-    | Log_exp2 (v,w,x) -> "Log_exp2("^logop_string v^expression_string w^expression_string x^")"
+    | Unary_exp1 (v,w) -> "Unary_exp1("^unaryop_string v^expr_string w^")"
+    | Mult_exp2 (v,w,x) -> "Mult_exp2("^multop_string v^expr_string w^expr_string x^")"
+    | Add_exp2 (v,w,x) -> "Add_exp2("^addop_string v^expr_string w^expr_string x^")"    
+    | Rel_exp2 (v,w,x) -> "Rel_exp2("^relop_string v^expr_string w^expr_string x^")"
+    | Log_exp2 (v,w,x) -> "Log_exp2("^logop_string v^expr_string w^expr_string x^")"
 
-    | If_exp (v,w,x) -> "If_exp("^expression_string v^expression_string w^expression_string x^")"
+    | If_exp (v,w,x) -> "If_exp("^expr_string v^expr_string w^expr_string x^")"
 
-    | Context1 v -> "Context1("^expression_string v^")"    
+    | Context1 v -> "Context1("^expr_string v^")"    
     | Context2 v -> "Context2("^typespec_string v^")"
-    | Pre1 (v,w) -> "Pre1("^pathnamelist_string v^expression_string w^")"
-    | Pre2 v -> "Pre2("^expression_string v^")"
-    | Pre3 (v,w) -> "Pre3("^expression_string v^expression_string w^")"
-    | Post1 (v,w) -> "Post1("^pathnamelist_string v^expression_string w^")"
-    | Post2 v -> "Post2("^expression_string v^")"
-    | Post3 (v,w) -> "Post3("^expression_string v^expression_string w^")"
-    | Inv1 (v,w) -> "Inv1("^pathnamelist_string v^expression_string w^")"
-    | Inv2 v -> "Inv2("^expression_string v^")"
-    | Inv3 (v,w) -> "Inv3("^expression_string v^expression_string w^")"
-    | Constraint1 (v,w) -> "Constr1("^expression_string v^expression_string w^")"
-    | Constraint2 (v,w) -> "Constr2("^expression_string v^expression_string w^")"
-    | Constraint3 (v,w,x) -> "Constr3("^expression_string v^expression_string w^expression_string x^")"
-    | Constraint4 (v,w) -> "Constr4("^expression_string v^expression_string w^")"
+    | Pre1 (v,w) -> "Pre1("^pathnamelist_string v^expr_string w^")"
+    | Pre2 v -> "Pre2("^expr_string v^")"
+    | Pre3 (v,w) -> "Pre3("^expr_string v^expr_string w^")"
+    | Post1 (v,w) -> "Post1("^pathnamelist_string v^expr_string w^")"
+    | Post2 v -> "Post2("^expr_string v^")"
+    | Post3 (v,w) -> "Post3("^expr_string v^expr_string w^")"
+    | Inv1 (v,w) -> "Inv1("^pathnamelist_string v^expr_string w^")"
+    | Inv2 v -> "Inv2("^expr_string v^")"
+    | Inv3 (v,w) -> "Inv3("^expr_string v^expr_string w^")"
+    | Constraint1 (v,w) -> "Constr1("^expr_string v^expr_string w^")"
+    | Constraint2 (v,w) -> "Constr2("^expr_string v^expr_string w^")"
+    | Constraint3 (v,w,x) -> "Constr3("^expr_string v^expr_string w^expr_string x^")"
+    | Constraint4 (v,w) -> "Constr4("^expr_string v^expr_string w^")"
     | _ -> "UNDEF_TYPE"
 ;;
 
