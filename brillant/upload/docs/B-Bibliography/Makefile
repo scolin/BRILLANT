@@ -97,10 +97,6 @@ bibtex2html:
 	-$(BIB2BIB) -d -ob Bmethod-AFADL2001.bib -oc AFADL2001 -c 'crossref : "AFADL2001"' Bmethod.bib
 	-bibtex2html -t "B-Method @ AFADL'2001 (Grenoble)" Bmethod-AFADL2001.bib
 
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2002"
-	-$(BIB2BIB) -d -ob Bmethod-AFADL2002.bib -oc AFADL2002 -c 'crossref : "AFADL2002"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2002 ()" Bmethod-AFADL2002.bib
-
 	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2003"
 	-$(BIB2BIB) -d -ob Bmethod-AFADL2003.bib -oc AFADL2003 -c 'crossref : "AFADL2003"' Bmethod.bib
 	-bibtex2html -t "B-Method @ AFADL'2003 (Rennes)" Bmethod-AFADL2003.bib
