@@ -20,14 +20,8 @@ val third : 'a * 'b * 'c -> 'c
 val exc_expr : Blast.expr option ref
 val exc_subst : Blast.substitution option ref
 
-
-val type_in_env_dummy :
-  'a ->
-  (Blast.amn -> Blast.amn) *
-  (Blast.expr -> Blast.id list * Blast.id list -> Blast.expr * Blast.type_B) *
-  (Blast.type_B -> Blast.type_B)
-
 val type_in_env :
+  unit ->
   (Blast.amn -> Blast.amn) *
   (Blast.expr -> Blast.id list * Blast.id list -> Blast.expr * Blast.type_B) *
   (Blast.type_B -> Blast.type_B)

@@ -72,8 +72,8 @@ i*)
 (* *)
 let amn_cache = Hashtbl.create 53
 (* *)
-let rec type_in_env_dummy dummyValue=
-  let typeof_expr e = typeof (second (type_in_env_dummy dummyValue) e mk_empty) in
+let rec type_in_env ()=
+  let typeof_expr e = typeof (second (type_in_env ()) e mk_empty) in
   let module Blast_typing =
     struct
       type env_ty = (id list) * (id list)  (* positifs - negatifs *)
@@ -278,7 +278,7 @@ let rec type_in_env_dummy dummyValue=
 		  Lecteur.analyse (name ^ ".ref") 
 	    in
             let _ = Error.debug ("[Typing] " ^ name ^ " loaded") in 
-            let typed_amn = first (type_in_env_dummy dummyValue) amn in
+            let typed_amn = first (type_in_env ()) amn in
 	    let _ = Error.debug ("[Typing] " ^ name ^ " typed") in
 
 	    Hashtbl.add amn_cache name typed_amn;
@@ -1488,11 +1488,11 @@ i*)
       in let module TY = Blast_itself.Blast_it(Blast_typing) in
       (TY.it_amn,TY.it_expr,Blast_typing.super)
 
-(* SC: We need a dummy value to make ocaml 3.07 accept a recursive definition
-of a non-functional value (by making it a fonctional value)
+(* SC: We need a dummy value (here a unit ()) to make ocaml 3.07,3.08 accept a
+recursive definition of a non-functional value (by making it a fonctional
+value)
 *)
-let type_in_env=type_in_env_dummy []
-let (type_amn_in_env, type_expr_in_env,super) = type_in_env
+let (type_amn_in_env, type_expr_in_env,super) = type_in_env ()
 
 let of_ast ast =
   let _ = Tyenv.init () in  
