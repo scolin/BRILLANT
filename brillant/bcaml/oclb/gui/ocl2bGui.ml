@@ -134,18 +134,28 @@ let _ =
 			let get_ocl2b tx_ocl =
 			  let ocl_conc = Text.get tx_ocl (`Linechar (1,0),[]) (`End,[]) in
 			  let ocl_abs = OclParser.main OclLexer.token (Lexing.from_string ocl_conc) in
-			    print_string (expression_string ocl_abs); print_newline(); flush stdout;
+                            print_newline(); print_newline();
+                            print_string "Arbre de syntaxe abstraite OCL\n";
+                            print_string "------------------------------\n";
+			    print_string (expression_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
 		    	    let b_abs = ocl_b ocl_abs in
 			    let b_conc = b_abs_conc b_abs in
+                              print_string "Arbre de syntaxe abstraite B\n";
+                              print_string "----------------------------\n";
 			      print_string (b_exp_string b_abs); print_newline(); flush stdout;
 			      (ocl_conc,ocl_abs,b_abs,b_conc)
 			and
 			  get_ocl2b_constraint tx_ocl =
 			  let ocl_conc = Text.get tx_ocl (`Linechar (1,0),[]) (`End,[]) in
 			  let ocl_abs = OclParser.main OclLexer.token (Lexing.from_string ocl_conc) in
-			    print_string (expression_string ocl_abs); print_newline(); flush stdout;
+                            print_newline(); print_newline();
+                            print_string "Arbre de syntaxe abstraite OCL\n";
+                            print_string "------------------------------\n";
+			    print_string (expression_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
 		    	    let b_abs = ocl_b_constraint ocl_abs in
 			    let b_conc = b_abs_constraint b_abs in
+                              print_string "Arbre de syntaxe abstraite B\n";
+			      print_string "----------------------------\n";
 			      print_string (b_const_string b_abs); print_newline(); flush stdout;
 			      (ocl_conc,ocl_abs,b_abs,b_conc)
 			in

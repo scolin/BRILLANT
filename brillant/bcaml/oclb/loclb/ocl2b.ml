@@ -17,7 +17,7 @@ open Uml_abs
 let model_classes = ref []
 let model_assocs = ref []
 let model_sys = ref (Model("",[],[]))
-		  
+
 let rec pathnamelist_string u =
   match u with
       Ocl.Name_lit v -> "Name_lit("^v^")"
@@ -76,12 +76,9 @@ and typespec_string u =
 	
 and declarator_string u =
   match u with
-      Decl1 (v,w) -> 
-	"Decl1("^pathnamelist_string v^typespec_string w^")"
-    | Decl3 (v,w,x,y) -> 
-	"Decl3("^pathnamelist_string v^pathnamelist_string w^typespec_string x^expression_string y^")"
-    | Decl4 (v,w,x,y,z) -> 
-	"Decl4("^pathnamelist_string v^typespec_string w^pathnamelist_string x^typespec_string y^expression_string z^")"
+      Decl1 (v,w) -> "Decl1("^pathnamelist_string v^typespec_string w^")"
+    | Decl3 (v,w,x,y) -> "Decl3("^pathnamelist_string v^pathnamelist_string w^typespec_string x^expression_string y^")"
+    | Decl4 (v,w,x,y,z) -> "Decl4("^pathnamelist_string v^typespec_string w^pathnamelist_string x^typespec_string y^expression_string z^")"
 	
 and actplist_string u =
   match u with
@@ -233,6 +230,7 @@ and ocl_b ocl =
 	| Ocl.Is_empty -> Op_bin (ocl_b v, Equal_b, Empty_set)
 	| Ocl.Is_notempty -> Op_bin (ocl_b v, Different_b, Empty_set)
 	| Ocl.Includes a -> Op_bin (ocl_b a, Belong_b, ocl_b v)
+	| Ocl.Includes_all a -> Op_bin (ocl_b a, Inclusion_b, ocl_b v)
 	| Ocl.Select  a -> get_obj();ocl_b_select (a,v)
 	| Ocl.Reject a -> get_obj();ocl_b_reject (a,v)
 	| Ocl.Collect a -> get_obj();ocl_b_collect2 (a,v)
@@ -831,7 +829,7 @@ and map_prop (u,v) =
 (********************** Translation of attributes and associations *********************)
 
 and is_property_of ((Model(name,x,y) as a),b,c) = 
-  let Uml_class(d,e,f,g,h,i,j) = get_class(a,c)
+  let Uml_class(d,e,ee,f,g,h,i,j) = get_class(a,c)
   in
     match d with
 	"" -> false
@@ -840,7 +838,7 @@ and is_property_of ((Model(name,x,y) as a),b,c) =
 and get_type ((Model(name,x,y) as a),b,c) =
   let d,e =
     match get_class(a,c) with
-	Uml_class(f,_,_,g,_,_,_) -> f,g
+	Uml_class(f,_,_,_,g,_,_,_) -> f,g
       | _-> failwith "get_type()"
   in
     match d with
@@ -1017,8 +1015,7 @@ and ocl_b_iterate (u,v) =
 	      end
 	  | Decl3 (c,e,f,g) -> 
 	      begin match b with
-		  Add_exp2(Plus,h,i) 
-		| Add_exp2(Minus,h,i) -> 
+		  Add_exp2(Plus,h,i) | Add_exp2(Minus,h,i) -> 
 		    let new_b = if h=Prim_exp(e) then i else h in
 		    let b_exp = match b with 
 			Add_exp2(Minus,_,_) -> Unary_exp1(Minus_op,new_b)
@@ -1054,8 +1051,7 @@ and ocl_b_iterate (u,v) =
 	
 and ocl_b_forall (u,v) =
   match u with
-      Prop_call_par2 a -> 
-	ocl_b_forall(Prop_call_par4(Prim_exp(Ocl.Name_lit (obj_n())),a),v)
+      Prop_call_par2 a -> ocl_b_forall(Prop_call_par4(Prim_exp(Ocl.Name_lit (obj_n())),a),v)
     | Prop_call_par4 (a,b) ->
 	begin match a with
 	    Decl1 (c,d) -> Forall_b(get_vars a,
@@ -1070,8 +1066,7 @@ and ocl_b_forall (u,v) =
 	
 and ocl_b_exists (u,v) =
   match u with
-      Prop_call_par2 a -> 
-	ocl_b_exists(Prop_call_par4(Prim_exp(Ocl.Name_lit (obj_n())),a),v)
+      Prop_call_par2 a -> ocl_b_exists(Prop_call_par4(Prim_exp(Ocl.Name_lit (obj_n())),a),v)
     | Prop_call_par4 (a,b) ->
 	begin match a with
 	    Decl1 (c,d) -> Exists_b(get_vars a,
@@ -1116,6 +1111,7 @@ and b_op_string = function
   | Implies_b -> "Implies_b"
   | Not_b -> "Not_b"
   | Belong_b -> "Belong_b"
+  | Inclusion_b -> "Inclusion_b"
       
 and b_exp_gauche b =
   match b with

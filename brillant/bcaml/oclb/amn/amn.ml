@@ -85,6 +85,7 @@ type operateur =
 	| Implies_b
 	| Not_b
 	| Belong_b
+	| Inclusion_b
 	;;
     
 (*********** definition d'expressions droite et gauche ***********)

@@ -1,0 +1,68 @@
+Dernière modification de OCL2B : 11/06/04
+--------------------------------------------------
+
+
+
+Nature des modifications :
+--------------------------------------------------
+* prise en compte de l'opérateur OCL includesAll
+* modification du type symbolisant les diagrammes
+  de classes UML
+
+
+
+
+
+Détail des modifications :
+--------------------------------------------------
+
+[amn]
+
+abs_b_conc.ml
+-------------
+l.70 (fonction code_oper) :
+* correction de 'Addition -> "\\/"' en 'Addition -> "\/"'
+* ajout de 'Inclusion_b -> "<:"'
+
+amn.ml
+------
+l.88 (type operateur) : ajout du constructeur Inclusion_b
+
+
+
+[gui]
+
+Makefile
+--------
+prise en compte de la bibliothèque labltk
+
+OCLtoB.gif
+----------
+ajout de ce fichier (nécessaire à l'interface graphique)
+
+
+
+[loclb]
+
+ocl2b.ml
+--------
+* l.233 (fonction ocl_b) : ajout de 'Ocl.Includes_all a -> Op_bin(ocl_b a,Inclusion_b,ocl_b v)'
+* l.832 (fonction is_property_of) : correction de 'Uml_class(d,e,f,g,h,i,j)' en 'Uml_class(d,e,ee,f,g,h,i,j)'
+* l.841 (fonction get_type) : correction de 'Uml_class(f,_,_,g,_,_,_) -> f,g' en 'Uml_class(f,_,_,_,g,_,_,_) -> f,g'
+* l.1114 (fonction b_op_string) : ajout de 'Inclusion_b -> "Inclusion_b"'
+
+
+
+[ocl]
+
+pas de changement
+
+
+
+[uml]
+
+uml_ab.ml
+---------
+* l.8 (type uml_class) : ajout d'un paramètre association list (entre multiplicity et inheritance list)
+* l.76 : correction de 'class_name(Uml_class(a,_,_,_,_,_,_)) = a' en 'class_name(Uml_class(a,_,_,_,_,_,_,_)) = a'
+* l.85 : correction de 'Uml_class("",Multiplicity(Range("0")))'

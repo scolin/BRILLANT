@@ -13,7 +13,7 @@ DIRS+=amn
 DIRS+=ocl
 DIRS+=uml
 DIRS+=loclb
-#MG# DIRS+=gui 
+DIRS+=gui 
 
 
 0help:

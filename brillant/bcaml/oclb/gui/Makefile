@@ -9,16 +9,21 @@ SOURCES=
 SOURCES+=ocl2bGui.ml
 
 
-RESULT=ocl2b-gui.ml
+RESULT=ocl2b-gui
 
 ARCH=byte
 
 
-all: $(ARCH)-code-library
+all: $(ARCH)-code
 
+
+INCDIRS+= +labltk
+INCDIRS+=../loclb
+INCDIRS+=../ocl
+
+LIBDIRS+=../loclb
+LIBDIRS+=../ocl
+
+LIBS= labltk ocl2b
 
 include $(OCAMLMAKEFILE)
-
-
-INCDIRS+=../loclb
-
