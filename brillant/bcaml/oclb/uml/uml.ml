@@ -199,8 +199,8 @@ let attr_name (Attribute(a, _ , _ , _)) = a
 (** cherche une classe dans un modèle UML
 @param Model(a,b,c) un diagramme de classes
 @param d un nom de classe 
-@return la classe de nom d, si elle fait partie du diagramme de classes
-@return une 'classe vide', sinon *)
+@return la classe de nom d, si elle fait partie du diagramme de classes,
+        ou une 'classe vide', sinon *)
 let rec get_class (Model(a,b,c),d) =
   match b with
       e::f -> if class_name(e)=d then e else get_class (Model(a,f,c),d)
@@ -210,8 +210,8 @@ let rec get_class (Model(a,b,c),d) =
 @param Model(a,b,c) un diagramme de classes
 @param d un nom
 @return l'association référencée par d (d désignant le nom, un rôle
-@return ou une classe de l'association), si elle fait partie du modèle
-@return une 'association vide', sinon *)
+        ou une classe de l'association), si elle fait partie du modèle,
+        ou une 'association vide', sinon *)
 let rec get_assoc (Model(a,b,c),d) =
   match c with
       (Association(g,((Role(h1, i1, j1, Role_type k1))::(Role(h2, i2, j2, Role_type k2))::q)) as e)::f ->
@@ -230,13 +230,13 @@ let rec get_assoc (Model(a,b,c),d) =
 @param a un nom
 @param b une liste d'associations
 @return si une association référencée par le nom a appartient à la liste :
-@return la fonction renvoit un couple composé de l'identificateur de l'association
-@return et de la multiplicité associée à cet identificateur, avec les règles suivantes :
-@return - si a est un nom de rôle, on garde ce nom comme identificateur
-@return - si a est un nom de classe, on prend comme identificateur 
-@return  -- soit le nom de l'association, pour aller dans le sens rôle n°1 vers rôle n°2
-@return  -- soit le nom de l'association + tilde (fct réciproque en B), pour aller dans l'autre sens
-@return sinon, la fonction renvoit un couple ('association vide','multiplicité vide') *)
+        la fonction renvoit un couple composé de l'identificateur de l'association
+        et de la multiplicité associée à cet identificateur, avec les règles suivantes :
+        - si a est un nom de rôle, on garde ce nom comme identificateur
+        - si a est un nom de classe, on prend comme identificateur 
+          -- soit le nom de l'association, pour aller dans le sens rôle n°1 vers rôle n°2
+          -- soit le nom de l'association + tilde (fct réciproque en B), pour aller dans l'autre sens
+        - sinon, la fonction renvoit un couple ('association vide','multiplicité vide') *)
 let rec find_assoc (a,b) =
   match b with
     Association(g,((Role(h1, i1, j1, Role_type k1))::(Role(h2, i2, j2, Role_type k2))::q))::i ->
@@ -251,8 +251,8 @@ let rec find_assoc (a,b) =
 (** cherche un attribut dans une liste d'attributs
 @param a un nom d'attribut
 @param b une liste d'attributs
-@return l'attribut de nom a, s'il appartient à la liste b
-@return un 'attribut vide', sinon *)
+@return l'attribut de nom a, s'il appartient à la liste b,
+        ou un 'attribut vide', sinon *)
 let rec find_attrib1 (a,b)=
   match b with
     Attribute(c,d,e,f)::g ->
@@ -262,8 +262,8 @@ let rec find_attrib1 (a,b)=
 (** cherche un attribut dans une liste de classes
 @param a un nom d'attribut
 @param b une liste de classes
-@return l'attribut de nom a, s'il fait partie de l'une des classes de la liste b
-@return un 'attribut vide', sinon *)
+@return l'attribut de nom a, s'il fait partie de l'une des classes de la liste b,
+        ou un 'attribut vide', sinon *)
 let rec find_attrib2 (a,b)=
   match b with
     Uml_class(c,d,e,f,g,h,i,k)::j ->
@@ -295,8 +295,8 @@ let set_oper(a,Uml_class(b,c,d,e,f,g,h,i)) = Uml_class(b,c,d,e,f,g@a,h,i)
 @param a une liste de classes
 @param b une classe
 @return si la liste a possède une classe de même nom,
-@return ses propriétés sont remplacées par celles de b
-@return sinon, b est ajoutée à la liste a *)
+        ses propriétés sont remplacées par celles de b,
+        sinon, b est ajoutée à la liste a *)
 let rec replace_class (a,b) =
   match a with
       d::e -> 
@@ -309,8 +309,8 @@ let rec replace_class (a,b) =
 @param a une liste d'associations
 @param b une association
 @return si la liste a possède une association de même nom,
-@return ses propriétés sont remplacées par celles de b
-@return sinon, b est ajoutée à la liste a *)
+        ses propriétés sont remplacées par celles de b,
+        sinon, b est ajoutée à la liste a *)
 let rec replace_assoc (a,b) =
   match a with
       d::e -> 

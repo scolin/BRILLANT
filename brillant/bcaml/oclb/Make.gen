@@ -5,7 +5,7 @@ OCAMLDOC=ocamldoc
 
 ODDIR=odoc
 ODFMT=-html # -latex -o doc.tex
-OPTS= -v $(ODFMT) -d $(ODDIR) -sort $(SOURCES) $(INCDIRS:%=-I %)
+OPTS= -v -v $(ODFMT) -d $(ODDIR) -sort $(INCDIRS:%=-I %) *.ml
 
 
 ocamldoc:

@@ -47,7 +47,7 @@ let sep_liste liste sep =
 
 (** écriture d'une liste de chaînes de caractères sous un certain format
 @return [ entree ["a";"b"] = "\ta\n\tb\n" ], avec les notations :
-@return "\t" = tabulation et "\n" = saut de ligne *)
+        "\t" = tabulation et "\n" = saut de ligne *)
 let rec entree h = List.fold_right (fun u v -> "\t"^u^"\n"^v) h ""
 (*
   match h with
@@ -320,8 +320,8 @@ let codage_sets e =
 ;;
 
 (** codage des différentes clauses *)
-let string_clauses(Sets b, Uses c, Extendes c1, Includes d, Promote j, Definition  e,
-		   Variables f, Invariant g, Initialisation h, Operation i) =
+let string_clauses(Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+		   Variables f, Invariant g, Initialisation h, Operations i) =
   let v1 =
     match b with
 	[] -> ""
@@ -368,17 +368,18 @@ let string_clauses(Sets b, Uses c, Extendes c1, Includes d, Promote j, Definitio
 (** codage d'une machine *)
 let rec string_machine u =
   match u with
-      Mache(a, Sets b, Uses c, Extendes c1, Includes d, Promote j, Definition  e,
-	    Variables f, Invariant g, Initialisation h, Operation i) ->
+      Machine(a, Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+	    Variables f, Invariant g, Initialisation h, Operations i) ->
 	"\nMACHINE "^(devar a)^"\n"^
-	(string_clauses (Sets b, Uses c, Extendes c1, Includes d, Promote j, Definition  e,
-			 Variables f, Invariant g, Initialisation h, Operation i))
+	(string_clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+			 Variables f, Invariant g, Initialisation h, Operations i))
 
-    | Refinement(a, a1, Sets b, Uses c, Extendes c1, Includes d, Promote j, Definition  e,
-		 Variables f, Invariant g, Initialisation h, Operation i) ->
+    | Refinement(a, a1, Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+		 Variables f, Invariant g, Initialisation h, Operations i) ->
 	"\nREFINEMENT "^(devar a)^"\nREFINES "^(devar a1)^"\n"^
-	(string_clauses (Sets b, Uses c, Extendes c1, Includes d, Promote j, Definition  e,
-			 Variables f, Invariant g, Initialisation h, Operation i))
+	(string_clauses (Sets b, Uses c, Extends c1, Includes d, Promotes j, Definitions e,
+			 Variables f, Invariant g, Initialisation h, Operations i))
+    | _ -> failwith "string_machine()"
 
 
 
@@ -516,8 +517,8 @@ and b_oper_string (Oper (c,d,e,Pre f,g)) =
 (** écriture d'une machine B *)
 and b_const_string b =
   match b with
-      Mache(a, Sets c, Uses d, Extendes e, Includes f, Promote g, Definition  h,
-	    Variables i, Invariant j, Initialisation k, Operation l) ->
+      Machine(a, Sets c, Uses d, Extends e, Includes f, Promotes g, Definitions h,
+	    Variables i, Invariant j, Initialisation k, Operations l) ->
 	"Machine (\n\t"^
 	"Var ("^(devar a)^")\n"^
 (*
@@ -527,11 +528,11 @@ and b_const_string b =
 	"Uses ("^(list_string (separateur (List.map devar d) " "))^")\n\t"^
 	"Extends ("^(list_string (separateur (List.map devar e) " "))^")\n\t"^
 	"Includes ("^(list_string (separateur (List.map devar f) " "))^")\n\t"^
-	"Promote ("^(list_string (separateur (List.map devar g) " "))^")\n\t"^
-	"Definition ("^(list_string (separateur (List.map b_def_string h) " "))^")\n\t"^
+	"Promotes ("^(list_string (separateur (List.map devar g) " "))^")\n\t"^
+	"Definitions ("^(list_string (separateur (List.map b_def_string h) " "))^")\n\t"^
 	"Variables ("^(list_string (separateur (List.map devar i) " "))^")\n\t"^
 	"Invariant ("^(list_string (separateur (List.map b_pred_string j) " "))^")\n\t"^
 	"Initialisation (" (* ??? *) ^")\n\t"^
 	"Operations ("^(list_string (separateur (List.map b_oper_string l) " "))^")\n         )"
-    | Refinement(_,_,_,_,_,_,_,_,_,_,_,_) -> failwith "b_const_string()"
+    | _ -> failwith "b_const_string()"
 	

@@ -324,8 +324,8 @@ and typespec ocl =
 (** fonction qui créé un nouvel identificateur
 @param un identificateur (chaîne de caractères)
 @return un nouvel identificateur, composé de 2 lettres minuscules :
-@return - on double la lettre si l'identificateur de départ ne comporte qu'une seule lettre
-@return - sinon, on retourne les deux premières lettres de l'identificateur de départ  *)
+        - on double la lettre si l'identificateur de départ ne comporte qu'une seule lettre
+        - sinon, on retourne les deux premières lettres de l'identificateur de départ  *)
 
 and new_ident v = 
   let x = get_id v 
@@ -571,21 +571,21 @@ and constraint_conv ocl =
   in
     match ocl with
 	Ocl.Constraint4 (a,b) -> 
-	  B.Mache ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extendes [], B.Includes [], B.Promote[],
-		  B.Definition [], B.Variables [], B.Invariant [eval_context (a,b)],
-		  B.Initialisation(B.Parallel []), B.Operation [] )
+	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
+		  B.Definitions [], B.Variables [], B.Invariant [eval_context (a,b)],
+		  B.Initialisation(B.Parallel []), B.Operations [] )
       | Ocl.Constraint1 (a,b) -> 
-	  B.Mache ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extendes [], B.Includes [], B.Promote[],
-		  B.Definition [], B.Variables [], B.Invariant [],
-		  B.Initialisation(B.Parallel []), B.Operation [eval_pre(a,b,[])] )
+	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
+		  B.Definitions [], B.Variables [], B.Invariant [],
+		  B.Initialisation(B.Parallel []), B.Operations [eval_pre(a,b,[])] )
       | Ocl.Constraint2 (a,b) ->
-	  B.Mache ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extendes [], B.Includes [], B.Promote[],
-		  B.Definition [], B.Variables [], B.Invariant [],
-		  B.Initialisation(B.Parallel []), B.Operation [eval_post(a,b)] )
+	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
+		  B.Definitions [], B.Variables [], B.Invariant [],
+		  B.Initialisation(B.Parallel []), B.Operations [eval_post(a,b)] )
       | Ocl.Constraint3 (a,b,c) -> 
-	  B.Mache ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extendes [], B.Includes [], B.Promote[],
-		  B.Definition [], B.Variables [], B.Invariant [],
-		  B.Initialisation(B.Parallel []), B.Operation [eval_pre(a,b,[c])] )
+	  B.Machine ( B.def_ident "OCL", B.Sets [], B.Uses [], B.Extends [], B.Includes [], B.Promotes[],
+		  B.Definitions [], B.Variables [], B.Invariant [],
+		  B.Initialisation(B.Parallel []), B.Operations [eval_pre(a,b,[c])] )
       | _ -> failwith "constraint_conv()"
 
 
@@ -960,8 +960,8 @@ and get_type ((Uml.Model(name,x,y) as a),b,c) =
 	    end
 
 (** traduction des associations UML en relations (ou fonctions) B
-@return une relation, une fonction partielle ou une fonction totale
-@return selon les multiplicités des rôles de l'association *)
+@return une relation, une fonction partielle ou une fonction totale,
+        selon les multiplicités des rôles de l'association *)
 and assoc (Uml.Association(a,b)) =
   let c_a,c_b,m_a,m_b =
     match b with
@@ -1015,8 +1015,8 @@ and assoc (Uml.Association(a,b)) =
 (** traduction des attributs de classes en relations (ou fonctions) B
 @param v un attribut
 @param w ???
-@return une relation, une fonction partielle ou une fonction totale
-@return suivant la multiplicité de l'attribut *)
+@return une relation, une fonction partielle ou une fonction totale,
+        suivant la multiplicité de l'attribut *)
 and attrib (v,w) =
   let attribute_type t =
     match t with
@@ -1056,8 +1056,8 @@ and attrib (v,w) =
 (** conversion de l'expression de requête Select
 (sélection du sous-ensemble d'éléments vérifiant un prédicat)
 @return définition d'un ensemble en compréhension,
-@return dans lequel le prédicat B est la conjonction
-@return de prédicats de typage et du prédicat de filtrage *)
+        dans lequel le prédicat B est la conjonction
+        de prédicats de typage et du prédicat de filtrage *)
 and select (u,v) =
   match u with
       Ocl.Prop_call_par2 a ->
@@ -1083,8 +1083,8 @@ and select (u,v) =
 (** conversion de l'expression de requête Reject
 (sélection du sous-ensemble d'éléments ne vérifiant pas un prédicat)
 @return définition d'un ensemble en compréhension,
-@return dans lequel le prédicat B est la conjonction
-@return de prédicats de typage et de la négation du prédicat de filtrage *)
+        dans lequel le prédicat B est la conjonction
+        de prédicats de typage et de la négation du prédicat de filtrage *)
 and reject (u,v) =
   match u with
       Ocl.Prop_call_par2 a ->
@@ -1110,9 +1110,9 @@ and reject (u,v) =
 (** conversion de l'expression de requête Collect 
 (résultat de l'application d'une expression à tous les éléments de la collection source)
 @return définition d'un ensemble en compréhension décrit à l'aide d'une union généralisée :
-@return une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
-@return par: union(obj).(obj:T[source] & T[expression(obj)]:Type | \{T[expression(obj)]\}),
-@return T étant le morphisme de transformation d'une expression OCL en une expression B *)
+        une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
+        par: union(obj).(obj:T\[source\] & T\[expression(obj)\]:Type | \{T\[expression(obj)\]\}),
+        T étant le morphisme de transformation d'une expression OCL en une expression B *)
 and collect1 (u,v) =
   match u with
       Ocl.Prop_call_par2 a ->
@@ -1147,9 +1147,9 @@ and collect1 (u,v) =
 (** ??? conversion de l'expression de requête Collect (-> différence avec collect1 ?) ??? 
 (résultat de l'application d'une expression à tous les éléments de la collection source)
 @return définition d'un ensemble en compréhension décrit à l'aide d'une union généralisée :
-@return une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
-@return par: union(obj).(obj:T[source] & T[expression(obj)]:Type | \{T[expression(obj)]\}),
-@return T étant le morphisme de transformation d'une expression OCL en une expression B *)
+        une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
+        par: union(obj).(obj:T\[source\] & T\[expression(obj)\]:Type | \{T\[expression(obj)\]\}),
+        T étant le morphisme de transformation d'une expression OCL en une expression B *)
 and collect2 (u,v) =
   match u with
       Ocl.Prop_call_par2 a ->
@@ -1174,7 +1174,7 @@ and collect2 (u,v) =
 (** conversion de l'expression de requête Iterate
 (itération d'un calcul (avec accumulateur) sur tous les éléments de la collection)
 @return Classe.allInstances()->iterate(cl:Classe; sum:Integer=0 | sum+cl.attribut)
-@return est traduite en B par l'expression 0 + SIGMA(cl).(cl:classe | attribut(cl)) *)
+        sera traduite en B par l'expression 0 + SIGMA(cl).(cl:classe | attribut(cl)) *)
 and iterate (u,v) =
   let acc = function
       (Ocl.Prim_exp(Ocl.Number_lit x)) -> x
@@ -1260,9 +1260,9 @@ and iterate (u,v) =
 (** conversion de l'expression de requête ForAll
 (expression vraie si tous les éléments de la collection vérifient un prédicat)
 @return la quantification universelle s'exprime en B
-@return par une expression de la forme !(x).(P_typage(x)=>P_filtrage(x))
-@return où x est une liste d'identificateurs, P_typage et P_filtrage étant
-@return des prédicats qui contraignent les variables de x *)
+        par une expression de la forme !(x).(P_typage(x)=>P_filtrage(x)),
+        où x est une liste d'identificateurs, P_typage et P_filtrage étant
+        des prédicats qui contraignent les variables de x *)
 and forall (u,v) =
   match u with
       Ocl.Prop_call_par2 a ->
@@ -1285,9 +1285,9 @@ and forall (u,v) =
 (** conversion de l'expression de requête Exists
 (expression vraie si au moins un élément de la collection vérifie le prédicat)
 @return la quantification existentielle s'exprime en B
-@return par une expression de la forme #(x).(P_typage(x)=>P_filtrage(x))
-@return où x est une liste d'identificateurs, P_typage et P_filtrage étant
-@return des prédicats qui contraignent les variables de x *)
+        par une expression de la forme #(x).(P_typage(x)=>P_filtrage(x)),
+        où x est une liste d'identificateurs, P_typage et P_filtrage étant
+        des prédicats qui contraignent les variables de x *)
 and exists (u,v) =
   match u with
       Ocl.Prop_call_par2 a ->

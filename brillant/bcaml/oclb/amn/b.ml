@@ -16,6 +16,16 @@
 (** type générique d'un identificateur *)
 type ident = Var of string ;;
 
+type id = ident ;; (* !!! provisoire !!! *) (* blast.ml *)
+
+type ids = id list ;; (* blast.ml *)
+
+type head = id * ids ;; (* blast.ml *)
+
+type instance = ident ;; (* !!! provisoire !!! *) (* blast.ml *)
+
+
+
 (** définition des ensembles de base *)
 type uml_type =
     SEQ of uml_type  (* suites d'éléments *)
@@ -48,6 +58,30 @@ type elem_rel =
   | Intersection_rel
 ;;
 
+(*
+type bop2 =  (* !!! bbop.ml: opérateurs pour prédicats binaires !!! *)
+  | Ou 
+  | And 
+  | Implies
+  | Equiv
+  | Equal
+  | NotEqual
+      
+  | Less 
+  | LessEqual 
+  | Greater 
+  | GreaterEqual 
+      
+  | SubSet
+  | NotSubSet
+  | StrictSubSet
+  | NotStrictSubSet
+  | In
+  | NotIn
+;;
+*)
+
+
 (** caractérisation d'une relation *)
 type type_relation =
     Relation    (* relation quelconque *)
@@ -66,7 +100,7 @@ type type_relation =
 (*** Définition des opérateurs ***)
 
 (** les différents opérateurs de la notation B *)
-type operateur =
+type op =
 (* opérateurs arithmétiques *)
     Plus
   | Minus
@@ -134,51 +168,154 @@ type operateur =
   | Vide              (* ??? *)
 ;;
 
+(*
+type op1 = (* !!! blast.ml: opérateurs pour expressions unaires !!! *)
+  | Closure 
+  | ClosureOne 
+  | Cod 
+  | Perm
+  | Min
+  | Max
+  | Card
+  | Pow
+  | PowOne
+  | Fin
+  | FinOne
+  | Identity
+  | Dom
+  | Ran
+  | UnionGen
+  | InterGen
+  | Seq
+  | SeqOne
+  | ISeq
+  | ISeqOne
+  | Size
+  | First
+  | Last
+  | Front
+  | Tail
+  | Rev
+  | Conc
+  | RelFnc
+  | FncRel
+  | Tree
+  | Btree
+  | Left
+  | Right
+  | Infix
+  | Top
+  | Sons
+  | Prefix
+  | Postfix
+  | SizeT
+  | Mirror
+  | Bool
+  | Pred
+  | Succ
+  | Tilde
+  | UMinus
+;;
+*)
 
-    
+(*
+type op2 = (* !!! blast.ml: opérateurs pour expressions binaires !!! *)
+    Minus 
+  | Puissance
+  | Mul
+  | Div
+  | Mod
+  | Plus 
+
+  | NatSetRange
+  
+  | CartesianProd
+  | PartialFunc
+  | TotalFunc
+  | PartialInj
+  | TotalInj
+  | PartialSurj
+  | TotalSurj
+  | PartialBij
+  | TotalBij
+      
+  | OverRideFwd
+  | OverRideBck	
+      
+  | AppendSeq
+  | PrependSeq
+  | PrefixSeq
+  | SuffixSeq
+  | ConcatSeq
+      
+  | DomRestrict
+  | RanRestrict
+  | DomSubstract
+  | RanSubstract
+
+  | InterSets
+  | UnionSets
+  | SetMinus
+
+  | RelProd
+  | ParallelComp
+  | Image
+
+  | Prj1
+  | Prj2
+
+  | Rank
+  | Father
+  | SubTree
+  | Arity
+;;
+*)
+
+
+
 (*** Définition d'expressions droite et gauche ***)
 
 (** ??? expression située à gauche d'un opérateur ??? *)
-type expression_gauche =
+type expr_left =
     Ima of ident * ident
   | Val of ident
 ;;
 
 (** ??? expression située à droite d'un opérateur ??? *)
-type expression_droite = 
+type expr_right = 
 (* expressions logiques *)
-  | Forall of ident list * expression_droite * expression_droite        (* quantificateur universel *)
-  | Exists of ident list * expression_droite * expression_droite        (* quantificateur existentiel *)
-  | If_exp of expression_droite * expression_droite * expression_droite (* if then else *)
-  | Rel of expression_droite * type_relation * expression_droite        (* ??? prédicat relationnel ??? *)
+  | Forall of ident list * expr_right * expr_right (* quantificateur universel *)
+  | Exists of ident list * expr_right * expr_right (* quantificateur existentiel *)
+  | If_exp of expr_right * expr_right * expr_right (* if then else *)
+  | Rel of expr_right * type_relation * expr_right (* ??? prédicat relationnel ??? *)
 
 (* expressions ensemblistes *)
   | Empty_set (* l'ensemble vide *)
-  | Tuple of expression_droite * expression_droite                (* maplet: couple d'éléments *)
-  | Ens of expression_droite                                      (* ensemble d'éléments *)
-  | Def_set of ident list * expression_droite                     (* ensemble défini en compréhension *)
-  | Union_q of ident list * expression_droite * expression_droite (* union quantifiée *)
-  | Inter_q of ident list * expression_droite * expression_droite (* intersection quantifiée *)
+  | Tuple of expr_right * expr_right                (* maplet: couple d'éléments *)
+  | Ens of expr_right                               (* ensemble d'éléments *)
+  | Def_set of ident list * expr_right              (* ensemble défini en compréhension *)
+  | Union_q of ident list * expr_right * expr_right (* union quantifiée *)
+  | Inter_q of ident list * expr_right * expr_right (* intersection quantifiée *)
 
 (* expressions sur les relations (fonctions) *)
-  | Dom of expression_droite                                     (* domaine d'une relation *)
-  | Ran of expression_droite                                     (* range: co-domaine *)
-  | Inv of expression_droite                                     (* relation réciproque *)
-  | Ima2 of expression_droite * expression_droite                (* image directe (d'une fonction) *)
-  | Ima3 of expression_droite * expression_droite                (* image relationnelle *)
-  | Exp_rel of expression_droite * operateur * expression_droite (* ??? expression entre 2 relations ??? *)
+  | Dom of expr_right                       (* domaine d'une relation *)
+  | Ran of expr_right                       (* range: co-domaine *)
+  | Inv of expr_right                       (* relation réciproque *)
+  | Ima2 of expr_right * expr_right         (* image directe (d'une fonction) *)
+  | Ima3 of expr_right * expr_right         (* image relationnelle *)
+  | Exp_rel of expr_right * op * expr_right (* ??? expression entre 2 relations ??? *)
 
 (* expressions d'objets mathématiques *)
-  | Sum_g of ident list * expression_droite * expression_droite  (* produit quantifié *)
-  | Prod_g of ident list * expression_droite * expression_droite (* produit quantifié d'entiers *)
+  | Sum_g of ident list * expr_right * expr_right  (* produit quantifié *)
+  | Prod_g of ident list * expr_right * expr_right (* produit quantifié d'entiers *)
 
 (* expressions liées par un opérateur *)
-  | Op_un of operateur * expression_droite                      (* opérateur unaire *)
-  | Op_bin of expression_droite * operateur * expression_droite (* opérateur binaire *)
+  | Op_un of op * expr_right               (* opérateur unaire *)
+  | Op_bin of expr_right * op * expr_right (* opérateur binaire *)
 
   | Type_base of uml_type (* type de base *)
-  | Val_av of expression_droite (* valeur précédente d'une donnée *)
-  | Par_list of expression_droite list (* ??? liste de paramètres ??? *)
+  | Val_av of expr_right        (* valeur précédente d'une donnée *)
+  | Par_list of expr_right list (* ??? liste de paramètres ??? *)
 ;; 
 
 
@@ -186,26 +323,26 @@ type expression_droite =
 (*** Définition des prédicats ***)
 
 (** syntaxe d'un prédicat *)
-type predicat =
-    Predicat of expression_droite           (* prédicat simple *)
-  | Predicat1 of                            (* prédicat avec opérateur *)
-      expression_droite
+type predicate =
+    Predicat of expr_right                    (* prédicat simple *)
+  | Predicat1 of                              (* prédicat avec opérateur *)
+      expr_right
       * elem_rel
-      * expression_droite
-  | Predicat2 of                            (* prédicat avec opérateur et relation (fonction) *)
-      expression_droite
+      * expr_right
+  | Predicat2 of                              (* prédicat avec opérateur et relation (fonction) *)
+      expr_right
       * elem_rel
-      * expression_droite
+      * expr_right
       * type_relation
-      * expression_droite
-  | Predicat3 of                            (* ??? *)
-      expression_droite
-      * expression_droite
-  | Predicat4 of string                     (* ??? *)
-  | Qlq of ident list * predicat * predicat (* quantificateur universel *)
-  | EXT of ident list * predicat * predicat (* quantificateur existentiel *)
-  | AND of predicat * predicat              (* conjonction *)
-  | OR of predicat * predicat               (* disjonction *)
+      * expr_right
+  | Predicat3 of                              (* ??? *)
+      expr_right
+      * expr_right
+  | Predicat4 of string                       (* ??? *)
+  | Qlq of ident list * predicate * predicate (* quantificateur universel *)
+  | EXT of ident list * predicate * predicate (* quantificateur existentiel *)
+  | AND of predicate * predicate              (* conjonction *)
+  | OR of predicate * predicate               (* disjonction *)
 ;;
 
 
@@ -215,40 +352,40 @@ type predicat =
 (*** Définition des composants d'une machine B ***)
 
 (** un INVARIANT est composé d'une liste de prédicats *)              
-type invariant = Invariant of predicat list ;;
+type invariant = Invariant of predicate list ;;
 
 (** caractérisation des substitutions en B *)
 type substitution = 
-    Sub of expression_gauche * expression_droite       (* substitution simple *)
-  | Subst of expression_droite * expression_droite     (* ??? différence avec Sub ??? *)
-  | Dev_tq of ident list * expression_droite           (* devient tel que *)
-  | If of predicat * substitution  * substitution      (* si prédicat vrai, alors subst1, sinon subst2 *)
-  | SELECT of                                          (* substitution gardée *)
-      (predicat * substitution)
-      * (predicat list * substitution) list
-  | SKIP                                               (* substitution sans effet *)
-  | Appel1 of ident * ident list                       (* ??? *)
-  | Parallel  of substitution list                     (* substitutions effectuées simultanément *)
-  | Any of ident list * predicat list * substitution   (* substitution de choix non borné *)
+    Sub of expr_left * expr_right                     (* substitution simple *)
+  | Subst of expr_right * expr_right                  (* ??? différence avec Sub ??? *)
+  | Dev_tq of ident list * expr_right                 (* devient tel que *)
+  | If of predicate * substitution  * substitution    (* si prédicat vrai, alors subst1, sinon subst2 *)
+  | SELECT of                                         (* substitution gardée *)
+      (predicate * substitution)
+      * (predicate list * substitution) list
+  | SKIP                                              (* substitution sans effet *)
+  | Appel1 of ident * ident list                      (* ??? *)
+  | Parallel  of substitution list                    (* substitutions effectuées simultanément *)
+  | Any of ident list * predicate list * substitution (* substitution de choix non borné *)
 ;;
 
 (** définition d'un ensemble *)
 type set =
     Set1 of ident
-  | Set2 of expression_droite
+  | Set2 of expr_right
 ;;
 
 (** définition d'un alias *)
 type def =
-    Definition1 of expression_gauche * expression_droite
-  | Definition2 of predicat
+    Definition1 of expr_left * expr_right
+  | Definition2 of predicate
 ;;
 
 (** la clause DEFINITIONS regroupe toutes les abréviations *)
-type definition = Definition of def list ;;
+type definitions = Definitions of def list ;;
 
 (** une pré-condition d'une substitution porte sur une liste de prédicats *)
-type precond = Pre of predicat list ;;
+type precond = Pre of predicate list ;;
 
 (** substitution d'initialisation *)
 type initialisation = Initialisation of substitution ;;
@@ -270,7 +407,7 @@ type operation = Oper of
   * substitution ;;
 
 (** la clause OPERATIONS regroupe toutes les opérations relatives à la machine *)
-type operations = Operation of operation list ;;
+type operations = Operations of operation list ;;
 
 
 
@@ -290,24 +427,52 @@ type includes = Includes of ident list ;;
 
 (** la clause EXTENDS énonce l'inclusion et la promotion
 de toutes les opérations de la machine incluse *)
-type extendes = Extendes of ident list ;;
+type extends = Extends of ident list ;;
 
 (** avec la clause PROMOTES, la machine incluante s'approprie les opérations
 de la machine incluse (pas de distinction avec ses propres opérations) *)
-type promote = Promote of ident list ;;
+type promotes = Promotes of ident list ;;
 
+
+(*
+(** définition générale d'une clause (blast.ml) *)
+type clause = 
+  | Definitions of def list
+  | Constraints of predicate
+(*| Invariant of predicate*) (* ??? prédicat ou liste de prédicats ??? *)
+(*| Variant of expr*)        (* ??? que désigne expr dans blast.ml ??? *)
+  | Sets  of set list
+  | Initialisation of substitution
+  | ConstantsConcrete of ids
+  | ConstantsAbstract of ids
+  | ConstantsHidden of ids
+  | Properties of predicate
+(*| Values of (id * expr) list*)
+  | VariablesConcrete of ids
+  | VariablesAbstract of ids
+  | VariablesHidden of ids
+  | Promotes of ids
+  | Assertions of predicate list
+  | Operations of operation list
+(*| Events of event list*)
+  | Sees of ids
+  | Uses of ids
+  | Extends of instance list
+  | Includes of instance list
+  | Imports of instance list
+*)
 
 
 (** définition d'une machine B *)
-type machine =
-    Mache of           (* soit une machine abstraite *)
+type amn =
+    Machine of         (* soit une machine abstraite *)
       ident
       * sets
       * uses
-      * extendes
+      * extends
       * includes
-      * promote
-      * definition
+      * promotes
+      * definitions
       * variables
       * invariant
       * initialisation
@@ -317,14 +482,21 @@ type machine =
       * ident
       * sets
       * uses
-      * extendes
+      * extends
       * includes
-      * promote
-      * definition
+      * promotes
+      * definitions
       * variables
       * invariant
       * initialisation
       * operations
+(*
+  | Implementation of  (* dernière étape du raffinement *) (* blast.ml *)
+      head
+      * id
+      * clause list
+*)
+  | EmptyTree (* blast.ml *)
 ;;
 
 
@@ -353,32 +525,36 @@ let unionV (Variables a) (Variables b) =  (a@b) ;;
 @return l'identificateur de la machine *)
 let acces_nom u =
   match u with
-      Mache(x,_,_,_,_,_,_,_,_,_,_)-> x
+      Machine(x,_,_,_,_,_,_,_,_,_,_)-> x
     | Refinement (x,_,_,_,_,_,_,_,_,_,_,_)-> x
+    | _ -> failwith "acces_nom()"
 ;;
 
 (** invariant d'une machine
 @return la liste des prédicats composant l'invariant de la machine *)
 let acces_inv u =
   match u with
-      Mache(_,_,_,_,_,_,_,_,Invariant x,_,_)-> x
+      Machine(_,_,_,_,_,_,_,_,Invariant x,_,_)-> x
     | Refinement(_,_,_,_,_,_,_,_,_,Invariant x,_,_)-> x
+    | _ -> failwith "acces_inv()"
 ;;
 
 (** opérations d'une machine
 @return la liste des opérations de la  machine *)
 let acces_opers u =
   match u with
-      Mache(_,_,_,_,_,_,_,_,_,_,Operation x) -> x
-    | Refinement(_,_,_,_,_,_,_,_,_,_,_,Operation x) -> x
+      Machine(_,_,_,_,_,_,_,_,_,_,Operations x) -> x
+    | Refinement(_,_,_,_,_,_,_,_,_,_,_,Operations x) -> x
+    | _ -> failwith "acces_opers"
 ;;
 
 (** opérations d'une machine
 @return la clause OPERATIONS de la machine B *)
 let acceso u =
   match u with
-      Mache(_,_,_,_,_,_,_,_,_,_,x)-> x
+      Machine(_,_,_,_,_,_,_,_,_,_,x)-> x
     | Refinement (_,_,_,_,_,_,_,_,_,_,_,x)-> x
+    | _ -> failwith "acceso()"
 ;;
 
 (** nom d'une opération
@@ -398,7 +574,7 @@ let rec def_ident u = Var u
 (** création de la clause USES
 @param u une liste de noms (chaînes de caractères)
 @return une clause USES composée d'une liste d'identificateurs
-@return correspondant aux noms de u en majuscules *)
+        correspondant aux noms de u en majuscules *)
 and def_uses u =
   let u_cp = (List.map String.capitalize u)
   in Uses (List.map def_ident u_cp)
@@ -406,7 +582,7 @@ and def_uses u =
 (** création de la clause INCLUDES
 @param u une liste de noms (chaînes de caractères)
 @return une clause INCLUDES composée d'une liste d'identificateurs
-@return correspondant aux noms de u en majuscules *)
+        correspondant aux noms de u en majuscules *)
 and def_includes u =
   let u_cp = (List.map String.capitalize u)
   in Includes (List.map def_ident u_cp)
@@ -414,22 +590,22 @@ and def_includes u =
 (** création de la clause EXTENDS
 @param u une liste de noms (chaînes de caractères)
 @return une clause EXTENDS composée d'une liste d'identificateurs
-@return correspondant aux noms de u *)
-and def_extendes u = Extendes (List.map def_ident u)
+        correspondant aux noms de u *)
+and def_extends u = Extends (List.map def_ident u)
 
 (** création de la clause PROMOTES
 @param u une liste de noms (chaînes de caractères)
 @return une clause PROMOTES composée d'une liste d'identificateurs
-@return correspondant aux noms de u *)
-and def_promote u = Promote (List.map def_ident u)
+        correspondant aux noms de u *)
+and def_promotes u = Promotes (List.map def_ident u)
 
 (** ??? création d'une clause DEFINITIONS vide (-> utilité ?) ??? *)
-and def_definition u = Definition []
+and def_definitions u = Definitions []
 
 (** création de la clause VARIABLES
 @param u une liste de noms (chaînes de caractères)
 @return une clause VARIABLES composée d'une liste d'identificateurs
-@return correspondant aux noms de u en minuscules *)
+        correspondant aux noms de u en minuscules *)
 and def_variables u =
   let u_lc = (List.map String.lowercase u)
   in Variables (List.map def_ident u_lc)
@@ -442,8 +618,8 @@ and def_invariant u = Invariant u
 (** création de la substitution d'initialisation
 @param u une liste de noms (chaînes de caractères)
 @return dans la clause INITIALISATION renvoyée, on affecte en parallèle
-@return à chaque variable la valeur ensemble vide, une variable étant
-@return déterminée par l'identificateur d'un nom de la liste u *)
+        à chaque variable la valeur ensemble vide, une variable étant
+        déterminée par l'identificateur d'un nom de la liste u *)
 and def_initialisation_empty x =
   let rec empty_sub u =
     match u with
@@ -454,25 +630,25 @@ and def_initialisation_empty x =
 (** création des OPERATIONS
 @param u une liste de noms (chaînes de caractères)
 @return dans la clause OPERATIONS renvoyée, chaque opération est
-@return désignée par l'identificateur d'un nom de la liste u
-@return et est définie par une substitution sans effet (SKIP),
-@return sans pré-condition, sans paramètre ni valeur de retour *)
+        désignée par l'identificateur d'un nom de la liste u
+        et est définie par une substitution sans effet (SKIP),
+        sans pré-condition, sans paramètre ni valeur de retour *)
 and def_operations u = 
   let def_op v = Oper([],Var v ,[],Pre [],SKIP)
-  in Operation(List.map def_op u)
+  in Operations(List.map def_op u)
 ;;
 
 (* création d'une machine B vide *)
-let new_machine = Mache(def_ident "Vide",
+let new_machine = Machine(def_ident "Vide",
 			Sets [],
 			Uses [],
-			Extendes [],
+			Extends [],
 			Includes [],
-			Promote [],
-			Definition [],
+			Promotes [],
+			Definitions [],
 			Variables [],
 			Invariant [],
 			Initialisation(Parallel []),
-			Operation [])
+			Operations [])
 ;;
 
