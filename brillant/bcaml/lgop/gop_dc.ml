@@ -6,7 +6,7 @@
 open Po_adt
 
 
-let xml po=
+let xml isProofTarget po=
   let all=
     match po.hypos with
       | None -> po.goal 
@@ -15,12 +15,16 @@ let xml po=
 	  (Blast_mk.mk_PredParen preds) 
 	  po.goal
   in
-  let freeVars=Variables.free_vars_pred all in
-  let freeVarsList=Id_handling.Idset.elements freeVars in
-  let freeVarsTag=Bxml.ids freeVarsList in
   let formulaTag=Bxml.pred_top all in
-    Bxml.balise "ProofObligation" [] [freeVarsTag; formulaTag]
-
+    if isProofTarget 
+    then
+      let freeVars=Variables.free_vars_pred all in
+      let freeVarsList=Id_handling.Idset.elements freeVars in
+      let freeVarsTag=Bxml.ids freeVarsList in
+	Bxml.balise "ProofObligation" [] [freeVarsTag; formulaTag]
+    else
+      Bxml.balise "ProofObligation" [] [formulaTag]
+      
 
 let po_doc r =
   let d = Xml.XMLDecl("1.0",Some(true),Some("ISO-8859-1")) in
@@ -54,7 +58,7 @@ let get_number filename=
       1
 
 
-let a_po destdir po = 
+let a_po destdir isProofTarget po = 
   let mchdir = destdir ^ "/" ^ (Bfile.root_name po.filename) in 
     Bfile.mkpath mchdir ;
     let ponumber=Printf.sprintf "%05i" (get_number po.filename) in
@@ -64,7 +68,7 @@ let a_po destdir po =
     let linelen = 80
     in
       try
-	let xmled_po=xml po in
+	let xmled_po=xml isProofTarget po in
 	let full_podoc=Ppxml.ppDoc (po_doc xmled_po) in
 	  Pp.ppToFile cout linelen full_podoc;
 	  close_out cout;

@@ -36,7 +36,7 @@ let po_generate description po_gen project mchid output_directory=
 	if !atelierB_generation then List.flatten (List.map Gop_lib.explode calculatedpos)
 	else calculatedpos in
 
-        List.iter (Gop_lib.display_or_save output_directory) explodedpos
+        List.iter (Gop_lib.display_or_save output_directory (not !bbook_generation)) explodedpos
     end
   with
     | Po_adt.No_po -> Gop_lib.no_po description

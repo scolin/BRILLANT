@@ -9,7 +9,7 @@ open Project
 
 
 let debug_po po=
-  let xmled_po=Gop_dc.xml po in
+  let xmled_po=Gop_dc.xml false po in
   let full_podoc=Ppxml.ppDoc (Gop_dc.po_doc xmled_po) in
     Pp.ppToString 80 full_podoc
 
@@ -353,11 +353,11 @@ let is_obvious po =
 	
 
 
-let display_or_save outdir po =
+let display_or_save outdir isProofTarget po =
   Error.debug ("PO calculated : " ^ po.trace);
   Error.debug ("Saving in : " ^ outdir);
   try
-    Gop_dc.a_po outdir po;
+    Gop_dc.a_po outdir isProofTarget po;
     Error.debug ("PO saved in : " ^ outdir)
   with
       err -> (Error.warning "display_or_save:couldn't save PO"; raise err)
