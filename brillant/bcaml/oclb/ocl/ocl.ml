@@ -1,13 +1,13 @@
 (* $Id$ *)
 
-(* OCL Abstract Syntax Library *)
+(* OCL Abstract Type *)
 
-type unary_operator = Minus_op | Not ;;
-type multiply_operator = Multiply | Divide ;;
-type add_operator = Plus | Minus ;;
-type relational_operator = Equal | Sup | Low | Supequal | Lowequal | Different ;;
+type unary_op = Minus_op | Not ;;
+type multiply_op = Multiply | Divide ;;
+type add_op = Plus | Minus ;;
+type relational_op = Equal | Sup | Low | Supequal | Lowequal | Different ;;
 type collection_kind = Set | Bag | Sequence | Collection ;;
-type logical_operator = And | Or | Xor | Implies ;;
+type logical_op = And | Or | Xor | Implies ;;
 type stereotype = Pre | Post | Inv ;;
 type constant = True | False
 
@@ -27,101 +27,101 @@ type type_spec =
     Simp_type of path_name_list
   | Coll_type of coll_kind * path_name_list  ;;
 
-type expression =
-    Log_exp1 of expression
-  | Log_exp2 of logical_operator * expression * expression
-  | Rel_exp1 of expression
-  | Rel_exp2 of relational_operator * expression * expression
-  | Add_exp1 of expression
-  | Add_exp2 of add_operator * expression * expression
-  | Mult_exp1 of expression 
-  | Mult_exp2 of multiply_operator * expression * expression
-  | Unary_exp1 of unary_operator * expression
-  | Unary_exp2 of expression
-  | Postf_exp3 of expression * expression
-  | Postf_exp4 of expression * expression
-  | Postf_exp5 of expression
-  | Postf_exp6 of expression * expression
+type expr =
+    Log_exp1 of expr
+  | Log_exp2 of logical_op * expr * expr
+  | Rel_exp1 of expr
+  | Rel_exp2 of relational_op * expr * expr
+  | Add_exp1 of expr
+  | Add_exp2 of add_op * expr * expr
+  | Mult_exp1 of expr 
+  | Mult_exp2 of multiply_op * expr * expr
+  | Unary_exp1 of unary_op * expr
+  | Unary_exp2 of expr
+  | Postf_exp3 of expr * expr
+  | Postf_exp4 of expr * expr
+  | Postf_exp5 of expr
+  | Postf_exp6 of expr * expr
   | Prim_exp of path_name_list
-  | If_exp of expression * expression * expression
+  | If_exp of expr * expr * expr
   | Lit_coll1 of coll_kind
-  | Lit_coll2 of coll_kind * expression
-  | Coll_item_list1 of expression
-  | Coll_item_list2 of expression * expression
-  | Coll_item1 of expression
-  | Coll_item2 of expression * expression
+  | Lit_coll2 of coll_kind * expr
+  | Coll_item_list1 of expr
+  | Coll_item_list2 of expr * expr
+  | Coll_item1 of expr
+  | Coll_item2 of expr * expr
   | Prop_call1 of path_name_list
   | Prop_call2 of path_name_list
-  | Prop_call3 of path_name_list * expression
-  | Prop_call4 of path_name_list * expression
-  | Prop_call5 of path_name_list * expression
-  | Prop_call6 of path_name_list * expression
-  | Prop_call7 of path_name_list * expression * expression
-  | Prop_call8 of path_name_list * expression * expression
-  | Select of expression
-  | Collect of expression
-  | Reject of expression
-  | Iterate of expression
-  | Exists of expression
-  | Forall of expression
+  | Prop_call3 of path_name_list * expr
+  | Prop_call4 of path_name_list * expr
+  | Prop_call5 of path_name_list * expr
+  | Prop_call6 of path_name_list * expr
+  | Prop_call7 of path_name_list * expr * expr
+  | Prop_call8 of path_name_list * expr * expr
+  | Select of expr
+  | Collect of expr
+  | Reject of expr
+  | Iterate of expr
+  | Exists of expr
+  | Forall of expr
 
   | Size
-  | Intersection of expression
-  | Union of expression
-  | Difference of expression
-  | Symmdiff of expression
+  | Intersection of expr
+  | Union of expr
+  | Difference of expr
+  | Symmdiff of expr
   | Is_empty
   | Is_notempty
-  | Including of expression
-  | Excluding of expression
-  | Includes of expression
-  | Includes_all of expression
+  | Including of expr
+  | Excluding of expr
+  | Includes of expr
+  | Includes_all of expr
   | Count
   | First
   | Last
-  | At of expression
-  | Append of expression
-  | Prepend of expression
+  | At of expr
+  | Append of expr
+  | Prepend of expr
   | Ocltype
-  | Ocliskindof of expression
-  | Oclistypeof of expression
-  | Oclastype of expression
+  | Ocliskindof of expr
+  | Oclistypeof of expr
+  | Oclastype of expr
   | Allinstances of path_name_list
 
   | Prop_call_par1
-  | Prop_call_par2 of expression
-  | Prop_call_par3 of expression * type_spec
-  | Prop_call_par4 of expression * expression
-  | Qualif of expression
-  | Act_p_list of expression
-  | Act_p_list1 of expression * expression
+  | Prop_call_par2 of expr
+  | Prop_call_par3 of expr * type_spec
+  | Prop_call_par4 of expr * expr
+  | Qualif of expr
+  | Act_p_list of expr
+  | Act_p_list1 of expr * expr
   | Decl1 of path_name_list * type_spec
-  | Decl3 of path_name_list * path_name_list * type_spec * expression
-  | Decl4 of path_name_list * type_spec * path_name_list * type_spec * expression
-  | Context1 of expression
+  | Decl3 of path_name_list * path_name_list * type_spec * expr
+  | Decl4 of path_name_list * type_spec * path_name_list * type_spec * expr
+  | Context1 of expr
   | Context2 of type_spec
-  | Pre1 of path_name_list * expression
-  | Pre2 of expression
-  | Pre3 of expression * expression
-  | Post1 of path_name_list * expression
-  | Post2 of expression
-  | Post3 of expression * expression
-  | Inv1 of path_name_list * expression
-  | Inv2 of expression
-  | Inv3 of expression * expression
-  | Constraint1 of expression * expression
-  | Constraint2 of expression * expression
-  | Constraint3 of expression * expression * expression
-  | Constraint4 of expression * expression
+  | Pre1 of path_name_list * expr
+  | Pre2 of expr
+  | Pre3 of expr * expr
+  | Post1 of path_name_list * expr
+  | Post2 of expr
+  | Post3 of expr * expr
+  | Inv1 of path_name_list * expr
+  | Inv2 of expr
+  | Inv3 of expr * expr
+  | Constraint1 of expr * expr
+  | Constraint2 of expr * expr
+  | Constraint3 of expr * expr * expr
+  | Constraint4 of expr * expr
 ;;
 
 type formal_param_list =
     Formal_par1 of string * type_spec
   | Formal_par2 of string * type_spec * formal_param_list ;;
 
-type let_expression =
-    Let_exp1 of string * expression
-  | Let_exp2 of string * formal_param_list * expression
-  | Let_exp3 of string * type_spec * expression
-  | Let_exp4 of string * formal_param_list * type_spec * expression 
-  | Let_exp_list of let_expression * let_expression ;;
+type let_expr =
+    Let_exp1 of string * expr
+  | Let_exp2 of string * formal_param_list * expr
+  | Let_exp3 of string * type_spec * expr
+  | Let_exp4 of string * formal_param_list * type_spec * expr 
+  | Let_exp_list of let_expr * let_expr ;;

@@ -79,7 +79,7 @@ open Ocl
 %nonassoc UMINUS
 
 %start main
-%type <Ocl.expression> main
+%type <Ocl.expr> main
 %%
 
 /*************** entry point ****************/
