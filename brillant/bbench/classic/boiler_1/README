@@ -1,0 +1,20 @@
+$Id$
+
+boiler_1
+========
+
+* Spécification du boiler, version 1 i.e version B'
+	- différence ensembliste (A \ B) 
+	- produit cartésien (A >< B)
+	- produit direct (A>-<B)
+
+* Version utilisée actuellement pour l'évaluation de B/PhoX 
+	(actuellement 85% de preuve automatique)
+
+2004/05/10
+
+Proof Obligations Number : 2295
+Succed Proof Obligations : 1971
+Failed Proof Obligations : 0
+Looped Proof Obligations : 324
+Proof Rate : 85%
