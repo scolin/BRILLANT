@@ -76,7 +76,7 @@ bibtex2html:
 	-bibtex2html -t "B-Method / Distributed systems&problems" Bmethod-distributed.bib
 #ZB2003
 	-$(BIB2BIB) -d -ob Bmethod-ZB2003.bib -oc ZB2003 -c 'crossref : "ZB2003"' Bmethod.bib
-	-bibtex2html -t "B-Method @ ZB'2003 (Turku, Finland)" Bmethod-ZB2002.bib
+	-bibtex2html -t "B-Method @ ZB'2003 (Turku, Finland)" Bmethod-ZB2003.bib
 
 	-$(BIB2BIB) -d -ob Bmethod-ZB2002.bib -oc ZB2002 -c 'key : "ZB2002"' Bmethod.bib
 	-bibtex2html -t "B-Method @ ZB'2002 (Grenoble, France)" Bmethod-ZB2002.bib
@@ -100,6 +100,10 @@ bibtex2html:
 	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2003"
 	-$(BIB2BIB) -d -ob Bmethod-AFADL2003.bib -oc AFADL2003 -c 'crossref : "AFADL2003"' Bmethod.bib
 	-bibtex2html -t "B-Method @ AFADL'2003 (Rennes)" Bmethod-AFADL2003.bib
+
+	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2004"
+	-$(BIB2BIB) -d -ob Bmethod-AFADL2004.bib -oc AFADL2004 -c 'crossref : "AFADL2004"' Bmethod.bib
+	-bibtex2html -t "B-Method @ AFADL'2004 (Besançon)" Bmethod-AFADL2004.bib
 
 	@echo "@@@@@@@@@@@@@@@@@@@@@@@ Bmethod'1997"
 	-$(BIB2BIB) -d -ob Bmethod-1997.bib -oc B1997.oc -c 'year : "1997"' Bmethod.bib
