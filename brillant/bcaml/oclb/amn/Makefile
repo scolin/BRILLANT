@@ -16,3 +16,6 @@ all: $(ARCH)-code-library
 
 
 include $(OCAMLMAKEFILE)
+
+# ocaml-tools debian package
+#include /usr/share/ocaml-tools/OCamlMakefile

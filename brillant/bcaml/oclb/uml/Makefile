@@ -19,5 +19,6 @@ all: $(ARCH)-code-library
 
 include $(OCAMLMAKEFILE)
 
+#include /usr/share/ocaml-tools/OCamlMakefile
 
 

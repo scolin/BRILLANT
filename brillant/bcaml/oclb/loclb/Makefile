@@ -1,4 +1,9 @@
+#!/usr/bin/make
 
+# $Id$
+
+TOPDIR=..
+OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
 
 SOURCES=
 SOURCES+=ocl2b.ml
@@ -28,5 +33,8 @@ LIBDIRS+= $(INCDIRS)
 
 
 
+include $(OCAMLMAKEFILE)
 
-include /usr/share/ocaml-tools/OCamlMakefile
+
+# ocaml-tools debian package
+#include /usr/share/ocaml-tools/OCamlMakefile

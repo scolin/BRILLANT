@@ -39,9 +39,9 @@ ifndef TOPSUFFIX
   TOPSUFFIX := .top
 endif
 
-INCDIRS += /usr/include/ocaml/3.06
+#INCDIRS += /usr/include/ocaml/3.06
 
-INCDIRS += /usr/include/ocaml/3.06
+INCDIRS += /usr/include/ocaml/3.07
 
 export TOPSUFFIX
 
