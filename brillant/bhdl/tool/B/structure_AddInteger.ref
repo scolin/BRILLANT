@@ -1,0 +1,41 @@
+REFINEMENT
+	structure_AddInteger
+
+REFINES
+	AddInteger
+
+SEES
+	   vhdltype
+
+INCLUDES
+	Add4B.Add_4Bits, Integer2Bit_A.Integer2Bit, Integer2Bit_B.Integer2Bit, Bit2Integer1.Bit2Integer
+
+VARIABLES
+	L10, L6, L9, L8, L7, L5, L14, L4, L15, L3, L1, L2, L0, AA, BB, SUM
+
+DEFINITIONS
+	inv_structure_AddInteger == 
+	   ( 
+	   inv_Add_4Bits( L10, L6, L9, L8, L7, L5, L14, L4, L15, L3, L1, L2, L0  ) 
+	   & inv_Integer2Bit( L15, L14, L1, L0, AA  ) 
+	   & inv_Integer2Bit( L4, L5, L3, L2, BB  ) 
+	   & inv_Bit2Integer( L10, SUM, L6, L7, L8, L9  ) 
+	    )
+
+	;"bhdl_type.def"
+; 	"Add_4Bits.def"
+; 	"Integer2Bit.def"
+; 	"Bit2Integer.def"
+INVARIANT
+	 inv_structure_AddInteger
+
+INITIALISATION
+	 L10, L6, L9, L8, L7, L5, L14, L4, L15, L3, L1, L2, L0, AA, BB, SUM : ( inv_structure_AddInteger )
+
+OPERATIONS
+	type_AddInteger = 
+	BEGIN
+L10, L6, L9, L8, L7, L5, L14, L4, L15, L3, L1, L2, L0, AA, BB, SUM : ( inv_structure_AddInteger )
+	END
+
+END

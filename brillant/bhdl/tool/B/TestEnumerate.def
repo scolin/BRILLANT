@@ -1,0 +1,5 @@
+/* This file contains all definitions related to TestEnumerate.mch file. */
+DEFINITIONS
+	inv_TestEnumerate == ( 
+		 AColor : Color  ) 
+

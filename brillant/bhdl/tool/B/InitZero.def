@@ -1,0 +1,6 @@
+/* This file contains all definitions related to InitZero.mch file. */
+DEFINITIONS
+	inv_InitZero ( a ) 
+ == (a=0)
+
+

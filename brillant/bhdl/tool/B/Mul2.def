@@ -1,0 +1,6 @@
+/* This file contains all definitions related to Mul2.mch file. */
+DEFINITIONS
+	inv_Mul2 ( m, i, r ) 
+ == (m:BIT1 & i:BIT4 & r:BIT5 & r=2*i+m)
+
+

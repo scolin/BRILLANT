@@ -1,0 +1,8 @@
+DEFINITIONS
+
+	BIT1 == 0..1 ;
+	BIT2 == 0..3 ;
+	BIT3 == 0..7 ;
+	BIT4 == 0..15 ;
+	BIT5 == 0..31 ;
+	SIGNAL == (0..maxtime) --> BOOL

@@ -1,0 +1,9 @@
+/* This file contains all definitions related to Add_4Bits.mch file. */
+DEFINITIONS
+	inv_Add_4Bits ( z, v, y, x, w, r, d, q, c, p, b, o, a ) 
+ == (a:BIT1 & b:BIT1 & c:BIT1 & d:BIT1 &
+    o:BIT1 & p:BIT1 & q:BIT1 & r:BIT1 &
+    v:BIT1 & w:BIT1 & x:BIT1 & y:BIT1 & z:BIT1 &
+    (a+o+2*(b+p+2*(c+q+2*(d+r)))=v+2*(w+2*(x+2*(y+2*z)))))
+
+

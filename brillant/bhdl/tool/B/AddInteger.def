@@ -1,0 +1,6 @@
+/* This file contains all definitions related to AddInteger.mch file. */
+DEFINITIONS
+	inv_AddInteger ( s, b, a ) 
+ == (a:BIT4 & b:BIT4 & s:BIT5 & s=a+b)
+
+

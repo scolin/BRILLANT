@@ -1,0 +1,7 @@
+/* This file contains all definitions related to ModDiv2.mch file. */
+DEFINITIONS
+	inv_ModDiv2 ( i, j, k ) 
+ == (i:BIT4 & j:BIT4 & k:BIT1 &
+             i=2*j+k)
+
+

@@ -1,0 +1,41 @@
+REFINEMENT
+	structure_Add_4Bits
+
+REFINES
+	Add_4Bits
+
+SEES
+	   vhdltype
+
+INCLUDES
+	Add1B_1.Add1B, Add1B_2.Add1B, Add1B_3.Add1B, Add1B_4.Add1B, InitZero1.InitZero
+
+VARIABLES
+	LZero, L12, B1, A1, S1, L13, B2, A2, S2, L14, B3, A3, S3, CC, B4, A4, S4
+
+DEFINITIONS
+	inv_structure_Add_4Bits == 
+	   ( 
+	   inv_Add1B( LZero, L12, B1, A1, S1  ) 
+	   & inv_Add1B( L12, L13, B2, A2, S2  ) 
+	   & inv_Add1B( L13, L14, B3, A3, S3  ) 
+	   & inv_Add1B( L14, CC, B4, A4, S4  ) 
+	   & inv_InitZero( LZero  ) 
+	    )
+
+	;"bhdl_type.def"
+; 	"Add1B.def"
+; 	"InitZero.def"
+INVARIANT
+	 inv_structure_Add_4Bits
+
+INITIALISATION
+	 LZero, L12, B1, A1, S1, L13, B2, A2, S2, L14, B3, A3, S3, CC, B4, A4, S4 : ( inv_structure_Add_4Bits )
+
+OPERATIONS
+	type_Add_4Bits = 
+	BEGIN
+LZero, L12, B1, A1, S1, L13, B2, A2, S2, L14, B3, A3, S3, CC, B4, A4, S4 : ( inv_structure_Add_4Bits )
+	END
+
+END

@@ -1,0 +1,7 @@
+/* This file contains all definitions related to Integer2Bit.mch file. */
+DEFINITIONS
+	inv_Integer2Bit ( c, d, b, a, i ) 
+ == (i:BIT4 & a:BIT1 & b:BIT1 & c:BIT1 & d:BIT1 &
+                i=a+2*(b+2*(c+2*d)))
+
+

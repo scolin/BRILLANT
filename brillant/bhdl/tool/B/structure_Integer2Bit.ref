@@ -1,0 +1,38 @@
+REFINEMENT
+	structure_Integer2Bit
+
+REFINES
+	Integer2Bit
+
+SEES
+	   vhdltype
+
+INCLUDES
+	ModDiv2a.ModDiv2, ModDiv2b.ModDiv2, ModDiv2c.ModDiv2
+
+VARIABLES
+	Integ, L2, BIT1_1, L3, BIT1_2, BIT1_4, BIT1_3
+
+DEFINITIONS
+	inv_structure_Integer2Bit == 
+	   ( 
+	   inv_ModDiv2( Integ, L2, BIT1_1  ) 
+	   & inv_ModDiv2( L2, L3, BIT1_2  ) 
+	   & inv_ModDiv2( L3, BIT1_4, BIT1_3  ) 
+	    )
+
+	;"bhdl_type.def"
+; 	"ModDiv2.def"
+INVARIANT
+	 inv_structure_Integer2Bit
+
+INITIALISATION
+	 Integ, L2, BIT1_1, L3, BIT1_2, BIT1_4, BIT1_3 : ( inv_structure_Integer2Bit )
+
+OPERATIONS
+	type_Integer2Bit = 
+	BEGIN
+Integ, L2, BIT1_1, L3, BIT1_2, BIT1_4, BIT1_3 : ( inv_structure_Integer2Bit )
+	END
+
+END

@@ -1,0 +1,7 @@
+/* This file contains all definitions related to Bit2Integer.mch file. */
+DEFINITIONS
+	inv_Bit2Integer ( e, s, a, b, c, d ) 
+ == (a:BIT1 & b:BIT1 & c:BIT1 & d:BIT1 & e:BIT1 &
+                   s:BIT5 & s=a+2*(b+2*(c+2*(d+2*e))))
+
+
