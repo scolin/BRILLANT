@@ -1,0 +1,23 @@
+#!/bin/sh
+
+# $Id$
+
+
+make clean
+mkdir output
+rm output/*
+
+
+
+ocamlc -c -I +pcre -I +netstring -I +pxp-engine -I +pxp-lex-iso88591 -I ../amn -I ../ocl -I ../uml -I ../loclb -I /usr/include/ocaml/3.07 xmi2uml.ml
+
+ocamlc -c -I +pcre -I +netstring -I +pxp-engine -I +pxp-lex-iso88591 -I ../amn -I ../ocl -I ../uml -I ../loclb -I /usr/include/ocaml/3.07 uml2b.ml
+
+ocamlc -I +pcre -I +netstring -I +pxp-engine -I +pxp-lex-iso88591 -I ../amn -I ../ocl -I ../uml -I ../loclb -I /usr/include/ocaml/3.07 -ccopt -L+pcre -ccopt -L+netstring -ccopt -L+pxp-engine -ccopt -L+pxp-lex-iso88591 -ccopt -L../amn -ccopt -L../ocl -ccopt -L../uml -ccopt -L../loclb -ccopt -L/usr/include/ocaml/3.07 libAMN.cma libOCL.cma libUML.cma ocl2b.cma unix.cma pcre.cma netstring.cma pxp_engine.cma pxp_lex_iso88591.cma str.cma -o uml2b pxp_lex_link_iso88591.cmo xmi2uml.cmo uml2b.cmo
+
+
+
+
+./uml2b $1 -d output
+emacs output/* &
+
