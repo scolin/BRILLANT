@@ -17,7 +17,7 @@ let parsing_failure file line col =
   (Blast.EmptyTree)
 
 let parse_in_channel str cin =
-  let _ = Error.debug ("[Lecteur] parse_in_channel"^str) in
+  let _ = Error.debug ("[Lecteur] Parsing "^str) in
     try
       let lexbuf = Lexing.from_channel cin      in
       let res = Bparser.amn !mylexer lexbuf     in
@@ -45,7 +45,7 @@ let parse_string str =
 
       
 let analyse str = 
-  let _ = Error.debug ("[Lecteur] analyse : "^str) in
+  let _ = Error.debug ("[Lecteur] "^str) in
   let old_file = Location.file_get () in
   let p_str = str in
     try  

@@ -383,34 +383,45 @@ let rec type_in_env ()=
 
 (*MG Le début de la manip *)
 
-      (*YP MRB 7.1 p110*)
+
       let mk_Machine self head_ty clause_ty_list =
+	let _ = Error.debug 
+		  "(*YP Machine MRB 7.1 p110*)" 
+	in
 	let (id,ids) = head_ty in
 	let nh = (id, List.map extract_id_type ids) in
 	Machine (nh, type_vars clause_ty_list)
 	  
-      (*YP MRB 7.3 p112*)
+
       let mk_Refinement self head_ty clause_ty_list =
+	let _ = Error.debug 
+		  "(*YP Refinement MRB 7.3 p112*)"		
+	in
 	let (id,ids) = head_ty in
 	let nh = (id, List.map extract_id_type ids) in
 	Refinement (nh, type_vars clause_ty_list)
 	  
-      (*YP MRB 7.4 p114*)
+
       let mk_Implementation self head_ty clause_ty_list =
+	let _ = Error.debug 
+		  "(*YP Implementation MRB 7.4 p114*)"		
+	in
 	let (id,ids) = head_ty in
 	let nh = (id, List.map extract_id_type ids) in
 	Implementation (nh, type_vars clause_ty_list)
 	  
-      (*YP MRB 7.6 p117*)
+      
       let mk_Refines self id_ty =
+	Error.debug "(*YP Refines MRB 7.6 p117*)";
         env_of_amn (refine_amn_org id_ty) (load_amn id_ty);
 	Refines id_ty
 
       let mk_EmptyTree self =
 	EmptyTree
 
-      (*YP MRB 7.1 - 7.2 p109 - 111*)
+
       let mk_head self id_ty ids =
+	Error.debug "(*YP Head MRB 7.1 - 7.2 p109 - 111*)" ;
 	let ids_sets,ids_others = List.partition is_SET ids in
 	List.iter add_const1 ids_others;
 	List.iter (fun i -> 
@@ -423,29 +434,33 @@ let rec type_in_env ()=
       let mk_Definitions self def_ty_list =
 	Definitions (def_ty_list)
 	  
-      (*YP MRB 7.14 p 138*)
+      
       let mk_Constraints self pred_ty =
+	Error.debug "(*YP Constraints MRB 7.14 p 138*)";
 	Constraints (pred_ty (!params,[]))
 
-      (*YP MRB 7.20 p 156*)
       let mk_Invariant self pred_ty =
+	Error.debug "(*YP Invariant MRB 7.20 p 156*)";
 	Invariant (pred_ty (!variables,[]))
 	
-      (*YP MRB 7.13 p 135*) 
       let mk_Sets self set_ty_list =
+	Error.debug "(* YP Sets MRB 7.13 p 135 *)";
 	Sets set_ty_list
 	  
-      (* YP MRB 7.22 p 161*)
+      
       let mk_Initialisation self substitution_ty =
+	Error.debug "(* YP Initialisation MRB 7.22 p 161*)" ;
 	Initialisation (substitution_ty mk_empty)
 
-(* YP fonction améliorant le code 
-et remplacant constantes := !constantes@nids;
- et permettant aussi un débuggage *)
+(* YP 
+   fonction améliorant le code 
+   et remplacant constantes := !constantes@nids;
+   et permettant aussi un débuggage 
+*)
  
       let constantes_Add (nids) =
 	(*YP ligne de débuggage*)
-	let _ = Error.message ("ajout de constantes\n")
+	let _ = Error.debug ("ajout de constantes\n")
 	in
 	  constantes := !constantes@nids 
 
@@ -473,18 +488,20 @@ et remplacant constantes := !constantes@nids;
 	  constantes_Add (nids); 
 	  ConstantsHidden (nids)
 	  
-      (*YP MRB 7.16 p 142 *)
+
       let mk_Properties self pred_ty =
+	Error.debug "(*YP Properties MRB 7.16 p 142 *)" ;
 	Properties (pred_ty (!constantes,[]))
 	  
-      (* YP MRB 7.17 p 145*)
+      
       let mk_Values self id_expr_ty_list =
+	Error.debug "(* YP MRB 7.17 p 145*)" ;
 	Values (List.map (fun (id,exp) -> (id, get_set (exp mk_empty)))
 		  id_expr_ty_list)
 
       (*YP fonction remplacant variables := !variables@nids; *)
       let variables_add nids =
-	let _ =  Error.message ("ajout de variables\n") in 
+	let _ =  Error.debug ("ajout de variables\n") in 
 	  variables := !variables@nids
 
       (* YP MRB 7.18 p 152*)	  
@@ -517,11 +534,13 @@ et remplacant constantes := !constantes@nids;
 	  
       (*YP MRB 7.21 p 160 *)
       let mk_Assertions self pred_ty_list =
-	Assertions (List.map (fun e -> e mk_empty) pred_ty_list)
+	Assertions 
+	  (List.map (fun e -> e mk_empty) pred_ty_list)
 	  
       (*YP MRB 7.23 p 164*) 
       let mk_Operations self operation_ty_list =
-	Operations (operation_ty_list)
+	Operations 
+	  (operation_ty_list)
       
       (* YP n'est plus utile 
 	 let rec is_suffix l1 l2 =
@@ -530,19 +549,19 @@ et remplacant constantes := !constantes@nids;
 	  
       (* SEES a revoir *)
 
-	  (*YP MRB 7.8 p 122*) 
+      (*YP MRB 7.8 p 122*) 
       let mk_Sees self ids =
 	
 	List.iter (fun (Id(p,n,_,_) as i) ->
-(*i
- let del_ids = ref [] in
-  Hashtbl.iter (fun cle ->
-  function  (OrgSee (pp,nn),_,ty,_) 
-  when n = nn && is_suffix p pp ->
-  del_ids := cle::!del_ids
-  | _ -> ()) env;
-  List.iter (Hashtbl.remove env) !del_ids;
-i*)
+		     (*i
+		       let del_ids = ref [] in
+		       Hashtbl.iter (fun cle ->
+		       function  (OrgSee (pp,nn),_,ty,_) 
+		       when n = nn && is_suffix p pp ->
+		       del_ids := cle::!del_ids
+		       | _ -> ()) env;
+		       List.iter (Hashtbl.remove env) !del_ids;
+		       i*)
 		     env_of_amn (remote_amn_org i) (load_amn i)) ids;
 	Sees (ids)
 	
@@ -822,38 +841,40 @@ i*)
 	  | _ -> begin
 	      List.iter 
 	    	(fun i -> 
-		  match i with
-		  | Id(Local,s,_,_) -> add_tyvar (as_LocVar i,0) Untyped Local 
-(* BUG loc *)
-		  | _ -> raise (UnknownTyping)
-			) ids1;
+		   match i with
+		     | Id(Local,s,_,_) 
+		       -> add_tyvar (as_LocVar i,0) Untyped Local 
+			 (* BUG loc *)
+		     | _ -> raise (UnknownTyping)
+		) ids1;
 	      List.iter 
 	    	(fun i -> 
-		  match i with
-		  | Id(Local,s,_,_) -> add_tyvar (as_LocVar i,0) Untyped Local 
-(* BUG loc *)
-		  | _ -> raise (UnknownTyping)
-			) ids2;
+		   match i with
+		     | Id(Local,s,_,_) 
+		       -> add_tyvar (as_LocVar i,0) Untyped Local 
+			 (* BUG loc *)
+		     | _ -> raise (UnknownTyping)
+		) ids2;
 	      let bdy = substitution_ty (ids1,ids2) in
-	      (as_OpName id_ty, List.map extract_id_type ids1, 
-	       List.map extract_id_type ids2, bdy)
+		(as_OpName id_ty, List.map extract_id_type ids1, 
+		 List.map extract_id_type ids2, bdy)
 	    end
-	  
+	      
       (*YP MRB 6.15 p 101 (?)*)
       let mk_ExprSequence self expr_ty1 expr_ty2 =
 	fun e -> 
 	  exc_expr := Some self;
 	  let e1 = expr_ty1 mk_empty and e2 = expr_ty2 mk_empty in
 	  let res = ProdType (typeof e1,typeof e2) in
-	  ((ExprSequence (valueof e1, valueof e2)), res)
-	     
+	    ((ExprSequence (valueof e1, valueof e2)), res)
+	      
       (*YP MRB 5.1 p 36*)
       let mk_ExprParen self expr_ty =
 	fun e -> 
 	  exc_expr := Some self; 
 	  let ne = expr_ty e in
-	  ((ExprParen (valueof ne)), typeof ne)
-	    
+	    ((ExprParen (valueof ne)), typeof ne)
+	      
       (*YP MRB 5.11 p 54*)	    
       let mk_ExprId self (Id(p,n,t,k) as id_ty) =
 	fun (ep,_) -> 
@@ -876,25 +897,25 @@ i*)
 	  and nargs = mk_exprList args e in
 	    (ExprFunCall (valueof nf, List.map valueof nargs)),
 	    (tyFuncall self nf nargs)
-	    
+	      
       let mk_ExprBin self op2 expr_ty1 expr_ty2 =
 	fun e -> 
 	  exc_expr := Some self;	
 	  (* 
-	  let _ =
-	  print_expr self ; flush
-	  in
-	*)
+	     let _ =
+	     print_expr self ; flush
+	     in
+	  *)
 	  let e1 = expr_ty1 e 
 	  and e2 = expr_ty2 e in
 	  let ty1 = typeof e1 
 	  and ty2 = typeof e2 in
 	  let nop2 = 
-	    (* "Multiplication" d'ensembles *)
+	    let _ = Error.debug "Multiplication d'ensembles" in
 	    if op2 = Bbop.Mul && check_is_set ty1 
 	    then Bbop.SetMul
 	    else 
-	      (* "Soustraction" d'ensembles *)
+	      let _ = Error.debug "Soustraction d'ensembles" in
 	      if op2 = Bbop.Minus && check_is_set ty1 
 	      then Bbop.SetMinus
 	      else op2 
@@ -905,13 +926,13 @@ i*)
 	       (* \typage{MRB 5.7 Expressions ensemblistes} *)
 	       | Bbop.Natsetrange ->
 		   echeck_type self (list_mk_prod [mk_integer;mk_integer]) 
-		   (list_mk_prod [typeof e1;typeof e2]);
+		     (list_mk_prod [typeof e1;typeof e2]);
 		   Fin (TypeNatSetRange(valueof e1, valueof e2))
 		     
 	       (* \typage{MRB 5.8  Expressions ensemblistes} *)
-		     (* SC: 
-			redondance avec la 
-			vérification du début de fonction? *)
+	       (* SC: 
+		  redondance avec la 
+		  vérification du début de fonction? *)
 	       | Bbop.Mul 
 		   when check_is_set ty1 && check_is_set ty2 -> 
 		   Blast.Fin (Blast.ProdType (asType e1, asType e2))
@@ -920,8 +941,7 @@ i*)
 		   let t1 = asType e1 and t2 = asType e2 in
 		     echeck_type self t1 t2;
 		     Blast.Fin t1
-	       | Bbop.InterSets 
-	       | Bbop.UnionSets ->
+	       | Bbop.InterSets | Bbop.UnionSets ->
 		   let t1 = asType e1 
 		   and t2 = asType e2 in
 		     echeck_type self t1 t2;
@@ -934,89 +954,87 @@ i*)
 			   echeck_type self ty1 ty2; Blast.Fin ty1
 	    	       | (t1,t2) -> raise (InvalidApplication ("<+",[t1;t2]))
 		   end
-	       | Bbop.DomRestrict 
-	       | Bbop.DomSubstract ->
+	       | Bbop.DomRestrict | Bbop.DomSubstract ->
 		   begin
 	    	     match (super ty1, super ty2) with 
 			 (ty1, Blast.Fin (ProdType (t1,t2))) ->
 			   echeck_type self ty1 (Blast.Fin t1); typeof e2
 	    	       | (t1,t2) -> raise (InvalidApplication ("<|",[t1;t2]))
-		 end
+		   end
+		     
 		 
-		 
-	     (* \typage{MRB 5.3\\  Expressions arithmétiques} *)
-	     | Bbop.Mul 
-	     | Bbop.Div 
-	     | Bbop.Plus 
-	     | Bbop.Minus 
-	     | Bbop.Mod 
-	     | Bbop.Puissance ->
-		 echeck_type self (list_mk_prod [mk_integer;mk_integer]) 
-		 (list_mk_prod [typeof e1;typeof e2]);
-		 mk_integer
-		   
-	     (*YP MRB 5.15 Ensemble de fonctions p 62 *) 
-	     | Bbop.PartialFunc 
-	     | Bbop.PartialInj 
-	     | Bbop.PartialSurj 
-	     | Bbop.PartialBij ->
-		 begin
-		   match (super ty1, super ty2) 
-		   with
-		       (Fin t1, Fin t2) -> 
-			 Fin (PFunType(asType e1,asType e2))
-		     | (t1,t2) -> 
-			 raise (InvalidApplication ("-->",[t1;t2]))
-		 end
-		 
-	     | Bbop.TotalFunc 
-	     | Bbop.TotalInj 
-	     | Bbop.TotalSurj 
-	     | Bbop.TotalBij ->
-		 begin
-		   match (super ty1, super ty2) with
-		       (Fin t1, Fin t2) -> 
-			 Fin (FunType(asType e1,asType e2))
-		     | (t1,t2) -> 
-			 raise (InvalidApplication ("-->",[t1;t2]))
-		 end
-		 (*YP MRB 5.11 Expressions de relations p 54 *)
-	     | Bbop.RelProd ->
-		 let dom1 = get_dom ty1 and
-		   ran1 = get_ran ty1 and
-		   dom2 = get_dom ty2 and
-		   ran2 = get_ran ty2 in
-		   echeck_type self dom1 dom2;
-		   Fin(ProdType (dom1,ProdType(ran1,ran2)))
-	     | Bbop.Image ->
-		 echeck_type self (get_dom ty1) (asType e2);
-		 Fin (get_ran ty1)
-	     | Bbop.Prj1 -> 
-		 let t1 = asType e1 and t2 = asType e2 in
-		   FunType(Blast.ProdType (t1,t2), t1)
-	     | Bbop.Prj2 ->  
-		 let t1 = asType e1 and t2 = asType e2 in
-		   FunType(Blast.ProdType (t1,t2), t2)
-		     (*YP MBR 5.19 Expressions de suites p 70 *)	
-	     | Bbop.ConcatSeq ->
-		 echeck_type self (get_ran ty1) (get_ran ty2);
-		 echeck_type self (get_dom ty1) mk_natural;
-		 echeck_type self (get_dom ty2) mk_natural;
-		 typeof e1
-	     | Bbop.AppendSeq ->
-		 echeck_type self (get_ran ty1) ty2;
-		 echeck_type self (get_dom ty1) mk_natural;
-		 typeof e1
-	     | Bbop.PrependSeq ->
-		 echeck_type self (get_ran ty2) ty1;
-		 echeck_type self (get_dom ty2) mk_natural;
-		 typeof e2
-	     | Bbop.SuffixSeq | Bbop.PreffixSeq ->
-		 echeck_type self (get_dom ty1) mk_natural;
-		 echeck_type self ty2 mk_natural;
-		 typeof e1
-	     | _ -> raise (NotYetImplemented (Bbop.op2_name op2)))
-	    
+	       (* \typage{MRB 5.3\\  Expressions arithmétiques} *)
+	       | Bbop.Mul | Bbop.Div | Bbop.Plus | Bbop.Minus | Bbop.Mod 
+	       | Bbop.Puissance ->
+		   echeck_type self (list_mk_prod [mk_integer;mk_integer]) 
+		     (list_mk_prod [typeof e1;typeof e2]);
+		   mk_integer
+		     
+	       (*YP MRB 5.15 Ensemble de fonctions p 62 *) 
+	       | Bbop.PartialFunc 
+	       | Bbop.PartialInj 
+	       | Bbop.PartialSurj 
+	       | Bbop.PartialBij ->
+		   begin
+		     match 
+		       (super ty1, super ty2) 
+		     with
+			 (Fin t1, Fin t2) -> 
+			   Fin (PFunType(asType e1,asType e2))
+		       | (t1,t2) -> 
+			   raise (InvalidApplication ("-->",[t1;t2]))
+		   end
+		     
+	       | Bbop.TotalFunc 
+	       | Bbop.TotalInj 
+	       | Bbop.TotalSurj 
+	       | Bbop.TotalBij ->
+		   begin
+		     match 
+		       (super ty1, super ty2) 
+		     with
+			 (Fin t1, Fin t2) -> 
+			   Fin (FunType(asType e1,asType e2))
+		       | (t1,t2) -> 
+			   raise (InvalidApplication ("-->",[t1;t2]))
+		   end
+		     (*YP MRB 5.11 Expressions de relations p 54 *)
+	       | Bbop.RelProd ->
+		   let dom1 = get_dom ty1 and
+		     ran1 = get_ran ty1 and
+		     dom2 = get_dom ty2 and
+		     ran2 = get_ran ty2 in
+		     echeck_type self dom1 dom2;
+		     Fin(ProdType (dom1,ProdType(ran1,ran2)))
+	       | Bbop.Image ->
+		   echeck_type self (get_dom ty1) (asType e2);
+		   Fin (get_ran ty1)
+	       | Bbop.Prj1 -> 
+		   let t1 = asType e1 and t2 = asType e2 in
+		     FunType(Blast.ProdType (t1,t2), t1)
+	       | Bbop.Prj2 ->  
+		   let t1 = asType e1 and t2 = asType e2 in
+		     FunType(Blast.ProdType (t1,t2), t2)
+		       (*YP MBR 5.19 Expressions de suites p 70 *)	
+	       | Bbop.ConcatSeq ->
+		   echeck_type self (get_ran ty1) (get_ran ty2);
+		   echeck_type self (get_dom ty1) mk_natural;
+		   echeck_type self (get_dom ty2) mk_natural;
+		   typeof e1
+	       | Bbop.AppendSeq ->
+		   echeck_type self (get_ran ty1) ty2;
+		   echeck_type self (get_dom ty1) mk_natural;
+		   typeof e1
+	       | Bbop.PrependSeq ->
+		   echeck_type self (get_ran ty2) ty1;
+		   echeck_type self (get_dom ty2) mk_natural;
+		   typeof e2
+	       | Bbop.SuffixSeq | Bbop.PreffixSeq ->
+		   echeck_type self (get_dom ty1) mk_natural;
+		   echeck_type self ty2 mk_natural;
+		   typeof e1
+	       | _ -> raise (NotYetImplemented (Bbop.op2_name op2)))
+	      
       let mk_ExprUn self op1 expr_ty =
 	fun e -> 
 	  exc_expr := Some self;
@@ -1050,14 +1068,19 @@ i*)
 		   let ty = get_ran (typeof e1) in
 		     check_type (get_dom ty) mk_natural;
 		     ty
+
 	       | Bbop.Front 
 	       | Bbop.Tail -> 
 		   echeck_type self (get_dom (typeof e1)) mk_natural; typeof e1
 		     
 	       (*YP MRB 5.4 p 41 *)
 	       | Bbop.Card -> 
-		   if check_is_set (typeof e1) then mk_natural
-		   else raise (InvalidApplication ("card",[typeof e1]))
+		   if 
+		     check_is_set (typeof e1) 
+		   then 
+		     mk_natural
+		   else 
+		     raise (InvalidApplication ("card",[typeof e1]))
 	       | Bbop.Min 
 	       | Bbop.Max -> 
 		   echeck_type self (Fin mk_natural) (typeof e1); mk_natural
@@ -1074,7 +1097,7 @@ i*)
 		   Fin (Blast_lib.mk_ProdType 
 			  (get_ran (typeof e1)) (get_dom (typeof e1)))
 	       |  _ -> raise (NotYetImplemented (Bbop.op1_name op1)))
-	    
+	      
       (*YP MRB 5.16 p 64 Lambda expression*)
       let mk_ExprLambda self ids pred_ty1 expr_ty2 =
 	fun ((ep,en) as e) ->
@@ -1099,65 +1122,70 @@ i*)
 	fun e -> 
 	  exc_expr := Some self;
 	  let ns = exprSet_ty e in
-	  (ExprSet (valueof ns)), typeof ns
-	    
+	    (ExprSet (valueof ns)), typeof ns
+	      
       (*YP MRB ???*)
       let mk_RelSet self expr_ty1 expr_ty2 =
 	fun e -> 
 	  exc_expr := Some self;
 	  let e1 = expr_ty1 e and e2 = expr_ty2 e in
-	  (RelSet (valueof e1, valueof e2)),
-	  (Fin (Fin (Blast_lib.mk_ProdType (asType e1) (asType e2))))
-	    
+	    (RelSet (valueof e1, valueof e2)),
+	    (Fin (Fin (Blast_lib.mk_ProdType (asType e1) (asType e2))))
+	      
       (*YP MRB ???*)
       let mk_RelSeqComp self expr_ty_list = 
 	fun ev -> 
 	  exc_expr := Some self;
 	  let el = mk_exprList expr_ty_list ev in
-	  (RelSeqComp (List.map valueof el), 
-	   list_unique_ty (List.map typeof el))
-
-      (*YP MRB 5.6 p 44 *)    
+	    (RelSeqComp (List.map valueof el), 
+	     list_unique_ty (List.map typeof el))
+	      
+      
       let mk_ExprNumber self number_ty =
+	let _ = Error.debug "(*YP ExprNumber MRB 5.6 p 44 *)" in
 	fun e -> 
 	  exc_expr := Some self ; 
 	  (ExprNumber (number_ty)), mk_integer
 	    
-      (*YP MRB 5.6 p 44*)  
+      
       let mk_ExprBool self bool =
+	let _ = Error.debug "(*YP ExprBool MRB 5.6 p 44*)" in
 	fun e -> exc_expr := Some self;(ExprBool (bool)), mk_bool
-	    
-      (*YP MRB 5.6 p 44*)  
+	  
+      
       let mk_ExprString self string =
-	fun e ->  exc_expr := Some self;(ExprString (string)), mk_string
+	let _ = Error.debug "(*YP ExprString MRB 5.6 p 44*)" in
+	  fun e ->  exc_expr := Some self;(ExprString (string)), mk_string
 	    
-      (*YP MRB 5.9 p 51 (?)*)
+	    
       let mk_ExprRecords self exprRecords_ty =
-	fun e -> exc_expr := Some self;
-	  let ne,t = exprRecords_ty e in
-	  (ExprRecords ne), t
-	    
+	let _ = Error.debug "(*YP MRB 5.9 p 51 (?)*)" in
+	  fun e -> exc_expr := Some self;
+	    let ne,t = exprRecords_ty e in
+	      (ExprRecords ne), t
+		
       (*YP MRB ???*)
       let mk_ExprPred self predicate_ty =
 	fun e -> (ExprPred (predicate_ty e)), mk_bool
-	    
+	  
       (*YP MRB ???*)
       let mk_ExprNuplet self expr_ty_list =
 	fun e -> 
 	  let l_ns = mk_exprList expr_ty_list e in
-	  (ExprNuplet (List.map valueof l_ns)),
-	  list_mk_prod (List.map typeof l_ns)
-	    
-      (*YP MRB 5.4 p 41*)
+	    (ExprNuplet (List.map valueof l_ns)),
+	    list_mk_prod (List.map typeof l_ns)
+	      
+      
       let mk_ExprSIGMA self ids pred_ty1 expr_ty2 =
+	let _ = Error.debug "(*YP MRB 5.4 p 41*)" in
 	fun (ep,en) ->
 	  let kids = List.map as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let e1 = pred_ty1 (ids@ep,en) in
 	  let e2 = expr_ty2 (ep,en) in
 	  let nids = List.map extract_id_type kids in
-	  (ExprSIGMA (nids, e1, untype mk_integer e2)), mk_integer
-	
+	    (ExprSIGMA (nids, e1, untype mk_integer e2)), mk_integer
+	      
       (*YP MRB 5.4 p 41*)    
       let mk_ExprPI self ids pred_ty1 expr_ty2 =
 	fun (ep,en) -> 
@@ -1244,9 +1272,9 @@ i*)
       let mk_SetCompr self expr_ty_list =
 	fun e ->
 	  let el = mk_exprList expr_ty_list e in
-	  SetCompr (List.map valueof el), 
-	  Fin (list_unique_ty (List.map typeof el))
-	
+	    SetCompr (List.map valueof el), 
+	    Fin (list_unique_ty (List.map typeof el))
+	      
       (*YP MRB 5.7 p 46  Ensemble défini en comprehension (?)*)
       let mk_SetComprPred self ids pred_ty =
 	fun _ -> 
@@ -1254,8 +1282,8 @@ i*)
 	  let _ = List.iter add_const1 kids in
 	  let e = pred_ty ([],kids) in
 	  let nids = List.map extract_id_type kids in
-	  (SetComprPred (nids, e), 
-	   Fin (list_mk_prod (List.map id2ty nids)))
+	    (SetComprPred (nids, e), 
+	     Fin (list_mk_prod (List.map id2ty nids)))
 	    
       (*YP MRB 5.6 p 44 Ensemble vide*)
       let mk_SetEmpty self =
@@ -1268,13 +1296,15 @@ i*)
 	  SetUnionQuantify (ids, ne1, valueof ne2), 
 	  (typeof ne2)
 	    
-	   (*YP MRB 5.8 p 48 Intersection quantifiée*)
+	   
       let mk_SetInterQuantify self ids pred_ty1 expr_ty2 =
 	fun e ->
-	  let ne1 = pred_ty1 (ids,[]) and ne2 = expr_ty2 e in
-	  SetInterQuantify (ids, ne1, valueof ne2), 
-	  (typeof ne2)
-	    
+	  let _ = Error.debug "(*YP MRB 5.8 p 48 Intersection quantifiée*)" in
+	  let ne1 = pred_ty1 (ids,[]) 
+	  and ne2 = expr_ty2 e 
+	  in
+	    SetInterQuantify (ids, ne1, valueof ne2), (typeof ne2)
+	      
       (*YP MRB 5.3 p 39*)
       let mk_MinNumber self = MinNumber
       let mk_Number self int = Number (int)
@@ -1284,20 +1314,21 @@ i*)
       (*YP MRB ???*)
       let check_tyassigns ((ep,en) as e) (Id(p,n,t,k) as id_ty) t2 =
 	let t1 = typeof_id id_ty in
-	begin
-	  match t1 with
-	    Untyped when (lookup id_ty ep) ->
-	      if is_typed (super t2) then 
-	      	change_tyvar (id_ty,0) t2 (* BUG loc *)
-	      else raise (BadAssign t2)
-	  | Untyped -> raise (UntypedId id_ty)
-	  | _ -> check_type t1 t2; Id(p,n,Some t1,k)
-	end
-
+	  begin
+	    match t1 with
+		Untyped when (lookup id_ty ep) ->
+		  if is_typed (super t2) then 
+	      	    change_tyvar (id_ty,0) t2 (* BUG loc *)
+		  else raise (BadAssign t2)
+	      | Untyped -> raise (UntypedId id_ty)
+	      | _ -> check_type t1 t2; Id(p,n,Some t1,k)
+	  end
+	    
       (*YP MRB ???*)
-      let check_assigns e id_ty e2 = check_tyassigns e id_ty (typeof e2)
-
- (*YP MRB 6.16 p 102 *)
+      let check_assigns e id_ty e2 = 
+	check_tyassigns e id_ty (typeof e2)
+	  
+      (*YP MRB 6.16 p 102 *)
       let mk_SubstOperCall self ids f args1 =
 	fun e ->
 	  exc_subst := Some self;
@@ -1306,35 +1337,40 @@ i*)
 	  else ty_apply (typeof_id f) (list_mk_prod (List.map typeof args)) in
 	  let res =
 	    match sres with
-	      i when i = mk_subst -> []
-	    | ProdType(i,r) when i = mk_subst -> dest_prod_ty r
-	    | _ -> raise (InvalidResult self) in
+		i when i = mk_subst -> []
+	      | ProdType(i,r) when i = mk_subst -> dest_prod_ty r
+	      | _ -> raise (InvalidResult self) in
 	  let nids =
 	    try
 	      List.map2 (check_tyassigns e) ids res;
 	    with _ -> raise (InvalidResult self) in
-	  Blast_lib.mk_SubstOperCall nids (env_id f) (List.map valueof args)
-	    
-      (*YP MRB 6.1 p 84 *)
+	    Blast_lib.mk_SubstOperCall nids (env_id f) (List.map valueof args)
+	      
+      
       let mk_SubstBlock self substitution_ty =
-	fun e -> SubstBlock (substitution_ty e)
+	fun e -> 
+	  let _ = Error.debug "(*YP substBlock MRB 6.1 p 84 *)" in
+	  SubstBlock (substitution_ty e)
 	    
-      (*YP MRB 6.4 p 88 *)
+      
       let mk_SubstPrecondition self pred_ty substitution_ty =
 	fun (ep,en) ->
+	  let _ = Error.debug "(*YP Precondition MRB 6.4 p 88 *)" in
 	  let pre = pred_ty (en,[]) in (* ordre *)
 	  SubstPrecondition (pre, substitution_ty (ep,[]))
 	    
-      (*YP MRB 6.5 p 89 *)    
+
       let mk_SubstAssertion self pred_ty substitution_ty =
 	fun ev ->
+	  let _ = Error.debug "(*YP SubstAssert MRB 6.5 p 89 *)" in 
 	  SubstAssertion (pred_ty ev, substitution_ty ev)
 	    
       (*YP MRB 6.6 p 90 *)
       let mk_SubstChoice self substitution_ty_list =
 	fun ev ->
+	  let _ = Error.debug "(*YP SubstChoice MRB 6.6 p 90 *)" in 
 	  SubstChoice (List.map (fun s -> (s ev)) substitution_ty_list)
-	    
+	  
       (*YP MRB 6.7 p 91 *)
       let mk_SubstIf self pred_substitution_list substitution_option =
 	fun ev -> begin
