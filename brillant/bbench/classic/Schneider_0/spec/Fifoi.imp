@@ -1,0 +1,19 @@
+IMPLEMENTATION    FifoI
+
+REFINES           Fifo
+
+IMPORTS           Archive(ELEM)
+
+INVARIANT         entries \|/ read = contents
+
+OPERATIONS
+
+  input(ee) = enter(ee);
+
+  ee <-- output = 
+  BEGIN
+  incread;
+  ee <-- lookup
+  END
+
+END
