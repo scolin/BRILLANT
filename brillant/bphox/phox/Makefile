@@ -78,7 +78,7 @@ clean:
 	cd tex; $(MAKE) clean
 	cd doc; $(MAKE) clean
 	cd examples; $(MAKE) clean
-	cd private; $(MAKE) clean
+	if [ -d private ]; then cd private; $(MAKE) clean; fi
 	cd tutorial/french; $(MAKE) clean
 	cd tutorial/english; $(MAKE) clean
 
@@ -90,7 +90,7 @@ veryclean:
 	cd doc; $(MAKE) veryclean
 	cd tex; $(MAKE) veryclean
 	cd examples; $(MAKE) veryclean
-	cd private; $(MAKE) veryclean
+	if [ -d private ]; then cd private; $(MAKE) veryclean; fi
 	cd tutorial/french; $(MAKE) veryclean
 	cd tutorial/english; $(MAKE) veryclean
 	rm -f doc/TAGS lib/TAGS
