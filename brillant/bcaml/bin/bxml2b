@@ -1,0 +1,18 @@
+#!/usr/bin/make -f
+
+# Utilitaire de conversion BXML vers B/ascii
+# $Id$
+
+file=
+
+
+XSL=/usr/share/brillant/bxml/xsl/amn2txt.xsl
+
+
+XSLT=xsltproc 
+
+all:
+	@$(XSLT) $(XSL) $(file).xml 
+
+usage:
+	@echo "Usage : bxml2b file=basename_of_bxmlfile"

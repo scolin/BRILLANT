@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+
+# Utilitaire de conversion BXML vers (La)TeX+B1.sty
+# $Id$
+
+file=
+
+
+XSL=/usr/share/brillant/bxml/xsl/amn2tex.xsl
+
+
+XSLT=xsltproc
+
+all:
+	@$(XSLT) $(XSL) $(file).xml
+
+usage:
+	@echo "Usage : bxml2texfile=basename_of_bxmlfile"
+	
