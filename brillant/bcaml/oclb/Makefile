@@ -50,3 +50,6 @@ veryclean: clean		# Cleaning and purging
 	-find . -name "._bcdi" | xargs rm -rf
 	-find . -name "._ncdi" | xargs rm -rf
 
+test:				# Testing examples
+	make -f Make.B
+
