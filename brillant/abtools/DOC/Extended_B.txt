@@ -1,0 +1,60 @@
+// 	Author		:	Boulanger Jean-Louis	
+//	Email		:	jl.boulanger@wanadoo.fr
+// 	File		:	Extended_B.txt
+//	Date		:	Creation 17/03/2000
+//	Version		:	0.1	
+//	
+//	Copyright 2000 Boulanger Jean-Louis
+//
+
+// RELEASE
+//	17 March 2000	Creation
+//
+
+
+
+1. Introduction
+---------------
+
+Le fichier B.g decrit une grammaire etendue par rapport a la grammaire B 
+reconnue par l'atelier B.
+
+Ce fichier a pour but de decrire les extensions introduites, 
+ce nouveau B est en general appele " B' ".
+
+
+2. Commentaire
+--------------
+
+Les commentaires de langage B sont de la forme " /* ... */ ", sans imbrication:
+
+	a. notre grammaire introduit l'imbrication des commentaires 
+	b. notre grammaire introduit les commentaires du type c++
+		soit : .... // commentaire
+
+
+3. Typage explicite
+-------------------
+Il existe un certain nombre de clause qui permettent de décrire de nouveaux 
+objets, mais cette déclaration se résume à une liste. Le typage est ensuite 
+réalisé dans une autre clause.
+
+Il est possible d'étendre le langage B afin de ne pas surcharger 
+inutilement les clauses permettant d'introduire les propriétés. 
+Cela permet de séparer le typage des propriétés du modèle.
+
+De toute façon, il est toujours possible de passer du B' au B classique.
+
+Exemple:
+	VARIABLES
+		vv : INTEGER
+
+est équivalent à
+	VARIABLES
+		vv
+	INVARIANT
+		vv : INTEGER
+
+
+
+// End of file Extended_B.txt

@@ -1,0 +1,173 @@
+//
+//	File		: INSTALL.txt
+//	Author		: Boulanger Jean-Louis
+//	Email		: jl.boulanger@wanadoo.fr
+//
+
+// RELEASES
+//	June 2000	Creation
+//	March 2001	Add some features introduce for enhance the intallation
+
+
+
+			    ABTOOLS INSTALLATION
+
+
+
+A. SYSTEM REQUIREMENTS
+======================
+
+A.1 JAVA
+=========
+
+A.1.1 Installation
+==================
+
+This release should run on any operating system that has Java version 1.1
+or higher.  The following Java implementations should work:
+ 
+  * Any Sun JRE (Java Runtime Environment) or JDK (also known by these
+    names: Java SDK, J2SE), version 1.1 or higher.
+ 
+  * Any port of Sun Java to another platform.
+ 
+Still being worked on:
+ 
+  * Kaffe
+ 
+Memory requirements are modest (for Java).  You will need at least a few
+hundred megabytes of disk storage for Freenet data storage.
+
+A.1.2 PATH and CLASSPATH
+=========================
+
+PATH=.:/home/local/j2sdk1.4.0/bin:$PATH
+
+A.2 ANTLR
+==========
+
+A.2.1 INSTALLATION
+==================
+
+If not done yet, install ANTLR version 2.6 or more.
+Go to website www.antlr.org
+
+A.2.2 PATH and CLASSPATH
+========================
+
+Add (or verified) to your the ANTLR path and the java path
+
+export CLASSPATH=/home/local/antlr-2.7.1:$CLASSPATH
+
+
+
+B. BINARY INSTALLATION
+=======================
+
+B.1 Verify java installation
+============================
+
+On all systems, first ensure that java is installed, and the Java bin
+directories have been added to your PATH.  To check this, just type
+
+  java -version
+
+and java should report its version.
+
+
+B.2 Quick install
+=================
+
+As you read this, you must have unpacked the ABTOOLS distribution before.
+
+B.2.1 Tarball
+=============
+For Linux and BSD, download the abtools.tar distribution, go into the
+directory where you want to install it, and type this
+
+  tar xvf .. abtools.tar
+
+B.2.2 Zip File
+==============
+On Windows, you need to download the abtools.zip file and unpack 
+it with Winzip in a directory of your choice. You can use the 
+'jar' utility that comes with Java as well to unpack the archive.
+
+B.2.3 GZ File
+=============
+unpack the file, many ways possible, this is the least efficient way ;-)
+cat abtools-x.x.x.tar.gz | gunzip | tar -xf
+cd abtools-x.x.x
+
+
+
+B.3 Variables 
+=============
+
+The ABParser package comes with a precompiled jar file, so no compilation 
+is actually necessary. Though, sources are included in somes directories 
+in the event you wish to recompile them for your platform.
+ 
+To install ABTOOLS, simply copy all jar files somewhere into your $CLASSPATH.
+
+Add the root of this distribution to your classpath.
+    E.g. '/usr/local/ABTOOLS/bin' or 'c:\ABTOOLS\bin'.
+
+Don't forget the MANPATH variable
+
+C. Documentation
+=================
+
+Documentation is available in the 'DOC' directory. 
+
+In DOC/HTML you can find some HTML documentation, start with 'index.html'.
+
+
+D.For compilation
+================== 
+
+Go in the "src" directory and type "make all"
+
+
+E.Global Context Variables
+============================
+
+ABPARSER=<< your ABTools/bin/ diretory >>
+export ABPARSER
+ 
+CLASSPATH=$CLASSPATH:$ABPARSER/ABTOOLS.jar:$ABPARSER/Bout.jar:$ABPARSER/Btypage.jar:$ABPARSER/Bdebug.jar
+export CLASSPATH
+ 
+PATH=$ABPARSER:$PATH
+export PATH
+ 
+Additionally, a simple wrapper script, 'ABTOOLS' is
+provided, which can be placed into your $PATH.
+
+
+
+F. Conclusions
+==============
+ 
+ABTools web site: http://www.chez.com/abtools/
+
+
+
+G.REPORTING BUGS
+================
+ 
+Feedback from users is an essential part of the open source model of
+software development.  If you would like to report a bug, send a mail to
+<jl.boulanger@wanadoo.fr>
+
+
+H. COPYRIGHT
+=============
+
+ABTOOLS: Copyright (c) 1999-2002, Boulanger Jean-Louis (jl.boulanger@wanadoo.fr)
+
+For copying permission see "Copying.txt" in this directory.
+
+
+
+// End of file INSTALL.txt

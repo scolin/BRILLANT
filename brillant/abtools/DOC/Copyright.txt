@@ -1,0 +1,18 @@
+##
+##
+## Boulanger Jean-Louis (jl.boulanger@wanadoo.fr)
+
+## WE GIVE NO WARRANTY, EXPRESSED OR
+## IMPLIED, FOR THE SOFTWARE, FILES AND/OR DOCUMENTATION PROVIDED,
+## INCLUDING, WITHOUT LIMITATION, WARRANTY OF MERCHANTABILITY
+## AND WARRANTY OF FITNESS FOR A PARTICULAR PURPOSE.
+
+## (c) Copyright 2000, BOULANGER Jean-Louis,
+## FRANCE.
+## All Rights Reserved.
+
+## Permission is granted to redistribute freely and use for any purpose,
+## commercial or private, so long as this copyright notice is retained
+## and the source code is included (with no change) free of charge with 
+## any binary distributions.
+##
