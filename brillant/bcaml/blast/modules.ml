@@ -120,6 +120,8 @@ module type MOD_SYNTAX =
       | Type_str of Ident.t * Core.kind * Core.def_type
                                                   (* type t :: k = ty *)
       | Module_str of Ident.t * mod_term          (* module X = mod *)
+(* DP : addition of the possibility to "open" modules *)
+      | Open_str of path                       (* open X *)
     val subst_typedecl: type_decl -> Subst.t -> type_decl
     val subst_modtype: mod_type -> Subst.t -> mod_type
   end
@@ -153,7 +155,8 @@ module Mod_syntax(Core_syntax: CORE_SYNTAX) =
       | Type_str of Ident.t * Core.kind * Core.def_type
                                                   (* type t :: k = ty *)
       | Module_str of Ident.t * mod_term          (* module X = mod *)
-
+(* DP : addition of the possibility to "open" modules *)
+      | Open_str of path                          (* open X *)
     let subst_typedecl decl sub =
       { kind = Core.subst_kind decl.kind sub;
         manifest = match decl.manifest with
