@@ -12,19 +12,14 @@ CP = cp
 ECHO = echo
 MAKE = make -s
 
+-include ./brillant.conf
+
 -include /etc/brillant.conf
 
 -include $(HOME)/.brillantrc
 
 
-NAMES="BOILER"
-
-PROJECTS=*X*
-
-
-PRJS0=$(shell cd $(BBENCHBASE) ; find  -maxdepth 1 -name "$(PROJETCS)")
-
-NAMES=$(shell cd $(BBENCHBASE) ; find . -maxdepth 1 -name "$(PROJETCS)")
+#NAMES="BOILER"
 
 
 # Pour un projet
@@ -48,6 +43,7 @@ status:
 	@echo "Projets		$(PRJS0)"
 	@echo "CLASS		$(CLASS)"
 	@echo "NAMES		$(NAMES)"
+	@echo "PROJECT		$(PROJECT)"
 	@echo "BBENCHBASE	$(BBENCHBASE)"
 	@echo "OUTBASE		$(OUTBASE)"
 	@echo "BINDIR		$(BINDIR)"
@@ -62,13 +58,13 @@ status:
 
 
 bench:
-	for p in $(PRJS0); do\
-	brillant -s NAME=$$p parse ;\
-	brillant -s NAME=$$p xmlcheck ;\
-	brillant -s NAME=$$p latex ;\
-	brillant -s NAME=$$p type ;\
-	brillant -s NAME=$$p gop ;\
-	brillant -s NAME=$$p prove ;\
+	for p in $(NAMES); do\
+	$(BRILLANT) -s NAME=$$p parse ;\
+	$(BRILLANT) -s NAME=$$p xmlcheck ;\
+	$(BRILLANT) -s NAME=$$p latex ;\
+	$(BRILLANT) -s NAME=$$p type ;\
+	$(BRILLANT) -s NAME=$$p gop ;\
+	$(BRILLANT) -s NAME=$$p prove ;\
 	done
 
 run: diffuse parse  xmlcheck  texte
