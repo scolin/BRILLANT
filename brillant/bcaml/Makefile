@@ -37,16 +37,16 @@ DIRS+=bxml
 DIRS+=lparser
 DIRS+=lib
 DIRS+=bparser
-#DIRS+=btyper
+DIRS+=btyper
 DIRS+=lgop 
 DIRS+=bgop
-#DIRS+=lunfold
-#DIRS+=bunfold
+DIRS+=lunfold
+DIRS+=bunfold
 
 #DIRS+=bphox
 
 #SC: 
-#DIRS+=bhll
+DIRS+=bhll
 
 #		# la conversion UML->B
 #MG#DIRS+=umlb 
