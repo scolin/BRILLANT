@@ -34,7 +34,8 @@
 #				and add a new variable ANTLR
 #
 #       June            2004    Change CodeGenerator to BCodeGenerator			V 0.12
-# 
+
+#       September       2004    Change LExpression in Expression                        V 0.13
 
 # ABTools is free software; you can redistribute it and/or modify it
 # under the terms of the GNU Lesser General Public License as published
@@ -74,7 +75,7 @@ JARNAME         = GRAMMAR.jar
 
 
 javafiles =  		\
-		LExpressionTokenTypes.java		LExpressionLexer.java			LExpressionParser.java	\
+		ExpressionTokenTypes.java		ExpressionLexer.java			ExpressionParser.java	\
 		BTokenTypes.java			BLexerTokenTypes.java						\
 		BLexer.java  				BParser.java							\
 		BPrimeTokenTypes.java			BPrimeLexer.java   			BPrimeParser.java	\
@@ -93,7 +94,7 @@ javafiles =  		\
 		GeneralisedSubstitutionLanguageTokenTypes.java 	GeneralisedSubstitutionLanguageLexer.java	GeneralisedSubstitutionLanguageParser.java
 
 classfiles =  		\
-		LExpressionTokenTypes.class		LExpressionLexer.class		LExpressionParser.class	\
+		ExpressionTokenTypes.class		ExpressionLexer.class		ExpressionParser.class	\
 		BTokenTypes.class			BLexerTokenTypes.class	 				\
 		BLexer.class                    	BParser.class						\
 		BPrimeTokenTypes.class   		BPrimeLexer.class		BPrimeParser.class	\
@@ -134,7 +135,7 @@ html :
 
 # Sans DEBUG
 # ----------
-LExpressionLexer.java LExpressionTokenTypes.java LExpressionParser.java: Expression.g
+ExpressionLexer.java ExpressionTokenTypes.java ExpressionParser.java: Expression.g
 	@echo "Generation du langage des Expressions"
 	$(ANTLR) Expression.g 2> Expression.g.err
 

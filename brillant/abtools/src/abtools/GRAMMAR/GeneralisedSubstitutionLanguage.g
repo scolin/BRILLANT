@@ -1,7 +1,7 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis
-//	Email		:	jl.boulanger@wanadoo.fr
+//	Email		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	Predicat.g
 //	Date		:	Creation 10/04/2003
 //	Descripton	:	A GSL
@@ -11,14 +11,19 @@
 //
 
 // Releases
-//	April 10 2003	v 0.1 	
+//	April 10  2003	v 0.1 	
 //     Creation
 //
-//  February 2004   v 0.2 
+//  February  2004   v 0.2 
 //     Introduce error behavior in lexer
 //
-//  July     2004   v 0.3
+//  July      2004   v 0.3
 //     Packaging and Restructuring
+//
+//  September 2004   v 0.3.1
+//     Change LExpression to Expression
+
+
 
 header
 {
@@ -29,6 +34,7 @@ header
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
 //
+
 
 
 // Import the necessary classes 
@@ -52,10 +58,10 @@ header
 // Define a Parser, calling it eneralisedSubstitutionLanguagParser
 // ---------------------------------------------------------------
 
-class GeneralisedSubstitutionLanguageParser extends LExpressionParser;
+class GeneralisedSubstitutionLanguageParser extends ExpressionParser;
 options 
 {
-        importVocab                 =   LExpression;
+        importVocab                 =   Expression;
         exportVocab			        =	GeneralisedSubstitutionLanguage;	// Call its vocabulary "predicate" 
     	k				            =	1 ;		// k tokens lookahead
 
@@ -141,7 +147,7 @@ list_identifier	:
     import abtools.ANTLR_TOOLS.*;
 }
 
-class GeneralisedSubstitutionLanguageLexer extends LExpressionLexer;
+class GeneralisedSubstitutionLanguageLexer extends ExpressionLexer;
 options 
 {
         exportVocab		        =	GeneralisedSubstitutionLanguage;

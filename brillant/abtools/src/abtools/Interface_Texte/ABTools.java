@@ -1,6 +1,6 @@
 // 
 // Author          : Boulanger Jean-Louis
-// Email           : jl.boulanger@wanadoo.fr
+// Email           : jean.louis.boulanger@wanadoo.fr
 //
 // File            : ABTools.java
 // Description     : Main class of this "Another B Tool"
@@ -90,10 +90,19 @@
 // April     2004
 //      Version 0.5
 //         Restructuring and Packaging
+//
+// September 2004
+//      Version 0.6
+//         Add switch for expression and GSL parsing
+//         Add Module variable
+//         Correct Error traitement
+//
+
 
 /**
  * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
+
 package abtools.Interface_Texte;
 
 // Java Paquetage
@@ -112,19 +121,20 @@ import antlr.*;
 import antlr.DumpASTVisitor;
 
 // Some personnal usefull paquetages
-//import info;
 import abtools.DEBUGGING.*;
 import abtools.PRINTING.*;
 import abtools.TYPING.*;
 import abtools.ANTLR_TOOLS.*;
+import abtools.CODEG.*;
 import abtools.GRAMMAR.*;
-
 
 // Root Class
 // ----------
 class ABTools {
 
-// PARAMETER of TOOLS
+    static String  module       = "ABTools.java";
+
+    // PARAMETER of TOOLS
     static int     NB_MAX_FILE  = 10000;
 
     static boolean showTree     = false;
@@ -132,9 +142,13 @@ class ABTools {
     static boolean Tex       	= false;
     static boolean Xml       	= false;
     static boolean symbolTable 	= false;
+
     static boolean bprime       = false;
     static boolean bsystem      = false;
     static boolean bevent       = false;
+    static boolean expression   = false;
+    static boolean gsl          = false;
+
     static boolean loadLinked   = false;
     static boolean normalize    = false;
     static boolean PO           = false;
@@ -143,7 +157,6 @@ class ABTools {
     static File    current;
 
 // Create Log File and the writer
-
     static File       log;
     static FileWriter logwriter;
 
@@ -152,11 +165,9 @@ class ABTools {
     static FileWriter outwriter;
 
 // List File
-
     static String[] filetodo;
 
 // Target directory, current directory by default
-
     static String   target=".";
 
 // Debug request, No debug by default
@@ -175,13 +186,19 @@ class ABTools {
     //
     static ASTterme previousGOP;
 
-    // Main Method 
+// code generation
+    static String        code = "JAVA";    // by default always JAVA
+    static abtools.CODEG.CodeGenerator cg;
+
+// Main Method 
     public static void main(String[] args) 
     {
 
 // Use a try/catch block for parser exceptions
       try 
       {
+
+	  debugging.setErrors(errors);
 
 	  filetodo = new String[NB_MAX_FILE];
 
@@ -253,7 +270,7 @@ class ABTools {
 	     if ( args[i].equals("-debug") )                     // A switch to request debug information printing
 	     {
 	      debugging_grammar = true;
-	      debugging.Enable_Debugging();
+	      debugging.Enable();
 	     }
 	     else
 	     if ( args[i].equals("-info") )
@@ -278,7 +295,13 @@ class ABTools {
 	     else
 	     if ( args[i].equals("-codeGenerator"))
 	     {
+		 // La generation de code implique une connaissance des types
+		 // de chaque objet et un lien sur les composants liés
 	      codegenerator = true;
+
+	      symbolTable   = true;    // Typage des objets
+	      loadLinked    = true;    // analyse des composants dépendants
+	      normalize     = true;    // expansion et normalisation du code
 	     }
 	     else
 	     if ( args[i].equals("-loadLinked"))
@@ -289,6 +312,16 @@ class ABTools {
 	     if ( args[i].equals("-PO"))
 	     {
 	      PO = true;
+	     } 
+	     else
+	     if ( args[i].equals("-Expression"))
+	     {
+	      expression = true;
+	     } 
+	     else
+	     if ( args[i].equals("-GSL"))
+	     {
+	      gsl = true;
 	     }
 	     else
 // It's a file or a directory
@@ -296,8 +329,9 @@ class ABTools {
 		 filetodo[j++] = args[i];
 	     else
 	     {
-		 System.out.println("PB : NB_MAX_FILE is too little :"+NB_MAX_FILE);
-		 errors.Internal   ("ABTools.java","NB_MAX_FILE is too little :" + NB_MAX_FILE );
+		 System.out.println( errors.Internal   (module,
+							"NB_MAX_FILE is too little :" + NB_MAX_FILE )
+				     );
 	     }
 	    }
 
@@ -337,7 +371,7 @@ class ABTools {
        }
        catch(Exception e) 
        {
-	   System.err.println("exception: "+e);
+	   System.err.println(errors.Application("exception: "+e));
 	   //e.fillInStackTrace(System.err);    // so we can get stack trace
 	   e.printStackTrace(System.err);
 	   // Il y avait printStackTrace() 
@@ -369,14 +403,13 @@ class ABTools {
 		else if ( f.isFile())
 		{
 		    if ( (f.getName().length()>4) &&
-		         (  f.getName().substring(f.getName().length()-4).equals(".mch") ||
-			    f.getName().substring(f.getName().length()-4).equals(".ref") ||
-			    f.getName().substring(f.getName().length()-4).equals(".imp") ||
-			    ( f.getName().substring(f.getName().length()-4).equals(".sys") && 
-			      (bsystem || bevent)
-			    )
+		         (    f.getName().substring(f.getName().length()-4).equals(".mch") ||
+			      f.getName().substring(f.getName().length()-4).equals(".ref") ||
+			      f.getName().substring(f.getName().length()-4).equals(".imp") ||
+			    ( f.getName().substring(f.getName().length()-4).equals(".sys")  && (bsystem || bevent)) ||
+			    ( f.getName().substring(f.getName().length()-4).equals(".exp") && (expression)      )
 			 )
-		       ) 
+		       )
 	            {
 			// test si le repertoire "target" existe sinon "EXIT()"
 			File tmp = new File(target);
@@ -388,7 +421,7 @@ class ABTools {
 			else
 			{
 			    // sortie car PB .....
-			    System.out.print("ERROR: The <<"+target+">> directory does not exist \n");
+			    System.out.print( errors.Application ("The <<"+target+">> directory does not exist \n"));
 			    System.exit(1);    
 			}
 			
@@ -433,8 +466,8 @@ class ABTools {
 		    else 
 		    {
 			// print somes adverticements to screen
-			System.err.println(" File must be have an extension of type .mch, .ref or .imp");
-			System.err.println(" Next file was rejected : "+f.getAbsolutePath() );
+			System.err.println(errors.Application (" File must be have an extension of type .mch, .ref or .imp"));
+			System.err.println(errors.Application (" Next file was rejected : "+f.getAbsolutePath() ));
 		    }
 		}
 		else
@@ -445,15 +478,22 @@ class ABTools {
    // BJL
    // Si fichier inexistant prevenir la liste des composants du projet
 
-		 AbstractMachine am = new AbstractMachine((MyNode) null, (ListAM) null, f.getName(), f.getParent(), debugging, (ASTterme)null);
+		    AbstractMachine am = new AbstractMachine(
+							     (MyNode) null, 
+							     (ListAM) null, 
+							     f.getName(), 
+							     f.getParent(), 
+							     debugging, 
+							     (ASTterme)null
+							     );
 		 // Introduit l'abstract machine dans le project
-		 project.Add_AM(am);
+		    project.Add_AM(am);
 
 		}
 	    }
 	    catch (FileNotFoundException fnf) 
 	    {
-		System.err.println("Cannot find file : " +f);
+		System.err.println(errors.Application ("Cannot find file : " +f));
 	    }
 	    
 	}
@@ -466,11 +506,46 @@ class ABTools {
 
 	 try 
 	 {
-	     
-
 	     AST ast;
 
 	     // Add September 2001, Many grammar in one tool ....
+	     if (expression)
+	     {
+		 ExpressionLexer lexer = new ExpressionLexer(s);
+		 lexer.setTokenObjectClass("abtools.ANTLR_TOOLS.MyToken");
+	     
+		 // Add July 2000, information file 
+		 lexer.setFilename(f);
+
+		 // Create a parser that reads from the scanner
+		 ExpressionParser parser = new ExpressionParser(lexer);
+
+		 // Add July 2000
+		 parser.setFilename(f);
+
+		 // Add May 2001
+		 parser.setDebug(debugging);
+		 parser.setErrors(errors);
+
+		 System.out.println("\n Compatibility = Expression");
+		 System.out.println("Activing the parsing ");
+	     
+		 // Pour mettre en place notre definition des noeuds....
+		 parser.setASTNodeType(MyNode.class.getName());
+
+		 MyNode.setTokenVocabulary("BExpressionTokenTypes");
+
+		 // start parsing at the compilationUnit rule
+		
+		 parser.analyse_expression();
+
+		 // do something with the tree
+		 ast = (AST)parser.getAST();
+
+		 tokenNames = parser.getTokenNames();
+		 System.out.println("End the parsing \n \n");
+	     }
+	     else
 	     if (bsystem)
 	     {
 		 BSystemLexer lexer = new BSystemLexer(s);
@@ -532,7 +607,12 @@ class ABTools {
 
 // April 2001 Modify in JULY 2001
 		 // Create an Abstract Machine field
-		 AbstractMachine am = new AbstractMachine((MyNode) ast, parser.getListAM(), f, rep, debugging, parser.getPreviousGOP());
+		 AbstractMachine am = new AbstractMachine((MyNode) ast, 
+							  parser.getListAM(), 
+							  f, 
+							  rep, 
+							  debugging, 
+							  parser.getPreviousGOP());
 
 		 // Introduit l'abstract machine dans le project
 		 project.Add_AM(am);
@@ -605,7 +685,12 @@ class ABTools {
 
 // April 2001 Modify in JULY 2001
 		 // Create an Abstract Machine field
-		 AbstractMachine am = new AbstractMachine((MyNode) ast, parser.getListAM(), f, rep, debugging, parser.getPreviousGOP());
+		 AbstractMachine am = new AbstractMachine((MyNode) ast, 
+							  parser.getListAM(), 
+							  f, 
+							  rep, 
+							  debugging, 
+							  parser.getPreviousGOP());
 
 		 // Introduit l'abstract machine dans le project
 		 project.Add_AM(am);
@@ -675,7 +760,12 @@ class ABTools {
 		 ast = (AST)parser.getAST();
 
 		 // Create an Abstract Machine field
-		 AbstractMachine am = new AbstractMachine((MyNode) ast, parser.getListAM(), f, rep, debugging, parser.getPreviousGOP());
+		 AbstractMachine am = new AbstractMachine( (MyNode) ast, 
+							   parser.getListAM(), 
+							   f, 
+							   rep, 
+							   debugging, 
+							   parser.getPreviousGOP());
 
 		 // Introduit l'abstract machine dans le project
 		 project.Add_AM(am);
@@ -746,7 +836,12 @@ class ABTools {
 
 // April 2001 Modify in JULY 2001
 		 // Create an Abstract Machine field
-		 AbstractMachine am = new AbstractMachine((MyNode) ast, parser.getListAM(), f, rep, debugging, parser.getPreviousGOP());
+		 AbstractMachine am = new AbstractMachine( (MyNode) ast, 
+							   parser.getListAM(), 
+							   f, 
+							   rep, 
+							   debugging, 
+							   parser.getPreviousGOP());
 
 		 // Introduit l'abstract machine dans le project
 		 project.Add_AM(am);
@@ -758,41 +853,43 @@ class ABTools {
 	     }
 
 // September 2001
-		 if (normalize)
+	     if (normalize && (expression != true) && (gsl != true) && (ast !=null) )
+	     {
+		 System.out.println("Begin of Normalization \n \n");
+		 
+		 Normalize Bnormalize = new Normalize();
+		 Bnormalize.setASTNodeType(MyNode.class.getName());
+		 Bnormalize.setFileName(f);
+		 Bnormalize.setErrors(errors);
+		 ListDefinition ldef = new ListDefinition();
+		 Bnormalize.setListDefinition(ldef);
+		 
+		 Bnormalize.composant(ast);
+		 
+		 ldef = Bnormalize.getListDefinition();
+		 
+		 if (ldef == null)
 		 {
-		     System.out.println("Begin of Normalization \n \n");
-
-		     Normalize Bnormalize = new Normalize();
-		     Bnormalize.setASTNodeType(MyNode.class.getName());
-		     Bnormalize.setFileName(f);
-		     Bnormalize.setErrors(errors);
-		     ListDefinition ldef = new ListDefinition();
-		     Bnormalize.setListDefinition(ldef);
-
-		     Bnormalize.composant(ast);
-
-		     ldef = Bnormalize.getListDefinition();
-
-		     if (ldef == null)
-		     {
-			 System.out.println("Definition Table : No definition");
-		     }
-		     else
-		     {
-			 System.out.println("Definition Table");
-			 System.out.println(ldef.toString());
-		     }
-
-		     ast = (AST)Bnormalize.getAST();
-
-		     System.out.println("End of Normalization \n \n");
+		     System.out.println("Definition Table : No definition");
 		 }
+		 else
+		 {
+		     System.out.println("Definition Table");
+		     System.out.println(ldef.toString());
+		 }
+
+		 errorwriter.write(Bnormalize.getErrors());
+
+		 ast = (AST)Bnormalize.getAST();
+
+		 System.out.println("End of Normalization \n \n");
+	     }
 
 
 
 // Symbol Table and typing
 
-	     if ( symbolTable && (ast != null))
+	     if ( symbolTable && (expression != true) && (gsl != true) && (ast != null))
 	     {
 		 System.out.println("Activing the typing ");
 
@@ -839,7 +936,8 @@ class ABTools {
 	     doTreeAction(f, ast, tokenNames);
 
 // XML
-	     if ( Xml && (ast != null))  // Si on a une demande de generation du Xml il est fait avant la fin.
+	     if ( Xml && (ast != null))  
+		 // Si on a une demande de generation du Xml il est fait avant la fin.
 	     {
 		 // Cette section vise a construire l'arbre XML 
 		 // a partir de l'AST avec les moyens d'ANTLR
@@ -868,11 +966,11 @@ class ABTools {
 
 // June 2003
 // Code Generator
-	     if (codegenerator && (ast != null)) // si on demande la generaion du code
+	     if (codegenerator && (ast != null)) // si on demande la generation du code
 	     {
 		 System.out.println("\n BEGIN Code generation \n");
 		 BaseAST asts =(BaseAST)ast;
-		 doCodeGeneration(f+"java",asts);
+		 doCodeGeneration(f,asts);
 		 System.out.println("\n END Code  generation \n");
 	     }
 
@@ -888,7 +986,7 @@ class ABTools {
 
 	 catch (Exception e) 
 	 {
-	     System.err.println("Exception: "+e);
+	     System.err.println(errors.Application("Exception: "+e));
 	     e.printStackTrace();                                    // so we can get stack trace		
 	 }
 	}
@@ -906,15 +1004,32 @@ class ABTools {
 	      // Add news to log file
 	      logwriter.write("File : "+f + " is not correctly parsed \n");
 
-	      System.out.println("Some trouble : null AST");
+	      System.out.println(errors.Application("Some trouble : null AST"));
 	      return;
 	  }
+	  else
+ // Ajout 2004 
+	      // -- traitement expression
+	  if (expression)
+	  {
+	      System.out.println("Begin : Tree in Lisp Form "); 
+	      System.out.println(ast.toStringList());
+	      System.out.println("End   : Tree in Lisp Form"); 
+	  }
+	  else
+	      // -- traitement du gsl
+	  if (gsl)
+	  {
+	      System.out.println("Begin : Tree in Lisp Form "); 
+	      System.out.println(ast.toStringList());
+	      System.out.println("End   : Tree in Lisp Form"); 
+	  }
+// Fin Ajout 2004
 	  else
 	  {
 	      // Add news to log file
 	      logwriter.write("File : "+f + " is correctly parsed \n");
-	  
-   
+ 
 	      if ( decompile ) 
 	      {
 		      System.out.println("BEGIN : Activing tree decompiling "); 
@@ -1018,6 +1133,7 @@ class ABTools {
 		      System.out.println("END : Activing tree decompiling "); 
 
 	      }
+
 	      if ( showTree )
 	      {
 		      System.out.println("   Activing tree showing ");      
@@ -1047,7 +1163,7 @@ class ABTools {
 	 }
 	 catch (Exception e) 
 	 {
-		  System.err.println("\n Exception: "+e);
+		  System.err.println(errors.Internal(module,"\n Exception: "+e));
 		  e.printStackTrace();                          // so we can get stack trace		
 	 }
 	}
@@ -1065,7 +1181,7 @@ class ABTools {
 	     Writer w = new OutputStreamWriter(System.out);
 
 	     // V1 on utilise ANTLR	     
-		ast.xmlSerialize(w);
+	     ast.xmlSerialize(w);
 
 	     // V2 XMLSerialize.serialize(ast);
 
@@ -1074,7 +1190,7 @@ class ABTools {
 	 }
 	 catch (Exception e) 
 	 {
-	   System.err.println("Exception: "+e);
+	   System.err.println(errors.Internal(module,"Exception: "+e));
 	   e.printStackTrace();                         // so we can get stack trace 
 	 }          
         }
@@ -1096,7 +1212,22 @@ class ABTools {
 	     tparse.setErrors(errors);
 
 	     tparse.selectTargetTex();
-	     tparse.composant(ast);
+
+// Ajout Septembre 2004
+	     if (expression)
+	     {
+		 tparse.predicate(ast);
+	     }
+	     else
+	     if (gsl)
+	     {
+		 // To be defined
+	     }
+	     else
+	     {
+		 tparse.composant(ast);
+	     }
+// Ajout septembre 2004
 
 	     out       = new File(target+"/"+f) ;
 	     outwriter = new FileWriter(out);
@@ -1124,7 +1255,7 @@ class ABTools {
 	 }
 	 catch (Exception e) 
 	 {
-	   System.err.println("Exception: "+e);
+	   System.err.println(errors.Internal(module,"Exception: "+e));
 	   e.printStackTrace();                         // so we can get stack trace 
 	 }          
         }
@@ -1141,23 +1272,56 @@ class ABTools {
    
 	     // Tree Walking
 	     BCodeGenerator tparse = new BCodeGenerator();
+
+// Code generation selection
+	     if (code.equals("JAVA"))
+	     {
+		 System.out.println("   Select JAVA Generator ");
+		 cg = new CG_JAVA();
+	     }
+	     else if (code.equals("ADA"))
+	     {
+		 System.out.println("   Select ADA Generator ");
+		 cg = new CG_ADA();
+	     }
+	     else
+	     {
+		 System.err.println(errors.Internal(module,"Selected Code Generator does not exist :"+code));
+		 cg = new CG_JAVA();
+	     }
+
+	     cg.setPath(target);
+	     cg.setErrors(errors);
+	     cg.setDebug(debugging);
+
+ 	     tparse.setCodeGenerator(cg);
+
+// Manage errors and debugging
 	     tparse.setDebug(debugging);
 	     tparse.setErrors(errors);
 
-	     tparse.composant(ast);
-
-	     out       = new File(target+"/"+f) ;
-	     outwriter = new FileWriter(out);
-
-	     outwriter.write(tparse.toString());
-
-	     outwriter.close();
+// Begin Ajout Septembre 2004
+	     if (expression)
+	     {
+		 System.err.println(errors.Application("No code generation for Expression"));
+	     }
+	     else
+	     if (gsl)
+	     {
+		 System.err.println(errors.Application("No code generation for GSL"));
+	     }
+	     else
+	     {
+		 cg.setPath(".");
+		 tparse.composant(ast);
+	     }
+// End Ajout septembre 2004
 
 	     System.out.println("   End: Activing Code generation ");      
 	 }
 	 catch (Exception e) 
 	 {
-	   System.err.println("Exception: "+e);
+	   System.err.println(errors.Internal(module,"Exception: "+e));
 	   e.printStackTrace();                         // so we can get stack trace 
 	 }          
         }
@@ -1211,10 +1375,9 @@ class ABTools {
 	}
 	catch (Exception e) 
 	{
-	    System.err.println("\n Exception: "+e);
+	    System.err.println(errors.Internal(module,"\n Exception: "+e));
 	    e.printStackTrace();                          // so we can get stack trace		
 	}
     }
 
 } // End of Class ABTools
-

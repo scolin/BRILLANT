@@ -71,6 +71,10 @@
 //   July    2004
 //    v 0.3
 //     - restructuring
+//
+//   September 2004
+//    v 1.1
+//     - modify impact of codeGeneration
 
 package abtools.ANTLR_TOOLS;
 
@@ -84,7 +88,7 @@ public class info implements Defaults
 
     public static void info () 
     {
-     System.out.println("ABTools is a -Another B Tools- produced by ANTLR 2.7.2");
+     System.out.println("ABTools is a -Another B Tools- produced by ANTLR 2.7.4");
      System.out.println("Author "+author+", version "+version);
     }
 
@@ -107,7 +111,7 @@ public class info implements Defaults
      System.out.println(" -target directory      : Target for the output                            ");
      System.out.println(" -tex                   : Generate TEX source in <target> directory        ");
      System.out.println(" -xml                   : Generate xml source                              ");
-     System.out.println(" -codeGenerator         : Generate JAVA code                               ");
+     System.out.println(" -codeGenerator         : Generate JAVA code this switch imply -symbolTable, -normalize and -loadLinked");
     }
 
     public static void usage () 

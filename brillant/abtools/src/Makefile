@@ -42,6 +42,7 @@
 #	May		2003	Add all_clean that destroy antlr temporary file in ANTLR dir 	V 0.6
 #       April           2004    Restructuring and Packaging                                     V 0.6.5
 #       July            2004    Stabilized                                                      V 0.7
+#       September	2004	Add CodeGenerator Class						V 0.8
 
 ANTLR_RUN_TIME_CLASSES = \
 	antlr/DefineGrammarSymbols.class \
@@ -118,6 +119,7 @@ Distribution_FILES = \
 	abtools/TYPING/*.class \
 	abtools/ANTLR_TOOLS/*.class \
 	abtools/GRAMMAR/*.class \
+	abtools/CODEG/*.class \
 	abtools/Interface_Texte/*.class
 
 0help:
@@ -137,7 +139,8 @@ all:						# Build all
 	$(CD) abtools/PRINTING;    		make install
 	$(CD) abtools/TYPING;      		make install
 	$(CD) abtools/ANTLR_TOOLS; 		make install
-	$(CD) abtools/GRAMMAR ;      		make install 
+	$(CD) abtools/CODEG   ;                 make install 
+	$(CD) abtools/GRAMMAR ;      		make install
 	$(CD) abtools/Interface_Texte ;        	make install
 #	$(CD) abtools/Interface_Graphique ;	make install
 
@@ -146,6 +149,7 @@ clean:						# Destroy all produced files
 	$(CD) abtools/PRINTING;    		make clean
 	$(CD) abtools/TYPING;      		make clean
 	$(CD) abtools/ANTLR_TOOLS; 		make clean
+	$(CD) abtools/CODEG;			make clean
 	$(CD) abtools/GRAMMAR;      		make clean
 	$(CD) abtools/Interface_Texte ;     	make clean 
 #	$(CD) abtools/Interface_Graphique ; 	make clean

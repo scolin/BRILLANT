@@ -1,11 +1,11 @@
 // 
 // 	Author		:	Boulanger Jean-Louis	
-//	EMAIL		:	jl.boulanger@wanadoo.fr
-// 	File		:	Typing.g
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
+// 	File		:	BTyping.g
 //	Date		:	Creation 03/06/2000
 //	Descripton	:	Typing based on Tree Walker for Another B Parser written in ANTLR
 //	
-//	Copyright 2000-2002 Boulanger Jean-Louis
+//	Copyright 2000-2004 Boulanger Jean-Louis
 //
 
 // Releases
@@ -79,17 +79,23 @@
 //              This case appear during normalization
 //              - Add the local variable module
 //              - Introduce SUBST_DEF and EXP_DEF Tolen for help treewalking.
+//
 // April        2004    v 0.5
 //              - renaming
 //              - Packaging and Restructuring
- 
+//
+// September    2004    v 0.6 
+//              - Pretty Printing
+//              - enable errors management in SymbolTable
+
+
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
 //
 
 // /**
-//  * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+//  * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
 //  **/
 
 header 
@@ -102,6 +108,7 @@ header
 //-----------------------------------------------------------------------------
 
 {
+// usefull packages
 	import java.io.*;
 
 	import antlr.debug.misc.*;
@@ -172,6 +179,9 @@ options
 
 	private boolean typant    = false;
 
+// access to symbol table
+    public MySymbolTable symbolTable = new MySymbolTable();
+
 
 // Error Messages
 // ==============
@@ -180,6 +190,7 @@ options
 	public void setErrors (ErrorMessage err)
 	{
 		errors = err;
+        symbolTable.setErrors(err);
 	}
 
 	public String getErrors ()
@@ -221,8 +232,6 @@ options
 // Gestion de la table des symboles
 // ================================
 
-// access to symbol table
-    public MySymbolTable symbolTable = new MySymbolTable();
 
 // source for names to unnamed scopes
     protected int unnamedScopeCounter = 0;
@@ -1098,16 +1107,18 @@ constants	:
 				)
 		;
 
-sets		:		#("SETS"							
-				  	sets_declaration
-				)
-		;
+sets		:
+            #("SETS"							
+                sets_declaration
+            )
+;
 
 
 // Extension B', on autorise soit le caractere ; ou le caractere , 
 // cela permet de rendre uniforme la notation B
 
-sets_declaration:		#(B_SEMICOLON  sets_declaration   sets_declaration)
+sets_declaration:
+                #(B_SEMICOLON  sets_declaration   sets_declaration)
 		| 		#(B_COMMA      sets_declaration   sets_declaration)
 		|		set_declaration	
 		;
@@ -1141,7 +1152,7 @@ set_declaration :
 
 is_record returns [Type type]
 {
-		type  	= new Type();
+            type  	= new Type();
 	Type 	tmp1  	= new Type();
 }
 		:		#(t1:"rec"  
@@ -1175,7 +1186,8 @@ is_record returns [Type type]
 ;
 
 valuation_set[AST set] returns [Type type]
-{		type  = new Type();
+{
+            type  = new Type();
 	Type 	tmp1  = new Type();
 	Type 	tmp2  = new Type();
 }

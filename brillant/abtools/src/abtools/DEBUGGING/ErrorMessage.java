@@ -24,7 +24,10 @@
 //       Packaging and Restructuring
 // July      2004 v 0.3
 //       Stabilized
-
+// September 2004 v 0.4
+//       Add a Application warning ..
+//       Add CodeGenerator Errors and Warning
+//
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.
@@ -122,6 +125,13 @@ public class ErrorMessage
 	return Add("Project ERROR : The B file <" + id +"> is not found");
     }
 
+    // APPLICATION WARNING
+    // ===================
+    public String Application (String msg)
+    {
+	    currentMessageError[currentError] = "WARNING msg :" + msg ;
+	    return currentMessageError[currentError++];
+    }
 
     // SEMANTIC ERROR
     // ==============
@@ -163,6 +173,21 @@ public class ErrorMessage
     {
 	return Add("Typing   ERROR : The type <" + id1 + "> is not inversible");
     }
+
+    // CodeGenerator ERROR and WARNING
+    // ===============================
+
+    public String NotImplementation (String id1)
+    {
+	return Add("CodeGenerator WARNING : The B component <" + id1 + "> is not an implementation.");
+    }
+
+
+    public String NotAllowedInImp (String code)
+    {
+	return Add("CodeGenerator ERROR : " + code + " is not allowed in an implementation.");
+    }
+
 
     /** 
      * Convert this table to a string 

@@ -1,7 +1,7 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis	
-//	EMAIL		:	jl.boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	TreeWalker.g
 //	Date		:	Creation 27/03/2000
 //	Descripton	:	Tree Walker for Another's B Parser written in ANTLR
@@ -69,7 +69,8 @@
 // 
 //  April     2004  v 0.3.5
 //              - Packaging
-
+//  September 2004  v 0.3.5.1
+//              - correct some commentary
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -89,6 +90,7 @@ header
 //-----------------------------------------------------------------------------
 
 {
+// usefull packages
 	import java.io.*;
 
 	import antlr.debug.misc.*;
@@ -147,9 +149,7 @@ options
 	}
 
 
-// Section for selecting the target ASCII/XML/HTML/TEX or 
-// more interesting ADA/C/JAVA
-
+// Section for selecting the target ASCII/XML/HTML/TEX 
 	public 		int ASCII 		= 0;
 	public 		int XML			= 1;
 	public		int HTML		= 2;

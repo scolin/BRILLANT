@@ -1,13 +1,13 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis
-//	Email		:	jl.boulanger@wanadoo.fr
+//	Email		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	Expression.g
 //	Date		:	Creation 10/07/2003
 //	Descripton	:	Another B Parser written in ANTLR
 //
 //	
-//	Copyright 2003 Boulanger Jean-Louis
+//	Copyright 2003-2004 Boulanger Jean-Louis
 //
 
 // Releases
@@ -15,6 +15,9 @@
 //     	- Creation
 //  July 2004               v 0.2
 //      -Restructuring and packaging
+//  September 2004          v 0.3
+//      - Pretty Print
+//      - Change LExpression in Expression
 
 
 //
@@ -48,10 +51,10 @@ header
 // Define a Parser, calling it ExpressionParser
 // ---------------------------------------------
 
-class LExpressionParser extends Parser;
+class ExpressionParser extends Parser;
 options 
 {
-    exportVocab			        =	LExpression;	    // Call its vocabulary "predicate" 
+    exportVocab			        =	Expression;	    // Call its vocabulary "predicate" 
     k				            =	1;		        // k tokens lookahead
 
     codeGenMakeSwitchThreshold 	= 	2;  		    // Some optimizations
@@ -863,10 +866,10 @@ dummy 		:
     import abtools.ANTLR_TOOLS.*;
 }
 
-class LExpressionLexer extends Lexer;
+class ExpressionLexer extends Lexer;
 options 
 {
-    exportVocab		        =	LExpression;		
+    exportVocab		        =	Expression;		
 	caseSensitive		    =	true	;
 	caseSensitiveLiterals	=	true	;
 

@@ -21,6 +21,10 @@
 //
 // July     2004   v 0.4
 //       Stabilized
+//
+// September 2004  v 1.1
+//       Add informations and service for variable implementation
+//       Add ErrorMessages treatment
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.
@@ -43,7 +47,8 @@ public class MySymbolTable
 {
 
     // Activate or Desactivate Debug information 
-    private DEBUG debugging ;
+    private DEBUG         debugging ;
+    private ErrorMessage  errors;
 
     private int MAX_SCOPE     = 10;
     private int MAX_STRING    = 100;
@@ -80,6 +85,10 @@ public class MySymbolTable
 	debugging = newdebug;
     }
 
+    public void setErrors (ErrorMessage newerrors)
+    {
+	errors = newerrors;
+    }
 
     /** 
      * push a new scope onto the scope stack.
@@ -102,7 +111,6 @@ public class MySymbolTable
 	if(size > 0)
 	    scopeStack.removeElementAt(size - 1);
     }
-
 
 
     /** 

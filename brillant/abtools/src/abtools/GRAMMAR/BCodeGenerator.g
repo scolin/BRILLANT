@@ -1,57 +1,63 @@
-//-----------------------------------------------------------------------------
 // 
 // 	Author		:	Boulanger Jean-Louis	
-//	EMAIL		:	jl.boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	BCodeGenerator.g
 //	Date		:	Creation 27/03/2003
 //	Descripton	:	Code Generator for Another B Parser written in ANTLR
 //	
-//	Copyright 2000-2003 Boulanger Jean-Louis
+//	Copyright 2000-2004 Boulanger Jean-Louis
 //
 
 // Releases
-//	March 	2003	v 0.1 	Creation
-//  June    2003    v 0.2    First student version
-//  July    2003    v 0.2.1  First professor version
+//	March 	  2003	  v 0.1    Creation
+//  June      2003    v 0.2    First student version
+//  July      2003    v 0.2.1  First professor version
 //                              - Pretty printing
 //                              - Modify list_func_call rule
-//  June    2004    v 0.2.2  Passage de CodeGenerator a BCodeGenerator
-//                           Pretty-Printing
+//  June      2004    v 0.2.2  Passage de CodeGenerator a BCodeGenerator
+//                             Pretty-Printing
+//  Septembre 2004    v 0.2.3
+//                             Mise en place d'un début de génération de code JAVA
+//
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
 //
 
-// /**
-//  * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
-// **/
-
 header 
 {
     package abtools.GRAMMAR;
 }
 
-// Import the necessary classes 
-//-----------------------------------------------------------------------------
+// /**
+//  * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+// **/
 
-// A verifier ...
+
+// Import the necessary classes 
+// -----------------------------
 
 {
 	import java.io.*;
-	import java.util.*; 	// Necesaire pour gerer la classe Date pour creer des variables temporales uniques
+
+// Necesaire pour gerer la classe Date pour creer 
+// des variables temporelles uniques
+	import java.util.*;
+
 	import antlr.debug.misc.*;
 	import antlr.DumpASTVisitor;
 
-    import abtools.TYPING.*;
+// Our Packages
     import abtools.ANTLR_TOOLS.*;
     import abtools.DEBUGGING.*;
     import abtools.PRINTING.*;
-
+    import abtools.CODEG.*;
 }
 
 // Define a Tree Walker
-//-----------------------------------------------------------------------------
+//---------------------
 
 class BCodeGenerator extends TreeParser;
 options
@@ -60,7 +66,7 @@ options
     buildAST 	    = false;
     ASTLabelType 	= "MyNode";
  
-        // Copied following options from java grammar.
+// Copied following options from java grammar.
     codeGenMakeSwitchThreshold = 3;
     codeGenBitsetTestThreshold = 4;
 
@@ -70,6 +76,8 @@ options
 // Indtroduce some behaviours....
 
 {
+// Module description
+    String module = "BCodeGenerator";
 
 // Tabulation Management
 	private static INDEX index = new INDEX();
@@ -95,75 +103,67 @@ options
 		debug = newdebug;
 	}
 
-//     private static CodeGenerator cg;
 
-// 	public void setCodeGenerator ( CodeGenerator newcg)
-// 	{
-// 		cg = newcg;
-// 	}
+// Manage the code Generator
+	public		int ADA			= 10;
+    public      int JAVA        = 11;
 
+    public      int currenttarget = 0;
 
-	// Le printer courant
-	public		Writer 	file;
-	private 	OUT 	out ;
+    private static CodeGenerator cg;
 
-	public void	selectTargetFile (Writer newfile)
+ 	public void setCodeGenerator ( CodeGenerator newcg)
+ 	{
+ 		cg = newcg;
+ 	}
+
+	public void	selectTarget(int target )
 	{
-		file = newfile;
+		currenttarget = target;
+
+// Contrainte de conception
+// JAVA n'est pas fortiche avec le switch, on ne peut pas mettre de chaine 
+// de caractere dans le switch et le case doit etre valuee
+
+		if (target == JAVA) 
+			cg = new CG_JAVA();
+		else if (target == ADA)
+            cg = new CG_ADA();
+        else
+		{
+			errors.Internal		(	module,
+                                    "la cible " + target + " n'existe pas (fct:selectTarget)"
+                                );
+		}
+	}
+
+	public String	currentTarget ()
+	{
+
+// Contrainte de conception
+// JAVA n'est pas fortiche avec le switch, on ne peut pas mettre de chaine 
+// de caractere dans le switch et le case doit etre value.
+
+		if (currenttarget == JAVA)
+			return ("JAVA");
+		else if (currenttarget == ADA)
+			return ("ADA");
+		else
+		{
+			return (null);
+		}
 	}
 
 
-
-// Section for printing 
-	
-	protected	StringBuffer myBuffer;
-
-
-
-    protected void PrintToString( StringBuffer st) 
-    {
-        myBuffer.append(st);
-    }
-
-    protected void PrintToString( String st) 
-    {
-        myBuffer.append(st);
-    }
-    
-    protected void PrintToStringln( StringBuffer st) 
-    {
-        myBuffer.append(st);
-    }
-
-    protected void PrintToStringln( String st) 
-    {
-        myBuffer.append(st);
-    }
-	
-	//protected	StringBuffer TmpInst;
-	//protected	StringBuffer TmpPred;
-
-//chaines pour le retour des instructions
-
-    StringBuffer tmp1 = new StringBuffer();
-    StringBuffer tmp2 = new StringBuffer();
-    StringBuffer tmp3 = new StringBuffer();
-
-	void initializeModule()
+	void InitializeModule()
 	{
-		myBuffer = new StringBuffer();
-		//TmpInst = new StringBuffer();
-		//TmpPred = new StringBuffer();
+      
 	}
 
-	void finalizeModule()
+	void FinalizeModule()
 	{
 	
-		// au cas ou ....
 	}
-
-
-
 }
 
 // Grammar become HERE
@@ -172,221 +172,204 @@ options
 /** 
  *  Root Rule
  **/
-composant 	:
-{
-	initializeModule();
-}
-				(
-		 			machine
-				|	refinement
-				|	implementation
-				)
-{
-	finalizeModule();
-}
-		;
+composant
+:
+        (	machine
+        |	refinement
+        |	implementation
+        )
+;
 
 /**
  * THREE type of B composants simple name or with one or more parameters
  **/
-
-machine         :	#(tt:"MACHINE"
-                        paramName
-                        clauses
-                	)
-                ;
-
-refinement      :	#(tt:"REFINEMENT"
-                        paramName
-                        clauses
-                    )
-                ;
-
-implementation  :	#(tt:"IMPLEMENTATION"
+machine
 {
-	;
-}
-                		paramName                       
+    String tmp = "To Be Defined";
+}   :
+    #("MACHINE"
+         tmp = pparamName
 {
-	;
+    System.err.println(errors.NotImplementation (tmp)); 
 }
-                		clauses
+         clauses
+    )
+;
+
+refinement 
 {
-	;
+    String tmp = "To Be Defined";
+}   :	
+    #("REFINEMENT"
+         tmp =pparamName
+{
+    System.err.println(errors.NotImplementation (tmp)); 
+}           
+         clauses
+    )
+;
+
+pparamName	returns [String currentName]
+{
+    currentName = "To Be Defined";
+}   :
+    #(B_LPAREN name:B_IDENTIFIER 		
+{
+	currentName = #name.getText();
+} 
+        listTypedIdentifier
+    )			
+|
+    name1:B_IDENTIFIER
+{
+	currentName = #name1.getText();
 }
-                    )
-                ;
+;
 
-clauses		: 	(clause)*
-		;
+implementation  
+{
+    String tmp = "To Be Defined";
+}   :
+    #("IMPLEMENTATION"
+{
+	InitializeModule();
+}
+        tmp = pparamName
+{
+    System.out.println("Module en cour :"+tmp);
+	cg.BeginGen(tmp);
 
-clause		:       refines 
-            |      	link
-            |	    sets
-            |      	values
-            |      	constants
-            |      	properties
-            |      	variables
-            |      	invariant
-            |      	assertions
-            |      	definitions
-            |      	initialisation
-			|      	operations  
-		;
+}
+        clauses
+{
+    cg.EndGen();
+	FinalizeModule();
+}
+    )
+;
+
+clauses
+: 	
+    (clause)*
+;
+
+clause:
+        refines 
+|      	link
+|	    sets
+|      	values
+|      	constants
+|      	properties
+|      	variables
+|      	invariant
+|      	assertions
+|      	definitions
+|      	initialisation
+|      	operations  
+;
 
 /**
  *  For all Name with parameters
  **/
 
-paramName	:	#(B_LPAREN name:B_IDENTIFIER 		
-{
-	;
-} 
-				listTypedIdentifier
-{
-	;
-}
-			)			
-			|
-				name1:B_IDENTIFIER
-{
-	;
-}
-		;
+paramName	:	
+    #(B_LPAREN 
+        name:B_IDENTIFIER 
+        listTypedIdentifier
+    )			
+|   name1:B_IDENTIFIER
+;
 
-listTypedIdentifier: 	
-            #(B_COMMA
-				listTypedIdentifier	
-{
-	;
-}
-			 	listTypedIdentifier
-			)	
-			|	typedIdentifier
-		;
+listTypedIdentifier:
+    #(B_COMMA
+        listTypedIdentifier	
+        listTypedIdentifier
+    )	
+|	typedIdentifier
+;
 
-typedIdentifier	:
-			#(B_INSET
-				nameRenamed
+typedIdentifier	
 {
-	;
-}
-			tmp1=	predicate 
-			)	
-			|	nn:nameRenamed
-{
-	;
-}
+    String tmp;
+}  :
+    #(B_INSET
+        nameRenamed
+        tmp = predicate 
+     )	
+    |	nameRenamed
+;
 
-		;
+constraints	
+{
+    String tmp;
+}  :
+    #("CONSTRAINTS"
+		tmp =	predicate
+     )
+;
 
-constraints	:
-            #(tt:"CONSTRAINTS"
-{
-	;
-}
-			tmp1 =	predicate
-{
-	;
-}
-			)
-		;
+link:
+        uses 
+    |	includes
+    |	sees
+    |	extendeds
+    |	promotes
+    |	imports
+;
 
-link		:	uses 
-			|	includes
-			|	sees
-			|	extendeds
-			|	promotes
-			|	imports
-		;
+extendeds	:	
+    #("EXTENDS"
+        listInstanciation
+    )
+;
 
-extendeds	:	#(tt:"EXTENDS"
-{
-	;
-}
-				listInstanciation
-{
-	;
-}
-			)
-		;
+uses:
+    #("USES"
+            listNames
+	)
+;
 
-uses		:	#(tt:"USES"
-{
-	;
-}
-				listNames			
-{
-	;
-}
-			)
-		;
+includes:
+    #("INCLUDES"
+            listInstanciation
+     )
+;
 
-includes	:	#(tt:"INCLUDES"
-{
-	;
-}
-				listInstanciation
-{
-	;
-}
-			)
-		;
+sees:
+    #(tt:"SEES"
+        listNames
+    )
+;
 
-sees		:	#(tt:"SEES"
-{
-	;
-}
-				listNames
-{
-	;
-}
-			)
-		;
+listNames	:	
+    #(B_COMMA 
+        listNames
+        nameRenamed
+    )
+    |	nameRenamed
+;
 
-listNames	:	#(B_COMMA 
-				listNames
-{
-	;
-} 
-				nameRenamed
-			)
-			|	nameRenamed
-		;
+listInstanciation:	
+    #(B_COMMA 
+        listInstanciation
+        paramRenameValuation
+     )
+    |	paramRenameValuation
+;
 
-listInstanciation:	#(B_COMMA 
-				listInstanciation
-{
-	;
-}
-				paramRenameValuation
-			)
-			|	paramRenameValuation
-		;
-
-paramRenameValuation :	#(t3:B_LPAREN 
-				paramRenameValuation
-{
-	;
-}
-				list_New_Predicate
-{
-	;
-}
-			)
-			|	nameRenamed
+paramRenameValuation :	
+    #(B_LPAREN 
+            paramRenameValuation
+            list_New_Predicate
+     )
+    |	nameRenamed
  		;
 
-imports		:	#(tt:"IMPORTS"
-{
-	;
-}
-				  listInstanciation
-{
-	;
-}
-			)
-		;
+imports	:
+	#("IMPORTS"
+         listInstanciation
+     )
+;
 
 promotes	:	#(tt:"PROMOTES"
 {
@@ -522,16 +505,10 @@ is_record	:
 }
 			)
 			|
-			#(t01:"struct"
-{
-	;
-}
-				listrecord
-{
-	;
-}
-			)
-		;
+#("struct"
+        listrecord
+    )
+;
 
 valuation_set	:	#(B_CURLYOPEN
 {
@@ -629,7 +606,7 @@ parent_couple	:	#(t1:B_MAPLET
 	;
 }
 				a_set_value
-			)
+    )
 			|	a_set_value
 		;
 
@@ -658,18 +635,20 @@ a_set_value	:		name:B_IDENTIFIER
 }
 		;
 
-a_record	:	#(B_SELECTOR 
-				name:B_IDENTIFIER
+a_record
 {
-	;
-}
-			tmp1 =	predicate
+    String tmp1;
+}  	:
+            #(B_SELECTOR 
+				name:B_IDENTIFIER
+			    tmp1 =	predicate
 			)
 			|	
 			tmp1 =	predicate			
 		;
 
-values		:	#(tt:"VALUES"
+values		:	
+            #(tt:"VALUES"
 {
 	;
 }
@@ -680,7 +659,8 @@ values		:	#(tt:"VALUES"
 			)
 		;
 
-list_valuation	:	#(tt:B_SEMICOLON 
+list_valuation	:	
+            #(tt:B_SEMICOLON 
 				list_valuation 
 {
 	;
@@ -690,7 +670,8 @@ list_valuation	:	#(tt:B_SEMICOLON
 			|	set_valuation
 		;
 
-set_valuation	:	#(tt:B_EQUAL 
+set_valuation	:
+            #(tt:B_EQUAL 
 				name:B_IDENTIFIER
 {
 	;
@@ -704,137 +685,99 @@ set_valuation	:	#(tt:B_EQUAL
 //	un ensemble de valeur
 //	un intervalle avec ou sans parenthese		=> (1..5) est surement du B'
 
-new_set_or_constant_valuation:
+new_set_or_constant_valuation
+{
+    String tmp1;
+}
+:
 			 tmp1 =	predicate
 ;
 
-set_interval_value:	#(tt:B_EQUAL 
-				a:B_IDENTIFIER
-{
-	;
-}
+set_interval_value:	
+            #(B_EQUAL 
+				B_IDENTIFIER
 				interval_declaration
 			)
 		;
 
-interval_declaration:	#(tt:B_RANGE 
+interval_declaration
+{
+    String tmp1;
+}  :
+        #(B_RANGE 
 			tmp1 =	predicate
-{
-	;
-}
 			tmp1 =	predicate
 			)
-		;
+;
 
 
-set_rename_value:	#(tt:B_EQUAL 
-				name1:B_IDENTIFIER
+set_rename_value:	
+        #(B_EQUAL 
+            B_IDENTIFIER
+            B_IDENTIFIER
+        )
+    ;
+
+properties	
 {
-	;
-}
-				name2:B_IDENTIFIER
-{
-	;
-}
-			)
-
-		;
-
-properties	:	#(tt:"PROPERTIES"
-{
-	;
-}
+    String tmp1;
+}  :
+    #("PROPERTIES"
 			tmp1 =	predicate
-{
-	;
-}
-			)
-		;
+     )
+;
 
-variables	:	#(t0:"VARIABLES"
-{
-	;
-} 
-				listTypedIdentifier
-{
-	;
-}
-			)
-			|
-			#(t1:"ABSTRACT_VARIABLES"
-{
-	;
-} 
-				listTypedIdentifier
-{
-	;
-}
-			)
-			|
-			#(t2:"VISIBLE_VARIABLES"
-{
-	;
-} 
-				listTypedIdentifier
-{
-	;
-}
-			)
-			|
-			#(t4:"CONCRETE_VARIABLES"
-{
-	;
-}
-				listTypedIdentifier
-{
-	;
-}
-			)
-			|
-			#(t5:"HIDDEN_VARIABLES"
-{
-	;
-}
-				listTypedIdentifier
-{
-	;
-}
-			)
-		;
+variables	:	
+    #("VARIABLES"           gTypedIdentifier	)
+|   #("ABSTRACT_VARIABLES"	gTypedIdentifier	)
+|	#("VISIBLE_VARIABLES"	gTypedIdentifier	)
+|	#("CONCRETE_VARIABLES"	gTypedIdentifier	)
+|	#("HIDDEN_VARIABLES"	gTypedIdentifier	)
+;
 
-invariant	:	#(tt:"INVARIANT"
+gTypedIdentifier
 {
-	;
+    String tmp1;
 }
-			tmp1 =	predicate
+:
+      #(B_COMMA   gTypedIdentifier  gTypedIdentifier)
+    | #(B_INSET
+            name1:nameRenamed
 {
-	;
+    cg.DecVar(#name1.getText(),#name1.getBType().toString());
 }
-			)
-		;
-
-
-
-definitions	:	#(tt:"DEFINITIONS"
+			tmp1 = predicate 
+      )	
+    | (name2:nameRenamed
 {
-	;
+    cg.DecVar(#name2.getText(),#name2.getBType().toString());
 }
-				list_def
-{
-	;
-}
-			)
-		;
+      )
+;
 
-list_def	:	#(tt:LIST_DEF
-				list_def
+invariant
 {
-	;
-} 
-				definition
-			)
-			|	definition
-		;
+    String tmp;
+}
+  :
+    #("INVARIANT"
+         tmp = predicate
+     )
+;
+
+definitions	:
+    #("DEFINITIONS"
+         list_def
+     )
+;
+
+list_def:
+    #(LIST_DEF
+        list_def 
+        definition
+     )
+    |	definition
+;
 
 /**
  *  Attention deux cas
@@ -842,206 +785,234 @@ list_def	:	#(tt:LIST_DEF
  *     - un acces a un fichier de definition
  **/
 
-definition	:	#(t1:B_DOUBLE_EQUAL 
-				paramName
-{
-	;
-}
-				formalText
-			)
-			|	t3:B_ASTRING
-{
-	;
-}
-		;
+definition	:	
+        #(B_DOUBLE_EQUAL 
+            paramName
+            formalText
+        )
+        |	B_ASTRING
+;
 
-formalText	:	tmp1 =	predicate
-			|	instruction
-			|	operation
-		;
+formalText	
+{
+    String tmp1;
+}
+  :	
+        tmp1 =	predicate
+    |	instruction
+    |	operation
+;
 
-assertions	:	#(tt:"ASSERTIONS"
-{
-	;
-}
-				list_assertions
-{
-	;
-}
-			)
-		;
+assertions	:	
+    #("ASSERTIONS"
+            list_assertions
+     )
+;
 
-list_assertions	:	#(tt:B_SEMICOLON  
-				list_assertions
+list_assertions	
 {
-	;
+    String tmp1;
 }
-				list_assertions
-			)
-			|	
-			tmp1 =	predicate
-		;
+    :
+    #(B_SEMICOLON  
+          list_assertions
+          list_assertions
+     )
+|	
+    tmp1 =	predicate
+;
 
-initialisation	:	#(tt:"INITIALISATION"
+initialisation	:	
+    #("INITIALISATION"
 {
-	;
+   cg.Constructor();
+   cg.BeginOp();
 }
-				  instruction
+            instruction
 {
-	;
+   cg.EndOp();
 }
-			)
-		;
+     )
+;
 
-operations	:	#(tt:"OPERATIONS"
-{
-	;
-}
-				listOperation
-{
-	;
-}
-			)
-		;
+operations	:	
+    #("OPERATIONS"
+        listOperation
+	)
+;
 
-listOperation	:	#(tt:B_SEMICOLON 
-				listOperation
-{
-	;
-}
-				operation
-			)
-			|	operation
-		;
+listOperation	:	
+    #(B_SEMICOLON 
+        listOperation
+        operation
+    )
+|	operation
+;
 
-operation	:	#(tt:OP_DEF
-				operationHeader
+operation	:	
+    #(OP_DEF
+        operationHeader
 {
-	;
+   cg.BeginOp();
 }
-				instruction
+        instruction
 {
-	;
+   cg.EndOp();
 }
-			)
-		;
+    )
+;
 
-operationHeader	:	#(tt:B_OUT
-				listTypedIdentifier
+operationHeader	
 {
-	;
+    String pp = "To Be defined";
 }
-				paramName 
-// au cas ou			listTypedIdentifier 		
+:	
+     #(B_OUT
+         pp = opNameParameter
+         opparamName[pp]
+     )
+ |	
+    opparamName[""]
+;
+
+// For generation we use a specific paramName rule.
+// in this case we begin the generation of operation profil name(entrie parameter, 
+// and we stop
+
+opparamName [String pOut]
 {
-	;
+    String res  = "";
 }
-			)		
-			|	paramName
-		;
+:
+    #(B_LPAREN 
+        name:B_IDENTIFIER 
+        res = opNameParameter
+{
+    res = cg.constructOPHeader(#name.getText(),res + pOut);
+    cg.Constructor(res);
+}
+    )
+|
+    (
+        name1:B_IDENTIFIER
+{
+    res = cg.constructOPHeader(#name1.getText(),"" + pOut);
+    cg.Constructor(res);
+}
+    )
+;
+
+opNameParameter returns [String out]
+{
+    String tmp1, tmp2;
+                 out = "Not Defined";
+}
+:
+    #(B_COMMA
+        tmp1 = opParameters
+        tmp2 = opNameParameter
+{
+    out = cg.concatParam(tmp1, tmp2);
+}
+    )
+|	out = opParameters
+;
+
+opParameters returns [String out]
+{
+    String tmp;
+           out = "Not Defined";
+}  
+:
+    #(B_INSET
+        n1:nameRenamed
+        tmp = predicate 
+{
+    out = cg.constructDecVar(n1.getText(), n1.getBType().toString());
+}
+     )	
+    |
+	(   n2:nameRenamed
+{
+    out = cg.constructDecVar(n2.getText(), n2.getBType().toString());
+}
+    )
+;
 
 /**
  * The Generalised Substitution Language
  **/
 
-instruction	:	#(t1:PARALLEL 	
-				instruction 			
+instruction	
 {
-	;
+    String tmp1="";
+    String tmp2= "";
+    String tmp3= "";
+}  
+:
+    #(PARALLEL 	
+            instruction
+            instruction
+{
+    System.err.println(errors.NotAllowedInImp("PARALLEL -- subst ||"));
 }
-			 	instruction
-			)
-			|
-			#(t2:SEQUENTIAL	
+     )
+    |
+    #(SEQUENTIAL
+            instruction
 {
-	PrintToStringln("{");
+    cg.Sequential();
 }
-
-				instruction
-				instruction
+            instruction
+     )
+    |
+    #("skip"
 {
-	PrintToStringln("}");
+	cg.Comment(" Skip -- do nothing");
 }
-
-			)
-			|
-			#(t3:"skip"
+    )
+|
+    #("BEGIN"
 {
-	;
+	cg.BeginOp();
 }
-			)
-			|
-			#(t4:"BEGIN"
+        instruction
 {
-	PrintToStringln("{");
-}
-				instruction
-{
-
-	PrintToStringln("}");
+    cg.EndOp();
 } 
-			)
-			|
-			#(t5:"PRE" 
-			tmp1 = 	predicate
+    )
+|
+    #("PRE" 
+        tmp1 = 	predicate
 {
-	PrintToString("assert " +tmp1 + " ;");
+    System.err.println(errors.NotAllowedInImp("PRE -- subst p | I"));
 }
-
-				instruction
-
-			)
-			|
-			#(t6:"ASSERT" 				
-
-			tmp1 =	predicate
+        instruction
+    )
+|
+    #("ASSERT"
+        tmp1 =	predicate
+        instruction
+    )
+|	
+    #("IF"
+        tmp1 =	predicate
+        branche_then
+        (branche_elsif)*
+        (branche_else)?
+    )
+|
+    #("CHOICE"
+        list_or
 {
-	PrintToString("assert " +tmp1 + " ;");
+    System.err.println(errors.NotAllowedInImp("CHOICE -- subst I [] J"));
 }
-
-				instruction
+    )
+|
+    #("CASE"
+        tmp1 =	predicate 
 {
-	;
-}
-			)
-			|	
-			#(t7:"IF"
-{
-	;
-}
- 			tmp1 =	predicate
-				branche_then
-				(branche_elsif)*
-				(branche_else)?
-{
-	;
-}
-				)
-			|
-			#(t8:"CHOICE"
-{
-	;
-}
-				list_or
-{
-	;
-}
-			)
-			|
-			#(t9:"CASE"
-
-			tmp1 =	predicate 
-{
-//hay que crear una variable y depues asignarle el contenido de tmp1;
-//el nombre de la variable temporal creada se almacena en tmp2
-//
-
-//?????????????????// como sabemos que es lo que devuelve predicate (entero, real,...) para poder darle tipo a la variable?
-//?????????????????//habra que obtener el tipo de la respuesta...
-
-	//obtenemos la fecha y la hora actual para llamar asi a la variable 
-
-	tmp2.append("tmp"); 	//la variable debe comenzar por letra y no por numero
+	tmp2 = "tmp"; 	//la variable debe comenzar por letra y no por numero
 	Date fec = new Date(); 
 	int  dat=fec.getDay();
 	int hor=fec.getHours();
@@ -1049,41 +1020,31 @@ instruction	:	#(t1:PARALLEL
 	int sec=fec.getSeconds();
 //formato de la variable: tmpXXXXXXXX
 
-	tmp2.append(dat+hor+min+sec);
+//	tmp2= tmp2 +dat+hor+min+sec;
 
-	tmp3.append(" "); //  aqui habra que escribir el tipo que devuelve predicate
-	tmp3.append( tmp2+" = " +tmp1+";");
+//	tmp3.append(" "); //  aqui habra que escribir el tipo que devuelve predicate
+//	tmp3.append( tmp2+" = " +tmp1+";");
 
-	PrintToStringln(tmp3);
-	PrintToStringln("switch ("+ tmp2 +") {");
+
 }
 				branche_either
 				(branche_or)*
 				(branche_else)?
 {
-	PrintToStringln("}");
+
 }
 			)
-			|
-			#(t10:"ANY" 
+|
+    #("ANY" 
+        listTypedIdentifier 
+        tmp1 =	predicate
+        instruction
 {
-	;
+    System.err.println(errors.NotAllowedInImp("CHOICE -- subst I [] J"));
 }
-				listTypedIdentifier 
-{
-	;
-}
-			tmp1 =	predicate
-{
-	;
-}
-				instruction
-{
-	;
-}
-			)
-			|
-			#(t11:"LET"
+    )
+|
+    #("LET"
 {
 	;
 }
@@ -1101,7 +1062,7 @@ instruction	:	#(t1:PARALLEL
 }
 				)
 			|
-			#(t12:"SELECT"
+			#("SELECT"
 {
 	;
 }
@@ -1121,7 +1082,7 @@ instruction	:	#(t1:PARALLEL
 }
 			)
 			|
-			#(t13:"WHILE"
+			#("WHILE"
 {
 	;
 }
@@ -1135,35 +1096,30 @@ instruction	:	#(t1:PARALLEL
 	;
 }
 			)
-			|
-			#(tt:"VAR"
+|
+    #("VAR"
+        listTypedIdentifier
 {
 	;
 }
-				listTypedIdentifier
-{
-	;
-}
-				instruction
-{
-	;
-}
-			)
-			|	simple_affect
-		;
+        instruction
+    )
+|	simple_affect
+;
 
-list_or         :       #(t1:"OR"
-                                list_or                         
-{
-	;
-}
-                                instruction
-                        )
-                        |       instruction
-                ;
+list_or:
+    #("OR"
+        list_or
+        instruction
+    )
+|       instruction
+;
 
 
-branche_when	:	#(tt:"WHEN"
+branche_when
+{
+    String tmp1;
+}  	:	#("WHEN"
 {
 	;
 }
@@ -1175,99 +1131,67 @@ branche_when	:	#(tt:"WHEN"
 			)
 		;
 
-branche_either	:	#(tt:"EITHER"
-
-			tmp1 =	predicate 
+branche_either
 {
-	PrintToStringln("case '"+tmp1 +"' : {");
-}
-				instruction 
-{
-	PrintToStringln(" }");
-}				
-				)
-		;
+    String tmp1;
+}  :
+    #("EITHER"
+		tmp1 =	predicate 
+        instruction 		
+     )
+;
 
-branche_or	:	#(tt:"OR"
+branche_or
 {
-	;
-}
-// entonces esto no sera una lista de predicates??? cambio a listpredicate
-
+    String tmp1;
+}  	:
+    #("OR"
 			tmp1 =	listPredicate
-{
-	//una vez que devuelva la lista, usar stringtokenizer para cortarla en los predicados, despues hacer bucle y para cada
-	// predicado, PrintToStringln("case '"+devdestringtokenizer +"' : {");
-	
-	;
-}
-				instruction
-{
-	PrintToStringln(" }");
-}				
-			)
-		;
+            instruction
+        )
+;
 
-branche_then	:	#(tt:"THEN"			
-{
-	;
-}
-				instruction
-{
-	;
-}
-			)
-		;
+branche_then:
+	#("THEN"
+            instruction
+     )
+;
 
-branche_else	:	#(tt:"ELSE"
-{
-	;
-}
-				instruction
-			)
-		;
+branche_else:	
+    #("ELSE"
+           instruction
+     )
+;
 
-branche_elsif	:	#(t1:"ELSIF"
+branche_elsif
 {
-	;
-}
+    String tmp1;
+}  :
+    #("ELSIF"
 			tmp1 =	predicate
-{
-	;
-}
-				instruction
-			)
-		;
+            instruction
+        )
+;
 
-
-variant_or_no	:	#(t1:"VARIANT"
-
-				#(t2:"INVARIANT"
+variant_or_no
 {
-	;
-}
-				tmp1 =	predicate
-				)
-{
-	;
-}
-				tmp2 =	predicate 
-			)
-			|
-			#(t3:"INVARIANT"
-
-				#(t4:"VARIANT"
-{
-	;
-}
-				tmp1 =	predicate 
-				)
-{
-	;
-}
-				tmp2 = 	predicate
-			)
-		;
+    String tmp1,tmp2;
+}  
+    :
+    #("VARIANT"
+        #("INVARIANT"
+            tmp1 =	predicate
+         )
+            tmp2 =	predicate 
+        )
+    |
+    #("INVARIANT"
+        #("VARIANT"
+			tmp1 =	predicate 
+         )
+            tmp2 = 	predicate
+     )
+;
 
 list_equal	: 	#(tt:B_AND 	
 				list_equal
@@ -1280,14 +1204,15 @@ list_equal	: 	#(tt:B_AND
 		;
 
 
-an_equal	:	#(tt:B_EQUAL 	
-				n1:B_IDENTIFIER
+an_equal	
 {
-	;
-}
-		 		tmp1 =	predicate
-			)
-		;
+    String tmp1;
+}  :	
+    #(B_EQUAL 	
+            B_IDENTIFIER
+            tmp1 =	predicate
+        )
+;
 
 // afin de prendre en compte 
 //	soit f (x,y,z)
@@ -1295,179 +1220,183 @@ an_equal	:	#(tt:B_EQUAL
 //	soit f~(x) [z]
 //	soit f (x)~
 
-func_call	: 	#(t1:B_TILDE
-		 		func_call
+func_call	: 	
+    #(B_TILDE
+        func_call
 {
 	;
 }
- 			)
-			|
-			#(t2:APPLY_TO
-				func_call
+    )
+|
+    #(APPLY_TO
+        func_call
 {
 	;
 } 
-				list_New_Predicate
+        list_New_Predicate
 {
 	;
 }
-			)
-			|
-		 	#(t3:B_LPAREN
-		 		func_call
+    )
+|
+    #(t3:B_LPAREN
+        func_call
 {
 	;
 }
-				list_New_Predicate
+        list_New_Predicate
 {
 	;
 }
-			)
-			|
-			#(t4:B_QUOTEIDENT
-				func_call 			
+    )
+|
+    #(t4:B_QUOTEIDENT
+        func_call 			
 {
 	;
 }
-				func_call
-			)
-			|
-			nameRenamed 
-		;
+        func_call
+    )
+|
+    nameRenamed 
+;
 
-func_param	:	list_New_Predicate
-		;
+func_param	:
+    list_New_Predicate
+;
 
-list_New_Predicate:	#(tt:B_COMMA 
-				list_New_Predicate
-{
-	;
-}
-				new_predicate
-			)
-			|	new_predicate
-		;
+list_New_Predicate:	
+    #(B_COMMA 
+        list_New_Predicate
+        new_predicate
+    )
+|	new_predicate
+;
 
-new_predicate	:	#(t1:B_SEMICOLON 
-				new_predicate
+new_predicate
+{
+    String tmp1;
+}  :
+    #(B_SEMICOLON 
+        new_predicate
 {
 	;
 }
-			tmp1 =	predicate
-			)
-			|
-			#(t2:B_PARALLEL  
-				new_predicate
+        tmp1 =	predicate
+    )
+|
+    #(B_PARALLEL  
+        new_predicate
 {
 	;
 }
-			tmp1 =	predicate
-			)
-			|
-			tmp1 =	predicate
-		;
+        tmp1 =	predicate
+    )
+|
+    tmp1 =	predicate
+;
 
 /**
  * Ne pas utiliser de fonction d'impression pour le renommage ....
  **/
 
-nameRenamed	:	n1:B_IDENTIFIER
-{
-	;
-}
-			|
-			#(tt:B_POINT 
-				nameRenamed
-{
-	;
-}
-				nameRenamed
-			)
-		;
+nameRenamed	:	
+    B_IDENTIFIER
+|   #(B_POINT 
+        nameRenamed
+        nameRenamed
+    )
+;
 
-nameRenamedDecorated:	#(tt:B_CPRED 
-				nameRenamed
-{
-	;
-}
-			)
-			|
-			nameRenamed
-		;
+nameRenamedDecorated:
+    #(B_CPRED 
+        nameRenamed
+    )
+|   nameRenamed
+;
 
-nameRenameDecoratedInverted:	#(tt:B_TILDE 
-					nameRenamedDecorated
-{
-	;
-}
-				)
-			|	nameRenamedDecorated
-		;
+nameRenameDecoratedInverted:
+    #(tt:B_TILDE 
+        nameRenamedDecorated
+    )
+|	nameRenamedDecorated
+;
 
-list_identifier	: 	#(tt:B_COMMA
-		 		list_identifier
-{
-	;
-}
-				n1:B_IDENTIFIER
-{
-	;
-}
-			)
-			|	n2:B_IDENTIFIER
-{
-	;
-}
-		;
+list_identifier	:
+    #(B_COMMA
+        list_identifier
+        B_IDENTIFIER
+    )
+|	B_IDENTIFIER
+;
 
-//hacemos que list predicate tambien devuelve un stringbuffer...
 
-listPredicate returns [StringBuffer st]
+listPredicate returns [String st]
 {
- st= new StringBuffer("");
- StringBuffer tmp1 = new StringBuffer();
- StringBuffer tmp2 = new StringBuffer();
+ st= "";
+ String tmp1 = "";
+ String tmp2 = "";
 
-}:			#(tt:B_COMMA
+}
+:
+    #(B_COMMA
 		 	tmp2 =	listPredicate
 			tmp1 = 	predicate
-{
-	PrintToStringln(" ; " +tmp1+" ; ");
-}
-			)
-			|
-			tmp1 =	predicate
-{
-	PrintToStringln( tmp1 +"; ");
-}
+        )
+|   tmp1 =	predicate
 ;
 
 a_func_call	:	
-        #(A_FUNC_CALL
-            afc
-        )	
-    ;
+    #(A_FUNC_CALL
+        afc
+    )	
+;
 
-afc		:	
-        #(FUNC_CALL_PARAM
+afc
+{
+   String tmp1;
+}
+  :
+    #(FUNC_CALL_PARAM
             afc
             tmp1=	listPredicate
-        )
-    |
-        #(t1:B_QUOTEIDENT
+     )
+|    #(t1:B_QUOTEIDENT
             afc
             afc
         )
-    |	nameRenamed
-    ;
+|	nameRenamed
+;
 
 list_func_call	:	
-        #(tt:B_COMMA
+    #(B_COMMA
             list_func_call
             list_func_call
-        )
+     )
     |	a_func_call
-    ;
+;
+
+
+
+// specific afc for simple_affect
+afc_bis
+{
+   String tmp1;
+}  :
+    #(FUNC_CALL_PARAM
+            afc_bis
+            tmp1 = listPredicate
+{
+    System.err.println(errors.NotAllowedInImp("FUNC_CALL_PARAM"));
+}
+     )
+|
+    #(B_QUOTEIDENT
+            afc_bis
+            afc_bis
+     )
+|	nameRenamed
+;
 
 // Quatre cas 
 //	soit 	a,b,c := f(), g(), h()
@@ -1476,30 +1405,38 @@ list_func_call	:
 //	soit	a,b,c :: P
 //	soit	P.R (xx,yy)
 //	soit 	P.R
-
-simple_affect	:	
-        #(t1:B_SIMPLESUBST 	
-            list_func_call
+simple_affect
+{
+    String tmp1;
+}
+    :
+    #(B_SIMPLESUBST 	
+            var:afc_bis
 			tmp1 =	predicate
-        )
-    |
-        #(t2:B_OUT	 	
-            list_func_call
-            func_call
-        )
-    |
-        #(INSET
-            list_func_call
-			tmp1 =	predicate
-        )
-    |
-        #(t4:B_BECOME_ELEM
-            list_func_call
-			tmp1 =	predicate
-        )
-    |
-        a_func_call
-    ;
+{
+   cg.Affectation(#var.getText(),tmp1);
+}
+     )
+|    #(B_OUT	 	
+        list_func_call
+        func_call
+    )
+|   #(INSET
+        list_func_call
+        tmp1 = predicate
+{
+    System.err.println(errors.NotAllowedInImp("INSET -- subst x:(A)"));
+}
+    )
+|   #(B_BECOME_ELEM
+        list_func_call
+        tmp1 = predicate
+{
+    System.err.println(errors.NotAllowedInImp("B_BECOME_ELEMENT -- subst x::A"));
+}
+    )
+|   a_func_call
+;
 
 
 
@@ -1507,652 +1444,396 @@ simple_affect	:
  *  PREDICATE 
  **/
 
-predicate returns [StringBuffer st]
+predicate returns [String st]
 {
- st= new StringBuffer("");
- StringBuffer tmp1 = new StringBuffer();
- StringBuffer tmp2 = new StringBuffer();
+                st = "";
+ String tmp1 = "Not Defined";
+ String tmp2 = "Not Defined";
 }:	
-        #(t1:B_AND			
-            tmp1 = predicate
-            tmp2 = predicate
+    #(B_AND
+        tmp1 = predicate
+        tmp2 = predicate
 {
-	st =  tmp1;
-	st.append ( " && " );
-	st.append( tmp2);
+	st = cg.And(tmp1, tmp2);
 }
-        )	
-|	
-        #(t2:"or"
-            tmp1 = predicate
-            tmp2 = predicate
+    )	
+|   #("or"
+        tmp1 = predicate
+        tmp2 = predicate
 
 {
-	st = tmp1;
-	st.append(" || ");
-	st.append(tmp2);
+	st = cg.Or(tmp1, tmp2);
 }	
         )
-|
-        #(t3:B_IMPLIES
-            tmp1 =	predicate
-			tmp2 =	predicate
-        )
-|
-        #(t4:B_EQUIV
+|    #(B_IMPLIES
         tmp1 =	predicate
-			tmp2 =	predicate
-			)
-			|
-			#(t5:B_MULT
-		 	tmp1 =	predicate
-			 tmp2 =	predicate
-			
-{	st = tmp1;
-	st.append(" * ");
-	st.append(tmp2);
+        tmp2 =	predicate
+{
+    System.err.println(errors.NotAllowedInImp("Imply -- pred x => y"));
 }
-			)
-			|	
-			#(t6:B_POWER
+    )
+|    #(B_EQUIV
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+    System.err.println(errors.NotAllowedInImp("Equivalent -- pred x <=> y"));
+}
+    )
+|   #(B_MULT
+        tmp1 =	predicate
+        tmp2 =	predicate	
+{
+	st = cg.Mult(tmp1, tmp2);
+}
+    )
+|	#(t6:B_POWER
+        tmp1 =	predicate
+        tmp2 = 	predicate
+{
+	st = cg.Power(tmp1, tmp2);
+}
+    )
+|   #(t7:B_DIV
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.Div(tmp1, tmp2);
+}
+    )
+|	#(t8:"mod"
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.Mod(tmp1, tmp2);
+}
+    )
+|	#(UNARY_ADD
+			st = predicate
+    )
+|   #(UNARY_MINUS
+        tmp1 =	predicate
+{
+	st = cg.Minus("", tmp1);
+}
+    )
+| 	#(B_ADD 
+        tmp1 =	predicate
+        tmp1 =	predicate
+{
+	st = cg.Plus(tmp1, tmp2);
+}
+    )
+|	#(B_MINUS
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.Minus(tmp1, tmp2);
+}
+    )
+|	#(B_EQUAL
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.Equal(tmp1, tmp2);
+}
+    )
+|	#(B_LESS
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.Less(tmp1, tmp2);
+}			
+    )
+|	#(B_GREATER
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.Greater(tmp1, tmp2);
+}
+    )
+|	#(B_NOTEQUAL
+        tmp1=	predicate
+        tmp2 =	predicate
+{
+	st = cg.NotEqual(tmp1, tmp2);
+}
+    )
+|	#(B_LESSTHANEQUAL
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.LessEqual(tmp1, tmp2);
+}
+    )
+|	#(B_GREATERTHANEQUAL
+        tmp1 =	predicate
+        tmp2 =	predicate
+{
+	st = cg.GreaterEqual(tmp1, tmp2);
+}
+    )
+|	#(B_INSET
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_NOTINSET
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_SUBSET
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|   #(B_NOTSUBSET
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_STRICTSUBSET
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|   #(B_NOTSTRICTSBSET
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_CONCATSEQ
 			tmp1 =	predicate
-{
-	;
-}
-			tmp2 = 	predicate
-			)
-			|
-			#(t7:B_DIV
-	  		tmp1 =	predicate
-			 tmp2 =	predicate
-{
-	st = tmp1;
-	st.append(" / ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t8:"mod"
-	  		tmp1 =	predicate
-			 tmp2 =	predicate
-{
-	st = tmp1;
-	st.append(" %");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t9:UNARY_ADD
-{
-	;
-}
-			tmp1 = 	predicate
-			)
-			|
-			#(t10:UNARY_MINUS
-{
-	;
-}
-			 tmp1 =	predicate
-			)
-			|
-		 	#(t11:B_ADD 
-	  		tmp1 =	predicate
-			 tmp1 =	predicate
-{
-	st = tmp1;
-	st.append("  + ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t12:B_MINUS
-		 	tmp1 =	predicate
-			 tmp2 =	predicate
-{
-	st = tmp1;
-	st.append("  - ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t13:B_EQUAL
-	 		tmp1 =	predicate
-			 tmp2 =	predicate
-{
-	st = tmp1;
-	st.append("  == ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t14:B_LESS
-		 	tmp1 =	predicate
 			tmp2 =	predicate
-{
-	st = tmp1;
-	st.append("  < ");
-	st.append(tmp2);
-}			)
-			|
-			#(t15:B_GREATER
-	 		tmp1 =	predicate
-			tmp2 =	predicate
-{
-	st = tmp1;
-	st.append("  > ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t16:B_NOTEQUAL
-			tmp1=	predicate
-			tmp2 =	predicate
-{
-	st = tmp1;
-	st.append("  != ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t17:B_LESSTHANEQUAL
-		 	tmp1 =	predicate
-			tmp2 =	predicate
-{
-	st = tmp1;
-	st.append("  <= ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t18:B_GREATERTHANEQUAL
-			tmp1 =	predicate
-			tmp2 =	predicate
-{
-	st = tmp1;
-	st.append("  >= ");
-	st.append(tmp2);
-}
-			)
-			|
-			#(t19:B_INSET
-			tmp1 =	predicate
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t20:B_NOTINSET
-			tmp1 =	predicate
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t21:B_SUBSET
-			tmp1 =	predicate
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t22:B_NOTSUBSET
-			tmp1 =	predicate
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t23:B_STRICTSUBSET
-			tmp1 =	predicate 	
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t24:B_NOTSTRICTSBSET
-			tmp1 =	predicate 	
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t25:B_CONCATSEQ
-			tmp1 =	predicate 	
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t26:B_PREAPPSEQ
-			tmp1 =	predicate 	
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t27:B_APPSEQ
-			tmp1 =	predicate
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t28:B_PREFIXSEQ
-			tmp1 =	predicate
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|
-			#(t29:B_SUFFIXSEQ
-		 	tmp1 =	predicate
-{
-	;
-}
-			tmp2 =	predicate
-			)
-			|	
-            #(t30:B_RELATION		
-                tmp1 =	predicate
-{
-	;
-}
-                tmp2 =	predicate
-            )
-			|	
-            #(t31:B_PARTIAL
-                tmp1 =	predicate
-{
-	;
-}
-                tmp2 =	predicate
-            )
-			|	
-            #(t32:B_TOTAL
-                tmp1 =	predicate
-{
-	;
-}
-                tmp2 =	predicate
-            )
-			|	
-            #(t33:B_PARTIAL_INJECT
-	tmp1 =	predicate
-{
-	;
-}
-                tmp2 =	predicate
-            )
-			|	
-            #(t34:B_TOTAL_INJECT
-	tmp1 =	predicate
-{
-	;
-}
-                tmp2 =	predicate
-            )
-			|	
-            #(t35:B_PARTIAL_SURJECT
-	tmp1 =	predicate
-{
-	;
-}
-                tmp2 = 	predicate
-            )
-			|
-	        #(t36:B_TOTAL_SURJECT
-	tmp1 =	predicate
-{
-	;
-}
-                tmp2 =	predicate
-            )
-			|
-	        #(t37:B_BIJECTION
+    )
+|   #(B_PREAPPSEQ
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|   #(B_APPSEQ
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_PREFIXSEQ
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|   #(B_SUFFIXSEQ
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_RELATION		
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_PARTIAL
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|   #(B_TOTAL
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_PARTIAL_INJECT
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_TOTAL_INJECT
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|	#(B_PARTIAL_SURJECT
+        tmp1 =	predicate
+        tmp2 = 	predicate
+    )
+|   #(B_TOTAL_SURJECT
+        tmp1 =	predicate
+        tmp2 =	predicate
+    )
+|   #(B_BIJECTION
  		tmp1 =	predicate
-{
-	;
-}
-                	tmp2 =	predicate
-            )
-			|
-	        #(t38:B_DOMAINRESTRICT
+        tmp2 =	predicate
+    )
+|   #(B_DOMAINRESTRICT
 		tmp1 =	predicate
-{
-	;
-}
-                	tmp2 =	predicate
-            )
-			|
-	        #(t39:B_RANGERESTRICT
+        tmp2 =	predicate
+    )
+|   #(B_RANGERESTRICT
 		tmp1 =	predicate
-{
-	;
-}
 		tmp2 =	predicate
-            )
-			|
-	        #(t40:B_DOMAINSUBSTRACT
+    )
+|   #(B_DOMAINSUBSTRACT
 		tmp1 =	predicate
-{
-	;
-}
 		tmp2 =	predicate
-            )
-			|
-	        #(t41:B_RANGESUBSTRACT		
+    )
+|   #(B_RANGESUBSTRACT		
 		tmp1 =	predicate 
-{				;
-} 	
 		tmp2 =	predicate
-)
-			|
-	        #(t42:B_OVERRIDEFORWARD		
+    )
+|   #(B_OVERRIDEFORWARD		
 		tmp1 =	predicate 
-{				;
-} 
 		tmp2 =	predicate
-)
-			|
-	        #(t43:B_OVERRIDEBACKWARD 	
+    )
+|   #(B_OVERRIDEBACKWARD 	
 		tmp1 =	predicate
-{				;
-} 
 		tmp2 =	predicate
-)
-			|
-	        #(t44:B_RELPROD 		
+    )
+|   #(B_RELPROD 		
 		tmp1 =	predicate 
-{				;
-} 
 		tmp2 =	predicate
-)
-			|
-	        #(t45:B_UNION 
+    )
+|   #(B_UNION 
 		tmp1 =	predicate
-{				;
-}
 		tmp2 =	predicate
-)
-			|
-	        #(t46:B_INTER
+    )
+|   #(B_INTER
 		tmp1 =	predicate
-{
-	;
-}
 		tmp2 =	predicate
-				)
-			|	#(t48:B_MAPLET
+    )
+|	#(B_MAPLET
 		tmp1 =	predicate
-{
-	;
-}
 		tmp2 =	predicate
-				)
-			|	#(t49:LIST_VAR
+    )
+|	#(LIST_VAR
 		tmp1 =	 predicate
-{
-	;
-}
 		tmp2 =	predicate
-				)
-			|	#(B_NOT	
-{
-	;
-}
+    )
+|	#(B_NOT	
 		tmp1 =	predicate
-)
-			|	#(B_RAN
-{
-	;
-}
+    )
+|	#(B_RAN
 		tmp2 =	predicate
-)
-			|	#(B_DOM
-{
-	;
-}
+    )
+|	#(B_DOM
 		tmp1 =	predicate
-)
-			|	cset_description
-			;
+    )
+|	st = cset_description
+;
 
-cset_description :
-				basic_sets 
-			|	cbasic_value
-			|	#("bool"
+cset_description returns [String st]
 {
-	;
-}
+    String tmp1,tmp2;
+    st = "Not Defined";
+
+}  :
+        basic_sets 
+    |	st = cbasic_value
+    |	#("bool"
+            tmp1 =	predicate
+        )
+    |   #(B_BRACKOPEN
+            tmp1 =	listPredicate
+        )
+    |   #(B_RANGE 		
 		tmp1 =	predicate
-{
-	;
-}
-				)
-			|
-				#(B_BRACKOPEN
-{
-	;
-}
-				tmp1 =	listPredicate
-{
-	;
-}
-				)
-			|
-				#(t2:B_RANGE 		
-		tmp1 =	predicate
-{
-	;
-}
 		tmp2 =	predicate
-				)
-			|	t3:B_EMPTYSET
-{
-	;
-}
-			|	#(t4:B_CURLYOPEN
-{
-	;
-}
-				 			cvalue_set
-{
-	;
-}
-				)
-			|
-				t1:B_SEQEMPTY
-{
-	;
-}
-			|	is_record 
-			|	quantification
-			|	q_lambda
-		;
+        )
+    |	B_EMPTYSET
+    |	#(B_CURLYOPEN
+            cvalue_set
+        )
+    |   B_SEQEMPTY
+    |	is_record 
+    |	quantification
+    |	q_lambda
+;
 
 // Dans un ensemble il peut y avoir 
-cvalue_set	:		#(t1:B_SUCH
-			 		list_var
+cvalue_set	 returns [String st]
 {
-	;
-}
-		tmp1 =	 predicate
-				)
-			|	#(t2:B_COMMA
-			 		cvalue_set
-{
-	;
-}
-		tmp1 =	predicate
-				)
-			|
-		tmp1 =	predicate
-		;
+    String tmp1;
+    st = "Not Defined";
+}  :
+    #(B_SUCH
+            list_var
+            tmp1 =	 predicate
+        )
+    |	#(B_COMMA
+            cvalue_set
+            tmp1 =	predicate
+        )
+    |   tmp1 =	predicate
+;
 
-cbasic_value	:		t1:B_ASTRING
+cbasic_value returns [String st] 
 {
-	;
-}
-			|	t2:B_NUMBER
-{
-	;
-}
-			|	#(B_TILDE
-				tmp1 =	predicate
-{
-	;
-}
-				)
-			|	nameRenamedDecorated
-			|	#(B_LPAREN
-				tmp1 =	predicate
-{
-	;
-}
-					 list_New_Predicate
-{
-	;
-}
-				)
-			|	#(PARENT
-{
-	;
-}
-					pred_func_composition
-{
-	;
-}
-				)
-			|	#(B_QUOTEIDENT 
-		 		tmp1 =	predicate
-{
-	;
-}
-		 		tmp2 =	predicate 		
-		 		 )
-			|	#(APPLY_TO
-				tmp1 =	predicate
-{
-	;
-}
-				tmp2 =	 predicate
-{
-	;
-}
-				)
-			|	"TRUE"
-{
-	;
-}
-			|	"FALSE"
-{
-	;
-}
-		;
+    String tmp1,tmp2;
+    st = "Not Defined";
+}  :
 
-pred_func_composition:		#(B_SEMICOLON 
-					pred_func_composition
+        B_ASTRING
+    |	t2:B_NUMBER
 {
-	;
+	st = #t2.getText();
 }
-				tmp1 =	predicate
-				)
-			|	#(t2:B_PARALLEL  
-					pred_func_composition
+    |	#(B_TILDE
+            tmp1 =	predicate
+        )
+    |	nameRenamedDecorated
+    |	#(B_LPAREN
+            tmp1 =predicate
+            list_New_Predicate
+    )
+    |	#(PARENT
+            pred_func_composition
+        )
+    |	#(B_QUOTEIDENT 
+            tmp1 =	predicate
+            tmp2 =	predicate 		
+        )
+    |	#(APPLY_TO
+            tmp1 =	predicate
+            tmp2 =	 predicate
+        )
+    |	"TRUE"
 {
-	;
+    st = cg.genereTrue();
 }
-				tmp1=	predicate
-				)
-			|	#(t3:B_COMMA	 
-					pred_func_composition
+    |	"FALSE"
 {
-	;
+    st = cg.genereFalse();
 }
-				tmp1 =	predicate
-				)
-			|	tmp1 =	predicate
-		;
+;
 
-basic_sets	:	t1:"INT"
+pred_func_composition
 {
-	;
-}
-        |	t2:"INT1"
-{
-	;
-}
-	|	t3:"INTEGER"
-{
-	;
-}
-        |	t4:"INTEGER1"
-{
-	;
-}
-        |	t5:"BOOL"
-{
-	;
-}
-        |	t6:"NAT"
-{
-	;
-}
-        |	t7:"NAT1"
-{
-	;
-}
-	|	t8:"NATURAL"
-{
-	;
-}
-	|	t9:"NATURAL1"
-{
-	;
-}
-	|	t10:"STRING"{
-	;
-}
-		;
+    String tmp1;
+}  
+    :
+    #(B_SEMICOLON
+            pred_func_composition
+            tmp1 =	predicate
+        )
+    |	#(t2:B_PARALLEL  
+            pred_func_composition
+            tmp1=	predicate
+        )
+    |	#(t3:B_COMMA	 
+            pred_func_composition
+            tmp1 =	predicate
+        )
+    |	    tmp1 =	predicate
+;
 
-quantification	:		#(t70:B_FORALL
-{
-	;
-}
-					list_var
-{
-	;
-}
-				tmp1 =	predicate
-{
-	;
-}
-				)
-			|	#(t71:B_EXISTS
-{
-	;
-}
-					list_var
-{
-	;
-}
-				tmp1 =	predicate
-{
-	;
-}
-				)
-		;
+basic_sets:
+        "INT"
+    |	"INT1"
+	|	"INTEGER"
+    |	"INTEGER1"
+    |	"BOOL"
+    |	"NAT"
+    |	"NAT1"
+	|	"NATURAL"
+	|	"NATURAL1"
+	|	"STRING"
+    ;
+
+quantification	{
+    String tmp1;
+}  :
+    #(B_FORALL
+        list_var
+        tmp1 =	predicate
+    )
+|	#(t71:B_EXISTS
+        list_var
+        tmp1 =	predicate
+    )
+;
 
 // Attention il peut y avoir des parentheses
 // Mais on les gardes pas
@@ -2189,7 +1870,9 @@ q_lambda	:		#(t1:B_LAMBDA
 				)
 		;
 
-q_operande	:	#(t1:B_SUCH
+q_operande	{
+    String tmp1,tmp2;
+}  :	#(t1:B_SUCH
 				list_var 
 {
 	;
