@@ -23,6 +23,10 @@ Actuellement:
 	production des .mcht .reft .impt
 		à partir des .xml (bxml)
 	en utilisant bxml2b
+* Gop
+	production des obligations de preuve (.xml)
+		à partir des specs
+	en utilisant le bgop  ('bgop --dest ../bgop [...]')
 
 Utilisation 
 ===========
