@@ -13,6 +13,29 @@ Sometimes the "problems" are :
 * features  
 	i.e bparser is not intended to succeed since it is not a clear B syntax (usually this involves "definitions")
 
+----------------
+Tag		a tag to be placed in the B components (easy search ;-)
+Explanation	why the problem occurs		
+Problem		how it looks like in the B source
+Solution	how can ot be corrected (aka workaround)
+----------------
+
+Tag		syn_deftoken
+Explanation	A definition "token" (call/id) can occure everywhere !!
+Problem		... & def2 & def3 &
+Solution	no (except lexical convention [i.e _def2_ ])
+
+Tag		a tag to be placed in the B components (easy search ;-)
+Explanation	why the problem occurs		
+Problem		how it looks like in the B source
+Solution	how can ot be corrected (aka workaround)
+
+
+Tag		syn_defrelseq
+Explanation	";" susbt. seq ";" relation comp. may conflict		
+Problem		dom(ff ; (gg~)) ...
+Solution	dom((ff ; (gg~))) ...
+
 
 Tag		synrelseq
 Explanation	";" susbt. seq ";" relation comp. may conflict		
@@ -24,3 +47,10 @@ Explanation 	??
 Problem		>c<ard(ran(ff)) = size(ff)	
 Solution	Add ( )
 		(card(ran(ff)) = size(ff))  
+
+Tag		synrelseq
+Explanation	";" susbt. seq ";" relation comp. may conflict		
+Problem		dom(ff ; (gg~)) ...
+Solution	dom((ff ; (gg~))) ...
+
+
