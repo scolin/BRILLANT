@@ -1,12 +1,14 @@
 # $Id$
 
+# OCL Abstract Syntax Library
+
 TOPDIR=..
 OCAMLMAKEFILE=$(TOPDIR)/OCamlMakefile
 
 SOURCES=
 SOURCES+=oclParser.mly
 SOURCES+=oclLexer.mll
-SOURCES+=ocl_abs.ml
+SOURCES+=ocl.ml
 
 ARCH=byte
 
