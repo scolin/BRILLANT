@@ -1,0 +1,62 @@
+#!/usr/bin/make -f
+
+mchs=$(wildcard *.mch)
+
+refs=$(wildcard *.ref)
+
+imps=$(wildcard *.imp)
+
+
+MKDIR=@mkdir -p
+BPARSER=@bparser
+MV=@-mv -u
+RM=@rm -f
+
+xmldir=../xml
+
+texdir=../tex
+
+txtdir=../txt
+
+
+all: parsing latex texte clean
+
+parsing: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
+
+latex: $(mchs:.mch=.tex) $(refs:.ref=.tex) $(imps:.imp=.tex)
+
+texte: $(mchs:.mch=.mcht) $(refs:.ref=.reft) $(imps:.imp=.impt)
+
+clean:
+	$(MKDIR) -p $(texdir)
+	-$(MV) *.xml $(xmldir)
+	$(MKDIR) -p $(xmldir)
+	-$(MV) *.tex $(texdir)
+	$(MKDIR) -p $(txtdir)
+	-$(MV) *.*t $(txtdir)
+
+.SUFFIXES: .mch .ref .imp .xml .tex .mcht .reft .impt
+
+.xml.mcht .xml.reft .xml.impt: $<
+	$(RM) $(txtdir)/$@
+	@bxml2b file=$< > $@
+
+.xml.tex: $<
+	$(RM) $(texdir)/$@
+	@bxml2tex file=$< > $@
+
+
+.mch.xml: $<
+	$(RM) $(xmldir)/$@
+	$(BPARSER) $< > $@
+
+
+.ref.xml: $<
+	$(RM) $(xmldir)/$@
+	$(BPARSER) $< > $@
+
+
+.imp.xml: $<
+	$(RM) $(xmldir)/$@
+	$(BPARSER) $< > $@
+
