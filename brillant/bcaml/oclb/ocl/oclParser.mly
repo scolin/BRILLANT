@@ -1,7 +1,7 @@
 /* $Id$ */
 
 %{
-open Ocl_abs
+open Ocl
 %}
 
 /**************** Tokens *****************/
@@ -79,7 +79,7 @@ open Ocl_abs
 %nonassoc UMINUS
 
 %start main
-%type <Ocl_abs.expression> main
+%type <Ocl.expression> main
 %%
 
 /*************** entry point ****************/
