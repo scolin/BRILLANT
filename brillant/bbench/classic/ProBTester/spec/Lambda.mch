@@ -1,3 +1,7 @@
+/* $Id */
+
+/* Repris du site ProB */
+
 MACHINE Lambda
 
 SETS

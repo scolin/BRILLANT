@@ -1,3 +1,5 @@
+/* $Id$ */
+
 MACHINE Pairs
 
 SETS
@@ -33,16 +35,20 @@ OPERATIONS
         END
     END;
     
-    
+    /*
     res <-- get_T(bb) =
     PRE bb:setB
     THEN
-        ANY xx WHERE xx : pairs & prj1(setB,setC)(xx) = bb /* MG bparser error */
+        ANY xx 
+	WHERE 
+		xx : pairs 
+		& prj1(setB,setC)(xx) = bb /* MG bug_prj1  */
         THEN
             res := xx
         END
     END;
-    
+    */
+
     res <-- get_C(bb) =
     PRE bb:setB
     THEN
@@ -50,6 +56,6 @@ OPERATIONS
         THEN
             res := prj2(setB,setC)(xx)
         END
-    END
+    END;
 END
 
