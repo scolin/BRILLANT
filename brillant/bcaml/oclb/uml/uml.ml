@@ -29,7 +29,7 @@ and uml_class = Class of
     * inheritance list     (* super-classes dont cette classe hérite *)
     * attribute list       (* attributs de la classe *)
     * operation list       (* opérations de la classe *)
-    * uml_constraint list  (* contraintes OCL liées à cette classe *)
+    * ocl_constraint list  (* contraintes OCL liées à cette classe *)
     * state_machine list ) (* diagrammes d'états-transitions de cette classe *)
 
 (** association de classes *)
@@ -77,7 +77,7 @@ and operation = Operation of
 and parameter = Parameter of (name * attribute_type)
 
 (** contrainte OCL *)
-and uml_constraint = string
+and ocl_constraint = string
 
 
 

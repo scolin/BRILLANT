@@ -25,7 +25,7 @@ and uml_class = Class of
     * inheritance list
     * attribute list
     * operation list
-    * uml_constraint list
+    * ocl_constraint list
     * state_machine list )
 
 (** association de classes *)
@@ -72,7 +72,7 @@ and operation = Operation of
 and parameter = Parameter of (name * attribute_type)
 
 (** contrainte OCL *)
-and uml_constraint = string
+and ocl_constraint = string
 
 
 (** {3 Types liés au concept d'association } *)
