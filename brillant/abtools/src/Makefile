@@ -140,6 +140,7 @@ all:						# Build all
 	$(CD) abtools/TYPING;      		make install
 	$(CD) abtools/ANTLR_TOOLS; 		make install
 	$(CD) abtools/CODEG   ;                 make install 
+	$(CD) abtools/PO ;      		make install
 	$(CD) abtools/GRAMMAR ;      		make install
 	$(CD) abtools/Interface_Texte ;        	make install
 #	$(CD) abtools/Interface_Graphique ;	make install
@@ -150,6 +151,7 @@ clean:						# Destroy all produced files
 	$(CD) abtools/TYPING;      		make clean
 	$(CD) abtools/ANTLR_TOOLS; 		make clean
 	$(CD) abtools/CODEG;			make clean
+	$(CD) abtools/PO;			make clean
 	$(CD) abtools/GRAMMAR;      		make clean
 	$(CD) abtools/Interface_Texte ;     	make clean 
 #	$(CD) abtools/Interface_Graphique ; 	make clean
