@@ -1,5 +1,141 @@
 2004-06-11  Georges Mariano  <mariano@comix.inrets.fr>
 
-	* Réception version PRISM / intégration des (petites) évolutions
-	
+	* Réception version PRISM / intégration des (petites) évolutions :
+	prise en compte de l'opérateur OCL includesAll,
+	et modification du type symbolisant les diagrammes de classes UML
+
+Détail des modifications
+==================================================
+[amn]
+
+abs_b_conc.ml
+-------------
+l.70 (fonction code_oper) :
+* correction de 'Addition -> "\\/"' en 'Addition -> "\/"'
+* ajout de 'Inclusion_b -> "<:"'
+
+amn.ml
+------
+l.88 (type operateur) : ajout du constructeur Inclusion_b
+
+
+[gui]
+
+Makefile
+--------
+prise en compte de la bibliothèque labltk
+
+OCLtoB.gif
+----------
+ajout de ce fichier (nécessaire à l'interface graphique)
+
+
+[loclb]
+
+ocl2b.ml
+--------
+* l.233 (fonction ocl_b) :
+	ajout de 'Ocl.Includes_all a -> Op_bin(ocl_b a,Inclusion_b,ocl_b v)'
+* l.832 (fonction is_property_of) :
+	correction de 'Uml_class(d,e,f,g,h,i,j)'
+                   en 'Uml_class(d,e,ee,f,g,h,i,j)'
+* l.841 (fonction get_type) :
+	correction de 'Uml_class(f,_,_,g,_,_,_) -> f,g'
+                   en 'Uml_class(f,_,_,_,g,_,_,_) -> f,g'
+* l.1114 (fonction b_op_string) :
+	ajout de 'Inclusion_b -> "Inclusion_b"'
+
+
+[ocl]
+
+pas de changement
+
+
+[uml]
+
+Makefile
+--------
+prise en compte du fichier pn_exemple.ml
+
+uml_abs.ml
+---------
+* l.8 (type uml_class) :
+	ajout d'un paramètre association list (entre multiplicity et inheritance list)
+* l.76 : correction de 'class_name(Uml_class(a,_,_,_,_,_,_)) = a'
+                    en 'class_name(Uml_class(a,_,_,_,_,_,_,_)) = a'
+* l.85 : correction de 'Uml_class("",Multiplicity(Range("0","*")),[],[],[],[],[])'
+                    en 'Uml_class("",Multiplicity(Range("0","*")),[],[],[],[],[])'
+* l.121 : idem
+* l.125 : correction de 'Uml_class(b,c,d,e@a,f,g,h)'
+                     en 'Uml_class(b,c,d,e,f@a,g,h,i)'
+* l.127 : idem
+* l.132 à 136 (fonction find_assoc) :
+	if a=k1 then (k1,j1) else
+	"""""k2"""""""k2"""""""""
+	"""""h1""""""(g,j1)""""""
+	"""""h2""""""(g^"~",j2)
+modifié en
+	if a=h1 then (h1,j1) else
+	"""""h2"""""""h2"""""""""
+	"""""k1""""""(g,j1)""""""
+	"""""k2""""""(g^"~",j2)
+* l.146 : correction de 'Uml_class(c,d,e,f,g,h,i)::j -> let x=find_attrib1(a,f)' en 'Uml_class(c,d,e,f,g,h,i,k)::j -> let x=find_attrib1(a,g)'
+
+pn_exemple.ml (exemples de diagrammes de classes UML)
+-------------
+* modification des 4 exemples qui étaient dans uml_abs.ml :
+  ajout d'une liste vide, juste après la multiplicité de classe
+  (modification correspondant à l'ajout du paramètre de type association list
+  dans la définition du type uml_class)
+* ajout d'un 5ème exemple :
+  diagramme de classe du Passage à Niveau
+
+
+
+
+
+2004-08-18
+
+	* Simplifications/codifications des noms de types et de fonctions
+	* Factorisation de portions de code
+	* Introduction de la notation pointée
+	* Ajout de commentaires
+
+Détail des modifications
+==================================================
+
+[amn]
+* renommage de amn.ml en b.ml
+* renommage de abs_conc_b.ml en b2string.ml
+* modifications de certains identificateurs du type abstrait B :
+ -- dans les types operateur, expression_droite et substitution,
+    les constructeurs de la forme <nom>_b deviennent de la forme <nom>
+ -- corrections d'orthographe dans le type elem_rel,
+    Different devient Different_rel
+    et Intersection devient Intersection_rel
+    pour éviter les conflits de nom avec le type operateur
+
+[gui]
+* notation pointée
+* répercussion des modifications des différents modules
+
+[loclb]
+* notation pointée
+* factorisation de portions de code OCaml
+* les fonctions de décompilation d'expressions OCL
+  sont mises dans le module Ocl2string
+* les fonctions de décompilation d'expressions B
+  (écriture de l'arbre de syntaxe abstraite)
+  sont incorporées au module B2string
+* renommage des règles de traduction d'OCL vers B :
+  les fonctions de la forme ocl_b_<nom> deviennent de la forme <nom>
+
+[ocl]
+création de ocl2string.ml
+
+[uml]
+renommage de uml_abs.ml en uml.ml
+
+
++ modification des Makefile...
 
