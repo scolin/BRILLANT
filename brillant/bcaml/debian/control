@@ -1,0 +1,18 @@
+Source: brillant-bcaml
+Section: devel
+Priority: optional
+Maintainer: Georges MARIANO <georges.mariano@inrets.fr>
+Standards-Version: 3.0.1
+
+Package: brillant-bcaml
+Architecture: any
+Depends: ${shlibs:Depends}
+Description: Bparser and Bgop for B formal specifications
+ The Bparser module is a software designed to implement
+  - a lexical analysis 
+  - a syntactic analysis
+  - and an abstract grammar  of the B language
+ The Bgop is an experimental module developped to show
+ how one can used the abstract syntactic trees to perform a
+ symbolic calculus on B formal specifications, namely the proof
+ obligations generation. 
