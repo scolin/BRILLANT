@@ -1,0 +1,15 @@
+2004-07-07    <mariano@alix.inrets.fr>
+
+	* spec/SetComprehension.mch: erreur couple a,b
+
+	* spec/Pairs.mch: erreur projection ?
+
+	* spec/invert_test.mch: erreur de définition
+
+	* spec/bool_test.mch: erreur de définition
+
+	* Mise en CVS version originale
+	Acceptées à l'analyse syntaxique :
+	Any.mch, ForAll.mch, Lambda.mch, Sets.mch, TotalFunction.mch 
+
+	

@@ -37,7 +37,7 @@ OPERATIONS
     res <-- get_T(bb) =
     PRE bb:setB
     THEN
-        ANY xx WHERE xx : pairs & prj1(setB,setC)(xx) = bb
+        ANY xx WHERE xx : pairs & prj1(setB,setC)(xx) = bb /* MG bparser error */
         THEN
             res := xx
         END

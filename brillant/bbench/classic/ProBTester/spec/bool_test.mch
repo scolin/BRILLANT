@@ -6,7 +6,7 @@ SETS
 VARIABLES nm
 
 DEFINITIONS
-    scope_Name == 1..2;
+    scope_Name == 1..2; /* MG bparser error */
 
 INVARIANT
 		nm : POW(Name)

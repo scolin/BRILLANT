@@ -53,6 +53,7 @@ OPERATIONS
    cc <-- Relation2 =
      BEGIN
        cc := {rr,tt| rr:COLOURS & tt:COLOURS & rr,tt: col1 * col2}
+	/* MG bparser error */
      END;
     
     Toggle =

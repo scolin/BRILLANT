@@ -6,7 +6,7 @@ SETS
 VARIABLES db, nm, friend
 
 DEFINITIONS
-    scope_Name == 1..3;
+    scope_Name == 1..3; /* MG bparser error */
     scope_Code == 4..5
 
 INVARIANT
