@@ -1,0 +1,5 @@
+2004-05-13  Georges Mariano  <mariano@comix.inrets.fr>
+
+	* Studio B has been patched to compile with libgtkmm 2.2.11
+	[FIX] Changed typing of clipboard according to gtkmm 2.1 and later
+	libraries. (Thanks Samuel ;-) 
