@@ -1,0 +1,23 @@
+2004-06-23  Georges Mariano  <mariano@comix.inrets.fr>
+
+	* uml.mli: Rapprocher la structure de ce "module" des documents/sites de
+	référence disponibles  
+	(e.g. :
+	http://www.big.tuwien.ac.at/staff/kramler/uml/uml2-superstructure-overview.html)
+	The superstructure specification is split up into several packages
+	defining a layered architecture. Concepts introcuded in one layer
+	are used and/or extended in upper layers (based on the package
+	merge mechanism). In the remainder of this page, these packages
+	are described, taking a bottom up approach: 
+	* Classes, 
+	* Common Behaviors, 
+	* State Machines, 
+	* Activities, 
+	* Composite Structures,
+	* Interactions, 
+	* Components, 
+	* Deployments, and 
+	* Use Cases.  
+	)
+
+	* http://www.omg.org/technology/uml/index.htm
