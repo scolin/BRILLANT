@@ -1,0 +1,736 @@
+ 1999/03/19
+
+	title = "Natural numbers (2nd part)"
+	author = "Christophe Raffalli and Paul Roziere"
+	institute = "Equipe de Logique, Université Chambéry, Paris VII"
+
+
+1. Properties of basic operations and predicates on $N. 
+
+1.1.  Some constants. 
+def  N1 = S N0.
+fact  N1.total.N N N1.
+new_intro  -i -t N1 N1.total.N.
+def  N2 = S N1.
+fact  N2.total.N N N2.
+new_intro  -i -t N2 N2.total.N.
+def  N3 = S N2.
+fact  N3.total.N N N3.
+new_intro  -i -t N3 N3.total.N.
+def  N4 = S N3.
+fact  N4.total.N N N4.
+new_intro  -i -t N4 N4.total.N.
+def  N5 = S N4.
+fact  N5.total.N N N5.
+new_intro  -i -t N5 N5.total.N.
+def  N6 = S N5.
+fact  N6.total.N N N6.
+new_intro  -i -t N6 N6.total.N.
+def  N7 = S N6.
+fact  N7.total.N N N7.
+new_intro  -i -t N7 N7.total.N.
+def  N8 = S N7.
+fact  N8.total.N N N8.
+new_intro  -i -t N8 N8.total.N.
+def  N9 = S N8.
+fact  N9.total.N N N9.
+new_intro  -i -t N9 N9.total.N.
+def  N10 = S N9.
+fact  N10.total.N N N10.
+new_intro  -i -t N10 N10.total.N.
+
++++++
+Fact   some case elimination rules
+----------------------------------
+fact  case2.N /\X,x ((x = N0 -> X N0) -> (x = N1 -> X N1) -> /\y:N (x = S S y -> X (S S y)) -> N x -> X x).
+new_elim  -n N case2 case2.N.
+new_elim  N case1 case_left.N.
+fact  case3.N /\ X,x((x = N0 -> X N0) ->
+                  (x = N1 -> X N1) ->
+		  (x = N2 -> X N2) ->
+		   /\y:N (x = S S S y -> X (S S S y)) -> N x -> X x).
+new_elim  -n N case3 case3.N.
+-----
+ 
+
+1.2.  Properties of addition on $N. 
+Cst  lInfix[3.5] x "+" y : nat -> nat -> nat.
+
++++++
+Axiom   axioms defining addition
+--------------------------------
+claim  add.lN0.N /\y:N (N0 + y = y).
+claim  add.lS.N /\x,y:N ((S x) + y = S (x + y)).
+new_equation  add.lN0.N.
+new_equation  add.lS.N.
+-----
+ 
+  These axioms are needed for axiomatic version of $N , and proved in
+#nat.phx#. 
+fact  (* Totality of addition *) add.total.N /\x,y:N N(x + y).
+new_intro  -i -t add add.total.N.
+ 
+We add this theorem as a totality rule (using the command
+#new_intro -t#) with the given abbreviation. Therefore we can use
+#intro add# instead of #elim add.total.N#.
+
+
++++++
+Fact   exchanging sides in the properties defining addition
+-----------------------------------------------------------
+fact  add.rN0.N /\x:N (x + N0 = x).
+new_equation  add.rN0.N.
+fact  add.rS.N /\x,y:N (x + S y = S (x + y)).
+new_equation  add.rS.N.
+-----
+ 
+  these facts are used to prove commutativity of addition. 
+fact  (* commutativity of addition *) add.commutative.N /\x,y:N x + y = y + x.
+new_equation  add.commutative.N.
+fact  (* Associativity of addition *) add.associative.N
+				/\x,y,z:N x + (y + z) = (x + y) + z.
+new_equation  -b add.associative.N.
+  added in both direction ! 
+  Following facts are useful for the performance of rewriting. 
+
++++++
+Fact   More on associativity and commutativity of addition
+----------------------------------------------------------
+fact  add.ass_com_1.N /\x,y,z:N x + (y + z) = y + (x + z).
+new_equation  add.ass_com_1.N.
+fact  add.ass_com_2.N /\x,y,z:N x + (y + z) = z + (y + x).
+new_equation  add.ass_com_2.N.
+fact  add.ass_com_3.N /\x,y,z:N (x + y) + z = (x + z) + y.
+new_equation  add.ass_com_3.N.
+fact  add.ass_com_4.N /\x,y,z:N (x + y) + z = (z + y) + x.
+new_equation  add.ass_com_4.N.
+-----
+ 
+
++++++
+Fact   Addition and constants
+-----------------------------
+fact  add.rN1.N /\x:N x + N1 = S x.
+new_equation  add.rN1.N.
+fact  add.lN1.N /\x:N N1 + x = S x.
+new_equation  add.lN1.N.
+fact  add.rN2.N /\x:N x + N2 = S S x.
+new_equation  add.rN2.N.
+fact  add.lN2.N /\x:N N2 + x = S S x.
+new_equation  add.lN2.N.
+-----
+ 
+
++++++
+Fact   regularity of addition
+-----------------------------
+fact  (* left regularity of addition *) add.leq.N
+              /\x,y,y': N (x + y = x + y' -> y = y').
+fact  (* left regularity of addition, left side *) add.leq_left.N
+		/\X/\x,y,y': N ((y = y' -> X) -> x + y = x + y' -> X).
+new_elim  -i -rm -n $= add.leq add.leq_left.N.(*note added as invertible left
+                                                                      rule.
+fact  (* right regularity of addition *) add.req.N
+	          /\x,y,y': N (y + x = y' + x -> y = y').
+fact  (* right regularity of addition, left side *) add.req_left.N
+		/\X/\x,y,y': N ((y = y' -> X) -> y + x = y' + x -> X).
+new_elim  -i -rm -n $= add.req add.req_left.N.
+  added as invertible left rule. 
+-----
+ 
+
+1.3.  Properties of multiplication.
+
+Cst  lInfix[3.0] x "*" y : nat -> nat -> nat.
+
++++++
+Axiom   Axioms defining multiplication.
+---------------------------------------
+claim  mul.lN0.N /\y:N (N0 * y = N0).
+claim  mul.lS.N /\x,y:N ((S x) * y = x * y + y).
+new_equation  mul.lN0.N.
+new_equation  mul.lS.N.
+-----
+ 
+  These axioms are needed for axiomatic version of $N , and proved in
+#nat.phx# 
+fact  (* Totality of multiplication *) mul.total.N
+					/\x,y:N N(x * y).
+new_intro  -i -t mul mul.total.N.
+ 
+We add this theorem as a totality rule (using the command
+#new_intro -t#) with the given abbreviation. Therefore we can use
+#intro mul# instead of #elim mul.total.N#.
+
+
++++++
+Fact   exchanging sides in the properties defining multiplication
+-----------------------------------------------------------------
+fact  mul.rN0.N /\x:N (x * N0 = N0).
+new_equation  mul.rN0.N.
+fact  mul.rS.N /\x,y:N (x * (S y) = x * y + x).
+new_equation  mul.rS.N.
+-----
+ 
+  These facts are used to prove commutativity. 
+fact  (* Commutativity of multiplication *) mul.commutative.N
+			/\x,y:N (x * y = y * x).
+new_equation  mul.commutative.N.
+  distributivity has to be proved before associativity 
+fact  (* Left distributivity of multiplication on
+				addition *) mul.left.distributive.N
+				/\x,y,z:N x * (y + z) = x * y + x * z.
+new_equation  mul.left.distributive.N.
+fact  (* Right distributivity of multiplication on
+				 addition *) mul.right.distributive.N
+				/\x,y,z:N (y + z) * x = y * x + z * x.
+new_equation  mul.right.distributive.N.
+fact  (* Associativity of multiplication *) mul.associative.N
+			   /\x,y,z : N x * (y * z) = (x * y) * z.
+new_equation  -b mul.associative.N.
+  Following facts are useful for the performance of rewriting. 
+
++++++
+Fact   More on associativity and commutativity of multiplication
+----------------------------------------------------------------
+fact  mul.ass_com_1.N /\x,y,z:N x * (y * z) = y * (x * z).
+new_equation  mul.ass_com_1.N.
+fact  mul.ass_com_2.N /\x,y,z:N x * (y * z) = z * (y * x).
+new_equation  mul.ass_com_2.N.
+fact  mul.ass_com_3.N /\x,y,z:N (x * y) * z = (x * z) * y.
+new_equation  mul.ass_com_3.N.
+fact  mul.ass_com_4.N /\x,y,z:N (x * y) * z = (z * y) * x.
+new_equation  mul.ass_com_4.N.
+-----
+ 
+
++++++
+Fact   Multiplication and constants
+-----------------------------------
+fact  (* N1 right neutral for multiplication *) mul.rN1.N /\x:N x * N1 = x.
+new_equation  mul.rN1.N.
+fact  (* N1 left neutral for multiplication *) mul.lN1.N /\x:N N1 * x = x.
+new_equation  mul.lN1.N.
+fact  mul.rN2.N /\x:N x * N2 = x + x.
+new_equation  mul.rN2.N.
+fact  mul.lN2.N /\x:N N2 * x = x + x.
+new_equation  mul.lN2.N.
+-----
+ 
+fact  (* Integrity for multiplication in $N *) mul.integr.N
+		       /\x,y:N (x * y = N0 -> x= N0 or y = N0).
+fact  (* Integrity for multiplication in $N *) mul.lintegr.N
+		       /\x,y:N (x * y = N0 -> y != N0 -> x = N0).
+fact  (* Integrity for multiplication in $N *) mul.rintegr.N
+		       /\x,y:N (x * y = N0 -> x != N0 -> y = N0).
+fact  (* Integrity for multiplication in $N as left rule *) mul.integr_left.N
+		       /\X /\x,y:N ((x= N0 -> X) ->(y = N0 -> X) -> x * y = N0 -> X ).
+new_elim  -i -n $= mul.integr mul.integr_left.N.
+fact  (* Integrity for multiplication in $N as left rule *) mul.integr_left'.N
+		       /\X /\x,y:N ((x= N0 -> X) ->(y = N0 -> X) -> N0 = x * y -> X ).
+new_elim  -i -n $= mul.integr' mul.integr_left'.N.
+
++++++
+Fact   regularity of multiplication
+-----------------------------------
+fact  (* left regularity of multiplication *) mul.leq.N
+		 /\y,y',x: N (x != N0 -> x * y = x * y' -> y = y').
+fact  (* left regularity of multiplication on left side *) mul.leq_left.N
+	     /\X/\x,y,y': N ((y = y' -> X) -> x != N0 -> x * y = x * y' -> X).
+new_elim  -i -rm -n $= mul.leq mul.leq_left.N.
+  added as invertible left rule. 
+fact  (* right regularity of multiplication *) mul.req.N
+        /\x,y,y': N (x != N0 -> y * x = y' * x -> y = y').
+fact  (* right regularity of multiplication on left side *) mul.req_left.N
+	/\X/\x,y,y': N ((y = y' -> X) -> x != N0 -> y * x = y' * x -> X).
+new_elim  -i -rm -n $= mul.req mul.req_left.N.
+  added as invertible left rule. 
+-----
+ 
+
+1.4.  Properties of exponentiation.
+
+Cst  Infix[2.5] x "^" y %as $^ y x : nat -> nat -> nat.
+
++++++
+Axiom   Axioms defining exponentiation
+--------------------------------------
+claim  exp.rN0.N /\x:N x^N0 = N1.
+claim  exp.rS.N /\x,y:N x^(S y) = x^y * x.
+new_equation  exp.rN0.N.
+new_equation  exp.rS.N.
+-----
+ 
+  These axioms are needed for axiomatic version of $N , and proved in
+#nat.phx# 
+fact  (* totality of the exponentiation *) exp.total.N
+        					/\x,y:N N(x^y).
+new_intro  -i -t exp exp.total.N.
+ 
+We add this theorem as a totality rule (using the command
+#new_intro -t#) with the given abbreviation. Therefore we can use
+#intro exp# instead of #elim exp.total.N#.
+
+fact  (* left "distributivity" of exponentiation *) exp.left.distributive.N
+					      /\x,y,z:N x^(y + z) = x^y * x^z.
+new_equation  exp.left.distributive.N.
+
++++++
+Fact   properties of exponentiation on multiplication
+-----------------------------------------------------
+fact  (* product in exposant *) exp.composition.N
+				 /\x,y,z:N x^(y * z) = (x^y)^z.
+new_equation  exp.composition.N.
+fact  (* exponentiation of a product *) exp.right.distributive.N
+                                      /\x,y,z:N (x * y) ^ z = x^z * y^z.
+new_equation  exp.right.distributive.N.
+-----
+ 
+
++++++
+Fact   properties of exponentiation with $N1
+--------------------------------------------
+fact  (* $N1 in exposant *) exp.rN1.N /\x:N x^N1 = x.
+new_equation  exp.rN1.N.
+fact  (* exponentiation of $N1 *) exp.lN1.N /\x:N N1^x = N1.
+new_equation  exp.lN1.N.
+-----
+ 
+
+1.5.  Some more constants 
+def  N20 = N10 + N10.
+fact  N20.total.N N N20.
+new_intro  -i -t N20 N20.total.N.
+def  N30 = N10 + N20.
+fact  N30.total.N N N30.
+new_intro  -i -t N30 N30.total.N.
+def  N40 = N10 + N30.
+fact  N40.total.N N N40.
+new_intro  -i -t N40 N40.total.N.
+def  N50 = N10 + N40.
+fact  N50.total.N N N50.
+new_intro  -i -t N50 N50.total.N.
+def  N60 = N10 + N50.
+fact  N60.total.N N N60.
+new_intro  -i -t N60 N60.total.N.
+def  N70 = N10 + N60.
+fact  N70.total.N N N70.
+new_intro  -i -t N70 N70.total.N.
+def  N80 = N10 + N70.
+fact  N80.total.N N N80.
+new_intro  -i -t N80 N80.total.N.
+def  N90 = N10 + N80.
+fact  N90.total.N N N90.
+new_intro  -i -t N90 N90.total.N.
+def  N100 = N10 + N90.
+fact  N100.total.N N N100.
+new_intro  -i -t N100 N100.total.N.
+def  N200 = N100 + N100.
+fact  N200.total.N N N200.
+new_intro  -i -t N200 N200.total.N.
+def  N300 = N100 + N200.
+fact  N300.total.N N N300.
+new_intro  -i -t N300 N300.total.N.
+def  N400 = N100 + N300.
+fact  N400.total.N N N400.
+new_intro  -i -t N400 N400.total.N.
+def  N500 = N100 + N400.
+fact  N500.total.N N N500.
+new_intro  -i -t N500 N500.total.N.
+def  N600 = N100 + N500.
+fact  N600.total.N N N600.
+new_intro  -i -t N600 N600.total.N.
+def  N700 = N100 + N600.
+fact  N700.total.N N N700.
+new_intro  -i -t N700 N700.total.N.
+def  N800 = N100 + N700.
+fact  N800.total.N N N800.
+new_intro  -i -t N800 N800.total.N.
+def  N900 = N100 + N800.
+fact  N900.total.N N N900.
+new_intro  -i -t N900 N900.total.N.
+def  N1000 = N100 + N900.
+fact  N1000.total.N N N1000.
+new_intro  -i -t N1000 N1000.total.N.
+
+1.6.  Ordering on N. 
+
++++++
+Definition   ordering relations on natural numbers
+--------------------------------------------------
+def  Infix[5] x "<=" y = /\X (X x -> /\z (X z -> X S z) -> X y).
+def  Infix[5] x "<" y = S x <= y.
+def  Infix[5] x ">=" y = y <= x.
+def  Infix[5] x ">" y = y < x.
+-----
+ 
+ 
+Now we will prove some properties of these ordering relations. In
+fact we will only need to prove properties about \[ $<= \] and a few
+properties about \[ $< \] as this is enough for reasonning.
+
+
+1.6.1.  Properties of <= 
++++++
+Fact   introduction rules for $<=
+---------------------------------
+fact  lesseq.refl.N /\x:N (x <= x).
+fact  lesseq.lN0.N /\x:N (N0 <= x).
+fact  lesseq.lS.N /\x:N/\y (x <= y -> S x <= S y).
+fact  lesseq.rS.N /\x:N/\y (x <= y -> x <= S y).
+fact  lesseq.Sl.N /\x,y:N (S x <= y -> x <= y).
+new_intro  rS lesseq.rS.N.
+new_intro  -i lS lesseq.lS.N.
+new_intro  -i lN0 lesseq.lN0.N.
+new_intro  -i refl lesseq.refl.N.
+-----
+ 
+
++++++
+Fact   elimination rules for $<=
+--------------------------------
+fact  lesseq.rec.N
+	/\X/\x,y:N (X x -> /\z:N (x <= z -> X z -> X (S z)) -> x <= y -> X y).
+fact  lesseq.ltrans.N /\x:N/\y,z (x <= y -> y <= z -> x <= z).
+fact  lesseq.rtrans.N /\x:N/\y,z
+(y <= z -> x <= y -> x <= z).
+new_elim  -n $<= rec lesseq.rec.N.
+new_elim  -t $<= ltrans 2 lesseq.ltrans.N.
+new_elim  -t $<= rtrans 2 lesseq.rtrans.N.
+-----
+ 
+
++++++
+Fact   Eliminating $S both sides of $<= in hypothesis
+-----------------------------------------------------
+fact  lesseq.S_inj.N /\x,y:N (S x <= S y -> x <= y).
+fact  lesseq.S_inj_left.N /\X/\x,y:N ((x <= y -> X) -> S x <= S y -> X).
+new_elim  -i -rm -n $<= S_inj lesseq.S_inj_left.N.
+  added as invertible left rule. 
+-----
+ 
+
++++++
+Fact   Eliminating $<= in hypothesis
+------------------------------------
+fact  lesseq.rN0.N /\x:N (x <= N0 -> x = N0).
+fact  lesseq.rN0_left.N /\X/\x:N ((x = N0 -> X) -> x <= N0 -> X).
+new_elim  -i -rm -n $<= rN0 lesseq.rN0_left.N.
+  added as invertible left rule. 
+fact  lesseq.or_eq_S.N /\ x,y : N ( x <= S y -> x <= y or x = S y) .
+fact  lesseq.or_eq_S_left.N
+	/\ X /\ x,y : N((x <= y -> X) ->(x = S y -> X) -> x<= S y -> X).
+new_elim  -i -n $<= or_eq_S lesseq.or_eq_S_left.N.
+  added as invertible left rule. 
+-----
+ 
+  The last properties allows to replace \[x <= Nn\] where n is some
+integer by x= N0 or ... x = Nn. With the new invertible left rules,
+properties like \[/\ x :N (x <= N2 -> x= N0 or x= N1 or x =N2)\] become
+provable with tactic trivial.
+
+fact  (* antisymmetry of lesseq on N *) lesseq.anti_sym.N
+			/\x,y:N (x <= y -> y <= x -> x = y).
+
++++++
+Fact   some other left rules for $<=
+------------------------------------
+fact  lesseq.Sx_x.N /\x:N ~ (S x <= x).
+new_elim  -i -n $<= Sx_x lesseq.Sx_x.N.
+  added as invertible left rule. 
+fact  lesseq.rN1.N /\x:N ~ (S x <= N0).
+new_elim  -i -n $<= rN1 lesseq.rN1.N.
+  added as invertible left rule. 
+fact  lesseq.S_is_S.N /\x,y:N (S x <= y -> \/z:N (y = S z & x <= z)).
+fact  lesseq.S_is_S_left.N
+             /\X/\x,y:N (/\z:N (y = S z -> x <= z -> X) -> S x <= y -> X).
+new_elim  -i -o 2.0 -rm -n $<= S_is_S lesseq.S_is_S_left.N.
+  added as invertible left rule. 
+-----
+ 
+
++++++
+Fact   Variations about the totality of lesseq
+----------------------------------------------
+fact  lesseq.case1.N /\x,y:N (x <= y or y < x).
+fact  lesseq.case2.N /\x,y:N (x <= y -> x = y or x < y).
+fact  lesseq.case3.N /\x,y:N (x < y or x = y or y < x).
+fact  lesseq.total.N /\x,y:N (x <= y or y <= x).
+fact  rlesseq.total.N /\x,y:N (x < y or y <= x).
+fact  less.case.N /\Q/\x,y:N ((x < y -> Q) -> (x=y -> Q) -> (y < x -> Q) -> Q).
+fact  lesseq.case.N /\Q/\x,y:N ((x=y -> Q) -> (x < y -> Q) -> x <= y -> Q).
+-----
+ 
+new_elim  -n $<= case lesseq.case.N.
+  less.case.N is nothing more than a version of
+ lesseq.case3.N with a ternary disjunction 
+
++++++
+Fact   relationships between $< , $<= , $> , $>=
+------------------------------------------------
+fact  less.imply.lesseq.N /\x,y:N (x < y -> x <= y).
+fact  lesseq.contradiction.N /\x,y:N ~ (x < y & y <= x).
+fact  lesseq.imply.not.greater.N /\x,y:N (x <= y -> ~y < x).
+fact  not.greater.imply.lesseq.N /\x,y:N (~x < y -> y <= x).
+fact  less.imply.not.lesseq.N /\x,y:N (x < y -> ~y <= x).
+new_elim  -i -o 1.0 -n $<= less.imply.not.lesseq.N less.imply.not.lesseq.N.
+fact  not.lesseq.imply.less.N /\x,y:N (~x <= y -> y < x).
+fact  less_S.imply.lesseq.N /\x,y:N (x < S y -> x <= y).
+fact  lesseq.imply.less_S.N /\x,y:N (x <= y -> x < S y).
+-----
+ 
+
++++++
+Fact   A slightly more powerful induction rule on $<=
+-----------------------------------------------------
+fact  lesseq.rec2.N /\X/\x,y:N (X x -> /\z:N (x <= z -> z < y -> X z -> X (S z)) ->
+  x <= y -> X y).
+-----
+ 
+fact  (* <= is well-founded on N,
+         this is an induction principle on N *) well_founded.N
+well.founded N $<.
+new_elim  -n N wf well_founded.N.
+
+1.6.2.  Ordering and equality def  Infix[5] x "<>" y = (x < y or y < x) .
+fact  (* <> implies != *) less_or_sup.neq.N
+/\x,y:N (x <> y -> x!= y).
+  
+Totality of order become :
+
+fact  (* $!= implies $<> *) neq.less_or_sup.N
+/\x,y:N (x != y -> x <> y).
+
+1.6.3.  Ordering and addition 
++++++
+Fact   Introducing operation $+ in a relation using $<=
+-------------------------------------------------------
+fact  lesseq.ladd.N /\x,y:N (x <= x + y).
+fact  lesseq.radd.N /\x,y:N (x <= y + x).
+fact  lesseq.add.N /\x,y,x',y':N (x <= x' -> y <= y' -> x + y <= x' + y').
+-----
+ 
+  these three facts added as introduction rules 
+new_intro  -t lesseq.add lesseq.add.N.
+new_intro  -i -t lesseq.ladd lesseq.ladd.N.
+new_intro  -i -t lesseq.radd lesseq.radd.N.
+
++++++
+Fact   Eliminating operation $+ in a relation using $<=
+-------------------------------------------------------
+fact  lesseq.ladd_left.N /\x,y,y':N (x + y <= x + y' -> y <= y').
+fact  lesseq.ladd_rleft.N /\X/\x,y,y':N ((y <= y' -> X) -> x + y <= x + y' -> X).
+new_elim  $<= ladd lesseq.ladd_left.N.
+new_elim  -i -n $<= laddi lesseq.ladd_rleft.N.
+  added as invertible elimination rule. 
+fact  lesseq.radd_left.N /\x,y,y':N (y + x<= y' + x -> y <= y').
+fact  lesseq.radd_rleft.N /\X/\x,y,y':N ((y <= y' -> X) -> y + x <= y' + x-> X).
+new_elim  $<= radd lesseq.radd_left.N.
+new_elim  -i -n $<= raddi lesseq.radd_rleft.N.
+  added as invertible elimination rule. 
+-----
+ 
+
++++++
+Fact   From a relation with $+ to $<=
+-------------------------------------
+fact  ladd.lesseq.N /\x,y,z:N(x + y <= z -> x <= z).
+new_elim  $<= laddo ladd.lesseq.N.
+fact  radd.lesseq.N /\x,y,z:N(x + y <= z -> y <= z).
+new_elim  $<= raddo radd.lesseq.N.
+-----
+ 
+
+1.6.4.  Ordering and multiplication 
++++++
+Fact   Introducing operation $* in a relation using $<=
+-------------------------------------------------------
+fact  lesseq.lmul.N /\x,y:N (y != N0 -> x <= x * y).
+fact  lesseq.rmul.N /\x,y:N (y != N0 -> x <= y * x).
+fact  lesseq.mul.N /\x,y,x',y':N (x <= x' -> y <= y' -> x * y <= x' * y').
+new_intro  -t lesseq.mul lesseq.mul.N.
+new_intro  -i -t lesseq.lmul lesseq.lmul.N.
+new_intro  -i -t lesseq.rmul lesseq.rmul.N.
+  these three facts are addes as introduction rules 
+-----
+ 
+
++++++
+Fact   Eliminating operation $* in a relation using *<=
+-------------------------------------------------------
+fact  lesseq.lmul_left.N /\y',y,x:N (x != N0 -> x * y <= x * y' -> y <= y').
+fact  lesseq.lmul_rleft.N
+     /\X/\y',y,x:N ((y <= y' -> X) -> x != N0 -> x * y <= x * y' -> X).
+new_elim  $<= lmul lesseq.lmul_left.N.
+new_elim  -i -n $<= lmuli lesseq.lmul_rleft.N.
+fact  lesseq.rmul_left.N /\y',y,x:N (x != N0 -> y * x <= y' * x -> y <= y').
+  added as invertible elimination rule. 
+fact  lesseq.rmul_rleft.N
+	 /\X/\y',y,x:N ((y <= y' -> X) -> x != N0 -> y * x <= y' * x  -> X).
+new_elim  $<= rmul lesseq.rmul_left.N.
+new_elim  -i -n $<= rmuli lesseq.rmul_rleft.N.
+  added as invertible elimination rule. 
+-----
+ 
+
+1.7.  Predecessor, defined as a partial function on $N 
+
+Cst  Prefix[2] "P" x : nat -> nat.
+
++++++
+Axiom   axioms defining predecessor
+-----------------------------------
+claim  pred.rS.N /\x:N P (S x) = x.
+new_equation  pred.rS.N.
+-----
+ 
+fact  (* "Totality" of predecessor (on its definition set) *) pred.total.N
+/\x:N (N0 < x -> N (P x)).
+new_intro  -t P pred.total.N.
+  
+This property is added as a totality rule (using the command
+#new_intro -t#) with the given abbreviation. Therefore we can use
+#intro pred# instead of #elim pred.total.N#
+
+fact  pred.lS.N /\x:N (x != N0 -> S (P x) = x).
+new_equation  pred.lS.N.
+ 
+ This property is added as a rewriting rule. 
+
+
+1.8.  Subtraction, defined as a partial function on $N 
+
+Cst  lInfix[3.5] x "-" y : nat -> nat -> nat.
+
++++++
+Axiom   axioms defining predecessor
+-----------------------------------
+claim  sub.rN0.N /\x:N x - N0 = x.
+claim  sub.S.N /\x,y:N (y <= x -> (S x) - (S y) = x - y).
+new_equation  sub.rN0.N.
+new_equation  sub.S.N.
+-----
+ 
+fact  (* "Totality" of subtraction, on its definition set *) sub.total.N
+  /\y,x:N (y <= x -> N (x - y)).
+new_intro  -i -t sub sub.total.N.
+  
+This property is added as a totality rule (using the command
+#new_intro -t#) with the given abbreviation. Therefore we can use
+#intro sub# instead of #elim sub#
+
+
++++++
+Fact   Some useful rewriting properties on subtraction
+------------------------------------------------------
+fact  sub.inv.N /\ a:N(a - a = N0).
+new_equation  sub.inv.N.
+fact  sub.lS.N /\ a,b:N (b <= a -> S a - b = S (a - b)) .
+new_equation  sub.lS.N.
+fact  sub.rS.N /\a,b:N (b < a -> a - S b = P (a - b)).
+new_equation  sub.rS.N.
+fact  sub.lP.N /\a,b:N (b < a -> P a - b = P (a - b)).
+new_equation  sub.lP.N.
+fact  sub.rP.N /\a,b:N (N0 < b -> b <= a -> a - P b = S (a - b)).
+new_equation  sub.rP.N.
+fact  add.rsub.N /\ b,a:N(b <= a -> a - b + b = a).
+new_equation  add.rsub.N.
+fact  add.lsub.N /\ b,a:N(b <= a -> b + a - b = a).
+new_equation  add.lsub.N.
+fact  sub.radd.N /\b,a:N a + b - b = a.
+new_equation  sub.radd.N.
+fact  sub.ladd.N /\b,a:N b + a - b = a.
+new_equation  sub.ladd.N.
+fact  sub.less.inv.N /\a,b:N (a <= b -> b - a <= b).
+new_intro  -i sub.inv sub.less.inv.N.
+fact  sub.rsub.N /\b,a:N (b <= a -> a - (a - b) = b).
+new_equation  sub.rsub.N.
+-----
+ 
+ 
+all the last properties are added as rewriting rules.
+
+
++++++
+Fact   Properties on $- and $<=
+-------------------------------
+fact  lesseq.rsub.N /\a,b:N (b <= a -> a - b <= a).
+new_intro  -i rsub lesseq.rsub.N.
+fact  lesseq.S_rsub.N /\a,b:N (b > N0 -> b <= a -> S (a - b) <= a).
+new_intro  -i S_rsub lesseq.S_rsub.N.
+fact  lesseq.rrsub.N /\x,y,z:N (x <= y -> z <= x -> x - z <= y - z).
+new_intro  -i rrsub lesseq.rrsub.N.
+fact  lesseq.llsub.N /\x,y,z:N (y <= x -> z <= y -> x - y <= x - z).
+new_intro  -i llsub lesseq.llsub.N.
+fact  lesseq.sub_inc.N /\x,y,x',y':N (y <= x -> x <= x' -> y' <= y -> x - y <= x' - y').
+new_intro  sub_inc lesseq.sub_inc.N.
+fact  lesseq.sub_radd.N /\x,y,z:N (y <= x -> x <= z + y -> x - y <= z).
+new_elim  $<= sub_radd 2 lesseq.sub_radd.N.
+fact  lesseq.sub_ladd.N /\x,y,z:N (y <= x -> z + y <= x -> z <= x - y).
+new_elim  $<= sub_ladd 2 lesseq.sub_ladd.N.
+-----
+ 
+ 
+These three properties are added as introduction rules.
+
+
+1.9.  Some more properties on addition and subtraction in $N 
+
+
++++++
+Fact   From addition to subtraction and converse
+------------------------------------------------
+fact  add_to_sub.N /\a,b,c:N(a+b=c -> a = c -b).
+fact  sub_to_add.N /\a,b,c:N(b<=a -> a-b=c -> a = c + b).
+-----
+ 
+
++++++
+Fact   Permutations in expressions using $+ and $-
+--------------------------------------------------
+fact  sub.rass.N /\x,y,z:N(z <= y -> x +(y-z) = x+y -z).
+new_equation  sub.rass.N.
+fact  sub.lass.N /\x,y,z:N( y+z <= x -> x - (y + z) = x - y -z).
+new_equation  sub.lass.N.
+fact  sub.comm.N /\x,y,z:N (z <= x -> x + y - z = (x - z) + y).
+new_equation  sub.comm.N.
+fact  sub.add.N
+	/\x,y,z:N( y <= x + z  -> z <= y ->  x - (y -z)  =  (x + z) - y).
+new_equation  sub.add.N.
+-----
+ 
+  
+All these properties are added as rewriting rules.
+
+
+1.9.1.  Subtraction and multiplication 
++++++
+Fact   Distributivity of multiplication on subtraction
+------------------------------------------------------
+fact  mul.lsub.dist.N /\x,y,z:N(x <= y -> (y -x) * z = y *z - x*z ).
+new_equation  mul.lsub.dist.N.
+Prop mul.rsub.dist.N   /\x,y,z:N(x <= y -> z * (y -x) = z * y - z * x).
+new_equation  mul.rsub.dist.N.
+-----
+ 
+  These two properties are added as rewriting rules 
+
+1.10.  Two intuitionnistic properties 
+fact  (* All naturals are even or odd *) odd_or_even.N
+	  /\x:N \/y:N (x = N2 * y or x = N1 + N2 * y).
+fact  (* equality on natural numbers is decidable *) eq_dec.N equal.decidable N.
+new_intro  -i -t N eq_dec.N.
+
+1.11.  Some more properties on multiplication and equality 
+fact  (* Product and 1 *) rmul.neq_N1.N
+/\x:N /\y:N (x <> N1 -> y * x <> N1).
+fact  (* Product and $N1 *) rmul.eq_N1.N
+/\x:N /\y:N (y * x = N1 -> x = N1).
+fact  (* Product and $N1 *) lmul.eq_N1.N
+/\x:N /\y:N (x * y = N1 -> x = N1).
+fact  (* Product and $N1 *) mul.eq_N1.N
+/\X /\x:N /\y:N ((x=N1 -> y= N1 -> X) -> (x*y = N1 -> X)).
+new_elim  -i -n $= mul.eq_N1 mul.eq_N1.N.
+ 
+this property is added as  invertible left rule.
+ 

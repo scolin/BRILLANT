@@ -1,0 +1,307 @@
+ 99/03/18
+	title = "List"
+ 	author = "Christophe Raffalli, Paul Roziere"
+	institute = "Equipe de Logique, Université Chambéry, Paris VII"
+
+
+1. Basic definitions and properties 
+
+1.1.  Definitions and axioms 
+ 
+To define lists, we extend the language with one
+constant symbols $nil  and one binary function
+symbol [ x :: l ].
+
+Cst  (* empty list *) nil : list['a].
+Cst  (* cons *) rInfix[4] x "::" y : 'a -> list['a] -> list['a].
+ 
+Then the list predicate is defined as follows:
+
+def  List D x = /\X (X nil -> /\a:D /\y:X X (a::y) -> X x).
+ 
+We assume the following.
+
+
++++++
+Axiom
+-----
+claim  (* empty list $nil is not a $:: (cons) *) nil_not_cons.List
+		/\x,l (nil != x::l).
+claim  (* injectivity of list constructor $:: (cons) *) cons.injective.List
+			/\x1,l1,x2,l2 (x1 :: l1 = x2 :: l2 -> x1 = x2 & l1 = l2).
+-----
+ 
+
+1.2.  Rules on lists 
+ 
+We prove the introduction and elimination rules for lists.
+
+ 
+These rules are added respectively as introdution and
+elimination rules, with the given abbreviations.
+
+
+1.2.1.  Introduction rules fact  (* nil is a list *) nil.total.List /\D List D nil.
+fact  (* $:: (cons) is well defined *) cons.total.List
+ /\D /\a:D /\l:(List D) List D (a::l).
+new_intro  -i -c nil nil.total.List.
+new_intro  -i -c cons cons.total.List.
+
+1.2.2.  Elimination rules fact  (* structural induction on lists *) rec.List
+	/\D /\X (X nil -> /\a:D/\l':(List D) (X l' -> X (a :: l')) ->
+                  /\l:(List D) X l).
+fact  (* reasoning by cases on the structure of lists *) case.List
+	/\D /\l:(List D) (l = nil or \/d:D\/l':(List D) l = d::l').
+fact  case_left.List /\D,X /\l ((l = nil -> X nil) ->
+  /\d:D /\l':(List D) (l = d::l' -> X (d::l')) -> List D l -> X l).
+new_elim  List rec rec.List.
+new_elim  -n List case case_left.List.
+new_elim  -n List ocase case.List.
+
+1.2.3.  Left rules (eliminating list constructors) 
+fact  (* $:: (cons) is not $nil *) cons_not_nil.List /\x,l (x::l != nil).
+fact  (* injectivity of list constructor (rule form) *)cons.injective_left.List
+ /\X,x1,x2,l1,l2 ((x1 = x2 -> l1 = l2 -> X) -> x1::l1 = x2 ::l2 -> X).
+ 
+These two facts and the first claim are added as invertible left rules.
+We close then definition of lists.
+
+new_elim  -i -n $= nil_not_cons nil_not_cons.List.
+new_elim  -i -n $= cons_not_nil cons_not_nil.List.
+new_elim  -i -n $= cons.injective_left cons.injective_left.List.
+fact  cons.left.List /\X,A,a,l ((A a -> List A l -> X) -> List A (a::l) -> X).
+new_elim  -i -n List cl cons.left.List.
+
+1.3.  Decidability of equality 
+fact  (* equality is decidable on lists *) eq_dec.List
+	/\D (equal.decidable D -> equal.decidable (List D)).
+new_intro  -i -t List eq_dec.List.
+
+2. Defining functions by induction on lists 
+
+2.1.  Definition 
+
+  
+In order to introduce definition of functions by structural
+induction on list we will use the operator [ Def ] of definite
+description. We then first introduce the following predicate.
+
+The predicate [ def_rec_P.List a f l z ] defines a
+function which maps the list [ l ] to [ z ] using structural induction
+on the list [ l ] with  [ a ] as
+base case (when [ l = nil ]) and [ f ] for the cons case.
+
+def  (* definition by induction on lists : predicate version *)
+  def_rec_P.List a f l z = /\X (
+	X nil a ->
+	/\l:(List \x True)/\x,r (X l r  -> X (x::l) (f x l r)) -> X l z).
+ 
+Note: you should remark the use of [ \x True ] to use lists of 
+*anything* !
+
+  
+We prove then that [ def_rec_P.List a f l z ] effectively
+defines a function. 
+ 
+ 
+The main theorem about untyped list is the following.
+
+fact  (* Untyped list *) True.List /\D /\l:(List D) List \x True l.
+new_intro  -o 1.0 True True.List.
+ 
+We add it as an introduction rule.
+
+ 
+ Using the definite description, we can now define an operator
+$def_rec.List that introduces a function symbol [ def_rec.List a f ]
+for any definition by induction on lists !
+
+def  (* definition by induction on list *)
+ def_rec.List a f l = Def \z (def_rec_P.List a f l z).
+ 
+Using the properties of the definite description, we can prove
+the  following.
+
+
++++++
+Fact   Characteristic properties of definitions by induction
+------------------------------------------------------------
+fact  (* characteristic property of definition by induction on list :
+base case *) def_rec.nil.List
+  /\f/\a def_rec.List a f nil = a.
+fact  (* characteristic property of definition by induction on list :
+recurrence step *) def_rec.cons.List
+  /\f/\a/\x/\l:(List \x True) def_rec.List a f (x::l) =
+    f x l (def_rec.List a f l).
+new_equation  def_rec.nil.List.
+new_equation  def_rec.cons.List.
+-----
+ 
+ 
+These theorems are added as rewriting rules and then the
+definition of $def_rec.List is closed
+
+ 
+We can now prove the totality of any definition by induction:
+
+fact  (* Totality of a function defined by induction on lists *) def_rec.total.List
+/\X,D/\f:(D => List D => X => X)/\a:X/\l:(List D) X (def_rec.List a f l).
+new_intro  -t def_rec def_rec.total.List.
+
+2.2.  Application : operations on lists
+
+
+2.2.1.  The append function 
+def  rInfix[4.5] l "@" l' = def_rec.List l' \d,l,r (d::r) l.
+ 
+We prove the following properties of [ l @ l' ].
+
+
++++++
+Fact   Characteristic properties of $@
+--------------------------------------
+fact  append.lnil.List /\l nil @ l = l.
+new_equation  append.lnil.List.
+fact  append.lcons.List /\a/\l:(List \x True)/\l' (a::l) @ l' = a::(l @ l').
+new_equation  append.lcons.List.
+-----
+ 
+fact  (* totality of $@ *) append.total.List
+			/\D /\l,l':(List D) List D (l @ l').
+new_intro  -i -t append append.total.List.
+fact  append.rnil.List /\l:(List \x True) l @ nil = l.
+new_equation  append.rnil.List.
+fact  (* associativity of $@ *) append.associative.List
+	 /\x,y,z:(List \x True) (x @ y) @ z = x @ (y @ z).
+new_equation  append.associative.List.
+
+2.2.2.  The map functional 
+  We define : 
+def  map f l = def_rec.List nil \a,l,r (f a::r) l.
+
++++++
+Fact   Characteristics properties of $map.
+------------------------------------------
+fact  map.nil.List /\f map f nil = nil.
+fact  map.cons.List /\f/\a/\l:(List \x True) map f (a::l) = (f a)::(map f l).
+-----
+ 
+new_equation  map.nil.List.
+new_equation  map.cons.List.
+fact  (* totality of $map *) map.total.List
+		/\D,D' /\f:(D => D') /\l:(List D) List D' (map f l).
+new_intro  -i -t map map.total.List.
+fact  (* $map on $@ *) map.append.List
+	  /\f /\l1,l2:(List \x True) map f (l1 @ l2) = (map f l1) @ (map f l2).
+new_equation  map.append.List.
+
+2.3.  Head and tail of a list as partial functions 
+
+2.3.1.  Definitions 
+def  (* graph of head *) headP l a = \/ l' l = a::l'.
+def  (* graph of tail *) tailP l l' = \/ a l = a::l'.
+def  (* head *) head l = Def \z(headP l z).
+def  (* tail *) tail l = Def \z(tailP l z).
+
+2.3.2.  Basic facts 
+fact  (* Characteristic property of head *) head.cons.List
+				/\D /\a :D /\l:(List D) head (a::l) = a.
+new_equation  head.cons.List.
+fact  (* Characteristic property of tail *) tail.cons.List
+			/\D/\a:D/\l:(List D) tail (a::l) = l.
+new_equation  tail.cons.List.
+fact  (* totality of head on its definition set *) head.total.List
+/\D /\ l:(List D)( l != nil -> D(head l)).
+fact  (* totality of tail on its definition set *) tail.total.List
+/\D /\ l:(List D)( l != nil -> (List D(tail l))).
+new_intro  -t head head.total.List.
+new_intro  -i -t tail tail.total.List.
+fact  cons_head_tail.List /\D /\l:(List D) (l != nil -> head l :: tail l = l).
+new_equation  cons_head_tail.List.
+
+2.4.  Quantifiers bounded on lists.
+
+2.4.1.  Existence in a list 
+
+2.4.1.1.  Definition 
+
+def  (* there exists x:D in l *) Exists D l =
+/\ X (/\a/\l(D a ->  X(a::l)) -> /\a/\l(X l -> X (a::l)) -> X l).
+
+2.4.1.2.  Introduction rules
+
+fact  (* left introducing $Exists *) Exists.lcons.List
+/\D/\a/\l ( D a -> Exists D(a::l)).
+fact  (* right introducing $Exists *) Exists.rcons.List
+/\D/\a/\l ( Exists D l -> Exists D(a::l)).
+new_intro  Exists.lcons Exists.lcons.List.
+new_intro  Exists.rcons Exists.rcons.List.
+
+2.4.1.3.  Elimination rules
+
+fact  (* Nothing in $nil *) Exists.nil.List /\D ~ (Exists D nil).
+fact  (* eliminating $Exists in cons *) Exists.elim_cons.List
+			/\D/\a/\l (Exists D(a::l) -> D a or Exists D l).
+new_elim  $Exists Exists.nil Exists.nil.List.
+new_elim  $Exists Exists_cons Exists.elim_cons.List.
+
+2.4.1.4.  Existence in append
+
+fact  (* left introducing $Exists in $@ *) Exists.lappend.List
+	/\D /\l:(List \x True) /\l' (Exists D l -> Exists D (l@l')).
+fact  (* right introducing $Exists in $@ *) Exists.rappend.List
+	/\D /\l:(List \x True) /\l' (Exists D l' -> Exists D (l@l')).
+new_intro  Exists.lappend Exists.lappend.List.
+new_intro  Exists.rappend Exists.rappend.List.
+fact  (* eliminating $Exists in $@ *) Exists.elim_append.List
+	/\D/\l:(List \x True)/\l' (Exists D(l @ l')
+						-> Exists D l or Exists D l').
+new_elim  $Exists Exists.elim_append Exists.elim_append.List.
+
+2.4.2.  Universal quantifer bounded on a list
+ 
+Universal closure of the predicate D on the list l is 
+exactly List D l
+
+def  (* Forall x such that D in l *) Forall = List.
+ 
+Results on list can then be reinterpreted, for instance 
+[/\D List D nil] is [/\D forall D nil].
+ 
+It is also the case of the following facts.
+
+fact  (* introducing list of a type stronger *) List_increasing
+			/\A,B (/\x:A B x -> /\l:(List A) List B l).
+new_elim  -t List inc List_increasing.
+fact  (* list of objects of type [ A & B ] *) List_conjunction
+	/\A,B/\l (List A l -> List B l -> List \x (A x & B x) l).
+
+2.5.  Membership in a list
+
+ 
+All facts are trivially derived as particular cases of analogous ones
+with $Exists .
+
+
+2.5.1.  Introduction rules 
+def  (* membership in list *) Mem x l = Exists \y (x = y) l.
+fact  Mem.lcons.List /\a/\l Mem a (a::l).
+fact  Mem.rcons.List
+				/\b/\a/\l (Mem b l -> Mem b (a::l)).
+new_intro  Mem.lcons Mem.lcons.List.
+new_intro  Mem.rcons Mem.rcons.List.
+
+2.5.2.  Elimination rules
+fact  (* no member of nil *) Mem.nil.List /\x ~ Mem x nil.
+fact  (* eliminating $Mem in cons *) Mem.elim_cons.List
+                        /\b/\a/\l (Mem b (a::l) -> b = a or Mem b l).
+new_elim  $Mem Mem.nil Mem.nil.List.
+new_elim  $Mem Mem_cons Mem.elim_cons.List.
+
+2.5.3.  Membership in append fact  (* left introducing $Mem in $@ *) Mem.lappend.List
+        /\b /\l:(List \x True) /\l' (Mem b l -> Mem b (l@l')).
+fact  (* right introducing $Mem in $@ *) Mem.rappend.List
+        /\b /\l:(List \x True) /\l' (Mem b l' -> Mem b (l@l')).
+fact  (* eliminating $Mem in $@ *) Mem.elim_append.List
+        /\b /\l:(List \x True)/\l' (Mem b (l @ l')
+                                                -> Mem b l or Mem b l').

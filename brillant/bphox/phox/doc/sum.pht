@@ -1,0 +1,96 @@
+ 1999/02/04
+
+	title = "Sums"
+ 	author = "Christophe Raffalli, Paul Roziere"
+	institute = "Equipe de Logique, Université Chambéry, Paris VII"
+
+
+1. Basic definitions 
+  To define the sums (disjoint union) of two predicates, we extend
+the language with two unary function symbols [inl x] and [inr x] .  
+Cst  inl : 'a -> sum['a, 'b].
+Cst  inr : 'b -> sum['a, 'b].
+def  (* Sum of predicates *)
+		Sum A B z = /\X (/\x (A x -> X (inl x)) ->
+	        		     /\y (B y -> X (inr y)) -> X z).
+
++++++
+Axiom
+-----
+claim  (* inl is injective *) inl.injective.Sum /\x,y (inl x = inl y -> x = y).
+claim  (* inr is injective *) inr.injective.Sum /\x,y (inr x = inr y -> x = y).
+claim  (* inl x is not inr y *) inl_not_inr.Sum /\x,y (inl x != inr y).
+-----
+ 
+new_elim  -i -n $= inl_not_inr inl_not_inr.Sum.
+  
+The last claim is added as invertible elimination rule. 
+
+
++++++
+Fact   Introduction rules for sums
+----------------------------------
+fact  intro_left.Sum /\A,B /\x:A Sum A B (inl x).
+fact  intro_right.Sum /\A,B /\y:B Sum A B (inr y).
+new_intro  -c l intro_left.Sum.
+new_intro  -c r intro_right.Sum.
+-----
+ 
+
++++++
+Fact   elimination rules for sums
+---------------------------------
+fact  elim.Sum
+ /\X,A,B,z (/\x:A (z = inl x -> X) -> /\y:B (z = inr y -> X) ->
+	Sum A B z -> X).
+fact  inl.injective_left.Sum /\X,x,y ((x = y -> X) -> inl x = inl y -> X).
+fact  inr.injective_left.Sum /\X,x,y ((x = y -> X) -> inr x = inr y -> X).
+fact  inr_not_inl.Sum /\x,y (inr x != inl y).
+new_elim  -i Sum e elim.Sum.
+new_elim  -i -n $= inr_not_inl inr_not_inl.Sum.
+new_elim  -i -n $= inl.injective inl.injective_left.Sum.
+new_elim  -i -n $= inr.injective inr.injective_left.Sum.
+-----
+ 
+  
+These four rules and  are added as invertible elimination rules. 
+
+2. Matching 
+  
+ We define 
+
+def  caseP f g z r = /\x (z = inl x -> r = f x) &
+			 /\y (z = inr y -> r = g y).
+ 
+and we prove the following:
+
+ 
+Using the definite description, we define:
+
+def  (* match function on sums *) case f g z = Def (\r (caseP f g z r)).
+ 
+Then using the properties of the definite
+description, we prove the following propositions.
+
+
++++++
+Fact   Characteristic properties of case
+----------------------------------------
+fact  (* match left part of the sum *) case.left.Sum
+  /\f,g/\x case f g (inl x) = f x.
+fact  (* match right part of the sum *) case.right.Sum
+  /\f,g/\y case f g (inr y) = g y.
+new_equation  case.left.Sum.
+new_equation  case.right.Sum.
+-----
+ 
+  
+we add these facts as rewriting rules and we close the definition
+of $case .
+
+ 
+We also prove :
+
+fact  (* case is well defined on sums *) case.total.Sum
+	/\A,B,C/\f:(A => C)/\g:(B => C)/\z:(Sum A B) C (case f g z).
+new_intro  -t case case.total.Sum.
