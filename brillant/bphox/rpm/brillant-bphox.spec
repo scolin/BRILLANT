@@ -1,3 +1,4 @@
+%define project bphox
 Summary:	The B/PhoX project for BRILLANT
 Name:		brillant-bphox
 Version:	0.1
@@ -20,7 +21,7 @@ Requires:	phox, chronos, xsltproc
 
 %prep
 
-%setup -q -n %{name}
+%setup -q -n %{project}
 
 %build
 
@@ -32,7 +33,7 @@ Requires:	phox, chronos, xsltproc
 
 %files 
 %defattr(-,root,root,-)
-/%{_bindir}/bphox
+/%{_bindir}/%{project}
 /%{_sharedir}/brillant/bphox/*
 /%{_sharedir}/brillant/bxml/xsl/*
 

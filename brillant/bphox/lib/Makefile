@@ -24,9 +24,9 @@ FILES+= Blib
 build: $(FILES:=.phi)
 	phox -c Blib.phx
 
-install:
+install: $(FILES:=.phi) $(FILES:=.pho)
 	mkdir -p $(LIBDIR)
-	cp $(FILES:=.phx) $(FILES:=.pho) $(FILES:.phi) $(LIBDIR)
+	cp $(FILES:=.phx) $(FILES:=.pho) $(FILES:=.phi) $(LIBDIR)
 
 clean:
 	rm -f Makefile~ $(FILES:=.phx~) $(FILES:=.pho) $(FILES:=.phi)

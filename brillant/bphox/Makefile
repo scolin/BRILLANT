@@ -8,9 +8,11 @@ VERSION = 0.1
 RPMSOURCES = ~/pkg/rpm/SOURCES
 
 help: 
-	@echo "make all : Build the librairies of B/PhoX"
+	@echo "make build : Build the librairies of B/PhoX"
 	@echo "make install : Install B/PhoX on GNU/Linux"
-	@echo "make help : Display this elp message"
+	@echo "make archive : Create Gunzipped and Bunzipped Tar archives"
+	@echo "make package : Create Debian and RedHat packages"
+	@echo "make help : Display this help message"
 
 build: 
 	cd bin ; $(MAKE) build
