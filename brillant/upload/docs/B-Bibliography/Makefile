@@ -17,7 +17,7 @@ AUTHORS+= Boulanger
 AUTHORS+= Mariano
 
 
-HTMLDIR=html
+HTMLDIR=.
 
 BIB2BIB = bib2bib -q
 BIB2BIB = bib2bib -d
@@ -99,11 +99,11 @@ bibtex2html:
 
 	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2002"
 	-$(BIB2BIB) -d -ob Bmethod-AFADL2002.bib -oc AFADL2002 -c 'crossref : "AFADL2002"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2002 ()" Bmethod-AFADL2000.bib
+	-bibtex2html -t "B-Method @ AFADL'2002 ()" Bmethod-AFADL2002.bib
 
 	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2003"
 	-$(BIB2BIB) -d -ob Bmethod-AFADL2003.bib -oc AFADL2003 -c 'crossref : "AFADL2003"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2003 (Rennes)" Bmethod-AFADL2000.bib
+	-bibtex2html -t "B-Method @ AFADL'2003 (Rennes)" Bmethod-AFADL2003.bib
 
 	@echo "@@@@@@@@@@@@@@@@@@@@@@@ Bmethod'1997"
 	-$(BIB2BIB) -d -ob Bmethod-1997.bib -oc B1997.oc -c 'year : "1997"' Bmethod.bib
