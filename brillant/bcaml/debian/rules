@@ -9,6 +9,9 @@
 export DH_COMPAT=1
 
 MAKE=make -s
+
+DIST=`pwd`/debian/tmp
+
 build: build-stamp
 build-stamp:
 	dh_testdir
@@ -37,7 +40,7 @@ install: build
 
 	# Add here commands to install the package into debian/tmp.
 	$(MAKE) install DIST=`pwd`/debian/tmp
-
+	find `pwd`/debian/tmp  -name "CVS" | xargs rm -rf 
 
 # Build architecture-independent files here.
 binary-indep: build install

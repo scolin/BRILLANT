@@ -12,7 +12,7 @@ Description: Bparser and Bgop for B formal specifications
   - a lexical analysis 
   - a syntactic analysis
   - and an abstract grammar  of the B language
- The Bgop is an experimental module developped to show
+ The Bgop is an experimental module developed to show
  how one can used the abstract syntactic trees to perform a
  symbolic calculus on B formal specifications, namely the proof
  obligations generation. 
