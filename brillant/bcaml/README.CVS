@@ -1,0 +1,16 @@
+Contact 
+	bcaml-dev@mail.freesoftware.fsf.org
+	georges.mariano@inrets.fr
+
+* Log information
+=================
+a) 	Do not include CVS Log information into development files.
+	(i.e do not use CVS \$Log)
+
+a1)	Instead, manage a general ChangeLog for each dir or tool or module 
+
+b)	Do not forget to comment your modifications when commiting
+
+
+c)	If you find such Log information, 
+	please consider (simply) removing it.

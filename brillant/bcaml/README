@@ -1,0 +1,100 @@
+----------------------------------------------------------------------------
+	Please, read the COPYRIGHT file before using Bcaml tools...
+----------------------------------------------------------------------------
+Bcaml
+=====
+	Bcaml is a set of tools dedicated to B formal specifications
+	processing.
+
+	The distributions is provided as a set of (OCaml) 'modules' 
+	Each module implements a tool or a library
+
+	tools (names starting with b [except 'blast'!]
+		bparser 
+		bgop
+
+	library (names starting with l)
+		lparser
+		lgop
+
+	each module should/will be provided with its own 'doc','test'
+	directory.
+
+[blast]		B Language Abstract Syntactic Tree
+--------------------------------------------------
+
+
+[lparser] 	Parsing library for the B language
+--------------------------------------------------
+		
+builds		libBparser
+		
+
+[bparser] 	Parser for the B language
+-----------------------------------------
+
+builds		bparser
+
+
+[btyper]	Type cheking module (Mamoun Filali  filali@irit.fr)
+-----------------------------------
+
+builds 		btyper
+
+[lgop]		Library for Proof Obligation Generator
+------------------------------------------------------
+
+builds		libBgop
+
+[bgop]		Proof Obligation Generator
+------------------------------------------
+		An **experimental** proof obligation generator based on
+		the B-book indications.
+
+		bgop
+
+
+
+
+For more details see :
+	http://savannah.gnu.org/projects/brillant/
+
+Source distribution and binaries are available at
+	http://savannah.gnu.org/projects/brillant/
+
+Decompressing
+=============
+	If you download the source archive, decompress it
+		gunzip bcaml-n.k-src.tar.gz
+		tar -xvf bcaml-n.k-src.tar
+	This will result in a new directory bcaml-n.k
+
+Compiling
+=========
+** WARNING : 
+**	You need to install OCaml (>= 3.06) see http://caml.inria.fr
+
+        The tools (bparser, bgop and btyper)
+        ---------------------------------
+        Just : 'make all' in the source directory.
+
+
+Installing 
+==========
+	1) type 'make install' in the BCaml directory (with id root)
+	2) tune the bcaml.conf to feet your needs 	  
+
+Quick test
+===========
+
+	1) The command 'bcaml' should display the status of your bcaml installation
+
+	2) 'bcaml run' to test bcaml on all the available projects
+
+
+
+	
+	
+----------------------------------------------------------------------------
+Copyright INRETS-ESTAS 2000,2001,2002 -- mailto:georges.mariano@inrets.fr
+----------------------------------------------------------------------------
