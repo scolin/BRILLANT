@@ -664,7 +664,7 @@ let get_state_machine id base =
 	    try
 	      find_element "UML:Class" usc
 	    with
-		Not_found -> find_element "UML:ClassAssociation" usc
+		Not_found -> find_element "UML:AssociationClass" usc
 	  in
 	    if value_of (uc # attribute "xmi.idref") = id
 	    then
