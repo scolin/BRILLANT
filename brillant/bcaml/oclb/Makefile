@@ -1,3 +1,4 @@
+#!/usr/bin/make -f
 # General Makefile
 
 # $Id$
