@@ -1,0 +1,18 @@
+Source: brillant-bphox
+Section: devel
+Priority: optional
+Maintainer: Jerome Rocheteau <jerome.rocheteau@inrets.fr>
+Build-Depends: libc6, libncurses5, ocaml, ocaml-base, phox (>= 0.84-1), debhelper
+Standards-Version: 3.6.0
+
+Package: brillant-bphox
+Architecture: any
+Depends: phox (>= 0.84), xsltproc (>= 1.0.16), ${shlibs:Depends}, ${misc:Depends}
+Suggests: brillant-bcaml (>= 0.3)
+Description: The B/PhoX project for BRILLANT
+ This package provides
+  * an XSL translation from B/Xml to B/PhoX
+  * a PhoX library for B 
+  * a Chronos that launch and kill process after time-out
+ The aim of B/PhoX is to apply the PhoX proof assistant 
+ onto the proof obligations generated from a B project.
