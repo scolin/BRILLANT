@@ -4710,3 +4710,319 @@ We will see how we can link the notion of component and the $B$ specifications.
 
 
 
+ 
+@InProceedings{ZB03-Frappier,
+  author =	 {Marc Frappier and Régine Laleau},
+  title =	 {Proving Event Ordering Properties for Information
+                  Systems},
+  booktitle =	 {ZB'2003 -- Formal Specification and Development in
+                  {Z} and {B}},
+
+  crossref =	 {ZB03},
+  pages =	 {421 - 436},
+  year =	 2003,
+  abstract =	 {This paper presents an approach to prove event
+                  ordering properties for B specifications of
+                  information systems. The properties are expressed
+                  using the E3 notation, where input event ordering
+                  properties are defined using a process algebra
+                  similar to CSP and output events are specified by
+                  recursive functions on the input traces associated
+                  to the process expression. By proving that the E3
+                  specification is refined by the B specification,
+                  using the B theory of refinement, we ensure that
+                  both specifications accept and refuse exactly the
+                  same event traces. The proof relies on an extended
+                  labeled transition system, generated using the
+                  operational semantics of the process algebra, in
+                  order to deal with unbounded systems. The gluing
+                  invariant is generated from the E3 recursive
+                  functions.},
+  keywords =	 {E3, B, process algebra, trace-based specifications,
+                  refinement.}
+}
+
+@InProceedings{ZB03-Morgan,
+  author =	 {Thai Son Hoang and Zhendong Jin and Ken Robinson and
+                  Annabelle McIver and Carroll Morgan},
+  title =	 {Probabilistic Invariants for Probabilistic Machines},
+  booktitle =	 {ZB'2003 -- Formal Specification and Development in
+                  {Z} and {B}},
+
+  crossref =	 {ZB03},
+  pages =	 {240 - 259} ,
+  year =	 2003,
+  keywords =	 { Probability, program correctness, generalised
+                  substitutions, weakest preconditions, the B Method
+                  (B), probabilistic algorithms.},
+  abstract =	 { Abrial's Generalised Substitution Language [4] can
+                  be modified to operate on arithmetic expressions,
+                  rather than Boolean predicates, which allows it to
+                  be applied to probabilistic programs [13]. We add a
+                  new operator $_p\otimes$ to GSL, for probabilistic
+                  choice, and we get the probabilistic Generalised
+                  Substitution Language (pGSL): a smooth extension of
+                  GSL that includes random algorithms within its
+                  scope. In this paper we begin to examine the effect
+                  of pGSL on B's larger-scale structures: its
+                  machines. In particular, we suggest a notion of
+                  probabilistic machine invariant. We show how these
+                  invariants interact with pGSL, at a fine-grained
+                  level; and at the other extreme we investigate how
+                  they affect our general understanding "in the large"
+                  of probabilistic machines and their
+                  behaviour. Overall, we aim to initiate the
+                  development of probabilistic B (pB), complete with a
+                  suitable probabilistic AMN. We discuss the practical
+                  extension of the B-Toolkit [5] to support pB, and we
+                  give examples to show how pAMN can be used to
+                  express and reason about probabilistic properties of
+                  a system. }
+}
+
+@InProceedings{ZB03-MacIver,
+  author =	 {Annabelle McIver and Carroll Morgan and Thai Son
+                  Hoang},
+  title =	 {Probabilistic Termination in {B}},
+  crossref =	 {ZB03},
+  booktitle =	 {ZB 2003: Formal Specification and Development in Z
+                  and B},
+  pages =	 {216 - 239},
+  year =	 2003,
+  abstract =	 {The B Method does not currently handle
+                  probability. We add it in a limited form,
+                  concentrating on "almost-certain" properties which
+                  hold with probability one; and we address briefly
+                  the implied modifications to the programs that
+                  support B. The Generalised Substitution Language is
+                  extended with a binary operator $\oplus$
+                  representing "abstract probabilistic choice", so
+                  that the substitution $prog_1 \oplus prog_2$ means
+                  roughly "choose between prog1 and prog2 with some
+                  probability neither one nor zero". We then adjust
+                  B's proof rule for loops -- specifically, the
+                  variant rule -- so that in many cases it is possible
+                  to prove "probability-one" correctness of programs
+                  containing the new operator, which was not possible
+                  in B before, while remaining almost entirely within
+                  the original Boolean logic. Applications include
+                  probabilistic algorithms such as the IEEE 1394 Root
+                  Contention Protocol ("FireWire") in which a
+                  probabilistic "symmetry-breaking" strategy forms a
+                  key component of the design.}
+}
+
+@InProceedings{ZB03-Stoddart,
+  author =	 {Bill Stoddart and Frank Zeyda},
+  title =	 {Expression Transformers in {B-GSL}},
+  crossref =	 {ZB03},
+  booktitle =	 {ZB 2003: Formal Specification and Development in Z
+                  and B},
+  pages =	 {197 - 215},
+  abstract =	 { The B concept of generalised substitutions is
+                  applied to expressions as well as predicates to
+                  obtain "expression transformers", which formalise
+                  the idea of speculative computation and form part of
+                  the executable subset of our language. We define
+                  expression transformers over the syntactic
+                  constructs of B-GSL, and show this definition is
+                  equivalent to an alternative based on before-after
+                  predicates. The use of expression transformers is
+                  illustrated by example programs which combine
+                  functional and imperative programming styles and
+                  exploit backtracking. },
+  keywords =	 {Expression transformers, term transformers,
+                  predicate transformers, B, combining functional and
+                  imperative programming, backtracking, reversible
+                  computation.}
+}
+
+@InProceedings{ZB03-Dunne,
+  author =	 {Steve Dunne},
+  title =	 {Introducing Backward Refinement into {B}},
+  crossref =	 {ZB03},
+  booktitle =	 {ZB 2003: Formal Specification and Development in Z
+                  and B},
+  pages =	 {178 - 196},
+  year =	 2003,
+  abstract =	 {The B Method exploits a direct first-order wp
+                  predicate-transformer formulation of downward
+                  simulation to generate its proof obligations for a
+                  refinement, so B's notion of refinement is
+                  restricted to that of forward refinement. Therefore
+                  some refinements we would intuitively recognise as
+                  valid cannot be proved so in B. While relational
+                  formulations of upward simulation abound in the
+                  refinement literature, the only
+                  predicate-transformer formulations proposed hitherto
+                  have been higher-order ones quantified over all
+                  postconditions, which cannot be conveniently
+                  exploited by the B Method. Here, we propose a new
+                  first-order predicate-transformer formulation of
+                  upward simulation suitable to be adopted by B for
+                  backward refinement.}
+}
+
+@InProceedings{ZB03-Abrial,
+  author =	 {Jean-Raymond Abrial},
+  title =	 {B\# : Toward a Synthesis between {Z} and {B}},
+  booktitle =	 {ZB'2003 -- Formal Specification and Development in
+                  {Z} and {B}},
+
+  crossref =	 {ZB03},
+  pages =	 {168 - 177},
+  year =	 2003,
+  abstract =	 {In this paper, I present some ideas and principles
+                  underlying the realization of a new project called
+                  B\#. This project follows the main ideas
+                  and principles already at work in B, but it also
+                  follows a number of older concepts developed in
+                  Z. In B\#, the intent is to have a formal
+                  system to be used to model complex system in
+                  general, not only software systems.}
+}
+
+@InProceedings{ZB03-Hallerstede,
+  author =	 {Stefan Hallerstede},
+  title =	 {Parallel Hardware Design in {B}},
+  booktitle =	 {ZB'2003 -- Formal Specification and Development in
+                  {Z} and {B}},
+
+  crossref =	 {ZB03},
+  pages =	 {101-102},
+  year =	 2003,
+  abstract =	 {We present the design of a parallel synchronous
+                  hardware component from a purely functional
+                  description of its behaviour. Starting from an
+                  abstract specification of a linear time-invariant
+                  (LTI) system in Event-B a pipelined implementation
+                  is developed. The presented approach is applicable
+                  to LTI systems that can be represented as linear
+                  constant-coefficient difference equations. In the
+                  development of embedded systems space requirements
+                  and performance of used circuits are often the two
+                  most important constraints. To achieve high
+                  performance a high degree of parallelism is
+                  needed. At the same time, space requirements demand
+                  the use of as few components as possible. In this
+                  study we show how the B method may be used to design
+                  systems that meet these requirements. We use a
+                  variant of the B method called Event-B. Event-B has
+                  been conceived particularly for the modelling of
+                  abstract systems. Such systems are closed in the
+                  sense that they do not interact with some kind of
+                  environment. The environment is part of the
+                  specification. Event-B has been used to construct
+                  proved circuits [1]. We follow a similar approach in
+                  this study. }
+}
+
+
+
+@InProceedings{ZB03-Pouzancre,
+  author =	 {Guilhem Pouzancre},
+  title =	 {How to Diagnose a Modern Car with a Formal {B} Model?},
+  crossref =	 {ZB03},
+  booktitle =	 {ZB'2003 -- Formal Specification and Development in
+                  {Z} and {B}},
+  pages =	 {98 - 100 },
+  year =	 2003,
+  abstract =	 {We introduce a modern method to diagnose
+                  vehicles. The method has been studied for
+                  Automobiles Peugeot. The classical methods to
+                  diagnose a car are based on technician's experience
+                  and failure knowledge (e.g., diagnostic
+                  trees). However cars become more and more complex
+                  and failures less and less predictable. The modern
+                  cars are increasingly complex due to electronic
+                  components and services: lights and wipers turn on
+                  automatically, engine controller manages efficiently
+                  the torque and car radio manages the sound depending
+                  on the car speed. Therefore, diagnostic of deficient
+                  components is complex, because of the car complexity
+                  and distributed functionalities: for example wheel
+                  sensors deficiency can induce effects on the car
+                  radio. On the other hand, deficiencies are mostly
+                  unpredictable, due to a wide variety of suppliers,
+                  car options and the short component
+                  life-cycle. Furthermore, garage mechanics have to
+                  diagnose bugs, which are, by definition,
+                  unpredictable. However, all failures have a similar
+                  characteristic: a functional component does not
+                  respect its nominal specification. In our diagnosis
+                  method, event B models formalize the nominal
+                  functional specification and a B model interpreter
+                  (BI) checks which component does not match its
+                  specification. To diagnose a car with this method we
+                  need: Correct and complete description of every
+                  vehicle component (vehicle B model) A rigourous link
+                  between the concrete car and the B models
+                  (dictionaries) A method to compare the components
+                  behaviour with their specification (record analysis)
+                  }
+}
+
+@InProceedings{ZB03-Treharne,
+  author =	 {Helen Treharne and Steve Schneider and Marchia
+                  Bramble},
+  title =	 {Composing Specifications Using Communication },
+  crossref =	 {ZB03},
+  booktitle =	 {ZB'2003 -- Formal Specification and Development in
+                  {Z} and {B}},
+  pages =	 {58 - 78 },
+  year =	 2003,
+  keywords =	 {CSP, Composing Specifications, Combining Formalisms,
+                  Concurrency},
+  abstract =	 {This paper develops a case study using the process
+                  algebra CSP to enable controlled interaction between
+                  B machines. This illustrates how B machines are
+                  essential components within a combined communicating
+                  system. The development steps used to build the case
+                  study are new: they are applications of theoretical
+                  results which allow us to focus on the external
+                  interface of a combined communicating system,
+                  compositionally verify it, and show that it is a
+                  refinement of a more abstract specification
+                  described in CSP. This allows safety and liveness
+                  properties to be established for combinations of
+                  communicating B machines. }
+}
+
+@InProceedings{ZB03-Blazy,
+  author =	 {Sandrine Blazy and Frédéric Gervais and Régine
+                  Laleau},
+  title =	 {Reuse of Specification Patterns with the {B Method}},
+  keywords =	 {Design pattern, specification pattern, reuse},
+  crossref =	 {ZB03},
+  booktitle =	 {ZB'2003 -- Formal Specification and Development in
+                  {Z} and {B}},
+  year =	 2003,
+  pages = {40 - 57},
+  abstract =	 { This paper describes an approach for reusing
+                  specification patterns. Specification patterns are
+                  design patterns that are expressed in a formal
+                  specification language. Reusing a specification
+                  pattern means instantiating it or composing it with
+                  other specification patterns. Three levels of
+                  composition are defined: juxtaposition, composition
+                  with inter-patterns links and unification. This
+                  paper shows through examples how to define
+                  specification patterns in B, how to reuse them
+                  directly in B, and also how to reuse the proofs
+                  associated with specification patterns. }
+}
+
+
+@Proceedings{ZB03,
+  title =        {ZB'2003 -- Formal Specification and Development in {Z} and {B},International Conference of B and Z Users, Turku, Finland, June 4-6, 2003, Proceedings}, 
+  year =         2003,
+  address =      {Turku, Finland},
+publisher = {Springer}
+  series = LNCS,
+  volume =       2651,
+  month =        Jun,
+  isbn =         {3-540-40253-5},
+  editor = {Didier Bert and Jonathan P. Bowen and S. King and M. Waldén},
+}
+
+
