@@ -10,7 +10,7 @@
 
 
 
-open Ocl2b
+(* open Ocl2b *)
 open Tk
 
 
@@ -18,18 +18,18 @@ open Tk
 
 
 let _ =
-  
+
   let top = openTk () in 
     Wm.title_set top "OCL2B";
-    
+ 
     (* Base frame *)
     let base = Frame.create top in
       pack ~fill:`Both ~expand:true [base];
-      
+
       (* Menu bar *)
       let bar = Frame.create ~borderwidth:2 ~relief:`Raised  base in 
 	pack ~fill:`Both ~expand:false [bar];
-	
+
 	(* Menu and Menubutton *)
 	let meb = Menubutton.create ~text:"File" bar
 	and meb1 = Menubutton.create ~text:"Parse" bar
@@ -37,14 +37,14 @@ let _ =
 	and meb3 = Menubutton.create ~text:"View" bar
 	and meb4 = Menubutton.create ~text:"Help" bar 
 	in
-	  
+
 	let men = Menu.create meb 
 	and men1= Menu.create meb1 
 	and men2= Menu.create meb2 
 	and men3= Menu.create meb3 
 	and men4= Menu.create meb4 
 	in
-	  
+
 	  (* Frames *)
 	  let base2 = Frame.create base in
 	  let left = Frame.create base2 in
@@ -52,31 +52,31 @@ let _ =
 	    pack ~fill:`Both ~expand:true [base2];
 	    pack ~side:`Left ~fill:`Y ~expand:false [left];
 	    pack ~side:`Left ~fill:`Both ~expand:true [right];
-	    
+
 	    (* Widgets on left and right *)
-	    
+
 	    (* Button *)
 	    let but = Button.create left in
 	    let img = Imagephoto.create () in
 	      Imagephoto.configure ~file:"OCLtoB.gif" img;
 	      Button.configure ~image:img but;
-	      
+
 	    (* Check button *)
 	    let che = Checkbutton.create ~text:"Check syntax" left in
-	      
+
 	    (* Entry *)
 	    let ent = Entry.create left in 
-	      
+
 	    (* Label *)
 	    let lab = Label.create ~text:"OCL tokens:" left in
-	      
+
 	    (* Button *)
 	    let but1 = Button.create ~text:"Add token" left in
-	      
+
 	    (* Listbox *)
 	    let lis = Listbox.create left in
 	      Listbox.insert lis ~index:`End ~texts:["self"; "context"; "inv:"; "pre"; "post"];
-	      
+
 	      (* Radio buttons *)
 	      let tv = Textvariable.create () in
 		Textvariable.set tv "Constraint";
@@ -84,43 +84,43 @@ let _ =
 		let rads = List.map
 			     (fun t -> Radiobutton.create ~text:t ~value:t ~variable:tv radf)
 			     ["Constraint"; "Query"; "Expression"] in
-		  
+
 		(* Text and scrollbar *)
 		let texf1 = Frame.create right in 
-		  
+
 		(* Text *)
 		let tex1 = Text.create ~height:5 ~width:80 ~font:"Arial 12" texf1 in 
-			  
+
 		  (* Scrollbar *)
 		  let scr1 = Scrollbar.create texf1 in
-		  
+
 		  (* Text and Scrollbar widget link *)
 		  let scroll_link1 sb tx =
 		    Text.configure ~yscrollcommand:(Scrollbar.set sb) tx;
 		    Scrollbar.configure ~command:(Text.yview tx) sb in
 		    scroll_link1 scr1 tex1;
-		    
+
 		    pack ~side:`Right ~fill:`Both [scr1];
 		    pack ~side:`Left ~fill:`Both ~expand:true [tex1];
-		  
+
 		    (* Text and scrollbar *)
 		    let texf = Frame.create right in 
-		    
+
 		    (* Text *)
 		    let tex = Text.create ~height:20 ~width:80 texf in
 		      Text.configure ~font:"Arial 12" tex;
 		      (* Scrollbar *)
 		      let scr = Scrollbar.create texf in
-			
+
 		      (* Text and Scrollbar widget link *)
 		      let scroll_link sb tx =
 			Text.configure ~yscrollcommand:(Scrollbar.set sb) tx;
 			Scrollbar.configure ~command:(Text.yview tx) sb in
 			scroll_link scr tex;
-			
+
 			pack ~side:`Right ~fill:`Both [scr];
 			pack ~side:`Left ~fill:`Both ~expand:true [tex];
-			
+
 			(* Pack them *) 
 			pack ~side:`Left ~expand:false [meb;meb1;meb2;meb3];
 			pack ~side:`Right ~expand:false [meb4];
@@ -133,8 +133,8 @@ let _ =
 			pack ~fill:`Both ~expand:false [coe radf];
 			pack ~fill:`Both ~expand:true [coe texf];
 			pack ~side:`Left ~fill:`Both ~expand:true rads;
-			
-		
+
+
 			(***** parsing an OCL expression and transforming it into a B expression *****)
 
 			let set_colors (tx, b, a) =
@@ -143,19 +143,19 @@ let _ =
 			    bind ~events:[`Enter] ~action:(fun _ -> acol (`Color a)) tx;
 			    bind ~events:[`Leave] ~action:(fun _ -> acol (`Color b)) tx
 			in
-			  
+
 			let get_ocl2b tx_ocl =
 			  let ocl_conc = Text.get tx_ocl (`Linechar (1,0),[]) (`End,[]) in
 			  let ocl_abs = OclParser.main OclLexer.token (Lexing.from_string ocl_conc) in
                             print_newline(); print_newline();
                             print_string "Arbre de syntaxe abstraite OCL\n";
                             print_string "------------------------------\n";
-			    print_string (expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
-		    	    let b_abs = ocl_b ocl_abs in
-			    let b_conc = b_abs_conc b_abs in
+			    print_string (Ocl2b.expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
+		    	    let b_abs = Ocl2b.ocl_b ocl_abs in
+			    let b_conc = Ocl2b.b_abs_conc b_abs in
                               print_string "Arbre de syntaxe abstraite B\n";
                               print_string "----------------------------\n";
-			      print_string (b_exp_string b_abs); print_newline(); flush stdout;
+			      print_string (Ocl2b.b_exp_string b_abs); print_newline(); flush stdout;
 			      (ocl_conc,ocl_abs,b_abs,b_conc)
 			and
 			  get_ocl2b_constraint tx_ocl =
@@ -164,23 +164,24 @@ let _ =
                             print_newline(); print_newline();
                             print_string "Arbre de syntaxe abstraite OCL\n";
                             print_string "------------------------------\n";
-			    print_string (expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
-		    	    let b_abs = ocl_b_constraint ocl_abs in
-			    let b_conc = b_abs_constraint b_abs in
+			    print_string (Ocl2b.expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
+		    	    let b_abs = Ocl2b.ocl_b_constraint ocl_abs in
+			    let b_conc = Ocl2b.b_abs_constraint b_abs in
                               print_string "Arbre de syntaxe abstraite B\n";
 			      print_string "----------------------------\n";
-			      print_string (b_const_string b_abs); print_newline(); flush stdout;
+			      print_string (Ocl2b.b_const_string b_abs); print_newline(); flush stdout;
 			      (ocl_conc,ocl_abs,b_abs,b_conc)
 			in
-			  
+
 			let ocl2b_command tx1 tx2 =
 			  match Textvariable.get tv with
 			      "Expression" -> let (a,b,c,d) = get_ocl2b tx1 in
 				Text.insert ~index:(`End,[]) ~text:(d^"\n") tx2
 			    | "Constraint" -> let (a,b,c,d) = get_ocl2b_constraint tx1 in
 				Text.insert ~index:(`End,[]) ~text:(d^"\n") tx2
+			    | _ -> failwith "ocl2b_command()"
 			in
-			  
+
 			let display_frame tx1 =
 			  match Textvariable.get tv with
 			      "Expression" -> 
@@ -190,7 +191,7 @@ let _ =
 				let tex3 = Text.create ~height:30 ~width:80 ~font:"Arial 12 italic" ~foreground:`Blue base5
 				in 
 				  pack ~fill:`Both ~expand:true [base5];
-				  Text.insert ~index:(`End,[]) ~text:((expr_string b)^"\n") tex3;
+				  Text.insert ~index:(`End,[]) ~text:((Ocl2b.expr_string b)^"\n") tex3;
 				  pack ~fill:`Both ~expand:true [tex3]
 			    | "Constraint" -> 
 				let (a,b,c,d) = get_ocl2b_constraint tx1 in
@@ -199,14 +200,15 @@ let _ =
 				let tex3 = Text.create ~height:30 ~width:80 ~font:"Arial 12 italic" ~foreground:`Blue base5
 				in 
 				  pack ~fill:`Both ~expand:true [base5];
-				  Text.insert ~index:(`End,[]) ~text:((expr_string b)^"\n") tex3;
+				  Text.insert ~index:(`End,[]) ~text:((Ocl2b.expr_string b)^"\n") tex3;
 				  pack ~fill:`Both ~expand:true [tex3]
-				    
+			    | _ -> failwith "display_frame()"
+
 			in			  
-			  
+
 			  set_colors (tex1, "White", "#ffdfdf");
 			  set_colors (tex, "White", "#ffdfdf");
-			  
+
 			  Menu.add_command ~label:"Save" ~command:(fun () -> ())  men;
 			  Menu.add_command ~label:"Exit" ~command:(fun () -> closeTk (); exit 0) men;
 			  Menubutton.configure ~menu:men meb;
@@ -222,9 +224,9 @@ let _ =
 			  Menubutton.configure ~menu:men3 meb3;
 			  Menu.add_command ~label:"About" men4;
 			  Menubutton.configure ~menu:men4 meb4;
-			  
+
 			  Button.configure ~command:(fun()->(ocl2b_command tex1 tex)) but;
-			  
+
 			  (* Main Loop *)   
 			  Printexc.print mainLoop ()
 ;;
