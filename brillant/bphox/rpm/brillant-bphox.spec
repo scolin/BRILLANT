@@ -1,5 +1,5 @@
 %define project bphox
-Summary:	The B/PhoX project for BRILLANT
+Summary:	The B/PhoX module for BRILLANT project
 Name:		brillant-bphox
 Version:	0.1
 Release:	0
@@ -15,7 +15,6 @@ Requires:	phox, chronos, xsltproc
  This package provides
   * an XSL translation from B/Xml to B/PhoX
   * a PhoX library for B 
-  * a Chronos that launch and kill process after time-out
  The aim of B/PhoX is to apply the PhoX proof assistant 
  onto the proof obligations generated from a B project.
 
