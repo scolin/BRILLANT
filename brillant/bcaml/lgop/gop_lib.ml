@@ -111,7 +111,7 @@ let rec expand_substitution project mchid subst=
 	in
 	let calcbody=expand_substitution containingproj (fst containingimc) opbody in
 (* fold_left2 is tail-recursive, just a little optimization *)
-	let changeid_subst sub xi xj=Instanciation.idchange_subst xi xj sub in
+	let changeid_subst sub xi xj=Instanciation.id_subst_subst xi xj sub in
 	let replaced_outs=List.fold_left2 changeid_subst calcbody parout vars 
 	in
 	let replaced_ins=
