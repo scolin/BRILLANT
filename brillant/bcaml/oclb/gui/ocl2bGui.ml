@@ -150,7 +150,7 @@ let _ =
                             print_newline(); print_newline();
                             print_string "Arbre de syntaxe abstraite OCL\n";
                             print_string "------------------------------\n";
-			    print_string (expression_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
+			    print_string (expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
 		    	    let b_abs = ocl_b ocl_abs in
 			    let b_conc = b_abs_conc b_abs in
                               print_string "Arbre de syntaxe abstraite B\n";
@@ -164,7 +164,7 @@ let _ =
                             print_newline(); print_newline();
                             print_string "Arbre de syntaxe abstraite OCL\n";
                             print_string "------------------------------\n";
-			    print_string (expression_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
+			    print_string (expr_string ocl_abs); print_string "\n\n\n"; print_newline(); flush stdout;
 		    	    let b_abs = ocl_b_constraint ocl_abs in
 			    let b_conc = b_abs_constraint b_abs in
                               print_string "Arbre de syntaxe abstraite B\n";
@@ -190,7 +190,7 @@ let _ =
 				let tex3 = Text.create ~height:30 ~width:80 ~font:"Arial 12 italic" ~foreground:`Blue base5
 				in 
 				  pack ~fill:`Both ~expand:true [base5];
-				  Text.insert ~index:(`End,[]) ~text:((expression_string b)^"\n") tex3;
+				  Text.insert ~index:(`End,[]) ~text:((expr_string b)^"\n") tex3;
 				  pack ~fill:`Both ~expand:true [tex3]
 			    | "Constraint" -> 
 				let (a,b,c,d) = get_ocl2b_constraint tx1 in
@@ -199,7 +199,7 @@ let _ =
 				let tex3 = Text.create ~height:30 ~width:80 ~font:"Arial 12 italic" ~foreground:`Blue base5
 				in 
 				  pack ~fill:`Both ~expand:true [base5];
-				  Text.insert ~index:(`End,[]) ~text:((expression_string b)^"\n") tex3;
+				  Text.insert ~index:(`End,[]) ~text:((expr_string b)^"\n") tex3;
 				  pack ~fill:`Both ~expand:true [tex3]
 				    
 			in			  
