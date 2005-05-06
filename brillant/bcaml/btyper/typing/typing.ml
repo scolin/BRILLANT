@@ -12,39 +12,6 @@ open Tyenv
 
 open Utils
 
-let expr_cstr = function
-     ExprSequence(_,_) -> "ExprSequence"
-   | ExprParen(_) -> "ExprParen"
-   | ExprId(_) -> "ExprId"
-   | ExprFunCall(_,_ ) -> "ExprFunCall"
-   | ExprBin(_,_,_) -> "ExprBin"
-   | ExprUn(_,_) -> "ExprUn"
-   | ExprSeq(_) -> "ExprSeq"
-   | ExprSet(_) -> "ExprSet"
-   | RelSet(_,_) -> "RelSet"
-   | RelSeqComp(_) -> "RelSeqComp"
-   | ExprNumber(_) -> "ExprNumber"
-   | ExprBool(_) -> "ExprBool"
-   | ExprString(_) -> "ExprString"
-   | ExprRecords(_) -> "ExprRecords"
-   | ExprPred(_) -> "ExprPred"
-   | ExprNuplet(_) -> "ExprNuplet"
-   | ExprSIGMA(_ ,_,_) -> "ExprSIGMA"
-   | ExprPI(_ ,_,_) -> "ExprPI"
-   | ExprLambda(_ ,_,_) -> "ExprLambda"
-
-(*
-   pour simuler les attributs herites (variables a declarer), il
-   faut definir exp\_ty, ... par une fonction sur ids
-*)
-
-(* cette fonction retourne un triplet de fonctions.
-   typeof\_expr utilise la 2eme fonction du couple
-*)
-
-let first(x,_,_) = x
-let second (_,y,_) = y
-let third (_,_,z) = z
 
 let exc_expr = ref None
 let exc_subst = ref None
