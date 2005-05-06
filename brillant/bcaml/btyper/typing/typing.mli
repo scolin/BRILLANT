@@ -1,23 +1,11 @@
 (* $Id$ *)
 
 
-(** Fonctions de typage *)
-
-val print_expr : Blast.expr -> unit
-
-val print_substitution : Blast.substitution -> unit
-
-val print_amn : Blast.amn -> unit
+(** Typing implementation *)
 
 
-val print_type_B : Blast.type_B -> unit
-
-(*MG
-val first : 'a * 'b * 'c -> 'a
-val second : 'a * 'b * 'c -> 'b
-val third : 'a * 'b * 'c -> 'c
-*)
 val exc_expr : Blast.expr option ref
+
 val exc_subst : Blast.substitution option ref
 
 val type_in_env :

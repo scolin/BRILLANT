@@ -13,6 +13,7 @@ SOURCES+= id.ml
 SOURCES+= tyenv.mli
 SOURCES+= tyenv.ml 
 SOURCES+= lecteur.ml
+SOURCES+= utils.ml
 SOURCES+= typing.mli 
 SOURCES+= typing.ml 
 SOURCES+= typer.ml 
