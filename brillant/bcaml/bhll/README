@@ -1,3 +1,6 @@
+$Id$
+
+
 Bhll is a tool that transform the modules system of B from an
 extensionally-described one (cf arrays of the BBook) to an
 intentionnally-described one.
