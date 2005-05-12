@@ -2,6 +2,7 @@
 
 # Variables shared by the BCaml tools
 # Setting default values for variables, allowing work in a single directory
+
 TOPPATH=..
 include $(TOPPATH)/make/Make.gen
 
@@ -11,6 +12,7 @@ SOURCES+= bparser.mly
 SOURCES+= blexer.mll 
 SOURCES+= debug.ml
 SOURCES+= bfile.ml
+SOURCES+= amn_cache.ml
 SOURCES+= parser_lib.ml
 
 
