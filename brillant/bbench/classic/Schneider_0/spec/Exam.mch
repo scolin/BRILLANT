@@ -1,3 +1,8 @@
+/* $Id$ */
+
+/* From book  http://www.palgrave.com/science/computing/schneider/index.asp */
+
+
 MACHINE           Exam
 
 SETS              CANDIDATE

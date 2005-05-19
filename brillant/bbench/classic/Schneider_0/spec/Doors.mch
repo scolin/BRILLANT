@@ -1,3 +1,7 @@
+/* $Id$ */
+
+/* From book  http://www.palgrave.com/science/computing/schneider/index.asp */
+
 MACHINE           Doors
 
 SETS              DOOR; POSITION = {open, closed}
