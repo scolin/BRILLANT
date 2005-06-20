@@ -1,0 +1,23 @@
+<Any>
+ <idlist>
+  <id>194</id>
+  <id>1169</id>
+  <id>1073741823</id>
+  <id>1073741822</id>
+  <id>-1073741824</id>
+  <id>-1073741823</id>
+ </idlist>
+ <Pred>
+  <And>
+   <Equal>
+    <ExprId><id>194</id></ExprId>
+    <ExprId><id>194</id></ExprId>
+   </Equal>
+   <Equal>
+    <ExprId><id>194</id></ExprId>
+    <ExprId><id>194</id></ExprId>
+   </Equal>
+  </And>
+ </Pred>
+ <Skip />
+</Any>
