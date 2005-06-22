@@ -1,5 +1,7 @@
 (* $Id$ *)
   
+(**Cette section regroupe les fonctions d'interfaces*)
+
 open Project   
 
 

@@ -1,5 +1,7 @@
 (* $Id$ *)
 
+(**Cette section rassemble les fonctions destinées à créer les POs liées aux machines abstraites*)
+
 (*i*)
 
 (* 
@@ -10,16 +12,18 @@ open Po_adt
 open Gop_lib
 open Project
 
-
+(**Regarde si l'argument est un bon candidat à la création de PO de machine, sauf include et import*)
 let candidate_simple_po ast=
   (Blast_acc.is_abstract_machine ast) 
   && (Blast_acc.is_basic_machine ast)
 
+(**Regarde si l'argument est un bon candidat à la création de PO d'inclusion de machine*)
 let candidate_includes_po ast=
   (Blast_acc.is_abstract_machine ast)
   && ((Clause_acc.get_Includes (Blast_acc.get_clause_list ast)) <> [])
   && ((Clause_acc.get_Uses (Blast_acc.get_clause_list ast)) = [])
 
+(**Regarde si l'argument est un bon candidat à la création de PO d'inclusion de  machine*)
 let candidate_uses_po ast=
   (Blast_acc.is_abstract_machine ast)
   && ((Clause_acc.get_Uses (Blast_acc.get_clause_list ast)) <> [])
@@ -29,6 +33,7 @@ let candidate_uses_po ast=
 
 (* \section{Initialization/Invariant} *)
 
+(**Crée les PO de base d'une machine*)
 let po_Initialization project mchid =
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_simple_po machine) then raise No_po;
@@ -66,6 +71,7 @@ let po_Initialization project mchid =
 (* \section{Assertions} *)
 (* \gopdoc{gop-mch-assertions} *)
 
+(**Crée les PO liées aux assertions d'une machine*)
 let po_Assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_simple_po machine) then raise No_po;
@@ -92,6 +98,7 @@ let po_Assertions project mchid=
 (* \section{Opérations/Invariant} *)
 (* \gopdoc{gop-mch-operations} *)
 
+(**Crée les PO liées aux opérations d'une machine*)
 let po_Operations project mchid =
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_simple_po machine) then raise No_po;
@@ -125,6 +132,7 @@ let po_Operations project mchid =
 	  
 (* \section{Includes/included machines constraints} *)
 
+(**Crée les PO liées aux paramétres inclus par une machine*)
 let po_Includes_params project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_includes_po machine) then raise No_po;
@@ -157,6 +165,8 @@ let po_Includes_params project mchid=
 (*i*)
 
 (* \section{Includes/Assertions} *)
+
+(**Crée les PO liées aux assertions inclus par une machine*)
 let po_Includes_assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_includes_po machine) then raise No_po;
@@ -188,6 +198,7 @@ let po_Includes_assertions project mchid=
 
 (* \section{Includes/operations} *)
 
+(**Crée les PO liées aux opérations inclus par une machine*)
 let po_Includes_operations project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_includes_po machine) then raise No_po;
@@ -227,7 +238,7 @@ let po_Includes_operations project mchid=
 
 (* \section{Includes/invariant} *)
 
-
+(**Crée les PO liées aux invariants inclus par une machine*)
 let po_Includes_invariant project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_includes_po machine) then raise No_po;
@@ -271,6 +282,7 @@ let po_Includes_invariant project mchid=
 
 (* \section{Uses/Invariant} *)
 
+(**Crée les PO liées aux invariants importés par une machine*)
 let po_Uses_invariant project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_uses_po machine) then raise No_po;
@@ -320,6 +332,7 @@ let po_Uses_invariant project mchid=
 
 (* \section{Uses/Assertions} *)
 
+(**Crée les PO liées aux assertionss importés par une machine*)
 let po_Uses_assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_uses_po machine) then raise No_po;
@@ -347,6 +360,8 @@ let po_Uses_assertions project mchid=
 
 
 (* \section{Uses/Operations} *)
+
+(**Crée les PO liées aux opérations importés par une machine*)
 let po_Uses_operations project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_uses_po machine) then raise No_po;

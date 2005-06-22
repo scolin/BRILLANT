@@ -1,4 +1,6 @@
 (* $Id$ *)
+
+(**Cette section regroupe les fonctions qui créent les POs liée à l'implémentation*)
  
 (*i*)
 open Po_adt
@@ -6,11 +8,13 @@ open Gop_lib
 open Project
   
 (*i*)
-        
+      
+(**Regarde si il y a des POs lié à l'implémentation de paramétre*)
 let candidate_implements_params_po ast=
   (Blast_acc.is_implementation ast)
   && ((Clause_acc.get_Imports (Blast_acc.get_clause_list ast)) <> [])
 
+(**Regarde si il y a des POs lié simplement à l'implémentation*)
 let candidate_implements_po ast=
   (Blast_acc.is_implementation ast)
         
@@ -21,7 +25,8 @@ let candidate_implements_po ast=
 
 (* Except previously included machines are imported here, this is the same 
 code as for refined machines *)
- 
+
+(**Crée les POs lié à l'implémentation de paramétres*)
 let po_Implements_params project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_params_po machine) then raise No_po;
@@ -62,6 +67,7 @@ let po_Implements_params project mchid=
 (* \section{Assertions} *)
 (* \gopdoc{gop-imp-assertions} *)
 
+(**Crée des POs lié à l'implémentation des assertions*)
 let po_Implements_assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
@@ -110,6 +116,8 @@ let po_Implements_assertions project mchid=
 (* \section{Initialisation} 
 \gopdoc{gop-imp-initialisation}
 *)
+
+(**Crée des POs lié à l'implémentation*)
 let po_Implements_initialization project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
@@ -184,6 +192,8 @@ let po_Implements_initialization project mchid=
  refined machines (except imported machines instead of included ones) is the
  addition of all preconditions of all the refined operations in the hypotheses
 *) 
+
+(**Crée des POs lié à l'implémentation des opérations*)
 let po_Implements_operations project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
@@ -234,6 +244,7 @@ let po_Implements_operations project mchid=
 
 (* \section{Values} *)
 
+(**Crée des POs lié à l'implémentation de valeurs*)
 let po_Implements_values project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
