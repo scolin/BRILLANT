@@ -1,0 +1,174 @@
+(**Library of gop
+@author Samuel Colin*)
+
+(**Debug function
+@author Samuel Colin*)
+val debug_po : Po_adt.t -> string
+val debug_subst : Blast.substitution -> string
+val debug_pred : Blast.predicate -> string
+val no_po : string -> unit
+val po_cant_generate : string -> unit
+val not_implemented_yet : string -> unit
+val po_not_calculated : string -> unit
+
+(** Take an AST and return a couple with the AST name and the AST
+@author Samuel Colin
+@param ast the AST*)
+val mkassoc_id_mch : Blast.amn -> Blast.id * Blast.amn
+
+(** Take an AST and return a couple with the AST name and the parameter list of the head machine of the AST
+@author Samuel Colin
+@param ast the AST*)
+val amn_params_ids : Blast.amn -> Blast.id * Blast.ids
+
+(** Take two ID and create the predicate that express the equality between the IDs
+@author Samuel Colin
+@param id1 the first ID
+@param id2 the last ID*)
+val mkequalids : Blast.id -> Blast.id -> Blast.predicate
+
+(** Seek for operation opid throught the project and return a sub-project with all the machines that need opid
+@author Samuel Colin
+@param opid the operation to seek
+@param mchid the head machine of the project
+@param project the current project*)
+val find_called_operation_machine :
+  Blast.id -> Blast.id -> Project.project -> Project.project
+
+(**  Replace all operation calls in subst by their bodies, so that proof obligations can be calculated. Due to the recursive nature of dependencies between machines through operation calls, this function is here instead of the module Instanciation in the lib directory
+@author Samuel Colin
+@param project the current project
+@param mchid the head machine of the project
+@param subst the substitution*)
+val expand_substitution :
+  Project.project -> Blast.id -> Blast.substitution -> Blast.substitution
+
+(**  This function looks for substitution applications in the predicate, and expands operation calls in it. It is not mutually recursive with expand_substitution, because we make the hypothesis that predicates inside substitutions come from B machines, and thus don't contain substitution applications
+@author Samuel Colin
+@param project the current project
+@param mchid the head machine of the project
+@param pred the predicate*)
+val expand_predicate :
+  Project.project -> Blast.id -> Blast.predicate -> Blast.predicate
+
+(** This function looks for substitution applications in the predicate, and expands operation calls in it. It is not mutually recursive with expand_substitution, because we make the hypothesis that predicates inside substitutions come from B machines, and thus don't contain substitution applications
+@author Samuel Colin
+@param project the current project
+@param mchid the head machine of the project
+@param po the Proof Obligation *)
+val expand_po : Project.project -> Blast.id -> Po_adt.t -> Po_adt.t
+
+(** This function take a PO, calculate it hypotheses and goal, then return the PO with the calculated hypotheses and but
+@author Samuel Colin
+@param po the Proof Obligation *)
+val calculate : Po_adt.t -> Po_adt.t
+
+(** this function was meant to determine if the goal of the PO was included in the hypothesis, but since the GOP does not more look for obvious PO it has never been coded, and the result is alway "false".
+@author Samuel Colin
+@param po the Proof Obligation *)
+val goal_in_hyp : 'a -> bool
+
+(** this function was meant to determine if the PO was obvious or not, but since the GOP does not more look for obvious PO it has never been coded, and the result is alway "false".
+@author Samuel Colin
+@param po the Proof Obligation *)
+val is_obvious : Po_adt.t -> bool
+
+(** this function call the a_po function to save the PO and display message according to final result.
+@author Samuel Colin
+@param outdir the output directory
+@param isProofTarget true if the proof target is free
+@param po the Proof Obligation *)
+val display_or_save : string -> bool -> Po_adt.t -> unit
+
+(** explode the hypotheses and goal of the PO, that is to say to break them into simple predicat, then use the result to make multiples simpler POs
+@author Samuel Colin
+@param po the Proof Obligation *)
+val explode : Po_adt.t -> Po_adt.t list
+
+(** give a list of all components seen by the machine, according to the B Book visibility rules.
+@author Samuel Colin
+@param project the current project
+@param mchid the target machine *)
+val seen_hypos : Project.project -> Blast.id -> Po_adt.components list
+
+(** give the parameter of the given machine 
+@author Samuel Colin
+@param project the current project
+@param mchid the machine *)
+val get_id_params : Project.project -> Blast.id -> Blast.head
+
+(** get the initialization of mchid
+@author Samuel Colin
+@param project the current project
+@param mchid the machine *)
+val get_initialization : Project.project -> Blast.id -> Blast.substitution
+
+(** get the initialization of importeds and includeds components of mchid
+@author Samuel Colin
+@param project the current project
+@param modclause the clauses of modules
+@param mchid the machine *)
+val initializations_instanciations :
+  Project.project ->
+  Blast.clause -> Blast.id -> (Blast.id * Blast.substitution) list
+
+(** get all vars that are in the machine
+@author Samuel Colin
+@param mchid the machine *)
+val get_Variables : Blast.amn -> Blast.id list
+
+(** get all vars that are used in the machine
+@author Samuel Colin
+@param project the current project
+@param mchid the machine *)
+val retrieve_used_variables : Project.project -> Blast.id -> Blast.id list
+
+(** Removes all the predicates in predic that depend of one or several (concrete, abstracts) variables
+@author Samuel Colin
+@param idlist the list from where vars are taken
+@param predic the predicate *)
+val remove_variable_dependent_predicates :
+  Id_handling.Idset.elt list -> Blast.predicate -> Blast.predicate option
+
+(** The created list is a refinements list starting from the given mchid to the more abstract machine 
+@author Samuel Colin
+@param project the current project
+@param mchid the machine *)
+val create_refid_sequence : Project.project -> Blast.id -> Blast.id list
+
+(** From an operation, this function create a triplet with his name, his precondition and the operation itself
+@author Samuel Colin
+@param (opname, parout, parin, subst) the operation. Parin and parout are not used in this function*)
+val decompose_operation :
+  'a * 'b * 'c * Blast.substitution ->
+  'a * Blast.predicate option * Blast.substitution
+
+(** Complete the trace of the PO
+@author Samuel Colin
+@param op_id the ID of the PO*)
+val complete_po_with_trace : Blast.id -> string
+
+(** Complete the hypothesis hypos with the predicate comp
+@author Samuel Colin
+@param comp the predicat to add
+@param hypos the hypothesis*)
+val add_to_po_preds :
+  Blast.predicate -> Blast.predicate option -> Blast.predicate option
+
+(**
+@author Samuel Colin
+@param *)
+val complete_po_with_operation :
+  Po_adt.t ->
+  Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t
+val retrieve_all_refined_machines :
+  Project.project -> Blast.id -> Blast.amn list
+val operations_sequence : Blast.id -> Blast.amn list -> Blast.operation list
+val complete_po_with_refined_operation :
+  Po_adt.t -> Blast.id -> Project.project -> Blast.id -> Po_adt.t
+val complete_po_with_implemented_operation :
+  Po_adt.t -> Blast.id -> Project.project -> Blast.id -> Po_adt.t
+val retrieve_refined_properties :
+  Project.project -> Blast.id -> Blast.predicate list
+val get_abstract_constants_from_refined :
+  Project.project -> Blast.id -> Blast.id list
