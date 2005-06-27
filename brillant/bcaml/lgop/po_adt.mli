@@ -4,7 +4,7 @@
 (**Exception returned by a PO-generating function that does not have create any PO*)
 exception No_po
 
-
+(**Type that represent a piece of hypotheses*)
 type components =
     Parameters of Blast.id
   | Sets of Blast.id
@@ -13,10 +13,10 @@ type components =
   | Invariant of Blast.id
   | Assertions of Blast.id
 
-
+(**Type that represent the complete hypotheses of the PO*)
 type hypos = components list
 
-(**Type destiné à représenter les PO*)
+(**Type that represent a PO*)
 type t = {
   hypos : Blast.predicate option;
   goal : Blast.predicate;

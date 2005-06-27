@@ -155,20 +155,57 @@ val complete_po_with_trace : Blast.id -> string
 val add_to_po_preds :
   Blast.predicate -> Blast.predicate option -> Blast.predicate option
 
-(**
+(** Add the precondition of an operation to the PO.
+Ajoute les préconditions d'une opération aux hypotheses d'une PO
 @author Samuel Colin
-@param *)
+@param po the PO to be completed
+@param (n,q,v) the operation*)
 val complete_po_with_operation :
   Po_adt.t ->
   Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t
+
+(** Returns the refined asts in the reverse order (abstract machine is at the 
+   last position)
+@author Samuel Colin
+@param project the current project
+@param mchid the machine to be raffined*)
 val retrieve_all_refined_machines :
   Project.project -> Blast.id -> Blast.amn list
+
+(**  Given a sequence of machines and an operation id, operations_sequence traverses the sequence and takes in each machine the first occurrence of the operation corresponding to the specified opid. This allows to transparently handle implicit inheritance. the returned operations list starts by the most refined operation, and ends by the abstract form of the operation, provided the machines are in that order.
+@author Samuel Colin
+@param opid the operation to be searched throught the machines
+@param machines the machines sequence, beginning with the most refined*)
 val operations_sequence : Blast.id -> Blast.amn list -> Blast.operation list
+
+(** Add to the PO all hypothesis needed by the operation in the most refined machine
+@author Samuel Colin
+@param basepo the PO to be completed
+@param opid the operation that add hypothesis
+@param project the current project
+@param mchid the machine related to the PO*)
 val complete_po_with_refined_operation :
   Po_adt.t -> Blast.id -> Project.project -> Blast.id -> Po_adt.t
+
+(** Idem but take the hypothesis needed by the whole refinement sequence
+@author Samuel Colin
+@param basepo the PO to be completed
+@param opid the operation to be
+@param project the current project
+@param mchid the machine related to the PO*)
 val complete_po_with_implemented_operation :
   Po_adt.t -> Blast.id -> Project.project -> Blast.id -> Po_adt.t
+
+(** Give the propertie of the most refined machine of the refid sequence that included a given machine
+@author Samuel Colin
+@param project the current project
+@param mchid the machine related to the refid sequence*)
 val retrieve_refined_properties :
   Project.project -> Blast.id -> Blast.predicate list
+
+(** Idem but instead of propertie give the abstracts constants
+@author Samuel Colin
+@param project the current project
+@param mchid the machine related to the refid sequence*)
 val get_abstract_constants_from_refined :
   Project.project -> Blast.id -> Blast.id list
