@@ -1,13 +1,19 @@
 interface :
-	ocamlc -c bxml2blast.mli
+	ocamlc -I ../../blast/ -c bxml2blast.mli
 
 cducebin :
 	cduce -I . --compile bxml2blast.cd
 
+mlfile :
+	/usr/bin/cduce -I ../../blast/ --mlstub bxml2blast.cdo > bxml2blast.ml
+
 camlbin :
-	ocamlfind ocamlc -c -package cduce -pp "cdo2ml -static" -impl bxml2blast.cdo
+	ocamlfind ocamlopt -I ../../blast/ -c -package cduce bxml2blast.ml
+
+camllib :
+	ocamlopt -a bxml2blast.cmx -o bxml2blast.cmxa
 
 clean : 
-	rm *.cmo *.cmi *.cdo 
+	rm *.cm* *.cdo *.a *.o
 
-all : interface cducebin camlbin
+all : interface cducebin mlfile camlbin camllib

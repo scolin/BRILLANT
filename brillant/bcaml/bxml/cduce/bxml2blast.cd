@@ -1,4 +1,67 @@
-/* Echantillon de type blast en CDUCE */
+/* Traduction du type OCaml en CDuce */
+
+type amn =
+    (`Machine, (head, [ clause* ]))
+  | (`Refinement, (head, id, [ clause* ]  ))
+  | (`Implementation, (head, id, [ clause* ])) 
+  | `EmptyTree
+
+type head = (id, ids)
+
+type clause = 
+   (`Definitions, [ def* ])
+  | (`Constraints, predicate)
+  | (`Invariant, predicate)
+  | (`Variant, expr)
+  | (`Sets , [ set* ])
+  | (`Initialisation, substitution)
+  | (`ConstantsConcrete, ids)
+  | (`ConstantsAbstract, ids )
+  | (`ConstantsHidden, ids)
+  | (`Properties, predicate)
+  | (`Values, [ (id, expr)* ])
+  | (`VariablesConcrete, ids)
+  | (`VariablesAbstract, ids)
+  | (`VariablesHidden, ids)
+  | (`Promotes, ids )
+  | (`Assertions, [ predicate* ])
+  | (`Operations, [ operation* ] )
+  | (`Sees, ids )
+  | (`Uses, ids )
+  | (`Extends, [ instance* ])
+  | (`Includes,[  instance* ])
+  | (`Imports, [ instance* ])
+
+type def = 
+   (`Def, (id, ids, defBody))
+  | (`FileDef, Latin1 )
+
+type defBody = 
+   (`PredDefBody, predicate)
+  | (`ExprDefBody, expr)
+  | (`SubstDefBody, substitution)
+
+type set = 
+   (`SetAbstDec, id)
+  | (`SetEnumDec, (id, ids ))
+/*  | (`SetRecordsDec, (id, [ recordsItem* ]))*/
+
+type instance = (id, [ expr* ] ) 
+
+type type_B =  
+    (`TypeNatSetRange, (expr, expr))
+  | (`PredType, expr)
+/*  | (`RecordsType, ( [ field* ] ))*/
+  | (`TypeIdentifier, id)
+  | (`PFunType, (type_B, type_B ))
+  | (`FunType, (type_B, type_B ))
+  | (`ProdType, (type_B, type_B ))
+  | (`Sequence, type_B )
+  | (`SubType, (type_B, expr))
+  | (`Fin_B, type_B )
+  | `Untyped 
+
+type field = ( id, type_B ) 
 
 type predicate =
      (`PredParen, predicate)
@@ -9,6 +72,16 @@ type predicate =
    | (`PredAtom, (bop2, expr, expr ))
    | (`PredCall, (id, [ expr* ]))
    | (`SubstApply, (substitution,  predicate))
+
+type operation = (id, ids, ids, substitution)
+
+type event = (id, ids, substitution)
+
+type event_body = 
+    `SubstBlock
+   | `SubstPost
+   | `SubstSelect
+   | `SubstAny
 
 type substitution =
      (`SubstOperCall, (ids, id, [ expr* ]))
@@ -26,11 +99,11 @@ type substitution =
    | (`SubstWhile, (predicate, substitution, expr, predicate))
    | `SubstSkip
    | (`SubstSequence, (substitution, substitution ))
-   | (`SubstParallel, (substitution, substitution ))
+  | (`SubstParallel, (substitution, substitution ))
    | (`SubstBecomeSuch, (ids, predicate))
    | (`SubstSetEqualIds, (ids, [  expr* ] ))
    | (`SubstSetEqualFun, (expr, [ expr* ], expr))
-   | (`SubstSetEqualRecords, (exprRecords, expr))
+/*   | (`SubstSetEqualRecords, (exprRecords, expr))*/
    | (`SubstSetIn, (ids, expr ))
    | (`SubstInstanciation, (ids, [ expr* ], substitution))
 
@@ -46,7 +119,7 @@ type expr =
    | (`RelSeqComp, (expr, expr))
    | (`ExprNumber, number )
    | (`ExprString, Latin1 )
-   | (`ExprRecords, exprRecords )
+/*   | (`ExprRecords, exprRecords )*/
    | (`ExprNuplet, [ expr* ] )
    | (`ExprSIGMA, (ids, predicate, expr))
    | (`ExprPI, (ids, predicate, expr))
@@ -54,12 +127,12 @@ type expr =
    | (`ExprBool, predicate)
    | (`ExprBoolConstant, boolConstant)
 
-type exprRecords = 	
+/*type exprRecords = 	
     (`RecordsWithField, [ recordsItem* ])
    | (`Records, [ expr* ] )
-   | (`RecordsAccess, (expr, id))
+   | (`RecordsAccess, (expr, id))*/
   
-type recordsItem = (id, expr)
+/*type recordsItem = (id, expr)*/
 
 type exprSeq = 
     (`SeqEnum, [ expr* ])
@@ -97,7 +170,15 @@ type ids = [ id* ]
 
 type entier = -1073741824 -- 1073741823
 
-type id = (`Id, -1073741824 -- 1073741823)
+type id = 
+    (`Id, Latin1)
+  | (`IdTy, (id, type_B))
+
+/*type path =
+    (`Pident, t)
+  | (`Pdot, (path, Latin1))
+
+type t = { nom=Latin1 indice=entier} */
 
 type bop2 = 
     `Ou 
@@ -206,29 +287,147 @@ type op2 =
   | `Arity
 
 
+/* Fonctions parsant le XML */
+
+let genAmn (Any -> amn)
+	|<AMN ..>[c] -> genAmn(c)
+	|<MACHINE ..>[c1 c2] -> (`Machine, (genHead(c1), genClauseList(c2)))
+	|<REFINEMENT ..>[c1 <ClausesList ..>[<REFINES ..>[c2] (c3::<_>_)* ]] -> (`Refinement, (genHead(c1), genId(c2), genClauseList(c3)))
+	|<IMPLEMENTATION ..>[c1 <ClausesList ..>[<REFINES ..>[c2] (c3::<_>_)* ]] -> (`Implementation, (genHead(c1), genId(c2), genClauseList(c3) ))
+	|<EmptyTree ..>[] -> `EmptyTree
+	| _ -> raise "notAMN"
+
+let genHead (Any -> head)
+	|<Head>[ c1 c2 ] -> (genId(c1), genIds(c2))
+	|_ -> raise "notHead"
+
+let genClauseList( Any -> [ clause* ] ; [ Any* ] -> [ clause* ] )
+	|<ClausesList>[(c::<_>_)*] -> genClauseList(c)
+	| x & [ Any* ] -> let clauseList =  map x with e -> genClause(e) in clauseList
+	| _ -> raise "notClauseList"
+
+let genClause(Any -> clause)
+	|<DEFINITIONS ..>[(c::<_>_)*] -> let defList = map c with
+					| x -> genDef(x)
+					in (`Definitions, defList)
+	|<CONSTRAINTS ..>[c] -> (`Constraints, genPred(c))
+	|<INVARIANT ..>[c] -> (`Invariant, genPred(c))
+	|<VARIANT ..>[c] -> (`Variant, genExpr(c))
+	|<SETS ..>[(c::<_>_)*] -> let setList = map c with
+				 | x -> genSet(x)
+				 in (`Sets, setList)
+	|<INITIALISATION ..>[c] -> (`Initialisation, genSubst(c))
+	|<CCONSTANTS ..>[c] -> (`ConstantsConcrete, genIds(c))
+	|<ACONSTANTS ..>[c] -> (`ConstantsAbstract, genIds(c))
+	|<HCONSTANTS ..>[c] -> (`ConstantsHidden, genIds(c))
+	|<PROPERTIES ..>[c] -> (`Properties, genPred(c))
+	|<VALUES ..>[(c::<_>_)*] -> let valuationList = transform c with
+				   | <Valuation ..>[c1 c2] -> [ (genId(c1), genExpr(c2)) ]
+				   in (`Values, valuationList)
+	|<CVARIABLES ..>[c] -> (`VariablesConcrete, genIds(c))
+	|<AVARIABLES ..>[c] -> (`VariablesAbstract, genIds(c))
+	|<HVARIABLES ..>[c] -> (`VariablesHidden, genIds(c))
+	|<PROMOTES ..>[(c::<_>_)*] -> let idList = map c with
+				      | x ->  genId(x)
+				      in (`Promotes, idList)
+	|<ASSERTIONS ..>[(c::<_>_)*] -> let predList = map c with
+					| x -> genPred(x)
+					in (`Assertions, predList)
+	|<OPERATIONS ..>[(c::<_>_)*] -> let operList = map c with
+					| x -> genOperation(x)
+					in (`Operations, operList)
+	|<SEES ..>[(c::<_>_)*] -> let idList = map c with
+				      | x -> genId(x)
+				      in (`Sees, idList)
+	|<USES ..>[(c::<_>_)*] -> let idList = map c with
+				      | x -> genId(x)
+				      in (`Uses, idList)
+	|<EXTENDS ..>[(c::<_>_)*] -> let instList = map c with
+					| x -> genInstance(x)
+					in (`Extends, instList)
+	|<INCLUDES ..>[(c::<_>_)*] -> let instList = map c with
+					| x -> genInstance(x)
+					in (`Includes, instList)
+	|<IMPORTS ..>[(c::<_>_)*] -> let instList = map c with
+					| x -> genInstance(x)
+					in (`Imports, instList)
+	| _ -> raise "notClause"
 
 
-/* Fonction parsant le XML et sortant un blast en CDuce*/
+let genDef(Any -> def)
+	| <Definition ..>[<DefHead>[c1 c2] <DefBody>[c3]] -> (`Def, (genId(c1), genIds(c2), genDefBody(c3)))
+	| <DefFile ..>[ c::PCDATA ] -> (`FileDef, string_of(c))
+	| _ -> raise "notDef"
+
+let genDefBody( x : Any ) : defBody =
+	try (`PredDefBody, genPred(x))
+	with "notPred" -> try (`ExprDefBody, genExpr(x))
+			  with "notExpr" -> (`SubstDefBody, genSubst(x))
+
+let genSet(Any -> set)
+	|<SetAbstract ..>[c] -> (`SetAbstDec, genId(c))
+	|<SetEnumDec ..>[c1 c2] -> (`SetEnumDec, (genId(c1), genIds(c2)))
+/*	|<SetRecordDec ..>[c1 (c2::<_>_)*] ->(`SetRecordsDec, (genId(c1), genRecordItemList(c2)))*/
+	| _ -> raise "notSet"
+
+let genOperation(Any -> operation)
+	|<Operation ..>[<OperHead ..>[<OperName ..>[c1] <OperOut ..>[c2] <OperIn ..>[c3]] <OperBody ..>[c4]] -> (genId(c1), genIds(c2), genIds(c3), genSubst(c4))
+	|<Operation ..>[<OperHead ..>[<OperName ..>[c1] <OperOut ..>[c2]] <OperBody ..>[c4]] -> (genId(c1), genIds(c2), [], genSubst(c4))
+	|<Operation ..>[<OperHead ..>[<OperName ..>[c1] <OperIn ..>[c3]] <OperBody ..>[c4]] -> (genId(c1), [], genIds(c3), genSubst(c4))
+	|<Operation ..>[<OperHead ..>[<OperName ..>[c1] ] <OperBody ..>[c4]] -> (genId(c1), [], [], genSubst(c4))
+	| _ -> raise "notOperation"
+
+let genInstance ( Any -> instance )
+	|<instance ..>[c1 c2] -> (genId(c1), genExprList(c2))
+	| _ -> raise "notInstance"
 
 let genPred (Any -> predicate)
+	| <Predicate ..>[c] -> genPred(c)
 	| <PredParen ..>[c] -> (`PredParen, genPred(c))
 	| <Neg ..>[c] -> (`PredNegation, genPred(c))
 	| <Exists ..>[c1 c2] -> (`PredExists, (genIds(c1), genPred(c2)))
 	| <ForAll ..>[c1 c2] -> (`PredForAll, (genIds(c1), genPred(c2)))
+	| <SubstApply ..>[c1 c2] -> (`SubstApply, (genSubst(c1), genPred(c2)))
 	| x -> genBop(x)
 
 
 let genSubst (Any -> substitution)
-	| <Any ..>[ c1 <Pred>[c2] c3 ] -> (`SubstAny, (genIds(c1), genPred(c2), genSubst(c3)))
-	| <VAR ..>[ c1 c2 ] -> (`SubstVar, (genIds(c1), genSubst(c2)))
-	| <Skip>[] -> `SubstSkip
-	| x -> raise string_of(x)	
+	| <SubstOperCall ..>[c1 <Expr ..>[c2] c3] -> (`SubstOperCall, (genIds(c1), genId(c2), genExprList(c3)))
+	| <SubstPost ..>[<POST>[c1] <IS>[c2]] -> (`SubstPost, (genSubst(c1), genPred(c2)))
+	| <SubstBlock ..>[c] -> (`SubstBlock, genSubst(c))
+	| <SubstPre ..>[<PRE>[c1] <THEN>[c2]] -> (`SubstPrecondition, (genPred(c1), genSubst(c2)))
+	| <SubstAssert ..>[c1 c2] -> (`SubstAssertion, (genPred(c1), genSubst(c2)))
+	| <SubstChoice ..>[(c::<_>_)*] -> let substList = map c with
+					| x -> genSubst(x)
+					in (`SubstChoice, substList)
+/*	| <SubstIf ..>[(c1::<IfThen ..>_)* c2]  -> let predSubstList = transform c1 with
+						| <IfThen ..>[x1 x2] -> [(genPred(x1), genSubst(x2))]
+						in (`SubstIf, (predSubstList, genSubstOption(c2)))*/
+	| <SubstAny ..>[ c1 c2 c3 ] -> (`SubstAny, (genIds(c1), genPred(c2), genSubst(c3)))
+	| <SubstLet ..>[ c1 c2 c3 ] -> (`SubstLet, (genIds(c1), genPred(c2), genSubst(c3)))
+	| <SubstVar ..>[ c1 c2 ] -> (`SubstVar, (genIds(c1), genSubst(c2)))
+	| <SubstWhile ..>[ <WhileTest>[c1] <WhileBody>[c2] <WhileInvariant>[c3] <WhileVariant>[c4]] -> (`SubstWhile, (genPred(c1), genSubst(c2), genExpr(c4), genPred(c3)))
+	| <SubstSkip>[] -> `SubstSkip
+	| <SubstSequence ..>[ c1 c2 ] -> (`SubstSequence, (genSubst(c1), genSubst(c2)))
+	| <SubstParallel ..>[ c1 c2 ] -> (`SubstParallel, (genSubst(c1), genSubst(c2)))
+	| <SubstBecome ..>[ c1 c2 ] -> (`SubstBecomeSuch, (genIds(c1), genPred(c2)))
+	| <SetEqualIds ..>[ c1 c2 ] -> (`SubstSetEqualIds,(genIds(c1), genExprList(c2)))
+	| <SetEqualFun ..>[ <ExprFunCall ..>[c1 c2] c3 ] -> (`SubstSetEqualFun, (genExpr(c1), genExprList(c2), genExpr(c3)))
+/*	| <SetEqualRecord ..>[ c1 c2 ] -> (`SubstSetEqualRecords, (genRecords(c1), genExpr(c2)))*/
+	| <SubstSetIn ..>[ c1 c2 ] -> (`SubstSetIn, (genIds(c1), genExpr(c2)))
+	| <SubstInstanciation ..>[c1 c2 c3] ->(`SubstInstanciation, (genIds(c1), genExprList(c2), genSubst(c3)))
+	| x -> raise string_of(x)
+
+
+/*let genSubstOption( [ Any? ] -> [ substitution? ])
+	| [] -> []
+	| [c & Any] -> [ genSubst(c) ]*/
 
 
 let genExpr( x : Any ): expr = match x with
 	| <Expr ..>[c]-> genExpr(c)
 	| <ExprParen ..>[c]-> (`ExprParen, genExpr(c))
-	| <ExprId ..>[c]-> (`ExprId, genId(c))
+	| <id ..>[_*]-> (`ExprId, genId(x))
 	| <ExprFunCall ..>[ c1 c2 ] -> (`ExprFunCall, genExpr(c1), genExprList(c2))
 	| <SeqEnum ..>[(c::<_>_)*] -> (`ExprSeq, (`SeqEnum, genExprList(c) ))
 	| <SeqEmpty ..>[] -> (`ExprSeq, `SeqEmpty)
@@ -242,19 +441,23 @@ let genExpr( x : Any ): expr = match x with
 	| <RelSet ..>[ c1 c2 ] -> (`RelSet, genExpr(c1), genExpr(c2)) 
 	| <RelSeqComp ..>[ c1 c2 ] -> (`RelSeqComp, genExpr(c1), genExpr(c2)) 
 	| <Number ..>[_] -> (`ExprNumber, genNumber(x))
-	| <Records ..>[_] -> (`ExprRecords, genRecords(x))
+/*	| <Records ..>[_] -> (`ExprRecords, genRecords(x))*/
 	| <Maplet ..>[(c::<_>_)*] -> (`ExprNuplet, genExprList(c))
 	| <SIGMA ..>[c1 c2 c3] -> (`ExprSIGMA, genIds(c1), genPred(c2), genExpr(c3))
 	| <PI ..>[c1 c2 c3] -> (`ExprPI, genIds(c1), genPred(c2), genExpr(c3))
 	| <Lambda ..>[c1 c2 c3] -> (`ExprLambda, genIds(c1), genPred(c2), genExpr(c3))
- 	| <(_) ..>[ _ _ ] -> (try let bin = genOp2(x) in (`ExprBin, bin)
-			     with "notBinOp" -> raise "notExpr")
-	| <(_) ..>[ _ ] -> (try let un = genOp1(x) in (`ExprUn, un)
-			   with "notUnOp" -> raise "notExpr")
-	| _ -> raise "notExpr"
+	| <BoolEvaluation>[c] -> (`ExprBool, genPred(c))
+	| <TRUE>[] -> (`ExprBoolConstant,`TrueConstant)
+	| <FALSE>[] -> (`ExprBoolConstant,`FalseConstant)
+/*	| x & PCDATA -> (`ExprString, string_of(x))*/
+ 	| <(a) ..>[ _ _ ] -> (try let bin = genOp2(x) in (`ExprBin, bin)
+			     with "notBinOp" -> raise string_of(a))
+	| <(a) ..>[ _ ] -> (try let un = genOp1(x) in (`ExprUn, un)
+			   with "notUnOp" -> raise string_of(a))
+	| x -> let s = "NotExpr : "@string_of(x) in raise s
 
 let genExprList ( Any -> [ expr* ] ; [ Any* ] -> [ expr* ])
-	| <ExprList ..>(c) -> genExprList(c)
+	| <ExprList ..>[(c::<_>_)*] -> genExprList(c)
 	| x & [ Any* ] -> let exprList =  map x with e -> genExpr(e) in exprList
 	| _ -> raise "notExprList"
 
@@ -269,12 +472,12 @@ let genSetName (Any  -> setName)
 	| _ -> raise "notSetName"
 
 let genNumber ( Any -> number )
-	|<MinNumber ..>[] -> `MinNumber
-	|<MaxNumber ..>[] -> `MaxNumber
+	|<MININT ..>[] -> `MinNumber
+	|<MAXINT ..>[] -> `MaxNumber
 	|<Number ..>[s::PCDATA] -> (`Number, (genInt(int_of(s))) )
 	| _ -> raise "notNumber"
 
-let genRecords ( Any -> exprRecords )
+/*let genRecords ( Any -> exprRecords )
 	|<RecordsWithFields ..>[(c::<_>_)*] -> (`RecordsWithField, genRecordItemList(c))
 	|<Record ..>[(c::<_>_)*] -> (`Records, genExprList(c))
 	|<RecordAccess ..>[c1 c2] -> (`RecordsAccess, genExpr(c1), genId(c2))
@@ -282,14 +485,12 @@ let genRecords ( Any -> exprRecords )
 
 let genRecordItemList([Any*] -> [recordsItem* ])
 	| x -> let RIList = transform x with 
-			    |<RecordItem ..>[c1 c2] -> [(genId(c1), genExpr(c2))] in RIList
-
-/************************************************   create an opérateur whenever a balise is found    ******************************************************/
+			    |<RecordItem ..>[c1 c2] -> [(genId(c1), genExpr(c2))] in RIList*/
 
 let genBop ( x : Any ) : predicate = 
 	match x with
 	| <(_) ..>[_ _] -> ( try (`PredBin, genBop2pred(x))
-			     with "notPred" -> (`PredAtom, genBop2expr(x)))
+			     with _ -> (`PredAtom, genBop2expr(x)))
 	| _ -> raise "notPred"
 
 let genBop2pred (Any -> (bop2, predicate, predicate))
@@ -298,7 +499,18 @@ let genBop2pred (Any -> (bop2, predicate, predicate))
 	| <Implies ..>[c1 c2] -> (`Implies, genPred(c1), genPred(c2))
 	| <Equiv ..>[c1 c2] -> (`Equiv, genPred(c1), genPred(c2))
 	| <Equal ..>[c1 c2] -> (`Equal, genPred(c1), genPred(c2))
-	| x -> raise "genBop2pred : "@string_of(x)
+	| <NotEqual ..>[c1 c2] -> (`NotEqual, genPred(c1), genPred(c2))
+	| <Less ..>[c1 c2] -> (`Less, genPred(c1), genPred(c2))
+	| <LessEqual ..>[c1 c2] -> (`LessEqual, genPred(c1), genPred(c2))
+	| <Greater ..>[c1 c2] -> (`Greater, genPred(c1), genPred(c2))
+	| <GreaterEqual ..>[c1 c2] -> (`GreaterEqual, genPred(c1), genPred(c2))
+	| <SubSet ..>[c1 c2] -> (`SubSet, genPred(c1), genPred(c2))
+	| <NotSubSet ..>[c1 c2] -> (`NotSubSet, genPred(c1), genPred(c2))
+	| <StrictSubSet ..>[c1 c2] -> (`StrictSubSet, genPred(c1), genPred(c2))
+	| <NotStrictSubSet ..>[c1 c2] -> (`NotStrictSubSet, genPred(c1), genPred(c2))
+	| <In ..>[c1 c2] -> (`In, genPred(c1), genPred(c2))
+	| <NotIn ..>[c1 c2] -> (`NotIn, genPred(c1), genPred(c2))
+	| x -> let s = "NotBop2pred : "@string_of(x) in raise s
 
 
 let genBop2expr (Any -> (bop2, expr, expr))
@@ -307,16 +519,59 @@ let genBop2expr (Any -> (bop2, expr, expr))
 	| <Implies ..>[c1 c2] -> (`Implies, genExpr(c1), genExpr(c2))
 	| <Equiv ..>[c1 c2] -> (`Equiv, genExpr(c1), genExpr(c2))
 	| <Equal ..>[c1 c2] -> (`Equal, genExpr(c1), genExpr(c2))
-	| x -> raise "genBop2string "@string_of(x)
+	| <NotEqual ..>[c1 c2] -> (`NotEqual, genExpr(c1), genExpr(c2))
+	| <Less ..>[c1 c2] -> (`Less, genExpr(c1), genExpr(c2))
+	| <LessEqual ..>[c1 c2] -> (`LessEqual, genExpr(c1), genExpr(c2))
+	| <Greater ..>[c1 c2] -> (`Greater, genExpr(c1), genExpr(c2))
+	| <GreaterEqual ..>[c1 c2] -> (`GreaterEqual, genExpr(c1), genExpr(c2))
+	| <SubSet ..>[c1 c2] -> (`SubSet, genExpr(c1), genExpr(c2))
+	| <NotSubSet ..>[c1 c2] -> (`NotSubSet, genExpr(c1), genExpr(c2))
+	| <StrictSubSet ..>[c1 c2] -> (`StrictSubSet, genExpr(c1), genExpr(c2))
+	| <NotStrictSubSet ..>[c1 c2] -> (`NotStrictSubSet, genExpr(c1), genExpr(c2))
+	| <In ..>[c1 c2] -> (`In, genExpr(c1), genExpr(c2))
+	| <NotIn ..>[c1 c2] -> (`NotIn, genExpr(c1), genExpr(c2))
+	| x -> let s = "NotBop2expr : "@string_of(x) in raise s
 
 let genOp2 (Any -> (op2, expr, expr))
 	| <Minus ..>[ c1 c2 ] -> (`Minus, genExpr(c1), genExpr(c2))
+	| <SetMinus ..>[ c1 c2 ] -> (`SetMinus, genExpr(c1), genExpr(c2))
   	| <Puissance ..>[ c1 c2 ] -> (`Puissance, genExpr(c1), genExpr(c2))
 	| <Mul ..>[ c1 c2 ] -> (`Mul, genExpr(c1), genExpr(c2))
 	| <Div ..>[ c1 c2 ] -> (`Div, genExpr(c1), genExpr(c2))
 	| <Modulo ..>[ c1 c2 ] -> (`Mod, genExpr(c1), genExpr(c2))
 	| <Plus ..>[ c1 c2 ] -> (`Plus, genExpr(c1), genExpr(c2))
 	| <NatSetRange ..>[ c1 c2 ] -> (`NatSetRange, genExpr(c1), genExpr(c2))
+	| <CartesianProd ..>[ c1 c2 ] -> (`CartesianProd, genExpr(c1), genExpr(c2))
+	| <PartialFunc ..>[ c1 c2 ] -> (`PartialFunc, genExpr(c1), genExpr(c2))
+	| <TotalFunc ..>[ c1 c2 ] -> (`TotalFunc, genExpr(c1), genExpr(c2))
+	| <PartialInj ..>[ c1 c2 ] -> (`PartialInj, genExpr(c1), genExpr(c2))
+	| <TotalInj ..>[ c1 c2 ] -> (`TotalInj, genExpr(c1), genExpr(c2))
+	| <PartialSurj ..>[ c1 c2 ] -> (`PartialSurj, genExpr(c1), genExpr(c2))
+	| <TotalSurj ..>[ c1 c2 ] -> (`TotalSurj, genExpr(c1), genExpr(c2))
+	| <PartialBij ..>[ c1 c2 ] -> (`PartialBij, genExpr(c1), genExpr(c2))
+	| <TotalBij ..>[ c1 c2 ] -> (`TotalBij, genExpr(c1), genExpr(c2))
+	| <OverRideFwd ..>[ c1 c2 ] -> (`OverRideFwd, genExpr(c1), genExpr(c2))
+	| <OverRideBck ..>[ c1 c2 ] -> (`OverRideBck, genExpr(c1), genExpr(c2))
+	| <AppendSeq ..>[ c1 c2 ] -> (`AppendSeq, genExpr(c1), genExpr(c2))
+	| <PrependSeq ..>[ c1 c2 ] -> (`PrependSeq, genExpr(c1), genExpr(c2))
+	| <PrefixSeq ..>[ c1 c2 ] -> (`PrefixSeq, genExpr(c1), genExpr(c2))
+	| <SuffixSeq ..>[ c1 c2 ] -> (`SuffixSeq, genExpr(c1), genExpr(c2))
+	| <ConcatSeq ..>[ c1 c2 ] -> (`ConcatSeq, genExpr(c1), genExpr(c2))
+	| <DomRestrict ..>[ c1 c2 ] -> (`DomRestrict, genExpr(c1), genExpr(c2))
+	| <RanRestrict ..>[ c1 c2 ] -> (`RanRestrict, genExpr(c1), genExpr(c2))
+	| <DomSubstract ..>[ c1 c2 ] -> (`DomSubstract, genExpr(c1), genExpr(c2))
+	| <RanSubstract ..>[ c1 c2 ] -> (`RanSubstract, genExpr(c1), genExpr(c2))
+	| <InterSets ..>[ c1 c2 ] -> (`InterSets, genExpr(c1), genExpr(c2))
+	| <UnionSets ..>[ c1 c2 ] -> (`UnionSets, genExpr(c1), genExpr(c2))
+	| <RelProd ..>[ c1 c2 ] -> (`RelProd, genExpr(c1), genExpr(c2))
+	| <ParallelComp ..>[ c1 c2 ] -> (`ParallelComp, genExpr(c1), genExpr(c2))
+	| <Image ..>[ c1 c2 ] -> (`Image, genExpr(c1), genExpr(c2))
+	| <PrjOne ..>[ c1 c2 ] -> (`Prj1, genExpr(c1), genExpr(c2))
+	| <PrjTwo ..>[ c1 c2 ] -> (`Prj2, genExpr(c1), genExpr(c2))
+	| <Rank ..>[ c1 c2 ] -> (`Rank, genExpr(c1), genExpr(c2))
+	| <Father ..>[ c1 c2 ] -> (`Father, genExpr(c1), genExpr(c2))
+	| <SubTree ..>[ c1 c2 ] -> (`SubTree, genExpr(c1), genExpr(c2))
+	| <Arity ..>[ c1 c2 ] -> (`Arity, genExpr(c1), genExpr(c2))
 	| _ -> raise "notBinOp"
 
 let genOp1 (Any -> (op1, expr))
@@ -330,18 +585,60 @@ let genOp1 (Any -> (op1, expr))
 	| <Pow ..>[ c ] -> (`Pow, genExpr(c))
 	| <PowOne ..>[ c ] -> (`PowOne, genExpr(c))
 	| <Fin ..>[ c ] -> (`Fin, genExpr(c))
+	| <FinOne ..>[ c ] -> (`FinOne, genExpr(c))
+	| <Identity ..>[ c ] -> (`Identity, genExpr(c))
+	| <Dom ..>[ c ] -> (`Dom, genExpr(c))
+	| <Ran ..>[ c ] -> (`Ran, genExpr(c))
+	| <UnionGen ..>[ c ] -> (`UnionGen, genExpr(c))
+	| <InterGen ..>[ c ] -> (`InterGen, genExpr(c))
+	| <Seq ..>[ c ] -> (`Seq, genExpr(c))
+	| <SeqOne ..>[ c ] -> (`SeqOne, genExpr(c))
+	| <ISeq ..>[ c ] -> (`ISeq, genExpr(c))
+	| <ISeqOne ..>[ c ] -> (`ISeqOne, genExpr(c))
+	| <Size ..>[ c ] -> (`Size, genExpr(c))
+	| <First ..>[ c ] -> (`First, genExpr(c))
+	| <Last ..>[ c ] -> (`Last, genExpr(c))
+	| <Front ..>[ c ] -> (`Front, genExpr(c))
+	| <Tail ..>[ c ] -> (`Tail, genExpr(c))
+	| <Rev ..>[ c ] -> (`Rev, genExpr(c))
+	| <Conc ..>[ c ] -> (`Conc, genExpr(c))
+	| <Tree ..>[ c ] -> (`Tree, genExpr(c))
+	| <Btree ..>[ c ] -> (`Btree, genExpr(c))
+	| <Left ..>[ c ] -> (`Left, genExpr(c))
+	| <Right ..>[ c ] -> (`Right, genExpr(c))
+	| <Infix ..>[ c ] -> (`Infix, genExpr(c))
+	| <Prefix ..>[ c ] -> (`Prefix, genExpr(c))
+	| <Postfix ..>[ c ] -> (`Postfix, genExpr(c))
+	| <Top ..>[ c ] -> (`Top, genExpr(c))
+	| <Sons ..>[ c ] -> (`Sons, genExpr(c))
+	| <SizeT ..>[ c ] -> (`SizeT, genExpr(c))
+	| <Mirror ..>[ c ] -> (`Mirror, genExpr(c))
+	| <RelFnc ..>[ c ] -> (`RelFnc, genExpr(c))
+	| <FncRel ..>[ c ] -> (`FncRel, genExpr(c))
+	| <Bool ..>[ c ] -> (`Bool, genExpr(c))
+	| <Pred ..>[ c ] -> (`Pred, genExpr(c))
+	| <Succ ..>[ c ] -> (`Succ, genExpr(c))
+	| <Tilde ..>[ c ] -> (`Tilde, genExpr(c))
+	| <UMinus ..>[ c ] -> (`UMinus, genExpr(c))
 	| _ -> raise "notUnOp"
 
 
 let genIds( Any -> ids) 
-	|<idlist ..>[(c::<id>_)*] ->  let idlist = transform c with
-			| <id ..>[s::PCDATA] -> [(`Id, (genInt(int_of(s))) )] 
+	|<idList ..>[(c::<id>_)*] ->  let idlist = transform c with
+			| <id ..>[s::PCDATA] -> [(`Id, string_of(s))] 
 			in idlist
-	| x -> raise string_of(x)
+	|<HeadPar ..>[(c::<id>_)*] ->  let idlist = transform c with
+			| <id ..>[s::PCDATA] -> [(`Id, string_of(s))] 
+			in idlist
+	| x -> let s = "NotIdList : "@string_of(x) in raise s
 
 let genId( Any -> id)
-	|<id ..>[s::PCDATA] -> (`Id, (genInt(int_of(s))) )
-	| x -> raise string_of(x)
+	|<id ..>[s::PCDATA] -> (`Id, string_of(s))
+	| x -> let s = "NotId : "@string_of(x) in raise s
+
+
+/*let genT( Latin1 -> t)
+	| s -> { nom=s; indice=0}*/
 
 let genInt( n : Int ) : entier = match n with
 	 x & entier -> x
@@ -351,10 +648,10 @@ let genInt( n : Int ) : entier = match n with
 
 /* Fonction ouvrant un BXML et retournant un type blast */
 
-let bxml2blast( file : Latin1 ) : substitution =
+let bxml2blast( file : Latin1 ) : amn =
 	try 
 		let bxml = load_xml(file) in
-		let blast = genSubst(bxml) in
+		let blast = genAmn(bxml) in
 		blast
 	with
 	| "Must not happen" -> raise "Bxml file isn't validated"
