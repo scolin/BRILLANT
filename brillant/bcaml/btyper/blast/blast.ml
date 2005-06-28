@@ -14,32 +14,32 @@ type amn =
   | Implementation of head * clause list
   | EmptyTree
 and head =
-    id * ids
+    id * id list
 and clause =
     Definitions of def list
   | Constraints of predicate
   | Invariant of predicate
   | Sets of set list
   | Initialisation of substitution
-  | ConstantsConcrete of ids
-  | ConstantsAbstract of ids
-  | ConstantsHidden of ids
+  | ConstantsConcrete of id list
+  | ConstantsAbstract of id list
+  | ConstantsHidden of id list
   | Properties of predicate
   | Values of (id * expr) list
-  | VariablesConcrete of ids
-  | VariablesAbstract of ids
-  | VariablesHidden of ids
-  | Promotes of ids
+  | VariablesConcrete of id list
+  | VariablesAbstract of id list
+  | VariablesHidden of id list
+  | Promotes of id list
   | Assertions of predicate list
   | Operations of operation list
-  | Sees of ids
-  | Uses of ids
+  | Sees of id list
+  | Uses of id list
   | Extends of instance list
   | Includes of instance list
   | Imports of instance list
   | Refines of id
 and def =
-    Def of id * ids * defBody
+    Def of id * id list * defBody
   | FileDef of string
 and defBody =
     PredDefBody of predicate
@@ -47,14 +47,12 @@ and defBody =
   | SubstDefBody of substitution
 and set =
     SetAbstDec of id
-  | SetEnumDec of id * ids
-  | SetRecordsDec of id * recordsItem list
+  | SetEnumDec of id * id list
 and instance =
     id * expr list
 and type_B =
     TypeNatSetRange of expr * expr
   | PredType of expr
-  | RecordsType of field list
   | TypeIdentifier of id
   | PFunType of type_B * type_B
   | FunType of type_B * type_B
@@ -73,7 +71,7 @@ and predicate =
   | PredBin of Bbop.bop2 * predicate * predicate
   | PredAtom of Bbop.bop2 * expr * expr
 and operation =
-    id * ids * ids * substitution
+    id * id list * id list * substitution
 and expr =
     ExprSequence of expr * expr
   | ExprParen of expr
@@ -88,19 +86,11 @@ and expr =
   | ExprNumber of number
   | ExprBool of bool
   | ExprString of string
-  | ExprRecords of exprRecords
   | ExprPred of predicate
   | ExprNuplet of expr list
   | ExprSIGMA of id list * predicate * expr
   | ExprPI of id list * predicate * expr
   | ExprLambda of id list * predicate * expr
-and exprRecords =
-    RecordsWithField of recordsItem list
-  | Records of expr list
-  | RecordsAccess of expr * id
-  | RecordsSet of recordsItem list
-and recordsItem =
-    id * expr
 and exprSeq =
     SeqEnum of expr list
   | SeqEmpty
@@ -117,7 +107,7 @@ and number =
   | Number of int
   | MaxNumber
 and substitution =
-    SubstOperCall of ids * id * expr list
+    SubstOperCall of id list * id * expr list
   | SubstBlock of substitution
   | SubstPrecondition of predicate * substitution
   | SubstAssertion of predicate * substitution
@@ -132,11 +122,10 @@ and substitution =
   | SubstSkip
   | SubstSequence of substitution * substitution
   | SubstParallel of substitution * substitution
-  | SubstSetEqualIds of ids * expr list
+  | SubstSetEqualIds of id list * expr list
   | SubstSetEqualFun of expr * expr list * expr
-  | SubstSetEqualRecords of exprRecords * expr
-  | SubstBecomeSuch of ids * predicate
-  | SubstSetIn of ids * expr
+  | SubstBecomeSuch of id list * predicate
+  | SubstSetIn of id list * expr
 and ids =
     id list
 and origine =
