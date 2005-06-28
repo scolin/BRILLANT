@@ -1,4 +1,4 @@
-(**Entre autre, regroupe les fonctions de passage vers le XML et de fonctions utilitaires*)
+(**In this file are both tools programs and programs that convert to XML*)
 
 (**Function that convert caml into XML
 @author Samuel Colin
@@ -35,6 +35,7 @@ module StringMap :
 (**the number given to the last file
 @author Samuel Colin*)
 val unique_numbering : int StringMap.t ref
+
 (**Give an unused number to the given file and increase the unique_numbering by one
 @author Samuel Colin
 @param filename the name of the file*)

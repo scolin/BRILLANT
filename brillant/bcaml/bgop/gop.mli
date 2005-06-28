@@ -9,9 +9,11 @@
 (** Generate PO as close as possible as AtelierB would
 @author Samuel Colin*)
 val atelierB_generation : bool ref
+
 (** Do not expand PO
 @author Samuel Colin*)
 val bbook_generation : bool ref
+
 (** Activate the Meaningless Expression Handling
 @author Samuel Colin*)
 val eds_generation : bool ref
@@ -19,9 +21,11 @@ val eds_generation : bool ref
 (**Initialize the atelierB_generation
 @author Samuel Colin*)
 val set_atelierB_generation : unit -> unit
+
 (**Initialize the BBook_generation
 @author Samuel Colin*)
 val set_bbook_generation : unit -> unit
+
 (**Initialize the EDS_generation
 @author Samuel Colin*)
 val set_eds_generation : unit -> unit

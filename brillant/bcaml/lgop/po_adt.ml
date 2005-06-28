@@ -1,11 +1,14 @@
 (* $Id$ *)
 
+(*Regroupe les types particuliers au gop
+@author Samuel Colin*)
 
 (* \subsection{Abstract type for proof obligations} *)
 
-
+(*Exception renvoyé par une fonction quand elle n'a pas à créer de PO*)
 exception No_po
   
+(*Type composant, sert pour créer des hypothéses*)
 type components=
   | Parameters of Blast.id
       (* Set parameters of the machine are int posets *)
@@ -17,10 +20,10 @@ type components=
   | Invariant of Blast.id
   | Assertions of Blast.id
 
-
+(*Type hypothéses, pour les PO*)
 type hypos= components list
 
-      
+(*Type destiné à représenter les PO*)      
 type t=
     { 
       hypos : Blast.predicate option;

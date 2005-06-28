@@ -1,3 +1,6 @@
+(**This section includes all the functions that generate POs related to machines
+@author Samuel Colin *)
+
 (**Look if machine-related POs have to be created for this machine.
 @author Samuel Colin
 @param ast the machine that is to be parsed*)

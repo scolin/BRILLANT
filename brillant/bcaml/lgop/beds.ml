@@ -3,9 +3,9 @@
  Référence principale : thèse de Lilian Burdy (mai 2000)
 *)
 
-open Gsl_adt
+(*open Gsl_adt
 
-open Blast_lib2
+open Blast_lib2*)
 
 (* 
    Constructeurs "utilitaires" à rassembler dans une API ...  Blast_lib2 ?
@@ -26,14 +26,14 @@ let mk_PredIn var expr =
   Blast.PredAtom (Bbop.In, var , expr)
     
 let mkTrue = 
-  Blast.ExprBool(Blast.TrueConstant) 
+  Blast.ExprBoolConstant(Blast.TrueConstant) 
     
     
 let mkPredBin op x y = Blast.PredBin (op , x, y)
     
-let mk_PredAnd x y =  Blast_lib2.mk_PredBin Bbop.And x  y
+let mk_PredAnd x y =  mkPredBin Bbop.And x  y
 
-let mk_PredImplies x y =  Blast_lib2.mk_PredBin Bbop.Implies x  y
+let mk_PredImplies x y =  mkPredBin Bbop.Implies x  y
 
     
     

@@ -1,6 +1,9 @@
 (**Here are the accessor for project component used by the GOP
 @author Samuel Colin*)
 
+(**This function type a predicat
+@author Samuel Colin
+@param paramid the ID of the parameter*)
 val mk_PowOne_predtyping : Blast.id -> Blast.predicate
 
 (**Give type of machine parameter

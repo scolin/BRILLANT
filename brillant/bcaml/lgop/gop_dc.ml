@@ -1,11 +1,12 @@
 (* $Id$ *)
+(*Entre autre, regroupe les fonctions de passage vers le XML et de fonctions utilitaires*)
 
 (*i*)
 
 
 open Po_adt
 
-
+(*Fonction de passage vers du XML*)
 let xml isProofTarget po=
   let all=
     match po.hypos with
@@ -25,7 +26,7 @@ let xml isProofTarget po=
     else
       Bxml.balise "ProofObligation" [] [formulaTag]
       
-
+(*Fonction de passage vers du XML*)
 let po_doc r =
   let d = Xml.XMLDecl("1.0",Some(true),Some("ISO-8859-1")) in
   let dtd = Some(Xml.DTD("AMN",Some(Xml.DTDsys("AMN.dtd")))) in
@@ -35,6 +36,7 @@ let po_doc r =
 
 (* SC : tout ce qui suit sera à enlever/modifier. On sortira du xml dans *)
 (* stdout, hmm? *)
+(*Fonction de passage vers du XML*)
 module OrderedString=
   struct
     type t=string
@@ -47,6 +49,7 @@ module StringMap=Map.Make(OrderedString)
 
 let unique_numbering= ref StringMap.empty
 
+(*Numerote avec un numero non attribué le fichier en argument et met dans unique_numbering le numero actuel de fichier*)
 let get_number filename=
   try
     let numb=StringMap.find filename !unique_numbering in
@@ -57,7 +60,7 @@ let get_number filename=
       unique_numbering := StringMap.add filename 1 !unique_numbering;
       1
 
-
+(*exporte les PO en XML*)
 let a_po destdir isProofTarget po = 
   let mchdir = destdir ^ "/" ^ (Bfile.root_name po.filename) in 
     Bfile.mkpath mchdir ;

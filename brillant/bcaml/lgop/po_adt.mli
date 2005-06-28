@@ -13,7 +13,7 @@ type components =
   | Invariant of Blast.id
   | Assertions of Blast.id
 
-(**Type that represent the complete hypotheses of the PO*)
+(**Type that represent the complete hypotheses list of the PO*)
 type hypos = components list
 
 (**Type that represent a PO*)

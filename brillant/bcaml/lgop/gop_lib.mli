@@ -4,11 +4,29 @@
 (**Debug function
 @author Samuel Colin*)
 val debug_po : Po_adt.t -> string
+
+(**Debug function
+@author Samuel Colin*)
 val debug_subst : Blast.substitution -> string
+
+(**Debug function
+@author Samuel Colin*)
 val debug_pred : Blast.predicate -> string
+
+(**Debug function
+@author Samuel Colin*)
 val no_po : string -> unit
+
+(**Debug function
+@author Samuel Colin*)
 val po_cant_generate : string -> unit
+
+(**Debug function
+@author Samuel Colin*)
 val not_implemented_yet : string -> unit
+
+(**Debug function
+@author Samuel Colin*)
 val po_not_calculated : string -> unit
 
 (** Take an AST and return a couple with the AST name and the AST
@@ -162,9 +180,9 @@ val add_to_po_preds :
 Ajoute les préconditions d'une opération aux hypotheses d'une PO
 @author Samuel Colin
 @param po the PO to be completed
-@param n
-@param q
-@param v the operation*)
+@param n one of the 3 part of the triplet that represent the operation
+@param q one of the 3 part of the triplet that represent the operation
+@param v one of the 3 part of the triplet that represent the operation*)
 val complete_po_with_operation :
   Po_adt.t ->
   Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t
