@@ -49,12 +49,10 @@ let mk_SubstDefBody _x1 = SubstDefBody(_x1)
 let mk_defBody _x = _x
 let mk_SetAbstDec _x1 = SetAbstDec(_x1)
 let mk_SetEnumDec _x1 _x2 = SetEnumDec(_x1, _x2)
-let mk_SetRecordsDec _x1 _x2 = SetRecordsDec(_x1, _x2)
 let mk_set _x = _x
 let mk_instance _x1 _x2 = (_x1, _x2)
 let mk_TypeNatSetRange _x1 _x2 = TypeNatSetRange(_x1, _x2)
 let mk_PredType _x1 = PredType(_x1)
-let mk_RecordsType _x1 = RecordsType(_x1)
 let mk_TypeIdentifier _x1 = TypeIdentifier(_x1)
 let mk_PFunType _x1 _x2 = PFunType(_x1, _x2)
 let mk_FunType _x1 _x2 = FunType(_x1, _x2)
@@ -86,19 +84,12 @@ let mk_RelSeqComp _x1 = RelSeqComp(_x1)
 let mk_ExprNumber _x1 = ExprNumber(_x1)
 let mk_ExprBool _x1 = ExprBool(_x1)
 let mk_ExprString _x1 = ExprString(_x1)
-let mk_ExprRecords _x1 = ExprRecords(_x1)
 let mk_ExprPred _x1 = ExprPred(_x1)
 let mk_ExprNuplet _x1 = ExprNuplet(_x1)
 let mk_ExprSIGMA _x1 _x2 _x3 = ExprSIGMA(_x1, _x2, _x3)
 let mk_ExprPI _x1 _x2 _x3 = ExprPI(_x1, _x2, _x3)
 let mk_ExprLambda _x1 _x2 _x3 = ExprLambda(_x1, _x2, _x3)
 let mk_expr _x = _x
-let mk_RecordsWithField _x1 = RecordsWithField(_x1)
-let mk_Records _x1 = Records(_x1)
-let mk_RecordsAccess _x1 _x2 = RecordsAccess(_x1, _x2)
-let mk_RecordsSet _x1 = RecordsSet(_x1)
-let mk_exprRecords _x = _x
-let mk_recordsItem _x1 _x2 = (_x1, _x2)
 let mk_SeqEnum _x1 = SeqEnum(_x1)
 let mk_SeqEmpty = SeqEmpty
 let mk_exprSeq _x = _x
@@ -131,7 +122,7 @@ let mk_SubstSequence _x1 _x2 = SubstSequence(_x1, _x2)
 let mk_SubstParallel _x1 _x2 = SubstParallel(_x1, _x2)
 let mk_SubstSetEqualIds _x1 _x2 = SubstSetEqualIds(_x1, _x2)
 let mk_SubstSetEqualFun _x1 _x2 _x3 = SubstSetEqualFun(_x1, _x2, _x3)
-let mk_SubstSetEqualRecords _x1 _x2 = SubstSetEqualRecords(_x1, _x2)
+
 let mk_SubstBecomeSuch _x1 _x2 = SubstBecomeSuch(_x1, _x2)
 let mk_SubstSetIn _x1 _x2 = SubstSetIn(_x1, _x2)
 let mk_substitution _x = _x
@@ -282,9 +273,6 @@ let is_SetEnumDec = function
 |  SetEnumDec _ -> true
 |  _ -> false
 
-let is_SetRecordsDec = function
-|  SetRecordsDec _ -> true
-|  _ -> false
 
 (* tests de instance *)
 
@@ -297,9 +285,6 @@ let is_PredType = function
 |  PredType _ -> true
 |  _ -> false
 
-let is_RecordsType = function
-|  RecordsType _ -> true
-|  _ -> false
 
 let is_TypeIdentifier = function
 |  TypeIdentifier _ -> true
@@ -415,9 +400,6 @@ let is_ExprString = function
 |  ExprString _ -> true
 |  _ -> false
 
-let is_ExprRecords = function
-|  ExprRecords _ -> true
-|  _ -> false
 
 let is_ExprPred = function
 |  ExprPred _ -> true
@@ -439,22 +421,6 @@ let is_ExprLambda = function
 |  ExprLambda _ -> true
 |  _ -> false
 
-(* tests de exprRecords *)
-let is_RecordsWithField = function
-|  RecordsWithField _ -> true
-|  _ -> false
-
-let is_Records = function
-|  Records _ -> true
-|  _ -> false
-
-let is_RecordsAccess = function
-|  RecordsAccess _ -> true
-|  _ -> false
-
-let is_RecordsSet = function
-|  RecordsSet _ -> true
-|  _ -> false
 
 (* tests de recordsItem *)
 
@@ -578,9 +544,6 @@ let is_SubstSetEqualFun = function
 |  SubstSetEqualFun _ -> true
 |  _ -> false
 
-let is_SubstSetEqualRecords = function
-|  SubstSetEqualRecords _ -> true
-|  _ -> false
 
 let is_SubstBecomeSuch = function
 |  SubstBecomeSuch _ -> true
@@ -753,9 +716,6 @@ let destr_SetEnumDec = function
 |  SetEnumDec (_x1,_x2) -> _x1,_x2
 |  _ -> failwith "destr_SetEnumDec"
 
-let destr_SetRecordsDec = function
-|  SetRecordsDec (_x1,_x2) -> _x1,_x2
-|  _ -> failwith "destr_SetRecordsDec"
 
 (* destructeurs de instance *)
 
@@ -768,9 +728,6 @@ let destr_PredType = function
 |  PredType (_x1) -> _x1
 |  _ -> failwith "destr_PredType"
 
-let destr_RecordsType = function
-|  RecordsType (_x1) -> _x1
-|  _ -> failwith "destr_RecordsType"
 
 let destr_TypeIdentifier = function
 |  TypeIdentifier (_x1) -> _x1
@@ -886,9 +843,6 @@ let destr_ExprString = function
 |  ExprString (_x1) -> _x1
 |  _ -> failwith "destr_ExprString"
 
-let destr_ExprRecords = function
-|  ExprRecords (_x1) -> _x1
-|  _ -> failwith "destr_ExprRecords"
 
 let destr_ExprPred = function
 |  ExprPred (_x1) -> _x1
@@ -910,24 +864,6 @@ let destr_ExprLambda = function
 |  ExprLambda (_x1,_x2,_x3) -> _x1,_x2,_x3
 |  _ -> failwith "destr_ExprLambda"
 
-(* destructeurs de exprRecords *)
-let destr_RecordsWithField = function
-|  RecordsWithField (_x1) -> _x1
-|  _ -> failwith "destr_RecordsWithField"
-
-let destr_Records = function
-|  Records (_x1) -> _x1
-|  _ -> failwith "destr_Records"
-
-let destr_RecordsAccess = function
-|  RecordsAccess (_x1,_x2) -> _x1,_x2
-|  _ -> failwith "destr_RecordsAccess"
-
-let destr_RecordsSet = function
-|  RecordsSet (_x1) -> _x1
-|  _ -> failwith "destr_RecordsSet"
-
-(* destructeurs de recordsItem *)
 
 (* destructeurs de exprSeq *)
 let destr_SeqEnum = function
@@ -1049,9 +985,6 @@ let destr_SubstSetEqualFun = function
 |  SubstSetEqualFun (_x1,_x2,_x3) -> _x1,_x2,_x3
 |  _ -> failwith "destr_SubstSetEqualFun"
 
-let destr_SubstSetEqualRecords = function
-|  SubstSetEqualRecords (_x1,_x2) -> _x1,_x2
-|  _ -> failwith "destr_SubstSetEqualRecords"
 
 let destr_SubstBecomeSuch = function
 |  SubstBecomeSuch (_x1,_x2) -> _x1,_x2

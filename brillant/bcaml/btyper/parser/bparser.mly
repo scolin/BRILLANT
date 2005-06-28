@@ -824,17 +824,11 @@ SetSep : B_semicolon {$1} | B_comma {$1}
 
 Set : SetName SetDef B_CURLYOPEN ElementList B_CURLYCLOSE       
               {SetEnumDec($1,$4)}
-          | SetName SetDef SetRecords
-              {SetRecordsDec($1,$3)}
           | SetName                     
               {SetAbstDec($1)}
       ;
 
-SetRecords : Structure
-              {match $1 with
-                RecordsWithField(l) -> l
-              | _ -> []}
-  ;
+
 
 SetDef : B_egal         
               {$1}
@@ -1012,8 +1006,6 @@ Var :
 		   ((ExprId _) as id,[]) -> id
 		 | f,[] -> f
 		 | f,l -> ExprFunCall(f,l)}
-	    | RecordsField		
-		{ExprRecords($1)}
 		;
 
 VarFunCall : 
@@ -1033,8 +1025,6 @@ AffectMultiple :
 		{SubstSetEqualIds($1,$3)}
             | VarFunCall  B_simplesubst ExprLevel0
 		{let (f,l) = $1 in SubstSetEqualFun(f,l,$3)}
-            | RecordsField  B_simplesubst ExprLevel0
-		{SubstSetEqualRecords($1,$3)}
               ;
 
 
@@ -1351,7 +1341,6 @@ ExprLevel3 : MapletOrPair        {$1}
      | SeqPreffix                {$1}
      | SeqSuffix                 {$1}
      | SeqConcat                 {$1}
-     | Structure                 {Location.put (ExprRecords($1))}
      | RelSeqComp                {$1}
 
        ;
@@ -1534,9 +1523,7 @@ ExprLevel3 :
   | RelExpr				{$1}
   | SeqExpr				{$1}
   | GeneralExpr				{$1}
-  | Lambda				{$1}
-  | RecordsExtension			{ExprRecords($1)}
-      
+  | Lambda				{$1}      
          ;
 
 
@@ -1724,46 +1711,6 @@ Number : B_NUMBER                        {Number(int_of_string($1))}
 String : B_STRING                {ExprString($1)}
 	 ;
 
-
-/*
-\section{Records}
-*/
-Structure : B_struct B_PARENOPEN RecordsItemList B_PARENCLOSE    
-	 {RecordsSet($3)}
-	 ; 
-
-RecordsExtension : B_rec B_PARENOPEN RecordsItemList B_PARENCLOSE
-         {RecordsWithField($3)}
-     | B_rec B_PARENOPEN RecordsValueList B_PARENCLOSE
-         {Records($3)}
-         ; 
-
-RecordsItemList : RecordsItemList B_comma RecordsItem
-         {$1@[$3]}
-     | RecordsItem   
-         {[$1]}
-         ;
-
-RecordsItem : Identifier B_in ExprLevel1 
-	 {(Id(Local,$1,None,FieldName),$3)}
-         ;
-
-RecordsValueList : RecordsValueList B_comma ExprLevel0
-         {$1@[$3]}
-     | ExprLevel0    
-         {[$1]}
-         ;
-       
-RecordsField : Var B_quote Identifier   
-         {RecordsAccess($1,Id(Local,$3,None,FieldName))}
-     | Identifier  B_quote Identifier   
-         {RecordsAccess(ExprId(Id(Local,$1,None,UnknownId)),Id(Local,$3,None,FieldName))}
-     | ExprParen B_quote Identifier   
-         {RecordsAccess($1,Id(Local,$3,None,FieldName))}
-         ;
-
-
-/* Error processing (very primitive...) */
 
 End : B_END {$1}
      |  {parse_error  "END expected"} 

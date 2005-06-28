@@ -29,7 +29,7 @@ let expr_cstr = function
    | ExprNumber(_) -> "ExprNumber"
    | ExprBool(_) -> "ExprBool"
    | ExprString(_) -> "ExprString"
-   | ExprRecords(_) -> "ExprRecords"
+
    | ExprPred(_) -> "ExprPred"
    | ExprNuplet(_) -> "ExprNuplet"
    | ExprSIGMA(_ ,_,_) -> "ExprSIGMA"

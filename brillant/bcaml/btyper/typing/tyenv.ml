@@ -110,10 +110,11 @@ define_id "INT" (Fin mk_integer) Bbop.Set ;;
 
 let rec cmpty1 ty1 ty2 = 
   match ty1,ty2 with
-    | RecordsType fl1,RecordsType fl2 -> 
+(*MG    | RecordsType fl1,RecordsType fl2 -> 
 	if List.map fst fl1 <> List.map fst fl2 then
 	  raise (Except.TypeError(ty1,ty2));
 	List.iter2 (fun (_,t1) (_,t2) -> cmpty1 t1 t2) fl1 fl2
+*)
     | TypeIdentifier i1, TypeIdentifier i2 when i1 = i2 -> ()
     | PFunType (d1,r1) , PFunType (d2,r2) ->
 	cmpty1 d1 d2; cmpty1 r1 r2
@@ -125,7 +126,7 @@ let rec cmpty1 ty1 ty2 =
     | _ -> raise (Except.TypeError(ty1,ty2))
 	
 let rec is_typed = function
-  | RecordsType fl -> List.for_all (fun (_,t) -> is_typed t) fl
+(*MG  | RecordsType fl -> List.for_all (fun (_,t) -> is_typed t) fl *)
   | TypeIdentifier i1 -> true
   | PFunType (d,r) -> is_typed d && is_typed r
   | ProdType (d,r) -> is_typed d && is_typed r

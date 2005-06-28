@@ -27,8 +27,8 @@ i*)
 (* *)
 let amn_cache = Hashtbl.create 53
 (* *)
-let rec type_in_env ()=
-  let typeof_expr e = typeof (second (type_in_env ()) e mk_empty) in
+let rec in_env ()=
+  let typeof_expr e = typeof (second (in_env ()) e mk_empty) in
   let module Blast_typing =
     struct
       type env_ty = (id list) * (id list)  (* positifs - negatifs *)
@@ -45,8 +45,9 @@ let rec type_in_env ()=
       type predicate_ty = env_ty -> predicate
       type operation_ty = operation
       type expr_ty = env_ty -> (expr * type_B)
-      type exprRecords_ty = env_ty -> (exprRecords * type_B)
+(*MG      type exprRecords_ty = env_ty -> (exprRecords * type_B) 
       type recordsItem_ty = id * expr_ty
+	  *)
       type exprSeq_ty = env_ty -> (exprSeq * type_B)
       type exprSet_ty = env_ty -> (exprSet * type_B)
       type number_ty = number
@@ -76,7 +77,10 @@ let rec type_in_env ()=
       let rec super ty =
 	match ty with
 	    TypeNatSetRange _ -> mk_integer
-	  | RecordsType fs -> RecordsType (List.map (fun (i,t) -> i,super t) fs)
+(*MG
+  | RecordsType fs -> RecordsType (List.map (fun (i,t) -> i,super t) fs)
+*)
+
 	  | TypeIdentifier i -> super_id i
 	  | PFunType(ty1,ty2) -> 
 	      mk_Fin (Blast_lib.mk_ProdType (super ty1) (super ty2))
@@ -199,8 +203,6 @@ let rec type_in_env ()=
 	  SetAbstDec id -> SetAbstDec (extract_id_type id)
   	| SetEnumDec (id,ids) -> 
 	    SetEnumDec (extract_id_type id, List.map extract_id_type ids)
-  	| SetRecordsDec (id,rec_items) -> 
-	    SetRecordsDec (extract_id_type id,rec_items)
 	      
       let update_id_type (Id(p,n,ty,k) as id) = 
 	let t = typeof_id id in
@@ -233,7 +235,7 @@ let rec type_in_env ()=
 		  Lecteur.analyse (name ^ ".ref") 
 	    in
             let _ = Error.debug ("[Typing] " ^ name ^ " loaded") in 
-            let typed_amn = first (type_in_env ()) amn in
+            let typed_amn = first (in_env ()) amn in
 	    let _ = Error.debug ("[Typing] " ^ name ^ " typed") in
 
 	    Hashtbl.add amn_cache name typed_amn;
@@ -286,11 +288,11 @@ let rec type_in_env ()=
 	      match e with 
 	      | Id(Local,s,_,_) -> add_tyvar (e,0) (TypeIdentifier id) Local
 	      | _ -> raise (NotYetImplemented "Typing.env_of_set \n") ) ids
-
+(*MG
   	| SetRecordsDec (id,rec_items) -> 
 	    add_tyvar (id,0) (mk_Fin (RecordsType 
 	       	      (List.map (fun (i,e) -> i, PredType e) rec_items))) Local
-
+*)
       let rec env_of_cl org = function
 	| ConstantsConcrete ids -> List.iter env_of_cst_id ids
 	| ConstantsAbstract ids -> List.iter env_of_cst_id ids
@@ -580,7 +582,7 @@ let rec type_in_env ()=
 	  | _ -> raise (NotYetImplemented "Typing.mk_SetEnumDec") ) ids;
 	SetEnumDec (k_id, ids)
 	  
-      (*YP MRB p 18 (?)*)
+      (*YP MRB p 18 (?)
       let mk_SetRecordsDec self id_ty recordsItem_ty_list =
 	let elems = List.map (fun (i,e) -> (i, (e mk_empty)))
 			 recordsItem_ty_list in
@@ -588,7 +590,7 @@ let rec type_in_env ()=
 	add_tyvar (as_Set id_ty,0) 
 	  (mk_Fin (RecordsType (List.map(fun (i,e)->i,asType e) elems))) Local;
 	SetRecordsDec (as_Set id_ty, elems_v)
-	  
+	  *)
 
       (* YP MRB ??? peut etre 7.17 p 145 valuation*)
       let mk_instance self id_ty exprList_ty =
@@ -605,10 +607,10 @@ let rec type_in_env ()=
       let mk_PredType self expr_ty =
 	PredType (untype mk_pred (expr_ty mk_empty))
 	  
-      (*YP MRB 3.4 p 18 (?)*)
+      (*YP MRB 3.4 p 18 (?)
       let mk_RecordsType self field_ty_list =
 	RecordsType (field_ty_list)
-	  
+	  *)
      (*YP MRB ??? *)
       let mk_TypeIdentifier self id_ty =
 	TypeIdentifier (id_ty)
@@ -1112,13 +1114,13 @@ let rec type_in_env ()=
 	let _ = Error.debug "(*YP ExprString MRB 5.6 p 44*)" in
 	  fun e ->  exc_expr := Some self;(ExprString (string)), mk_string
 	    
-	    
+	    (*MG
       let mk_ExprRecords self exprRecords_ty =
 	let _ = Error.debug "(*YP MRB 5.9 p 51 (?)*)" in
 	  fun e -> exc_expr := Some self;
 	    let ne,t = exprRecords_ty e in
 	      (ExprRecords ne), t
-		
+	    *)
       (*YP MRB ???*)
       let mk_ExprPred self predicate_ty =
 	fun e -> (ExprPred (predicate_ty e)), mk_bool
@@ -1151,15 +1153,14 @@ let rec type_in_env ()=
 	  let nids = List.map extract_id_type kids in
 	  (ExprPI (nids, e1, untype mk_integer e2)), mk_integer
 	    
-      (*YP MRB 5.9 p 51*)
+      (*YP MRB 5.9 p 51
       let mk_RecordsWithField self recordsItem_ty_list =
 	fun e -> 
 	  let nr = List.map (fun (i,e1) -> (i,e1 e)) recordsItem_ty_list in
-	  RecordsWithField (List.map (fun (i,e1) -> (i, valueof e1)) nr),
-	  (* a trier *)
+	  RecordsWithField (List.map (fun (i,e1) -> (i, valueof e1)) nr),	
 	  RecordsType (List.map (fun (i,e1) -> (i, typeof e1)) nr)
-
-      (*YP MRB 5.9 p 51 Ensemble de records ?*)	    
+*)
+      (*YP MRB 5.9 p 51 Ensemble de records ?
       let mk_RecordsSet self recordsItem_ty_list =
 	fun e -> 
 	  let nr = List.map (fun (i,e1) -> (i,e1 e)) recordsItem_ty_list in
@@ -1197,7 +1198,7 @@ let rec type_in_env ()=
 	    
       let mk_recordsItem self id_ty expr_ty =
 	(id_ty, expr_ty)
-	  
+*)	    	  
       (*YP MRB 5.17 p 66 *)
       let mk_SeqEnum self expr_ty_list =
 	fun e ->
@@ -1441,11 +1442,11 @@ let rec type_in_env ()=
 	    (typeof exp);
 	  SubstSetEqualFun(valueof ff, List.map valueof args, valueof exp)
 	    
-      (*YP MRB ??? *)
+      (*YP MRB ??? 
       let mk_SubstSetEqualRecords self exprRecords_ty expr_ty =
 	fun ev ->
 	  SubstSetEqualRecords(valueof(exprRecords_ty ev),valueof(expr_ty ev))
-	
+	*)
       (*YP MRB 6.13 p 99 *)    
       let mk_SubstBecomeSuch self ids pred_ty =
 	fun ev ->
@@ -1483,8 +1484,8 @@ let rec type_in_env ()=
 recursive definition of a non-functional value (by making it a fonctional
 value)
 *)
-let (type_amn_in_env, type_expr_in_env,super) = type_in_env ()
+let (amn_in_env, expr_in_env, super) = in_env ()
 
 let of_ast ast =
   let _ = Tyenv.init () in  
-  type_amn_in_env ast
+  amn_in_env ast

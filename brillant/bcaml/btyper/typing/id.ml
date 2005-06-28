@@ -34,7 +34,7 @@ let refine_amn_org mid = OrgRefine (name_of_Id mid,[])
 let set2id = function
     SetAbstDec i -> i
   | SetEnumDec (i,_) -> i
-  | SetRecordsDec (i,_) -> i
+
 
 
 

@@ -21,8 +21,6 @@ module type BlastSig = sig
   type predicate_ty
   type operation_ty
   type expr_ty
-  type exprRecords_ty
-  type recordsItem_ty
   type exprSeq_ty
   type exprSet_ty
   type number_ty
@@ -63,11 +61,9 @@ module type BlastSig = sig
   val mk_SubstDefBody: substitution_ty -> defBody_ty
   val mk_SetAbstDec: id_ty -> set_ty
   val mk_SetEnumDec: id_ty ->  ids_ty -> set_ty
-  val mk_SetRecordsDec: id_ty ->  recordsItem_ty list -> set_ty
   val mk_instance: id_ty ->  expr_ty list -> instance_ty
   val mk_TypeNatSetRange: expr_ty ->  expr_ty -> type_B_ty
   val mk_PredType: expr_ty -> type_B_ty
-  val mk_RecordsType: field_ty list -> type_B_ty
   val mk_TypeIdentifier: id_ty -> type_B_ty
   val mk_PFunType: type_B_ty ->  type_B_ty -> type_B_ty
   val mk_FunType: type_B_ty ->  type_B_ty -> type_B_ty
@@ -97,17 +93,11 @@ module type BlastSig = sig
   val mk_ExprNumber: number_ty -> expr_ty
   val mk_ExprBool: bool -> expr_ty
   val mk_ExprString: string -> expr_ty
-  val mk_ExprRecords: exprRecords_ty -> expr_ty
   val mk_ExprPred: predicate_ty -> expr_ty
   val mk_ExprNuplet: expr_ty list -> expr_ty
   val mk_ExprSIGMA: id_ty list ->  predicate_ty ->  expr_ty -> expr_ty
   val mk_ExprPI: id_ty list ->  predicate_ty ->  expr_ty -> expr_ty
   val mk_ExprLambda: id_ty list ->  predicate_ty ->  expr_ty -> expr_ty
-  val mk_RecordsWithField: recordsItem_ty list -> exprRecords_ty
-  val mk_Records: expr_ty list -> exprRecords_ty
-  val mk_RecordsAccess: expr_ty ->  id_ty -> exprRecords_ty
-  val mk_RecordsSet: recordsItem_ty list -> exprRecords_ty
-  val mk_recordsItem: id_ty ->  expr_ty -> recordsItem_ty
   val mk_SeqEnum: expr_ty list -> exprSeq_ty
   val mk_SeqEmpty: exprSeq_ty
   val mk_SetRange: expr_ty ->  expr_ty -> exprSet_ty
@@ -137,7 +127,7 @@ module type BlastSig = sig
   val mk_SubstParallel: substitution_ty ->  substitution_ty -> substitution_ty
   val mk_SubstSetEqualIds: ids_ty ->  expr_ty list -> substitution_ty
   val mk_SubstSetEqualFun: expr_ty ->  expr_ty list ->  expr_ty -> substitution_ty
-  val mk_SubstSetEqualRecords: exprRecords_ty ->  expr_ty -> substitution_ty
+
   val mk_SubstBecomeSuch: ids_ty ->  predicate_ty -> substitution_ty
   val mk_SubstSetIn: ids_ty ->  expr_ty -> substitution_ty
   val mk_ids: id_ty list -> ids_ty
@@ -265,10 +255,6 @@ module Blast_it =
         let _y1 = (it_id _x1) in
         let _y2 = (it_ids _x2) in
         MS_.mk_SetEnumDec _y1 _y2
-      | SetRecordsDec(_x1, _x2) ->
-        let _y1 = (it_id _x1) in
-        let _y2 = ((List.map it_recordsItem) _x2) in
-        MS_.mk_SetRecordsDec _y1 _y2
     and it_instance (_x1, _x2) = let _y1 = (it_id _x1) in
         let _y2 = ((List.map it_expr) _x2) in
         MS_.mk_instance _y1 _y2
@@ -280,9 +266,6 @@ module Blast_it =
       | PredType(_x1) ->
         let _y1 = (it_expr _x1) in
         MS_.mk_PredType _y1
-      | RecordsType(_x1) ->
-        let _y1 = ((List.map it_field) _x1) in
-        MS_.mk_RecordsType _y1
       | TypeIdentifier(_x1) ->
         let _y1 = (it_id _x1) in
         MS_.mk_TypeIdentifier _y1
@@ -390,9 +373,6 @@ module Blast_it =
       | ExprString(_x1) ->
         let _y1 = _x1 in
         MS_.mk_ExprString _y1
-      | ExprRecords(_x1) ->
-        let _y1 = (it_exprRecords _x1) in
-        MS_.mk_ExprRecords _y1
       | ExprPred(_x1) ->
         let _y1 = (it_predicate _x1) in
         MS_.mk_ExprPred _y1
@@ -414,23 +394,6 @@ module Blast_it =
         let _y2 = (it_predicate _x2) in
         let _y3 = (it_expr _x3) in
         MS_.mk_ExprLambda _y1 _y2 _y3
-    and it_exprRecords = function
-        RecordsWithField(_x1) ->
-        let _y1 = ((List.map it_recordsItem) _x1) in
-        MS_.mk_RecordsWithField _y1
-      | Records(_x1) ->
-        let _y1 = ((List.map it_expr) _x1) in
-        MS_.mk_Records _y1
-      | RecordsAccess(_x1, _x2) ->
-        let _y1 = (it_expr _x1) in
-        let _y2 = (it_id _x2) in
-        MS_.mk_RecordsAccess _y1 _y2
-      | RecordsSet(_x1) ->
-        let _y1 = ((List.map it_recordsItem) _x1) in
-        MS_.mk_RecordsSet _y1
-    and it_recordsItem (_x1, _x2) = let _y1 = (it_id _x1) in
-        let _y2 = (it_expr _x2) in
-        MS_.mk_recordsItem _y1 _y2
     and it_exprSeq = function
         SeqEnum(_x1) ->
         let _y1 = ((List.map it_expr) _x1) in
@@ -555,10 +518,6 @@ module Blast_it =
         let _y2 = ((List.map it_expr) _x2) in
         let _y3 = (it_expr _x3) in
         MS_.mk_SubstSetEqualFun _y1 _y2 _y3
-      | SubstSetEqualRecords(_x1, _x2) ->
-        let _y1 = (it_exprRecords _x1) in
-        let _y2 = (it_expr _x2) in
-        MS_.mk_SubstSetEqualRecords _y1 _y2
       | SubstBecomeSuch(_x1, _x2) ->
         let _y1 = (it_ids _x1) in
         let _y2 = (it_predicate _x2) in

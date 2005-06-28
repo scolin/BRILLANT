@@ -1,12 +1,6 @@
-(*************************************************************)
-(*                PROJET BCAML                               *)
-(*                                                           *)
-(* http://www3.inrets.fr/Public/ESTAS/Mariano.Georges/Bcaml/ *)
-(*                                                           *)
-(*                   IRIT                                    *)
-(*                                                           *)
-(*   source genere le 14-05-2001  09:04:43                   *)
-(*************************************************************)
+(* $Id$ *)
+
+(* Warning btyper/blast <> bcaml/blast !! *)
 
 type amn =
     Machine of head * clause list
