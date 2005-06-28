@@ -47,8 +47,8 @@ let cond_from subst=
 let expr_from subst=
   match subst with
   | SubstSetEqualFun(_, _, e) -> e
-  | SubstSetEqualRecords(_, e) -> e
 (*MG
+  | SubstSetEqualRecords(_, e) -> e
   | SubstBecomeSuch(_, e) -> e
 *)
   | SubstSetEqualIds([i], [e]) -> e
@@ -125,13 +125,13 @@ let funCall_from subst=
   | SubstSetEqualFun(e, elist, _) -> (e,elist)
   | _ -> raise (Invalid_argument "funCall_from")
 
-
+(*MG
 let exprRecords_from subst=
   match subst with
   | SubstSetEqualRecords(er, _) -> er
   | _ -> raise (Invalid_argument "exprRecords_from")
 
-
+*)
 let ite_from subst=
   match subst with
   | SubstIf( ifthenlist, None) -> 

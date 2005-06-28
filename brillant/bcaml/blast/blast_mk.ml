@@ -46,18 +46,18 @@ let mk_defBody _x = _x
 
 let mk_SetAbstDec _x1 = SetAbstDec(_x1)
 let mk_SetEnumDec _x1 _x2 = SetEnumDec(_x1, _x2)
-let mk_SetRecordsDec _x1 _x2 = SetRecordsDec(_x1, _x2)
+(*MG let mk_SetRecordsDec _x1 _x2 = SetRecordsDec(_x1, _x2) *)
 let mk_set _x = _x
 
 let mk_instance _x1 _x2 = (_x1, _x2)
 
 let mk_TypeNatSetRange _x1 _x2 = TypeNatSetRange(_x1, _x2)
 let mk_PredType _x1 = PredType(_x1)
-let mk_RecordsType _x1 = RecordsType(_x1)
+(*MG let mk_RecordsType _x1 = RecordsType(_x1) *)
 let mk_TypeIdentifier _x1 = TypeIdentifier(_x1)
 let mk_PFunType _x1 _x2 = PFunType(_x1, _x2)
 let mk_ProdType _x1 _x2 = ProdType(_x1, _x2)
-let mk_Fin _x1 = Fin(_x1)
+let mk_Fin _x1 = Fin_B(_x1)
 let mk_Untyped = Untyped
 let mk_type_B _x = _x
 
@@ -88,20 +88,20 @@ let mk_ExprNumber _x1 = ExprNumber(_x1)
 let mk_ExprBool _x1 = ExprBool(_x1)
 let mk_ExprBoolConstant _x1 = ExprBoolConstant(_x1)
 let mk_ExprString _x1 = ExprString(_x1)
-let mk_ExprRecords _x1 = ExprRecords(_x1)
+(*MG let mk_ExprRecords _x1 = ExprRecords(_x1) *)
 let mk_ExprNuplet _x1 = ExprNuplet(_x1)
 let mk_ExprSIGMA _x1 _x2 _x3 = ExprSIGMA(_x1, _x2, _x3)
 let mk_ExprPI _x1 _x2 _x3 = ExprPI(_x1, _x2, _x3)
 let mk_ExprLambda _x1 _x2 _x3 = ExprLambda(_x1, _x2, _x3)
 let mk_expr _x = _x
 
-let mk_RecordsWithField _x1 = RecordsWithField(_x1)
+(*MG let mk_RecordsWithField _x1 = RecordsWithField(_x1) 
 let mk_Records _x1 = Records(_x1)
 let mk_RecordsAccess _x1 _x2 = RecordsAccess(_x1, _x2)
 let mk_exprRecords _x = _x
 
 let mk_recordsItem _x1 _x2 = (_x1, _x2)
-
+*)
 let mk_SeqEnum _x1 = SeqEnum(_x1)
 let mk_SeqEmpty = SeqEmpty
 let mk_exprSeq _x = _x
@@ -157,8 +157,9 @@ let mk_SubstParallel _x1 _x2 = SubstParallel(_x1, _x2)
 let mk_SubstSetEqualIds _x1 _x2 = SubstSetEqualIds(_x1, _x2)
 (* MG *)
 let mk_SubstSetEqualFun _x1 _x2 _x3 = SubstSetEqualFun(_x1, _x2, _x3)
-(* *)
+(*MG  
 let mk_SubstSetEqualRecords _x1 _x2 = SubstSetEqualRecords(_x1, _x2)
+*)
 let mk_SubstBecomeSuch _x1 _x2 = SubstBecomeSuch(_x1, _x2)
 let mk_SubstSetIn _x1 _x2 = SubstSetIn(_x1, _x2)
 let mk_SubstInstanciation _x1 _x2 _x3 = SubstInstanciation(_x1, _x2, _x3)
@@ -181,7 +182,10 @@ let mk_path _x1 =
   list_to_path strlist
 
 (* SC: Ca jure un peu, quand même... *)
-let mk_Id _x1 = Id(mk_path _x1)
+(* VS: CDuce integration
+let mk_Id _x1 = Id(mk_path _x1)*)
+
+let mk_Id _x1 = Id(_x1)
 
 (* Now some more complex constructors *)
 

@@ -39,20 +39,20 @@ and
   | Variant of expr
   | Sets  of set list
   | Initialisation of substitution
-  | ConstantsConcrete of ids
-  | ConstantsAbstract of ids 
-  | ConstantsHidden of ids
+  | ConstantsConcrete of id list
+  | ConstantsAbstract of id list 
+  | ConstantsHidden of id list
   | Properties of predicate
   | Values of (id * expr) list
-  | VariablesConcrete of ids
-  | VariablesAbstract of ids
-  | VariablesHidden of ids
-  | Promotes of ids 
+  | VariablesConcrete of id list
+  | VariablesAbstract of id list
+  | VariablesHidden of id list
+  | Promotes of id list 
   | Assertions of predicate list
   | Operations of operation list 
 (*MG  | Events of event list  *)
-  | Sees of ids 
-  | Uses of ids 
+  | Sees of id list 
+  | Uses of id list 
   | Extends of instance list
   | Includes of instance list
   | Imports of instance list
@@ -61,7 +61,7 @@ and
 
 (* \blastsec{Definitions} *)
       def = 
-  | Def of id * ids * defBody 
+  | Def of id * id list * defBody 
   | FileDef of string
 and 
       
@@ -78,8 +78,8 @@ and
 (* \blastsubsec{Sets} *)
       set = 
   | SetAbstDec of id
-  | SetEnumDec of id * ids  
-  | SetRecordsDec of id * recordsItem list
+  | SetEnumDec of id * id list  
+(*MG  | SetRecordsDec of id * recordsItem list *)
 and
       instance = id * expr list 
 and 
@@ -91,7 +91,7 @@ and
       type_B =  
   | TypeNatSetRange of expr * expr
   | PredType of expr
-  | RecordsType of field list
+(*MG  | RecordsType of field list *)
   | TypeIdentifier of id
   | PFunType of type_B * type_B 
   | FunType of type_B * type_B 
@@ -108,8 +108,8 @@ and
    predicate =
      PredParen of predicate
    | PredNegation of predicate
-   | PredExists of ids * predicate
-   | PredForAll of ids * predicate
+   | PredExists of id list * predicate
+   | PredForAll of id list * predicate
 
 (*\blastsubsec{Binary predicates}\label{GA-PredBin} *)
    | PredBin of Bbop.bop2 * predicate * predicate
@@ -125,11 +125,11 @@ and
  and
 
 (* \blastsec{Operations}\label{sec:GA-Oper} \MRB{5} *)
-   operation = id * ids * ids * substitution
+   operation = id * id list * id list * substitution
  and
 
 (*MG  \blastsec{Events}\label{sec:GA-event}  
-   event = id * ids * substitution
+   event = id * id list * substitution
  and
   
  event_body = 
@@ -156,11 +156,11 @@ and
    | RelSeqComp of expr * expr
    | ExprNumber of number 
    | ExprString of string 
-   | ExprRecords of exprRecords 
+(*Mg   | ExprRecords of exprRecords  *)
    | ExprNuplet of expr list 
-   | ExprSIGMA of ids * predicate * expr
-   | ExprPI of ids * predicate * expr
-   | ExprLambda of ids * predicate * expr
+   | ExprSIGMA of id list * predicate * expr
+   | ExprPI of id list * predicate * expr
+   | ExprLambda of id list * predicate * expr
    | ExprBool of predicate (* bool() *) 
    | ExprBoolConstant of boolConstant
 
@@ -174,7 +174,7 @@ and
 *)
 
 
-(* \blastsubsec{Records}\label{sec:GA-exprRecords} *)
+(*MG \blastsubsec{Records}\label{sec:GA-exprRecords} 
    exprRecords = 	
    | RecordsWithField of recordsItem list
    | Records of expr list 
@@ -183,7 +183,7 @@ and
    recordsItem = 
     id * expr 
  and
-
+*)
 (* \blastsubsec{Sequence expressions}\label{sec:GA-exprSeq} *)
     exprSeq = 
    | SeqEnum of expr list 
@@ -200,9 +200,9 @@ and
    | SetPredefined of setName
    | SetEnum of expr list 
    | SetCompr of expr list
-   | SetComprPred of ids * predicate 
-   | SetUnionQ of ids * predicate * expr 
-   | SetInterQ of ids * predicate * expr 
+   | SetComprPred of id list * predicate 
+   | SetUnionQ of id list * predicate * expr 
+   | SetInterQ of id list * predicate * expr 
  and
 
 (* \blastsubsec{Predefined Sets}\label{sec:GA-setName} *)
@@ -232,7 +232,7 @@ and
    substitution =
 
 (* \blastsubsec{OperationCall} *)
-   | SubstOperCall of ids * id * expr list
+   | SubstOperCall of id list * id * expr list
 	 
 (* \blastsubsec{Postcondition} *)
    | SubstPost of substitution * predicate
@@ -259,13 +259,13 @@ and
    | SubstCase of expr * (expr list * substitution) list * substitution option
 
 (* \blastsubsec{Any}\label{sec:GA-SubstAny} *)
-   | SubstAny of ids * predicate * substitution 
+   | SubstAny of id list * predicate * substitution 
 
 (* \blastsubsec{Let}\label{sec:GA-SubstLet} *)
-   | SubstLet of ids * predicate * substitution 
+   | SubstLet of id list * predicate * substitution 
 
 (* \blastsubsec{Var}\label{sec:GA-SubstVar} *)
-   | SubstVar of ids * substitution 
+   | SubstVar of id list * substitution 
 
 (* \blastsubsec{While}\label{sec:GA-SubstWhile} *)
    | SubstWhile of predicate * substitution * expr * predicate
@@ -280,16 +280,16 @@ and
    | SubstParallel of substitution * substitution 
 
 (* \blastsubsec{BecomeSuch}\label{sec:GA-SubstBecomSuch} *)
-   | SubstBecomeSuch of ids * predicate
+   | SubstBecomeSuch of id list * predicate
 
 (* \blastsubsec{Others ;-)} *)
-   | SubstSetEqualIds of ids * expr list 
+   | SubstSetEqualIds of id list * expr list 
    | SubstSetEqualFun of expr * expr list * expr
-   | SubstSetEqualRecords of exprRecords * expr
+(*   | SubstSetEqualRecords of exprRecords * expr *)
 
-   | SubstSetIn of ids * expr 
+   | SubstSetIn of id list * expr 
    
-   | SubstInstanciation of ids * expr list * substitution
+   | SubstInstanciation of id list * expr list * substitution
 
  and
    ids = id list
