@@ -56,7 +56,7 @@ let add_tyvar (Id(o,n,_,k) as id,loc) ty org =
 	    then raise (Except.InvalidRedefinition id)
       with _ -> Hashtbl.add env (p,n) (org,loc,ty,k)
 	
-let set_org org = function
+let set_origin org = function
     Id(_,n,ty,k) -> Id(org,n,ty,k)
       
 let define_id s ty k = 
@@ -153,7 +153,7 @@ let typeof_id (Id(o,n,_,_) as id) =
   with Not_found -> 
     raise (Except.Undeclared("identificateur non déclaré", id))
 
-let orgof_id (Id(o,n,_,_) as id) = 
+let origin_of_id (Id(o,n,_,_) as id) = 
   try 
     begin
       match (Hashtbl.find env (org2prefix o,n)) with

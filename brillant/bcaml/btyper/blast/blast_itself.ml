@@ -26,7 +26,7 @@ module type BlastSig = sig
   type number_ty
   type substitution_ty
   type ids_ty
-  type origine_ty
+  type origin_ty
   type id_ty
   val mk_Machine: Blast.amn -> head_ty ->  clause_ty list -> amn_ty
   val mk_Refinement: Blast.amn -> head_ty ->  clause_ty list -> amn_ty
@@ -130,11 +130,11 @@ module type BlastSig = sig
   val mk_SubstBecomeSuch: Blast.substitution -> ids_ty ->  predicate_ty -> substitution_ty
   val mk_SubstSetIn: Blast.substitution -> ids_ty ->  expr_ty -> substitution_ty
   val mk_ids: Blast.ids -> id_ty list -> ids_ty
-  val mk_Local: Blast.origine -> origine_ty
-  val mk_Remote: Blast.origine -> (string * string) list -> origine_ty
-  val mk_OrgRefine: Blast.origine -> string ->  (string * string) list -> origine_ty
-  val mk_Prefix: Blast.origine -> string list -> origine_ty
-  val mk_Id: Blast.id -> origine_ty ->  string ->  type_B_ty option ->  Bbop.kind -> id_ty
+  val mk_Local: Blast.origin -> origin_ty
+  val mk_Remote: Blast.origin -> (string * string) list -> origin_ty
+  val mk_OrgRefine: Blast.origin -> string ->  (string * string) list -> origin_ty
+  val mk_Prefix: Blast.origin -> string list -> origin_ty
+  val mk_Id: Blast.id -> origin_ty ->  string ->  type_B_ty option ->  Bbop.kind -> id_ty
 end
 
 open Blast
@@ -527,7 +527,7 @@ module Blast_it =
         MS_.mk_SubstSetIn self _y1 _y2
     and it_ids ((_x1) as self) = let _y1 = ((List.map it_id) _x1) in
         MS_.mk_ids self _y1
-    and it_origine self = match self with
+    and it_origin self = match self with
         Local ->
         
         MS_.mk_Local self
@@ -547,7 +547,7 @@ module Blast_it =
         MS_.mk_Prefix self _y1
     and it_id self = match self with
         Id(_x1, _x2, _x3, _x4) ->
-        let _y1 = (it_origine _x1) in
+        let _y1 = (it_origin _x1) in
         let _y2 = _x2 in
         let _y3 = ((it_option it_type_B) _x3) in
         let _y4 = _x4 in

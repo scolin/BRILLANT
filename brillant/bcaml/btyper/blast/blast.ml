@@ -122,10 +122,10 @@ and substitution =
   | SubstSetIn of id list * expr
 and ids =
     id list
-and origine =
+and origin =
     Local
   | Remote of (string * string) list
   | OrgRefine of string * (string * string) list
   | Prefix of string list
 and id =
-    Id of origine * string * type_B option * Bbop.kind
+    Id of origin * string * type_B option * Bbop.kind

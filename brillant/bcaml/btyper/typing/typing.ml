@@ -52,7 +52,7 @@ let rec in_env ()=
       type exprSet_ty = env_ty -> (exprSet * type_B)
       type number_ty = number
       type substitution_ty = env_ty -> substitution
-      type origine_ty = origine
+      type origin_ty = origin
       type ids_ty = ids
       type id_ty = id
 
@@ -191,7 +191,7 @@ let rec in_env ()=
 	  
       let extract_id_type (Id(o,n,ty,k) as id) = 
 	let p = org2prefix o in
-	let t = typeof_id id and org = orgof_id id in
+	let t = typeof_id id and org = origin_of_id id in
 	let _ = Hashtbl.remove env (p,n) in
 	  if is_typed (super t) then
 	    match ty with
@@ -208,8 +208,8 @@ let rec in_env ()=
 	let t = typeof_id id in
 	if is_typed (super t) then
 	  match ty with
-	  | Some tt -> check_type t tt; Id(orgof_id id,n,ty,k)
-	  | None -> Id(orgof_id id,n,Some t,k)
+	  | Some tt -> check_type t tt; Id(origin_of_id id,n,ty,k)
+	  | None -> Id(origin_of_id id,n,Some t,k)
 	else raise (UntypedId id)
 	 
 	  
@@ -596,7 +596,7 @@ let rec in_env ()=
       let mk_instance self id_ty exprList_ty =
 	let exps = mk_exprList exprList_ty mk_empty in
 	let org = remote_amn_org id_ty in
-	(set_org org (as_MachineName id_ty), List.map valueof exps)
+	(set_origin org (as_MachineName id_ty), List.map valueof exps)
 	
       (*YP MRB 3.4 p 17 (?)*)
       let mk_TypeNatSetRange self e1 e2 =
