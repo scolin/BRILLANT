@@ -138,7 +138,10 @@ val create_refid_sequence : Project.project -> Blast.id -> Blast.id list
 
 (** From an operation, this function create a triplet with his name, his precondition and the operation itself
 @author Samuel Colin
-@param (opname, parout, parin, subst) the operation. Parin and parout are not used in this function*)
+@param opname the operation name
+@param parout Parin is not used in this function, it is here only to match the return format of some functions.
+@param parin Parin is not used in this function, it is here only to match the return format of some functions.
+@param subst the operation's subtitution*)
 val decompose_operation :
   'a * 'b * 'c * Blast.substitution ->
   'a * Blast.predicate option * Blast.substitution
@@ -159,7 +162,9 @@ val add_to_po_preds :
 Ajoute les préconditions d'une opération aux hypotheses d'une PO
 @author Samuel Colin
 @param po the PO to be completed
-@param (n,q,v) the operation*)
+@param n
+@param q
+@param v the operation*)
 val complete_po_with_operation :
   Po_adt.t ->
   Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t

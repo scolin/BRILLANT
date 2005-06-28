@@ -1,5 +1,7 @@
 (* $Id$ *)
 
+(*Regroupe les accesseurs necessaires au gop pour démonter les projets
+@author Samuel Colin*)
 
 open Blast_mk
 open Po_adt
@@ -13,21 +15,25 @@ let mk_PowOne_predtyping paramid=
     (mk_ExprId paramid)
     (mk_ExprUn Bbop.PowOne (mk_ExprSet (mk_SetPredefined mk_INT)))
 
-
+(*Donne le typage des paramétres de la machine
+@param mchhead la machine dont on veut typer les paramétres*)
 let typings_of_mchparams mchhead=
   let paramids=Blast_acc.instance_params_of mchhead in
   let setparamids=List.find_all Expr_acc.is_set paramids in
   List.map mk_PowOne_predtyping setparamids
 
 
-
+(*Cree le prédicat qui dit que l'expression de l'id du set placé en premier argument est égal a l'expression du set des id placé en second argument 
+@param id l'ID qui doit être distinct de la liste
+@param idlist la liste d'ID de reference*)
 let setEnumDec_to_pred id idlist=
   let set_id=mk_ExprId id in
   let expridlist=List.map mk_ExprId idlist in
   let set_enum=mk_ExprSet (mk_SetEnum expridlist) in
   mk_PredAtom Bbop.Equal set_id set_enum
     
-
+(*Return predicates that ID are distinct
+@param idlist liste of IDs to be check*)
 let mkDistinctsIdsPred idlist=
   
   let diff_from_all oneid otherids=
@@ -46,7 +52,8 @@ let mkDistinctsIdsPred idlist=
   in
     mk_Conjunction (List.flatten (alldifferents idlist))
 
-
+(*Sert à typer les sets de clause
+*)
 let typings_of_setclause mchclauses=
   let allsets=Clause_acc.get_Sets mchclauses in
     
@@ -66,32 +73,21 @@ let typings_of_setclause mchclauses=
  *)
 (* SC: C'est très mal... *)
 	    Blast_mk.mk_PredBin Bbop.And settyping setequality
-	      
-      | Blast.SetRecordsDec(setid,recitemlist) ->
-	  
-	  (* SC:
-	     Ce qu'il faut faire ici n'est pas indique dans le BBook,
-	     alors on type au moins l'ensemble pour qu'il apparaisse 
-	     dans l'OP, mais ce n'est pas forcement bon 
-	  *)
-	  
-	  let settyping=mk_PowOne_predtyping setid in
-	    settyping
-  in
+	        in
     
     List.map typing_of_set allsets
 
-
+(*Dit si il y a correspondance machine/composante*)
 let correct_machine comp ast=
   match comp with
     | Parameters(id) | Sets(id) | Constraints(id) | Properties(id) | Invariant(id) | Assertions(id) -> id=(Blast_acc.get_name ast)
 
-
+(*Donne l'ID de la requête*)
 let get_id_from_request req=
   match req with
     | Parameters(id) | Sets(id) | Constraints(id) | Properties(id) | Invariant(id) | Assertions(id) -> id
 	
- 
+ (*Donne le nom de la clause*)
 let name_of clause=
   match clause with
     | Parameters(id) -> "Parameters " ^ (Id_acc.debug_id id)
@@ -101,7 +97,7 @@ let name_of clause=
     | Invariant(id) -> "Invariant " ^ (Id_acc.debug_id id)
     | Assertions(id) -> "Assertions " ^ (Id_acc.debug_id id)
 
-
+ (*Donne le nom du composant*)
 let get_component comp ast=
   if not(correct_machine comp ast) then invalid_arg ("get_component:" ^ (name_of comp));
   let mchhead = 
@@ -140,6 +136,7 @@ let get_component comp ast=
 (* Hypothesis : the root machine of the project is the machine for the PO of
    which the component is requested *)
 
+ (*Donne le composant correspondantdu projet*)
 let get_component_from_graph comp project mchid=
   let compid=get_id_from_request comp in
   let machine=(snd (Project.find project mchid)).machine in
@@ -198,7 +195,7 @@ let get_component_from_graph comp project mchid=
 	      
 
 
-
+ (*fait la liste des composants des hypotheses*)
 let mkPoPredicate hypos project mchid=
   let rec mkpopred hypreqs proj id=
     match hypreqs with
@@ -219,11 +216,11 @@ let mkPoPredicate hypos project mchid=
       | [] -> None
       | predlist -> Some(mk_Conjunction predlist)
     
-
+(* Alias de la fonction précédente, crée pour clarifier les fonctions*)
 let mkHypothesis hypos project mchid=
   mkPoPredicate hypos project mchid
 
-
+(* Concaténe les hypothéses en argument.*)
 let concat_po_hypos comp1 comp2=
   match (comp1,comp2) with
     | (None, None) 

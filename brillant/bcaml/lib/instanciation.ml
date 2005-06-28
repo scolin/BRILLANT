@@ -60,8 +60,6 @@ let rec replace_expr x e expression=
       RelSet( replace_expr x e e1, replace_expr x e e2 )
   | RelSeqComp(e1,e2) -> 
       RelSeqComp( replace_expr x e e1, replace_expr x e e2 )
-  | ExprRecords(exprec) ->
-      ExprRecords( replace_exprRecords x e exprec )
   | ExprNuplet(exprs) ->
       ExprNuplet( List.map (replace_expr x e) exprs )	
 
@@ -111,17 +109,6 @@ and
       let e = replace_expr x e e2 in
       SetInterQ(idents, p ,e)
         
-and replace_exprRecords x e exprec=
-  match exprec with
-  | RecordsWithField( recitemlist ) ->
-      let (idents, exps)=List.split recitemlist in
-      let expsdone=List.map (replace_expr x e) exps in
-      RecordsWithField( List.combine idents  expsdone )
-  | Records(exps) ->
-      Records( List.map (replace_expr x e) exps )
-  | RecordsAccess(expr, ident) ->      
-      RecordsAccess( replace_expr x e expr, ident)
-        
 and
 
     (*
@@ -169,12 +156,6 @@ and
         (replace_expr x e expr1)
 	(List.map (replace_expr x e) exprlist)
 	(replace_expr x e expr2)
-  | SubstSetEqualRecords(_) ->
-      let exprec=exprRecords_from subst in
-      let exp=expr_from subst in
-      mk_SubstSetEqualRecords
-	(replace_exprRecords x e exprec)
-	(replace_expr x e exp)
   | SubstBecomeSuch(ids,p) ->
       let vars=allids_from subst in
       let p=cond_from subst in
@@ -335,8 +316,6 @@ let rec id_subst_expr x y expression=
 	RelSet( id_subst_expr x y e1, id_subst_expr x y e2 )
     | RelSeqComp(e1,e2) -> 
 	RelSeqComp( id_subst_expr x y e1, id_subst_expr x y e2 )
-    | ExprRecords(exprec) ->
-	ExprRecords( id_subst_exprRecords x y exprec )
     | ExprNuplet(exprs) ->
 	ExprNuplet( List.map (id_subst_expr x y) exprs )	
     | ExprSIGMA(idents, e1, e2) ->
@@ -384,18 +363,6 @@ and
 	SetInterQ(id_subst_ids x y idents, 
 		  id_subst_pred x y e1, 
 		  id_subst_expr x y e2)
-
-and id_subst_exprRecords x y exprec=
-  match exprec with
-    | RecordsWithField( recitemlist ) ->
-	let (idents, exps)=List.split recitemlist in
-	let identsdone=id_subst_ids x y idents in 
-	let expsdone=List.map (id_subst_expr x y) exps in
-	  RecordsWithField( List.combine identsdone  expsdone )
-    | Records(exps) ->
-	Records( List.map (id_subst_expr x y) exps )
-    | RecordsAccess(expr, ident) ->      
-	RecordsAccess( id_subst_expr x y expr, id_subst_id x y ident)
         
 and id_subst_pred x y pred=
   match pred with
@@ -446,12 +413,6 @@ and
         (id_subst_expr x y expr1)
 	(List.map (id_subst_expr x y) exprlist)
 	(id_subst_expr x y expr2)
-    | SubstSetEqualRecords(_) ->
-	let exprec=exprRecords_from subst in
-	let exp=expr_from subst in
-	  mk_SubstSetEqualRecords
-	    (id_subst_exprRecords x y exprec)
-	    (id_subst_expr x y exp)
     | SubstBecomeSuch(_) ->
 	let vars=allids_from subst in
 	let p=cond_from subst in
@@ -615,10 +576,6 @@ let id_subst_def x y defin=
 	(id_subst_defBody x y body)
     | FileDef(_) -> defin
 
-let id_subst_recordsItem x y (rid,rexpr)=
-  Blast_mk.mk_recordsItem 
-    (id_subst_id x y rid)
-    (id_subst_expr x y rexpr)
 
 let id_subst_set x y set=
   match set with
@@ -627,10 +584,6 @@ let id_subst_set x y set=
       Blast_mk.mk_SetEnumDec
       (id_subst_id x y id)
       (id_subst_ids x y idlist)
-  | SetRecordsDec(id, records) ->
-      Blast_mk.mk_SetRecordsDec
-      (id_subst_id x y id)
-      (List.map (id_subst_recordsItem x y) records)
 
 let id_subst_clause x y clause=
   match clause with
@@ -780,7 +733,6 @@ let rec apply_inner_instanciations subst=
     | SubstOperCall(_)
     | SubstSetEqualIds(_)
     | SubstSetEqualFun(_)
-    | SubstSetEqualRecords(_)
     | SubstBecomeSuch(_)
     | SubstSetIn(_) 
     | SubstSkip -> subst
@@ -1022,7 +974,7 @@ and
   match s with
   | SetAbstDec(id) -> SetAbstDec(id)
   | SetEnumDec(id,ids) -> SetEnumDec(id,ids)
-  | SetRecordsDec(id,recordsItemlist) -> SetRecordsDec(id,recordsItemlist)
+
 and
     map_instancelist map_id st_table rename_list inslist = 
   match inslist with
@@ -1035,7 +987,6 @@ and
   match type_B with
   | TypeNatSetRange(_,_) as t -> t
   | PredType(expr) ->  PredType(map_expr map_id st_table rename_list expr)
-  | RecordsType(fieldlist) as t -> t
   | TypeIdentifier(id) as t -> t
   | _ -> raise (Invalid_argument "(MG) map_type_B  " )
 and
@@ -1098,8 +1049,6 @@ and
   | ExprBoolConstant(boolcst) as e -> e
   | ExprBool(boolConstant) as e -> e (* SC: Warning : should be corrected *)
   | ExprString(string) as e -> e
-  | ExprRecords(exprRecords) -> 
-      ExprRecords(map_exprRecords map_id st_table rename_list exprRecords)
   | ExprNuplet(exprList) -> 
       ExprNuplet(map_exprlist map_id st_table rename_list exprList)
   | ExprSIGMA(ids,pred1,expr2) -> 
@@ -1121,23 +1070,6 @@ and
 	     map_predicate map_id new_st rename_list pred1,
 	     map_expr map_id new_st rename_list expr2)
 and
-    map_exprRecords map_id st_table rename_list exprrec =
-  match exprrec with
-  | RecordsWithField(recordsItemlist) -> 
-      RecordsWithField(map_recordsItemlist map_id st_table rename_list recordsItemlist)
-  | Records(exprList) -> 
-      Records(map_exprlist map_id st_table rename_list exprList)
-  | RecordsAccess(expr,id) -> 
-      RecordsAccess(map_expr map_id st_table rename_list expr,
-		    id)
-and 
-    map_recordsItemlist map_id st_table rename_list rlist = 
-  match rlist with
-    [] -> []
-  | (id,expr)::t -> 
-      (id,map_expr map_id st_table rename_list expr)
-      ::map_recordsItemlist map_id st_table rename_list t
-and 
     map_exprSeq map_id st_table rename_list exprseq = 
   match exprseq with 
   | SeqEnum(exprList) -> 
@@ -1200,9 +1132,6 @@ and
       List.map (map_expr map_id st_table rename_list) exprlist,
       map_expr map_id st_table rename_list expr2
      )
-  | SubstSetEqualRecords(exprRecords,expr) -> 
-      SubstSetEqualRecords(map_exprRecords map_id st_table rename_list exprRecords,
-			   map_expr map_id st_table rename_list expr)
   | SubstBecomeSuch(ids,pred) -> 
       SubstBecomeSuch(ids,
 		      map_predicate map_id st_table rename_list pred)
@@ -1373,9 +1302,6 @@ and
       SubstSetEqualFun(replace_operCall_expr opl expr1,
                        exprList,
                        replace_operCall_expr opl expr2)
-  | SubstSetEqualRecords(exprRecords,expr) -> 
-      SubstSetEqualRecords(replace_operCall_exprRecords opl exprRecords,
-                           replace_operCall_expr opl expr)
   | SubstBecomeSuch(ids,pred) -> 
       SubstBecomeSuch(ids,replace_operCall_predicate opl pred)
   | SubstSetIn(ids,expr) -> 
@@ -1492,8 +1418,6 @@ and
       ExprBool(predValue)
   | ExprString(string) -> 
       ExprString(string)
-  | ExprRecords(exprRecords) -> 
-      ExprRecords(replace_operCall_exprRecords opl exprRecords)
   | ExprNuplet(exprList) -> 
       ExprNuplet(replace_operCall_exprList opl exprList)
   | ExprSIGMA(ids,pred1,expr2) -> 
@@ -1530,21 +1454,6 @@ and
   | PredCall(_) -> raise (Error.Not_implemented("instanciation:replace_operCall_predicate:PredCall"))
   | SubstApply(_) -> invalid_arg "instanciation:replace_operCall_predicate:SubstApply"
 and
-    replace_operCall_exprRecords opl er =
-  match er with
-    RecordsWithField(recordsItemlist) -> 
-      RecordsWithField(List.map 
-                         (replace_operCall_recordsItem opl) 
-                         recordsItemlist
-                      )
-  | Records(exprList) -> 
-      Records(replace_operCall_exprList opl exprList)
-  | RecordsAccess(var,id) -> 
-      RecordsAccess(var,id)
-and 
-    replace_operCall_recordsItem opl (id,expr) =
-  (id,replace_operCall_expr opl expr)
-and 
     replace_operCall_exprSeq opl exprSeq = 
   match exprSeq with
     SeqEnum(exprList) ->

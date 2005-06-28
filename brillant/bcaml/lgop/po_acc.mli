@@ -3,9 +3,9 @@
 
 val mk_PowOne_predtyping : Blast.id -> Blast.predicate
 
-(**Give typing of machine parameter
+(**Give type of machine parameter
 @author Samuel Colin
-@param mchhead the target machine*)
+@param mchhead the target machine, as returned by  amn_params_ids*)
 val typings_of_mchparams : 'a * Blast.id list -> Blast.predicate list
 
 (** Create the predicat that express the fact that the first ID is different from evry ID in the idlist

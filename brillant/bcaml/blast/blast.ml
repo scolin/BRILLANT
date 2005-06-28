@@ -1,37 +1,23 @@
 (* $Id$ *)
 
-(*
-  Abstract Syntax Tree for the B Language (BLAST)
-  
-  Georges Mariano <georges.mariano@inrets.fr>
-  Dorian Petit <dorian.petit@inrets.fr>
-  Copyright 2000,2001,2002,2003 -- INRETS-ESTAS
+(**  Abstract Syntax Tree for the B Language (BLAST) *)
 
-  Mamoun Filali <mamoun.filali@irit.fr>
-  Copyright 2000,2001 -- IRIT
-*)
+(* ************************************************** *)
+(* NE PAS DOCUMENTER CE FICHIER MAIS PLUTOT blast.mli *)
+(* ************************************************** *)
 
 exception Parse_error of int * string
 
     
-(* \blastsec{Abstract Machine Components}  *)
-(* \MRB{7.1} *)
 type amn = 			
   | Machine of head * clause list
   | Refinement of head * id * clause list  
   | Implementation of head * id * clause list 
   | EmptyTree
 and 
-      head = id * ids
+      head = id * id list
 and
       
-(* 
-\blastsec{Clauses}  
-   
-   \MRB{7.1} 
-   \MRB{7.3} 
-   \MRB{7.4} 
-*)
       clause = 
   | Definitions of def list
   | Constraints of predicate
@@ -50,7 +36,6 @@ and
   | Promotes of id list 
   | Assertions of predicate list
   | Operations of operation list 
-(*MG  | Events of event list  *)
   | Sees of id list 
   | Uses of id list 
   | Extends of instance list
@@ -59,39 +44,25 @@ and
         
 and 
 
-(* \blastsec{Definitions} *)
       def = 
   | Def of id * id list * defBody 
   | FileDef of string
 and 
-      
-(* 
-   \textbf{In the current grammar, definitions bodies are restricted to
-   well defined syntactic entities.}
-*)
-      defBody = 
+            defBody = 
   | PredDefBody of predicate
   | ExprDefBody of expr
   | SubstDefBody of substitution
 and
-
-(* \blastsubsec{Sets} *)
       set = 
   | SetAbstDec of id
   | SetEnumDec of id * id list  
-(*MG  | SetRecordsDec of id * recordsItem list *)
-and
-      instance = id * expr list 
-and 
-      
-      
-(*\blastsubsec{B Types}\label{GA-type_B}
-   \MRB{3.2} 
-*)
-      type_B =  
+
+and    
+  instance = id * expr list 
+and           
+  type_B =  
   | TypeNatSetRange of expr * expr
   | PredType of expr
-(*MG  | RecordsType of field list *)
   | TypeIdentifier of id
   | PFunType of type_B * type_B 
   | FunType of type_B * type_B 
@@ -104,7 +75,7 @@ and
       field = id * type_B  
 and
 
-(* \blastsec{Predicates}\label{sec:GA-predicate} \MRB{4} *)
+
    predicate =
      PredParen of predicate
    | PredNegation of predicate
@@ -301,9 +272,7 @@ and
    | Id of string
    | Idrename of string * string
 *)
-(* VS:Cduce-integration
+
    | Id of Modules.path
-   | IdTy of id * type_B*)
-   | Id of string
    | IdTy of id * type_B
 

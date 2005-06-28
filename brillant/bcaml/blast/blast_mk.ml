@@ -182,10 +182,11 @@ let mk_path _x1 =
   list_to_path strlist
 
 (* SC: Ca jure un peu, quand même... *)
-(* VS: CDuce integration
-let mk_Id _x1 = Id(mk_path _x1)*)
+(* VS: CDuce integration *)
+let mk_Id _x1 = Id(mk_path _x1)
+(* *)
 
-let mk_Id _x1 = Id(_x1)
+(* let mk_Id _x1 = Id(_x1) *)
 
 (* Now some more complex constructors *)
 

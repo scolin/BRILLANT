@@ -438,19 +438,6 @@ and
 	  (
 	    SetEnumDec(id,ids),snd(scope_dec_id_value scope_env_new id)
 	  )
-    | SetRecordsDec(id,recordsItemlist) -> 
-        let scope_env_new = 
-	  snd(scope_dec_id_value scope_env id)
-        in 
-	  (
-	    SetRecordsDec(id,
-			  fst(scope_alpha_list 
-				scope_recordsItem
-				scope_env_new
-				recordsItemlist)
-			 ),
-	    scope_env_new
-	  )
 and
   scope_instance scope_env = 
   function
@@ -468,9 +455,6 @@ and
 	 scope_env)
     | PredType(expr) ->  
         (PredType(fst(scope_expr scope_env expr)),
-	 scope_env)
-    | RecordsType(fieldlist) ->  
-        (RecordsType(fst(scope_alpha_list scope_field scope_env fieldlist)),
 	 scope_env)
     | TypeIdentifier(id) ->  
         (TypeIdentifier(fst(scope_id_value scope_env id)),
@@ -494,8 +478,8 @@ and
 	(SubType(fst(scope_type_B scope_env type_B),
 		 fst(scope_expr scope_env expr)),
 	 scope_env)
-    | Fin(type_B) -> 
-        (Fin(fst(scope_type_B scope_env type_B)),
+    | Fin_B(type_B) -> 
+        (Fin_B(fst(scope_type_B scope_env type_B)),
 	 scope_env)
     | Untyped -> 
 	(Untyped,
@@ -626,9 +610,6 @@ and
     | ExprString(string) as e  ->   
 	(e,
 	 scope_env)
-    | ExprRecords(exprRecords) ->   
-        (ExprRecords(fst(scope_exprRecords scope_env exprRecords)),
-	 scope_env)
     | ExprNuplet(exprlist) ->       
         (ExprNuplet(fst(scope_alpha_list scope_expr scope_env exprlist)),
 	 scope_env)	  
@@ -656,28 +637,6 @@ and
 		      fst(scope_predicate scope_env_pi pred1),
 		      fst(scope_expr scope_env_pi expr2)),
 	   scope_env)
-and
-  scope_exprRecords scope_env = 
-  function
-    | RecordsWithField(recordsItemlist) -> 
-        (RecordsWithField(fst(scope_alpha_list
-				scope_recordsItem
-				scope_env
-				recordsItemlist)),
-	 scope_env)
-    | Records(exprlist) -> 
-        (Records(fst(scope_alpha_list scope_expr scope_env exprlist)),
-	 scope_env)
-    | RecordsAccess(expr,id) -> 
-        (RecordsAccess(fst(scope_expr scope_env expr),
-		       fst(scope_id_value scope_env id)),
-	 scope_env)
-and 
-  scope_recordsItem scope_env = 
-  function
-      (id,expr) -> 
-	((fst(scope_id_value scope_env id),fst(scope_expr scope_env expr)),
-	 scope_env)
 and
   scope_exprSeq scope_env = 
   function
@@ -834,10 +793,6 @@ and
         (SubstSetEqualFun(fst(scope_expr scope_env expr1),
 			  funmap scope_expr scope_env exprlist,
 			  fst(scope_expr scope_env expr2)),
-	 scope_env)
-    | SubstSetEqualRecords(exprRecords,expr) -> 
-        (SubstSetEqualRecords(fst(scope_exprRecords scope_env exprRecords),
-			      fst(scope_expr scope_env expr)),
 	 scope_env)
     | SubstBecomeSuch(ids,pred) -> 
         (SubstBecomeSuch(fst(scope_ids_value scope_env ids),

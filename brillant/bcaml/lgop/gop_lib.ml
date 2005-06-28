@@ -1,5 +1,6 @@
 (* $Id$ *)
   
+(*Librairie des fonctions utilitaires utilisé par le gop*)
   
 open Po_adt
 open Expr_acc
@@ -7,7 +8,7 @@ open Pred_acc
 open Bbop 
 open Project
 
-
+(*Fonctions de débuggage qui n'ont pas grand chose à faire là*)
 let debug_po po=
   let xmled_po=Gop_dc.xml false po in
   let full_podoc=Ppxml.ppDoc (Gop_dc.po_doc xmled_po) in
@@ -27,7 +28,6 @@ let debug_pred pred=
 let no_po description =
   Error.debug ("No PO:" ^ description)
     
-    
 let po_cant_generate description =
   Error.debug ("Can't generate PO:" ^ description)
     
@@ -38,17 +38,15 @@ let not_implemented_yet description =
 let po_not_calculated description =
   Error.debug ("PO Not calculated" ^ description)
 
- 
 let mkassoc_id_mch ast=
   (Blast_acc.get_name ast, ast)
     
-
 let amn_params_ids ast=
   let mchid = Blast_acc.get_name ast in
   let mchhead = Blast_acc.get_head ast in
   (mchid,Blast_acc.instance_params_of mchhead)
 
-      
+(*Renvoie le prédicat disant l'égalité des deux arguments*)
 let mkequalids id1 id2=
   Blast_mk.mk_PredAtom Equal
     (Blast_mk.mk_ExprId id1)
@@ -57,6 +55,7 @@ let mkequalids id1 id2=
 
 
 (* SC: cette fonction aurait plutôt sa place dans project.ml... *)
+(*Recherche le projet où est mchid*)
 let find_called_operation_machine opid mchid project=
   let mchdeps=Bgraph.filter_source project.graph mchid in
   let incdeps=
@@ -90,7 +89,6 @@ let find_called_operation_machine opid mchid project=
    obligations can be calculated. Due to the recursive nature of
    dependencies between machines through operation calls, this function
    is here instead of the module Instanciation in the lib directory *)
-
 let rec expand_substitution project mchid subst=
   match subst with
     | Blast.SubstOperCall(_) ->	
@@ -134,7 +132,6 @@ let rec expand_substitution project mchid subst=
 	    
     | Blast.SubstSetEqualIds(_)
     | Blast.SubstSetEqualFun(_)
-    | Blast.SubstSetEqualRecords(_)
     | Blast.SubstBecomeSuch(_)
     | Blast.SubstSetIn(_)
     | Blast.SubstSkip -> subst
@@ -284,7 +281,11 @@ let rec expand_predicate project mchid pred=
     | Blast.PredCall(_) -> invalid_arg "expand_predicate: Don't expand predcall yet"	 
 
 
-
+(* This function looks for substitution applications in the predicate, and
+   expands operation calls in it. It is not mutually recursive with
+   expand_substitution, because we make the hypothesis that predicates inside
+   substitutions come from B machines, and thus don't contain substitution
+   applications *)
 let expand_po project mchid po =
   try
     let thepo =
@@ -315,6 +316,7 @@ Voir si il faut inclure mchstock pour éviter des parsings inutiles.
 Ou alors remplacer lors de la génération des ops d'opérations...
 (moins bien). 
  *)
+(* Fonction qui calcule les Gsl des hypothéses et but *)
 let calculate po =
   try
     let thepo =
@@ -346,13 +348,14 @@ let goal_in_hyp po =
 (* This function is intended to detect if a proof obligation is 'obvious' or
    not.  For example, a proof is sayed to be 'obvious' if the goal is in the
    hypothesis list.  For now, every proof obligation is not obvious...  *)
+(*Fonction destiné à permettre d'éliminer les PO évidentes ; cette fonction ne fait rien car la politique actuelle est de laisser cette tache au prouveur*)
 let is_obvious po =
   match po.hypos with
     None -> false
   | _ ->   goal_in_hyp po
 	
 
-
+(*S'occupe de gérer les messages lié à l'utilisation de la fonction d'enregistrement a_po*)
 let display_or_save outdir isProofTarget po =
   Error.debug ("PO calculated : " ^ po.trace);
   Error.debug ("Saving in : " ^ outdir);
@@ -362,7 +365,7 @@ let display_or_save outdir isProofTarget po =
   with
       err -> (Error.warning "display_or_save:couldn't save PO"; raise err)
 
-
+(*Explose les prédicats, c'est à dire les décomposent pour qu'elles aient desen predicats simples*)
 let explode po=  
   let rec explode_pred blast_pred=
     match blast_pred with
@@ -393,19 +396,19 @@ let explode po=
     Error.debug ("Exploding PO : " ^ po.trace);
     List.map (replace_goal po) (explode_pred po.goal)
 
-
+(*Donne les hypothéses vu par la machine selon les régles de visibilitées du BBook*)
 let seen_hypos project mchid=
   let (_, machcont)=Project.find project mchid in
   let seen_ids=Blast_acc.get_seen_mchids machcont.machine in
   let seenreq=fun id -> [Sets(id); Properties(id); Invariant(id)] in
     List.flatten (List.map seenreq seen_ids)
    
-
+(*Donne les paramétres de la machine en entrée*)
 let get_id_params project mchid=
   let (_, machcont)=Project.find project mchid in
     Blast_acc.get_head machcont.machine
 
-
+(*obtient l'initialisation de mchid à partir de la liste des clauses de cette même machine*)
 let get_initialization project mchid=
   let (_, machcont)=Project.find project mchid in
     try
@@ -413,7 +416,7 @@ let get_initialization project mchid=
     with Invalid_argument "get_Initialisation" -> 
       invalid_arg "get_initialization"
  
-
+(*Cette fonction renvoie l'initialisation dù aux importations et aux inclusions *)
 let initializations_instanciations project modclause mchid=
   let getmodclause=
     match modclause with
@@ -454,7 +457,7 @@ let initializations_instanciations project modclause mchid=
     with Not_found -> invalid_arg "initialisations_instanciations"
 
 		
-
+(*Recupére toute les variables de la machine*)
 let get_Variables mch=
   List.append 
     (Clause_acc.get_VariablesConcrete (Blast_acc.get_clause_list mch))
@@ -462,7 +465,7 @@ let get_Variables mch=
 	(Clause_acc.get_VariablesAbstract (Blast_acc.get_clause_list mch))
 	(Clause_acc.get_VariablesHidden (Blast_acc.get_clause_list mch)))
     
-
+(*Recupére toute les variables de la machine*)
 let retrieve_used_variables project mchid=
   let (_,machcont)=Project.get_root_machine project in
 
@@ -513,7 +516,7 @@ let remove_variable_dependent_predicates idlist predic=
 
 
 (* The created list is a refinements list starting from the given
-   \emph{mchid} to the more abstract machine *)
+   mchid to the more abstract machine *)
 let create_refid_sequence project mchid=
 
   let rec aux_create_refidseq graph id=
@@ -528,8 +531,7 @@ let create_refid_sequence project mchid=
   let result=aux_create_refidseq project.graph mchid in
     result
 
-
-
+(*Prend l'opération et en fait un triplet fait de son nom, ses préconditions, et de la substitution en elle même*)
 let decompose_operation (opname, parout, parin, subst)=
   match subst with
     | Blast.SubstPrecondition(_)
@@ -545,20 +547,20 @@ let decompose_operation (opname, parout, parin, subst)=
 	subst
       )
 
-
+(*Complete la trace d'une PO.*)
 let complete_po_with_trace op_id=
   match op_id with 
       Blast.Id(_) -> ("Op-"^(Id_acc.name_of op_id)) 
     | _ -> "Operations"
 
-	
+(*Ajoute un prédicat aux hypotheses d'une PO*)	
 let add_to_po_preds comp hypos=
   match hypos with
     | None -> Some(comp)
     | Some(oldhypos) ->
 	Some((Blast_mk.mk_PredBin And oldhypos comp))
 
-
+(*Ajoute les préconditions d'une opération aux hypotheses d'une PO*)	
 let complete_po_with_operation po (n,q,v)=
   let newhypos=
     match q with
@@ -587,13 +589,7 @@ let retrieve_all_refined_machines project mchid=
 
 
 
-(* Given a sequence of machines and an operation id, operations_list traverses *)
-(* the sequence and takes in each machine the first occurrence of the *)
-(* operation corresponding to the specified opid. This allows to transparently *)
-(* handle implicit inheritance. the returned operations list starts by the *)
-(* most refined operation, and ends by the abstract form of the operation, *)
-(* provided the machines are in that order. *)
-
+(* Given a sequence of machines and an operation id, operations_list traverses the sequence and takes in each machine the first occurrence of the operation corresponding to the specified opid. This allows to transparently handle implicit inheritance. the returned operations list starts by the most refined operation, and ends by the abstract form of the operation, provided the machines are in that order. *)
 let rec operations_sequence opid machines=
   match machines with
     | [] -> []
@@ -666,7 +662,7 @@ let complete_po_with_refined_operation basepo opid project mchid=
       filename=basepo.filename;
     } 
     
-
+(*On complete la PO en entrée avec les opérations implémentée, selon les régles du BBook et de l'atelier B*)
 let complete_po_with_implemented_operation basepo opid project mchid=
   Error.debug ("complete_po_with_implemented_operation : " ^ (Id_acc.debug_id opid));
   let mchsequence=retrieve_all_refined_machines project mchid in
@@ -728,7 +724,7 @@ operation at last position *)
       filename=basepo.filename;
     } 
     
-
+(*Donne les propriétés des machines raffiné*)
 let retrieve_refined_properties project mchid=
   let machines=retrieve_all_refined_machines project mchid in
   let rec rrp machines=

@@ -69,12 +69,6 @@ let rec vars_expr vartype expr=
 	| Free | Bound | All -> vars_exprSet vartype expset
 	| Modified -> Idset.empty
       end
-  | ExprRecords(exprec) ->
-      begin
-	match vartype with
-	| Free | Bound | All -> vars_exprRecords vartype exprec
-	| Modified -> Idset.empty
-      end
   | ExprNuplet(exprs) ->
       begin
 	match vartype with
@@ -171,27 +165,6 @@ and vars_exprSet vartype expset=
 	| Bound | All -> List.fold_right Idset.add idents auxset
 	| Modified -> auxset
       end
-and 
-    vars_exprRecords vartype exprec=
-  match exprec with
-    | RecordsWithField( recitemlist ) ->
-	let (idents, exps)=List.split recitemlist in
-	let auxset=List.fold_right Idset.union (List.map (vars_expr vartype) exps) Idset.empty in
-	begin
-  	  match vartype with
-	  | Free -> auxset
-	  | Bound | All -> List.fold_right Idset.add idents auxset
-	  | Modified -> auxset
-	end
-    | Records(exps) ->
-	List.fold_right Idset.union (List.map (vars_expr vartype) exps) Idset.empty
-    | RecordsAccess(var, ident) ->
-	begin
-	  match vartype with
-	  | Free | Modified | All -> Idset.singleton ident
-	  | Bound -> Idset.empty
-	end
-	  
 and vars_var vartype var=
   match var with
     _ -> invalid_arg "gsl_lib:vars_var"
@@ -320,9 +293,6 @@ and
   | SubstInstanciation (_) -> 
       Error.warning "Substitution instanciation detected";
       raise (Error.error "Variables extraction in substitutions")
-  | SubstSetEqualRecords (_) -> 
-      Error.debug "SetEqualRecords detected";
-      raise (Error.Not_implemented "Variables extraction in substitutions")
   | SubstPost (_) ->
       Error.debug "Post-condition detected";
       raise (Error.Not_implemented "Variables extraction in substitutions")
