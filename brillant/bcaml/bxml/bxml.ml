@@ -43,7 +43,7 @@ let flatten f l = flatten_list "\n" f l
 
 let rec id ident = 
   match ident with
-      Id(path) -> balise "id" [] [Xml.Echunk(Id_acc.name_of_path path)]
+      Id(path) -> balise "id" [] [Xml.Echunk(Id_acc.name_of ident)]
 (* SC : garder ces commentaires, ils servent au débuggage du scoping! *)
 (*      Id(path) -> balise "id" [] [Xml.Echunk(Id_acc.debug_id ident)] *)    
 (*      Id(path) -> balise "id" [] [Xml.Echunk(Id_acc.name_of_path path)] *)   
@@ -100,8 +100,10 @@ let rec expr expression =
       balise "BoolEvaluation" []  [pred_top pred1]
   | ExprString(str) ->
       string str
+(*MG
   | ExprRecords(record) ->
-      exprRecords record
+      exprRecords record 
+*)
   | ExprNuplet(exprlist) ->
       balise "Maplet" [] (List.map (expr_top) exprlist)
   | ExprSIGMA(ids1,pred,expr) ->
@@ -142,11 +144,11 @@ and
     | SubstSetEqualFun(expr1,exprlist,expr2) ->      
 	balise "SetEqualFun" [] 
         [(expr (ExprFunCall(expr1,exprlist)));(expr_top expr2)]
-
+(*MG
     | SubstSetEqualRecords(record,expr) ->      
 	balise "SetEqualRecord" [] 
 	([exprRecords record;(expr_top expr)])
-
+*)
     | SubstBecomeSuch(idlist,pred1) ->
 	balise "SubstBecome" [] [(ids idlist); pred_top pred1]
 
@@ -269,8 +271,10 @@ and
       balise "Range" [] [(expr e1);(expr e2)]
   | PredType(pred) ->
       balise "PredType" [] [expr pred]
+(*MG
   | RecordsType(fieldlist) ->
       balise  "RecordType" [] (List.map  field fieldlist)
+*)
   | TypeIdentifier(id1) ->
       id id1
   | _ -> raise (Error.Not_implemented "bxml:Btypes not implemented, sorry")
@@ -379,8 +383,10 @@ and
 	balise "SetAbstract" [] [(id ident)]
     | SetEnumDec(ident,idlist) ->
 	balise "SetEnumDec" [] ([id ident]@[ids idlist])
+	(*MG
     | SetRecordsDec(id,recordsItemlist) ->
 	balise "SetRecordDec" [] (List.map recordsItem recordsItemlist)
+	*)
 and 
     instance (ident,exprlist1) =
   balise "instance" []  ([id ident]@[exprlist exprlist1])
@@ -412,7 +418,7 @@ and
       )]
      @
        [(balise "OperBody" [] [(substitution body)])])
-   
+    (*MG
 and 
   event (name,ids_in,body) =  operation(name,[],ids_in,body)   
 and
@@ -427,6 +433,7 @@ and
 and
     recordsItem (id1,expr) =
   balise "RecordItem" [] [(id id1);(expr_top expr)] 
+   *)
 and
     predTyping (ids1,expr1)=
   balise "PredType" [] ([ids ids1]@[(expr expr1)])

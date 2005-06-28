@@ -969,19 +969,21 @@ SetSep :
 Set : 
     SetName SetDef B_CURLYOPEN ElementList B_CURLYCLOSE       
     {SetEnumDec($1,$4)}
+/*MG
 | SetName SetDef SetRecords
     {SetRecordsDec($1,$3)}
+*/
 | SetName                     
     {SetAbstDec($1)}
     ;
-  
+/*MG  
 SetRecords : 
     Structure
     {match $1 with
       RecordsWithField(l) -> l
     | _ -> []}
     ;
-
+*/
 SetDef : 
     B_egal         
     {$1}
@@ -1131,8 +1133,10 @@ Var :
      | f,[] -> f
      | f,l -> ExprFunCall(f,l)
    }
+/*MG
 | RecordField		
     {ExprRecords($1)}
+*/
     ;
   
 VarFunCall : 
@@ -1161,9 +1165,10 @@ AffectMultiple :
 /* f(x) := e */
 | VarFunCall  B_simplesubst ExprLevel0
     {let (f,l) = $1 in SubstSetEqualFun(f,l,$3)}
-
+/*MG
 | RecordField  B_simplesubst ExprLevel0
     {SubstSetEqualRecords($1,$3)}
+*/
     ;
 
 substitution : 
@@ -1656,7 +1661,9 @@ ExprLevel3 :
      | SeqPrefix                 {$1}
      | SeqSuffix                 {$1}
      | SeqConcat                 {$1}
+/*MG
      | Structure                 {ExprRecords($1)}
+*/
      | RelSeqComp                {$1}
 	 ;
 
@@ -1883,7 +1890,9 @@ ExprLevel3 :
 | GeneralSum            {$1}
 | GeneralProd           {$1}
 | Lambda	        {$1}
+/*MG
 | RecordsExtension	{ExprRecords($1)}
+*/
 | ExprParen             {$1}
 | FunName1 ExprLevel3   {ExprUn($1,$2)}   /*MG shift/reduce!! */
 | FunName2Unaire B_PARENOPEN ExprLevel0 B_PARENCLOSE 
@@ -2114,7 +2123,7 @@ String :
 /*
 \parsersubsec{Records}
 */
-/* Structure MRB 5.9 Expressions de records */
+/* Structure MRB 5.9 Expressions de records 
 Structure : 
 	 B_struct B_PARENOPEN RecordsItemList B_PARENCLOSE    
          {RecordsWithField($3)}
@@ -2146,18 +2155,18 @@ RecordsValueList :
      | ExprLevel0    
          {[$1]}
          ;
-       
+       */
 /* MRB Champ de record */
 
+/*SC : je ne sais pas trop ce qu'on parse, ici... 
 RecordField : 
-/*SC : je ne sais pas trop ce qu'on parse, ici... */
      | Identifier  B_quote Identifier   
          {RecordsAccess(ExprId($1), $3)}
      | ExprParen B_quote Identifier   
          {RecordsAccess($1, $3)}
          ;
 
-
+*/
 /* Error processing (very primitive...) */
 
 End : 
