@@ -98,7 +98,7 @@ and
   | ProdType of type_B * type_B 
   | Sequence of type_B 
   | SubType of type_B * expr
-  | Fin of type_B 
+  | Fin_B of type_B 
   | Untyped 
 and
       field = id * type_B  
@@ -128,7 +128,7 @@ and
    operation = id * ids * ids * substitution
  and
 
-(* \blastsec{Events}\label{sec:GA-event}  *)
+(*MG  \blastsec{Events}\label{sec:GA-event}  
    event = id * ids * substitution
  and
   
@@ -138,6 +138,8 @@ and
    | SubstSelect
    | SubstAny
 and
+*)
+
 (* \blastsec{Expressions}\label{sec:GA-expr} \MRB{5} *)
    expr =	
    | ExprParen of expr
@@ -299,7 +301,9 @@ and
    | Id of string
    | Idrename of string * string
 *)
+(* VS:Cduce-integration
    | Id of Modules.path
+   | IdTy of id * type_B*)
+   | Id of string
    | IdTy of id * type_B
-
 
