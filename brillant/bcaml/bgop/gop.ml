@@ -1,18 +1,18 @@
 (* $Id$ *)
 
 (*\section{Global process}*)
-(**Cette section présente les fonctions d'interfaces, qui vont chercher les bonnes fonctions de création de PO *)
+(*Cette section présente les fonctions d'interfaces, qui vont chercher les bonnes fonctions de création de PO *)
 
 (*i*)
 (* Variables that will change the nature of the generated proof obligations *)
 
-(**Ces variables dépendent des options de création des PO lors de l'invocation du bgop*)
+(*Ces variables dépendent des options de création des PO lors de l'invocation du bgop*)
 
-(**Cette option est là pour générer des PO sans les developper*)
+(*Cette option est là pour générer des PO sans les developper*)
 let atelierB_generation = ref false 
-(**Cette option est là pour générer des PO au plus prés du modéle de l'atelier B*)
+(*Cette option est là pour générer des PO au plus prés du modéle de l'atelier B*)
 let bbook_generation = ref false 
-(**Cette option est là pour activer le mode Expression Depourvue de Sens*)
+(*Cette option est là pour activer le mode Expression Depourvue de Sens*)
 let eds_generation = ref false 
 
 let set_atelierB_generation () = atelierB_generation:=true
@@ -25,7 +25,7 @@ let set_eds_generation () = eds_generation := true
 
 (*i*)
 
-(**Applique la fonction po_gen, qui crée des PO, au projet, applique les post-traitements adaptés aux options et affiche la description du type de PO généré.*)
+(*Applique la fonction po_gen, qui crée des PO, au projet, applique les post-traitements adaptés aux options et affiche la description du type de PO généré.*)
 let po_generate description po_gen project mchid output_directory=
   try
     begin
@@ -52,7 +52,7 @@ let po_generate description po_gen project mchid output_directory=
     | Error.Error msg -> Error.error ("po_generate:" ^ description ^ ":" ^ msg)
     | err -> (Error.warning description; raise err)
 
-(**une liste de couples où sont à droite toute les étapes de créations de PO (à partir des fonctions de gop_mch.ml) et à gauche une description de tout cela.*)
+(*une liste de couples où sont à droite toute les étapes de créations de PO (à partir des fonctions de gop_mch.ml) et à gauche une description de tout cela.*)
 let machine_pos=[
   (Gop_mch.po_Initialization, 
    "[3.1] Checking Initialization" );
@@ -75,14 +75,14 @@ let machine_pos=[
   (Gop_mch.po_Uses_assertions, 
    "[?.?] Checking Assertions of Used Components")]
 
-(**Idem avec les fonctions de créations de PO liées aux raffinements*)
+(*Idem avec les fonctions de créations de PO liées aux raffinements*)
 let refinement_pos=[
   (Gop_ref.po_Refines_params, "[4.1] Checking Parameters refinement");
   (Gop_ref.po_Refines_assertions, "[4.2] Checking Assertion refinement");
   (Gop_ref.po_Refines_invariant, "[4.3] Checking Initialization refinement");
   (Gop_ref.po_Refines_operations, "[4.4] Checking Operations refinement")]
 
-(**Idem avec les fonctions de créations de PO liées aux implémentations*)
+(*Idem avec les fonctions de créations de PO liées aux implémentations*)
 let implementation_pos=[
   (Gop_imp.po_Implements_params, 
    "[] Checking Parameters of Implementation");
@@ -95,7 +95,7 @@ let implementation_pos=[
   (Gop_imp.po_Implements_operations, 
    "[??] Checking Operations of Implementation")]
 
-(**Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donenr la bonne fonction de génération à po_generate*)
+(*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donenr la bonne fonction de génération à po_generate*)
 let gop_machine project mchid output_directory=
   let generate description genfunction=
     try
@@ -107,7 +107,7 @@ let gop_machine project mchid output_directory=
   let (mchfuns, descriptions)=List.split machine_pos in
     List.iter2 generate descriptions mchfuns
 
-(**idem avec les PO de raffinement*)
+(*idem avec les PO de raffinement*)
 let gop_refinement project mchid output_directory=
   let generate description genfunction=
     try
@@ -119,7 +119,7 @@ let gop_refinement project mchid output_directory=
   let (mchfuns, descriptions)=List.split refinement_pos in
     List.iter2 generate descriptions mchfuns
 
-(**idem avec les PO d'implementation*)
+(*idem avec les PO d'implementation*)
 let gop_implementation project mchid output_directory=
   let generate description genfunction=
     try

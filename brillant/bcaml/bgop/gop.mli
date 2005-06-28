@@ -1,11 +1,29 @@
-(**Here are the interface function that call PO-générating function and post-proceeding function depending on options*)
+(* $Id$ *)
 
-(** Variables that will change the nature of the generated proof obligations *)
+(**Here are the interface function that call PO-generating function and post-proceeding function depending on options
+@author Samuel Colin*)
+
+(** Variables that will change the nature of the generated proof obligations 
+@author Samuel Colin*)
+
+(** Generate PO as close as possible as AtelierB would
+@author Samuel Colin*)
 val atelierB_generation : bool ref
+(** Do not expand PO
+@author Samuel Colin*)
 val bbook_generation : bool ref
+(** Activate the Meaningless Expression Handling
+@author Samuel Colin*)
 val eds_generation : bool ref
+
+(**Initialize the atelierB_generation
+@author Samuel Colin*)
 val set_atelierB_generation : unit -> unit
+(**Initialize the BBook_generation
+@author Samuel Colin*)
 val set_bbook_generation : unit -> unit
+(**Initialize the EDS_generation
+@author Samuel Colin*)
 val set_eds_generation : unit -> unit
 
 (**Apply the PO-generating function po_gen to the given machine, then post-proceed the POs depending on the options (see above) and finally write it

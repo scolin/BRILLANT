@@ -1,6 +1,6 @@
 (* $Id$ *)  
 
-(**Cette section comprend toute les fonctions de générations des POs liées aux raffinements
+(*Cette section comprend toute les fonctions de générations des POs liées aux raffinements
 @author Samuel Colin
 @author Tisserant Pierre*)
 
@@ -11,19 +11,19 @@ open Project
 
 (*i*)
 
-(**Cette fonction a pour but de determiner si c'est un candidat à la création de POs de raffinement liées aux paramétres*)
+(*Cette fonction a pour but de determiner si c'est un candidat à la création de POs de raffinement liées aux paramétres*)
 let candidate_refines_params_po ast=
   (Blast_acc.is_refinement ast)
   && ((Clause_acc.get_Includes (Blast_acc.get_clause_list ast)) <> [])
 
-(**Cette fonction a pour but de determiner si c'est un candidat à la création de POs de raffinement*)
+(*Cette fonction a pour but de determiner si c'est un candidat à la création de POs de raffinement*)
 let candidate_refines_po ast=
   (Blast_acc.is_refinement ast)
         
 (* \section{Included machines constraints}  \gopdoc{gop-ref-params} 
 *)
 
-(**Crée la PO requise pour le raffinement de paramétre, comme marqué sur le BBook.*)
+(*Crée la PO requise pour le raffinement de paramétre, comme marqué sur le BBook.*)
 let po_Refines_params project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_params_po machine) then raise No_po;
@@ -62,7 +62,7 @@ let po_Refines_params project mchid=
 
 (* \section{Assertions} *)
 (* \gopdoc{gop-ref-assertions} *)
-(**Crée la PO requise pour le raffinement d'assertion, comme marqué sur le BBook.*)
+(*Crée la PO requise pour le raffinement d'assertion, comme marqué sur le BBook.*)
 let po_Refines_assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_po machine) then raise No_po;
@@ -111,7 +111,7 @@ let po_Refines_assertions project mchid=
 (* \section{Initialisation} 
 \gopdoc{gop-ref-initialisation}
 *)
-(**Crée la PO requise pour le raffinement d'assertion, comme marqué sur le BBook.*)
+(*Crée la PO requise pour le raffinement d'assertion, comme marqué sur le BBook.*)
 let po_Refines_invariant project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_po machine) then raise No_po;
@@ -180,7 +180,7 @@ let po_Refines_invariant project mchid=
 
 (* \section{Operations} *)
 
-(**Crée la PO requise pour le raffinement d'operation, comme marqué sur le BBook.*)
+(*Crée la PO requise pour le raffinement d'operation, comme marqué sur le BBook.*)
 let po_Refines_operations project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_po machine) then raise No_po;
