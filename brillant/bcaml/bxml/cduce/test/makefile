@@ -1,20 +1,10 @@
-interface :
-	ocamlc -c bxml2blast.mli
-
-cducebin :
-	cduce -I . --compile bxml2blast.cd
-
-camlbin :
-	ocamlfind ocamlc -c -package cduce -pp "cdo2ml -static" -impl bxml2blast.cdo
-
 main :
-	ocamlc -c main.ml
+	ocamlopt -I ../../ -I ../ -c main.ml
 
-exec :
-	ocamlfind ocamlc -o exec -package cduce -linkpkg bxml2blast.cmo main.cmo
+exec : 
+	ocamlfind ocamlopt   -I ../../../messages -I ../../../blast -I ../../../xml -I ../../../bxml -I ../../../bxml/cduce/ -ccopt -L../../../messages -ccopt -L../../../blast -ccopt -L../../../xml -ccopt -L../../../bxml -ccopt -L../../../bxml/cduce/   libMessages.cmxa libXml.cmxa libBlast.cmxa libBxml.cmxa bxml2blast.cmxa -package cduce -linkpkg  -o exec main.cmx
 
 clean : 
-	rm *.cmo *.cmi *.cdo exec
+	rm *.cm* *.cdo *.a *.o exec
 
-all : interface cducebin camlbin main exec
-	./exec
+all : main exec
