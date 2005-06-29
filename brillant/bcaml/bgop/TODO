@@ -1,3 +1,9 @@
+2005-06-29  Methode B  <methodeb@bombyx.inrets.fr>
+
+	* Pour Pierre, renommages du type
+	Gop_imp.po_implements_xxxx == Gop_imp.xxx
+	(idem gop_mch, gop_ref, ...)
+
 2003-06-13  Samuel Colin  <scolin@debian>
 
 	* Corriger pour le Refines_params et Implements_params
