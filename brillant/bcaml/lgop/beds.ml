@@ -14,8 +14,8 @@ open Blast_lib2*)
  *)
   
 let mk_Idvar =
-  Blast.ExprId ( Blast.Id "t")
-        
+  Blast.ExprId ( (Blast.Id "t"))
+ 
 let mk_Seq s =
   Blast.ExprUn ( Bbop.Seq , s )
     
@@ -40,8 +40,9 @@ let mk_PredImplies x y =  mkPredBin Bbop.Implies x  y
 (* \section{$\Delta$E : Bonne définition des expressions} *)
 let rec deltaE expr = 
   match expr with
+(*
     Blast.ExprPred p -> (Blast.ExprPred(deltaP p))
-	
+*)
   | Blast.ExprParen e -> deltaE e
   | Blast.ExprBin (op2 , expr1 , expr2) ->
       (

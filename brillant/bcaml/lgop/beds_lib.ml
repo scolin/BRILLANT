@@ -51,11 +51,11 @@ let get_number filename=
    
 (* fonction qui genere les EDS à partir d'un prédicat et
    prend une description de cette génération *)
-let eds_generate description eds_gen expr filename =
+let eds_generate description eds_gen expr filename destdir =
 
-  let destdir = !(Gop_lib.output_directory) in
+ (* let destdir = !(Gop_main.output_directory) in *)
   
-  let projdir=destdir ^ (Bfile.project filename) in  
+  let projdir=destdir ^ (Bfile.project filename) in 
   Bfile.simpleMkdir projdir;
   
   let fulldir = projdir ^ "/eds/" in   
@@ -133,11 +133,12 @@ let retrieve_ast_from filename=
 let eds_INVARIANT deltaE filename=
   try 
     let mch_ast = retrieve_ast_from filename in
-    let clause_list = Blast_lib.get_clause_list mch_ast in
-    let invariant = Blast_lib.get_Invariant clause_list in
+    let clause_list = Blast_acc.get_clause_list mch_ast in
+    let invariant = Clause_acc.get_Invariant clause_list in
     Error.debug ("Generation des EDS Invariant");
     eds_generate "EDS Invariant" deltaE invariant filename
   with
-    _ -> Error.debug ("Pas d'EDS pour ce composant")
+    _ -> Error.debug ("Pas d'EDS pour ce composant");
+      raise No_po
 	
 	
