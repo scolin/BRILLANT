@@ -1,16 +1,6 @@
 (**This section includes all the functions that generate POs related to implements
 @author Samuel Colin*)
 
-(**The purpose of this function is to determine if there is POs linked to implement parameter to create
-@author Samuel Colin
-@param ast the candidate*)
-val candidate_implements_params_po : Blast.amn -> bool
-
-(**The purpose of this function is to determine if there is POs linked to implement to create
-@author Samuel Colin
-@param ast the candidate*)
-val candidate_implements_po : Blast.amn -> bool
-
 (**Create the PO required by parameter implements
 @author Samuel Colin
 @param project the project corresponding to the machine
