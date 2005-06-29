@@ -20,58 +20,58 @@ val candidate_uses_po : Blast.amn -> bool
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Initialization : Project.project -> Blast.id -> Po_adt.t list
+val po_Initialization : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO basically required by assertions
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Assertions : Project.project -> Blast.id -> Po_adt.t list
+val po_Assertions : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by operations
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Operations : Project.project -> Blast.id -> Po_adt.t list
+val po_Operations : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by included parameters
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Includes_params : Project.project -> Blast.id -> Po_adt.t list
+val po_Includes_params : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by included assertions
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Includes_assertions : Project.project -> Blast.id -> Po_adt.t list
+val po_Includes_assertions : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by included operations
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Includes_operations : Project.project -> Blast.id -> Po_adt.t list
+val po_Includes_operations : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by included invariants
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Includes_invariant : Project.project -> Blast.id -> Po_adt.t list
+val po_Includes_invariant : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by included invariants
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Uses_invariant : Project.project -> Blast.id -> Po_adt.t list
+val po_Uses_invariant : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by included assertions
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Uses_assertions : Project.project -> Blast.id -> Po_adt.t list
+val po_Uses_assertions : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create PO required by included operations
 @author Samuel Colin
 @param project the current project
 @param mchid the machine that is to be parsed*)
-val po_Uses_operations : Project.project -> Blast.id -> Po_adt.t list
+val po_Uses_operations : Project.t -> Blast.id -> Po_adt.t list

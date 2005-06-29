@@ -37,7 +37,7 @@ val mkassoc_id_mch : Blast.amn -> Blast.id * Blast.amn
 (** Take an AST and return a couple with the AST name and the parameter list of the head machine of the AST
 @author Samuel Colin
 @param ast the AST*)
-val amn_params_ids : Blast.amn -> Blast.id * Blast.ids
+val amn_params_ids : Blast.amn -> Blast.id * Blast.id list
 
 (** Take two ID and create the predicate that express the equality between the IDs
 @author Samuel Colin
@@ -45,13 +45,13 @@ val amn_params_ids : Blast.amn -> Blast.id * Blast.ids
 @param id2 the last ID*)
 val mkequalids : Blast.id -> Blast.id -> Blast.predicate
 
-(** Seek for operation opid throught the project and return a sub-project with all the machines that need opid
+(** Seek for given operation throught the project and return a sub-project with all the machines that need that operation
 @author Samuel Colin
 @param opid the operation to seek
 @param mchid the head machine of the project
 @param project the current project*)
 val find_called_operation_machine :
-  Blast.id -> Blast.id -> Project.project -> Project.project
+  Blast.id -> Blast.id -> Project.t -> Project.t
 
 (**  Replace all operation calls in subst by their bodies, so that proof obligations can be calculated. Due to the recursive nature of dependencies between machines through operation calls, this function is here instead of the module Instanciation in the lib directory
 @author Samuel Colin
@@ -59,7 +59,7 @@ val find_called_operation_machine :
 @param mchid the head machine of the project
 @param subst the substitution*)
 val expand_substitution :
-  Project.project -> Blast.id -> Blast.substitution -> Blast.substitution
+  Project.t -> Blast.id -> Blast.substitution -> Blast.substitution
 
 (**  This function looks for substitution applications in the predicate, and expands operation calls in it. It is not mutually recursive with expand_substitution, because we make the hypothesis that predicates inside substitutions come from B machines, and thus don't contain substitution applications
 @author Samuel Colin
@@ -67,14 +67,14 @@ val expand_substitution :
 @param mchid the head machine of the project
 @param pred the predicate*)
 val expand_predicate :
-  Project.project -> Blast.id -> Blast.predicate -> Blast.predicate
+  Project.t -> Blast.id -> Blast.predicate -> Blast.predicate
 
 (** This function looks for substitution applications in the predicate, and expands operation calls in it. It is not mutually recursive with expand_substitution, because we make the hypothesis that predicates inside substitutions come from B machines, and thus don't contain substitution applications
 @author Samuel Colin
 @param project the current project
 @param mchid the head machine of the project
 @param po the Proof Obligation *)
-val expand_po : Project.project -> Blast.id -> Po_adt.t -> Po_adt.t
+val expand_po : Project.t -> Blast.id -> Po_adt.t -> Po_adt.t
 
 (** This function take a PO, calculate it hypotheses and goal, then return the PO with the calculated hypotheses and but
 @author Samuel Colin
@@ -107,19 +107,19 @@ val explode : Po_adt.t -> Po_adt.t list
 @author Samuel Colin
 @param project the current project
 @param mchid the target machine *)
-val seen_hypos : Project.project -> Blast.id -> Po_adt.components list
+val seen_hypos : Project.t -> Blast.id -> Po_adt.components list
 
 (** give the parameter of the given machine 
 @author Samuel Colin
 @param project the current project
 @param mchid the machine *)
-val get_id_params : Project.project -> Blast.id -> Blast.head
+val get_id_params : Project.t -> Blast.id -> Blast.head
 
 (** get the initialization of mchid
 @author Samuel Colin
 @param project the current project
 @param mchid the machine *)
-val get_initialization : Project.project -> Blast.id -> Blast.substitution
+val get_initialization : Project.t -> Blast.id -> Blast.substitution
 
 (** get the initialization of importeds and includeds components of mchid
 @author Samuel Colin
@@ -127,7 +127,7 @@ val get_initialization : Project.project -> Blast.id -> Blast.substitution
 @param modclause the clauses of modules
 @param mchid the machine *)
 val initializations_instanciations :
-  Project.project ->
+  Project.t ->
   Blast.clause -> Blast.id -> (Blast.id * Blast.substitution) list
 
 (** get all vars that are in the machine
@@ -139,7 +139,7 @@ val get_Variables : Blast.amn -> Blast.id list
 @author Samuel Colin
 @param project the current project
 @param mchid the machine *)
-val retrieve_used_variables : Project.project -> Blast.id -> Blast.id list
+val retrieve_used_variables : Project.t -> Blast.id -> Blast.id list
 
 (** Removes all the predicates in predic that depend of one or several (concrete, abstracts) variables
 @author Samuel Colin
@@ -152,7 +152,7 @@ val remove_variable_dependent_predicates :
 @author Samuel Colin
 @param project the current project
 @param mchid the machine *)
-val create_refid_sequence : Project.project -> Blast.id -> Blast.id list
+val create_refid_sequence : Project.t -> Blast.id -> Blast.id list
 
 (** From an operation, this function create a triplet with his name, his precondition and the operation itself
 @author Samuel Colin
@@ -193,7 +193,7 @@ val complete_po_with_operation :
 @param project the current project
 @param mchid the machine to be raffined*)
 val retrieve_all_refined_machines :
-  Project.project -> Blast.id -> Blast.amn list
+  Project.t -> Blast.id -> Blast.amn list
 
 (**  Given a sequence of machines and an operation id, operations_sequence traverses the sequence and takes in each machine the first occurrence of the operation corresponding to the specified opid. This allows to transparently handle implicit inheritance. the returned operations list starts by the most refined operation, and ends by the abstract form of the operation, provided the machines are in that order.
 @author Samuel Colin
@@ -208,7 +208,7 @@ val operations_sequence : Blast.id -> Blast.amn list -> Blast.operation list
 @param project the current project
 @param mchid the machine related to the PO*)
 val complete_po_with_refined_operation :
-  Po_adt.t -> Blast.id -> Project.project -> Blast.id -> Po_adt.t
+  Po_adt.t -> Blast.id -> Project.t -> Blast.id -> Po_adt.t
 
 (** Idem but take the hypothesis needed by the whole refinement sequence
 @author Samuel Colin
@@ -217,18 +217,18 @@ val complete_po_with_refined_operation :
 @param project the current project
 @param mchid the machine related to the PO*)
 val complete_po_with_implemented_operation :
-  Po_adt.t -> Blast.id -> Project.project -> Blast.id -> Po_adt.t
+  Po_adt.t -> Blast.id -> Project.t -> Blast.id -> Po_adt.t
 
 (** Give the propertie of the most refined machine of the refid sequence that included a given machine
 @author Samuel Colin
 @param project the current project
 @param mchid the machine related to the refid sequence*)
 val retrieve_refined_properties :
-  Project.project -> Blast.id -> Blast.predicate list
+  Project.t -> Blast.id -> Blast.predicate list
 
 (** Idem but instead of propertie give the abstracts constants
 @author Samuel Colin
 @param project the current project
 @param mchid the machine related to the refid sequence*)
 val get_abstract_constants_from_refined :
-  Project.project -> Blast.id -> Blast.id list
+  Project.t -> Blast.id -> Blast.id list

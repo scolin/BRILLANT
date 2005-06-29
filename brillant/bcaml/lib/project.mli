@@ -1,6 +1,11 @@
-(* $Id *)
+(* $Id$ *)
 
-type machine_context = { machine : Blast.amn; context : Modules.Scope.t; }
+(** B Project management *)
+
+type machine_context = { 
+  machine : Blast.amn; 
+  context : Modules.Scope.t; 
+}
 
 type machine_assoc = Blast.id * machine_context
 
@@ -37,50 +42,53 @@ module MachineSet :
     val split : elt -> t -> t * bool * t
   end
 
-type project = { graph : Blast.id Bgraph.t; machines : MachineSet.t; }
 
-val get_project_id : project -> Blast.id
-val project_to_string : project -> string
-val find : project -> Blast.id -> MachineSet.elt
-val subproject : project -> Blast.id -> project
-val buildProject_aux :
-  (string, project) Hashtbl.t ->
-  project ->
-  Blast.amn list ->
-  (string * Bgraph.linkType * string) list -> string -> project
-
-val buildProject : Blast.amn list -> project
-
-val get_root_machine : project -> MachineSet.elt
-val find_name : project -> string -> MachineSet.elt
-
-val machines_ids : project -> Blast.id list
-
-(*MG
-val emptyProject : project
-
-val mem_name : project -> string -> bool
-val mem : project -> Blast.id -> bool
+type t = { 
+  graph : Blast.id Bgraph.t; 
+  machines : MachineSet.t; 
+} (** A B project is a set of machines and a graph of dependencies *)
 
 
+val emptyProject : t
+  (** Special value to denote an empty project *)
 
+val project_to_string : t -> string
+
+val mem_name : t -> string -> bool
+
+val mem : t -> Blast.id -> bool
+
+val find_name : t -> string -> MachineSet.elt
+
+val find : t -> Blast.id -> MachineSet.elt
+
+val get_project_id : t -> Blast.id
+
+val get_root_machine : t -> MachineSet.elt
 
 val add :
-  project ->
-  Blast.id Bgraph.edge list -> MachineSet.elt list -> project
-val merge : project -> project -> project
-val replace : project -> Blast.id -> project -> project
+  t -> Blast.id Bgraph.edge list -> MachineSet.elt list -> t
 
-val all_subprojects : project -> Bgraph.linkType -> Blast.id -> project list
-val get_context : project -> Modules.Scope.t
-val getMoreAbstractId : project -> Blast.id -> Blast.id
-val getMoreConcreteId : project -> Blast.id -> Blast.id
+val merge : t -> t -> t
+
+val replace : t -> Blast.id -> t -> t
+
+val subproject : t -> Blast.id -> t
+
+val all_subprojects : t -> Bgraph.linkType -> Blast.id -> t list
+
+val get_context : t -> Modules.Scope.t
+val getMoreAbstractId : t -> Blast.id -> Blast.id
+val getMoreConcreteId : t -> Blast.id -> Blast.id
 val get_ops_names : Blast.amn -> string list
+
 val find_machine_with_opname : Blast.amn list -> string -> string list
 val find_machine : string -> Blast.amn list -> Blast.amn
+
 val addRenamesLinks :
   (string * Bgraph.linkType * string) list ->
   (string * Bgraph.linkType * string) list
+
 val build_dependencies :
   Blast.amn -> Blast.amn list -> (string * Bgraph.linkType * string) list
 val prefix_source :
@@ -88,16 +96,23 @@ val prefix_source :
 val prefix_edge :
   string ->
   Modules.Scope.t -> Blast.id * 'a * Blast.id -> Blast.id * 'a * Blast.id
-val getRenamed : project -> Blast.id -> MachineSet.elt
+val getRenamed : t -> Blast.id -> MachineSet.elt
 val prefixProject :
-  (string, project) Hashtbl.t ->
-  project ->
-  project -> Modules.Scope.t -> string -> Id_handling.Idset.elt -> project
+  (string, t) Hashtbl.t ->
+  t ->
+  t -> Modules.Scope.t -> string -> Id_handling.Idset.elt -> t
 val findMachine : Blast.amn list -> string -> Blast.amn
 val transform_edge :
   Blast.id list -> string * 'a * string -> Blast.id * 'a * Blast.id
+val buildProject_aux :
+  (string, t) Hashtbl.t ->
+  t ->
+  Blast.amn list ->
+  (string * Bgraph.linkType * string) list -> string -> t
 
-val projectRepository : (string, project) Hashtbl.t
 
+val projectRepository : (string, t) Hashtbl.t
 
-*)
+val machines_ids : t -> Blast.id list
+
+val buildProject : Blast.amn list -> t
