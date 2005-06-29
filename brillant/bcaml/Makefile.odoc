@@ -9,10 +9,24 @@ ODOCDIR=odoc
 
 ODOC=ocamldoc -v
 
-DOCS=$(SOURCES)
+#DOCS=$(SOURCES)
 
+# elimination des mly
+DOC1 = $(patsubst %.mly, , $(SOURCES))
+# elimination des mll
+DOCS = $(patsubst %.mll, , $(DOC1))
+
+# Génération html
+#
 ODOCOPTS=-html -d $(ODOCDIR)  $(INCDIRS:%=-I %) 
+
+#Génération LateX
+# ODOCOPTS=-latex -d $(ODOCDIR)  $(INCDIRS:%=-I %) 
 
 ocamldoc:
 	mkdir -p $(ODOCDIR)
 	$(ODOC) $(ODOCOPTS) -sort $(DOCS)
+
+odoc-purge:
+	# Nettoyage génération LaTeX
+	rm -rf ocamldoc*	
