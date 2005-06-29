@@ -15,29 +15,29 @@ val candidate_implements_po : Blast.amn -> bool
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Implements_params : Project.t -> Blast.id -> Po_adt.t list
+val params : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create the PO required by assertions implements, as in B Book [5.3]
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Implements_assertions : Project.t -> Blast.id -> Po_adt.t list
+val assertions : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create the PO required by initialization implements, as in B Book [5.4]
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Implements_initialization :
+val initialization :
   Project.t -> Blast.id -> Po_adt.t list
 
 (**Create the PO required by operation implements
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Implements_operations : Project.t -> Blast.id -> Po_adt.t list
+val operations : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create the PO required by value implements, as in B Book [5.2]
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Implements_values : Project.t -> Blast.id -> Po_adt.t list
+val values : Project.t -> Blast.id -> Po_adt.t list

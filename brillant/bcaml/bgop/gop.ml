@@ -54,45 +54,45 @@ let po_generate description po_gen project mchid output_directory=
 
 (*une liste de couples où sont à droite toute les étapes de créations de PO (à partir des fonctions de gop_mch.ml) et à gauche une description de tout cela.*)
 let machine_pos=[
-  (Gop_mch.po_Initialization, 
+  (Gop_mch.initialization, 
    "[3.1] Checking Initialization" );
-  (Gop_mch.po_Assertions, 
+  (Gop_mch.assertions, 
    "[3.2] Checking Assertions" );
-  (Gop_mch.po_Operations, 
+  (Gop_mch.operations, 
    "[3.3] Checking Operations" );
-  (Gop_mch.po_Includes_invariant, 
+  (Gop_mch.includes_invariant, 
    "[?.?] Checking Initialisation for Included Components" );
-  (Gop_mch.po_Includes_params, 
+  (Gop_mch.includes_params, 
    "[?.?] Checking Parameters for Included Components" );
-  (Gop_mch.po_Includes_assertions, 
+  (Gop_mch.includes_assertions, 
    "[?.?] Checking Assertions of Included Components" );
-  (Gop_mch.po_Includes_operations, 
+  (Gop_mch.includes_operations, 
    "[?.?] Checking Operations of Included Components" );
-  (Gop_mch.po_Uses_invariant, 
+  (Gop_mch.uses_invariant, 
    "[?.?] Checking Initialisations of Used Components" );
-  (Gop_mch.po_Uses_operations,
+  (Gop_mch.uses_operations,
    "[?.?] Checking Operations of Used Components");
-  (Gop_mch.po_Uses_assertions, 
+  (Gop_mch.uses_assertions, 
    "[?.?] Checking Assertions of Used Components")]
 
 (*Idem avec les fonctions de créations de PO liées aux raffinements*)
 let refinement_pos=[
-  (Gop_ref.po_Refines_params, "[4.1] Checking Parameters refinement");
-  (Gop_ref.po_Refines_assertions, "[4.2] Checking Assertion refinement");
-  (Gop_ref.po_Refines_invariant, "[4.3] Checking Initialization refinement");
-  (Gop_ref.po_Refines_operations, "[4.4] Checking Operations refinement")]
+  (Gop_ref.params, "[4.1] Checking Parameters refinement");
+  (Gop_ref.assertions, "[4.2] Checking Assertion refinement");
+  (Gop_ref.invariant, "[4.3] Checking Initialization refinement");
+  (Gop_ref.operations, "[4.4] Checking Operations refinement")]
 
 (*Idem avec les fonctions de créations de PO liées aux implémentations*)
 let implementation_pos=[
-  (Gop_imp.po_Implements_params, 
+  (Gop_imp.params, 
    "[] Checking Parameters of Implementation");
-  (Gop_imp.po_Implements_values, 
+  (Gop_imp.values, 
    "[5.2] Checking Valuations of Implementation");
-  (Gop_imp.po_Implements_assertions, 
+  (Gop_imp.assertions, 
    "[5.3] Checking Assertions of Implementation");
-  (Gop_imp.po_Implements_initialization, 
+  (Gop_imp.initialization, 
    "[5.4] Checking Initialization of Implementation");
-  (Gop_imp.po_Implements_operations, 
+  (Gop_imp.operations, 
    "[??] Checking Operations of Implementation")]
 
 (*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donenr la bonne fonction de génération à po_generate*)

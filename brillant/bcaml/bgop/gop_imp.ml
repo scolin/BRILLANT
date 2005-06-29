@@ -4,8 +4,9 @@
  
 (*i*)
 open Po_adt
-open Gop_lib
-open Project
+open Gop_lib (* TO BE REMOVED... ? *)
+open Project (* TO BE REMOVED... *)
+
   
 (*i*)
       
@@ -27,7 +28,7 @@ let candidate_implements_po ast=
 code as for refined machines *)
 
 (*Crée les POs lié à l'implémentation de paramétres*)
-let po_Implements_params project mchid=
+let params project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_params_po machine) then raise No_po;
 
@@ -68,7 +69,7 @@ let po_Implements_params project mchid=
 (* \gopdoc{gop-imp-assertions} *)
 
 (*Crée des POs lié à l'implémentation des assertions*)
-let po_Implements_assertions project mchid=
+let assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
     
@@ -100,7 +101,11 @@ let po_Implements_assertions project mchid=
     let seenhyps=Gop_lib.seen_hypos project mchid in
 
     let hyprequest=
-      (acfirstreq @ wholeseqreq @ allinvreq @ allprevassreq) @ 
+      (acfirstreq 
+       @ wholeseqreq 
+       @ allinvreq 
+       @ allprevassreq) 
+      @ 
       (importedreqs @ seenhyps)
     in
 
@@ -118,7 +123,7 @@ let po_Implements_assertions project mchid=
 *)
 
 (*Crée des POs lié à l'implémentation*)
-let po_Implements_initialization project mchid=
+let initialization project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
 
@@ -194,7 +199,7 @@ let po_Implements_initialization project mchid=
 *) 
 
 (*Crée des POs lié à l'implémentation des opérations*)
-let po_Implements_operations project mchid=
+let operations project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
   
@@ -245,7 +250,7 @@ let po_Implements_operations project mchid=
 (* \section{Values} *)
 
 (*Crée des POs lié à l'implémentation de valeurs*)
-let po_Implements_values project mchid=
+let values project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_implements_po machine) then raise No_po;
 

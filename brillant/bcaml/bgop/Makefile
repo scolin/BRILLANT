@@ -11,8 +11,11 @@ include $(TOPPATH)/make/Make.gen
 
 
 SOURCES =	
+SOURCES+= gop_mch.mli
 SOURCES+= gop_mch.ml 
+SOURCES+= gop_ref.mli 
 SOURCES+= gop_ref.ml 
+SOURCES+= gop_imp.mli
 SOURCES+= gop_imp.ml 
 SOURCES+= gop.ml
 SOURCES+= gop_main.ml
@@ -22,7 +25,6 @@ SOURCES+= gop_main.ml
 RESULT = $(GOPEXEC) 
 
 all: $(ARCH)-code
-	@echo " ========================================================"
 	@echo " Seems OK for $(RESULT)"
 	@echo " ========================================================"
 
@@ -59,4 +61,6 @@ LIBS+= libBgop
 ############################################################################
 
 include $(TOPPATH)/make/make.dotty
+include $(TOPPATH)/Makefile.odoc
+#include OCamlMakefile
 include $(TOPPATH)/make/OCamlMakefile

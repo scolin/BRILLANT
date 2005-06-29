@@ -15,22 +15,22 @@ val candidate_refines_po : Blast.amn -> bool
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Refines_params : Project.t -> Blast.id -> Po_adt.t list
+val params : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create the PO required by assertions refinement, as in B Book [4.2]
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Refines_assertions : Project.t -> Blast.id -> Po_adt.t list
+val assertions : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create the PO required by initialization refinement, as in B Book [4.3]
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Refines_invariant : Project.t -> Blast.id -> Po_adt.t list
+val invariant : Project.t -> Blast.id -> Po_adt.t list
 
 (**Create the PO required by operation refinement, as in B Book [4.3]
 @author Samuel Colin
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val po_Refines_operations : Project.t -> Blast.id -> Po_adt.t list
+val operations : Project.t -> Blast.id -> Po_adt.t list
