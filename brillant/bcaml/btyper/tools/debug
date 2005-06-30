@@ -1,0 +1,2956 @@
+# GNU Make 3.80
+# Copyright (C) 2002  Free Software Foundation, Inc.
+# This is free software; see the source for copying conditions.
+# There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.
+# GNU Make 3.80
+# Copyright (C) 2002  Free Software Foundation, Inc.
+# This is free software; see the source for copying conditions.
+# There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.
+# make[1]: Entering directory `/bombyx2/methodeb/Gna/brillant-cvs/brillant/bcaml/btyper/tools'
+ocamlopt -c    -I ../lib -I ../blast -I ../parser -I ../txt -I ../typing   tools.ml
+
+# Base de données de Make, imprimée le Thu Jun 30 16:20:34 2005
+
+# Variables
+
+# makefile (from `../../make/OCamlMakefile', line 71)
+NCRESULT := btyper-2005-06-30-native
+# automatique
+<D = $(patsubst %/,%,$(dir $<))
+# automatique
+?F = $(notdir $?)
+# environnement
+OCAMLYACC = ocamlyacc
+# makefile (from `../../make/OCamlMakefile', line 164)
+SOURCE_DIRS := 
+# ligne de commande
+REAL_RESULT = btyper-2005-06-30-native
+# makefile (from `../../make/OCamlMakefile', line 278)
+PLDFLAGS := 
+# makefile (from `../../make/OCamlMakefile', line 193)
+MLIDEPS := 
+# défaut
+CWEAVE = cweave
+# environnement
+OCAMLC = ocamlc
+# automatique
+?D = $(patsubst %/,%,$(dir $?))
+# automatique
+@D = $(patsubst %/,%,$(dir $@))
+# automatique
+@F = $(notdir $@)
+# défaut
+CURDIR := /bombyx2/methodeb/Gna/brillant-cvs/brillant/bcaml/btyper/tools
+# makefile (from `../../make/OCamlMakefile', line 160)
+BCDIDIR := ._bcdi
+# makefile (from `../../make/OCamlMakefile', line 157)
+SHELL := /bin/sh
+# environnement
+OCAMLMKTOP = ocamlmktop
+# défaut
+CO = co
+# makefile (from `../../make/OCamlMakefile', line 205)
+IMPLX_INTF := tools.cmi tools.cmx
+# défaut
+COMPILE.mod = $(M2C) $(M2FLAGS) $(MODFLAGS) $(TARGET_ARCH)
+# makefile (from `../../make/OCamlMakefile', line 192)
+MLDEPS := ._d/tools.d
+# environnement
+_ = /usr/bin/make
+# environnement
+OCAMLNLDFLAGS = 
+# makefile (from `../../make/OCamlMakefile', line 288)
+CFLAGS := -DNATIVE_CODE 
+# makefile (from `../../make/OCamlMakefile', line 290)
+DEPFLAGS := -native
+# ligne de commande
+REAL_OCAMLC = ocamlopt
+# défaut
+LINK.o = $(CC) $(LDFLAGS) $(TARGET_ARCH)
+# défaut
+OUTPUT_OPTION = -o $@
+# makefile (from `../../make/OCamlMakefile', line 203)
+IMPLO_INTF := tools.cmi tools.cmo
+# makefile (from `../../make/OCamlMakefile', line 187)
+OBJ_C := 
+# défaut
+COMPILE.cpp = $(COMPILE.cc)
+# makefile (from `._d/tools.d', line 1)
+MAKEFILE_LIST :=  ../../make/OCamlMakefile ._d/tools.d
+# makefile (from `../../make/OCamlMakefile', line 209)
+IMPL_CMX := tools.cmx
+# défaut
+LINK.p = $(PC) $(PFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# environnement
+SOURCES =  tools.ml 
+# environnement
+OCAMLOPT = ocamlopt
+# makefile (from `../../make/OCamlMakefile', line 161)
+NCDIDIR := ._ncdi
+# makefile (from `../../make/OCamlMakefile', line 277)
+SPECIAL_OCAMLFLAGS := 
+# défaut
+AS = as
+# défaut
+CHECKOUT,v = +$(if $(wildcard $@),,$(CO) $(COFLAGS) $< $@)
+# environnement
+OCAMLDEP = ocamldep
+# défaut
+CPP = $(CC) -E
+# défaut
+LINK.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# environnement
+SSH_CONNECTION = 137.121.81.101 33094 137.121.81.118 22
+# makefile (from `../../make/OCamlMakefile', line 212)
+OBJ_FILES := tools.o  
+# environnement
+PATH = /usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/games
+# ligne de commande
+make_deps = yes
+# défaut
+LD = ld
+# défaut
+TEXI2DVI = texi2dvi
+# makefile (from `../../make/OCamlMakefile', line 170)
+DEP_MLI := 
+# makefile (from `../../make/OCamlMakefile', line 167)
+DEP_ML := ._d/tools.d
+# défaut
+YACC = yacc
+# makefile (from `../../make/OCamlMakefile', line 184)
+AUTO_IDL := $(subst ,,   )
+# environnement
+THREAD_FLAG = 
+# makefile (from `../../make/OCamlMakefile', line 177)
+DEP_MLY := $(subst ,, )
+# environnement
+SSH_TTY = /dev/pts/10
+# défaut
+ARFLAGS = rv
+# défaut
+LINK.r = $(FC) $(FFLAGS) $(RFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# défaut
+LINT = lint
+# défaut
+COMPILE.f = $(FC) $(FFLAGS) $(TARGET_ARCH) -c
+# makefile (from `../../make/OCamlMakefile', line 285)
+REAL_IMPL_INTF := tools.cmi tools.cmx
+# défaut
+LINT.c = $(LINT) $(LINTFLAGS) $(CPPFLAGS) $(TARGET_ARCH)
+# environnement
+OCAMLCPFLAGS = a
+# environnement
+TOPSUFFIX = .top
+# environnement
+LIBDIRS =  ../lib ../blast  ../parser  ../txt ../typing 
+# makefile (from `../../make/OCamlMakefile', line 135)
+MAYBE_IDL_HEADER := -header
+# défaut
+AR = ar
+# environnement
+OCAMLLIBPATH = /usr/lib/ocaml
+# makefile (from `../../make/OCamlMakefile', line 129)
+CAMLIDL := camlidl
+# environnement
+LDFLAGS = 
+# makefile (from `../../make/OCamlMakefile', line 72)
+TOPRESULT := btyper-2005-06-30-native.top
+# défaut
+TANGLE = tangle
+# défaut
+GET = get
+# automatique
+%F = $(notdir $%)
+# makefile (from `../../make/OCamlMakefile', line 211)
+OBJ_LINK := $(subst ,, )
+# makefile (from `../../make/OCamlMakefile', line 191)
+ALL_DEPS := ._d/tools.d      
+# environnement
+DISPLAY = localhost:10.0
+# environnement
+OCAMLBLDFLAGS = 
+# défaut
+COMPILE.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# défaut
+CTANGLE = ctangle
+# makefile (from `../../make/OCamlMakefile', line 194)
+BCDEPIS := 
+# environnement
+OCAMLFLAGS = 
+# défaut
+.LIBPATTERNS = lib%.so lib%.a
+# défaut
+LINK.C = $(LINK.cc)
+# environnement
+PWD = /bombyx2/methodeb/Gna/brillant-cvs/brillant/bcaml/btyper/tools
+# makefile (from `../../make/OCamlMakefile', line 223)
+INCFLAGS :=  -I ../lib -I ../blast -I ../parser -I ../txt -I ../typing 
+# makefile (from `../../make/OCamlMakefile', line 174)
+AUTO_MLL := 
+# makefile (from `../../make/OCamlMakefile', line 180)
+FILTERED_IDL := 
+# makefile (from `../../make/OCamlMakefile', line 309)
+ALL_OCAMLCFLAGS :=    -I ../lib -I ../blast -I ../parser -I ../txt -I ../typing  
+# défaut
+LINK.S = $(CC) $(ASFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_MACH)
+# défaut
+PREPROCESS.r = $(FC) $(FFLAGS) $(RFLAGS) $(TARGET_ARCH) -F
+# automatique
+*D = $(patsubst %/,%,$(dir $*))
+# environnement
+OCAMLNCFLAGS = 
+# défaut
+LINK.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# environnement
+OCAMLLEX = ocamllex
+# environnement
+YFLAGS = 
+# environnement
+HOME = /estas/methodeb
+# environnement
+OCAMLCP = ocamlcp
+# automatique
+-*-command-variables-*- := make_deps=yes REAL_OCAMLC=ocamlopt REAL_RESULT=btyper-2005-06-30-native
+# makefile (from `../../make/OCamlMakefile', line 195)
+NCDEPIS := 
+# environnement
+LOGNAME = methodeb
+# makefile (from `../../make/OCamlMakefile', line 284)
+REAL_IMPL := tools.cmx
+# environnement
+NOIDLHEADER = 
+# environnement
+OCAML_DEFAULT_DIRS = 
+# makefile (from `../../make/OCamlMakefile', line 186)
+FILTERED_C := 
+# automatique
+^D = $(patsubst %/,%,$(dir $^))
+# makefile (from `../../make/OCamlMakefile', line 207)
+INTF := tools.cmi
+# makefile (from `../../make/OCamlMakefile', line 314)
+AUTO_TARGETS := 
+# défaut
+MAKE = $(MAKE_COMMAND)
+# défaut
+MAKECMDGOALS := btyper-2005-06-30-native
+# environnement
+SHLVL = 2
+# makefile (from `../../make/OCamlMakefile', line 178)
+AUTO_MLY := $(subst ,, )
+# environnement
+CC = cc
+# défaut
+PREPROCESS.S = $(CC) -E $(CPPFLAGS)
+# environnement
+MAKEOVERRIDES = ${-*-command-variables-*-}
+# makefile (from `../../make/OCamlMakefile', line 297)
+ALL_LDFLAGS :=   -I ../lib -I ../blast -I ../parser -I ../txt -I ../typing      -ccopt -L../lib -ccopt -L../blast -ccopt -L../parser -ccopt -L../txt -ccopt -L../typing    unix.cmxa str.cmxa libBtyperlib.cmxa libBtyperblast.cmxa libBtyperparser.cmxa libBtypertxt.cmxa libBtypertyping.cmxa
+# défaut
+COMPILE.p = $(PC) $(PFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# défaut
+MAKE_VERSION := 3.80
+# environnement
+THREADS = 
+# environnement
+USER = methodeb
+# défaut
+FC = f77
+# défaut
+PREPROCESS.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -F
+# automatique
+%D = $(patsubst %/,%,$(dir $%))
+# environnement
+BCSUFFIX = 
+# environnement
+OCAMLBCFLAGS = 
+# environnement
+INCDIRS =  ../lib ../blast ../parser ../txt ../typing 
+# défaut
+WEAVE = weave
+# défaut
+MAKE_COMMAND := make
+# défaut
+LINK.cpp = $(LINK.cc)
+# environnement
+OCAML_LIB_INSTALL = /usr/lib/ocaml/contrib
+# défaut
+F77 = $(FC)
+# défaut
+COMPILE.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# défaut
+.VARIABLES := 
+# défaut
+PC = pc
+# automatique
+*F = $(notdir $*)
+# makefile (from `../../make/OCamlMakefile', line 224)
+CINCFLAGS :=  -I../lib -I../blast -I../parser -I../txt -I../typing 
+# makefile (from `../../make/OCamlMakefile', line 214)
+TARGETS := btyper-2005-06-30-native btyper-2005-06-30-native.a btyper-2005-06-30-native.cma btyper-2005-06-30-native.cmxa btyper-2005-06-30-native.top tools.cmi tools.cmo tools.cmx tools.o
+# environnement
+OCAMLLDFLAGS = 
+# défaut
+COMPILE.def = $(M2C) $(M2FLAGS) $(DEFFLAGS) $(TARGET_ARCH)
+# défaut
+LEX = lex
+# défaut
+RM = rm -f
+# makefile (from `../../make/OCamlMakefile', line 182)
+C_IDL := $(subst ,, )
+# makefile
+MAKEFLAGS = wrp -- $(MAKEOVERRIDES)
+# environnement
+MFLAGS = -wrp
+# environnement
+SSH_CLIENT = 137.121.81.101 33094 22
+# environnement
+MAIL = /var/mail/methodeb
+# défaut
+LEX.l = $(LEX) $(LFLAGS) -t
+# makefile (from `../../make/OCamlMakefile', line 172)
+FILTERED_MLL := 
+# automatique
++D = $(patsubst %/,%,$(dir $+))
+# défaut
+COMPILE.r = $(FC) $(FFLAGS) $(RFLAGS) $(TARGET_ARCH) -c
+# makefile (from `../../make/OCamlMakefile', line 70)
+BCRESULT := btyper-2005-06-30-native
+# environnement
+NCSUFFIX = 
+# automatique
++F = $(notdir $+)
+# défaut
+M2C = m2c
+# makefile (from `../../make/OCamlMakefile', line 183)
+OBJ_C_IDL := 
+# environnement
+MAYBE_IDL = 
+# makefile (from `../../make/OCamlMakefile', line 197)
+ALLML := tools.ml
+# makefile (from `../../make/OCamlMakefile', line 163)
+FILTERED := tools.ml
+# makefile (from `../../make/OCamlMakefile', line 286)
+IMPL_SUF := .cmx
+# makefile (from `../../make/OCamlMakefile', line 169)
+FILTERED_MLI := 
+# makefile (from `../../make/OCamlMakefile', line 166)
+FILTERED_ML := tools.ml
+# environnement
+IDLFLAGS = 
+# défaut
+MAKEFILES := 
+# makefile (from `../../make/OCamlMakefile', line 176)
+FILTERED_MLY := 
+# environnement
+TRASH = 
+# automatique
+<F = $(notdir $<)
+# makefile (from `../../make/OCamlMakefile', line 240)
+COMMON_LDFLAGS :=   -ccopt -L../lib -ccopt -L../blast -ccopt -L../parser -ccopt -L../txt -ccopt -L../typing   
+# défaut
+CXX = g++
+# défaut
+COFLAGS = 
+# défaut
+COMPILE.C = $(COMPILE.cc)
+# makefile (from `../../make/OCamlMakefile', line 227)
+INTF_OCAMLC := ocamlc
+# makefile (from `../../make/OCamlMakefile', line 291)
+MAKE_DEPS := ._d/tools.d 
+# environnement
+TMOUT = 900
+# environnement
+LIBS =  unix  str  libBtyperlib  libBtyperblast  libBtyperparser libBtypertxt libBtypertyping
+# automatique
+^F = $(notdir $^)
+# défaut
+COMPILE.S = $(CC) $(ASFLAGS) $(CPPFLAGS) $(TARGET_MACH) -c
+# makefile (from `../../make/OCamlMakefile', line 173)
+DEP_MLL := 
+# makefile (from `../../make/OCamlMakefile', line 208)
+IMPL_CMO := tools.cmo
+# défaut
+LINK.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# défaut
+SUFFIXES := 
+# défaut
+COMPILE.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# makefile (from `../../make/OCamlMakefile', line 181)
+DEP_IDL := $(subst ,, )
+# défaut
+COMPILE.s = $(AS) $(ASFLAGS) $(TARGET_MACH)
+# défaut
+YACC.y = $(YACC) $(YFLAGS)
+# environnement
+CAMLIDLFLAGS = 
+# environnement
+MAKELEVEL := 1
+# défaut
+MAKEINFO = makeinfo
+# défaut
+LINK.s = $(CC) $(ASFLAGS) $(LDFLAGS) $(TARGET_MACH)
+# environnement
+CLIBS = 
+# défaut
+TEX = tex
+# environnement
+OCAMLIDL = 
+# environnement
+RESULT = btyper-2005-06-30-native
+# environnement
+LANG = fr_FR
+# environnement
+TERM = rxvt
+# défaut
+F77FLAGS = $(FFLAGS)
+# défaut
+LINK.f = $(FC) $(FFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# makefile (from `../../make/OCamlMakefile', line 159)
+MLDEPDIR := ._d
+# environnement
+OCAMLMAKEFILE = ../../make/OCamlMakefile
+# variable set hash-table stats:
+# Load=198/1024=19%, Rehash=0, Collisions=69/423=16%
+
+# Répertoires
+
+# . (périphérique 776, inode 443983) : 14 fichiers, 3 impossibilités.
+
+# 14 fichiers, 3 impossibilities in 1 directories.
+
+# Régles Implicites
+
+%.top: tools.cmi tools.cmx
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 415):
+	$(OCAMLMKTOP) $(ALL_LDFLAGS) $(OBJ_LINK) -o $@ \
+	$(REAL_IMPL)
+	
+
+%.cma: tools.cmi tools.cmx
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 422):
+	$(REAL_OCAMLC) -a $(ALL_LDFLAGS) $(OBJ_LINK) -o $@ \
+	$(OCAMLBLDFLAGS) $(REAL_IMPL)
+	
+
+%.cmxa %.a: tools.cmi tools.cmx
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 426):
+	$(OCAMLOPT) -a $(ALL_LDFLAGS) $(OBJ_LINK) \
+	$(OCAMLNLDFLAGS) -o $@ $(REAL_IMPL)
+	
+
+%.ml: %.mll
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 438):
+	$(OCAMLLEX) $<
+	
+
+%.ml %.mli: %.mly
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 442):
+	$(OCAMLYACC) $(YFLAGS) $<
+	
+
+%.ml %.mli %_idl.c %.h: %.idl
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 446):
+	$(CAMLIDL) $(MAYBE_IDL_HEADER) $(IDLFLAGS) \
+	$(CAMLIDLFLAGS) $<
+	@if [ $(NOIDLHEADER) ]; then touch $*.h; fi;
+	mv $*.c $*_idl.c
+	
+
+._d/%.d: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 456):
+	@echo making $@ from $<
+	@d=`dirname $@`; \
+	if [ ! -d $$d ]; then mkdir -p $$d; fi
+	@$(OCAMLDEP) $(INCFLAGS) $< > $@
+	
+
+._bcdi/%.di ._ncdi/%.di: %.mli
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 462):
+	@echo making $@ from $<
+	@d=`dirname $@`; \
+	if [ ! -d $$d ]; then mkdir -p $$d; fi
+	@$(OCAMLDEP) $(DEPFLAGS) $(INCFLAGS) $< > $@
+	
+
+%.mli:
+
+%.cmi: %.mli
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 430):
+	$(INTF_OCAMLC) -c $(THREAD_FLAG) $(OCAMLFLAGS) \
+	$(INCFLAGS) $<
+	
+
+%.ml:
+
+%.cmi: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.cmo: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.cmx: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.o: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.cmi:
+
+%.cmo:
+
+%.cmx:
+
+%.cma:
+
+%.cmxa:
+
+%.o:
+
+%.mly:
+
+%.di:
+
+%.d:
+
+%.a:
+
+%.idl:
+
+%.c:
+
+%.o: %.c
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 452):
+	$(CC) -c $(CFLAGS) $(CINCFLAGS) -I$(OCAMLLIBPATH) \
+	$< -o $@
+	
+
+%.h:
+
+# 29 règles implicites, 0 (0,0%) terminales.
+
+# Valeurs de variable avec patron spécifique
+
+# pas de valeurs de variable avec patron spécifique
+
+# Fichiers
+
+# Pas une cible :
+../typing/typer.cmx:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+%.mli:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+%.ml:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.ml.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+# Pas une cible :
+.mly:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+profiling-byte-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 375):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT) \
+	REAL_RESULT="$(BCRESULT)" PROFILING="y" \
+	make_deps=yes
+	
+
+.PHONY: libinstall libuninstall clean nobackup
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.PRECIOUS: %.ml %.ml %.mli %.ml %.mli %_idl.c %.h
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.a:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+top:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 327):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(TOPRESULT) \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes
+	
+
+byte-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 341):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT).cma \
+	REAL_RESULT="$(BCRESULT)" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+.SUFFIXES: .mli .ml .cmi .cmo .cmx .cma .cmxa .o .mly .di .d .a .idl .c .h
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+../typing/typer.cmi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+native-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 333):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT) \
+	REAL_RESULT="$(NCRESULT)" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	make_deps=yes
+	
+
+pbc: profiling-byte-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+pbcl: profiling-byte-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+tools.cmo: ../typing/typer.cmi
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.ml:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+libinstall: all
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 472):
+	@echo "\nInstalling library to: $(OCAML_LIB_INSTALL)"
+	@echo "Is this ok? (y/[n]) - \c"
+	@\
+	read ans; \
+	if [ "$$ans" != "y" ]; then \
+	echo Installation aborted.; exit 1; fi
+	@echo
+	-install -d $(OCAML_LIB_INSTALL)
+	for i in $(LIBINSTALL_FILES); \
+	do install -m 0644 $$i $(OCAML_LIB_INSTALL); done
+	@echo "\nInstallation successful."
+	
+
+# Pas une cible :
+.cmx:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+profiling-native-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 383):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT) \
+	REAL_RESULT="$(NCRESULT)" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	PROFILING="y" \
+	make_deps=yes
+	
+
+# Pas une cible :
+.c:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+libuninstall:
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 486):
+	@echo "\nUninstalling library from: $(OCAML_LIB_INSTALL)"
+	@echo "Is this ok? (y/[n]) - \c"
+	@\
+	read ans; \
+	if [ "$$ans" != "y" ]; then \
+	echo Uninstallation aborted.; exit 1; fi
+	@echo
+	cd $(OCAML_LIB_INSTALL); rm $(LIBINSTALL_FILES)
+	@echo "\nUninstallation successful."
+	
+
+.ml.cmo:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+pncl: profiling-native-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+debug-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 358):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT) \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes \
+	OCAMLFLAGS="-g $(OCAMLFLAGS)" \
+	OCAMLLDFLAGS="-g $(OCAMLLDFLAGS)"
+	
+
+profiling-byte-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 392):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT).cma \
+	REAL_RESULT="$(BCRESULT)" PROFILING="y" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+# Pas une cible :
+.mli:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+tools.cmx: ../typing/typer.cmx
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+../../make/OCamlMakefile:
+#  Recherche de règle implicite effectuée.
+#  Dernière modification 2004-03-06 23:58:32
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+
+# Pas une cible :
+.DEFAULT:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+%_idl.c:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+%.h:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.ml.cmi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+# Pas une cible :
+.cmo:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.cma:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+clean:
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 501):
+	rm -f $(TARGETS) $(TRASH)
+	rm -rf $(BCDIDIR) $(NCDIDIR) $(MLDEPDIR)
+	
+
+native-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 349):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT).cmxa \
+	REAL_RESULT="$(NCRESULT)" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+# Pas une cible :
+all:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.ml.cmx:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+# Pas une cible :
+.cmi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.idl:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.h:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+tools.cmi: tools.ml
+#  Recherche de règle implicite effectuée.
+#  Préfixe de schéma implicite/statique : « tools »
+#  Heure de modification jamais vérifiée.
+#  Fichier a été mis à jour.
+#  N'a pas pu être mis à jour.
+# automatique
+# @ := tools.cmi
+# automatique
+# % := 
+# automatique
+# * := tools
+# automatique
+# + := tools.ml
+# automatique
+# | := 
+# automatique
+# < := tools.ml
+# automatique
+# ^ := tools.ml
+# automatique
+# ? := tools.ml
+# variable set hash-table stats:
+# Load=8/32=25%, Rehash=0, Collisions=2/15=13%
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+# Pas une cible :
+.d:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.di:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+byte-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 322):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT) \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes
+	
+
+profiling-native-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 400):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT).cmxa \
+	REAL_RESULT="$(NCRESULT)" PROFILING="y" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+btyper-2005-06-30-native: tools.cmi tools.cmx
+#  Cible provenant de la ligne de commande.
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Dernière modification 2005-06-30 15:48:34
+#  Fichier n'a pas été mis à jour.
+# variable set hash-table stats:
+# Load=0/32=0%, Rehash=0, Collisions=0/6=0%
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 411):
+	$(REAL_OCAMLC) $(ALL_LDFLAGS) $(OBJ_LINK) -o $@ \
+	$(REAL_IMPL)
+	
+
+bc: byte-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+bcl: byte-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.c.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 452):
+	$(CC) -c $(CFLAGS) $(CINCFLAGS) -I$(OCAMLLIBPATH) \
+	$< -o $@
+	
+
+dc: debug-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+._d/tools.d: tools.ml
+#  Une valeur par défaut ou spécifiée dans la variable d'environnement MAKEFILES.
+#  Recherche de règle implicite effectuée.
+#  Préfixe de schéma implicite/statique : « tools »
+#  Dernière modification 2005-06-30 16:06:18
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 456):
+	@echo making $@ from $<
+	@d=`dirname $@`; \
+	if [ ! -d $$d ]; then mkdir -p $$d; fi
+	@$(OCAMLDEP) $(INCFLAGS) $< > $@
+	
+
+dcl: debug-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+pnc: profiling-native-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+debug-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 366):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT).cma \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes \
+	CREATE_LIB=yes \
+	OCAMLFLAGS="-g $(OCAMLFLAGS)" \
+	OCAMLLDFLAGS="-g $(OCAMLLDFLAGS)"
+	
+
+# Pas une cible :
+.cmxa:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+tools.ml:
+#  Recherche de règle implicite effectuée.
+#  Dernière modification 2004-04-14 13:38:26
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+
+nobackup:
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 506):
+	rm -f *.bak *~ *.dup
+	
+
+nc: native-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.mli.cmi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 430):
+	$(INTF_OCAMLC) -c $(THREAD_FLAG) $(OCAMLFLAGS) \
+	$(INCFLAGS) $<
+	
+
+ncl: native-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# files hash-table stats:
+# Load=64/1024=6%, Rehash=0, Collisions=106/346=31%
+# Chemins de Recherche VPATH
+
+# Pas de chemins de recherche « vpath ».
+
+# Pas de chemin de recherche général (variable « VPATH »).
+
+# Fin de la base de données de Make le Thu Jun 30 16:20:34 2005
+
+# make[1]: Leaving directory `/bombyx2/methodeb/Gna/brillant-cvs/brillant/bcaml/btyper/tools'
+
+# Base de données de Make, imprimée le Thu Jun 30 16:20:34 2005
+
+# Variables
+
+# makefile (from `../../make/OCamlMakefile', line 71)
+NCRESULT := btyper-2005-06-30-native
+# automatique
+<D = $(patsubst %/,%,$(dir $<))
+# automatique
+?F = $(notdir $?)
+# makefile (from `../../make/Make.gen', line 63)
+OPTIONS = --noweb
+# makefile (from `../../make/OCamlMakefile', line 123)
+OCAMLYACC := ocamlyacc
+# makefile (from `../../make/Make.gen', line 57)
+TYPEREXEC = btyper$(TAG)
+# makefile (from `../../make/Make.gen', line 30)
+LATEX2HTMLOPTIONS = /usr/share/texmf/tex/latex/misc/ocamlweb.sty
+# makefile (from `../../make/OCamlMakefile', line 164)
+SOURCE_DIRS := 
+# makefile (from `../../make/Make.gen', line 27)
+DVIPS = dvips
+# makefile (from `../../make/make.dotty', line 26)
+DOCDIR = ../docs/bcaml-dev/$(THISDIR)
+# makefile (from `../../make/OCamlMakefile', line 153)
+REAL_RESULT := 
+# makefile (from `../../make/OCamlMakefile', line 42)
+CLIBS := 
+# makefile (from `../../make/OCamlMakefile', line 58)
+YFLAGS := 
+# makefile (from `../../make/make.dotty', line 8)
+IDEPS = $(INCDIRS:%=-I %)
+# défaut
+CWEAVE = cweave
+# makefile (from `../../make/OCamlMakefile', line 87)
+OCAMLC := ocamlc
+# automatique
+?D = $(patsubst %/,%,$(dir $?))
+# automatique
+@D = $(patsubst %/,%,$(dir $@))
+# makefile (from `../../make/Make.gen', line 26)
+LATEX = latex
+# automatique
+@F = $(notdir $@)
+# défaut
+CURDIR := /bombyx2/methodeb/Gna/brillant-cvs/brillant/bcaml/btyper/tools
+# makefile (from `../../make/OCamlMakefile', line 160)
+BCDIDIR := ._bcdi
+# makefile (from `../../make/OCamlMakefile', line 157)
+SHELL := /bin/sh
+# défaut
+RM = rm -f
+# défaut
+CO = co
+# makefile (from `../../make/OCamlMakefile', line 205)
+IMPLX_INTF := tools.cmi tools.cmx
+# défaut
+COMPILE.mod = $(M2C) $(M2FLAGS) $(MODFLAGS) $(TARGET_ARCH)
+# makefile (from `../../make/Make.gen', line 54)
+PARSEREXEC = bparser$(TAG)
+# makefile (from `../../make/Make.gen', line 29)
+LATEX2HTML = hevea
+# makefile (from `../../make/OCamlMakefile', line 192)
+MLDEPS := ._d/tools.d
+# environnement
+_ = /usr/bin/make
+# makefile (from `../../make/OCamlMakefile', line 48)
+OCAMLLDFLAGS := 
+# défaut
+PREPROCESS.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -F
+# makefile (from `../../make/OCamlMakefile', line 254)
+DEPFLAGS := 
+# makefile (from `../../make/OCamlMakefile', line 248)
+REAL_OCAMLC := ocamlc
+# makefile (from `../../make/make.dotty', line 22)
+OWEBOPTS =  --header --no-web --no-preamble --no-index
+# défaut
+LINK.o = $(CC) $(LDFLAGS) $(TARGET_ARCH)
+# défaut
+OUTPUT_OPTION = -o $@
+# makefile (from `../../make/OCamlMakefile', line 203)
+IMPLO_INTF := tools.cmi tools.cmo
+# makefile (from `../../make/OCamlMakefile', line 187)
+OBJ_C := 
+# défaut
+COMPILE.cpp = $(COMPILE.cc)
+# makefile (from `../../make/Make.gen', line 52)
+BHLLNAME = bhll
+# makefile (from `../../Makefile.odoc', line 1)
+MAKEFILE_LIST :=  Makefile ../../make/Make.gen ../../make/make.dotty ../../make/OCamlMakefile ../../Makefile.odoc
+# makefile (from `../../make/OCamlMakefile', line 209)
+IMPL_CMX := tools.cmx
+# défaut
+LINK.p = $(PC) $(PFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# makefile (from `Makefile', line 9)
+SOURCES =  tools.ml 
+# makefile (from `../../make/OCamlMakefile', line 93)
+OCAMLOPT := ocamlopt
+# makefile (from `../../Makefile.odoc', line 11)
+ODOCDIR = $(TOPPATH)/odoc/$(DIR)
+# makefile (from `../../make/OCamlMakefile', line 161)
+NCDIDIR := ._ncdi
+# makefile (from `../../make/OCamlMakefile', line 246)
+SPECIAL_OCAMLFLAGS := 
+# makefile (from `../../make/OCamlMakefile', line 79)
+OCAML_LIB_INSTALL := /usr/lib/ocaml/contrib
+# makefile (from `../../make/Make.gen', line 14)
+VERSION = $(DATEISO)
+# défaut
+CC = cc
+# makefile (from `../../make/Make.gen', line 55)
+GOPEXEC = bgop$(TAG)
+# makefile (from `../../make/Make.gen', line 38)
+BCAMLRELEASE = bcaml-$(VERSION)
+# makefile (from `../../make/Make.gen', line 40)
+MACHTYPE = $(shell uname -m)
+# défaut
+CHECKOUT,v = +$(if $(wildcard $@),,$(CO) $(COFLAGS) $< $@)
+# makefile (from `../../make/OCamlMakefile', line 111)
+OCAMLDEP := ocamldep
+# makefile (from `../../make/Make.gen', line 62)
+OCAMLWEBOPTIONS = --noweb --no-preamble --no-index
+# défaut
+CPP = $(CC) -E
+# défaut
+LINK.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# environnement
+SSH_CONNECTION = 137.121.81.101 33094 137.121.81.118 22
+# makefile (from `../../make/OCamlMakefile', line 212)
+OBJ_FILES := tools.o  
+# environnement
+PATH = /usr/local/bin:/usr/bin:/bin:/usr/bin/X11:/usr/games
+# makefile (from `../../make/make.dotty', line 5)
+OCAMLDOT = @ocamldot
+# défaut
+LD = ld
+# défaut
+TEXI2DVI = texi2dvi
+# makefile (from `../../make/OCamlMakefile', line 170)
+DEP_MLI := 
+# makefile (from `../../make/OCamlMakefile', line 167)
+DEP_ML := ._d/tools.d
+# défaut
+YACC = yacc
+# makefile (from `../../make/OCamlMakefile', line 184)
+AUTO_IDL := $(subst ,,   )
+# makefile (from `../../make/OCamlMakefile', line 155)
+THREAD_FLAG := 
+# makefile (from `../../make/OCamlMakefile', line 177)
+DEP_MLY := $(subst ,, )
+# environnement
+SSH_TTY = /dev/pts/10
+# makefile (from `../../make/Make.gen', line 35)
+PSDIR = ps
+# défaut
+ARFLAGS = rv
+# défaut
+LINK.r = $(FC) $(FFLAGS) $(RFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# makefile (from `../../make/make.dotty', line 12)
+DOTOPTS =  -fullgraph 
+# défaut
+LINT = lint
+# défaut
+COMPILE.f = $(FC) $(FFLAGS) $(TARGET_ARCH) -c
+# makefile (from `../../make/OCamlMakefile', line 251)
+REAL_IMPL_INTF := tools.cmi tools.cmo
+# défaut
+LINT.c = $(LINT) $(LINTFLAGS) $(CPPFLAGS) $(TARGET_ARCH)
+# makefile (from `../../make/OCamlMakefile', line 53)
+OCAMLCPFLAGS := a
+# makefile (from `../../make/OCamlMakefile', line 24)
+TOPSUFFIX := .top
+# défaut
+YACC.y = $(YACC) $(YFLAGS)
+# makefile (from `../../make/OCamlMakefile', line 135)
+MAYBE_IDL_HEADER := -header
+# défaut
+AR = ar
+# makefile (from `../../make/OCamlMakefile', line 75)
+OCAMLLIBPATH := /usr/lib/ocaml
+# makefile (from `../../make/OCamlMakefile', line 129)
+CAMLIDL := camlidl
+# makefile (from `../../make/OCamlMakefile', line 63)
+LDFLAGS := 
+# makefile (from `../../make/OCamlMakefile', line 72)
+TOPRESULT := btyper-2005-06-30-native.top
+# défaut
+TANGLE = tangle
+# makefile (from `../../make/Make.gen', line 45)
+TAG = -$(VERSION)-$(ARCH)
+# défaut
+GET = get
+# automatique
+%F = $(notdir $%)
+# makefile (from `../../make/OCamlMakefile', line 211)
+OBJ_LINK := $(subst ,, )
+# makefile (from `../../make/OCamlMakefile', line 191)
+ALL_DEPS := ._d/tools.d      
+# environnement
+DISPLAY = localhost:10.0
+# makefile (from `../../make/OCamlMakefile', line 50)
+OCAMLBLDFLAGS := 
+# défaut
+COMPILE.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# makefile (from `Makefile', line 4)
+TOPPATH = ../..
+# défaut
+CTANGLE = ctangle
+# makefile (from `../../make/OCamlMakefile', line 194)
+BCDEPIS := 
+# makefile (from `../../make/OCamlMakefile', line 44)
+OCAMLFLAGS := 
+# défaut
+.LIBPATTERNS = lib%.so lib%.a
+# défaut
+LINK.C = $(LINK.cc)
+# environnement
+PWD = /bombyx2/methodeb/Gna/brillant-cvs/brillant/bcaml/btyper/tools
+# makefile (from `../../make/OCamlMakefile', line 193)
+MLIDEPS := 
+# makefile (from `../../make/OCamlMakefile', line 174)
+AUTO_MLL := 
+# makefile (from `../../make/OCamlMakefile', line 180)
+FILTERED_IDL := 
+# makefile (from `../../make/OCamlMakefile', line 252)
+IMPL_SUF := .cmo
+# défaut
+LINK.S = $(CC) $(ASFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_MACH)
+# défaut
+PREPROCESS.r = $(FC) $(FFLAGS) $(RFLAGS) $(TARGET_ARCH) -F
+# automatique
+*D = $(patsubst %/,%,$(dir $*))
+# makefile (from `../../make/OCamlMakefile', line 45)
+OCAMLNCFLAGS := 
+# défaut
+LINK.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# makefile (from `../../make/OCamlMakefile', line 117)
+OCAMLLEX := ocamllex
+# défaut
+LINK.s = $(CC) $(ASFLAGS) $(LDFLAGS) $(TARGET_MACH)
+# environnement
+HOME = /estas/methodeb
+# makefile (from `../../make/OCamlMakefile', line 62)
+CFLAGS := 
+# makefile (from `../../make/Make.gen', line 58)
+BHLLEXEC = bhll$(TAG)
+# makefile (from `../../make/Make.gen', line 51)
+TYPERNAME = btyper
+# makefile (from `../../make/OCamlMakefile', line 105)
+OCAMLCP := ocamlcp
+# makefile (from `../../make/OCamlMakefile', line 49)
+OCAMLNLDFLAGS := 
+# makefile (from `../../make/OCamlMakefile', line 195)
+NCDEPIS := 
+# environnement
+LOGNAME = methodeb
+# makefile (from `../../make/OCamlMakefile', line 250)
+REAL_IMPL := tools.cmo
+# makefile (from `../../make/OCamlMakefile', line 138)
+NOIDLHEADER := 
+# makefile (from `../../make/OCamlMakefile', line 38)
+OCAML_DEFAULT_DIRS := 
+# makefile (from `../../make/OCamlMakefile', line 186)
+FILTERED_C := 
+# automatique
+^D = $(patsubst %/,%,$(dir $^))
+# makefile (from `../../make/OCamlMakefile', line 207)
+INTF := tools.cmi
+# makefile (from `../../make/Make.gen', line 48)
+PARSERNAME = bparser
+# makefile (from `../../make/Make.gen', line 12)
+DISTRIB = 0.35
+# makefile (from `../../make/OCamlMakefile', line 189)
+AUTO_TARGETS := $(subst ,,      )
+# makefile (from `../../make/OCamlMakefile', line 182)
+C_IDL := $(subst ,, )
+# défaut
+MAKE = $(MAKE_COMMAND)
+# makefile (from `../../make/Make.gen', line 41)
+OSTYPE = $(shell uname -s)
+# environnement
+SHLVL = 1
+# makefile (from `../../make/OCamlMakefile', line 178)
+AUTO_MLY := $(subst ,, )
+# défaut
+AS = as
+# défaut
+PREPROCESS.S = $(CC) -E $(CPPFLAGS)
+# makefile (from `../../make/OCamlMakefile', line 266)
+ALL_LDFLAGS = $(INCFLAGS) $(OCAMLLDFLAGS) $(OCAMLBLDFLAGS) $(COMMON_LDFLAGS) $(LIBS:%=%.cma)
+# défaut
+COMPILE.p = $(PC) $(PFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# défaut
+MAKE_VERSION := 3.80
+# makefile (from `../../make/OCamlMakefile', line 34)
+THREADS := 
+# environnement
+USER = methodeb
+# défaut
+FC = f77
+# makefile (from `../../make/Make.gen', line 32)
+TEXDIR = tex
+# makefile (from `../../make/Make.gen', line 28)
+PDFLATEX = ps2pdf
+# automatique
+%D = $(patsubst %/,%,$(dir $%))
+# makefile (from `../../make/OCamlMakefile', line 20)
+BCSUFFIX := 
+# makefile (from `../../make/OCamlMakefile', line 46)
+OCAMLBCFLAGS := 
+# makefile (from `Makefile', line 25)
+INCDIRS =  ../lib ../blast ../parser ../txt ../typing 
+# makefile (from `../../Makefile.odoc', line 20)
+DOCS = $(patsubst %.mll, , $(DOC1))
+# défaut
+WEAVE = weave
+# défaut
+MAKE_COMMAND := make
+# défaut
+LINK.cpp = $(LINK.cc)
+# makefile (from `../../make/Make.gen', line 33)
+HTMLDIR = html
+# défaut
+F77 = $(FC)
+# environnement
+OLDPWD = /bombyx2/methodeb/Gna/brillant-cvs/brillant/bcaml/btyper
+# défaut
+.VARIABLES := 
+# défaut
+PC = pc
+# automatique
+*F = $(notdir $*)
+# makefile (from `../../make/OCamlMakefile', line 224)
+CINCFLAGS :=  -I../lib -I../blast -I../parser -I../txt -I../typing 
+# makefile (from `../../make/OCamlMakefile', line 214)
+TARGETS := btyper-2005-06-30-native btyper-2005-06-30-native.a btyper-2005-06-30-native.cma btyper-2005-06-30-native.cmxa btyper-2005-06-30-native.top tools.cmi tools.cmo tools.cmx tools.o
+# makefile (from `../../make/Make.gen', line 49)
+GOPNAME = bgop
+# défaut
+COMPILE.def = $(M2C) $(M2FLAGS) $(DEFFLAGS) $(TARGET_ARCH)
+# défaut
+LEX = lex
+# makefile (from `../../make/Make.gen', line 43)
+ARCH = native
+# makefile
+MAKEFLAGS = p
+# environnement
+MFLAGS = -p
+# environnement
+SSH_CLIENT = 137.121.81.101 33094 22
+# environnement
+MAIL = /var/mail/methodeb
+# défaut
+LEX.l = $(LEX) $(LFLAGS) -t
+# makefile (from `../../make/OCamlMakefile', line 172)
+FILTERED_MLL := 
+# automatique
++D = $(patsubst %/,%,$(dir $+))
+# défaut
+COMPILE.r = $(FC) $(FFLAGS) $(RFLAGS) $(TARGET_ARCH) -c
+# makefile (from `../../make/OCamlMakefile', line 70)
+BCRESULT := btyper-2005-06-30-native
+# makefile (from `../../make/OCamlMakefile', line 21)
+NCSUFFIX := 
+# automatique
++F = $(notdir $+)
+# défaut
+M2C = m2c
+# makefile (from `../../make/OCamlMakefile', line 183)
+OBJ_C_IDL := 
+# makefile (from `../../make/OCamlMakefile', line 152)
+MAYBE_IDL := 
+# makefile (from `../../make/OCamlMakefile', line 309)
+ALL_OCAMLCFLAGS :=    -I ../lib -I ../blast -I ../parser -I ../txt -I ../typing  
+# makefile (from `../../make/OCamlMakefile', line 197)
+ALLML := tools.ml
+# makefile (from `../../make/OCamlMakefile', line 163)
+FILTERED := tools.ml
+# makefile (from `../../make/Make.gen', line 56)
+UNFOLDEXEC = bunfold$(TAG)
+# makefile (from `../../make/OCamlMakefile', line 223)
+INCFLAGS :=  -I ../lib -I ../blast -I ../parser -I ../txt -I ../typing 
+# makefile (from `../../make/OCamlMakefile', line 169)
+FILTERED_MLI := 
+# makefile (from `../../Makefile.odoc', line 18)
+DOC1 = $(patsubst %.mly, , $(SOURCES))
+# makefile (from `../../make/OCamlMakefile', line 166)
+FILTERED_ML := tools.ml
+# makefile (from `../../make/OCamlMakefile', line 59)
+IDLFLAGS := 
+# défaut
+MAKEFILES := 
+# makefile (from `../../make/OCamlMakefile', line 176)
+FILTERED_MLY := 
+# défaut
+COMPILE.cc = $(CXX) $(CXXFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# makefile (from `../../make/OCamlMakefile', line 66)
+TRASH := 
+# automatique
+<F = $(notdir $<)
+# makefile (from `../../make/OCamlMakefile', line 240)
+COMMON_LDFLAGS :=   -ccopt -L../lib -ccopt -L../blast -ccopt -L../parser -ccopt -L../txt -ccopt -L../typing   
+# défaut
+CXX = g++
+# makefile (from `../../make/make.dotty', line 15)
+OCAMLWEB = ocamlweb
+# défaut
+COFLAGS = 
+# makefile (from `../../make/OCamlMakefile', line 99)
+OCAMLMKTOP := ocamlmktop
+# makefile (from `../../make/Make.gen', line 34)
+DVIDIR = dvi
+# défaut
+COMPILE.C = $(COMPILE.cc)
+# makefile (from `../../make/OCamlMakefile', line 227)
+INTF_OCAMLC := ocamlc
+# makefile (from `../../make/OCamlMakefile', line 255)
+MAKE_DEPS := ._d/tools.d 
+# environnement
+TMOUT = 900
+# makefile (from `Makefile', line 41)
+LIBS =  unix  str  libBtyperlib  libBtyperblast  libBtyperparser libBtypertxt libBtypertyping
+# automatique
+^F = $(notdir $^)
+# défaut
+COMPILE.S = $(CC) $(ASFLAGS) $(CPPFLAGS) $(TARGET_MACH) -c
+# makefile (from `../../make/OCamlMakefile', line 173)
+DEP_MLL := 
+# makefile (from `../../make/OCamlMakefile', line 208)
+IMPL_CMO := tools.cmo
+# défaut
+LINK.F = $(FC) $(FFLAGS) $(CPPFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# défaut
+SUFFIXES := .out .a .ln .o .c .cc .C .cpp .p .f .F .r .y .l .s .S .mod .sym .def .h .info .dvi .tex .texinfo .texi .txinfo .w .ch .web .sh .elc .el
+# défaut
+COMPILE.c = $(CC) $(CFLAGS) $(CPPFLAGS) $(TARGET_ARCH) -c
+# makefile (from `../../make/OCamlMakefile', line 181)
+DEP_IDL := $(subst ,, )
+# makefile (from `../../Makefile.odoc', line 24)
+ODOCOPTS = -html -d $(ODOCDIR)  $(INCDIRS:%=-I %) 
+# makefile (from `../../Makefile.odoc', line 13)
+ODOC = ocamldoc -v
+# makefile (from `../../make/Make.gen', line 9)
+DATEISO = $(shell date -I)
+# défaut
+COMPILE.s = $(AS) $(ASFLAGS) $(TARGET_MACH)
+# makefile (from `Makefile', line 32)
+LIBDIRS =  ../lib ../blast  ../parser  ../txt ../typing 
+# makefile (from `../../make/OCamlMakefile', line 154)
+CAMLIDLFLAGS := 
+# environnement
+MAKELEVEL := 0
+# défaut
+MAKEINFO = makeinfo
+# makefile (from `../../make/Make.gen', line 50)
+UNFOLDNAME = bunfold
+# makefile (from `../../make/Make.gen', line 36)
+PDFDIR = pdf
+# défaut
+TEX = tex
+# makefile (from `../../make/OCamlMakefile', line 132)
+OCAMLIDL := 
+# makefile (from `Makefile', line 13)
+RESULT = $(TYPEREXEC)
+# environnement
+LANG = fr_FR
+# environnement
+TERM = rxvt
+# défaut
+F77FLAGS = $(FFLAGS)
+# défaut
+LINK.f = $(FC) $(FFLAGS) $(LDFLAGS) $(TARGET_ARCH)
+# makefile (from `../../make/OCamlMakefile', line 159)
+MLDEPDIR := ._d
+# makefile (from `../../make/Make.gen', line 17)
+OCAMLMAKEFILE = $(TOPPATH)/make/OCamlMakefile
+# variable set hash-table stats:
+# Load=236/1024=23%, Rehash=0, Collisions=129/538=24%
+
+# Répertoires
+
+# SCCS : statut indisponible.
+# ../.. (périphérique 776, inode 443831) : 31 fichiers, 21 impossibilités.
+# . (périphérique 776, inode 443983) : 14 fichiers, 21 impossibilités.
+# ../../SCCS : statut indisponible.
+# ../../make (périphérique 776, inode 281414) : 6 fichiers, 63 impossibilités.
+# ../../RCS : statut indisponible.
+# ../../make/SCCS : statut indisponible.
+# ../../make/RCS : statut indisponible.
+# RCS : statut indisponible.
+
+# 51 fichiers, 105 impossibilities in 9 directories.
+
+# Régles Implicites
+
+%.top: tools.cmi tools.cmo
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 415):
+	$(OCAMLMKTOP) $(ALL_LDFLAGS) $(OBJ_LINK) -o $@ \
+	$(REAL_IMPL)
+	
+
+%.cma: tools.cmi tools.cmo
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 422):
+	$(REAL_OCAMLC) -a $(ALL_LDFLAGS) $(OBJ_LINK) -o $@ \
+	$(OCAMLBLDFLAGS) $(REAL_IMPL)
+	
+
+%.cmxa %.a: tools.cmi tools.cmo
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 426):
+	$(OCAMLOPT) -a $(ALL_LDFLAGS) $(OBJ_LINK) \
+	$(OCAMLNLDFLAGS) -o $@ $(REAL_IMPL)
+	
+
+%.ml: %.mll
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 438):
+	$(OCAMLLEX) $<
+	
+
+%.ml %.mli: %.mly
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 442):
+	$(OCAMLYACC) $(YFLAGS) $<
+	
+
+%.ml %.mli %_idl.c %.h: %.idl
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 446):
+	$(CAMLIDL) $(MAYBE_IDL_HEADER) $(IDLFLAGS) \
+	$(CAMLIDLFLAGS) $<
+	@if [ $(NOIDLHEADER) ]; then touch $*.h; fi;
+	mv $*.c $*_idl.c
+	
+
+._d/%.d: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 456):
+	@echo making $@ from $<
+	@d=`dirname $@`; \
+	if [ ! -d $$d ]; then mkdir -p $$d; fi
+	@$(OCAMLDEP) $(INCFLAGS) $< > $@
+	
+
+._bcdi/%.di ._ncdi/%.di: %.mli
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 462):
+	@echo making $@ from $<
+	@d=`dirname $@`; \
+	if [ ! -d $$d ]; then mkdir -p $$d; fi
+	@$(OCAMLDEP) $(DEPFLAGS) $(INCFLAGS) $< > $@
+	
+
+%.out:
+
+%.a:
+
+%.ln:
+
+%.o:
+
+%: %.o
+#  commandes à exécuter (commande interne):
+	$(LINK.o) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.c:
+
+%: %.c
+#  commandes à exécuter (commande interne):
+	$(LINK.c) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.ln: %.c
+#  commandes à exécuter (commande interne):
+	$(LINT.c) -C$* $<
+
+%.o: %.c
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 452):
+	$(CC) -c $(CFLAGS) $(CINCFLAGS) -I$(OCAMLLIBPATH) \
+	$< -o $@
+	
+
+%.cc:
+
+%: %.cc
+#  commandes à exécuter (commande interne):
+	$(LINK.cc) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.cc
+#  commandes à exécuter (commande interne):
+	$(COMPILE.cc) $(OUTPUT_OPTION) $<
+
+%.C:
+
+%: %.C
+#  commandes à exécuter (commande interne):
+	$(LINK.C) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.C
+#  commandes à exécuter (commande interne):
+	$(COMPILE.C) $(OUTPUT_OPTION) $<
+
+%.cpp:
+
+%: %.cpp
+#  commandes à exécuter (commande interne):
+	$(LINK.cpp) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.cpp
+#  commandes à exécuter (commande interne):
+	$(COMPILE.cpp) $(OUTPUT_OPTION) $<
+
+%.p:
+
+%: %.p
+#  commandes à exécuter (commande interne):
+	$(LINK.p) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.p
+#  commandes à exécuter (commande interne):
+	$(COMPILE.p) $(OUTPUT_OPTION) $<
+
+%.f:
+
+%: %.f
+#  commandes à exécuter (commande interne):
+	$(LINK.f) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.f
+#  commandes à exécuter (commande interne):
+	$(COMPILE.f) $(OUTPUT_OPTION) $<
+
+%.F:
+
+%: %.F
+#  commandes à exécuter (commande interne):
+	$(LINK.F) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.F
+#  commandes à exécuter (commande interne):
+	$(COMPILE.F) $(OUTPUT_OPTION) $<
+
+%.f: %.F
+#  commandes à exécuter (commande interne):
+	$(PREPROCESS.F) $(OUTPUT_OPTION) $<
+
+%.r:
+
+%: %.r
+#  commandes à exécuter (commande interne):
+	$(LINK.r) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.r
+#  commandes à exécuter (commande interne):
+	$(COMPILE.r) $(OUTPUT_OPTION) $<
+
+%.f: %.r
+#  commandes à exécuter (commande interne):
+	$(PREPROCESS.r) $(OUTPUT_OPTION) $<
+
+%.y:
+
+%.ln: %.y
+#  commandes à exécuter (commande interne):
+	$(YACC.y) $< 
+	$(LINT.c) -C$* y.tab.c 
+	$(RM) y.tab.c
+
+%.c: %.y
+#  commandes à exécuter (commande interne):
+	$(YACC.y) $< 
+	mv -f y.tab.c $@
+
+%.l:
+
+%.ln: %.l
+#  commandes à exécuter (commande interne):
+	@$(RM) $*.c
+	$(LEX.l) $< > $*.c
+	$(LINT.c) -i $*.c -o $@
+	$(RM) $*.c
+
+%.c: %.l
+#  commandes à exécuter (commande interne):
+	@$(RM) $@ 
+	$(LEX.l) $< > $@
+
+%.r: %.l
+#  commandes à exécuter (commande interne):
+	$(LEX.l) $< > $@ 
+	mv -f lex.yy.r $@
+
+%.s:
+
+%: %.s
+#  commandes à exécuter (commande interne):
+	$(LINK.s) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.s
+#  commandes à exécuter (commande interne):
+	$(COMPILE.s) -o $@ $<
+
+%.S:
+
+%: %.S
+#  commandes à exécuter (commande interne):
+	$(LINK.S) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+%.o: %.S
+#  commandes à exécuter (commande interne):
+	$(COMPILE.S) -o $@ $<
+
+%.s: %.S
+#  commandes à exécuter (commande interne):
+	$(PREPROCESS.S) $< > $@
+
+%.mod:
+
+%: %.mod
+#  commandes à exécuter (commande interne):
+	$(COMPILE.mod) -o $@ -e $@ $^
+
+%.o: %.mod
+#  commandes à exécuter (commande interne):
+	$(COMPILE.mod) -o $@ $<
+
+%.sym:
+
+%.def:
+
+%.sym: %.def
+#  commandes à exécuter (commande interne):
+	$(COMPILE.def) -o $@ $<
+
+%.h:
+
+%.info:
+
+%.dvi:
+
+%.tex:
+
+%.dvi: %.tex
+#  commandes à exécuter (commande interne):
+	$(TEX) $<
+
+%.texinfo:
+
+%.info: %.texinfo
+#  commandes à exécuter (commande interne):
+	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+
+%.dvi: %.texinfo
+#  commandes à exécuter (commande interne):
+	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+
+%.texi:
+
+%.info: %.texi
+#  commandes à exécuter (commande interne):
+	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+
+%.dvi: %.texi
+#  commandes à exécuter (commande interne):
+	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+
+%.txinfo:
+
+%.info: %.txinfo
+#  commandes à exécuter (commande interne):
+	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+
+%.dvi: %.txinfo
+#  commandes à exécuter (commande interne):
+	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+
+%.w:
+
+%.c: %.w
+#  commandes à exécuter (commande interne):
+	$(CTANGLE) $< - $@
+
+%.tex: %.w
+#  commandes à exécuter (commande interne):
+	$(CWEAVE) $< - $@
+
+%.ch:
+
+%.web:
+
+%.p: %.web
+#  commandes à exécuter (commande interne):
+	$(TANGLE) $<
+
+%.tex: %.web
+#  commandes à exécuter (commande interne):
+	$(WEAVE) $<
+
+%.sh:
+
+%: %.sh
+#  commandes à exécuter (commande interne):
+	cat $< >$@ 
+	chmod a+x $@
+
+%.elc:
+
+%.el:
+
+%.mli:
+
+%.cmi: %.mli
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 430):
+	$(INTF_OCAMLC) -c $(THREAD_FLAG) $(OCAMLFLAGS) \
+	$(INCFLAGS) $<
+	
+
+%.ml:
+
+%.o: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.cmi: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.cmo: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.cmx: %.ml
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+%.cmi:
+
+%.cmo:
+
+%.cmx:
+
+%.cma:
+
+%.cmxa:
+
+%.mly:
+
+%.di:
+
+%.d:
+
+%.idl:
+
+(%): %
+#  commandes à exécuter (commande interne):
+	$(AR) $(ARFLAGS) $@ $<
+
+%.out: %
+#  commandes à exécuter (commande interne):
+	@rm -f $@ 
+	cp $< $@
+
+%.c: %.w %.ch
+#  commandes à exécuter (commande interne):
+	$(CTANGLE) $^ $@
+
+%.tex: %.w %.ch
+#  commandes à exécuter (commande interne):
+	$(CWEAVE) $^ $@
+
+%:: %,v
+#  commandes à exécuter (commande interne):
+	$(CHECKOUT,v)
+
+%:: RCS/%,v
+#  commandes à exécuter (commande interne):
+	$(CHECKOUT,v)
+
+%:: RCS/%
+#  commandes à exécuter (commande interne):
+	$(CHECKOUT,v)
+
+%:: s.%
+#  commandes à exécuter (commande interne):
+	$(GET) $(GFLAGS) $(SCCS_OUTPUT_OPTION) $<
+
+%:: SCCS/s.%
+#  commandes à exécuter (commande interne):
+	$(GET) $(GFLAGS) $(SCCS_OUTPUT_OPTION) $<
+
+# 110 règles implicites, 5 (4,5%) terminales.
+
+# Valeurs de variable avec patron spécifique
+
+# pas de valeurs de variable avec patron spécifique
+
+# Fichiers
+
+# Pas une cible :
+.web.p:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(TANGLE) $<
+
+# Pas une cible :
+.l.r:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LEX.l) $< > $@ 
+	mv -f lex.yy.r $@
+
+dotty:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/make.dotty », ligne 33):
+	@mkdir -p $(DOCDIR)
+	@ocamldep $(IDEPS) $(SOURCES) > $(DOCDIR)/deps ;
+	$(OCAMLDOT) $(DOTOPTS) $(DOCDIR)/deps > $(DOCDIR)/dots ;
+	@dot -Tps -o $(DOCDIR)/dots.ps $(DOCDIR)/dots
+	
+
+# Pas une cible :
+.dvi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.F.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.F) $(OUTPUT_OPTION) $<
+
+# Pas une cible :
+%.mli:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+all: native-code
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+# variable set hash-table stats:
+# Load=0/32=0%, Rehash=0, Collisions=0/17=0%
+#  commandes à exécuter (de « Makefile », ligne 16):
+	@echo " ========================================================"
+	@echo " Seems OK for $(RESULT)"
+	@echo " ========================================================"
+	
+
+# Pas une cible :
+.y.ln:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(YACC.y) $< 
+	$(LINT.c) -C$* y.tab.c 
+	$(RM) y.tab.c
+
+# Pas une cible :
+.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.o) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+# Pas une cible :
+.y:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.def.sym:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.def) -o $@ $<
+
+profiling-byte-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 375):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT) \
+	REAL_RESULT="$(BCRESULT)" PROFILING="y" \
+	make_deps=yes
+	
+
+# Pas une cible :
+../../make/Make.gen:
+#  Recherche de règle implicite effectuée.
+#  Dernière modification 2004-03-06 23:58:32
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+
+.PHONY: libinstall libuninstall clean nobackup
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.p.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.p) $(OUTPUT_OPTION) $<
+
+# Pas une cible :
+.p:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.p) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+# Pas une cible :
+.txinfo.dvi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+
+odoc-purge:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../Makefile.odoc », ligne 34):
+	# Nettoyage génération LaTeX
+	rm -rf ocamldoc*	
+	
+
+.PRECIOUS: %.ml %.ml %.mli %.ml %.mli %_idl.c %.h
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+profiling-byte-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 392):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT).cma \
+	REAL_RESULT="$(BCRESULT)" PROFILING="y" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+# Pas une cible :
+.a:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.l.ln:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	@$(RM) $*.c
+	$(LEX.l) $< > $*.c
+	$(LINT.c) -i $*.c -o $@
+	$(RM) $*.c
+
+# Pas une cible :
+.w.c:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(CTANGLE) $< - $@
+
+# Pas une cible :
+.texi.dvi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+
+# Pas une cible :
+.sh:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	cat $< >$@ 
+	chmod a+x $@
+
+top:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 327):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(TOPRESULT) \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes
+	
+
+# Pas une cible :
+%.ml:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.cc:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.cc) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+byte-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 341):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT).cma \
+	REAL_RESULT="$(BCRESULT)" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+# Pas une cible :
+.cc.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.cc) $(OUTPUT_OPTION) $<
+
+# Pas une cible :
+.def:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.SUFFIXES: .out .a .ln .o .c .cc .C .cpp .p .f .F .r .y .l .s .S .mod .sym .def .h .info .dvi .tex .texinfo .texi .txinfo .w .ch .web .sh .elc .el .mli .ml .cmi .cmo .cmx .cma .cmxa .o .mly .di .d .a .idl .c .h
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.c.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 452):
+	$(CC) -c $(CFLAGS) $(CINCFLAGS) -I$(OCAMLLIBPATH) \
+	$< -o $@
+	
+
+# Pas une cible :
+Makefile:
+#  Recherche de règle implicite effectuée.
+#  Dernière modification 2004-10-12 15:15:51
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+
+# Pas une cible :
+.r.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.r) $(OUTPUT_OPTION) $<
+
+native-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Préfixe de schéma implicite/statique : «  »
+#  Heure de modification jamais vérifiée.
+#  Fichier a été mis à jour.
+#  N'a pas pu être mis à jour.
+# automatique
+# @ := native-code
+# automatique
+# % := 
+# automatique
+# * := 
+# automatique
+# + := 
+# automatique
+# | := 
+# automatique
+# < := 
+# automatique
+# ^ := 
+# automatique
+# ? := 
+# variable set hash-table stats:
+# Load=8/32=25%, Rehash=0, Collisions=3/25=12%
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 333):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT) \
+	REAL_RESULT="$(NCRESULT)" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	make_deps=yes
+	
+
+# Pas une cible :
+.r:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.r) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+pbc: profiling-byte-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+pbcl: profiling-byte-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.ml:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.info:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.elc:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.l.c:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	@$(RM) $@ 
+	$(LEX.l) $< > $@
+
+libinstall: all
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 472):
+	@echo "\nInstalling library to: $(OCAML_LIB_INSTALL)"
+	@echo "Is this ok? (y/[n]) - \c"
+	@\
+	read ans; \
+	if [ "$$ans" != "y" ]; then \
+	echo Installation aborted.; exit 1; fi
+	@echo
+	-install -d $(OCAML_LIB_INSTALL)
+	for i in $(LIBINSTALL_FILES); \
+	do install -m 0644 $$i $(OCAML_LIB_INSTALL); done
+	@echo "\nInstallation successful."
+	
+
+# Pas une cible :
+.cmx:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.out:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+profiling-native-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 383):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT) \
+	REAL_RESULT="$(NCRESULT)" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	PROFILING="y" \
+	make_deps=yes
+	
+
+# Pas une cible :
+.C:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.C) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+libuninstall:
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 486):
+	@echo "\nUninstalling library from: $(OCAML_LIB_INSTALL)"
+	@echo "Is this ok? (y/[n]) - \c"
+	@\
+	read ans; \
+	if [ "$$ans" != "y" ]; then \
+	echo Uninstallation aborted.; exit 1; fi
+	@echo
+	cd $(OCAML_LIB_INSTALL); rm $(LIBINSTALL_FILES)
+	@echo "\nUninstallation successful."
+	
+
+# Pas une cible :
+.r.f:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(PREPROCESS.r) $(OUTPUT_OPTION) $<
+
+# Pas une cible :
+.S:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.S) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+# Pas une cible :
+.texinfo.info:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+
+# Pas une cible :
+.c:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.c) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+# Pas une cible :
+.w.tex:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(CWEAVE) $< - $@
+
+# Pas une cible :
+.c.ln:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINT.c) -C$* $<
+
+# Pas une cible :
+.s.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.s) -o $@ $<
+
+# Pas une cible :
+.s:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.s) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+pncl: profiling-native-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+../../make/make.dotty:
+#  Recherche de règle implicite effectuée.
+#  Dernière modification 2004-03-07 00:00:14
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+
+debug-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 358):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT) \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes \
+	OCAMLFLAGS="-g $(OCAMLFLAGS)" \
+	OCAMLLDFLAGS="-g $(OCAMLLDFLAGS)"
+	
+
+# Pas une cible :
+.texinfo.dvi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(TEXI2DVI) $(TEXI2DVI_FLAGS) $<
+
+# Pas une cible :
+.el:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.ml.cmo:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+# Pas une cible :
+.texinfo:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.mli:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.y.c:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(YACC.y) $< 
+	mv -f y.tab.c $@
+
+# Pas une cible :
+.web.tex:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(WEAVE) $<
+
+# Pas une cible :
+.texi.info:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+
+# Pas une cible :
+../../make/OCamlMakefile:
+#  Recherche de règle implicite effectuée.
+#  Dernière modification 2004-03-06 23:58:32
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+
+# Pas une cible :
+.mly:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.DEFAULT:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+%_idl.c:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+%.h:
+#  Fichier précieux (dépendance de .PRECIOUS).
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.ml.cmi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+# Pas une cible :
+.cmo:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.tex.dvi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(TEX) $<
+
+# Pas une cible :
+.cma:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.cpp.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.cpp) $(OUTPUT_OPTION) $<
+
+# Pas une cible :
+.cpp:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.cpp) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+clean:
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 501):
+	rm -f $(TARGETS) $(TRASH)
+	rm -rf $(BCDIDIR) $(NCDIDIR) $(MLDEPDIR)
+	
+
+# Pas une cible :
+.C.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.C) $(OUTPUT_OPTION) $<
+
+# Pas une cible :
+.ln:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.texi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.txinfo:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+native-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 349):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT).cmxa \
+	REAL_RESULT="$(NCRESULT)" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+# Pas une cible :
+.tex:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+ocamldoc:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../Makefile.odoc », ligne 30):
+	mkdir -p $(ODOCDIR)
+	$(ODOC) $(ODOCOPTS) -sort $(DOCS)
+	
+
+.ml.cmx:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+# Pas une cible :
+.cmi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.txinfo.info:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(MAKEINFO) $(MAKEINFO_FLAGS) $< -o $@
+
+# Pas une cible :
+.idl:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.h:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+docs: ocamlweb dotty
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/make.dotty », ligne 30):
+	@ls -l $(DOCDIR)
+	
+
+# Pas une cible :
+.l:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.ch:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+ocamlweb:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/make.dotty », ligne 39):
+	mkdir -p $(DOCDIR)
+	@for i in $(SOURCES); do\
+	echo $$i ;\
+	$(OCAMLWEB) $(OWEBOPTS) $$i -o $(DOCDIR)/$$i.tex ;\
+	done
+	
+
+# Pas une cible :
+.d:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.di:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+byte-code:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 322):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT) \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes
+	
+
+profiling-native-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 400):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(NCRESULT).cmxa \
+	REAL_RESULT="$(NCRESULT)" PROFILING="y" \
+	REAL_OCAMLC="$(OCAMLOPT)" \
+	CREATE_LIB=yes \
+	make_deps=yes
+	
+
+# Pas une cible :
+.S.s:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(PREPROCESS.S) $< > $@
+
+# Pas une cible :
+.mod:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.mod) -o $@ -e $@ $^
+
+# Pas une cible :
+.mod.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.mod) -o $@ $<
+
+# Pas une cible :
+.F.f:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(PREPROCESS.F) $(OUTPUT_OPTION) $<
+
+.ml.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 434):
+	$(REAL_OCAMLC) -c $(ALL_OCAMLCFLAGS) $<
+	
+
+bc: byte-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.w:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+bcl: byte-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.S.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.S) -o $@ $<
+
+dc: debug-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+../../Makefile.odoc:
+#  Recherche de règle implicite effectuée.
+#  Dernière modification 2005-06-30 14:24:56
+#  Fichier a été mis à jour.
+#  Mise à jour réussie
+
+dcl: debug-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+pnc: profiling-native-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+debug-code-library:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 366):
+	@$(MAKE) -r -f $(OCAMLMAKEFILE) $(BCRESULT).cma \
+	REAL_RESULT="$(BCRESULT)" make_deps=yes \
+	CREATE_LIB=yes \
+	OCAMLFLAGS="-g $(OCAMLFLAGS)" \
+	OCAMLLDFLAGS="-g $(OCAMLLDFLAGS)"
+	
+
+# Pas une cible :
+.cmxa:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.F:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.F) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+nobackup:
+#  Cible factice (dépendance de .PHONY).
+#  Recherche de règle implicite n'a pas été effectuée.
+# Fichier inexistant.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 506):
+	rm -f *.bak *~ *.dup
+	
+
+nc: native-code
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.web:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+.mli.cmi:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (de « ../../make/OCamlMakefile », ligne 430):
+	$(INTF_OCAMLC) -c $(THREAD_FLAG) $(OCAMLFLAGS) \
+	$(INCFLAGS) $<
+	
+
+ncl: native-code-library
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.sym:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+
+# Pas une cible :
+.f:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(LINK.f) $^ $(LOADLIBES) $(LDLIBS) -o $@
+
+# Pas une cible :
+.f.o:
+#  Recherche de règle implicite n'a pas été effectuée.
+#  Heure de modification jamais vérifiée.
+#  Fichier n'a pas été mis à jour.
+#  commandes à exécuter (commande interne):
+	$(COMPILE.f) $(OUTPUT_OPTION) $<
+
+# files hash-table stats:
+# Load=124/1024=12%, Rehash=0, Collisions=940/3209=29%
+# Chemins de Recherche VPATH
+
+# Pas de chemins de recherche « vpath ».
+
+# Pas de chemin de recherche général (variable « VPATH »).
+
+# Fin de la base de données de Make le Thu Jun 30 16:20:34 2005
+
