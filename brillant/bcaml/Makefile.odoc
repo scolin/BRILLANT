@@ -5,7 +5,10 @@
 # Génération automatique de documentation de code
 # Ajout d'une cible 'odoc' 
 
-ODOCDIR=odoc
+
+# Doit être appelé par ../Makefile
+
+ODOCDIR=$(TOPPATH)/odoc/$(DIR)
 
 ODOC=ocamldoc -v
 
