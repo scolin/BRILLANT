@@ -23,7 +23,6 @@ YFLAGS = -v
 RESULT= libBparser
 
 all: $(ARCH)-code-library
-	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
 	@echo " ========================================================"
 

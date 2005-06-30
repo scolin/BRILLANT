@@ -32,9 +32,8 @@ SOURCES+= gsl.mli
 RESULT = libBlib
 
 all: $(ARCH)-code-library
-#	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
-#	@echo " ========================================================"
+	@echo " ========================================================"
 
 INCDIRS = 
 INCDIRS+= ../messages

@@ -22,7 +22,6 @@ SOURCES += std.ml
 RESULT = libXml
 
 all: $(ARCH)-code-library
-	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
 	@echo " ========================================================"
 

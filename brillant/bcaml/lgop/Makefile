@@ -12,6 +12,7 @@ include $(TOPPATH)/make/Make.gen
 
 SOURCES =	
 SOURCES+= po_adt.ml 
+SOURCES+= po_acc.mli
 SOURCES+= po_acc.ml 
 SOURCES+= gop_dc.ml 
 SOURCES+= gop_lib.ml 
@@ -21,7 +22,6 @@ SOURCES+= gop_lib.ml
 RESULT = libBgop
 
 all: $(ARCH)-code-library
-	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
 	@echo " ========================================================"
 

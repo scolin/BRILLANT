@@ -18,7 +18,6 @@ SOURCES+= bxml.ml
 RESULT = libBxml
 
 all: $(ARCH)-code-library
-	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
 	@echo " ========================================================"
 

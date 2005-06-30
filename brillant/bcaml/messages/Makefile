@@ -18,7 +18,6 @@ SOURCES+= linenum.mll
 RESULT = libMessages
 
 all: $(ARCH)-code-library
-	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
 	@echo " ========================================================"
 

@@ -14,7 +14,6 @@ SOURCES+=	main.ml
 RESULT= $(PARSEREXEC)
 
 all: $(ARCH)-code
-	@echo " ========================================================"
 	@echo " Seems OK for $(RESULT)"
 	@echo " ========================================================"
 
@@ -35,7 +34,8 @@ LIBDIRS+= ../bxml
 LIBDIRS+= ../lib 
 LIBDIRS+= ../lparser
 
-LIBS = unix 
+LIBS =
+LIBS+= unix 
 LIBS+= str 
 LIBS+= libMessages
 LIBS+= libBlast

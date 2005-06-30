@@ -61,6 +61,4 @@ LIBS+= libBgop
 ############################################################################
 
 include $(TOPPATH)/make/make.dotty
-include $(TOPPATH)/Makefile.odoc
-#include OCamlMakefile
 include $(TOPPATH)/make/OCamlMakefile

@@ -55,5 +55,5 @@ LIBS+= libBunfold
 ############################################################################
 
 
-include $(TOPPATH)/make/make.dotty
+#include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile

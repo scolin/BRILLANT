@@ -31,7 +31,6 @@ SOURCETEX = $(patsubst %.ml, %.ml.tex, $(SOURCES))
 RESULT= libBlast
 
 all: $(ARCH)-code-library
-	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
 	@echo " ========================================================"
 
@@ -45,5 +44,7 @@ LIBS+= str
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
-include $(TOPPATH)/Makefile.odoc
+
+
+
 
