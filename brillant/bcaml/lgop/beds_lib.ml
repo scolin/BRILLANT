@@ -141,4 +141,3 @@ let eds_INVARIANT deltaE filename=
     _ -> Error.debug ("Pas d'EDS pour ce composant");
       raise No_po
 	
-	

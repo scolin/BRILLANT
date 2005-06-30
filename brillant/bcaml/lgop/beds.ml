@@ -3,9 +3,10 @@
  Référence principale : thèse de Lilian Burdy (mai 2000)
 *)
 
-(*open Gsl_adt
+open Gsl_adt
+open Beds_lib
 
-open Blast_lib2*)
+(*open Blast_lib2*)
 
 (* 
    Constructeurs "utilitaires" à rassembler dans une API ...  Blast_lib2 ?
@@ -14,13 +15,13 @@ open Blast_lib2*)
  *)
   
 let mk_Idvar =
-  Blast.ExprId ( (Blast.Id "t"))
+  Blast_mk.mk_ExprId ( (Blast_mk.mk_Id "t"))
  
 let mk_Seq s =
   Blast.ExprUn ( Bbop.Seq , s )
     
 let mk_In var expr =
-  Blast.PredAtom (Bbop.In, var , expr)
+  Blast.ExprPred(Blast.PredAtom (Bbop.In, var , expr))
 
 let mk_PredIn var expr =
   Blast.PredAtom (Bbop.In, var , expr)
@@ -70,10 +71,10 @@ let rec deltaE expr =
        | Bbop.PrependSeq->  mkTrue
        | Bbop.PrefixSeq->  mkTrue
        | Bbop.SuffixSeq->  mkTrue
-       | Bbop.ConcatSeq->  
+(*       | Bbop.ConcatSeq->  
 	   let e1 = mk_In expr1 (mk_Seq (mk_Idvar)) in
 	   let e2 =  mk_In expr2  (mk_Seq (mk_Idvar)) in
-	   Blast.ExprPred ( mk_PredAnd e1 e2 )
+	   Blast.ExprPred ( mk_PredAnd e1 e2 )*)
              
        | Bbop.DomRestrict->  mkTrue
        | Bbop.RanRestrict->  mkTrue
@@ -92,8 +93,8 @@ let rec deltaE expr =
       | Bbop.Closure ->  mkTrue 
       | Bbop.ClosureOne ->  mkTrue 
       | Bbop.Cod ->  mkTrue
-      | Bbop.Perm ->
-	  mk_ExprPred (mk_PredIn expr (Blast.ExprUn(Bbop.Fin , mk_INTEGER )))
+    (*  | Bbop.Perm ->
+	  mk_ExprPred (mk_PredIn expr (Blast.ExprUn(Bbop.Fin , mk_INTEGER )))*)
       | Bbop.Min ->  mkTrue
       | Bbop.Max ->  mkTrue
       | Bbop.Card ->  mkTrue
@@ -104,8 +105,8 @@ let rec deltaE expr =
       | Bbop.Identity ->  mkTrue
       | Bbop.Dom ->  mkTrue
       | Bbop.Ran ->  mkTrue
-      | Bbop.Union ->  mkTrue
-      | Bbop.Inter ->  mkTrue
+(*      | Bbop.Union ->  mkTrue
+      | Bbop.Inter ->  mkTrue*)
       | Bbop.Seq ->  mkTrue
       | Bbop.SeqOne ->  mkTrue
       | Bbop.ISeq ->  mkTrue
@@ -119,8 +120,8 @@ let rec deltaE expr =
       | Bbop.Conc ->   mk_In  expr (mk_Seq (mk_Seq mk_Idvar))
       | Bbop.RelFnc ->  mkTrue
       | Bbop.FncRel ->  mkTrue
-      | Bbop.Prj1 ->  mkTrue
-      | Bbop.Prj2 ->  mkTrue
+(*      | Bbop.Prj1 ->  mkTrue
+      | Bbop.Prj2 ->  mkTrue*)
       | Bbop.Bool ->  mkTrue
       | Bbop.Pred ->  mkTrue
       | Bbop.Succ ->  mkTrue
@@ -148,80 +149,78 @@ let rec deltaE expr =
  *)      
   |  _ ->  mkTrue
 	
-and 
+(*and *)
 
 (* \section{$\Delta$P : Bonne définition des prédicats} *)
     
-    deltaP pred = 
+let rec deltaP pred = 
   match pred with 
-    Blast.PredParen(Blast.ExprPred pred) 
+    Blast.PredParen(pred) 
     -> deltaP pred
-  | Blast.PredNegation(Blast.ExprPred pred) 
+  | Blast.PredNegation(pred) 
     -> deltaP pred
-  | Blast.PredExists(ids,Blast.ExprPred pred) 
-    -> Blast.PredForAll(ids,Beds_lib.mk_pred_to_expr(deltaP pred))
-  | Blast.PredForAll(ids,Blast.ExprPred pred) 
-    -> Blast.PredForAll(ids,Beds_lib.mk_pred_to_expr(deltaP pred))        
+  | Blast.PredExists(ids,pred) 
+    -> Blast.PredForAll(ids,deltaP pred)
+  | Blast.PredForAll(ids,pred) 
+    -> Blast.PredForAll(ids,deltaP pred)        
 	
-  | Blast.PredIn (expr1,expr2) -> 
+  (*| Blast.PredIn (expr1,expr2) -> 
       mk_PredAnd 
 	(deltaE expr1) 
 	(deltaE expr2)
   | Blast.PredNotIn (expr1,expr2) -> 
       mk_PredAnd 
 	(deltaE expr1) 
-	(deltaE expr2)
-  | Blast.PredBin (op,expr1,expr2) ->
+	(deltaE expr2)*)
+  | Blast.PredBin (op,pred1,pred2) ->
       (
        match op with
        | Bbop.And -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = mk_ExprPred (mk_PredImplies expr1 (deltaE expr2)) in
-	   mk_PredAnd e1 e2
+           let p1 = (deltaP pred1) in
+	   let p2 = (mk_PredImplies pred1 (deltaP pred2)) in
+	   mk_PredAnd p1 p2
        | Bbop.Ou -> 
 	   Blast.PredBin(Bbop.And,
-			 (deltaE expr1),
-			 Blast.ExprPred(
+			 (deltaP pred1),
 			 Blast.PredBin(Bbop.Implies,
-				       Blast.ExprPred(Blast.PredNegation(expr1)),
-				       (deltaE expr2))))
+				       Blast.PredNegation(pred1),
+				       (deltaP pred2)))
        | Bbop.Implies -> 
-	   Blast.PredBin(Bbop.And,(deltaE expr1),
-			 Blast.ExprPred(
-			 Blast.PredBin(Bbop.Implies,expr1,(deltaE expr2))))
+	   Blast.PredBin(Bbop.And,(deltaP pred1),
+			 Blast.PredBin(Bbop.Implies,pred1,(deltaP pred2)))
        | Bbop.Equiv -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.Equal -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.NotEqual -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.Less -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.LessEqual-> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.Greater -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.GreaterEqual -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.SubSet -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.NotSubSet -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.StrictSubSet -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
        | Bbop.NotStrictSubSet -> 
-	   let e1 = deltaE expr1 in
-	   let e2 = deltaE expr2 in  mk_PredAnd e1 e2
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
 
       )
   | _ -> pred
@@ -259,7 +258,7 @@ let rec deltaS subst =
 	*)
 	
 let genere_eds filename =
-  Beds_lib.eds_INVARIANT deltaE filename
+  Beds_lib.eds_INVARIANT deltaP filename
     
     
     
