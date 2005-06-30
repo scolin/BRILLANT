@@ -25,7 +25,7 @@ COMPARCHIVE=$(ARCHIVE).gz
 
 # mode silencieux
 # ameliore la lisibilite des messages
-MAKE = make -s
+MAKE = make 
 
 
 #-----------------------------------------------------------
@@ -37,16 +37,16 @@ DIRS+=bxml
 DIRS+=lparser
 DIRS+=lib
 DIRS+=bparser
-DIRS+=btyper
+#DIRS+=btyper
 DIRS+=lgop 
 DIRS+=bgop
-DIRS+=lunfold
-DIRS+=bunfold
+#DIRS+=lunfold
+#DIRS+=bunfold
 
 #DIRS+=bphox
 
 #SC: 
-DIRS+=bhll
+#MG DIRS+=bhll
 
 #		# la conversion UML->B
 #MG#DIRS+=umlb 
@@ -60,6 +60,12 @@ DIRS+=bhll
 	@echo "Targets				Builds"
 	@echo "-------				------"
 	@grep '^[a-z]*\:' Makefile
+
+ocamldoc: 				# Build all tools
+	@for i in $(DIRS); do \
+	(echo "compiling	[$$i]" ;\
+	$(MAKE) -C $$i TOPPATH=.. DIR=$$i ocamldoc);\
+	done
 
 all: 				# Build all tools
 	@for i in $(DIRS); do \
@@ -79,7 +85,10 @@ install: 0install		# Installation
 	-cp bin/bparser $(BINDIR)/$(PARSERNAME)
 	-cp bin/bgop $(BINDIR)/$(GOPNAME)
 	-cp bin/btyper $(BINDIR)/$(TYPERNAME)
-	-cp bin/brillant $(BINDIR)/brillant
+	-cp bin/brillant $(BINDIR)/
+	-cp bin/boulinette $(BINDIR)/
+	-cp bin/bxml2b $(BINDIR)/
+	-cp bin/bxml2tex $(BINDIR)/
 
 0install-share:
 	cp bin/brillant.conf $(ETCDIR)
@@ -137,8 +146,10 @@ veryclean: clean		# Cleaning and purging
 	-find . -name "*.cm*" | xargs rm -rf
 # OcamlMakefile  dependencies files #---------------
 	-find . -name "*._d" | xargs rm -rf
+	-find . -name "._d" | xargs rm -rf
 	-find . -name "._bcdi" | xargs rm -rf
 	-find . -name "._ncdi" | xargs rm -rf
+	-find . -name "semantic.cache" | xargs rm -rf
 	-rm -rf debian/tmp
 	-rm -rf tools/dtd2html
 
