@@ -6,7 +6,7 @@
 @author Samuel Colin*)
 val mkGsl_Affect : (Blast.id * Blast.expr) list -> Gsl_adt.gsl
 
-(** Create a GSL of skipping
+(** Create a GSL of skip
 @author Samuel Colin*)
 val mkGsl_Skip : unit -> Gsl_adt.gsl
 

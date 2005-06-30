@@ -27,7 +27,7 @@ end
 
 module MachineSet=Set.Make(OrderedMachineAssoc)
 
-type project = { graph : Blast.id Bgraph.t; machines : MachineSet.t }
+type t = { graph : Blast.id Bgraph.t; machines : MachineSet.t }
 let emptyProject = {graph=Bgraph.emptyGraph; machines=MachineSet.empty}
 
 

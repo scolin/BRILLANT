@@ -293,9 +293,9 @@ and
   | SubstInstanciation (_) -> 
       Error.warning "Substitution instanciation detected";
       raise (Error.error "Variables extraction in substitutions")
-  | SubstPost (_) ->
+(*  | SubstPost (_) ->
       Error.debug "Post-condition detected";
-      raise (Error.Not_implemented "Variables extraction in substitutions")
+      raise (Error.Not_implemented "Variables extraction in substitutions")*)
   | SubstOperCall (_,opid,_) -> 
       Error.debug ("Operation call detected:" ^ (Id_acc.name_of opid));
       raise (Error.Not_implemented "Variables extraction in substitutions")

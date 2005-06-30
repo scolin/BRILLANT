@@ -15,9 +15,9 @@ SOURCES+= variables.ml
 SOURCES+= instanciation.ml
 SOURCES+= benv_basic.ml
 SOURCES+= benv.ml
-#SOURCES+= bgraph_old.ml
-SOURCES+= bgraph.ml
 SOURCES+= bgraph.mli
+SOURCES+= bgraph.ml
+SOURCES+= project.mli
 SOURCES+= project.ml
 SOURCES+= gsl_adt.ml
 SOURCES+= gsl_acc.ml
@@ -59,4 +59,3 @@ LIBS+= libBparser
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
-include $(TOPPATH)/Makefile.odoc

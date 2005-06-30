@@ -1,4 +1,4 @@
-(**
+(** Library of operation on GSL
 @author Samuel Colin *)
 
 (**This function turns B substitution to generalized <<standard>> substitution, as near as possible as in BBook

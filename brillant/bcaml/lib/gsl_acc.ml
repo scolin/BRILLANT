@@ -1,5 +1,7 @@
 (* $Id$ *)
 
+(* Library for GSL constructors and accessors *)
+
 open Gsl_adt
   
 (* This module defines functions to build or unassemble constructions

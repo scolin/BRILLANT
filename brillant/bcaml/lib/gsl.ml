@@ -196,7 +196,7 @@ let subst_to_gsl ids_to_avoid_set substB=
    \section{Application de substitution}
    \gsltab{apply}
  *)
-let gsl_apply substgsl predicate=
+let apply substgsl predicate=
   let forbidden_set= ref 
       (Id_handling.Idset.union
 	 (Variables.all_vars_pred predicate)
@@ -217,7 +217,7 @@ let gsl_apply substgsl predicate=
   (*
      Calculus of \[S\]P
    *)
-  let rec auxgsl_apply substgen pred =
+  let rec auxapply substgen pred =
     match substgen with
 (* *)
     | Gsl_affect(_) ->
@@ -225,7 +225,7 @@ let gsl_apply substgsl predicate=
 	begin
 	  match xelist with
 	  | [(x, e)] -> ( Instanciation.replace_pred x e pred, None )
-	  | [] -> raise (Invalid_argument "gsl_apply")
+	  | [] -> raise (Invalid_argument "apply")
 	  | _ -> 
 	      let affectseq=
 		Instanciation.multiple_affect_to_list forbidden_set xelist 
@@ -246,45 +246,45 @@ let gsl_apply substgsl predicate=
 
     | Gsl_precondition(c,s) ->
 	let p = (rebuild 
-		   (auxgsl_apply s pred)
+		   (auxapply s pred)
 		) in	
         let sdone=PredParen( p ) in
 	((Blast_mk.mk_PredBin Bbop.And  c sdone), None)
 
     | Gsl_bChoice(_) -> 
       	let (s1, s2)=Gsl_acc.twosubsts_from substgen in
-	let s1done=rebuild (auxgsl_apply s1 pred) in
-	let s2done=rebuild (auxgsl_apply s2 pred) in
+	let s1done=rebuild (auxapply s1 pred) in
+	let s2done=rebuild (auxapply s2 pred) in
       	((Blast_mk.mk_PredBin Bbop.And s1done s2done), None )
 
     | Gsl_guard(_) ->
       	let c=Gsl_acc.cond_from substgen in
       	let s=Gsl_acc.gsl_from substgen in
-	let sdone=Blast_mk.mk_PredParen (rebuild (auxgsl_apply s pred)) in	
+	let sdone=Blast_mk.mk_PredParen (rebuild (auxapply s pred)) in	
 	((Blast_mk.mk_PredBin Bbop.Implies c sdone), None)
 
     | Gsl_uChoice(_) ->
       	let z=Gsl_acc.allids_from substgen in
       	let s=Gsl_acc.gsl_from substgen in
-	let sdone=Blast_mk.mk_PredParen (rebuild (auxgsl_apply s pred)) in
+	let sdone=Blast_mk.mk_PredParen (rebuild (auxapply s pred)) in
       	( (Blast_mk.mk_PredForAll z sdone), None )
 
     | Gsl_sequence(_) ->
       	let (s1, s2)=Gsl_acc.twosubsts_from substgen in
-	let (s2comp, s2notcomp)=auxgsl_apply s2 pred in
-	let s1comp=rebuild ((auxgsl_apply s1 s2comp)) in
+	let (s2comp, s2notcomp)=auxapply s2 pred in
+	let s1comp=rebuild ((auxapply s1 s2comp)) in
 	(s1comp, s2notcomp)
 
     | Gsl_parallel(_) ->  
    	let (s1, s2)=Gsl_acc.twosubsts_from substgen in
 	let transformed_parallel=propagate_parallel s1 s2 in
-	auxgsl_apply transformed_parallel pred
+	auxapply transformed_parallel pred
 
     | Gsl_while(c,s,v,i) ->
    	let c=Gsl_acc.cond_from substgen in
    	let s=Gsl_acc.gsl_from substgen in
    	let n=Id_handling.create_new_id !forbidden_set in 
-        let si=rebuild (auxgsl_apply s i) in
+        let si=rebuild (auxapply s i) in
 	
         let vinnat=
 	  Blast_mk.mk_PredIn
@@ -294,8 +294,8 @@ let gsl_apply substgsl predicate=
 	
         let vinfn=Blast_mk.mk_PredAtom Bbop.Less v (Blast_mk.mk_ExprId n) in
    	let ngetv=Gsl_acc.mkGsl_Affect [(n,v)] in
-   	let svn=rebuild (auxgsl_apply s vinfn) in
-   	let donevinfn=rebuild (auxgsl_apply ngetv svn) in
+   	let svn=rebuild (auxapply s vinfn) in
+   	let donevinfn=rebuild (auxapply ngetv svn) in
    	let iandc=  Blast_mk.mk_PredBin And i c in
 	
    	let prop1=i in
@@ -391,7 +391,7 @@ let gsl_apply substgsl predicate=
 	  
   in 
   rebuild (
-  auxgsl_apply substgsl predicate
+  auxapply substgsl predicate
  )
 
     
@@ -409,5 +409,5 @@ let rec calculate pred=
 	let donepred=calculate p in 
 	let donesubst=Instanciation.apply_inner_instanciations s in
 	let ids_to_avoid=Variables.all_vars_pred donepred in
-	  gsl_apply (subst_to_gsl ids_to_avoid donesubst) donepred
+	  apply (subst_to_gsl ids_to_avoid donesubst) donepred
 
