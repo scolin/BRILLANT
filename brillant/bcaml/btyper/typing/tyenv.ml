@@ -97,16 +97,16 @@ let mk_subst = mk_builtintype "!SUBST"
 let mk_mch = mk_builtintype "!MCH"
 	       
 let init () =
-  define_id "BOOL" (Fin mk_bool) Bbop.Set ;
-  define_id "STRING" (Fin mk_string) Bbop.Set ;
+  define_id "BOOL" (Fin_B mk_bool) Bbop.Set ;
+  define_id "STRING" (Fin_B mk_string) Bbop.Set ;
   define_id "TRUE" mk_bool Bbop.Cst;
   define_id "FALSE" mk_bool Bbop.Cst;
-  define_id "NAT" (Fin (mk_builtintype "NAT")) Bbop.Set ;
-  define_id "NAT1" (Fin (mk_builtintype "NAT1")) Bbop.Set ; 
-  define_id "NATURAL" (Fin mk_natural) Bbop.Set ; 
-  define_id "NATURAL1" (Fin (mk_builtintype "NATURAL1")) Bbop.Set ; 
-  define_id "INTEGER" (Fin mk_integer) Bbop.Set ;;
-define_id "INT" (Fin mk_integer) Bbop.Set ;;
+  define_id "NAT" (Fin_B (mk_builtintype "NAT")) Bbop.Set ;
+  define_id "NAT1" (Fin_B (mk_builtintype "NAT1")) Bbop.Set ; 
+  define_id "NATURAL" (Fin_B mk_natural) Bbop.Set ; 
+  define_id "NATURAL1" (Fin_B (mk_builtintype "NATURAL1")) Bbop.Set ; 
+  define_id "INTEGER" (Fin_B mk_integer) Bbop.Set ;;
+define_id "INT" (Fin_B mk_integer) Bbop.Set ;;
 
 let rec cmpty1 ty1 ty2 = 
   match ty1,ty2 with
@@ -120,7 +120,7 @@ let rec cmpty1 ty1 ty2 =
 	cmpty1 d1 d2; cmpty1 r1 r2
     | ProdType (d1,r1) , ProdType (d2,r2) ->
 	cmpty1 d1 d2; cmpty1 r1 r2
-    | Fin t1, Fin t2 -> cmpty1 t1 t2
+    | Fin_B t1, Fin_B t2 -> cmpty1 t1 t2
     | Untyped,_ -> ()
     | _ , Untyped -> ()
     | _ -> raise (Except.TypeError(ty1,ty2))
@@ -130,7 +130,7 @@ let rec is_typed = function
   | TypeIdentifier i1 -> true
   | PFunType (d,r) -> is_typed d && is_typed r
   | ProdType (d,r) -> is_typed d && is_typed r
-  | Fin t -> is_typed t
+  | Fin_B t -> is_typed t
   | Untyped -> false
   | _ -> failwith "is_typed"
       

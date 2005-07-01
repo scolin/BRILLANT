@@ -53,7 +53,7 @@ let rec in_env ()=
       type number_ty = number
       type substitution_ty = env_ty -> substitution
       type origin_ty = origin
-      type ids_ty = ids
+(*      type ids_ty = ids *)
       type id_ty = id
 
       let mk_exprList (l:expr_ty list) ev =
@@ -91,7 +91,7 @@ let rec in_env ()=
 	  | ProdType(ty1,ty2) -> 
 	      Blast_lib.mk_ProdType (super ty1) (super ty2)
 	  | SubType(ty1,_) -> super ty1
-	  | Fin t -> Fin (super t)
+	  | Fin_B t -> Fin_B (super t)
 	  | Untyped -> ty
 	  | PredType e -> ty_elems (super (typeof_expr e))
       and super_id i =
@@ -111,7 +111,7 @@ let rec in_env ()=
 	ty_apply ty ta =
 	let sta = super ta and sty = super ty in
 	  match sty with
-	      Fin (ProdType (t1,t2)) -> check_type t1 sta; t2
+	      Fin_B (ProdType (t1,t2)) -> check_type t1 sta; t2
 	    | PFunType (t1,t2) -> check_type t1 sta; t2
 	    | FunType (t1,t2) -> check_type t1 sta; t2
 	    | Untyped -> raise (UnknownTyping)
@@ -133,18 +133,18 @@ let rec in_env ()=
       and asType (e,t) = try ty_elems t with _ -> ty_elems (super t)
       and check_is_set ty = 
 	match (super ty) with
-	| Fin _ -> true
+	| Fin_B _ -> true
 	| Untyped -> raise (NotYetImplemented "check_is_set:Untyped")
 	| _ -> false
       and ty_elems = function
-	  Fin t -> t
+	  Fin_B t -> t
 	| ty -> raise (NotPowerSet ty)
       and get_dom t = 
 	match (super t) with
-	  Fin (ProdType(t1,t2)) -> t1
+	  Fin_B (ProdType(t1,t2)) -> t1
 	| _ -> raise (NotRelation t)
       and get_ran t = match (super t) with
-	  Fin (ProdType(t1,t2)) -> t2
+	  Fin_B (ProdType(t1,t2)) -> t2
 	| _ -> raise (NotRelation t)
 
      let get_prj1 t = 
@@ -637,7 +637,7 @@ let rec in_env ()=
 
       (*YP MRB 5.7 p 46 *)
       let mk_Fin self t =
-	Fin t
+	Fin_B t
 
       (*YP MRB ???*)
       let mk_Untyped self = 
@@ -881,10 +881,10 @@ let rec in_env ()=
 	    (match op2 with
 		 
 	       (* \typage{MRB 5.7 Expressions ensemblistes} *)
-	       | Bbop.Natsetrange ->
+	       | Bbop.NatSetRange ->
 		   echeck_type self (list_mk_prod [mk_integer;mk_integer]) 
 		     (list_mk_prod [typeof e1;typeof e2]);
-		   Fin (TypeNatSetRange(valueof e1, valueof e2))
+		   Fin_B (TypeNatSetRange(valueof e1, valueof e2))
 		     
 	       (* \typage{MRB 5.8  Expressions ensemblistes} *)
 	       (* SC: 
@@ -892,30 +892,30 @@ let rec in_env ()=
 		  vérification du début de fonction? *)
 	       | Bbop.Mul 
 		   when check_is_set ty1 && check_is_set ty2 -> 
-		   Blast.Fin (Blast.ProdType (asType e1, asType e2))
+		   Blast.Fin_B (Blast.ProdType (asType e1, asType e2))
 	       | Bbop.Minus 
 		   when check_is_set ty1 && check_is_set ty2 ->
 		   let t1 = asType e1 and t2 = asType e2 in
 		     echeck_type self t1 t2;
-		     Blast.Fin t1
+		     Blast.Fin_B t1
 	       | Bbop.InterSets | Bbop.UnionSets ->
 		   let t1 = asType e1 
 		   and t2 = asType e2 in
 		     echeck_type self t1 t2;
-		     Blast.Fin t1
+		     Blast.Fin_B t1
 		       (*YP MRB 5.14 Expressions de relations p 60 *)
 	       | Bbop.OverRideFwd ->
 		   begin
 	    	     match (super ty1, super ty2) with 
-			 (Fin ((ProdType (t1,t2)) as ty1), Fin ty2) ->
-			   echeck_type self ty1 ty2; Blast.Fin ty1
+			 (Fin_B ((ProdType (t1,t2)) as ty1), Fin_B ty2) ->
+			   echeck_type self ty1 ty2; Blast.Fin_B ty1
 	    	       | (t1,t2) -> raise (InvalidApplication ("<+",[t1;t2]))
 		   end
 	       | Bbop.DomRestrict | Bbop.DomSubstract ->
 		   begin
 	    	     match (super ty1, super ty2) with 
-			 (ty1, Blast.Fin (ProdType (t1,t2))) ->
-			   echeck_type self ty1 (Blast.Fin t1); typeof e2
+			 (ty1, Blast.Fin_B (ProdType (t1,t2))) ->
+			   echeck_type self ty1 (Blast.Fin_B t1); typeof e2
 	    	       | (t1,t2) -> raise (InvalidApplication ("<|",[t1;t2]))
 		   end
 		     
@@ -936,8 +936,8 @@ let rec in_env ()=
 		     match 
 		       (super ty1, super ty2) 
 		     with
-			 (Fin t1, Fin t2) -> 
-			   Fin (PFunType(asType e1,asType e2))
+			 (Fin_B t1, Fin_B t2) -> 
+			   Fin_B (PFunType(asType e1,asType e2))
 		       | (t1,t2) -> 
 			   raise (InvalidApplication ("-->",[t1;t2]))
 		   end
@@ -950,8 +950,8 @@ let rec in_env ()=
 		     match 
 		       (super ty1, super ty2) 
 		     with
-			 (Fin t1, Fin t2) -> 
-			   Fin (FunType(asType e1,asType e2))
+			 (Fin_B t1, Fin_B t2) -> 
+			   Fin_B (FunType(asType e1,asType e2))
 		       | (t1,t2) -> 
 			   raise (InvalidApplication ("-->",[t1;t2]))
 		   end
@@ -962,10 +962,10 @@ let rec in_env ()=
 		     dom2 = get_dom ty2 and
 		     ran2 = get_ran ty2 in
 		     echeck_type self dom1 dom2;
-		     Fin(ProdType (dom1,ProdType(ran1,ran2)))
+		     Fin_B(ProdType (dom1,ProdType(ran1,ran2)))
 	       | Bbop.Image ->
 		   echeck_type self (get_dom ty1) (asType e2);
-		   Fin (get_ran ty1)
+		   Fin_B (get_ran ty1)
 	       | Bbop.Prj1 -> 
 		   let t1 = asType e1 and t2 = asType e2 in
 		     FunType(Blast.ProdType (t1,t2), t1)
@@ -986,7 +986,7 @@ let rec in_env ()=
 		   echeck_type self (get_ran ty2) ty1;
 		   echeck_type self (get_dom ty2) mk_natural;
 		   typeof e2
-	       | Bbop.SuffixSeq | Bbop.PreffixSeq ->
+	       | Bbop.SuffixSeq | Bbop.PrefixSeq ->
 		   echeck_type self (get_dom ty1) mk_natural;
 		   echeck_type self ty2 mk_natural;
 		   typeof e1
@@ -1000,13 +1000,13 @@ let rec in_env ()=
 	    (match op1 with
 		 (* a revoir verifier que e1 est un type *)
 		 (*YP MRB 5.7 p 47*)
-	       | Bbop.Fin -> Fin (typeof e1)
+	       | Bbop.Fin -> Fin_B (typeof e1)
 		   (* a revoir verifier que e1 est un type *)
-	       | Bbop.Pow -> Fin (typeof e1) 
+	       | Bbop.Pow -> Fin_B (typeof e1) 
 		   (*YP MRB 5.17 p 66*)
 		   
 	       | Bbop.Seq 
-	       | Bbop.ISeq -> Fin (mk_seq (asType e1))
+	       | Bbop.ISeq -> Fin_B (mk_seq (asType e1))
 	       | Bbop.Perm 
 		   (*YP MRB 5.18 p 68 *)
 	       | Bbop.Size -> 
@@ -1040,18 +1040,18 @@ let rec in_env ()=
 		     raise (InvalidApplication ("card",[typeof e1]))
 	       | Bbop.Min 
 	       | Bbop.Max -> 
-		   echeck_type self (Fin mk_natural) (typeof e1); mk_natural
+		   echeck_type self (Fin_B mk_natural) (typeof e1); mk_natural
 		     
 	       (*YP MRB 5.13 p 59 *)
-	       | Bbop.Dom -> Fin (get_dom (typeof e1))
-	       | Bbop.Ran -> Fin (get_ran (typeof e1))
+	       | Bbop.Dom -> Fin_B (get_dom (typeof e1))
+	       | Bbop.Ran -> Fin_B (get_ran (typeof e1))
 		   (*YP MRB 5.2 p 38*)
 	       | Bbop.Bool -> echeck_type self mk_pred (typeof e1); mk_bool
 		   (*YP MRB 5.3 Moins Unaire p 39*)
 	       | Bbop.UMinus -> echeck_type self mk_integer (typeof e1); mk_integer 
 		   (*YP MRB 5.11 p 54 Expressions de relations Inverse *)
 	       | Bbop.Tilde -> 
-		   Fin (Blast_lib.mk_ProdType 
+		   Fin_B (Blast_lib.mk_ProdType 
 			  (get_ran (typeof e1)) (get_dom (typeof e1)))
 	       |  _ -> raise (NotYetImplemented (Bbop.op1_name op1)))
 	      
@@ -1087,7 +1087,7 @@ let rec in_env ()=
 	  exc_expr := Some self;
 	  let e1 = expr_ty1 e and e2 = expr_ty2 e in
 	    (RelSet (valueof e1, valueof e2)),
-	    (Fin (Fin (Blast_lib.mk_ProdType (asType e1) (asType e2))))
+	    (Fin_B (Fin_B (Blast_lib.mk_ProdType (asType e1) (asType e2))))
 	      
       (*YP MRB ???*)
       let mk_RelSeqComp self expr_ty_list = 
@@ -1215,21 +1215,21 @@ let rec in_env ()=
 	fun e ->
 	  let ne1 = expr_ty1 e and ne2 = expr_ty2 e in
 	  SetRange (untype mk_integer ne1, untype mk_integer ne2), 
-	  (Fin (TypeNatSetRange (valueof ne1, valueof ne2)))
+	  (Fin_B (TypeNatSetRange (valueof ne1, valueof ne2)))
 	   
       (*YP MRB 5.7 p 46 (?)*)
       let mk_SetEnum self expr_ty_list =
 	fun e ->
 	  let el = mk_exprList expr_ty_list e in
 	  SetEnum (List.map valueof el), 
-	  Fin (list_unique_ty (List.map typeof el))
+	  Fin_B (list_unique_ty (List.map typeof el))
 	    
       (*YP MRB 5.7 p 46 Ensemble défini en comprehension *)
       let mk_SetCompr self expr_ty_list =
 	fun e ->
 	  let el = mk_exprList expr_ty_list e in
 	    SetCompr (List.map valueof el), 
-	    Fin (list_unique_ty (List.map typeof el))
+	    Fin_B (list_unique_ty (List.map typeof el))
 	      
       (*YP MRB 5.7 p 46  Ensemble défini en comprehension (?)*)
       let mk_SetComprPred self ids pred_ty =
@@ -1239,11 +1239,11 @@ let rec in_env ()=
 	  let e = pred_ty ([],kids) in
 	  let nids = List.map extract_id_type kids in
 	    (SetComprPred (nids, e), 
-	     Fin (list_mk_prod (List.map id2ty nids)))
+	     Fin_B (list_mk_prod (List.map id2ty nids)))
 	    
       (*YP MRB 5.6 p 44 Ensemble vide*)
       let mk_SetEmpty self =
-	fun _ -> SetEmpty, Fin Untyped
+	fun _ -> SetEmpty, Fin_B Untyped
 	    
       (*YP MRB 5.8 p 48 Union quantifiée*)
       let mk_SetUnionQuantify self ids pred_ty1 expr_ty2 =
