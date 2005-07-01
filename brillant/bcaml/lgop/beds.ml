@@ -23,6 +23,10 @@ let mk_Seq s =
 let mk_In var expr =
   Blast.ExprPred(Blast.PredAtom (Bbop.In, var , expr))
 
+(*Même chose que Mk_In mais qui donne*)
+let mk_InBis var expr =
+  Blast.PredAtom (Bbop.In, var , expr)
+
 let mk_PredIn var expr =
   Blast.PredAtom (Bbop.In, var , expr)
     
@@ -41,9 +45,8 @@ let mk_PredImplies x y =  mkPredBin Bbop.Implies x  y
 (* \section{$\Delta$E : Bonne définition des expressions} *)
 let rec deltaE expr = 
   match expr with
-(*
+
     Blast.ExprPred p -> (Blast.ExprPred(deltaP p))
-*)
   | Blast.ExprParen e -> deltaE e
   | Blast.ExprBin (op2 , expr1 , expr2) ->
       (
@@ -71,10 +74,10 @@ let rec deltaE expr =
        | Bbop.PrependSeq->  mkTrue
        | Bbop.PrefixSeq->  mkTrue
        | Bbop.SuffixSeq->  mkTrue
-(*       | Bbop.ConcatSeq->  
-	   let e1 = mk_In expr1 (mk_Seq (mk_Idvar)) in
-	   let e2 =  mk_In expr2  (mk_Seq (mk_Idvar)) in
-	   Blast.ExprPred ( mk_PredAnd e1 e2 )*)
+       | Bbop.ConcatSeq->  
+	   let e1 = mk_InBis expr1 (mk_Seq (mk_Idvar)) in
+	   let e2 =  mk_InBis expr2  (mk_Seq (mk_Idvar)) in
+           Blast.ExprPred ( mk_PredAnd e1 e2 )
              
        | Bbop.DomRestrict->  mkTrue
        | Bbop.RanRestrict->  mkTrue
@@ -93,8 +96,8 @@ let rec deltaE expr =
       | Bbop.Closure ->  mkTrue 
       | Bbop.ClosureOne ->  mkTrue 
       | Bbop.Cod ->  mkTrue
-    (*  | Bbop.Perm ->
-	  mk_ExprPred (mk_PredIn expr (Blast.ExprUn(Bbop.Fin , mk_INTEGER )))*)
+      (*| Bbop.Perm ->
+          mk_pred_to_expr (mk_PredIn expr (Blast.ExprUn(Bbop.Fin , Blast_mk.mk_INTEGER )))*)
       | Bbop.Min ->  mkTrue
       | Bbop.Max ->  mkTrue
       | Bbop.Card ->  mkTrue
@@ -105,8 +108,8 @@ let rec deltaE expr =
       | Bbop.Identity ->  mkTrue
       | Bbop.Dom ->  mkTrue
       | Bbop.Ran ->  mkTrue
-(*      | Bbop.Union ->  mkTrue
-      | Bbop.Inter ->  mkTrue*)
+      | Bbop.UnionGen ->  mkTrue
+      | Bbop.InterGen ->  mkTrue
       | Bbop.Seq ->  mkTrue
       | Bbop.SeqOne ->  mkTrue
       | Bbop.ISeq ->  mkTrue
@@ -120,40 +123,19 @@ let rec deltaE expr =
       | Bbop.Conc ->   mk_In  expr (mk_Seq (mk_Seq mk_Idvar))
       | Bbop.RelFnc ->  mkTrue
       | Bbop.FncRel ->  mkTrue
-(*      | Bbop.Prj1 ->  mkTrue
-      | Bbop.Prj2 ->  mkTrue*)
       | Bbop.Bool ->  mkTrue
       | Bbop.Pred ->  mkTrue
       | Bbop.Succ ->  mkTrue
       | Bbop.Tilde ->  mkTrue
       | Bbop.UMinus ->  mkTrue
-     )
-(*
-   | Substitution of substitution  
-   | ExprId of id
-   | ExprFunCall of funCall
-   | ExprSequence  
-   | ExprFunc of exprFunc 
-   | ExprSeq of exprSeq 
-   | ExprSet of exprSet 
-   | RelSet of expr * expr 
-   | RelSeqComp of expr * expr
-   | ExprNumber of number 
-   | ExprBool of boolConstant
-   | ExprString of string 
-   | ExprRecords of exprRecords 
-   | ExprPred of predicate 
-   | ExprNuplet of expr list 
-   | ExprSIGMA of ids * expr * expr
-   | ExprPI of ids * expr * expr
- *)      
+     )   
   |  _ ->  mkTrue
 	
-(*and *)
+and 
 
 (* \section{$\Delta$P : Bonne définition des prédicats} *)
     
-let rec deltaP pred = 
+deltaP pred = 
   match pred with 
     Blast.PredParen(pred) 
     -> deltaP pred
@@ -163,15 +145,6 @@ let rec deltaP pred =
     -> Blast.PredForAll(ids,deltaP pred)
   | Blast.PredForAll(ids,pred) 
     -> Blast.PredForAll(ids,deltaP pred)        
-	
-  (*| Blast.PredIn (expr1,expr2) -> 
-      mk_PredAnd 
-	(deltaE expr1) 
-	(deltaE expr2)
-  | Blast.PredNotIn (expr1,expr2) -> 
-      mk_PredAnd 
-	(deltaE expr1) 
-	(deltaE expr2)*)
   | Blast.PredBin (op,pred1,pred2) ->
       (
        match op with
@@ -221,7 +194,12 @@ let rec deltaP pred =
        | Bbop.NotStrictSubSet -> 
 	   let e1 = deltaP pred1 in
 	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-
+       | Bbop.In -> 
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
+       | Bbop.NotIn -> 
+	   let e1 = deltaP pred1 in
+	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
       )
   | _ -> pred
 	

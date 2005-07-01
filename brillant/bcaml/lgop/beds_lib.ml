@@ -130,13 +130,13 @@ let retrieve_ast_from filename=
 
 
         
-let eds_INVARIANT deltaE filename=
+let eds_INVARIANT deltaP filename destdir=
   try 
     let mch_ast = retrieve_ast_from filename in
     let clause_list = Blast_acc.get_clause_list mch_ast in
     let invariant = Clause_acc.get_Invariant clause_list in
     Error.debug ("Generation des EDS Invariant");
-    eds_generate "EDS Invariant" deltaE invariant filename
+    eds_generate "EDS Invariant" deltaP invariant filename destdir
   with
     _ -> Error.debug ("Pas d'EDS pour ce composant");
       raise No_po
