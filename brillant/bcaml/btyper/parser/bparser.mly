@@ -1411,7 +1411,7 @@ SeqAppend : ExprLevel2bis B_appendseq ExprLevel0
 	 ;
 
 SeqPreffix : ExprLevel2bis B_preffixseq ExprLevel2bis /* IRIT */
-       {Location.put (ExprBin(PreffixSeq,$1,$3))}
+       {Location.put (ExprBin(PrefixSeq,$1,$3))}
 	 ;
 
 SeqSuffix : ExprLevel2bis B_suffixseq ExprLevel2bis  /* IRIT */      
@@ -1442,9 +1442,9 @@ DiffNats : ExprLevel3 B_minus ExprLevel2bis /* IRIT */
 	 ;
 
 NatSetRange : ExprLevel2bis B_natsetrange ExprLevel2bis /* IRIT */
-       {Location.put (ExprBin(Natsetrange,$1,$3))}
+       {Location.put (ExprBin(NatSetRange,$1,$3))}
      | B_PARENOPEN ExprLevel2bis B_natsetrange ExprLevel2bis B_PARENCLOSE /* IRIT */
-       {Location.put (ExprBin(Natsetrange,$2,$4))}
+       {Location.put (ExprBin(NatSetRange,$2,$4))}
 	 ;
 
 ExprLevel3 : 
@@ -1599,7 +1599,7 @@ FunName2Binaire :
      | B_mul{Mul}
      | B_div{Div}
      | B_mod{Mod}
-     | B_natsetrange{Natsetrange}
+     | B_natsetrange{NatSetRange}
      | B_prjone{Prj1}     
      | B_prjtwo{Prj2}     
 	 ;
