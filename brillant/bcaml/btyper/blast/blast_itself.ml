@@ -25,42 +25,42 @@ module type BlastSig = sig
   type exprSet_ty
   type number_ty
   type substitution_ty
-  type ids_ty
+(*  type ids_ty *)
   type origin_ty
   type id_ty
   val mk_Machine: Blast.amn -> head_ty ->  clause_ty list -> amn_ty
   val mk_Refinement: Blast.amn -> head_ty ->  clause_ty list -> amn_ty
   val mk_Implementation: Blast.amn -> head_ty ->  clause_ty list -> amn_ty
   val mk_EmptyTree: Blast.amn -> amn_ty
-  val mk_head: Blast.head -> id_ty ->  ids_ty -> head_ty
+  val mk_head: Blast.head -> id_ty ->  id_ty list -> head_ty
   val mk_Definitions: Blast.clause -> def_ty list -> clause_ty
   val mk_Constraints: Blast.clause -> predicate_ty -> clause_ty
   val mk_Invariant: Blast.clause -> predicate_ty -> clause_ty
   val mk_Sets: Blast.clause -> set_ty list -> clause_ty
   val mk_Initialisation: Blast.clause -> substitution_ty -> clause_ty
-  val mk_ConstantsConcrete: Blast.clause -> ids_ty -> clause_ty
-  val mk_ConstantsAbstract: Blast.clause -> ids_ty -> clause_ty
-  val mk_ConstantsHidden: Blast.clause -> ids_ty -> clause_ty
+  val mk_ConstantsConcrete: Blast.clause -> id_ty list -> clause_ty
+  val mk_ConstantsAbstract: Blast.clause -> id_ty list -> clause_ty
+  val mk_ConstantsHidden: Blast.clause -> id_ty list -> clause_ty
   val mk_Properties: Blast.clause -> predicate_ty -> clause_ty
   val mk_Values: Blast.clause -> (id_ty * expr_ty) list -> clause_ty
-  val mk_VariablesConcrete: Blast.clause -> ids_ty -> clause_ty
-  val mk_VariablesAbstract: Blast.clause -> ids_ty -> clause_ty
-  val mk_VariablesHidden: Blast.clause -> ids_ty -> clause_ty
-  val mk_Promotes: Blast.clause -> ids_ty -> clause_ty
+  val mk_VariablesConcrete: Blast.clause -> id_ty list -> clause_ty
+  val mk_VariablesAbstract: Blast.clause -> id_ty list -> clause_ty
+  val mk_VariablesHidden: Blast.clause -> id_ty list -> clause_ty
+  val mk_Promotes: Blast.clause -> id_ty list -> clause_ty
   val mk_Assertions: Blast.clause -> predicate_ty list -> clause_ty
   val mk_Operations: Blast.clause -> operation_ty list -> clause_ty
-  val mk_Sees: Blast.clause -> ids_ty -> clause_ty
-  val mk_Uses: Blast.clause -> ids_ty -> clause_ty
+  val mk_Sees: Blast.clause -> id_ty list -> clause_ty
+  val mk_Uses: Blast.clause -> id_ty list -> clause_ty
   val mk_Extends: Blast.clause -> instance_ty list -> clause_ty
   val mk_Includes: Blast.clause -> instance_ty list -> clause_ty
   val mk_Imports: Blast.clause -> instance_ty list -> clause_ty
   val mk_Refines: Blast.clause -> id_ty -> clause_ty
-  val mk_Def: Blast.def -> id_ty ->  ids_ty ->  defBody_ty -> def_ty
+  val mk_Def: Blast.def -> id_ty ->  id_ty list ->  defBody_ty -> def_ty
   val mk_FileDef: Blast.def -> string -> def_ty
   val mk_ExprDefBody: Blast.defBody -> expr_ty -> defBody_ty
   val mk_SubstDefBody: Blast.defBody -> substitution_ty -> defBody_ty
   val mk_SetAbstDec: Blast.set -> id_ty -> set_ty
-  val mk_SetEnumDec: Blast.set -> id_ty ->  ids_ty -> set_ty
+  val mk_SetEnumDec: Blast.set -> id_ty ->  id_ty list -> set_ty
   val mk_instance: Blast.instance -> id_ty ->  expr_ty list -> instance_ty
   val mk_TypeNatSetRange: Blast.type_B -> expr_ty ->  expr_ty -> type_B_ty
   val mk_PredType: Blast.type_B -> expr_ty -> type_B_ty
@@ -79,7 +79,7 @@ module type BlastSig = sig
   val mk_PredForAll: Blast.predicate -> id_ty list ->  predicate_ty -> predicate_ty
   val mk_PredBin: Blast.predicate -> Bbop.bop2 ->  predicate_ty ->  predicate_ty -> predicate_ty
   val mk_PredAtom: Blast.predicate -> Bbop.bop2 ->  expr_ty ->  expr_ty -> predicate_ty
-  val mk_operation: Blast.operation -> id_ty ->  ids_ty ->  ids_ty ->  substitution_ty -> operation_ty
+  val mk_operation: Blast.operation -> id_ty ->  id_ty list ->  id_ty list ->  substitution_ty -> operation_ty
   val mk_ExprSequence: Blast.expr -> expr_ty ->  expr_ty -> expr_ty
   val mk_ExprParen: Blast.expr -> expr_ty -> expr_ty
   val mk_ExprId: Blast.expr -> id_ty -> expr_ty
@@ -110,7 +110,7 @@ module type BlastSig = sig
   val mk_MinNumber: Blast.number -> number_ty
   val mk_Number: Blast.number -> int -> number_ty
   val mk_MaxNumber: Blast.number -> number_ty
-  val mk_SubstOperCall: Blast.substitution -> ids_ty ->  id_ty ->  expr_ty list -> substitution_ty
+  val mk_SubstOperCall: Blast.substitution -> id_ty list ->  id_ty ->  expr_ty list -> substitution_ty
   val mk_SubstBlock: Blast.substitution -> substitution_ty -> substitution_ty
   val mk_SubstPrecondition: Blast.substitution -> predicate_ty ->  substitution_ty -> substitution_ty
   val mk_SubstAssertion: Blast.substitution -> predicate_ty ->  substitution_ty -> substitution_ty
@@ -125,11 +125,11 @@ module type BlastSig = sig
   val mk_SubstSkip: Blast.substitution -> substitution_ty
   val mk_SubstSequence: Blast.substitution -> substitution_ty ->  substitution_ty -> substitution_ty
   val mk_SubstParallel: Blast.substitution -> substitution_ty ->  substitution_ty -> substitution_ty
-  val mk_SubstSetEqualIds: Blast.substitution -> ids_ty ->  expr_ty list -> substitution_ty
+  val mk_SubstSetEqualIds: Blast.substitution -> id_ty list ->  expr_ty list -> substitution_ty
   val mk_SubstSetEqualFun: Blast.substitution -> expr_ty ->  expr_ty list ->  expr_ty -> substitution_ty
-  val mk_SubstBecomeSuch: Blast.substitution -> ids_ty ->  predicate_ty -> substitution_ty
-  val mk_SubstSetIn: Blast.substitution -> ids_ty ->  expr_ty -> substitution_ty
-  val mk_ids: Blast.ids -> id_ty list -> ids_ty
+  val mk_SubstBecomeSuch: Blast.substitution -> id_ty list ->  predicate_ty -> substitution_ty
+  val mk_SubstSetIn: Blast.substitution -> id_ty list ->  expr_ty -> substitution_ty
+  val mk_ids: Blast.id list -> id_ty list -> id_ty list
   val mk_Local: Blast.origin -> origin_ty
   val mk_Remote: Blast.origin -> (string * string) list -> origin_ty
   val mk_OrgRefine: Blast.origin -> string ->  (string * string) list -> origin_ty
@@ -287,7 +287,7 @@ module Blast_it =
         let _y1 = (it_type_B _x1) in
         let _y2 = (it_expr _x2) in
         MS_.mk_SubType self _y1 _y2
-      | Fin(_x1) ->
+      | Fin_B(_x1) ->
         let _y1 = (it_type_B _x1) in
         MS_.mk_Fin self _y1
       | Untyped ->

@@ -98,7 +98,7 @@ type op1 =
 
 type op2 = 
     Minus 
-  | Natsetrange
+  | NatSetRange
   | Puissance
   | Mul
   | Div
@@ -122,7 +122,7 @@ type op2 =
       
   | AppendSeq
   | PrependSeq
-  | PreffixSeq
+  | PrefixSeq
   | SuffixSeq
   | ConcatSeq
       
@@ -198,7 +198,7 @@ let op2_ascii = function
   | SetMul -> "*"
   | Div -> "/"
   | Mod -> "mod"
-  | Natsetrange -> ".."
+  | NatSetRange -> ".."
 (* FunName2 *)
   | PartialFunc -> "+->"
   | TotalFunc -> "-->"
@@ -214,7 +214,7 @@ let op2_ascii = function
         
   | AppendSeq -> "<-"
   | PrependSeq -> "->"
-  | PreffixSeq -> "/|\\"
+  | PrefixSeq -> "/|\\"
   | SuffixSeq -> "\\|/"
   | ConcatSeq -> "^"
         
@@ -275,7 +275,7 @@ let op1_name = function
 let op2_name = function
     Minus -> "Minus"
   | SetMinus -> "SetMinus"
-  | Natsetrange -> "NatSetRange"
+  | NatSetRange -> "NatSetRange"
   | Plus -> "Plus"
   | Puissance -> "Puissance"
   | Mul -> "Mul"
@@ -297,7 +297,7 @@ let op2_name = function
         
   | AppendSeq -> "AppendSeq"
   | PrependSeq -> "PrependSeq"
-  | PreffixSeq -> "PreffixSeq"
+  | PrefixSeq -> "PrefixSeq"
   | SuffixSeq -> "SuffixSeq"
   | ConcatSeq -> "ConcatSeq"
         

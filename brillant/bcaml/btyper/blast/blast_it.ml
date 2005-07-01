@@ -288,7 +288,7 @@ module Blast_it =
         let _y1 = (it_type_B _x1) in
         let _y2 = (it_expr _x2) in
         MS_.mk_SubType _y1 _y2
-      | Fin(_x1) ->
+      | Fin_B(_x1) ->
         let _y1 = (it_type_B _x1) in
         MS_.mk_Fin _y1
       | Untyped ->

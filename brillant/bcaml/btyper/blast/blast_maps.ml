@@ -62,7 +62,7 @@ let rec map_amn_amn f  = fun _x -> f((function
   | ProdType(_x1, _x2) -> ProdType((map_amn_type_B f _x1), (map_amn_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_amn_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_amn_type_B f _x1), (map_amn_expr f _x2))
-  | Fin(_x1) -> Fin((map_amn_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_amn_type_B f _x1))
   | Untyped -> Untyped 
   and map_amn_field f  = fun (_x1, _x2) -> (map_amn_id f _x1), (map_amn_type_B f _x2)
   and map_amn_predicate f  = function
@@ -189,7 +189,7 @@ let rec map_head_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_head_type_B f _x1), (map_head_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_head_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_head_type_B f _x1), (map_head_expr f _x2))
-  | Fin(_x1) -> Fin((map_head_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_head_type_B f _x1))
   | Untyped -> Untyped 
   and map_head_field f  = fun (_x1, _x2) -> (map_head_id f _x1), (map_head_type_B f _x2)
   and map_head_predicate f  = function
@@ -319,7 +319,7 @@ let rec map_clause_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_clause_type_B f _x1), (map_clause_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_clause_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_clause_type_B f _x1), (map_clause_expr f _x2))
-  | Fin(_x1) -> Fin((map_clause_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_clause_type_B f _x1))
   | Untyped -> Untyped 
   and map_clause_field f  = fun (_x1, _x2) -> (map_clause_id f _x1), (map_clause_type_B f _x2)
   and map_clause_predicate f  = function
@@ -449,7 +449,7 @@ let rec map_def_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_def_type_B f _x1), (map_def_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_def_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_def_type_B f _x1), (map_def_expr f _x2))
-  | Fin(_x1) -> Fin((map_def_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_def_type_B f _x1))
   | Untyped -> Untyped 
   and map_def_field f  = fun (_x1, _x2) -> (map_def_id f _x1), (map_def_type_B f _x2)
   and map_def_predicate f  = function
@@ -579,7 +579,7 @@ let rec map_defBody_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_defBody_type_B f _x1), (map_defBody_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_defBody_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_defBody_type_B f _x1), (map_defBody_expr f _x2))
-  | Fin(_x1) -> Fin((map_defBody_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_defBody_type_B f _x1))
   | Untyped -> Untyped 
   and map_defBody_field f  = fun (_x1, _x2) -> (map_defBody_id f _x1), (map_defBody_type_B f _x2)
   and map_defBody_predicate f  = function
@@ -711,7 +711,7 @@ let rec map_set_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_set_type_B f _x1), (map_set_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_set_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_set_type_B f _x1), (map_set_expr f _x2))
-  | Fin(_x1) -> Fin((map_set_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_set_type_B f _x1))
   | Untyped -> Untyped 
   and map_set_field f  = fun (_x1, _x2) -> (map_set_id f _x1), (map_set_type_B f _x2)
   and map_set_predicate f  = function
@@ -842,7 +842,7 @@ let rec map_instance_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_instance_type_B f _x1), (map_instance_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_instance_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_instance_type_B f _x1), (map_instance_expr f _x2))
-  | Fin(_x1) -> Fin((map_instance_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_instance_type_B f _x1))
   | Untyped -> Untyped 
   and map_instance_field f  = fun (_x1, _x2) -> (map_instance_id f _x1), (map_instance_type_B f _x2)
   and map_instance_predicate f  = function
@@ -973,7 +973,7 @@ let rec map_type_B_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_type_B_type_B f _x1), (map_type_B_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_type_B_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_type_B_type_B f _x1), (map_type_B_expr f _x2))
-  | Fin(_x1) -> Fin((map_type_B_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_type_B_type_B f _x1))
   | Untyped -> Untyped )_x)
   and map_type_B_field f  = fun (_x1, _x2) -> (map_type_B_id f _x1), (map_type_B_type_B f _x2)
   and map_type_B_predicate f  = function
@@ -1104,7 +1104,7 @@ let rec map_field_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_field_type_B f _x1), (map_field_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_field_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_field_type_B f _x1), (map_field_expr f _x2))
-  | Fin(_x1) -> Fin((map_field_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_field_type_B f _x1))
   | Untyped -> Untyped 
   and map_field_field f  = fun _x -> f((fun (_x1, _x2) -> (map_field_id f _x1), (map_field_type_B f _x2))_x)
   and map_field_predicate f  = function
@@ -1235,7 +1235,7 @@ let rec map_predicate_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_predicate_type_B f _x1), (map_predicate_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_predicate_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_predicate_type_B f _x1), (map_predicate_expr f _x2))
-  | Fin(_x1) -> Fin((map_predicate_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_predicate_type_B f _x1))
   | Untyped -> Untyped 
   and map_predicate_field f  = fun (_x1, _x2) -> (map_predicate_id f _x1), (map_predicate_type_B f _x2)
   and map_predicate_predicate f  = fun _x -> f((function
@@ -1366,7 +1366,7 @@ let rec map_operation_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_operation_type_B f _x1), (map_operation_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_operation_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_operation_type_B f _x1), (map_operation_expr f _x2))
-  | Fin(_x1) -> Fin((map_operation_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_operation_type_B f _x1))
   | Untyped -> Untyped 
   and map_operation_field f  = fun (_x1, _x2) -> (map_operation_id f _x1), (map_operation_type_B f _x2)
   and map_operation_predicate f  = function
@@ -1497,7 +1497,7 @@ let rec map_expr_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_expr_type_B f _x1), (map_expr_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_expr_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_expr_type_B f _x1), (map_expr_expr f _x2))
-  | Fin(_x1) -> Fin((map_expr_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_expr_type_B f _x1))
   | Untyped -> Untyped 
   and map_expr_field f  = fun (_x1, _x2) -> (map_expr_id f _x1), (map_expr_type_B f _x2)
   and map_expr_predicate f  = function
@@ -1629,7 +1629,7 @@ let rec map_exprSeq_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_exprSeq_type_B f _x1), (map_exprSeq_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_exprSeq_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_exprSeq_type_B f _x1), (map_exprSeq_expr f _x2))
-  | Fin(_x1) -> Fin((map_exprSeq_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_exprSeq_type_B f _x1))
   | Untyped -> Untyped 
   and map_exprSeq_field f  = fun (_x1, _x2) -> (map_exprSeq_id f _x1), (map_exprSeq_type_B f _x2)
   and map_exprSeq_predicate f  = function
@@ -1760,7 +1760,7 @@ let rec map_exprSet_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_exprSet_type_B f _x1), (map_exprSet_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_exprSet_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_exprSet_type_B f _x1), (map_exprSet_expr f _x2))
-  | Fin(_x1) -> Fin((map_exprSet_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_exprSet_type_B f _x1))
   | Untyped -> Untyped 
   and map_exprSet_field f  = fun (_x1, _x2) -> (map_exprSet_id f _x1), (map_exprSet_type_B f _x2)
   and map_exprSet_predicate f  = function
@@ -1891,7 +1891,7 @@ let rec map_number_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_number_type_B f _x1), (map_number_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_number_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_number_type_B f _x1), (map_number_expr f _x2))
-  | Fin(_x1) -> Fin((map_number_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_number_type_B f _x1))
   | Untyped -> Untyped 
   and map_number_field f  = fun (_x1, _x2) -> (map_number_id f _x1), (map_number_type_B f _x2)
   and map_number_predicate f  = function
@@ -2022,7 +2022,7 @@ let rec map_substitution_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_substitution_type_B f _x1), (map_substitution_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_substitution_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_substitution_type_B f _x1), (map_substitution_expr f _x2))
-  | Fin(_x1) -> Fin((map_substitution_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_substitution_type_B f _x1))
   | Untyped -> Untyped 
   and map_substitution_field f  = fun (_x1, _x2) -> (map_substitution_id f _x1), (map_substitution_type_B f _x2)
   and map_substitution_predicate f  = function
@@ -2153,7 +2153,7 @@ let rec map_ids_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_ids_type_B f _x1), (map_ids_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_ids_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_ids_type_B f _x1), (map_ids_expr f _x2))
-  | Fin(_x1) -> Fin((map_ids_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_ids_type_B f _x1))
   | Untyped -> Untyped 
   and map_ids_field f  = fun (_x1, _x2) -> (map_ids_id f _x1), (map_ids_type_B f _x2)
   and map_ids_predicate f  = function
@@ -2284,7 +2284,7 @@ let rec map_origine_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_origine_type_B f _x1), (map_origine_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_origine_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_origine_type_B f _x1), (map_origine_expr f _x2))
-  | Fin(_x1) -> Fin((map_origine_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_origine_type_B f _x1))
   | Untyped -> Untyped 
   and map_origine_field f  = fun (_x1, _x2) -> (map_origine_id f _x1), (map_origine_type_B f _x2)
   and map_origine_predicate f  = function
@@ -2415,7 +2415,7 @@ let rec map_id_amn f  = function
   | ProdType(_x1, _x2) -> ProdType((map_id_type_B f _x1), (map_id_type_B f _x2))
   | Sequence(_x1) -> Sequence((map_id_type_B f _x1))
   | SubType(_x1, _x2) -> SubType((map_id_type_B f _x1), (map_id_expr f _x2))
-  | Fin(_x1) -> Fin((map_id_type_B f _x1))
+  | Fin_B(_x1) -> Fin_B((map_id_type_B f _x1))
   | Untyped -> Untyped 
   and map_id_field f  = fun (_x1, _x2) -> (map_id_id f _x1), (map_id_type_B f _x2)
   and map_id_predicate f  = function
