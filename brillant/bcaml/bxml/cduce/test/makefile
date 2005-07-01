@@ -1,10 +1,7 @@
-main :
-	ocamlopt -I ../../ -I ../ -c main.ml
-
 exec : 
-	ocamlfind ocamlopt   -I ../../../messages -I ../../../blast -I ../../../xml -I ../../../bxml -I ../../../bxml/cduce/ -ccopt -L../../../messages -ccopt -L../../../blast -ccopt -L../../../xml -ccopt -L../../../bxml -ccopt -L../../../bxml/cduce/   libMessages.cmxa libXml.cmxa libBlast.cmxa libBxml.cmxa bxml2blast.cmxa -package cduce -linkpkg  -o exec main.cmx
+	ocamlfind ocamlopt   -I ../../../btyper/blast -I ../../../btyper/txt/ -I ../../../btyper/typing/ -I ../../../bxml/cduce/  -ccopt -L../../../btyper/blast -ccopt -L../../../btyper/txt -ccopt -L../../../btyper/typing -ccopt -L../../../bxml/cduce/ libBtyperblast.cmxa libBtypertxt.cmxa libBtypertyping.cmxa bxml2blast.cmxa -package cduce -linkpkg  -o exec main.ml
 
 clean : 
 	rm *.cm* *.cdo *.a *.o exec
 
-all : main exec
+all : exec
