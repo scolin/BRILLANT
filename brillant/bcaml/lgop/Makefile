@@ -13,7 +13,9 @@ include $(TOPPATH)/make/Make.gen
 SOURCES =	
 SOURCES+= po_adt.ml 
 SOURCES+= po_acc.mli
-SOURCES+= po_acc.ml 
+SOURCES+= po_acc.ml
+SOURCES+= beds_lib.ml  
+SOURCES+= beds.ml
 SOURCES+= gop_dc.ml 
 SOURCES+= gop_lib.ml 
 
@@ -52,3 +54,5 @@ INCDIRS+= ../xml
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
+include $(TOPPATH)/Makefile.odoc
+
