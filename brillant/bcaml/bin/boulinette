@@ -1,5 +1,7 @@
 #!/usr/bin/make -f
 
+-include $(HOME)/.boulinette
+
 mchs=$(wildcard *.mch)
 
 refs=$(wildcard *.ref)
@@ -31,9 +33,21 @@ dirs:
 
 parsing: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
 
-latex: $(mchs:.mch=.tex) $(refs:.ref=.tex) $(imps:.imp=.tex)
+latex: latex-clean latex-do
 
-texte: $(mchs:.mch=.mcht) $(refs:.ref=.reft) $(imps:.imp=.impt)
+latex-clean:
+	$(RM) $(texdir)/$@
+	-rm *.tex
+
+latex-do: $(mchs:.mch=.tex) $(refs:.ref=.tex) $(imps:.imp=.tex)
+
+txt: txt-clean txt-do
+
+txt-clean:
+	$(RM) $(txtdir)/$@
+	-rm *.mcht *.reft *.impt
+
+txt-do: $(mchs:.mch=.mcht) $(refs:.ref=.reft) $(imps:.imp=.impt)
 
 gop: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 
@@ -49,12 +63,11 @@ clean:
 
 .xml.mcht .xml.reft .xml.impt: $<
 	$(RM) $(txtdir)/$@
-	-@bxml2b file=$< > $@ 2> $<.log
+	-@bxml2b xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 #	@echo $<
 
 .xml.tex: $<
-	$(RM) $(texdir)/$@
-	-@bxml2tex file=$< > $@ 2> $<.log
+	-bxml2tex xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 #	@echo $<
 
 .mch.xml: $<
