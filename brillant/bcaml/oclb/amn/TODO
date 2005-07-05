@@ -1,0 +1,11 @@
+2005-07-05    <mariano@alix.fr>
+
+	* b2string.mli: à éliminer à terme
+
+	* La décompilation AMN -> string est inutile à terme
+
+# $Id$ 
+
+# PLEASE : emacs / add-changelog-entry  to edit the current file
+	
+
