@@ -1,0 +1,13 @@
+2005-07-05    <mariano@alix.fr>
+
+	* oclParser.mly: se rapprocher de la dernière norme publiée par l'OMG 
+	(EBNF pour OCL)
+
+	cf http://www.cs.kent.ac.uk/projects/ocl/
+
+	établir une traçabilité avec le mly
+
+	* Se rapprocher de XOCL (format XML pour OCL) ?
+	http://www.jucs.org/jucs_9_8/xocl_an_xml_language
+
+	
