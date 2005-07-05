@@ -1,9 +1,16 @@
-<!-- BRILLANT project -->
-<!-- https://gna.org/projects/brillant/ -->
+<!-- 
+     $Id$ 
+-->
+
+<!-- 
+     BRILLANT project 
+     https://gna.org/projects/brillant/ 
+-->
 
 
 <!-- Feuille de style B/XML vers B/TXT -->
-<!-- Auteur : Magaly CLEMENT-->
+
+
 
 
 <xsl:stylesheet 
@@ -17,7 +24,7 @@
   <xsl:apply-templates/>
 </xsl:template>
 
-<!-- MACHINE ou REFINEMENT ou IMPLEMENTATION-->
+<!-- MACHINE / REFINEMENT / IMPLEMENTATION-->
 
 <xsl:template match="MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
   <xsl:choose>
@@ -59,7 +66,7 @@ ARBRE VIDE
     <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
     </xsl:for-each>
   <xsl:text>)</xsl:text>
@@ -77,6 +84,7 @@ ARBRE VIDE
   
 <xsl:template match="IdentTypedPar">
   <xsl:apply-templates select="id"/>
+  <xsl:text> : </xsl:text>
   <xsl:apply-templates select="Type"/>
 </xsl:template>
 
@@ -102,7 +110,7 @@ ARBRE VIDE
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
   
-<!--   les clauses  -->
+<!--   Les clauses  -->
 
 <xsl:template match="ClausesList">
   <xsl:call-template name="clauses"/>
@@ -204,8 +212,7 @@ ARBRE VIDE
   <xsl:for-each select="*">
     <xsl:value-of select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>,
-       </xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -220,8 +227,7 @@ ARBRE VIDE
   <xsl:for-each select="*">
     <xsl:value-of select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>,
-       </xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -265,8 +271,7 @@ ARBRE VIDE
   <xsl:for-each select="*">
     <xsl:call-template name="instance"/>
     <xsl:if test="position() != last()">
-      <xsl:text>,
-      </xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -351,6 +356,7 @@ ARBRE VIDE
 
 <!-- 4.2 -->
 <!-- Predicats Quantifies -->
+<!-- Quantified Predicates-->
 
 <xsl:template match="Exists">
   <xsl:text> # </xsl:text>
@@ -370,6 +376,7 @@ ARBRE VIDE
 
 <!-- 4.3 -->
 <!-- Predicats egalites -->
+<!-- Equality predicates -->
 
 <xsl:template match="Equal">
   <xsl:apply-templates select="child::*[position()=1]"/>
@@ -465,6 +472,7 @@ ARBRE VIDE
 </xsl:template>
 
 <!-- Expressions arithmetiques -->
+<!-- Arithmetical expressions  -->
 
 <xsl:template match="MAXINT">
   <xsl:text> MAXINT </xsl:text>
@@ -585,6 +593,7 @@ ARBRE VIDE
 
 <!-- 5.6 -->
 <!-- Ensembles Predefinis -->
+<!-- Predefined Sets -->
 
 <xsl:template match="SetPredefined">
   <xsl:apply-templates select="child::*[position()=1]"/>
@@ -630,6 +639,7 @@ ARBRE VIDE
 
 <!-- 5.7 -->
 <!-- Expressions ensemblistes -->
+<!-- Expressions over sets -->
 
 <xsl:template match="Pow">
   <xsl:text> POW(</xsl:text>
@@ -655,6 +665,7 @@ ARBRE VIDE
 
 <!-- 5.8 -->
 <!-- Expressions ensemblistes -->
+<!-- Expressions over sets -->
 
 <xsl:template match="InterSets">
   <xsl:apply-templates select="child::*[position()=1]"/>
@@ -712,7 +723,7 @@ ARBRE VIDE
     <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
     <xsl:text>)</xsl:text>
@@ -731,7 +742,7 @@ struct(
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
   <xsl:text>)</xsl:text>
@@ -817,7 +828,7 @@ struct(
 <xsl:template match="RelIter">
   <xsl:text> RelIter </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>,</xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1087,7 +1098,7 @@ struct(
 <xsl:template match="Const">
   <xsl:text> const </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1127,35 +1138,35 @@ struct(
 <xsl:template match="Rank">
   <xsl:text> rank </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Father">
   <xsl:text> father </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Son">
   <xsl:text> son </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Subtree">
   <xsl:text> subtree </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Arity">
   <xsl:text> arity </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1165,9 +1176,9 @@ struct(
 <xsl:template match="Bin">
   <xsl:text> bin </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> , </xsl:text>
+  <xsl:text>, </xsl:text>
   <xsl:apply-templates select="child::*[position()=3]"/>
 </xsl:template>
 
