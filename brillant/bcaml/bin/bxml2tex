@@ -1,19 +1,23 @@
 #!/usr/bin/make -f
 
-# Utilitaire de conversion BXML vers (La)TeX+B1.sty
+# Converting from BXML to LaTeX
+
+# Using bxml2tex XSL Style Sheet
+
 # $Id$
 
 file=
 
 f=$(file:.xml=)
 
-XSL=/usr/share/brillant/bxml/xsl/bxml2tex.xsl
+XSL=$(xsldir)/bxml2tex.xsl
 
 
 XSLT=xsltproc
 
 all:
 #	@$(XSLT) $(XSL) $(file).xml
+	echo "	@$(XSLT) $(XSL) $(f).xml"
 	@$(XSLT) $(XSL) $(f).xml
 
 usage:

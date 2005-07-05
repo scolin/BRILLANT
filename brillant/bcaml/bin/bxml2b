@@ -1,13 +1,16 @@
 #!/usr/bin/make -f
 
-# Utilitaire de conversion BXML vers B/ascii
+# Converting from BXML to B/ascii
+
+# Using bxml2txt XSL Style Sheet
+
 # $Id$
 
 file=
 
 f=$(file:.xml=)
 
-XSL=/usr/share/brillant/bxml/xsl/bxml2txt.xsl
+XSL=$(xsldir)/bxml2txt.xsl
 
 
 XSLT=xsltproc 
