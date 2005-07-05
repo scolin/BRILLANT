@@ -1,6 +1,5 @@
 #!/usr/bin/make -f
 
--include $(HOME)/.boulinette
 
 mchs=$(wildcard *.mch)
 
@@ -22,8 +21,9 @@ txtdir=../txt
 
 gopdir=../bgop
 
+-include $(HOME)/.boulinette
 
-all: dirs parsing latex texte gop clean
+all: dirs parsing latex txt gop clean
 
 dirs:
 	mkdir -p $(gopdir)
@@ -31,9 +31,16 @@ dirs:
 	mkdir -p $(texdir)
 	mkdir -p $(txtdir)
 
-parsing: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
+parsing: parsing-do parsing-post
 
-latex: latex-clean latex-do
+parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
+
+parsing-post:
+	$(MKDIR) -p $(xmldir)
+	-$(MV) *.xml $(xmldir)
+
+
+latex: latex-clean latex-do latex-post
 
 latex-clean:
 	$(RM) $(texdir)/$@
@@ -41,7 +48,10 @@ latex-clean:
 
 latex-do: $(mchs:.mch=.tex) $(refs:.ref=.tex) $(imps:.imp=.tex)
 
-txt: txt-clean txt-do
+latex-post:
+	$(MKDIR) -p $(texdir) ; $(MV) *.tex $(texdir)
+
+txt: parsing txt-clean txt-do txt-post
 
 txt-clean:
 	$(RM) $(txtdir)/$@
@@ -49,15 +59,13 @@ txt-clean:
 
 txt-do: $(mchs:.mch=.mcht) $(refs:.ref=.reft) $(imps:.imp=.impt)
 
+txt-post:
+	$(MKDIR) -p $(txtdir) ; $(MV) *.*t $(txtdir)
+
 gop: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 
 clean:
-	$(MKDIR) -p $(texdir)
-	-$(MV) *.xml $(xmldir)
-	$(MKDIR) -p $(xmldir)
-	-$(MV) *.tex $(texdir)
-	$(MKDIR) -p $(txtdir)
-	-$(MV) *.*t $(txtdir)
+	-rm *.log
 
 .SUFFIXES: .mch .ref .imp .xml .tex .mcht .reft .impt .gop
 
