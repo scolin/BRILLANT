@@ -6,8 +6,10 @@ open Blast_lib
 open Except
 (* open Module_id *)
 
-open Id
-open Tyenv
+
+(* open Id *)
+
+(* *) open Tyenv  (* *)
 
 
 open Utils
@@ -28,7 +30,7 @@ i*)
 let amn_cache = Hashtbl.create 53
 (* *)
 let rec in_env ()=
-  let typeof_expr e = typeof (second (in_env ()) e mk_empty) in
+  let typeof_expr e = Tyenv.typeof (second (in_env ()) e mk_empty) in
   let module Blast_typing =
     struct
       type env_ty = (id list) * (id list)  (* positifs - negatifs *)
@@ -190,7 +192,7 @@ let rec in_env ()=
 	Blast_lib.mk_ProdType (get_dom t1) (get_ran t2)
 	  
       let extract_id_type (Id(o,n,ty,k) as id) = 
-	let p = org2prefix o in
+	let p = Id.org2prefix o in
 	let t = typeof_id id and org = origin_of_id id in
 	let _ = Hashtbl.remove env (p,n) in
 	  if is_typed (super t) then
@@ -219,7 +221,7 @@ let rec in_env ()=
 
 
       let load_amn id =
-	let name = name_of_Id id in
+	let name = Id.name_of id in
 	let _ = Error.debug ("[Typing] "^ "Loading " ^ name ^ " ...") in
 	try 
 	  let typed_amn = Hashtbl.find amn_cache name in
@@ -243,16 +245,18 @@ let rec in_env ()=
 
       let call_amn amn args =
 	let ((name,params),_) = Blast_lib.destr_Machine amn in
-	try
-	  let substs = List.map2 (fun i e -> ExprId i,e) params args in
-	  let subst exp = try List.assoc exp substs with _ -> exp in
-	  Blast_maps.map_expr_amn subst amn
-	with Invalid_argument _ -> raise (InvalidApplication (name_of_Id name,[]))
-
+	  try
+	    let substs = List.map2 (fun i e -> ExprId i,e) params args in
+	    let subst exp = try List.assoc exp substs with _ -> exp in
+	      Blast_maps.map_expr_amn subst amn
+	  with 
+	      Invalid_argument _ 
+	      -> raise (InvalidApplication (Id.name_of name,[]))
+	    
       let prefix_amn mid amn =
-	let p = prefix_of_Id mid 
-	and m = name_of_Id mid in
-	(* le prefixe d'importation contient au plus un ident *)
+	let p = Id.prefix_of mid 
+	and m = Id.name_of mid in
+	  (* le prefixe d'importation contient au plus un ident *)
 	let mp = 
 	  if p = [] 
 	  then "" 
@@ -261,38 +265,41 @@ let rec in_env ()=
 	  if 
 	    k = Bbop.StateVar or k = Bbop.OpName 
 	  then 
-	    Id(add_org mp m pr,s,t,k)
+	    Id(Id.add_org mp m pr,s,t,k)
 	  else i 
 	in
-	Blast_maps.map_id_amn prefix_id amn
-
-      let env_of_cst_id i = add_tyvar (as_Cst i,0) (id2ty i) Local (*BUG loc*)
-
-      let env_of_var_id org i = add_tyvar (as_StateVar i,0) (id2ty i) org 
-(* BUG loc *)
-
+	  Blast_maps.map_id_amn prefix_id amn
+	    
+      let env_of_cst_id i = add_tyvar (Id.as_Cst i,0) (Id.id2ty i) Local 
+	(*BUG loc*)
+	
+      let env_of_var_id org i = add_tyvar (Id.as_StateVar i,0) (Id.id2ty i) org 
+	(* BUG loc *)
+	
       let env_of_op org (op,res,args,_) =
 	let res_ty = 
 	  if res = [] 
 	  then mk_subst
-	  else mk_ProdType mk_subst (list_mk_prod(List.map id2ty res)) in
-	let op_ty = mk_ftype (List.map id2ty args) res_ty in
-	add_tyvar (as_OpName op,0) op_ty org (* BUG loc *)
+	  else mk_ProdType mk_subst (list_mk_prod(List.map Id.id2ty res)) in
+	let op_ty = mk_ftype (List.map Id.id2ty args) res_ty in
+	add_tyvar (Id.as_OpName op,0) op_ty org (* BUG loc *)
 
       let env_of_set = function 
 	  SetAbstDec id -> 
 	    add_tyvar (id,0) (mk_Fin (TypeIdentifier id)) Local
   	| SetEnumDec (id,ids) -> 
 	    let nt = add_tyvar (id,0) (mk_Fin (TypeIdentifier id)) Local in
-	    List.iter (fun e -> 
-	      match e with 
-	      | Id(Local,s,_,_) -> add_tyvar (e,0) (TypeIdentifier id) Local
-	      | _ -> raise (NotYetImplemented "Typing.env_of_set \n") ) ids
-(*MG
-  	| SetRecordsDec (id,rec_items) -> 
-	    add_tyvar (id,0) (mk_Fin (RecordsType 
-	       	      (List.map (fun (i,e) -> i, PredType e) rec_items))) Local
-*)
+	      List.iter 
+		(fun e -> 
+		   match e with 
+		     | Id(Local,s,_,_) 
+		       -> add_tyvar (e,0) (TypeIdentifier id) Local
+		     | _ -> raise (NotYetImplemented "Typing.env_of_set \n") ) ids
+		(*MG
+  		  | SetRecordsDec (id,rec_items) -> 
+		  add_tyvar (id,0) (mk_Fin (RecordsType 
+	       	  (List.map (fun (i,e) -> i, PredType e) rec_items))) Local
+		*)
       let rec env_of_cl org = function
 	| ConstantsConcrete ids -> List.iter env_of_cst_id ids
 	| ConstantsAbstract ids -> List.iter env_of_cst_id ids
@@ -300,13 +307,13 @@ let rec in_env ()=
 	| VariablesAbstract ids -> List.iter (env_of_var_id org) ids
 	| Includes instance_ty_list ->
 	    let includes (i,args) = 
-	      env_of_amn (remote_amn_org i)
+	      env_of_amn (Id.remote_amn_org i)
 		(call_amn (prefix_amn i (load_amn i)) args)
 	    in
 	    List.iter includes instance_ty_list;
 	| Imports instance_ty_list ->
 	    let import (i,args) = 
-	      env_of_amn (remote_amn_org i)
+	      env_of_amn (Id.remote_amn_org i)
 		(call_amn (prefix_amn i (load_amn i)) args)
 	    in
 	    List.iter import instance_ty_list;
@@ -370,7 +377,7 @@ let rec in_env ()=
       
       let mk_Refines self id_ty =
 	Error.debug "(*YP Refines MRB 7.6 p117*)";
-        env_of_amn (refine_amn_org id_ty) (load_amn id_ty);
+        env_of_amn (Id.refine_amn_org id_ty) (load_amn id_ty);
 	Refines id_ty
 
       let mk_EmptyTree self =
@@ -382,10 +389,10 @@ let rec in_env ()=
 	let ids_sets,ids_others = List.partition is_SET ids in
 	List.iter add_const1 ids_others;
 	List.iter (fun i -> 
-	  let ki = as_Set i in
+	  let ki = Id.as_Set i in
 	  add_tyvar (ki,0) (mk_Fin (TypeIdentifier ki)) Local) ids_sets;
 	params := !params@ids_others;
-	(as_MachineName id_ty, ids)
+	(Id.as_MachineName id_ty, ids)
 
       (*YP MRB 2.3 p 8*)
       let mk_Definitions self def_ty_list =
@@ -416,14 +423,13 @@ let rec in_env ()=
 *)
  
       let constantes_Add (nids) =
-	(*YP ligne de débuggage*)
-	let _ = Error.debug ("ajout de constantes\n")
+	let _ = Error.debug ("ajout de constantes")
 	in
 	  constantes := !constantes@nids 
 
       (* YP MRB 7.14 p 138*) 
       let mk_ConstantsConcrete self ids =
-	let nids = List.map as_Cst ids in
+	let nids = List.map Id.as_Cst ids in
 	  List.iter add_const1 nids;
 	  (* YP constantes := !constantes@nids;*)
 	  constantes_Add (nids);
@@ -431,7 +437,7 @@ let rec in_env ()=
 
       (* YP MRB 7.15 p 140*)
       let mk_ConstantsAbstract self ids =
-	let nids = List.map as_Cst ids in
+	let nids = List.map Id.as_Cst ids in
 	  List.iter add_const1 nids;
 	  (* YP constantes := !constantes@nids;*)
 	  constantes_Add (nids);
@@ -439,7 +445,7 @@ let rec in_env ()=
 
       (*YP MRB ??? *)  
       let mk_ConstantsHidden self ids =
-	let nids = List.map as_Cst ids in
+	let nids = List.map Id.as_Cst ids in
 	  List.iter add_const1 nids;
 	  (* YP constantes := !constantes@nids;*)
 	  constantes_Add (nids); 
@@ -458,12 +464,12 @@ let rec in_env ()=
 
       (*YP fonction remplacant variables := !variables@nids; *)
       let variables_add nids =
-	let _ =  Error.debug ("ajout de variables\n") in 
+	let _ =  Error.debug ("ajout de variables") in 
 	  variables := !variables@nids
 
       (* YP MRB 7.18 p 152*)	  
       let mk_VariablesConcrete self ids =
-	let nids = List.map as_StateVar ids in
+	let nids = List.map Id.as_StateVar ids in
 	  List.iter add_const1 nids;
 	  (*YP variables := !variables@nids;*)
 	  variables_add nids; 
@@ -471,7 +477,7 @@ let rec in_env ()=
 
       (*YP MRB 7.19 p 154*)
       let mk_VariablesAbstract self ids =
-	let nids = List.map as_StateVar ids in
+	let nids = List.map Id.as_StateVar ids in
 	  List.iter add_const1 nids;
 	  (* YP variables := !variables@nids;*)
 	  variables_add nids;
@@ -479,7 +485,7 @@ let rec in_env ()=
 	  
       (*YP MRB ???*)
       let mk_VariablesHidden self ids =
-	let nids = List.map as_StateVar ids in
+	let nids = List.map Id.as_StateVar ids in
 	List.iter add_const1 nids;
 	(* YP variables := !variables@nids;*)
 	variables_add nids;
@@ -519,7 +525,7 @@ let rec in_env ()=
 		       | _ -> ()) env;
 		       List.iter (Hashtbl.remove env) !del_ids;
 		       i*)
-		     env_of_amn (remote_amn_org i) (load_amn i)) ids;
+		     env_of_amn (Id.remote_amn_org i) (load_amn i)) ids;
 	Sees (ids)
 	
 
@@ -534,7 +540,7 @@ let rec in_env ()=
       (*YP MRB 7.9 p 126 *)
       let mk_Includes self instance_ty_list =
 	let incl (i,args) = 
-	  env_of_amn (remote_amn_org i) (prefix_amn i (load_amn i))
+	  env_of_amn (Id.remote_amn_org i) (prefix_amn i (load_amn i))
 	in
 	List.iter incl instance_ty_list;
 	Includes (instance_ty_list)
@@ -542,7 +548,7 @@ let rec in_env ()=
       (*YP MRB 7.7 p 118*)  
       let mk_Imports self instance_ty_list =
 	let import (i,args) = 
-	  env_of_amn (remote_amn_org i)
+	  env_of_amn (Id.remote_amn_org i)
 	    (call_amn (prefix_amn i (load_amn i)) args)
 	in
 	List.iter import instance_ty_list;
@@ -567,18 +573,18 @@ let rec in_env ()=
 
       (* MRB p17 (?) *)
       let mk_SetAbstDec self id_ty =
-	let k_id = as_Set id_ty in
+	let k_id = Id.as_Set id_ty in
 	add_tyvar (k_id,0) (mk_Fin (TypeIdentifier k_id)) Local;
 	SetAbstDec k_id
 	  
       (* MRB p17 (?) *)  
       let mk_SetEnumDec self id_ty ids =
-	let k_id = as_Set id_ty in
+	let k_id = Id.as_Set id_ty in
 	let nt = add_tyvar (k_id,0) (mk_Fin (TypeIdentifier k_id)) Local in
 	List.iter (fun e -> 
 	  match e with 
 	  | Id(Local,s,_,_) -> 
-	      add_tyvar (as_Cst e,0) (TypeIdentifier k_id) Local
+	      add_tyvar (Id.as_Cst e,0) (TypeIdentifier k_id) Local
 	  | _ -> raise (NotYetImplemented "Typing.mk_SetEnumDec") ) ids;
 	SetEnumDec (k_id, ids)
 	  
@@ -587,16 +593,16 @@ let rec in_env ()=
 	let elems = List.map (fun (i,e) -> (i, (e mk_empty)))
 			 recordsItem_ty_list in
 	let elems_v = List.map (fun (i,e) -> (i,valueof e)) elems in
-	add_tyvar (as_Set id_ty,0) 
+	add_tyvar (Id.as_Set id_ty,0) 
 	  (mk_Fin (RecordsType (List.map(fun (i,e)->i,asType e) elems))) Local;
-	SetRecordsDec (as_Set id_ty, elems_v)
+	SetRecordsDec (Id.as_Set id_ty, elems_v)
 	  *)
 
       (* YP MRB ??? peut etre 7.17 p 145 valuation*)
       let mk_instance self id_ty exprList_ty =
 	let exps = mk_exprList exprList_ty mk_empty in
-	let org = remote_amn_org id_ty in
-	(set_origin org (as_MachineName id_ty), List.map valueof exps)
+	let org = Id.remote_amn_org id_ty in
+	(set_origin org (Id.as_MachineName id_ty), List.map valueof exps)
 	
       (*YP MRB 3.4 p 17 (?)*)
       let mk_TypeNatSetRange self e1 e2 =
@@ -658,7 +664,7 @@ let rec in_env ()=
       (*YP MRB 4.2 p 29 *)
       let mk_PredExists self ids pred_ty =
 	fun (ep,en) -> 
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let ne = pred_ty (ids@ep,en) in
 	  let nids = List.map extract_id_type kids in
@@ -667,7 +673,7 @@ let rec in_env ()=
       (*YP MRB 4.2 p 29 *)    
       let mk_PredForAll self ids pred_ty =
 	fun (ep,en) ->
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let ne = pred_ty (ep,ids@en) in
 	  let nids = List.map extract_id_type kids in
@@ -779,14 +785,14 @@ let rec in_env ()=
 	    List.iter2
 	      (fun i t -> 
 		match i with
-		| Id(Local,s,_,_) -> add_tyvar (as_LocVar i,0) t Local 
+		| Id(Local,s,_,_) -> add_tyvar (Id.as_LocVar i,0) t Local 
 (* BUG loc *)
 		| _ -> raise (UnknownTyping)
 		      ) ids1 ty1;
 	    List.iter2
 	      (fun i t -> 
 		match i with
-		| Id(Local,s,_,_) -> add_tyvar (as_LocVar i,0) t Local 
+		| Id(Local,s,_,_) -> add_tyvar (Id.as_LocVar i,0) t Local 
 (* BUG loc *)
 		| _ -> raise (UnknownTyping)
 		      ) ids2 ty2;
@@ -800,7 +806,7 @@ let rec in_env ()=
 	    	(fun i -> 
 		   match i with
 		     | Id(Local,s,_,_) 
-		       -> add_tyvar (as_LocVar i,0) Untyped Local 
+		       -> add_tyvar (Id.as_LocVar i,0) Untyped Local 
 			 (* BUG loc *)
 		     | _ -> raise (UnknownTyping)
 		) ids1;
@@ -808,12 +814,12 @@ let rec in_env ()=
 	    	(fun i -> 
 		   match i with
 		     | Id(Local,s,_,_) 
-		       -> add_tyvar (as_LocVar i,0) Untyped Local 
+		       -> add_tyvar (Id.as_LocVar i,0) Untyped Local 
 			 (* BUG loc *)
 		     | _ -> raise (UnknownTyping)
 		) ids2;
 	      let bdy = substitution_ty (ids1,ids2) in
-		(as_OpName id_ty, List.map extract_id_type ids1, 
+		(Id.as_OpName id_ty, List.map extract_id_type ids1, 
 		 List.map extract_id_type ids2, bdy)
 	    end
 	      
@@ -1059,13 +1065,13 @@ let rec in_env ()=
       let mk_ExprLambda self ids pred_ty1 expr_ty2 =
 	fun ((ep,en) as e) ->
 	  exc_expr := Some self;
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let ne1 = pred_ty1 (ids@ep,en) in
 	  let ne2 = expr_ty2 e in
 	  let nids = List.map extract_id_type kids in
 	    ExprLambda (nids, ne1, valueof ne2), 
-	    mk_ftype (List.map id2ty nids) (typeof ne2)
+	    mk_ftype (List.map Id.id2ty nids) (typeof ne2)
 	      
       (*YP MRB 5.17 p 66 *)
       let mk_ExprSeq self exprSeq_ty =
@@ -1136,7 +1142,7 @@ let rec in_env ()=
       let mk_ExprSIGMA self ids pred_ty1 expr_ty2 =
 	let _ = Error.debug "(*YP MRB 5.4 p 41*)" in
 	fun (ep,en) ->
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let e1 = pred_ty1 (ids@ep,en) in
 	  let e2 = expr_ty2 (ep,en) in
@@ -1146,7 +1152,7 @@ let rec in_env ()=
       (*YP MRB 5.4 p 41*)    
       let mk_ExprPI self ids pred_ty1 expr_ty2 =
 	fun (ep,en) -> 
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let e1 = pred_ty1 (ids@ep,en) in
 	  let e2 = expr_ty2 (ep,en) in
@@ -1186,9 +1192,9 @@ let rec in_env ()=
 	    try 
 	      List.assoc id fs 
 	    with
-	      Not_found -> raise (InvalidApplication (name_of_Id id,[ty]))
+	      Not_found -> raise (InvalidApplication (name_of id,[ty]))
 	  end
-	| _ -> raise (InvalidApplication (name_of_Id id,[ty]))
+	| _ -> raise (InvalidApplication (name_of id,[ty]))
 
       let mk_RecordsAccess self variable_ty id_ty =
 	fun e -> 
@@ -1234,12 +1240,12 @@ let rec in_env ()=
       (*YP MRB 5.7 p 46  Ensemble défini en comprehension (?)*)
       let mk_SetComprPred self ids pred_ty =
 	fun _ -> 
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let e = pred_ty ([],kids) in
 	  let nids = List.map extract_id_type kids in
 	    (SetComprPred (nids, e), 
-	     Fin_B (list_mk_prod (List.map id2ty nids)))
+	     Fin_B (list_mk_prod (List.map Id.id2ty nids)))
 	    
       (*YP MRB 5.6 p 44 Ensemble vide*)
       let mk_SetEmpty self =
@@ -1373,7 +1379,7 @@ let rec in_env ()=
       (*YP MRB 6.10 p 96 *)
       let mk_SubstAny self ids pred_ty substitution_ty =
 	fun ev ->
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let p = pred_ty (kids,[]) in
 	  let bdy = substitution_ty ev in
@@ -1383,7 +1389,7 @@ let rec in_env ()=
       (*YP MRB 6.11 p 97*)
       let mk_SubstLet self ids pred_ty substitution_ty =
 	fun ((ep,en) as ev) ->
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let p = pred_ty (kids,[]) in
 	  let sub = substitution_ty ev in
@@ -1393,7 +1399,7 @@ let rec in_env ()=
       (*YP MRB 6.14 p 100 *)
       let mk_SubstVar self ids substitution_ty =
 	fun (ep,en) ->
-	  let kids = List.map as_LocVar ids in
+	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let bdy = substitution_ty (ids@ep,en) in
 	  let nids = List.map extract_id_type kids in

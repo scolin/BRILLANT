@@ -18,18 +18,18 @@ let add_org p m = function
   | OrgRefine _ -> raise (NotYetImplemented "Tyenv.add_org (OrgRefine)")
   | Prefix l -> raise (NotYetImplemented "Tyenv.add_org (Prefix)")
 
-let name_of_Id = function Id(_,s,_,_) -> s
+let name_of = function Id(_,s,_,_) -> s
 
-let prefix_of_Id = function Id(p,_,_,_) -> org2prefix p
+let prefix_of = function Id(p,_,_,_) -> org2prefix p
 
 let id2ty = function Id (_,_,Some t,_) -> t | _ -> Untyped
 
 
 let remote_amn_org mid =
-  let p = prefix_of_Id mid and m = name_of_Id mid in
+  let p = prefix_of mid and m = name_of mid in
   if p = [] then Remote ["",m] else Remote [List.hd p,m]
 
-let refine_amn_org mid = OrgRefine (name_of_Id mid,[])
+let refine_amn_org mid = OrgRefine (name_of mid,[])
 
 let set2id = function
     SetAbstDec i -> i

@@ -7,8 +7,8 @@ val org2prefix : Blast.origin -> string list
 
 val add_org : string -> string -> Blast.origin -> Blast.origin
 
-val name_of_Id : Blast.id -> string
-val prefix_of_Id : Blast.id -> string list
+val name_of : Blast.id -> string
+val prefix_of : Blast.id -> string list
 val id2ty : Blast.id -> Blast.type_B
 
 val remote_amn_org : Blast.id -> Blast.origin
