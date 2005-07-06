@@ -153,10 +153,10 @@ let typed_print f =
     let tyast = typed_print_err ast in
       let fd = stdout  in
 	Format.set_formatter_out_channel (fd);
-(*VS
+	(*VS
 	Format.print_string ("<!DOCTYPE AMN SYSTEM \"./AMN.dtd\">");
 	Format.print_newline();
-*)
+	*)
 	Utils.print_amn (tyast) ;
 	(* YP (ast); *)
 	Format.print_flush (); 

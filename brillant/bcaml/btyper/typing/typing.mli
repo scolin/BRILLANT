@@ -1,7 +1,7 @@
 (* $Id$ *)
 
 
-(** Typing implementation *)
+(** Typing module *)
 
 
 val exc_expr : Blast.expr option ref

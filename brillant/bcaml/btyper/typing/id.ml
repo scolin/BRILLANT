@@ -15,10 +15,10 @@ let org2prefix = function
 let add_org p m = function
     Local -> Remote [p,m]
   | Remote l -> Remote ((p,m)::l)
-  | OrgRefine _ -> raise (NotYetImplemented "Tyenv.add_org (OrgRefine)")
-  | Prefix l -> raise (NotYetImplemented "Tyenv.add_org (Prefix)")
+  | OrgRefine _ -> raise (NotYetImplemented "Id.add_org (OrgRefine)")
+  | Prefix l -> raise (NotYetImplemented "Id.add_org (Prefix)")
 
-let name_of = function Id(_,s,_,_) -> s
+let name_of = function Id(_,s,_,_) -> let _ = Error.debug ("name_of "^s) in s
 
 let prefix_of = function Id(p,_,_,_) -> org2prefix p
 
@@ -44,7 +44,9 @@ let as_StateVar (Id(p,n,t,_)) = Id(p,n,t,Bbop.StateVar)
 
 let as_LocVar (Id(p,n,t,_)) = Id(p,n,t,Bbop.LocVar)
 
-let as_Set (Id(p,n,t,_)) = Id(p,n,t,Bbop.Set)
+let as_Set (Id(p,n,t,_)) = 
+  let _ = Error.debug ("as_Set "^n) in 
+    Id(p,n,t,Bbop.Set)
 
 let as_OpName (Id(p,n,t,_)) = Id(p,n,t,Bbop.OpName)
 
