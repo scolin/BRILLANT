@@ -10,7 +10,7 @@ imps=$(wildcard *.imp)
 
 MKDIR=@mkdir -p
 BPARSER=-@bparser
-MV=-mv -u
+MV=mv -u
 RM=@rm -f
 
 xmldir=../xml
@@ -23,7 +23,7 @@ gopdir=../bgop
 
 -include $(HOME)/.boulinette
 
-all: dirs parsing latex txt gop clean
+all: dirs parsing latex txt typing gop clean
 
 dirs:
 	mkdir -p $(gopdir)
@@ -35,16 +35,16 @@ parsing: parsing-do parsing-post
 
 parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
 
+typing: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
+
 parsing-post:
-	$(MKDIR) -p $(xmldir)
-	-$(MV) *.xml $(xmldir)
+	$(MKDIR) -p $(xmldir) ; # $(MV) *.xml $(xmldir)
 
 
 latex: latex-clean latex-do latex-post
 
 latex-clean:
-	$(RM) $(texdir)/$@
-	-rm *.tex
+	$(RM) $(texdir)/$@ ; rm *.tex
 
 latex-do: $(mchs:.mch=.tex) $(refs:.ref=.tex) $(imps:.imp=.tex)
 
@@ -62,47 +62,53 @@ txt-do: $(mchs:.mch=.mcht) $(refs:.ref=.reft) $(imps:.imp=.impt)
 txt-post:
 	$(MKDIR) -p $(txtdir) ; $(MV) *.*t $(txtdir)
 
-gop: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
+gop: gop-pre gop-do
+
+gop-pre:
+	@mkdir -p $(gopdir)
+
+gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 
 clean:
 	-rm *.log
 
-.SUFFIXES: .mch .ref .imp .xml .tex .mcht .reft .impt .gop
+.SUFFIXES: .mch .ref .imp .xml .tex .mcht .reft .impt .gop .mtc .rtc .itc
 
 .xml.mcht .xml.reft .xml.impt: $<
 	$(RM) $(txtdir)/$@
-	-@bxml2b xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
-#	@echo $<
+	bxml2b xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.tex: $<
-	-bxml2tex xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
-#	@echo $<
+	@bxml2tex xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
+#
+.mch.gop: $<
+	@echo $<
+	-$(BGOP) --dest $(gopdir)  $<
+
+.ref.gop: $<
+	-$(BGOP) --dest $(gopdir)  $<
+
+.imp.gop: $<
+	-$(BGOP) --dest $(gopdir)  $<
+
+.mch.mtc: $<
+	btyper $< > $@
+
+.ref.rtc: $<
+	btyper $< > $@
+
+.imp.itc: $<
+	btyper $< > $@
+#
 .mch.xml: $<
 	@echo $<
-	$(RM) $(xmldir)/$@
 	$(BPARSER) $< > $@
-
-
 
 .ref.xml: $<
 	@echo $<
-	$(RM) $(xmldir)/$@
 	$(BPARSER) $< > $@
-
-
 
 .imp.xml: $<
 	@echo $<
-	$(RM) $(xmldir)/$@
 	$(BPARSER) $< > $@
-
-.mch.gop: $<
-	@echo $<
-	-bgop --dest $(gopdir)  $<
-
-.ref.gop: $<
-	-bgop --dest $(gopdir)  $<
-
-.imp.gop: $<
-	-bgop --dest $(gopdir)  $<
