@@ -6,11 +6,15 @@
 
 # $Id$
 
+-include $(HOME)/.boulinette
+
 file=
 
 f=$(file:.xml=)
 
-XSL=$(xsldir)/bxml2txt.xsl
+xsldir=/usr/share/brillant/bxml/xsl
+
+XSL=$(XSLDIR)/bxml2txt.xsl
 
 
 XSLT=xsltproc 
