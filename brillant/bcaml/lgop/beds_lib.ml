@@ -1,5 +1,5 @@
 
-
+open Project
 open Po_adt 
 
 
@@ -47,38 +47,6 @@ let get_number filename=
     Not_found ->
       unique_numbering := StringMap.add filename 1 !unique_numbering;
       1
-
-   
-(* fonction qui genere les EDS à partir d'un prédicat et
-   prend une description de cette génération *)
-let eds_generate description eds_gen expr filename destdir =
-
- (* let destdir = !(Gop_main.output_directory) in *)
-  
-  let projdir=destdir ^ (Bfile.project filename) in 
-  Bfile.simpleMkdir projdir;
-  
-  let fulldir = projdir ^ "/eds/" in   
-  Bfile.simpleMkdir fulldir;
-  
-  let thedir = fulldir ^ (Bfile.root_name filename) in 
-  Bfile.simpleMkdir thedir ;
-  
-  let edsnumber=Printf.sprintf "%05i" (get_number filename) in
-
-  let eds_file_path = thedir ^"/"^ description ^ "-" ^ edsnumber ^ ".eds" in
-
-  let cout = open_out eds_file_path
-  in
-  (
-   try
-     let expr_sortie = (eds_gen expr) in
-     output_string cout (expr_to_string expr_sortie)
-   with
-   | _ -> Error.debug ("Erreur dans les EDS ....")
-  );
-    close_out cout
-    
     
 let basic_path () = 
   try
@@ -128,16 +96,3 @@ let retrieve_ast_from filename=
     | Parsing.Parse_error -> 
 	raise (Invalid_argument "retrieve_ast_from : Parse error")
 
-
-        
-let eds_INVARIANT deltaP filename destdir=
-  try 
-    let mch_ast = retrieve_ast_from filename in
-    let clause_list = Blast_acc.get_clause_list mch_ast in
-    let invariant = Clause_acc.get_Invariant clause_list in
-    Error.debug ("Generation des EDS Invariant");
-    eds_generate "EDS Invariant" deltaP invariant filename destdir
-  with
-    _ -> Error.debug ("Pas d'EDS pour ce composant");
-      raise No_po
-	

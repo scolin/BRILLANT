@@ -560,6 +560,9 @@ let add_to_po_preds comp hypos=
     | Some(oldhypos) ->
 	Some((Blast_mk.mk_PredBin And oldhypos comp))
 
+(*Ajoute un prédicat aux buts d'une PO*)	
+let add_to_po_goals comp hypos= (Blast_mk.mk_PredBin And hypos comp)
+
 (*Ajoute les préconditions d'une opération aux hypotheses d'une PO*)	
 let complete_po_with_operation po (n,q,v)=
   let newhypos=
@@ -577,6 +580,21 @@ let complete_po_with_operation po (n,q,v)=
       filename=po.filename
     } 
 
+(*Ajoute les préconditions d'une opération aux buts d'une PO*)	
+let complete_goal_with_operation po (n,q,v)=
+  let newgoal=
+    match q with
+      | None 
+	-> po.goal
+      | Some(comp) 
+	-> add_to_po_goals comp po.goal  
+  in
+    { 
+      hypos=po.hypos;
+      goal=newgoal;
+      trace= complete_po_with_trace n;
+      filename=po.filename
+    } 
 
 (* Returns the refined asts in the reverse order (abstract machine is at the 
    last position) *)

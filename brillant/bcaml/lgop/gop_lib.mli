@@ -176,14 +176,30 @@ val complete_po_with_trace : Blast.id -> string
 val add_to_po_preds :
   Blast.predicate -> Blast.predicate option -> Blast.predicate option
 
+(** Complete the hypothesis hypos with the predicate comp
+@author Tisserant Pierre
+@param comp the predicat to add
+@param hypos the goal*)
+val add_to_po_goals :
+  Blast.predicate -> Blast.predicate -> Blast.predicate
+
 (** Add the precondition of an operation to the PO.
-Ajoute les préconditions d'une opération aux hypotheses d'une PO
 @author Samuel Colin
 @param po the PO to be completed
 @param n one of the 3 part of the triplet that represent the operation
 @param q one of the 3 part of the triplet that represent the operation
 @param v one of the 3 part of the triplet that represent the operation*)
 val complete_po_with_operation :
+  Po_adt.t ->
+  Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t
+
+(** Add the precondition of an operation to the PO.
+@author Tisserant Pierre
+@param po the PO to be completed
+@param n one of the 3 part of the triplet that represent the operation
+@param q one of the 3 part of the triplet that represent the operation
+@param v one of the 3 part of the triplet that represent the operation*)
+val complete_goal_with_operation :
   Po_adt.t ->
   Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t
 
