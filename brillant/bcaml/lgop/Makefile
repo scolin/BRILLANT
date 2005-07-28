@@ -14,9 +14,10 @@ SOURCES =
 SOURCES+= po_adt.ml 
 SOURCES+= po_acc.mli
 SOURCES+= po_acc.ml
-SOURCES+= beds_lib.ml  
-SOURCES+= beds.ml
+SOURCES+= gop_dc.mli 
 SOURCES+= gop_dc.ml 
+SOURCES+= beds_lib.ml  
+#SOURCES+= beds.ml
 SOURCES+= gop_lib.ml 
 
 ############################################################################
@@ -47,8 +48,8 @@ INCDIRS+= ../messages
 INCDIRS+= ../blast
 INCDIRS+= ../lparser 
 INCDIRS+= ../bxml 
-INCDIRS+= ../lib 
 INCDIRS+= ../xml
+INCDIRS+= ../lib 
 
 ############################################################################
 
