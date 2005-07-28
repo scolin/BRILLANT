@@ -1,8 +1,7 @@
 (* $Id$ *)  
 
 (*Cette section comprend toute les fonctions de générations des POs liées aux raffinements
-@author Samuel Colin
-@author Tisserant Pierre*)
+@author Samuel Colin*)
 
 (*i*)
 open Po_adt 

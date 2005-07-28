@@ -4,8 +4,7 @@
  
 (*i*)
 open Po_adt
-open Gop_lib (* TO BE REMOVED... ? *)
-open Project (* TO BE REMOVED... *)
+open Project  (*TO BE REMOVED... *)
 
   
 (*i*)
@@ -263,7 +262,9 @@ let values project mchid=
     let seenhyps=Gop_lib.seen_hypos project mchid in
     let impreq=(fun id -> [Sets(id); Properties(id)]) in
     let impedges=Bgraph.filter_sourceDep project.graph Bgraph.Imports mchid in
-    let importedreqs=List.flatten (List.map impreq (List.map Bgraph.target impedges)) in
+    let importedreqs=
+      List.flatten 
+	(List.map impreq (List.map Bgraph.target impedges)) in
 
     let hyprequest=importedreqs@seenhyps in 
     let impvalues=

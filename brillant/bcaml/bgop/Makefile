@@ -17,7 +17,10 @@ SOURCES+= gop_ref.mli
 SOURCES+= gop_ref.ml 
 SOURCES+= gop_imp.mli
 SOURCES+= gop_imp.ml 
+SOURCES+= beds.ml
+SOURCES+= gop.mli
 SOURCES+= gop.ml
+SOURCES+= gop_main.mli
 SOURCES+= gop_main.ml
 
 ############################################################################

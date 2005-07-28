@@ -2,8 +2,6 @@
   
 (*Cette section regroupe les fonctions d'interfaces*)
 
-open Project   
-
 
 let output_directory = ref "./"
 
@@ -33,14 +31,15 @@ let bbook_set () = Gop.set_bbook_generation ()
 let eds_set () = Gop.set_eds_generation ()
 
 let filenames=ref []
+
 let projectnames=ref []
- 
+  
 let add_filename str=
-  Error.debug ("Adding to filenames : " ^ str);
+  let _ = Error.debug ("Adding to filenames : " ^ str) in
   filenames:=str::(!filenames)
 
 let add_projectname str=
-  Error.debug ("Adding to projectnames : " ^ str);
+  let _ = Error.debug ("Adding to projectnames : " ^ str) in
   projectnames:=str::(!projectnames)
 
    
@@ -83,22 +82,26 @@ let treat_machine project mchid dir=
   begin
     Gop.gop_machine project mchid !output_directory;
     Gop.gop_refinement project mchid !output_directory;
-    Gop.gop_implementation project mchid !output_directory
+    Gop.gop_implementation project mchid !output_directory;
+    match 
+      (!Gop.eds_generation) 
+    with
+	true -> Gop.gop_EDS project mchid !output_directory 
+      |  _ -> ();
   end
   
 
 let process_file filename =
   begin
-    Error.debug ("Processing file : "^filename) ;
-    match 
+    let _ = Error.debug ("Processing file : "^filename) in
+(*    match 
       (!Gop.eds_generation) 
     with
-	true -> Gop_lib.not_implemented_yet "POs of EDS"
-(*MG	Beds.genere_eds filename; *)
-      |  _ ->
+	true -> Gop.gop_EDS filename; 
+      |  _ ->*)
 	   let parsed_machines=Parser_lib.overParse !include_directories filename in
 	   let built_project=Project.buildProject parsed_machines in
-	   let (mchid, _)=find_name built_project (Bfile.root_name filename) in
+	   let (mchid, _)=Project.find_name built_project (Bfile.root_name filename) in
 	     treat_machine built_project mchid !output_directory
   end
    
@@ -124,11 +127,11 @@ let process_project filename =
 let process_project filename =
   begin
     Error.debug ("Processing project : "^filename) ;
-    match 
+    (*match 
       (!Gop.eds_generation) 
     with
 	true -> Gop_lib.not_implemented_yet "POs of EDS"
-      |  _ ->
+      |  _ ->*)
 	   let parsed_machines=Parser_lib.overParse !include_directories filename in
 	   let built_project=Project.buildProject parsed_machines in
 	   let mchids=Project.machines_ids built_project in
@@ -137,18 +140,19 @@ let process_project filename =
 	       mchids
   end
     
-   
+    
 let process_filenames ()=
   List.iter process_file !filenames
-
+    
 let process_projectnames ()=
-    List.iter process_project !projectnames
-
+  List.iter process_project !projectnames
+    
 let do_generate ()=
+    let _ = Error.debug ("do_generate") in
   process_filenames ();
   process_projectnames ()
-
-
+    
+    
 let _ = 
   Arg.parse args add_filename (Bfile.info());
   do_generate ()

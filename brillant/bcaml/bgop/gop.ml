@@ -29,30 +29,38 @@ let set_eds_generation () = eds_generation := true
 let po_generate description po_gen project mchid output_directory=
   try
     begin
-      let _=Error.debug description in
-      let _=Error.debug ("Treated machine:" ^ (Id_acc.name_of mchid)) in
+      let _ = Error.debug description in
+      let _ = Error.debug ("Treated machine:" ^ (Id_acc.name_of mchid)) in
       let auxpos=po_gen project mchid in
       let calculatedpos=
-
-(*Début du post-traitement des PO...*)
+	
+	(*Début du post-traitement des PO...*)
 	if (not !bbook_generation) 
-	then let expanded_pos=List.map (Gop_lib.expand_po project mchid) auxpos in
+	then 
+	  let expanded_pos=List.map (Gop_lib.expand_po project mchid) auxpos in
 	  List.map Gop_lib.calculate expanded_pos
 	else auxpos in
       let explodedpos=
-	if !atelierB_generation then List.flatten (List.map Gop_lib.explode calculatedpos)
+	if !atelierB_generation 
+	then List.flatten (List.map Gop_lib.explode calculatedpos)
 	else calculatedpos in
 
-        List.iter (Gop_lib.display_or_save output_directory (not !bbook_generation)) explodedpos
+        List.iter 
+	  (Gop_lib.display_or_save output_directory (not !bbook_generation)) 
+	  explodedpos
     end
   with
-    | Po_adt.No_po -> Gop_lib.no_po description
-    | Error.Not_implemented msg -> Error.not_implemented (description ^ ":" ^ msg)
+    | Po_adt.No_po -> 
+	Gop_lib.no_po description
+    | Error.Not_implemented msg -> 
+	Error.not_implemented (description ^ ":" ^ msg)
     | Invalid_argument e -> Gop_lib.po_cant_generate (description ^ ":" ^ e)
     | Error.Error msg -> Error.error ("po_generate:" ^ description ^ ":" ^ msg)
     | err -> (Error.warning description; raise err)
 
-(*une liste de couples où sont à droite toute les étapes de créations de PO (à partir des fonctions de gop_mch.ml) et à gauche une description de tout cela.*)
+(*
+  une liste de couples où sont à droite toute les étapes de créations de PO (à partir des fonctions de gop_mch.ml) et à gauche une description de tout cela.
+*)
 let machine_pos=[
   (Gop_mch.initialization, 
    "[3.1] Checking Initialization" );
@@ -95,8 +103,18 @@ let implementation_pos=[
   (Gop_imp.operations, 
    "[??] Checking Operations of Implementation")]
 
+(*Idem avec les fonctions de créations de PO liées aux EDS*)
+let eds_pos=[
+  (Beds.eds_generate_properties, "Checking non-sens properties");
+  (Beds.eds_generate_initialization, "Checking non-sens Initialization");
+  (Beds.eds_generate_invariant, "Checking non-sens invariant");
+  (Beds.eds_generate_assertion, "Checking non-sens assertion");
+  (Beds.eds_generate_precondition, "Checking non-sens precondition of operation");
+  (Beds.eds_generate_operations, "Checking non-sens operation")]
+
 (*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donenr la bonne fonction de génération à po_generate*)
 let gop_machine project mchid output_directory=
+  let _ = Error.debug ("Entering gop_machine") in
   let generate description genfunction=
     try
       po_generate description genfunction project mchid output_directory
@@ -109,6 +127,7 @@ let gop_machine project mchid output_directory=
 
 (*idem avec les PO de raffinement*)
 let gop_refinement project mchid output_directory=
+  let _ = Error.debug ("Entering gop_refinement") in
   let generate description genfunction=
     try
       po_generate description genfunction project mchid output_directory
@@ -121,6 +140,7 @@ let gop_refinement project mchid output_directory=
 
 (*idem avec les PO d'implementation*)
 let gop_implementation project mchid output_directory=
+  let _ = Error.debug ("Entering gop_implementation") in
   let generate description genfunction=
     try
       po_generate description genfunction project mchid output_directory
@@ -131,5 +151,18 @@ let gop_implementation project mchid output_directory=
   let (mchfuns, descriptions)=List.split implementation_pos in
     List.iter2 generate descriptions mchfuns
 
+
+(*idem avec les PO d'EDS*)
+let gop_EDS project mchid output_directory=
+  let _ = Error.debug ("Entering beds") in
+  let generate description genfunction=
+    try
+      po_generate description genfunction project mchid output_directory
+    with
+      | Error.Error msg -> Error.debug ("beds: " ^ msg)
+      | err -> (Error.warning "Beds : unexpected error"; raise err)
+  in
+  let (mchfuns, descriptions)=List.split eds_pos in
+    List.iter2 generate descriptions mchfuns
 
 

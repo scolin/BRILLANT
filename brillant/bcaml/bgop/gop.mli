@@ -77,3 +77,10 @@ val gop_refinement : Project.t -> Blast.id -> string -> unit
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
 val gop_implementation : Project.t -> Blast.id -> string -> unit
+
+(**Create PO related with non-sens expression by using po_generate with the PO-generating function stored in machine_pos
+@author Tisserant Pierre
+@param project the active project
+@param mchid the machine that is to be worked on
+@param output_directory the directory where PO should be written*)
+val gop_EDS : Project.t -> Blast.id -> string -> unit
