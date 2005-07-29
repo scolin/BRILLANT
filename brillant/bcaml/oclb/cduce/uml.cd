@@ -1,0 +1,346 @@
+(* DEFINITION DES TYPES *)
+
+/*** Types liés au modèle UML ***/
+
+/** modèle UML, au sens d'un diagramme de classes */
+type model = (`Model,
+	( name        	        /* nom du modèle */
+	, [ uml_class* ]     	/* classes du diagramme */
+	, [ association* ] 	/* associations du diagramme */
+	))
+
+/** classe d'un diagramme UML */
+type uml_class = (`Class, 
+  ( name                   /* nom de la classe */
+    , multiplicity         /* nb d'instances de la classe pouvant être créées */
+    , [association* ]     /* si la classe est une classe-association */
+    , [inheritance* ]     /* super-classes dont cette classe hérite */
+    , [attribute* ]       /* attributs de la classe */
+    , [operation* ]       /* opérations de la classe */
+    , [ocl_constraint* ]  /* contraintes OCL liées à cette classe */
+    , [state_machine* ] ) /* diagrammes d'états-transitions de cette classe */
+	)
+
+/** association de classes */
+type association = (`Association, 
+  ( name         /* nom de l'association */
+    , [ role* ]) /* définition des rôles de l'association (liste de 2 éléments) */
+	)
+
+
+/*** Types liés au concept de classe ***/
+
+/** une classe B hérite d'une classe A ssi A est une généralisation de B */
+type inheritance = (`Generalization,  parent)
+
+/** indique la classe de laquelle on hérite */
+type parent = (`Parent, name)
+
+/** attribut d'une classe */
+type attribute = (`Attribute, 
+  ( name              /* nom de l'attribut */
+    , multiplicity    /* nb de valeurs que peut avoir l'attribut (en général: 1) */
+    , attribute_type  /* type de l'attribut */
+    , initial_value ) /* valeur de l'attribut à sa création */
+	)
+
+/** type d'un attribut */
+type attribute_type =
+    `Str
+  | `Char
+  | `Integer
+  | `Real
+  | `Boolean
+  | `Undefined          /* type non défini */
+  | (`Att_type, Latin1) /* type défini par l'utilisateur */
+
+/** valeur initiale d'un attribut */
+type initial_value = Latin1
+
+/** opération d'une classe */
+type operation = (`Operation, 
+  ( name               /* nom de l'opération */
+    , [ parameter* ]   /* arguments de l'opération */
+    , [ parameter* ] ) /* valeurs de retour */
+	)
+
+/** un paramètre est défini par son nom et son type */
+type parameter = (`Parameter,  (name, attribute_type))
+
+/** contrainte OCL */
+type ocl_constraint = Latin1
+
+
+/*** Types liés au concept d'association ***/
+
+/** caractéristiques d'une extrémité d'association  */
+type role = (`Role, 
+  ( name           /* nom du rôle */
+    , aggregation  /* type d'association de cette extrémité */
+    , multiplicity /* multiplicité de cette extrémité de l'association */
+    , role_type )  /* classe associée à ce rôle */
+	)
+
+/** type d'association, caractérisant une extrémité d'association */
+type aggregation =
+    `Aggregate /* agrégation: pour exprimer la notion d'appartenance */
+  | `Composite /* composition: agrégation plus forte (un composant fait
+			      partie d'un unique composé, et le composant est
+			      créé et détruit au même moment que le composé) */
+  | `Ass_end   /* association simple */
+
+/** type d'un rôle (classe associée à ce rôle) */
+type role_type = (`Role_type,  name)
+
+
+
+/*** Types liés au concept d'automate à états-transitions ***/
+
+/** diagramme d'états-transitions d'une classe */
+type state_machine = (`State_machine, 
+  ( name                /* nom du diagramme d'états-transitions */
+    , [ state* ]        /* ensemble des états de l'automate */
+    , [ transition* ] ) /* transitions */
+	)
+
+/** caractérisation d'un état de l'automate */
+type state =
+    (`Simplestate,  name) /* état ordinaire (atomique) */
+  | (`Pseudostate,  name) /* état initial */
+  | (`Finalstate,  name ) /* état final */
+
+/** transition entre 2 états de l'automate */
+type transition = (`Transition, 
+  ( name       /* nom de la transition */
+    , source   /* état de départ */
+    , target   /* état d'arrivée */
+    , event    /* stimulus qui déclenche la transition */
+    , guard    /* condition de déclenchement (contraint l'exécution de la transition) */
+    , action ) /* opération qui s'exécute au moment de la transition */
+	)
+
+/** état de départ d'une transition */
+type source = ( `Source,  state)
+
+/** état d'arrivée d'une transition */
+type target = ( `Target,  state)
+
+/** événement d'une transition (stimulus) */
+type event = Latin1
+
+/** condition de déclenchement d'une transition */
+type guard = Latin1
+
+/** opération accompagnant le déclenchement d'une transition */
+type action = Latin1
+
+
+
+/*** Types communs à tous les concepts ***/
+
+type name = Latin1
+
+/** on définit la multiplicité comme un intervalle de valeurs possibles,
+avec la convention: 0..* pour désigner n'importe qu'elle valeur */
+type multiplicity = ( `Multiplicity,  range)
+
+/** un intervalle est composé d'une borne inférieure et d'un borne supérieure */
+type range = ( `Range,  (lower, upper))
+type lower = Latin1
+type upper = Latin1
+
+
+
+(* DEFINITION DES FONCTIONS *)
+
+/** fonction destinée à s'assurer qu'un identificateur a au moins 2 caractères
+@param a une chaîne de caractères
+@return aa si a fait 1 caractère, a sinon  */
+let rename( str : Latin1) : Latin1 =
+  match str with
+    | [] -> []
+    | [ a ] -> [ a a ]
+    | _ -> str
+
+/*** Fonctions qui renvoient le nom d'un objet ***/
+
+/** renvoie le nom de la classe
+@return le nom de la classe */
+let class_name( uml_class -> name ) 
+    | (`Class, (a, _, _, _, _, _, _, _)) -> a
+				
+/** renvoie le nom de l'association
+@return le nom de l'association */
+let assoc_name( association -> name )
+    | (`Association, (a,_)) -> a
+				
+/** renvoie le nom de l'attribut
+@return le nom de l'attribut */
+let attr_name ( attribute -> name )
+    | (`Attribute, (a, _ , _ , _)) -> a
+
+
+/*** Fonctions qui cherchent un objet à partir de son nom ***/
+
+/** cherche une classe dans un modèle UML
+@param Model(a,b,c) un diagramme de classes
+@param d un nom de classe 
+@return la classe de nom d, si elle fait partie du diagramme de classes,
+        ou une 'classe vide', sinon */
+let get_class ( (model, Latin1) -> uml_class )
+    | ((`Model, (a,b,c)) , n) -> match (b, n) with
+	                            | ([ e f::_*], name) -> if (class_name(e) = n)
+	                                            then e
+	                                            else get_class ((`Model, (a,f,c)), n)
+				    | _ -> (`Class, ("", (`Multiplicity, ( `Range, ("0","*"))), [], [], [], [], [], []))
+
+
+/** cherche une association dans un modèle UML
+@param Model(a,b,c) un diagramme de classes
+@param d un nom
+@return l'association référencée par d (d désignant le nom, un rôle
+        ou une classe de l'association), si elle fait partie du modèle,
+        ou une 'association vide', sinon */
+let get_assoc ( (model, Latin1) -> association )
+    | ((`Model, (a,b,c)) , n) -> match c with
+	| [ e & (`Association, (g, [ (`Role, (h1, _, _, (`Role_type, k1))) (`Role, (h2, _, _, (`Role_type, k2))) _*] )) f::_* ] ->
+	  if (rename(g)=rename(n)) or /* n est le nom de l'association */
+	    (rename(h1)=rename(n)) or /* n est le nom du rôle n°1 */
+	    (rename(h2)=rename(n)) or /* n est le nom du rôle n°2 */
+	    (rename(k1)=rename(n)) or /* n est le nom de la classe n°1 */
+            (rename(k2)=rename(n))    /* n est le nom de la classe n°2 */
+	  then e
+	  else get_assoc ((`Model, (a,b,f)), n) 
+	| [] -> (`Association, ("", []))
+	| _ -> raise "get_assoc()"
+
+
+/** cherche les caractéristiques d'une association dans une liste d'associations
+@param a un nom
+@param b une liste d'associations
+@return si une association référencée par le nom a appartient à la liste :
+        la fonction renvoit un couple composé de l'identificateur de l'association
+        et de la multiplicité associée à cet identificateur, avec les règles suivantes :
+        - si a est un nom de rôle, on garde ce nom comme identificateur
+        - si a est un nom de classe, on prend comme identificateur 
+          -- soit le nom de l'association, pour aller dans le sens rôle n°1 vers rôle n°2
+          -- soit le nom de l'association + tilde (fct réciproque en B), pour aller dans l'autre sens
+        - sinon, la fonction renvoit un couple ('association vide','multiplicité vide') */
+let find_assoc ((Latin1, [ association* ]) -> (name, multiplicity) )
+	| (a,b) -> match b with
+	    | [ (`Association, (g, [ (`Role, (h1, _, j1, (`Role_type, k1))) (`Role, (h2, _, j2, (`Role_type, k2))) _* ] )) i::_* ] ->
+		if a=h1
+		then print(h1);
+		  (h1,j1)
+		else                       /* a est le nom du rôle n°1 */
+		  if a=h2
+		  then print(h2);
+		    (h2,j2)
+		  else                     /* a est le nom du rôle n°2 */
+		    if a=k1
+		    then print(g);
+		      (g,j1)
+		    else                   /* a est le nom de la classe n°1 */
+		      if a=k2
+		      then print(g);
+			(g@"~",j2)
+		      else find_assoc(a,i) /* a est le nom de la classe n°2 */
+	    | [] -> ("", (`Multiplicity, (`Range, ("",""))))
+	    | _ -> raise "find_assoc()"
+
+
+/** cherche un attribut dans une liste d'attributs
+@param a un nom d'attribut
+@param b une liste d'attributs
+@return l'attribut de nom a, s'il appartient à la liste b,
+        ou un 'attribut vide', sinon */
+let find_attrib1 ( (name, [attribute*]) -> attribute )
+	    | (a,b) -> match b with
+		| [ (`Attribute, (c,d,e,f)) g::_* ] ->
+		    if rename(a)=rename(c)
+		    then (`Attribute, (rename(c),d,e,f))
+		    else find_attrib1(a,g)
+		| [] -> (`Attribute, ("", (`Multiplicity, (`Range, ("",""))), (`Att_type, ""), ""))
+
+
+/** cherche un attribut dans une liste de classes
+@param a un nom d'attribut
+@param b une liste de classes
+@return l'attribut de nom a, s'il fait partie de l'une des classes de la liste b,
+        ou un 'attribut vide', sinon */
+let find_attrib2 ( (name, [uml_class*]) -> attribute )
+		| (a,b) ->  match b with
+		    | [ (`Class, (_,_,_,_,g,_,_,_)) j::_* ] -> 
+			let x = find_attrib1(a,g) in          /* on cherche pour chaque classe de la liste */
+				( match x with
+				    | (`Attribute, ("",_,_,_)) -> find_attrib2(a,j) /* si l'attribut ne fait pas partie */
+				    | _ -> x                                        /* d'une classe donnée, alors on cherche dans la suivante */
+				)
+		    | [] -> (`Attribute, ("", (`Multiplicity, (`Range, ("",""))), (`Att_type, ""), ""))
+		    
+
+/*** Fonctions qui ajoutent un objet ***/
+
+/** ajoute une classe à un modèle UML */
+let set_class ( (model, uml_class) -> model )
+    | ((`Model, (a,b,c)) ,d) -> (`Model, (a,[d]@b,c))
+			
+/** ajoute une association à un modèle UML */
+let set_assoc ( (model, association) -> model )
+    | ((`Model, (a,b,c)) ,d) -> (`Model, (a,b,[d]@c))
+				   
+/** ajoute un attribut à une classe */
+let set_attrib ( (attribute, uml_class) -> uml_class )
+    | (a, (`Class, (b,c,d,e,f,g,h,i))) -> (`Class, (b,c,d,e,f@[a],g,h,i))
+
+/** ajoute une opération à une classe */
+let set_oper ( (operation, uml_class) -> uml_class )
+    | (a, (`Class, (b,c,d,e,f,g,h,i))) -> (`Class, (b,c,d,e,f,g@[a],h,i))
+
+
+/** introduit/modifie une classe
+@param a une liste de classes
+@param b une classe
+@return si la liste a possède une classe de même nom,
+        ses propriétés sont remplacées par celles de b,
+        sinon, b est ajoutée à la liste a */
+let replace_class ( ([uml_class*], uml_class) -> [ uml_class* ])
+    | (a,b) -> match a with
+	| [ d e::_* ] -> 
+	    if class_name(d)=class_name(b) 
+	    then [b]@e 
+	    else [d]@replace_class(e,b)
+	| [] -> [b]
+
+
+/** introduit/modifie une association
+@param a une liste d'associations
+@param b une association
+@return si la liste a possède une association de même nom,
+        ses propriétés sont remplacées par celles de b,
+        sinon, b est ajoutée à la liste a */
+let replace_assoc ( ([association*], association) -> [ association* ])
+	| (a,b) -> match a with
+	    | [ d e::_* ] -> 
+		if assoc_name(d)=assoc_name(b) 
+		then [b]@e 
+		else [d]@replace_assoc(e,b)
+	    | [] -> [b]
+
+
+/*** Fonctions qui créent un nouvel objet ***/
+
+/** ajoute une 'classe vide' à un modèle UML
+@param a le nom de la nouvelle classe
+@param b le modèle UML */
+let new_class ( (name, model) -> model) 
+	| (a,b) -> set_class(b, (`Class, (a, (`Multiplicity, (`Range, ("0","*"))), [], [], [], [], [], [])))
+
+/** renvoie un attribut
+@param a nom de l'attribut à créer
+@param b la cardinalité min de l'attribut
+@param c la cardinalité max
+@param d le type de l'attribut */
+let new_attrib ( (name, Latin1, Latin1, Latin1 ) -> attribute)
+  | (a,b,c,d) -> (`Attribute, (a, (`Multiplicity, (`Range, (b,c))), (`Att_type, d), ""))
+

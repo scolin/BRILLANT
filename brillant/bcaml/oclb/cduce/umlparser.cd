@@ -1,0 +1,78 @@
+namespace UML = "org.omg/standards/UML";;
+
+(*let xmi2uml( x: Any ) : model =
+  xtransform x with
+      <UML:Model ..>[] *)
+	
+
+let mk_model( x : Any) : model =
+  xtransform x with
+    | <UML:Model name=nom & Latin1 ..>[ ( cl::( 
+					    <UML:Class ..>_ 
+					  | <UML:AssociationClass ..>_ 
+					  )
+					| ass::<UML:Association ..>_
+					| pkg::<UML:Package ..>_
+					| _
+					)*
+				      ] -> (`Model, (nom, mk_class_list( cl@pkg ), mk_assoc_list( ass@pkg )))
+      
+let mk_class_list( x : [ Any* ]) : [ uml_class* ] =
+  match x with
+    | [] -> []
+    | [ t & <UML:Package ..>_ q::_* ] -> get_pkg_class(t)@mk_class_list(q)
+    | [ t q::_*] -> [ mk_class(t) ]@mk_class_list(q)
+
+let mk_assoc_list( x : [ Any* ]) : [ association* ] =
+  match x with
+    | [] -> []
+    | [ t & <UML:Package ..>_ q::_* ] -> get_pkg_assoc(t)@mk_assoc_list(q)
+    | [ t q::_*] -> [ mk_assoc(t) ]@mk_assoc_list(q)
+
+let get_pkg_class( x : [ Any ]) : [ uml_class* ] =
+  match x with
+    | <UML:Package ..>[ ( cl::( 
+			    <UML:Class ..>_ 
+			  | <UML:AssociationClass ..>_ 
+			  | <UML:Package ..>_
+			  )
+			| _
+			)*
+		      ] -> mk_class_list( cl )
+    | _ -> raise "get_pkg_class"
+
+let get_pkg_assoc( x : [ Any ]) : [ uml_class* ] =
+  match x with
+    | <UML:Package ..>[ ( cl::( 
+			    <UML:Association ..>_ 
+			  | <UML:Package ..>_
+			  )
+			| _
+			)*
+		      ] -> mk_assoc_list( cl )
+    | _ -> raise "get_pkg_class"
+			    
+let mk_class( x : Any ) : uml_class =
+  match x with
+    | <(balise) name=nom xmi\.id=id ..>[ <UML:Classifier\.feature ..>[ ( att::<UML:Attribute ..>_
+								     | op::<UML:Operation ..>_
+								     | _)*
+								   ]
+				      ] -> 
+	if nom = ""
+	then []
+	else 
+	  let mult = (`Multiplicity, (`Range, ("", "")))
+	  in let assoc =
+	      if balise = `UML:AssociationClass
+	      then get_assoc(x)
+	      else []
+	  in let inherit = get_inherit(id)
+	  in let attrib = mk_attrib(att)
+	  in let oper = mk_oper(op)
+	  in let const = get_const(id)
+	  in let state_m = get_state_m(id)
+	  in (`Class, ( nom, mult, inherit, attrib, oper, const, state_m))
+	      
+let mk_assoc( x : Any ) : association =
+  match x with

@@ -1,0 +1,18 @@
+let List_mem(elem : Any, lst : [ Any* ]) : Bool = 
+  match lst with
+    | [] -> `false
+    | [ t q::_* ] -> 
+	if t = elem
+	then `true
+	else List_mem(elem, q)
+
+let List_hd( lst : [ Latin1* ]) : Latin1 = 
+  match lst with
+    | [ t _* ] -> t
+    | [] -> raise "Failure \"hd\""
+
+
+let List_exists( x : Any, list : [ Any*] ) : Bool = 
+  match list with
+    | [] -> `false
+    | [ t q::_* ] -> (t = x) || List_exists(x, q)

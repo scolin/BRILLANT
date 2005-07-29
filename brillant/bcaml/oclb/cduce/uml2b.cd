@@ -1,0 +1,1471 @@
+include "locl2b.cd"
+
+(*** Fonctions auxiliaires ***)
+
+/**
+  * Transform a list of anything into an "And imbrication"
+  */
+let makeAnds( liste : [Any *] ): Any = match liste with
+  | [] -> raise "makeAnds : Liste vide"
+  | [e] -> e
+  | [e q::_*] -> let ands =  makeAnds(q) in <And>[e ands];;
+
+
+/** met une chaÅÓne de caractÅËres en majuscules */
+let uc ( Latin1 -> Latin1)
+    | [] -> []
+    | [ char word::_*] -> let maj = to_Upper(char)in [maj]@uc(word)
+
+/** met une chaÅÓne de caractÅËres en minuscules */
+let lc ( Latin1 -> Latin1)
+    | [] -> []
+    | [ char word::_*] -> let maj = to_Lower(char)in [maj]@lc(word)
+
+/** met en majuscule la premiÅËre lettre d'un mot */
+let cp ( Latin1 -> Latin1)
+    | [] -> []
+    | [ char word::_*] -> let maj = to_Upper(char)in [maj]@word
+
+/** met en minuscule la premiÅËre lettre d'un mot */
+let ucp ( Latin1 -> Latin1)
+    | [] -> []
+    | [ char word::_*] -> let maj = to_Lower(char)in [maj]@word
+
+
+
+/** transcrit la multiplicitÅÈ d'une classe Å‡ l'aide d'inÅÈgalitÅÈs
+sur le cardinal de l'ensemble des objets de la classe
+(contrainte injectÅÈe par la suite dans un invariant B) */
+let class_card (multip : multiplicity, nom : Latin1) : [ Any*] =
+  match multip with
+    | (`Multiplicity,  (`Range,  (low, upp))) ->
+	  if (low = upp) && not((low, upp) = ("", ""))
+	  then
+	    [ <Predicate>[ <Equal>[ <Card>[ <id>[ nom ] ]
+				    <id>[ upp ]
+				  ]
+			 ] 
+	    ]
+	  else
+	    (
+	      let card = (low,upp)
+	      in match card with
+	          ("", "") -> []
+		| (_, "*") ->
+		    [ <Predicate>[ <GreaterEqual>[ <Card>[ <id>[ lc(nom) ] ]
+						   <id>[ low ]
+						 ]
+				 ] 
+		    ]
+		| (_,_) ->
+		    [ <And>[ <Predicate>[ <GreaterEqual>[ <Card>[ <id>[ lc(nom) ] ]
+							  <id>[ low ]
+							] 
+					]
+			     <Predicate>[ <LessEqual>[ <Card>[ <id>[ lc(nom) ] ]
+						     <id>[ upp ]
+						     ]
+					]
+			   ]
+		    ]
+	    )
+
+
+/** gÅÈnÅËre une partie d'invariant B correspondant au typage de l'ensemble
+des objets d'une classe : l'ensemble des objets existants (dÅÈfini comme variable B)
+est inclus dans le l'ensemble de toutes les instances possibles de la classe
+(dÅÈfini dans la clause SETS) */
+let class_inv ( n : Latin1 ) : [ Any* ] =
+  [ <Predicate>[ <NotStrictSubSet>[ <id>[ lc(n) ]  
+				    <id>[ uc(n) ]
+				  ] 
+	       ]
+  ]
+    
+
+(* concepts liÅÈs aux attributs *)
+
+/** prend comme argument une liste d'attributs UML
+@return la liste des noms de ces attributs (destinÅÈe Å‡ une clause VARIABLES) */
+let attrib_var( attribs : [ attribute* ]) : [ Latin1* ] =
+  let gen_attrib ( attribute -> Latin1 )
+    | (`Attribute, (nom, _, _, _)) -> nom
+  in map attribs with e -> gen_attrib e
+
+
+/** engendre les substitutions d'initialisation
+des variables B correspondant Å‡ des attributs UML */
+let attrib_init( attribs : [ attribute* ]) : [ Any* ] =
+  let init_attrib ( attribute -> Any )
+    | (`Attribute, (nom, _, _, init)) -> 
+	if init = ""
+	then 
+	  <SetEqualIds>[ <idList>[ <id>[ lc(nom) ] 
+				 ]   
+			 <ExprList>[ <Expr>[ <SetEmpty>[] ]
+				   ]
+		       ]
+	else 
+	  <SetEqualIds>[ <idList>[ <id>[ lc(nom) ] 
+				 ]   
+			 <ExprList>[ <id>[ init ]
+				   ]
+		       ]
+  in map attribs with e -> init_attrib e
+
+
+/** gÅÈnÅËre le typage des attributs d'une classe (injectÅÈ dans une clause INVARIANT) :
+la variable B correspondante est soit une relation, soit une fonction partielle,
+soit une fonction totale, selon la multiplicitÅÈ de l'attribut UML */
+let attrib_inv( attribs : [ attribute* ], class_name : Latin1) : [ Any* ] =
+  let invariant_attributes( att : [ attribute* ]) : [ Any* ] = 
+    match att with
+	[] -> []
+      | [ (`Attribute, (nom, multip, att_type, _)) q::_* ] ->
+	  (
+	    let predicat2( rel : Atom ): Any =
+	      let gen_att_type =
+		match att_type with
+		  | `Integer -> <SetPredifined>[ <NAT>[] ]
+		  | `Str -> <SetPredifined>[ <STRING>[] ]
+		  | `Char -> <SetPredifined>[ <STRING>[] ]
+		  | `Real -> <id>[ "Undefined" ]
+		  | `Boolean -> <SetPredifined>[ <BOOL>[] ]
+		  | `Undefined -> <id>[ "Undefined" ]
+		  | (`Att_type, str) -> <id>[ str ]
+	      in
+		<In>[ <Id>[ lc(nom) ] 
+		      <(rel)>[ <Id>[ lc(class_name) ]
+				 gen_att_type
+			     ]
+		    ]
+	    in let predicat3( rel : Atom, m : Latin1) : Any =
+		<ForAll>[ <idList>[ <id>[ "x" ] ]
+			  <Implies>[ <In>[ <id>[ "x" ]
+					 <id>[ lc(class_name) ]
+					 ]
+				     <(rel)>[<Card>[ <Image>[ <id>[ lc(nom) ]
+							      <SetEnum>[ <id>[ "x" ] ] 
+							    ]
+						   ]
+					      <id>[ m ]
+					    ]
+				   ]
+			]
+	    in
+	      match multip with
+		| (`Multiplicity,  (`Range, (low, upp))) ->
+		    (
+	              match (low, upp) with
+			  ("", "") -> invariant_attributes q
+			| ("0", "*") ->
+			    [predicat2(`RelSet)]
+			    @ invariant_attributes q
+			| ("0", "1") ->
+			    [predicat2(`PartialFunc)]
+			    @ invariant_attributes q
+			| ("1", "1") ->
+			    [predicat2(`TotalFunc)]
+			    @ invariant_attributes q
+			| ("0", _) ->
+			    [<And>[ predicat2(`RelSet)
+				      predicat3(`LessEqual, upp)
+				  ]
+			    ]@ invariant_attributes q
+			| (_, "*") ->
+			    [<And>[ predicat2(`RelSet)
+				      predicat3( `GreaterEqual, low)]
+			    ]@ invariant_attributes q 
+			| (_, _) ->
+			    [<And>[ predicat2 `RelSet;
+				    <And>[ predicat3( `LessEqual, upp)
+					     predicat3( `GreaterEqual, low)
+					 ]
+				  ]
+			    ]@ invariant_attributes q 
+	            )
+	  )
+  in invariant_attributes attribs
+	    
+
+(* notion de gÅÈnÅÈralisation *)
+
+(** produit une partie d'invariant B qui traduit la notion UML de gÅÈnÅÈralisation :
+l'ensemble des objets d'une classe est inclus dans l'ensemble des objets
+de chaque super-classe dont la classe hÅÈrite *)
+let generalization_inv( class_name : Latin1, inherits : [inheritance*]) : [ Any* ]  =
+  let gen_inherits( m : [inheritance*]) : [Any*] =
+    match m with
+      | [] -> []
+      | [ (`Generalization, (`Parent, par)) q::_* ] ->
+	  [ <NotStrictSubSet>[ <id>[ lc(class_name) ] 
+			       <id>[ lc(par) ]
+			     ]
+	  ]@ gen_inherits q
+  in gen_inherits inherits
+
+
+(* opÅÈrations d'une classe *)
+
+(** pour chaque classe est gÅÈnÅÈrÅÈe une opÅÈration B
+symbolisant la crÅÈation d'une nouvelle instance de la classe *)
+let class_create( nom : Latin1 ) : Any =
+  let gen_precond =
+    <NotEqual>[ <id>[ lc(nom) ]
+		<id>[ uc(nom) ]
+	      ]
+  in let gen_substitution =
+      <substAny>[ <idList>[ <id>[ "new"] ]
+		  <Predicate>[ <In>[ <id>[ "new" ]
+				     <SetMinus>[ <id>[ uc(nom) ]
+						 <id>[ lc(nom)]
+					       ]
+				   ]   
+			     ]
+		  <SubstParallel>[ <SetEqualIds>[ <idList>[ <id>[ lc(nom) ] ]   
+						  <ExprList>[ <UnionSets>[ <id>[ lc(nom) ]
+									   <SetEnum>[ <id>[ "new" ] ] 
+									 ]
+							    ]
+						]
+				   <SetEqualIds>[ <idList>[ <id>[ "obj" ] ]
+						  <ExprList>[ <id>[ "new" ] ]
+						] 
+				 ]
+		]
+  in let NOM = lc(nom)@"_create"
+  in
+    <Operation>[ <OperHead>[ <OperName>[ <id>[ NOM ] ] 
+			     <OperOut>[ <idList>[ <id>[ "obj" ] ] ] 
+			     <OperIn>[ <idList>[] ]
+			   ] 
+		 <OperBody>[ <SubstPre>[ gen_precond
+					   gen_substitution
+				       ]
+			   ]
+	       ]
+
+      
+/** pour chaque classe est gÅÈnÅÈrÅÈe une opÅÈration B
+symbolisant la destruction d'une instance donnÅÈe de la classe */
+let class_destroy( nom : Latin1) : Any =
+  let gen_precond =
+    <In>[ <id>[ "obj"]
+	  <id>[ lc(nom) ]
+	]
+  in let gen_substitution =
+      <SetEqualIds>[ <idList>[ <id>[ lc(nom) ]]
+		    <ExprList>[ <SetMinus>[ <id>[ lc(nom) ]
+					    <SetEnum>[ <id>[ "obj" ] ]
+					  ]
+			      ]
+		  ]
+  in let NOM = lc(nom)@"_destroy"
+  in
+    <Operation>[ <OperHead>[ <OperName>[ <id>[ NOM ] ] 
+			     <OperOut>[ <idList>[] ] 
+			     <OperIn>[ <idList>[ <id>[ "obj" ] ] ]
+			   ] 
+		 <OperBody>[ <SubstPre>[ gen_precond
+				 	   gen_substitution
+				       ]
+			   ]
+	       ]
+
+
+/** transcription d'une opÅÈration UML en une opÅÈration B */
+/*VS : TODO : la precondition est une liste. En faire un imbricage de AND*/
+let class_oper( oper : operation ) : Any =
+  let params_list = match oper with
+      (`Operation, (_, pars_list, _)) -> pars_list
+  in let return_list = match oper with 
+      (`Operation, (_, _, ret_list)) -> ret_list
+  in let gen_return_params =
+      map return_list with 
+	  (`Parameter, (param_name, _)) -> 
+	    if not(param_name = "")
+	    then <id>[ lc(param_name) ]
+	    else <id>[ "undefined" ]
+  in let gen_oper_name =
+      match oper with
+	  (`Operation, (nom, _, _)) -> lc(nom)
+  in let gen_parameters =
+      map params_list with
+	  (`Parameter, (param_name, _)) -> <id>[ lc(param_name) ] 
+  in let gen_precond =
+      let predicat( nom : Latin1, att_type : Any ) : Any =
+	<In>[ <id>[ nom ]
+		att_type
+	    ]
+      in let gen_att_type( att_type : attribute_type) : Any =
+	  match att_type with
+	    | `Integer -> <SetPredifined>[ <INTEGER>[] ]
+	    | `Str -> <SetPredifined>[ <STRING>[] ]
+	    | `Char -> <SetPredifined>[ <STRING>[] ]
+	    | `Real -> <id>[ "Undefined" ]
+	    | `Boolean -> <SetPredifined>[ <BOOL>[] ]
+	    | `Undefined -> <id>[ "Undefined" ]
+	    | (`Att_type, str) -> <id>[ lc(str) ]
+      in map params_list with
+	  (`Parameter, (nom, att_type)) -> predicat( lc(nom), gen_att_type(att_type))
+  in let gen_substitution =
+      let gen_return_values =
+	map return_list with
+	    (`Parameter, (param_name, _)) -> <id>[ lc(param_name) ]
+      in
+	if not(gen_return_values = [])
+	then <SetEqualIds>[ <idList>gen_return_values 
+			    <exprList>[]
+			  ]
+	else <SubstSkip>[]
+  in
+    <Operation>[ <OperHead>[ <OperName>[ <id>[ gen_oper_name ] ] 
+			     <OperOut>[ <idList>gen_return_params ] 
+			     <OperIn>[ <idList>gen_parameters ]
+			   ] 
+		 <OperBody>[ <SubstPre>[ makeAnds(gen_precond)
+				 	   gen_substitution
+				       ]
+			   ]
+	       ]
+
+      
+(* concepts liÅÈs aux associations *)
+
+/** crÅÈation, dans la machine 'systÅËme' (celle qui inclut les autres machines),
+d'une clause VARIABLES traduisant les associations entre classes du modÅËle UML */
+let assoc_variables( associations : [ association*]) : Any =
+  let match_assoc( agg : aggregation ) : Bool =
+    match agg with
+      | `Aggregate -> `true
+      | `Composite -> `false
+      | `Ass_end -> `true
+  in let lst =
+      let process_list( l: [ association* ]) : [ Any* ] =
+        match l with
+          | [] -> []
+          | [ (`Association, (nom, [(`Role, (_, agg1, _, _)) (`Role, (_, agg2, _, _))] )) q::_* ] ->
+	      if (match_assoc agg1) && (match_assoc agg2)
+	      then [<id>[lc(nom)]]@(process_list q)
+	      else process_list q
+	  | _ -> []
+      in process_list associations
+  in <AVARIABLES>lst
+
+
+(** engendre les substitutions d'initialisation des variables B correspondant
+aux associations UML : Å‡ chaque variable est affectÅÈ l'ensemble vide *)
+let assoc_init( associations : [ association*]) : [ Any* ] =
+  let match_assoc( agg : aggregation ) : Bool =
+    match agg with
+      | `Aggregate -> `true
+      | `Composite -> `false
+      | `Ass_end -> `true
+  in let process_list( l: [ association* ]) : [ Any* ] =
+      match l with
+          [] -> []
+        | [ (`Association, (nom, [(`Role, (_, agg1, _, _)) (`Role, (_, agg2, _, _))] )) q::_* ] ->
+	    if (match_assoc agg1) && (match_assoc agg2)
+	    then
+	      [ <SetEqualIds>[ <idList>[ <id>[ lc(nom) ] ]   
+			     <ExprList>[ <Expr>[ <SetEmpty>[] ] ]
+			     ]
+	      ]@(process_list q)
+	    else process_list q
+	| _ -> []
+  in process_list associations
+  
+
+/** crÅÈÅÈ le typage d'associations UML en fonction de leurs multiplicitÅÈs
+(injectÅÈ ensuite dans un invariant B) */
+(* ??? VS : probleme dans la these concernant les predicats 5 et 6 ??? *)
+let assoc_inv( associations : [ association* ]) : [ Any *] =
+  let predicat1( assoc_name : Latin1, rel : Atom, first : Latin1, second : Latin1) : Any =
+    <In>[ <Id>[ assoc_name ] 
+	  <(rel)>[ <Id>[ first ]
+		   <Id>[ second ]
+		 ]
+	]
+  in let predicat2( assoc_name : Latin1, rel : Atom, first : Latin1, second : Latin1) : Any =
+      <In>[ <Tilde>[ <Id>[ assoc_name ] ]
+	    <(rel)>[ <Id>[ first ]
+		     <Id>[ second ]
+		   ]
+	  ]
+  in let predicat3( assoc_name : Latin1, rel : Atom, first : Latin1, m : Latin1) : Any =
+      <ForAll>[ <idList>[ <id>[ "x" ] ]
+		<Implies>[ <In>[ <id>[ "x" ]
+				 <id>[ first ]
+			       ]
+			   <(rel)>[<Card>[ <Image>[ <id>[ assoc_name ]
+						    <SetEnum>[ <id>[ "x" ] ] 
+						  ]
+					 ]
+				    <id>[ m ]
+				  ]
+			 ]
+	      ]
+  in let predicat4( assoc_name : Latin1, rel : Atom, second : Latin1, m : Latin1) : Any =
+      <ForAll>[ <idList>[ <id>[ "x" ] ]
+		<Implies>[ <In>[ <id>[ "x" ]
+				 <id>[ second ]
+			       ]
+			   <(rel)>[<Card>[ <Image>[ <Tilde>[ <id>[ assoc_name ] ]
+						    <SetEnum>[ <id>[ "x" ] ] 
+						  ]
+					 ]
+				    <id>[ m ]
+				  ]
+			 ]
+	      ]
+  in let predicat5( assoc_name : Latin1, rel1 : Atom, rel2 : Atom, first : Latin1, n : Latin1, m : Latin1) : Any =
+      <ForAll>[ <idList>[ <id>[ "x" ] ]
+		<Implies>[ <In>[ <id>[ "x" ]
+				 <id>[ first ]
+			       ]
+			   <And>[ <(rel1)>[ <Card>[ <Image>[ <id>[ assoc_name ]
+							     <SetEnum>[ <id>[ "x" ] ] 
+							   ]
+						  ]
+					    <id>[ n ]
+					  ]
+				  <(rel2)>[ <Card>[ <Image>[ <id>[ assoc_name ]
+							     <SetEnum>[ <id>[ "x" ] ] 
+							   ]
+						  ]
+					    <id>[ m ]
+					  ]
+				]  
+			 ]
+	      ]
+  in let predicat6( assoc_name : Latin1, rel1 : Atom, rel2 : Atom, second : Latin1, n : Latin1, m : Latin1) : Any =
+      <ForAll>[ <idList>[ <id>[ "x" ] ]
+		<Implies>[ <In>[ <id>[ "x" ]
+				 <id>[ second ]
+			       ]
+			   <And>[ <(rel1)>[ <Card>[ <Image>[ <Tilde>[ <id>[ assoc_name ] ]
+							     <SetEnum>[ <id>[ "x" ] ] 
+							   ]
+						  ]
+					    <id>[ n ]
+					  ]
+				  <(rel2)>[ <Card>[ <Image>[ <Tilde>[ <id>[ assoc_name ] ]
+							       <SetEnum>[ <id>[ "x" ] ] 
+							     ]
+						  ]
+					    <id>[ m ]
+					  ]  
+				]
+			 ]
+	      ]
+  in let match_assoc( agg : aggregation ) : Bool =
+      match agg with
+	| `Aggregate -> `true
+	| `Composite -> `false
+	| `Ass_end -> `true
+  in let process_list( l : [ association* ] ) : [ Any* ] =
+      match l with
+        | [] -> []
+	| [ (`Association, ( nom,
+			   [ (`Role, ( _, agg1, 
+				       (`Multiplicity, (`Range, (low1, upp1) )),
+				       (`Role_type, type1)
+				     )
+			     )
+			     (`Role, ( _, agg2,
+				       (`Multiplicity, (`Range, (low2, upp2))),
+				       (`Role_type, type2)
+				     )
+			     )
+			   ]
+			 )
+	    ) q::_* ] ->
+	    if (match_assoc agg1) && (match_assoc agg2)
+	    then
+	      (
+		match ((low1,upp1),(low2,upp2)) with
+		  | (("0","*"),("0","*")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2)) ]
+		      @ (process_list q)
+		  | (("0","*"),("0","1")) ->
+		      [ predicat1( lc(nom), `PartialFunc, lc(type1), lc(type2)) ]
+		      @ (process_list q)
+		  | (("0","*"),("1","1")) ->
+		      [ predicat1( lc(nom), `TotalFunc, lc(type1), lc(type2)) ]
+		      @ (process_list q)
+		  | (("0","*"),("","")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2)) ]
+		      @ (process_list q)
+		  | (("0","1"),("0","*")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2))
+		        predicat2( lc(nom), `PartialFunc, lc(type2), lc(type1))]
+		      @ (process_list q)
+		  | (("0","1"),("0","1")) ->
+		      [ predicat1( lc(nom), `PartialFunc, lc(type1), lc(type2))
+			predicat2( lc(nom), `PartialFunc, lc(type2), lc(type1))]
+		      @ (process_list q)
+		  | (("0","1"),("1","1")) ->
+		      [ predicat1( lc(nom), `TotalFunc, lc(type1), lc(type2))
+			predicat2( lc(nom), `PartialFunc, lc(type2), lc(type1))]
+		      @ (process_list q)
+		  | (("0","1"),("","")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2))
+		        predicat2( lc(nom), `PartialFunc, lc(type2), lc(type1))]
+		      @ (process_list q)
+		  | (("1","1"),("0","*")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2))
+		        predicat2( lc(nom), `TotalFunc, lc(type2), lc(type1))]
+		      @ (process_list q)
+		  | (("1","1"),("0","1")) ->
+		      [ predicat1( lc(nom), `PartialFunc, lc(type1), lc(type2))
+		        predicat2( lc(nom), `TotalFunc, lc(type2), lc(type1))]
+		      @ (process_list q)
+		  | (("1","1"),("1","1")) ->
+		      [ predicat1( lc(nom), `TotalFunc, lc(type1), lc(type2))
+		        predicat2( lc(nom), `TotalFunc, lc(type2), lc(type1))]
+		      @ (process_list q)
+		  | (("1","1"),("","")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2))
+		        predicat2( lc(nom), `TotalFunc, lc(type2), lc(type1))]
+			@ (process_list q)
+		  | (("",""),("0","*")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2))]
+		      @ (process_list q)
+		  | (("",""),("0","1")) ->
+		      [ predicat1( lc(nom), `PartialFunc, lc(type1), lc(type2))]
+		      @ (process_list q)
+		  | (("",""),("1","1")) ->
+		      [ predicat1( lc(nom), `TotalFunc, lc(type1), lc(type2))]
+		      @ (process_list q)
+		  | (("0","*"),("0",_)) ->
+		      [ predicat3( lc(nom), `LessEqual, lc(type1), upp2)]
+		      @ (process_list q)
+		  | (("0","*"),(_,"*")) ->
+		      [ predicat3( lc(nom), `GreaterEqual, lc(type1), low2)]
+		      @ (process_list q)
+		  | (("0","*"),(_,_)) -> 
+		      if low2 = upp2 
+		      then [ predicat3( lc(nom), `Equal, lc(type1), low2)]@(process_list q)
+		      else [ predicat5( lc(nom), `GreaterEqual, `LessEqual, lc(type1), low2, upp2)]@(process_list q)
+		  | (("0",_),("0","*")) ->
+		      [ predicat4( lc(nom), `LessEqual, lc(type2), upp1)]
+		      @ (process_list q)
+		  | (("0",_),("0",_)) ->
+		      [ predicat4( lc(nom), `LessEqual, lc(type2), upp1)
+		        predicat3( lc(nom), `LessEqual, lc(type1), upp2)]
+		      @ (process_list q)
+		  | (("0",_),(_,"*")) ->
+		      [ predicat4( lc(nom), `LessEqual, lc(type2), upp1)
+		        predicat3( lc(nom), `GreaterEqual, lc(type1), low2)]
+		      @ (process_list q)
+		  | (("0",_),("","")) ->
+		      [ predicat4( lc(nom), `LessEqual, lc(type2), upp1)]
+		      @ (process_list q)
+		  | (("0",_),(_,_)) ->
+		      if low2 = upp2 
+		      then 
+			[ predicat4( lc(nom), `LessEqual, lc(type2), upp1)
+			    predicat3( lc(nom), `Equal, lc(type1), low2)]@(process_list q)
+		      else
+			[ predicat4( lc(nom), `LessEqual, lc(type2), upp1)
+		            predicat5( lc(nom), `GreaterEqual, `LessEqual, lc(type1), low2, upp2)]@(process_list q)
+		  | ((_,"*"),("0","*")) ->
+		      [ predicat4( lc(nom), `GreaterEqual, lc(type2), low1) ]
+		      @ (process_list q)
+		  | ((_,"*"),("0",_)) ->
+		      [ predicat4( lc(nom), `GreaterEqual, lc(type2), low1)
+		        predicat3( lc(nom), `LessEqual, lc(type1), upp2)]
+		      @ (process_list q)
+		  | ((_,"*"),(_,"*")) ->
+		      [ predicat4( lc(nom), `GreaterEqual, lc(type2), low1)
+		        predicat3( lc(nom), `GreaterEqual, lc(type1), low2)]
+		      @ (process_list q)
+		  | ((_,"*"),("","")) ->
+		      [ predicat4( lc(nom), `GreaterEqual, lc(type2), low1)]
+		      @ (process_list q)
+		  | ((_,"*"),(_,_)) ->
+		      if low2 = upp2
+		      then
+			[ predicat4( lc(nom), `GreaterEqual, lc(type2), low1)
+		            predicat3( lc(nom), `Equal, lc(type1), low2)]
+			@ (process_list q)
+		      else
+			[ predicat4( lc(nom), `GreaterEqual, lc(type2), low1)
+		            predicat5( lc(nom), `GreaterEqual, `LessEqual, lc(type1), low2, upp2)]
+			@ (process_list q)
+		  | (("",""),("0",_)) ->
+		      [ predicat3( lc(nom), `LessEqual, lc(type1), upp2)]
+		      @ (process_list q)
+		  | (("",""),(_,"*")) ->
+		      [ predicat3( lc(nom), `GreaterEqual, lc(type1), low2)]
+		      @ (process_list q)
+		  | (("",""),("","")) ->
+		      [ predicat1( lc(nom), `RelSet, lc(type1), lc(type2))]
+			@ (process_list q)
+		  | (("",""),(_,_)) ->
+		      if low2 = upp2
+		      then
+			[ predicat3( lc(nom), `Equal, lc(type1), low2)]
+			@ (process_list q)
+		      else 
+			[ predicat5( lc(nom), `GreaterEqual, `LessEqual, lc(type1), low2, upp2)]
+			@ (process_list q)
+		  | ((_,_),("0","*")) ->
+		      if low1 = upp1
+		      then
+			[ predicat4( lc(nom), `Equal, lc(type2), low1)]
+			@ (process_list q)
+		      else
+			[ predicat6( lc(nom), `GreaterEqual, `LessEqual, lc(type2), low1, upp1)]
+			@ (process_list q)
+		  | ((_,_),("0",_)) ->
+		      if low1 = upp1
+		      then
+			[ predicat4( lc(nom), `Equal, lc(type2), low1)
+		            predicat3( lc(nom), `LessEqual, lc(type1), upp2)]
+			@ (process_list q)
+		      else
+			[ predicat6( lc(nom), `GreaterEqual, `LessEqual, lc(type2), low1, upp1)
+		            predicat3( lc(nom), `LessEqual, lc(type1), upp2)]
+			@ (process_list q)
+		  | ((_,_),(_,"*")) ->
+		      if low1 = upp1
+		      then
+			[ predicat4( lc(nom), `Equal, lc(type2), low1)
+		        predicat3( lc(nom), `GreaterEqual, lc(type1), low2)]
+		      @ (process_list q)
+		      else
+			[ predicat6( lc(nom), `GreaterEqual, `LessEqual, lc(type2), low1, upp1)
+			    predicat3( lc(nom), `GreaterEqual, lc(type1), low2)]
+			@ (process_list q)
+		  | ((_,_),("","")) ->
+		      if low1 = upp1
+		      then
+			[ predicat4( lc(nom), `Equal, lc(type2), low1)]
+			@ (process_list q)
+		      else
+			[ predicat6( lc(nom), `GreaterEqual, `LessEqual, lc(type2), low1, upp1)]
+			@ (process_list q)
+		  | ((_,_),(_,_)) ->
+		      if low1 = upp1
+		      then 
+			if low2 = upp2
+			then
+			  [ predicat4( lc(nom), `Equal, lc(type2), low1)
+			      predicat3( lc(nom), `Equal, lc(type1), low2)]
+			  @ (process_list q)
+			else
+			  [ predicat4( lc(nom), `Equal, lc(type2), low1)
+			      predicat5( lc(nom), `GreaterEqual, `LessEqual, lc(type1), low2,  upp2)]
+			  @ (process_list q)
+		      else
+			if low2 = upp2
+			then
+			  [ predicat6( lc(nom), `GreaterEqual, `LessEqual, lc(type2), low1, upp1)
+		              predicat3( lc(nom), `Equal, lc(type1), low2)]
+			  @ (process_list q)
+			else
+			  [ predicat6( lc(nom), `GreaterEqual, `LessEqual, lc(type2), low1, upp1)
+		              predicat5( lc(nom), `GreaterEqual, `LessEqual, lc(type1), low2, upp2)]
+			  @ (process_list q)
+	      )
+	    else (process_list q)
+	| _ -> []
+  in process_list associations
+
+
+/* notion d'agrÅÈgation */
+/** traduction des agrÅÈgations UML (destinÅÈ Å‡ l'invariant
+de la machine 'systÅËme', celle qui inclut les autres machines B) */
+let aggregation_inv( associations : [ association* ]) : [ Any* ] =
+  let predicat( n : Latin1 ) : Any =
+    <ForAll>[ <idList>[ <id>[ "a" ] <id>[ "b" ] ]
+	      <Implies>[ <In>[ <Maplet>[ <id>["a"] <id>["b"] ]
+			       <Closure>[ <id>[ n ] ]
+			     ]
+			 <Neg>[ <Equal>[ <id>[ "a" ]
+					 <id>[ "b" ]  
+				       ]
+			      ]
+		       ]
+	    ]
+  in let process_list( l : [ association* ]) : [ Any* ] =
+      match l with
+        | [] -> []
+        | [ (`Association, (
+	       nom, [ (`Role, (_, agg1, _, (`Role_type, type1))) 
+		       (`Role, (_, agg2, _, (`Role_type, type2)))
+		     ] 
+	     )) q::_* ] -> 
+	    if type1 = type2
+	    then match (agg1, agg2) with
+	      | (`Aggregate, _) -> [predicat (lc nom)] @ (process_list q)
+	      | (_, `Aggregate) -> [predicat (lc nom)] @ (process_list q)
+	      | (_, _) -> (process_list q)
+	    else (process_list q)
+	| _ -> []
+  in process_list associations
+       
+
+(* notion de composition *)
+
+/** prend comme arguments une liste d'associations UML et un nom de classe
+@return les noms des associations qui dÅÈnotent des relations de composition
+        (destinÅÈs Å‡ produire des variables B) */
+let compose_var( associations : [ association* ], class_name : name) : [ Latin1* ] =
+  let lst =
+    let process_list( l : [ association* ]) : [ Latin1* ] =
+      match l with
+        | [] -> []
+        | [(`Association, (
+	      nom,
+	      [ (`Role, (_, agg1, _, (`Role_type, type1)) )
+		(`Role, (_, agg2, _, (`Role_type, type2)) )
+	      ]
+	    )) q::_*] -> 
+	    (
+	      match (agg1, agg2) with
+		| (`Composite, _) ->
+		    if class_name = type1
+		    then [ nom ]@(process_list q)
+		    else process_list q
+		| (_, `Composite) ->
+		    if class_name = type2
+		    then [ nom ]@(process_list q)
+		    else process_list q
+		| (_, _) -> process_list q
+	    )
+	| _ -> []
+    in process_list associations
+  in lst
+
+
+/** prend comme arguments une liste d'associations UML et un nom de classe
+@return les noms des classes qui composent cette classe
+        (destinÅÈs Å‡ une clause INCLUDES) */
+let compose_includes( associations : [ association* ], class_name : name) : [ Latin1* ] =
+  let lst =
+    let process_list( l : [ association* ]) : [ Latin1* ] =
+      match l with
+        | [] -> []
+        | [(`Association, (
+	      _,
+	      [ (`Role, (_, agg1, _, (`Role_type, type1)) )
+		(`Role, (_, agg2, _, (`Role_type, type2)) )
+	      ]
+	    )) q::_*] -> 
+	    (
+	      match (agg1, agg2) with
+		| (`Composite, _) ->
+		    if class_name = type1
+		    then [ type1 ]@(process_list q)
+		    else process_list q
+		| (_, `Composite) ->
+		    if class_name = type2
+		    then [ type2 ]@(process_list q)
+		    else process_list q
+		| (_, _) -> process_list q
+	    )
+	| _ -> []
+    in process_list associations
+  in lst
+
+
+/** crÅÈÅÈ les substitutions d'initialisation des variables B
+symbolisant les relations UML de composition */
+let compose_init( associations : [ association* ], class_name : name) : [ Any* ] =
+  let lst =
+    let process_list( l : [ association* ]) : [ Any* ] =
+      match l with
+        | [] -> []
+        | [(`Association, (
+	      nom,
+	      [ (`Role, (_, agg1, _, (`Role_type, type1)) )
+		(`Role, (_, agg2, _, (`Role_type, type2)) )
+	      ]
+	    )) q::_*] -> 
+	    (
+	      match (agg1, agg2) with
+		| (`Composite, _) ->
+		    if class_name = type1
+		    then
+		      [ <SetEqualIds>[ <idList>[ <id>[ nom ] ]   
+				     <ExprList>[ <Expr>[ <SetEmpty>[] ] ]
+				   ] 
+		      ]@(process_list q)
+		    else process_list q
+		| (_, `Composite) ->
+		    if class_name = type2
+		    then 
+		      [ <SetEqualIds>[ <idList>[ <id>[ nom ] ]   
+				       <ExprList>[ <Expr>[ <SetEmpty>[] ] ]
+				     ] 
+		      ]@(process_list q)
+		    else process_list q
+		| (_, _) -> process_list q
+	    )
+	| _ -> []
+    in process_list associations
+  in lst
+
+
+/** gÅÈnÅËre une partie d'invariant destinÅÈe Å‡ traduire les compositions
+(produit des relations B, des fonctions partielles ou des fonctions totales,
+selon les cardinalitÅÈs des associations UML) */
+let compose_inv( associations : [ association* ], class_name : name) : [ Any* ] =
+  let predicat1( assoc_name : Latin1, rel : Atom, first : Latin1, second : Latin1) : Any =
+    <In>[ <Id>[ lc(assoc_name) ] 
+	  <(rel)>[ <Id>[ lc(first) ]
+		   <Id>[ lc(second) ]
+		 ]
+	]
+  in let predicat2( assoc_name : Latin1, rel : Atom, first : Latin1, second : Latin1) : Any =
+      <In>[ <Tilde>[ <Id>[ lc(assoc_name) ] ]
+	    <(rel)>[ <Id>[ lc(first) ]
+		     <Id>[ lc(second) ]
+		   ]
+	  ]
+  in let process_list( l : [ association* ]) : [ Any* ] =
+      match l with
+        | [] -> []
+	| [ (`Association, ( nom,
+			     [ (`Role, ( _, agg1, 
+					 (`Multiplicity, (`Range, (low1, upp1) )),
+					 (`Role_type, type1)
+				       )
+			       )
+			       (`Role, ( _, agg2,
+					 (`Multiplicity, (`Range, (low2, upp2))),
+					 (`Role_type, type2)
+				       )
+			       )
+			     ]
+			   )
+	    ) q::_* ] ->
+	    (
+	      match (agg1, agg2) with
+		| (`Composite, _) ->
+		    if class_name = type1
+	            then
+	              (
+			match ((low1,upp1),(low2,upp2)) with
+			  | ((_,_),("","")) -> process_list q
+			  | (("1","1"),(_,_)) ->
+			      [ <And>[ predicat1(nom, `RelSet, type1, type2);
+				       predicat2(nom, `TotalFunc, type1, type2)
+				     ]
+			      ]@(process_list q)
+			  | (("0","1"),(_,_)) ->
+			      [ <And>[ predicat1(nom, `RelSet, type1, type2);
+				       predicat2(nom, `PartialFunc, type1, type2)
+				     ]
+			      ]@(process_list q)
+			  | ((_,_),(_,_)) -> process_list q
+		      )
+	            else process_list q
+		| (_, `Composite) ->
+		    if class_name = type2
+	            then
+	              (
+			match ((low1,upp1),(low2,upp2)) with
+			  | (("",""),(_,_)) -> process_list q
+			  | ((_,_),("1","1")) ->
+			      [ <And>[ predicat1(nom, `RelSet, type2, type1);
+				       predicat2(nom, `TotalFunc, type2, type1)
+				     ]
+			      ]@(process_list q)
+			  | ((_,_),("0","1")) ->
+			      [ <And>[ predicat1(nom, `RelSet, type2, type1);
+				       predicat2(nom, `PartialFunc, type2, type1)
+				     ]
+			      ]@(process_list q)
+			  | ((_,_),(_,_)) -> process_list q
+		      )
+	            else process_list q
+		| (_, _) -> process_list q
+	    )
+	| _ -> []
+  in process_list associations
+
+
+(* crÅÈation de la machine 'systÅËme' *)
+
+(** prend comme arguments une liste d'associations et une liste de classes
+@return les noms des machines qu'il faudra inclure dans la machine 'systÅËme' *)
+let system_includes( associations : [ association* ], classes : [ uml_class* ] ) : [ Any* ] =
+  let class_name_list =
+    map classes with (`Class, (class_name,_,_,_,_,_,_,_)) -> class_name
+  in let class_compose_list = 
+      let lst =
+	let process_list( l : [ association* ]): [ Latin1* ]  =
+          match l with
+	    | [] -> []
+            | [(`Association, (
+		  _,
+		  [ (`Role, (_, agg1, _, (`Role_type, type1)) )
+		      (`Role, (_, agg2, _, (`Role_type, type2)) )
+		  ]
+		)) q::_*
+	      ] -> 
+		(
+		  match (agg1, agg2) with
+		    | (`Composite, _) -> [ type2 ]@(process_list q)
+		    | (_, `Composite) -> [ type1 ]@(process_list q)
+		    | (_, _) -> process_list q
+		)
+	    | _ -> []
+	in process_list associations
+      in lst
+  in let appartient( l : [ Latin1* ]) : [ Any* ] =
+      match l with
+	|  [] -> []
+	| [ t q::_* ] ->
+	    if List_exists(t, class_compose_list)
+	    then appartient q
+	    else [ <instance>[ <id>[ cp(t) ] <ExprList>[] ]]@(appartient q)
+  in appartient class_name_list
+
+
+/** pour une association UML donnÅÈe est gÅÈnÅÈrÅÈe une opÅÈration B
+symbolisant la crÅÈation d'une instance de l'association
+(entre deux objets existants) */
+let assoc_create( nom : Latin1,  type1 : Latin1, type2 : Latin1) : Any =
+  let gen_precond =
+    <And>[ <In>[ <id>[ "obj1" ]
+		 <id>[ type1 ]  
+	       ]  
+	   <In>[ <id>[ "obj2" ]
+		 <id>[ type2 ]  
+	       ]  
+	 ]
+  in let gen_substitution =
+    <SetEqualIds>[ <idList>[ <id>[ nom ] ]   
+		   <ExprList>[ <UnionSets>[ <id>[ nom ]
+					    <SetEnum>[ <Maplet>[ <id>["obj1"] 
+								 <id>["obj2"] 
+							       ] 
+						     ] 
+					  ]
+			     ]
+		 ]
+  in let NOM = nom@"_create"
+  in
+    <Operation>[ <OperHead>[ <OperName>[ <id>[ NOM ] ] 
+			     <OperOut>[ <idList>[] ] 
+			     <OperIn>[ <idList>[ <id>["obj1"] <id>["obj2"]] ]
+			   ] 
+		 <OperBody>[ <SubstPre>[ gen_precond
+					   gen_substitution
+				       ]
+			   ]
+	       ]
+
+
+(** pour une association UML donnÅÈe est gÅÈnÅÈrÅÈe une opÅÈration B
+symbolisant la destruction d'une instance de l'association
+(entre deux objets existants) *)
+let assoc_destroy( nom : Latin1,  type1 : Latin1, type2 : Latin1) : Any =
+  let gen_precond =
+    <And>[ <In>[ <id>[ "obj1" ]
+		 <id>[ type1 ]  
+	       ]  
+	   <And>[ <In>[ <id>[ "obj2" ]
+			<id>[ type2 ]  
+		      ]
+		  <NotStrictSubSet>[ <SetEnum>[ <Maplet>[ <id>[ "obj1" ]
+							  <id>[ "obj2" ]  
+							]
+					      ]
+				     <id>[ nom ] 
+				   ]
+		]
+	 ]
+  in let gen_substitution =
+      <SetEqualIds>[ <idList>[ <id>[ nom ] ]
+		     <ExprList>[ <SetMinus>[ <id>[ nom ]
+					     <SetEnum>[ <Maplet>[ <id>[ "obj1" ]
+								  <id>[ "obj2" ]  
+								]
+						      ]
+					   ]
+				   
+			       ]
+		   ]
+  in let NOM = nom@"_destroy"
+  in
+    <Operation>[ <OperHead>[ <OperName>[ <id>[ NOM ] ] 
+			     <OperOut>[ <idList>[] ] 
+			     <OperIn>[ <idList>[ <id>["obj1"] <id>["obj2"]] ]
+			   ] 
+		 <OperBody>[ <SubstPre>[ gen_precond
+					   gen_substitution
+				       ]
+			   ]
+	       ]
+
+
+(** engendre une liste d'opÅÈrations de crÅÈation et de destruction d'instances
+Å‡ partir d'une liste d'associations UML *)
+let assoc_oper( associations : [ association* ]) : [ Any* ] =
+  let match_assoc( agg : aggregation ) : Bool =
+      match agg with
+	| `Aggregate -> `true
+	| `Composite -> `false
+	| `Ass_end -> `true
+  in let process_list( l : [ association* ]) : [ Any* ] =
+      match l with
+        | [] -> []
+        | [ (`Association, (
+	       nom, [ (`Role, (_, agg1, _, (`Role_type, type1))) 
+			(`Role, (_, agg2, _, (`Role_type, type2)))
+		    ] 
+	     )) q::_* ] -> 
+	    if (match_assoc agg1) && (match_assoc agg2)
+	    then
+	      [assoc_create(lc(nom), lc(type1), lc(type2))
+	       assoc_destroy(lc(nom), lc(type1), lc(type2))]
+	      @(process_list q)
+	    else process_list q
+	| _ -> []
+  in process_list associations
+
+
+/* concepts liÅÈs aux diagrammes d'ÅÈtats-transitions */
+
+(** crÅÈation, Å‡ partir de la liste des diagrammes d'ÅÈtats-transitions
+d'une classe, d'ensembles ÅÈnumÅÈrÅÈs reprÅÈsentant les ensembles d'ÅÈtats possibles
+pour les objets de la classe (destinÅÈs Å‡ une clause SETS) *)
+let state_sets( class_name : Latin1, states : [ state_machine* ]) : [ Any* ] =
+  let process_list( lst : [ state* ]) : [ Any* ] = 
+    match lst with
+      | [] -> []
+      | [ t q::_* ] ->
+	  (
+	    match t with
+	      | (`Simplestate, nom) -> [ <id>[ lc(nom) ] ]@process_list(q)
+	      | (`Pseudostate, nom) -> [ <id>[ lc(nom) ] ]@process_list(q)
+	      | (`Finalstate, nom) -> [ <id>[ lc(nom) ] ]@process_list(q)
+	  )
+  in match states with
+    | [] -> []
+    | [ (`State_machine, (_,list_states,_)) q::_* ] ->
+	(
+	  let a = process_list list_states
+	  in let id = "STATE_"@cp(class_name)
+	  in
+	    if not( a = [])
+            then 
+	      [ <setEnumDec>[ <id>[ id ]
+			      <idList>a
+			  ] 
+	      ]@state_sets( class_name, q)
+           else state_sets( class_name, q)
+	)
+
+
+/** crÅÈation, Å‡ partir de la liste des diagrammes d'ÅÈtats-transitions
+d'une classe, d'une liste de noms destinÅÈs Å‡ devenir les variables B
+qui symbolisent l'ÅÈtat courant de chaque instance de la classe */
+let state_var( states : [ state_machine* ], class_name : Latin1 ) : [ Any* ] =
+  match states with
+    | [] -> []
+    | [ (`State_machine, (_,list_states,_)) q::_* ] ->
+	let id = "state_"@lc(class_name)
+	in
+	  if not(list_states = [])
+          then [ <id>[ id ]]@state_var( q, class_name)
+		 else state_var( q, class_name)
+
+
+/** typage des variables B reprÅÈsentant l'ÅÈtat courant des instances de classes :
+il s'agit, pour chaque diagramme d'ÅÈtats-transitions, d'une fonction totale
+de l'ensemble des objets existants vers l'ensemble des ÅÈtats possibles
+(prÅÈdicats injectÅÈs par la suite dans un invariant B) */
+let state_inv( states : [ state_machine* ], class_name : Latin1 ) : [ Any* ] =
+  match states with
+    | [] -> []
+    | [ (`State_machine,(_,list_states,_)) q::_* ] ->
+	let idin = "state_"@lc(class_name)
+	in let id = "STATE_"@cp(class_name)
+	in
+	  if not(list_states = [])
+          then
+	    [ <In>[ <Id>[ idin ] 
+		    <TotalFunc>[ <Id>[ lc(class_name) ]
+				 <Id>[ id ]
+			       ]
+		  ]
+	    ]@state_inv( q, class_name)
+          else state_inv(q, class_name)
+	    
+
+/** substitutions d'initialisation des variables B
+symbolisant l'ÅÈtat courant des instances de classes :
+Å‡ chaque variable est affectÅÈ l'ensemble vide */
+let state_init( states : [ state_machine* ], class_name : Latin1 ) : [ Any* ] =
+  match states with
+    | [] -> []
+    | [ (`State_machine, (_,list_states,_)) q::_* ] ->
+	let id = "state_"@lc(class_name)
+	in
+	  if not( list_states = [])
+          then 
+	    [ <SetEqualIds>[ <idList>[ <id>[ id ] ]   
+			     <ExprList>[ <Expr>[ <SetEmpty>[] ] ]
+			   ]
+	    ]@state_init(q, class_name)
+          else state_init(q, class_name)
+	    
+
+/** renvoie le nom d'un ÅÈtat UML (ÅÈtat atomique, initial ou final) */
+let state_name( stt : state) : Latin1 =
+  match stt with
+    | (`Simplestate, nom ) -> nom
+    | (`Pseudostate, nom) -> nom
+    | (`Finalstate, nom) -> nom
+
+
+/** gÅÈnÅËre les opÅÈrations B correspondant aux transitions
+des diagrammes d'ÅÈtats-transitions d'une classe
+(prÅÈcondition: l'objet est dans l'ÅÈtat source,
+substitution: on affecte l'ÅÈtat destination Å‡ l'objet) */
+let state_oper( states : [ state_machine* ], class_name : Latin1 ) : [ Any* ] =
+  let process_list( lst : [ transition* ]) : [ Any* ] = 
+    match lst with
+      | [] -> []
+      | [ (`Transition, (_, (`Source, src), (`Target, trg), _, _, _)) q::_* ] ->
+	  let relation_name = "state_"@lc(class_name)
+	  in let etat1_name = lc(state_name(src))
+	  in let etat2_name = lc(state_name(trg))
+	  in let operation_name = "transition_"@lc(state_name src)@"_"@lc(state_name trg)
+	  in
+	    [ <Operation>[ <OperHead>[ <OperName>[ <id>[ operation_name ] ] 
+				       <OperOut>[ <idList>[] ] 
+				       <OperIn>[ <idList>[ <id>[ "obj" ] ] ]
+				     ] 
+			   <OperBody>[ <SubstPre>[ <And>[ <In>[ <id>[ "obj" ] 
+								<id>[ lc(class_name) ]
+							      ]
+							  <Equal>[ <Image>[ <id>[ relation_name ]
+									    <id>[ "obj" ]
+									  ]
+								   <id>[ etat1_name ]
+								 ]
+							]
+						   <SetEqualIds>[ <idList>[ <Image>[ <id>[ relation_name ]
+										     <id>[ "obj" ]
+										   ]
+									  ]
+   								  <ExprList>[ <id>[ etat2_name ] ]
+								]
+						 ]
+				     ]
+			 ]
+	    ]@process_list(q)
+  in match states with
+    | [] -> []
+    | [ (`State_machine, (_,_,list_transit)) q::_* ] ->	
+	let a = process_list( list_transit)
+	in
+	  if not( a = [])
+	  then  a@state_oper( q, class_name)
+	  else state_oper( q, class_name)
+	    
+
+/** prend comme argument une liste de classes UML
+@return une liste de couples (x,y) oÅ˘ :
+        - x est le nom d'une classe de la liste
+        - y est la liste des diagrammes d'ÅÈtats-transitions liÅÈs Å‡ cette classe */
+let flat_classes( classes : [ uml_class* ]) : [ (name, [ state_machine* ] )* ] =
+  map classes with 
+    (`Class, (class_name, _, _, _, _, _, _, states)) -> (class_name, states)
+
+
+/** prend comme arguments un nom de classe et une liste de diagrammes d'ÅÈtats-transitions
+@return une liste de couples (x,y) oÅ˘ :
+        - x est toujours le nom de classe passÅÈ en paramÅËtre
+        - y est la liste des transitions d'un des diagrammes d'ÅÈtats-transitions */
+let flat_states( class_name : name, lst : [ state_machine* ]) : [ (name, [ transition* ] )* ] =
+  map lst with 
+    (`State_machine, (_,_,transit_list)) -> (class_name, transit_list)
+
+
+/** prend comme arguments un nom de classe et une liste de transitions UML
+@return une liste de couples (x,y) oÅ˘ :
+        - x est toujours le nom de classe passÅÈ en paramÅËtre
+        - y est l'une des transitions de la liste */
+let flat_transit( class_name : name, lst : [ transition* ]) : [ (name, transition)* ] =
+  map lst with x -> (class_name, x)
+
+
+/** prend comme argument une liste de classes UML et applique
+successivement les fonctions flat_classes, flat_states et flat_transit
+@return une liste de couples (x,y) oÅ˘ :
+        - x est le nom d'une classe de la liste
+        - y est l'une des transitions de cette classe */
+let flat_event( classes : [ uml_class* ] ) : [ (name, transition)* ] =
+  let a( lst : [ (name, [ transition* ] )* ] ) : [ (name, transition)* ] =
+    match lst with
+      | [] -> []
+      | [ (class_name, transit_list) q::_* ] -> (flat_transit( class_name, transit_list))@a(q)
+  in let b( lst : [ (name, [ state_machine* ] )* ] ) : [ (name, [ transition* ] )* ] =
+      match lst with
+        |  [] -> [] 
+	| [ (class_name, states) q::_* ] -> (flat_states( class_name, states))@b(q)
+  in a (b (flat_classes classes))
+
+
+/** prend comme argument une liste de couples (x,y),
+oÅ˘ x est un nom de classe UML et y l'une des transitions de cette classe,
+et extrait l'ÅÈvÅÈnement, l'ÅÈtat source, l'ÅÈtat destination,
+la garde et l'action de chaque transition */
+let fact_event( lst : [ (name, transition)* ] ) : [ (event, name, [ (source, target, guard, action)* ])* ] =
+    match lst with
+      | [] -> []
+      | [ (class_name, (`Transition, (_, src, trgt, evnt, grd, act))) q::_* ] ->
+	  [ (evnt, class_name, [(src, trgt, grd, act) ] ) ]@fact_event(q)
+
+
+/** prend comme argument une liste de triplets issue de la fonction fact_event,
+et supprime de cette liste les ÅÈvÅÈnements anonymes */
+let clean1( lst : [ (event, name, [ (source, target, guard, action)* ])* ]) : [ (event, name, [ (source, target, guard, action)* ])* ] =
+  match lst with
+    | [] -> []
+    | [ t q::_* ] ->
+	match t with (evnt, _, _) ->
+	  if not(evnt = "")
+	  then [t]@clean1(q)
+	  else clean1(q)
+	    
+
+/** prend comme argument une liste de couples issue de la fonction flat_event,
+et supprime de cette liste les transitions dont l'action est anonyme */
+let clean2( lst : [ (name, transition)* ] ) : [ (name, transition)* ] =
+  match lst with
+    | [] -> []
+    | [ t q::_* ] ->
+	match t with (_, (`Transition, (_,_,_,_,_,act))) ->
+	if not( act = "")
+	then [t]@clean2(q)
+	else clean2(q)
+
+
+(** gÅÈnÅËre les opÅÈrations B traduisant les ÅÈvÅÈnements UML,
+qui fonctionnent comme des dÅÈclencheurs de transitions
+(opÅÈrations destinÅÈes Å‡ la machine 'systÅËme' incluant les autres machines) *)
+let event_oper( classes : [ uml_class* ]) : [ Any* ] =
+  let process_list_1( elem : (event, name, [ (source, target, guard, action)* ]) ) : Any =
+    let gen_sub( class_name : name, lst : (source, target, guard, action)) : Any =
+      match lst with ( (`Source, src), (`Target, trg), grd, act) ->
+	let relation_name = "state_"@lc(class_name)
+	in let etat1_name = lc(state_name(src))
+	in let operation_name = "transition_"@lc(state_name src)@"_"@lc(state_name trg)
+	in let precond_name = "precondition_"@act 
+	in let subst_name = "susbtitution_"@act
+	in let pred1 = <Equal>[  <Image>[ <id>[ relation_name ] 
+					  <id>[ "obj" ] 
+					] 
+				 <id>[ etat1_name ]
+			      ]
+	in let pred =
+	    if not(grd = "")
+	    then <And>[ pred1
+			<Pred>[ grd ]
+		      ]
+	    else pred1
+	in let subst1 = 
+	    <SubstOperCall>[ <idList>[] 
+			     <id>[ operation_name ]
+			     <ExprList>[ <id>[ "obj" ] ]
+			   ]
+	in let subst = 
+	    if not(act = "")
+	    then <SubstParallel>[ subst1
+				  <SubstIf>[ <IfThen>[ <Pred>[ precond_name ]
+						       <SubstOperCall>[ <idList>[] 
+									<id>[ subst_name ]
+									<ExprList>[]
+								      ]
+						     ]  
+					     <SubstSkip>[]
+					   ]
+				]
+	    else subst1
+	in
+	  <WhenPart>[ pred subst ]
+	    
+    in match elem with (evnt, class_name, lst) ->
+      let whenPartList = map lst with x -> gen_sub(class_name, x)
+      in 
+	<Operation>[ <OperHead>[ <OperName>[ <id>[ lc(evnt) ] ] 
+				 <OperOut>[ <idList>[] ] 
+				 <OperIn>[ <idList>[ <id>[ "obj" ] ] ]
+			       ] 
+		     <OperBody>[ <SubstPre>[ <In>[ <id>[ "obj" ] 
+						   <id>[ lc(class_name) ]
+						 ]
+					     <SubstSelect>[ whenPartList
+							    <SubstSkip>[]
+							  ]
+					   ]
+			       ]
+		   ]
+	  
+  in let process_list_2( elem : (name, transition) ) : Any =
+    match elem with (_, (`Transition, (_,_,_,_,_,act))) ->
+      let precond_name = "precondition_"@act 
+      in let subst_name = "susbtitution_"@act
+      in
+	<Operation>[ <OperHead>[ <OperName>[ <id>[ act ] ] 
+				 <OperOut>[ <idList>[] ] 
+				 <OperIn>[ <idList>[] ]
+			       ] 
+		     <OperBody>[ <SubstPre>[ <Pred>[ precond_name  ] 
+					     <SubstOperCall>[ <idList>[] 
+							      <id>[ subst_name ]
+							      <ExprList>[]
+							    ]
+					   ]
+			       ]
+		   ] 
+  in let list1 = map (clean1(fact_event (flat_event classes))) with x -> process_list_1(x) 
+  in let list2 = map (clean2(flat_event classes)) with x -> process_list_2(x)
+  in list1@list2
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*** Fonction principale de traduction d'un modÅËle UML en machines B ***/
+
+(** convertit un modÅËle UML en une liste de machines B *)
+(*let gen_b_ast( ast : model ) : [ Any* ] =
+  let gen_machines( nom : Latin1, classes : [ uml_class* ], associations : [ association* ]) :   =
+    
+    let gen_system_machine =
+      let gen_name = <id>[ cp(name) ]
+      and gen_includes = 
+	let lst = system_includes associations classes
+	in <INCLUDES>[ lst ]
+      and gen_variables = assoc_variables associations
+      and gen_initialisation =
+	B.Initialisation (B.Parallel (assoc_init associations))
+      and gen_invariant =
+	let lst = (assoc_inv associations)
+	          @ (aggregation_inv associations)
+	in B.Invariant lst
+      and gen_operations =
+	let lst = (assoc_oper associations)
+		  @ (event_oper classes)
+	in B.Operations lst
+      in B.Machine (
+	  (gen_name, []),
+	  [ B.Sets []; B.Uses []; B.Extends []; gen_includes;
+	    B.Promotes []; B.Definitions []; gen_variables;
+	    gen_invariant; gen_initialisation;  gen_operations ] )
+
+    and gen_all_machines associations uml_class =
+      let class_to_machine class_name multip class_assoc inherits attribs opers consts states =
+	let gen_class_name = B.def_ident(cp class_name)
+	and gen_sets =
+	  let lst = (if (List.length inherits = 0)
+		     then [B.Set1 (B.def_ident(uc class_name))]
+		     else [])
+	            @ (state_sets class_name states)
+          in B.Sets lst
+	and gen_uses =
+	  let rec gen_inherits m =
+	    match m with
+	        [] -> []
+	      | (Uml.Generalization(Uml.Parent parent))::q -> parent::(gen_inherits q)
+	  in gen_inherits inherits
+        and gen_uses_class_assoc =
+	  let rec gen_assocs m =
+	    match m with
+		[] -> []
+	      | ( Uml.Association(_, Uml.Role(_,_,_,Uml.Role_type a)
+				    ::Uml.Role(_,_,_,Uml.Role_type b) ::c) )::q ->
+		  a :: b :: gen_assocs q
+	      | _ -> failwith "gen_assocs()"
+	  in gen_assocs class_assoc
+        and gen_variables =
+	  let lst = [class_name]
+	            @ (attrib_var attribs)
+	            @ (compose_var associations class_name)
+		    @ (state_var states class_name)
+          in B.def_variables lst
+	and gen_includes =
+	  let lst = compose_includes associations class_name
+	  in B.def_includes lst
+	and gen_invariant =
+	  let lst = ( if (List.length inherits = 0) && (class_assoc = [])
+		      then class_inv class_name
+		      else [] )
+                    @ ( if List.length class_assoc <> 0
+			then assoc_inv class_assoc
+			else [])
+	            @ (attrib_inv attribs class_name)
+	            @ (generalization_inv class_name inherits)
+	            @ (class_card multip class_name)
+		    @ (compose_inv associations class_name)
+		    @ (constraint_inv consts)
+		    @ (state_inv states class_name)
+	  in B.Invariant lst
+        and gen_initialisation =
+	  let lst = [B.Sub (B.Val (B.def_ident (lc class_name)), B.Empty_set)]
+	            @ (attrib_init attribs)
+		    @ (compose_init associations class_name)
+		    @ (state_init states class_name)
+          in B.Initialisation (B.Parallel lst)
+	and gen_operations opers class_assoc =
+	  let lst =
+	    ( if class_assoc=[]
+	      then [class_create class_name; class_destroy class_name]
+	      else [])
+	    @ (List.map class_oper opers)
+	    @ (state_oper states class_name)
+	  in B.Operations (constraint_oper lst consts)
+	in begin
+	    if class_assoc = []
+            then
+	      B.Machine (
+		(gen_class_name, []),
+		[ gen_sets; B.def_uses gen_uses; B.Extends []; gen_includes;
+		  B.Promotes []; B.Definitions []; gen_variables;
+		  gen_invariant; gen_initialisation; gen_operations opers class_assoc ] )
+            else
+	      B.Machine (
+		(gen_class_name, []),
+		[ B.Sets []; B.def_uses(gen_uses@gen_uses_class_assoc);
+		  B.Extends []; gen_includes; B.Promotes []; B.Definitions [];
+		  gen_variables; gen_invariant; gen_initialisation;
+		  merge_oper
+		    (gen_operations opers class_assoc)
+		    (assoc_oper class_assoc) ] )
+	  end
+      in
+	match uml_class with
+	    Uml.Class (class_name, multip, class_assoc, inherits,
+		       attribs, opers, consts, states) ->
+	      class_to_machine class_name multip class_assoc inherits attribs opers consts states
+    in
+      [gen_system_machine] @ (List.map (gen_all_machines associations) classes)
+  in
+    match ast with
+	Uml.Model (name, classes, associations) ->
+	  Ocl2b.model_sys := ast;
+	  Ocl2b.model_classes := classes;
+	  Ocl2b.model_assocs := associations;
+	  gen_machines name classes associations
+*)

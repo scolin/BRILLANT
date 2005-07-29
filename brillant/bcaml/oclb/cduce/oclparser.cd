@@ -1,0 +1,362 @@
+include "ocl.cd"
+
+type ar_op = '-' | '+' | '*' | '%' | '/' 
+type rel_op = '=' | '<' | '>'
+type name = [ 'a'--'z' ( 'a'--'z' | 'A'--'Z' | '0'--'9' |  '_' )* ]
+type number = [ '0'--'9'+ ]
+type typename = [ 'A'--'Z' ( 'a'--'z' | 'A'--'Z' | '0'--'9' |  '_' )* ]
+type string_const = [ ( '\'' | '"' )  (' '--'ý')* ('\'' |  '"') ]
+
+type main =
+    expression
+  | contextDeclaration
+  | precondition
+  | postcondition
+  | invariant
+  | oclConstraint
+
+type unaryOperator = "not"
+
+type multiplyOperator = '*' | '/'
+
+type addOperator = '+' | '-'
+
+type relationalOperator = '=' | '>' | '<' | ">=" | "<=" | "<>"
+
+type collectionKind = "Set" | "Bag" | "Sequence" | "Collection"
+
+type logicalOperator =
+    "and"		
+  | "or"
+  | "xor"		
+  | "implies"
+
+type const = "true" | "false"
+
+type typeNameList =
+    typename  				
+  | [ typeNameList "::" typeNameList ]
+
+type pathNameList =
+    name 				 	
+  | number
+  | string_const
+  | const
+  | [ pathNameList "::" typeNameList ]
+  | [ pathNameList ',' pathNameList ]
+  | [ typeNameList "::" pathNameList ]
+
+type typeSpecifier =
+    typeNameList					
+  | [ collectionKind '(' typeNameList ')' ]
+
+type expression =
+    pathNameList 
+  | [ pathNameList ':' typeSpecifier ]
+  | [ pathNameList ';' name ':' typeSpecifier '=' expression ]
+  | [ pathNameList ':' typeSpecifier ';' name ':' typeSpecifier '=' expression ]
+  | [ expression ',' expression ]
+  | [ '[' expression ']' ]
+  | [ '(' ')' ]
+  | [ '(' expression ')' ]
+  | [ '(' expression ')' ':' typeSpecifier ]
+  | [ '(' expression expression ')' ]
+  | [ '(' expression '|' expression ')' ]
+  | [ expression ".." expression ]
+  | [ collectionKind '{' '}' ]
+  | [ collectionKind '{' expression '}' ]
+
+    /**************** Property call ******************/
+
+  | [ pathNameList '@' "pre" ]
+  | [ pathNameList '[' expression ']' ]
+  | [ pathNameList '(' ')' ]
+  | [ pathNameList '(' expression ')' ]
+  | [ pathNameList '(' ')' ':' typeSpecifier ]
+  | [ pathNameList '(' expression ')' ':' typeSpecifier ]
+  | [ pathNameList '(' expression expression ')' ]
+  | [ pathNameList '@' "pre" '[' expression ']' ]
+  | [ pathNameList '@' "pre" '(' expression ')' ]
+  | [ pathNameList '@' "pre" '(' expression '|' expression ')' ]
+  | [ pathNameList '[' expression ']' '(' expression ')' ]
+  | [ pathNameList '[' expression ']' '(' expression '|' expression ')' ]
+  | [ pathNameList '@' "pre" '[' expression ']' '(' expression ')' ]
+  | [ pathNameList '@' "pre" '[' expression ']' '(' expression '|' expression ')' ]
+      
+    /**************** Property call - operations ******************/
+  
+  | "size()"
+  | [ "intersection" '(' expression ')' ]
+  | [ "union" '(' expression ')' ]
+  | [ "difference" '(' expression ')' ]
+  | [ "symmetricDifference" '(' expression ')' ]
+  | "notEmpty()" 
+  | "isEmpty()" 
+  | [ "including" '(' expression ')' ]
+  | [ "excluding" '(' expression ')' ]
+  | [ "includes" '(' expression ')' ]
+  | [ "includesAll" '(' expression ')' ]
+  | "count()" 
+  | "first" 
+  | "last" 
+  | [ "at" '(' expression ')' ]
+  | [ "append" '(' expression ')' ]
+  | [ "prepend" '(' expression ')' ]
+  | "oclType"
+  | [ "oclIsKindOf" '(' expression ')' ]
+  | [ "oclIsTypeOf" '(' expression ')' ]
+  | [ "oclAsType" '(' expression ')' ]
+      
+    /**************** Property call - query expression ******************/
+    
+  | [ "select" '(' expression ')' ]
+  | [ "select" '(' expression '|' expression ')' ] 
+  | [ "reject" '(' expression ')' ]
+  | [ "reject" '(' expression '|' expression ')' ]
+  | [ "collect" '(' expression ')' ]
+  | [ "collect" '(' expression '|' expression ')' ] 
+  | [ "iterate" '(' expression ')' ]
+  | [ "iterate" '(' expression '|' expression ')' ] 
+  | [ "exists" '(' expression ')' ]
+  | [ "exists" '(' expression '|' expression ')' ] 
+  | [ "forAll" '(' expression ')' ]
+  | [ "forAll" '(' expression '|' expression ')' ]
+      
+    /**************** postfix expression ******************/
+    
+  | [ expression '.' expression ]
+  | [ expression "->" expression ]
+  | [ typeNameList '.' "allInstances()" ]
+            
+    /**************** arithmetic expression ******************/
+    
+  | [ unaryOperator expression ]
+  | [ expression multiplyOperator expression ]
+  | [ expression addOperator expression ]
+  | [ expression relationalOperator expression ]
+  | [ expression logicalOperator expression ]
+      
+    /**************** if-then-else expression ******************/
+      
+  | [ "if" expression "then" expression "else" expression "endif" ]
+      
+type contextDeclaration =
+    [ "context" expression ]
+  | [ "context" typeSpecifier ]
+
+type invariant =
+    [ "inv" name ':' expression ]
+  | [ "inv" ':' expression ]
+  | [ invariant invariant ]
+
+type precondition =
+    [ "pre" name ':' expression ]
+  | [ "pre" ':' expression ]
+  | [ precondition precondition ]
+
+type postcondition =
+    [ "post" name ':' expression ]
+  | [ "post" ':' expression ]
+  | [ postcondition postcondition ]
+      
+type oclConstraint =
+    [ contextDeclaration precondition ]
+  | [ contextDeclaration postcondition ]
+  | [ contextDeclaration precondition postcondition ]
+  | [ contextDeclaration invariant ]
+      
+
+
+let mk_main( str : Latin1 ) : expr =
+  match str with
+    | x & expression -> mk_expr(x)
+    | x & contextDeclaration -> mk_contextDecl(x) 
+    | x & precondition -> mk_prec(x)
+    | x & postcondition -> mk_post(x)
+    | x & invariant -> mk_inv(x)
+    | x & oclConstraint -> mk_oclConst(x)
+	
+	
+let mk_expr( str : expression ) : expr =
+  match str with
+    | x & pathNameList -> (`Prim_exp, mk_pathNL(x))
+    | [ pnl&pathNameList ':' ts&typeSpecifier ] -> (`Decl1, (mk_pathNL(pnl), mk_typeSpec(ts)))
+    | [ pnl&pathNameList ';' n&name ':' ts&typeSpecifier '=' exp&expression ] -> (`Decl3, (mk_pathNL(pnl), (`Name_lit, n), mk_typeSpec(ts), mk_expr(exp)))
+    | [ pnl&pathNameList ':' ts1&typeSpecifier ';' n&name ':' ts2&typeSpecifier '=' exp&expression ] -> (`Decl4, (mk_pathNL(pnl), mk_typeSpec(ts1), (`Name_lit, n), mk_typeSpec(ts2), mk_expr(exp)))
+    | [ exp1&expression ',' exp2&expression ] -> (`Act_p_list1, (mk_expr(exp1), mk_expr(exp2)))
+    | [ '[' exp&expression ']' ] -> (`Qualif, mk_expr(exp))
+    | [ '(' ')' ] -> `Prop_call_par1
+    | [ '(' exp&expression ')' ] -> (`Prop_call_par2, mk_expr(exp))
+    | [ '(' exp&expression ')' ':' ts&typeSpecifier ] -> (`Prop_call_par3, (mk_expr(exp), mk_typeSpec(ts)))
+    | [ '(' exp1&expression exp2&expression ')' ] -> (`Prop_call_par4, (mk_expr(exp1),mk_expr(exp2)))
+    | [ '(' exp1&expression '|' exp2&expression ')' ] -> (`Prop_call_par4, (mk_expr(exp1),mk_expr(exp2)))
+    | [ exp1&expression ".." exp2&expression ] -> (`Coll_item2, (mk_expr(exp1),mk_expr(exp2)))
+    | [ ck&collectionKind '{' '}' ] -> (`Lit_coll1, mk_colKind(ck))
+    | [ ck&collectionKind '{' exp&expression '}' ] ->  (`Lit_coll2, (mk_colKind(ck),mk_expr(exp)))
+
+	/**************** Property call ******************/
+
+  | [ pnl&pathNameList '@' "pre" ] -> (`Prop_call2, mk_pathNL(pnl)) 
+  | [ pnl&pathNameList '[' exp&expression ']' ] -> (`Prop_call3, (mk_pathNL(pnl), (`Qualif, mk_expr(exp))))
+  | [ pnl&pathNameList '(' ')' ] -> (`Prop_call4, (mk_pathNL(pnl),`Prop_call_par1))
+  | [ pnl&pathNameList '(' exp&expression ')' ] -> (`Prop_call4, (mk_pathNL(pnl),(`Prop_call_par2, mk_expr(exp))))
+  | [ pnl&pathNameList '(' ')' ':' ts&typeSpecifier ] -> (`Prop_call4, (mk_pathNL(pnl), (`Prop_call_par3, (`Prop_call_par1, mk_typeSpec(ts)))))
+  | [ pnl&pathNameList '(' exp&expression ')' ':' ts&typeSpecifier ] -> (`Prop_call4, (mk_pathNL(pnl), (`Prop_call_par3, (mk_expr(exp),mk_typeSpec(ts)))))
+  | [ pnl&pathNameList '(' exp1&expression exp2&expression ')' ] -> (`Prop_call4, (mk_pathNL(pnl), (`Prop_call_par4, (mk_expr(exp1),mk_expr(exp2)))))
+  | [ pnl&pathNameList '@' "pre" '[' exp&expression ']' ] -> (`Prop_call5, (mk_pathNL(pnl), (`Qualif, mk_expr(exp))))
+  | [ pnl&pathNameList '@' "pre" '(' exp&expression ')' ] -> (`Prop_call6, (mk_pathNL(pnl), (`Prop_call_par2, mk_expr(exp))))
+  | [ pnl&pathNameList '@' "pre" '(' exp1&expression '|' exp2&expression ')' ] ->  (`Prop_call6, (mk_pathNL(pnl), (`Prop_call_par4, (mk_expr(exp1),mk_expr(exp2)))))
+  | [ pnl&pathNameList '[' exp1&expression ']' '(' exp2&expression ')' ] -> (`Prop_call7, (mk_pathNL(pnl), (`Qualif, mk_expr(exp1)), (`Prop_call_par2, mk_expr(exp2))))
+  | [ pnl&pathNameList '[' exp1&expression ']' '(' exp2&expression '|' exp3&expression ')' ] -> (`Prop_call7, (mk_pathNL(pnl), (`Qualif, mk_expr(exp1)), (`Prop_call_par4, (mk_expr(exp2), mk_expr(exp3)))))
+  | [ pnl&pathNameList '@' "pre" '[' exp1&expression ']' '(' exp2&expression ')' ] -> (`Prop_call8, (mk_pathNL(pnl), (`Qualif, mk_expr(exp1)), (`Prop_call_par2, mk_expr(exp2))))
+  | [ pnl&pathNameList '@' "pre" '[' exp1&expression ']' '(' exp2&expression '|' exp3&expression ')' ] -> (`Prop_call8, (mk_pathNL(pnl), (`Qualif, mk_expr(exp1)), (`Prop_call_par4, (mk_expr(exp2), mk_expr(exp3)))))
+      
+      /**************** Property call - operations ******************/
+	
+  | "size()" -> `Size
+  | [ "intersection" '(' exp&expression ')' ] -> (`Intersection, (`Prop_call_par2, mk_expr(exp)))
+  | [ "union" '(' exp&expression ')' ] -> (`Union, (`Prop_call_par2, mk_expr(exp))) 
+  | [ "difference" '(' exp&expression ')' ] -> (`Difference, (`Prop_call_par2, mk_expr(exp))) 
+  | [ "symmetricDifference" '(' exp&expression ')' ] -> (`Symmdiff, (`Prop_call_par2, mk_expr(exp)))
+  | "notEmpty()" -> `Is_notempty
+  | "isEmpty()" -> `Is_empty
+  | [ "including" '(' exp&expression ')' ] -> (`Including, (`Prop_call_par2, mk_expr(exp))) 
+  | [ "excluding" '(' exp&expression ')' ] -> (`Excluding, (`Prop_call_par2, mk_expr(exp))) 
+  | [ "includes" '(' exp&expression ')' ] -> (`Includes, (`Prop_call_par2, mk_expr(exp))) 
+  | [ "includesAll" '(' exp&expression ')' ] -> (`Includes_all, (`Prop_call_par2, mk_expr(exp))) 
+  | "count()" -> `Count
+  | "first" -> `First
+  | "last" -> `Last
+  | [ "at" '(' exp&expression ')' ] -> (`At, (`Prop_call_par2, mk_expr(exp)))
+  | [ "append" '(' exp&expression ')' ] -> (`Append, (`Prop_call_par2, mk_expr(exp)))
+  | [ "prepend" '(' exp&expression ')' ] -> (`Prepend, (`Prop_call_par2, mk_expr(exp)))
+  | "oclType"-> `Ocltype
+  | [ "oclIsKindOf" '(' exp&expression ')' ] -> (`Ocliskindof, (`Prop_call_par2, mk_expr(exp)))
+  | [ "oclIsTypeOf" '(' exp&expression ')' ] -> (`Oclistypeof, (`Prop_call_par2, mk_expr(exp)))
+  | [ "oclAsType" '(' exp&expression ')' ] -> (`Oclastype, (`Prop_call_par2, mk_expr(exp)))
+
+      /**************** Property call - query expression ******************/
+    
+  | [ "select" '(' exp&expression ')' ] -> (`Select, (`Prop_call_par2, mk_expr(exp)))
+  | [ "select" '(' exp1&expression '|' exp2&expression ')' ] -> (`Select, (`Prop_call_par4, (mk_expr(exp1), mk_expr(exp2)))) 
+  | [ "reject" '(' exp&expression ')' ] -> (`Reject, (`Prop_call_par2, mk_expr(exp)))
+  | [ "reject" '(' exp1&expression '|' exp2&expression ')' ] -> (`Reject, (`Prop_call_par4, (mk_expr(exp1), mk_expr(exp2))))
+  | [ "collect" '(' exp&expression ')' ] -> (`Collect, (`Prop_call_par2, mk_expr(exp)))
+  | [ "collect" '(' exp1&expression '|' exp2&expression ')' ] -> (`Collect, (`Prop_call_par4, (mk_expr(exp1), mk_expr(exp2)))) 
+  | [ "iterate" '(' exp&expression ')' ] -> (`Iterate, (`Prop_call_par2, mk_expr(exp)))
+  | [ "iterate" '(' exp1&expression '|' exp2&expression ')' ] -> (`Iterate, (`Prop_call_par4, (mk_expr(exp1), mk_expr(exp2)))) 
+  | [ "exists" '(' exp&expression ')' ] -> (`Exists, (`Prop_call_par2, mk_expr(exp)))
+  | [ "exists" '(' exp1&expression '|' exp2&expression ')' ] -> (`Exists, (`Prop_call_par4, (mk_expr(exp1), mk_expr(exp2)))) 
+  | [ "forAll" '(' exp&expression ')' ] -> (`Forall, (`Prop_call_par2, mk_expr(exp)))
+  | [ "forAll" '(' exp1&expression '|' exp2&expression ')' ] -> (`Forall, (`Prop_call_par4, (mk_expr(exp1), mk_expr(exp2))))
+      
+      /**************** postfix expression ******************/
+    
+  | [ exp1&expression '.' exp2&expression ] -> (`Postf_exp3, (mk_expr(exp1),mk_expr(exp2)))
+  | [ exp1&expression "->" exp2&expression ] -> (`Postf_exp4, (mk_expr(exp1),mk_expr(exp2)))
+  | [ ts&typeNameList '.' "allInstances()" ] -> (`Allinstances, mk_typeSpec(ts))
+
+      /**************** arithmetic expression ******************/
+    
+  | [ op&unaryOperator exp&expression ] -> (`Unary_exp1, (mk_unOp(op), mk_expr(exp)))
+  | [ exp1&expression op&multiplyOperator exp2&expression ] -> (`Mult_exp2, (mk_multOp(op), mk_expr(exp1), mk_expr(exp2)))
+  | [ exp1&expression op&addOperator exp2&expression ] -> (`Add_exp2, (mk_addOp(op), mk_expr(exp1), mk_expr(exp2)))
+  | [ exp1&expression op&relationalOperator exp2&expression ] -> (`Rel_exp2, (mk_relOp(op), mk_expr(exp1), mk_expr(exp2)))
+  | [ exp1&expression op&logicalOperator exp2&expression ] -> (`Log_exp2, (mk_logOp(op), mk_expr(exp1), mk_expr(exp2)))
+      
+    /**************** if-then-else expression ******************/
+      
+  | [ "if" exp1&expression "then" exp2&expression "else" exp3&expression "endif" ] -> (`If_exp, (mk_expr(exp1), mk_expr(exp2), mk_expr(exp3)))
+
+let mk_pathNL( str : pathNameList) : path_name_list =
+  match str with
+    | nom&name -> (`Name_lit, nom)
+    | num&number -> (`Number_lit, num)
+    | st&string_const -> (`String_lit, st)
+    | cst&const -> (`Const, mk_const(cst))
+    | [ pnl&pathNameList "::" tnl&typeNameList ] -> (`Path, (mk_pathNL(pnl), mk_typeNL(tnl)))
+    | [ pnl1&pathNameList ',' pnl2&pathNameList ] -> (`Path, (mk_pathNL(pnl1), mk_pathNL(pnl2)))
+    | [ tnl&typeNameList "::" pnl&pathNameList ] -> (`Path, (mk_typeNL(tnl), mk_pathNL(pnl)))
+
+let mk_typeNL( str : typeNameList) : path_name_list =
+  match str with
+    | tname&typename -> (`Type_lit, tname)
+    | [ tnl1&typeNameList "::" tnl2&typeNameList ] -> (`Tlist, (mk_typeNL(tnl1), mk_typeNL(tnl2)))
+      
+
+let mk_const( str : const) : constant =
+    match str with
+      |"true" -> `True
+      | "false" -> `False
+
+let mk_typeSpec( str : typeSpecifier) : type_spec =
+  match str with 
+    | tnl&typeNameList -> (`Simp_type, mk_typeNL(tnl))
+    | [ ck&collectionKind '(' tnl&typeNameList ')' ] -> (`Coll_type, (mk_colKind(ck), mk_typeNL(tnl)))
+
+let mk_colKind( str : collectionKind) : coll_kind =
+  match str with
+    | "Set" -> `Set
+    | "Bag" -> `Bag 
+    | "Sequence" -> `Sequence 
+    | "Collection" -> `Collection
+
+let mk_unOp( str : unaryOperator) : unary_op =
+  match str with
+    | "not" -> `Not
+
+let mk_multOp( str : multiplyOperator) : multiply_op =
+  match str with
+    | '*' -> `Multiply 
+    | '/' -> `Divide
+
+let mk_addOp( str : addOperator) : add_op =
+  match str with
+    | '+' -> `Plus
+    | '-' -> `Minus
+
+let mk_relOp( str : relationalOperator ) : relational_op =
+ match str with
+   | '=' -> `Equal 
+   | '>' -> `Sup 
+   | '<' -> `Low 
+   | ">=" -> `Supequal 
+   | "<=" -> `Lowequal 
+   | "<>" -> `Different
+
+let mk_logOp( str : logicalOperator ) : logical_op =
+  match str with
+    | "and" -> `And	
+    | "or" -> `Or
+    | "xor" -> `Xor		
+    | "implies" -> `Implies
+
+let mk_contextDecl( str : contextDeclaration) : expr =
+  match str with
+    | [ "context" exp&expression ] -> (`Context1, mk_expr(exp))
+    | [ "context" ts&typeSpecifier ] -> (`Context2, mk_typeSpec(ts))
+
+let mk_prec( str : precondition) : expr =
+  match str with
+    | [ "pre" nom&name ':' exp&expression ] -> (`Pre1, ((`Name_lit, nom), mk_expr(exp)))
+    | [ "pre" ':' exp&expression ] -> (`Pre2, mk_expr(exp))
+    | [ pre1&precondition pre2&precondition ] -> (`Pre3, (mk_prec(pre1),mk_prec(pre2)))
+      
+let mk_post( str : postcondition ) : expr =
+  match str with
+    | [ "post" nom&name ':' exp&expression ] -> (`Post1, ((`Name_lit, nom),mk_expr(exp)))
+    | [ "post" ':' exp&expression ] -> (`Post2, mk_expr(exp))
+    | [ p1&postcondition p2&postcondition ] -> (`Post3, (mk_post(p1), mk_post(p2)))
+
+let mk_inv( str : invariant ) : expr =
+  match str with
+    | [ "inv" nom&name ':' exp&expression ] -> (`Inv1, ((`Name_lit, nom),mk_expr(exp)))
+    | [ "inv" ':' exp&expression ] -> (`Inv2, mk_expr(exp))
+    | [ inv1&invariant inv2&invariant ] -> (`Inv3, (mk_inv(inv1), mk_inv(inv2))) 
+
+let mk_oclConst( str : oclConstraint) : expr =
+  match str with
+    | [ cd&contextDeclaration pre&precondition ] -> (`Constraint1, (mk_contextDecl(cd), mk_prec(pre)) )
+    | [ cd&contextDeclaration post&postcondition ] -> (`Constraint2, (mk_contextDecl(cd), mk_post(post)))
+    | [ cd&contextDeclaration pre&precondition post&postcondition ] -> (`Constraint3, (mk_contextDecl(cd), mk_prec(pre), mk_post(post)))
+    | [ cd&contextDeclaration inv&invariant ] -> (`Constraint1, (mk_contextDecl(cd), mk_inv(inv)))

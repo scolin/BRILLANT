@@ -1,0 +1,1533 @@
+include "list.cd"
+include "string.cd"
+include "uml.cd"
+include "ocl.cd"
+
+let model_classes = ref [ uml_class* ] []            (* liste des classes du modèle *)
+let model_assocs = ref [ association* ] []           (* liste des associations du modèle *)
+let model_sys = ref model (`Model, ("",[],[]))       (* classes + associations *)
+let obj = ref Int 0
+let context = ref Latin1 "" (* contexte de contrainte OCL *)
+
+let makeSubstParallel( liste : [Any *] ): Any = match liste with
+  | [] -> raise "makeSubstParallel : Liste vide"
+  | [e] -> e
+  | [e q::_*] -> let substPar =  makeSubstParallel(q) in <SubstParallel>[e substPar];;
+
+
+(*** Arbre de syntaxe abstraite B (UML2B) ***)
+
+/** teste si une expression OCL désigne un attribut
+faisant partie d'une classe du modèle UML */
+let is_attribute( u : expr) : Bool  =
+  match u with
+    | (`Prim_exp, (`Name_lit, a))
+    | (`Prop_call2, (`Name_lit, a)) -> 
+	(
+	  match find_attrib2(a,!model_classes) with 
+	    | (`Attribute, ("",_,_,_)) -> `false
+	    | _ -> `true
+	)
+    | _ -> `false
+	
+
+/** teste si une expression OCL désigne un attribut
+(faisant partie d'une classe du modèle UML)
+dont la multiplicité est 1 ou 0..1 */
+let mult_un_zero( u : expr) : Bool  =
+  match u with 
+    | (`Prim_exp, (`Name_lit, a)) 
+    | (`Prop_call2, (`Name_lit, a)) ->
+	(
+	  match find_attrib2(a,!model_classes) with
+	    | (`Attribute, (_,(`Multiplicity, (`Range, ("1",""))),_,_)) -> `true
+	    | (`Attribute, (_,(`Multiplicity, (`Range, ("0","1"))),_,_)) -> `true
+	    | _ -> `false
+	)
+    | _ -> `false
+
+/** teste si une expression OCL fait référence à un rôle
+(faisant partie d'une association du modèle UML)
+dont la multiplicité est 1 ou 0..1 */
+let is_unary( u : expr) : Bool  =
+  match u with 
+    | (`Prim_exp, (`Name_lit, v)) 
+    | (`Prop_call2, (`Name_lit, v)) ->
+	let (_,y) = find_assoc(v,!model_assocs) in 
+	  (
+	    match y with
+	      | (`Multiplicity, (`Range, ("1","")))
+	      | (`Multiplicity, (`Range, ("0","1"))) -> `true
+	      | _ -> `false
+	  )
+    | _ -> `false
+
+(** ??? *)
+let find_assoc_end( u : expr) : Any  =
+  match u with
+    | (`Prim_exp, (`Name_lit, v)) ->
+	let (x,_) = find_assoc(v,!model_assocs) in 
+	  (
+	    match x with 
+	      | "" -> nlit (`Name_lit, v)
+	      | _ -> nlit (`Name_lit, x)
+	  )
+    | (`Prop_call2, (`Name_lit, v)) ->
+	let (x,_) = find_assoc(v,!model_assocs) in 
+	  (
+	    match x with 
+	      | "" -> <Previous>[ nlit (`Name_lit, v) ] (* ??? *)
+	      | _ -> <Previous>[ nlit (`Name_lit, x) ] (* ??? *)
+	  )
+    | (`Prop_call4, _) -> ocl_b u
+    | _ -> raise "find_assoc_end()"
+
+	
+(** convertit une expression OCL en une expression B *)
+let ocl_b( ocl : expr) : Any =
+  (** traduction des opérations sur collection et des expressions de requête OCL *)
+  let map_property(u : expr, v : expr) : Any =
+    (* équivalence des opérations sur une collection OCL
+    et des opérateurs B ensemblistes ou sur les suites *)
+    let map_op( expr -> Atom )
+      | `Size  -> `Card
+      | (`Intersection, _) -> `InterSets
+      | (`Union, _) -> `UnionSets
+      | (`Difference, _) -> `SetMinus
+      | (`Including, _) -> `UnionSets
+      | (`Excluding, _) -> `SetMinus
+      | `Count -> `Card
+      | `First -> `Front
+      | `Last -> `Last
+      | (`At, _) -> `Rank (* ??? *)
+      | (`Append, _) -> `AppendSeq
+      | (`Prepend, _) -> `PrependSeq
+      | _ -> raise "map_property()"
+    in
+      match u with
+	| (`Intersection, a )
+	| (`Union, a)
+	| (`Difference, a) -> let op = map_op(u) 
+	  in <(op)>[ ocl_b(v)
+		     ocl_b(a)
+		   ]
+	| (`Including, a) -> let op = map_op(u)
+	  in <(op)>[ ocl_b(v)
+		     <SetEnum>[ ocl_b(a) ] 
+		   ]
+	| `Size 
+	| `Count 
+	| `First 
+	| `Last -> let op = map_op(u) 
+	  in <(op)>[ ocl_b(v) ]
+	| `Is_empty -> <Equal>[ ocl_b(v)
+				<SetEmpty>[]
+			      ]
+	| `Is_notempty -> <NotEqual>[ ocl_b(v)
+				      <SetEmpty>[]
+				    ]
+	| (`Includes, a) -> <In>[ ocl_b(a)
+				  ocl_b(v)
+				]
+	| (`Includes_all, a) -> <SubSet>[ ocl_b(a)
+					  ocl_b(v)
+					]
+	| (`Select, a) -> get_obj([]); selct(a,v)
+	| (`Reject, a) -> get_obj([]); reject(a,v)
+	| (`Collect, a) -> get_obj([]); collect2(a,v)
+	| (`Iterate, a) -> get_obj([]); iterate(a,v)
+	| (`Exists, a) -> get_obj([]) ; exists(a,v)
+	| (`Forall, a) -> get_obj([]); forall(a,v)
+	| _ -> raise "map_property()"
+
+  (** traduction des opérateurs relationnels (=, >, <, >=, <=, <>) *)
+  in let map_rel_exp(u : relational_op, v : expr, w : expr) : Any =
+    let map_op2( relational_op -> Atom)  
+      | `Equal -> `Equal
+      | `Sup -> `Greater
+      | `Low -> `Less
+      | `Supequal -> `GreaterEqual
+      | `Lowequal -> `LessEqual
+      | `Different -> `NotEqual
+    in
+      match u with
+	| `Equal 
+	| `Sup 
+	| `Low 
+	| `Supequal 
+	| `Lowequal 
+	| `Different -> let op = map_op2 u in
+	    <(op)>[ ocl_b v
+		    ocl_b w
+		  ]
+
+  (** traduction des opérateurs logiques binaires: et, ou, => *)
+  in let map_log_exp(u : logical_op, v : expr, w : expr) : Any =
+    let map_op2( logical_op -> Atom)
+      | `And -> `And
+      | `Or -> `Or
+      | `Implies -> `Implies
+      | `Xor -> raise "map_op2(Xor)" (* ??? (comment traduire XOR en B ?) ??? *)
+    in
+      match u with
+	| `And | `Or | `Implies -> let op = map_op2 u in
+	    <(op)>[ ocl_b v
+		    ocl_b w
+		  ]
+	| _ -> raise "map_log_exp()"
+	    
+  (** traduction des opérateurs additifs (addition et soustraction binaire) *)
+  in let map_add_exp(u : add_op, v : expr, w : expr) : Any =
+    let map_op2( add_op -> Atom)
+      | `Plus -> `Plus
+      | `Minus -> `Minus
+    in
+      match u with
+	| `Plus | `Minus -> let op = map_op2 u in
+	    <(op)>[ ocl_b v
+		    ocl_b w
+		  ]
+	      
+  (** traduction des opérateurs multiplicatifs (multiplication et division) *)
+  in let map_mult_exp(u : multiply_op, v : expr, w : expr) : Any =
+    let map_op2( multiply_op -> Atom) 
+      |	`Multiply -> `Mul
+      | `Divide -> `Div
+    in
+      match u with
+	| `Multiply | `Divide -> let op = map_op2 u in
+	    <(op)>[ ocl_b v
+		    ocl_b w
+		  ]
+    
+  (** traduction des opérateurs unaires (moins unaire et négation logique) *)
+  in let map_unary_exp(u : unary_op, v : expr) : Any =
+      match u with
+	| `Not -> <Neg>[ ocl_b(v) ]
+	| `Minus_op -> <UMinus>[ ocl_b(v) ]
+	    (*MG      | _ -> raise "map_unary_exp()" *)
+  in
+    (* traduction des expressions OCL composées *)
+    match ocl with
+      | (`If_exp, (a,b,c)) -> 
+	  <SubstIf>[ <IfThen>[ ocl_b(a)
+				 ocl_b(b)
+			     ]
+		     ocl_b(c)
+		   ]
+      | (`Rel_exp2, (a,b,c)) -> map_rel_exp (a,b,c)
+      | (`Log_exp2, (a,b,c)) -> map_log_exp (a,b,c)
+      | (`Add_exp2, (a,b,c)) -> map_add_exp (a,b,c)
+      | (`Mult_exp2, (a,b,c)) -> map_mult_exp (a,b,c)
+      | (`Unary_exp1, (a,b)) -> map_unary_exp (a,b)
+      | (`Prop_call_par2, a) -> ocl_b(a)
+      | (`Postf_exp3, (a,b)) -> 
+	  (
+	    match b with
+	      | (`Prop_call4, (c,d)) ->
+		  <ExprFunCall>[ find_assoc_end((`Prim_exp, c))
+				 <exprList>[ ocl_b(d)
+					     ocl_b(a)
+					   ] 
+			       ]
+		    (* ??? B.Ima2 (find_assoc_end (Ocl.Prim_exp c), B.Par_list([ocl_b d;ocl_b a])) ??? *)
+	      | _ -> 
+		  if is_attribute(b)
+		  then 
+		    if mult_un_zero(b)
+		    then <Image>[ ocl_b(b)
+				  ocl_b(a)
+				]
+		    else <Image>[ ocl_b(b)
+				  <SetEnum>[ ocl_b(a) ]
+				]
+		  else
+		    if is_unary(b)
+		    then <Image>[ find_assoc_end(b)
+				  ocl_b(a)
+				]
+		    else <Image>[ find_assoc_end(b)
+				 <SetEnum>[ ocl_b(a) ]
+			       ]
+	  )
+      | (`Postf_exp4, (a,b)) -> map_property (b,a)
+      | (`Allinstances, a) -> <Id>[ class_var(a) ]
+      | (`Prim_exp, a) ->
+	  (
+	    match a with
+	      | (`Name_lit, _) -> nlit(a)
+	      | (`Number_lit, b) -> <Number>[ b ]
+	      | (`String_lit, b) -> <id>[ b ]
+	      | (`Const, b) -> const(b)
+	      | _ -> nlit(a)
+	  )
+      | (`Prop_call2, a) ->
+	  (
+	    match a with
+	      | (`Name_lit, _) -> <Previous>[ nlit(a) ]
+	      | (`Number_lit, b) -> <Previous>[ <Number>[ b ] ]
+	      | (`String_lit, b) -> <Previous>[ <id>[ b ] ]
+	      | _ -> <Previous>[ nlit(a) ]
+	  )
+      | (`Prop_call4, (a,b)) -> <Image>[ find_assoc_end( (`Prim_exp, a))
+					 ocl_b(b)
+				       ]
+      | _ -> raise "ocl_b()"
+
+
+(** traduction des constantes booléennes *)
+let const( v : constant) : Any =
+  match v with
+    | `True -> <TRUE>[]
+    | `False -> <FALSE>[]
+
+
+
+let nlit( v : path_name_list) : Any =
+  match v with
+    | (`Name_lit, u) ->
+	(
+	  match u with
+	    | [ a ] -> <id>[ [ a a ] ] 
+	    | _ -> <id>[ u ]
+	)
+    | (`Path ,(u,_)) -> nlit u
+    | _ -> let except = "nlit("@string_of(v)@")" in raise except
+
+
+let decl( ocl : expr) : Any =
+  let nlist (u : path_name_list, v : path_name_list) : Any =
+    match u with
+      |	(`Name_lit, _) -> <In>[ nlit(u)
+				<id>[ class_var(v) ]
+			      ]
+      | (`Nlist, (x,y)) -> <And>[ nlist(x,v)
+				  nlist(y,v)
+				]
+      | _ -> raise "nlist()"
+  in	      
+    match ocl with
+      | (`Decl1, (a, (`Simp_type, b))) -> nlist(a,b) 
+      | (`Act_p_list1, (a,b)) -> <And>[ decl(a)
+					decl(b)
+				      ]
+      | _ -> raise "decl()"
+
+(** ??? *)
+let decl2( ocl : expr) : Any =
+  let nlist(u : path_name_list, v : path_name_list) : Any =
+    match u with
+      | (`Name_lit, _) -> <In>[ nlit(u) 
+				<id>[ class_var(v) ] 
+			      ]
+      | (`Nlist, (x,y)) ->  <And>[ nlist(x,v)
+				   nlist(y,v)
+				 ]
+      | _ -> raise "nlist()"
+  in	      
+    match ocl with
+      | (`Decl1, (a,(`Simp_type, b))) -> nlist (a,b) 
+      | (`Decl4, (a,(`Simp_type, b),_,_,_)) -> nlist (a,b)
+      | (`Act_p_list1, (a,b)) -> <And>[ decl2(a)
+					  decl2(b)
+				      ]
+      | _ -> raise "decl2()"
+
+	  
+(** ??? *)
+let map_decl_prop(c : expr, d : expr) : Any =
+  let nlist(u : path_name_list, v : expr) : Any =
+    match u with
+      |	(`Name_lit, _) -> <In>[ nlit(u)
+			       ocl_b(v)
+			     ]
+      | (`Nlist, (x,y)) -> <And>[ nlist(x,v)
+				  nlist(y,v)
+				]
+      | _ -> raise "nlist()"
+  in	      
+    match c with
+      |	(`Decl1, (a,(`Simp_type, _))) -> nlist(a,d) 
+      | (`Decl3, (a,_,_,_)) -> nlist(a,d)
+      | (`Decl4, (a,_,_,_,_)) -> nlist(a,d)
+      | (`Prim_exp, a) -> nlist(a,d)
+      | (`Act_p_list1, (a,b)) -> <And>[ map_decl_prop(a,d)
+					map_decl_prop(b,d)
+				      ]
+      | _ -> raise "map_decl_prop()"
+
+(** retourne l'identificateur d'un type OCL *)
+let get_id( w : path_name_list) : Latin1 =
+  match w with
+    | (`Type_lit, x) -> x
+    | (`Tlist, (x,_)) -> get_id(x)
+    | _ -> raise "get_id()"
+
+(** conversion des types simples et des types collection *)
+let typespec( ocl : type_spec) : Any =
+  match ocl with
+    | (`Simp_type, a) -> 
+	(
+	  match get_id a with
+	    | "Integer" -> <INTEGER>[]
+	    | "String" -> <STRING>[]
+	    | "Natural" -><NATURAL>[]
+	    | "Real" -> <INTEGER>[]     /* pas d'ensemble de réels en B */
+	    | _ -> <id>[ get_id(a) ]
+	)
+    | (`Coll_type, (a,b)) -> 
+	(
+	  match a with
+	    | `Set | `Collection | `Bag -> <Pow>[ <id>[ get_id(b) ] ]
+	    | `Sequence -> <Seq>[ <id>[ get_id(b) ]]
+	)
+	  
+/** fonction qui créé un nouvel identificateur
+@param un identificateur (chaîne de caractères)
+@return un nouvel identificateur, composé de 2 lettres minuscules :
+  - on double la lettre si l'identificateur de départ ne comporte qu'une seule lettre
+  - sinon, on retourne les deux premières lettres de l'identificateur de départ  */
+let new_ident( v : path_name_list) : Latin1 = 
+  let x = get_id v 
+  in 
+    match x with
+      | [] -> []
+      | [ t ] -> let l = to_Lower(t) in [ l l ]
+      | [ t1 t2 _* ] -> 
+	  let l1 = to_Lower(t1) in 
+	  let l2 = to_Lower(t2) in [ l1 l2 ]
+				     
+(** correspondance entre un type OCL et un nom de type B *)
+let class_var( v : path_name_list) : Latin1 =
+  let x = get_id(v)
+  in 
+    match x with
+      |	"Integer" -> "INTEGER"
+      | "String" -> "STRING"
+      | "Natural" -> "NATURAL"
+      | "Real" -> "INTEGER"    /* pas d'ensemble de réels en B */
+      | _ ->                   (* types non prédéfinis *)
+	  (
+	    match x with
+	      | [] -> []
+	      | [ t ] -> let l = to_Lower(t) in [ l l ]
+	      | [ t q::_* ] -> let l = to_Lower(t) in [ l ]@q
+	  )
+
+(** extrait d'une expression OCL une liste d'identificateurs B *)
+let get_vars( v : expr  ) : [ Any* ] =
+  let get_vars_nlist( u : path_name_list) : [ Any* ] =
+    match u with
+      | (`Name_lit, w) ->
+	  (
+	    match w with
+	      | [ a ] -> [ <id>[ [ a a ] ] ]
+	      | _ -> [ <id>[ w ] ]
+	  )
+      | (`Nlist, (x,y)) -> (get_vars_nlist x)@(get_vars_nlist y)
+      | _ -> raise "get_vars_nlist()"
+  in
+    match v with
+      | (`Decl1, (a,_)) -> get_vars_nlist a 
+      | (`Decl3, (a,_,_,_)) -> get_vars_nlist a
+      | (`Decl4, (a,_,_,_,_)) -> get_vars_nlist a
+      | (`Act_p_list1, (a,b)) -> (get_vars a)@(get_vars b)
+      | (`Prim_exp, a) -> get_vars_nlist a
+      | _ -> []
+
+
+(** convertit une contrainte OCL en une machine B, en remplissant :
+- soit la clause INVARIANT, si la contrainte est un invariant
+- soit la clause OPERATIONS, si la contrainte est une pré ou post-condition *)
+let constraint_conv( ocl : expr ) : Any =
+  (** ??? renvoit un nom ? *)
+  let get_name( path_name_list -> Latin1 ) 
+      | (`Path, ((`Name_lit, v), _)) -> v 
+      | _ -> raise "get_name()"
+
+  (** ??? renvoit un type ??? *)
+  in let get_type( path_name_list -> path_name_list )
+      | (`Path, (_,v)) -> v
+      | _ -> raise "get_type()"
+
+  (** ??? crée un nouvel identificateur B  ??? *)
+  in let new_obj( u : path_name_list) : Any =
+      <id>[ new_ident(get_type(u)) ] 
+
+  (** ??? *)
+  in let obj_var( u : path_name_list) : Latin1 = 
+      class_var(get_type(u))
+
+  (** invariant de typage en B *)
+  in let obj_type( u : path_name_list) : Any = 
+      <In>[ <id>[ new_ident(get_type(u)) ]
+	    <id>[ obj_var(u) ]
+	  ]
+  (** ??? *)
+  in let get_result(c : expr, d : expr) : [ Any* ] = 
+      match c with
+	| `Prop_call_par1
+	| (`Prop_call_par2, _) -> []
+	| (`Prop_call_par3, (_,f)) -> 
+	    (
+	      match get_res d with
+		| <SetEmpty>[] ->
+		    [ <SubstBecome>[ <idList>[ <id>[ "res" ] ]
+				   <In>[ <id>[ "res" ]
+					 typespec(f)
+				       ]
+				 ]
+		    ]
+		| g ->
+		    [ <SubstBecome>[ <idList>[ <id>[ "res" ] ]
+				   <And>[ <In>[ <id>[ "res" ]
+						typespec(f)
+					      ]
+					  g
+					]
+				 ]
+		    ]
+	    )
+	| _ -> raise "get_result()"
+	    
+  (** ??? *)
+  in let pred_subst( u : expr ) : Any = 
+      match get_subst_pred u with
+	| <SetEmpty>[] -> []
+	| v -> 
+	    let w = get_subst_vars v 
+	    in 
+	      <SubstBecome>[ <idList>w
+			     <And>[ get_type_vars(w)
+				    v
+				  ]
+			   ]
+
+  /** retourne l'expression d'une post-condition */
+  in let get_exp( post : expr) : expr = 
+    match post with
+      | (`Post2, c) -> c 
+      | (`Post1, (_,d)) -> d 
+      | (`Post3, (c,d)) -> (`Log_exp2, (`And, get_exp c, get_exp d))
+      | _ -> raise "get_exp()"
+	  
+  (** ??? retourne le prédicat B correspondant à une post-condition OCL ??? *)
+  in let get_post(u : path_name_list, v : expr, w : expr) : Any =
+      let new_exp =
+	(
+	  set_context(get_id(get_type u));
+	  map_self_context(get_type u,w)
+	)
+      in
+	match new_exp with
+	  | (`Post2, x) -> makeSubstParallel( [ pred_subst(x) ]@get_result(v,x) )
+	  | (`Post1, (_,y)) -> makeSubstParallel( [ pred_subst(y) ]@get_result(v,y) )	
+	  | (`Post3, (_,_)) -> makeSubstParallel( [ pred_subst(get_exp new_exp) ]@get_result(v,get_exp new_exp) )
+	  | _ -> raise "eval_post()"
+	
+  (** conversion du contexte de la contrainte *)
+  in let eval_context( a : expr ,b : expr) : Any =
+      match a with
+	| (`Context2, (`Simp_type, c)) ->
+	    let new_exp = map_self_context(c,b)
+	    in let new_id = new_ident(c)			     
+	    in let new_var = class_var(c) in
+	      init_obj([]);
+	      (
+		match new_exp with
+		  | (`Inv2, c) ->
+		      <ForAll>[ <idList>[ <id>[ new_id ] ]
+				<Implies>[ <In>[ <id>[ new_id ]
+						 <id>[ new_var ]
+					       ]
+					     ocl_b(c)
+					 ]
+			      ]
+		  | (`Inv1, (_,d)) -> 
+		      <ForAll>[ <idList>[ <id>[ new_id ] ]
+				<Implies>[ <In>[ <id>[ new_id ]
+						 <id>[ new_var ]
+					       ]
+					     ocl_b(d)
+					 ]
+			      ]
+		  | (`Inv3, (c,d)) -> 
+		      <And>[ eval_context(a,c)
+			     eval_context(a,d)
+			   ]
+		  | _ -> raise "eval_context()"
+	      )
+	| _ -> raise "eval_context()"
+	    
+  /** conversion d'une pré-condition OCL */
+  in let eval_pre(a : expr, b : expr, i : expr) : Any =
+      (** ??? retourne le prédicat B correspondant à une pré-condition OCL ??? *)
+      let get_pre (u : path_name_list, v : expr) : Any =
+	let new_exp = map_self_context(get_type u,v) 
+	in
+	  match new_exp with
+	    | (`Pre2, w) -> ocl_b(w)
+	    | (`Pre1, (_,x)) -> ocl_b(x)
+	    | (`Pre3, (w,x)) -> <And>[ get_pre(u,w)
+				       get_pre(u,x)
+				     ]
+	    | _ -> raise "get_pre()"
+		
+      (** ??? *)
+      in let post(u : path_name_list, v : expr, w : [ expr* ]) : Any =
+	  match w with
+	    | [] -> <SubstSkip>[]
+	    | [x] -> get_post(u,v,x)
+	    | _ -> raise "post()"
+      in
+	match a with
+	  | (`Context1, (`Prop_call4, (c,d))) -> 
+	      (
+		match d with
+		  | `Prop_call_par1 ->
+		      <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+					       <OperOut>[ <idList>[] ] 
+					       <OperIn>[ <idList>[ new_obj(c) ] ]
+					     ] 
+				   <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+								  get_pre(c,b)
+								]
+							   post(c,d,i) 
+							 ]
+					     ]
+				 ]
+		  | (`Prop_call_par2, e) ->
+		      let operIn = [ new_obj(c) ]@get_vars(e)
+		      in <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+					       <OperOut>[ <idList>[] ] 
+					       <OperIn>[ <idList>operIn ]
+					     ] 
+				   <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+								  <And>[ decl(e)
+									 get_pre(c,b)
+								       ]
+								]
+							   post(c,d,i) 
+							 ]
+					     ]
+				 ]
+		  | (`Prop_call_par3, (e,_)) ->
+		      (
+			match e with
+			  | `Prop_call_par1 ->
+			      <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+						       <OperOut>[ <idList>[ <id>[ "res" ] ] ] 
+						       <OperIn>[ <idList>[ new_obj(c) ] ]
+						     ] 
+					   <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+									  get_pre(c,b)
+									]
+								   post(c,d,i) 
+								 ]
+						     ]
+					 ]
+			  | (`Decl1, (_,_)) -> 
+			      let operIn = [ new_obj(c) ]@get_vars(e)
+			      in <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+							  <OperOut>[ <idList>[ <id>[ "res" ] ] ] 
+							  <OperIn>[ <idList>operIn ]
+							] 
+					      <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+									     <And>[ decl(e)
+										      get_pre(c,b)
+										  ]
+									   ]
+									post(c,d,i) 
+								    ]
+							]
+					    ]
+			  | (`Act_p_list1, (_,_)) ->
+			      let operIn = [ new_obj(c) ]@get_vars(e)
+			      in <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+							  <OperOut>[ <idList>[ <id>[ "res" ] ] ] 
+							  <OperIn>[ <idList>operIn ]
+							] 
+					      <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+									     <And>[ decl(e)
+										      get_pre(c,b)
+										  ]
+									  ]
+									post(c,d,i) 
+								    ]
+							]
+					    ]
+			  | _ -> raise "eval_pre()"
+		      )
+		  | _ -> raise "eval_pre()"
+	      )
+	  | _ -> raise "eval_pre()"
+
+	      
+  /** conversion d'une post-condition OCL */
+  in let eval_post(a : expr, b : expr) : Any =
+      match a with
+	| (`Context1, (`Prop_call4, (c,d))) -> 
+	    (
+	      match d with
+		| `Prop_call_par1 ->
+		    <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+					     <OperOut>[ <idList>[] ] 
+					     <OperIn>[ <idList>[ new_obj(c) ] ]
+					   ] 
+				 <OperBody>[ <SubstPre>[ obj_type(c)
+							   get_post(c,d,b) 
+						       ]
+					   ]
+			       ]
+		| (`Prop_call_par2, e) ->
+		    let operIn = [ new_obj(c) ]@get_vars(e)
+		    in
+		      <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+					       <OperOut>[ <idList>[] ] 
+					       <OperIn>[ <idList>operIn ]
+					     ] 
+				   <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+								  decl(e)
+								]
+							   get_post(c,d,b) 
+							 ]
+					     ]
+				 ]
+		| (`Prop_call_par3, (e,_)) ->
+		    (
+		      match e with
+			| `Prop_call_par1 ->
+			    <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+						     <OperOut>[ <idList>[ <id>[ "res" ] ] ]
+						     <OperIn>[ <idList>[ new_obj(c) ] ]
+						   ] 
+					 <OperBody>[ <SubstPre>[ obj_type(c)
+								 get_post(c,d,b) 
+							       ]
+						   ]
+				       ]
+			| (`Decl1, (_,_)) ->
+			    let operIn = [ new_obj(c) ]@get_vars(e)
+			    in
+			      <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+						       <OperOut>[ <idList>[ <id>[ "res" ] ] ] 
+						       <OperIn>[ <idList>operIn ]
+						     ] 
+					   <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+									  decl(e)
+									]
+								   get_post(c,d,b) 
+								 ]
+						     ]
+					 ]
+			| (`Act_p_list1, (_,_)) ->
+			    let operIn = [ new_obj(c) ]@get_vars(e)
+			    in
+			      <Operation>[ <OperHead>[ <OperName>[ <id>[ get_name(c) ] ] 
+						       <OperOut>[ <idList>[ <id>[ "res" ] ] ] 
+						       <OperIn>[ <idList>operIn ]
+						     ] 
+					   <OperBody>[ <SubstPre>[ <And>[ obj_type(c)
+									  decl(e)
+									]
+								   get_post(c,d,b) 
+								 ]
+						     ]
+					 ]
+			| _ -> raise "eval_post()"
+		    )
+		| _ -> raise "eval_post()"
+	    )
+	| _ -> raise "eval_post()"
+  in
+    match ocl with
+      | (`Constraint4, (a,b)) -> 
+	  <AMN>[ <MACHINE>[ <Head>[ <id>[ "OCL" ] 
+				    <HeadPar>[]
+				  ] 
+			    <ClausesList>[ <INVARIANT>[ eval_context(a,b) ] ]
+			  ] 
+	       ] 
+      | (`Constraint1, (a,b)) -> 
+	  <AMN>[ <MACHINE>[ <Head>[ <id>[ "OCL" ] 
+				    <HeadPar>[]
+				  ] 
+			    <ClausesList>[ <OPERATIONS>[ eval_pre(a,b,[]) ] ]
+			  ] 
+	       ]
+      | (`Constraint2, (a,b)) ->
+	  <AMN>[ <MACHINE>[ <Head>[ <id>[ "OCL" ] 
+				    <HeadPar>[]
+				  ] 
+			    <ClausesList>[ <OPERATIONS>[ eval_post(a,b) ] ]
+			  ] 
+	       ]
+      | (`Constraint3, (a,b,c)) -> 
+	  <AMN>[ <MACHINE>[ <Head>[ <id>[ "OCL" ] 
+				    <HeadPar>[]
+				  ] 
+			    <ClausesList>[ <OPERATIONS>[ eval_pre(a,b,[c]) ] ]
+			  ]
+	       ]
+      | _ -> raise "constraint_conv()"
+
+
+(*** Fonctions auxiliaires (UML2B) ***)
+
+(** ajoute un objet à la collection *)
+let get_obj( _ : Any ) : [] = 
+  obj := (!obj + 1)
+
+let init_obj( _ : Any ) : [] =
+  obj := 0
+
+(** écrit le numéro du dernier objet ajouté *)
+let obj_n(_ : Any) : Latin1 = 
+  "obj"@string_of(!obj)
+
+(** assigne le contexte de la contrainte OCL *)
+let set_context(ctx : Latin1) : [] = 
+  context := ctx
+
+
+
+(** remplace les occurrences du mot-clé 'self' dans une expression OCL,
+en fonction du contexte de la contrainte *)
+let map_self_context(u : path_name_list, v : expr) : expr = 
+  let map_self_pnlist(u : path_name_list, v : path_name_list) : path_name_list =
+    match v with
+      |	(`Name_lit, a) ->
+	  if a="self"
+	  then (`Name_lit, (new_ident u))
+	  else
+	    if a="result"
+	    then (`Name_lit, "res")
+	    else v
+      | (`Tlist, (a,b)) -> (`Tlist, (map_self_pnlist (u,a),map_self_pnlist (u,b)))
+      | (`Path, (a,b)) -> (`Path, (map_self_pnlist (u,a),map_self_pnlist (u,b)))
+      | (`Nlist, (a,b)) -> (`Nlist, (map_self_pnlist (u,a),map_self_pnlist (u,b)))
+      | _ -> v
+  in
+    match v with
+	(`Inv1, (a,b)) -> (`Inv1, (a,map_self_context (u,b)))
+      | (`Inv2, a) -> (`Inv2, (map_self_context (u,a)))
+      | (`Inv3, (a,b)) -> (`Inv3, (map_self_context (u,a),map_self_context (u,b)))
+      | (`Log_exp2, (a,b,c)) -> (`Log_exp2, (a,map_self_context (u,b),map_self_context (u,c)))
+      | (`Rel_exp2, (a,b,c)) -> (`Rel_exp2, (a,map_self_context (u,b),map_self_context (u,c)))
+      | (`Add_exp2, (a,b,c)) -> (`Add_exp2, (a,map_self_context (u,b),map_self_context (u,c)))
+      | (`Mult_exp2, (a,b,c)) -> (`Mult_exp2, (a,map_self_context (u,b),map_self_context (u,c)))
+      | (`Unary_exp1, (a,b)) -> (`Unary_exp1, (a,map_self_context (u,b)))
+      | (`Postf_exp3, (a,b)) -> (`Postf_exp3, (map_self_context (u,a),map_self_context (u,b)))
+      | (`Postf_exp4, (a,b)) -> (`Postf_exp4, (map_self_context (u,a),map_self_context (u,b)))
+      | (`Prim_exp, a) -> (`Prim_exp, (map_self_pnlist (u,a)))
+      | (`If_exp, (a,b,c)) ->
+	  (`If_exp, (map_self_context (u,a),map_self_context (u,b),map_self_context (u,c)))
+      | (`Prop_call2, a) ->
+	  (`Prop_call2, (map_self_pnlist (u,a)))
+      | (`Prop_call3, (a,b)) ->
+	  (`Prop_call3, (map_self_pnlist (u,a),map_self_context (u,b)))
+      | (`Prop_call4, (a,b)) ->
+	  (`Prop_call4, (map_self_pnlist (u,a),map_self_context (u,b)))
+      | (`Prop_call5, (a,b)) ->
+	  (`Prop_call5, (map_self_pnlist (u,a),map_self_context (u,b)))
+      | (`Prop_call6, (a,b)) ->
+	  (`Prop_call6, (map_self_pnlist (u,a),map_self_context (u,b)))
+      | (`Prop_call7, (a,b,c)) ->
+	  (`Prop_call7, (map_self_pnlist (u,a),map_self_context (u,b),map_self_context (u,c)))
+      | (`Prop_call8, (a,b,c)) ->
+	  (`Prop_call8, (map_self_pnlist (u,a),map_self_context (u,b),map_self_context (u,c)))
+      | (`Select, a) -> (`Select, (map_self_context (u,a)))
+      | (`Collect, a) -> (`Collect, (map_self_context (u,a)))
+      | (`Reject, a) -> (`Reject, (map_self_context (u,a)))
+      | (`Iterate, a) -> (`Iterate, (map_self_context (u,a)))
+      | (`Exists, a) -> (`Exists, (map_self_context (u,a)))
+      | (`Forall, a) -> (`Forall, (map_self_context (u,a)))
+      | (`Intersection, a) -> (`Intersection, (map_self_context (u,a)))
+      | (`Union, a) -> (`Union, (map_self_context (u,a)))
+      | (`Difference, a) -> (`Difference, (map_self_context (u,a)))
+      | (`Symmdiff, a) -> (`Symmdiff, (map_self_context (u,a)))
+      | (`Including, a) -> (`Including, (map_self_context (u,a)))
+      | (`Excluding, a) -> (`Excluding, (map_self_context (u,a)))
+      | (`Includes, a) -> (`Includes, (map_self_context (u,a)))
+      | (`Includes_all, a) -> (`Includes_all, (map_self_context (u,a)))
+      | (`At, a) -> (`At, (map_self_context (u,a)))
+      | (`Append, a) -> (`Append, (map_self_context (u,a)))
+      | (`Prepend, a) -> (`Prepend, (map_self_context (u,a)))
+      | (`Ocliskindof, a) -> (`Ocliskindof, (map_self_context (u,a)))
+      | (`Oclistypeof, a) -> (`Oclistypeof, (map_self_context (u,a)))
+      | (`Oclastype, a) -> (`Oclastype, (map_self_context (u,a)))
+      | (`Prop_call_par2, a) ->
+	  (`Prop_call_par2, (map_self_context (u,a)))
+      | (`Prop_call_par3, (a,b)) ->
+	  (`Prop_call_par3, (map_self_context (u,a),b))
+      | (`Prop_call_par4, (a,b)) ->
+	  (`Prop_call_par4, (map_self_context (u,a),map_self_context (u,b)))
+      | (`Qualif, a) -> (`Qualif, (map_self_context (u,a)))
+      | (`Act_p_list1, (a,b)) -> (`Act_p_list1, (map_self_context (u,a),map_self_context (u,b)))
+      | (`Decl1, (a,b)) ->
+	  (`Decl1, (map_self_pnlist (u,a),b))
+      | (`Decl3, (a,b,c,d)) ->
+	  (`Decl3, (map_self_pnlist (u,a),map_self_pnlist (u,b),c,map_self_context (u,d)))
+      | (`Decl4, (a,e,b,c,d)) ->
+	  (`Decl4, (map_self_pnlist (u,a),e,map_self_pnlist (u,b),c,map_self_context (u,d)))
+      | (`Pre1, (a,b)) -> (`Pre1, (map_self_pnlist (u,a),map_self_context (u,b)))
+      | (`Pre2, a) -> (`Pre2, (map_self_context (u,a)))
+      | (`Pre3, (a,b)) -> (`Pre3, (map_self_context (u,a),map_self_context (u,b)))
+      | (`Post1, (a,b)) -> (`Post1, (map_self_pnlist (u,a),map_self_context (u,b)))
+      | (`Post2, a) -> (`Post2, (map_self_context (u,a)))
+      | (`Post3, (a,b)) -> (`Post3, (map_self_context (u,a),map_self_context (u,b)))
+      | _ -> v
+
+(** effectue la conjonction logique d'une liste d'expressions *)
+let and_list( v : [ Any* ]) : Any =
+  match v with
+    | [] -> <SetEmpty>[]
+    | [ a ] -> a
+    | [ a b::_* ] -> <And>[ a
+			    and_list(b)
+			  ]
+
+(** ??? *)
+let get_subst_pred( v : expr) : Any =
+  let subst_pred( v : expr) : [ Any* ] =
+    match v with
+      | (`Log_exp2, (`And,b,c)) -> (subst_pred b)@(subst_pred c)
+      | (`Prop_call_par2, a) -> subst_pred a
+      | _ ->
+	  if not(is_res v)
+	  then [ocl_b v]
+	  else []
+  in
+    and_list(subst_pred v)
+
+/** élimine les doublons d'une liste */
+let elim_doubles( v : [ Any* ]) : [ Any* ] =
+  let elim(v : Any, w : [ Any* ]) : [ Any* ] =
+    match w with
+      |	[] -> []
+      | [ a b::_* ] ->
+	  if a=v
+	  then elim(v,b)
+	  else [a]@elim(v,b) 
+  in
+    match v with
+      |	[] -> []
+      | [ a b::_* ] -> [a]@elim_doubles(elim(a,b))
+
+(** ??? *)
+let get_type_vars( v : [ Any*]) : Any =
+  let type_vars( v : [ Any*]) : [ Any* ]  =
+    match v with
+      |	[] -> []
+      | [ <id>[ a::PCDATA ] b::_*] -> get_type(!model_sys,string_of(a),!context)@(type_vars b)
+      | _ -> raise "get_type_vars()"
+  in
+    and_list(type_vars v)
+
+(** ??? Resultat non-garanti !!!!! *)
+let get_subst_vars( v : Any) : [ Any* ] =
+  let subst_vars( v : Any) : [ Any* ]  =
+    match v with
+      | <SetUnionQ>[ _ pred exp ] -> (get_subst_vars pred)@(get_subst_vars exp)
+      | <SetInterQ>[ _ pred exp ] -> (get_subst_vars pred)@(get_subst_vars exp)
+      | <SIGMA>[ _ pred exp ] -> (get_subst_vars pred)@(get_subst_vars exp)
+      | <PI>[ _ pred exp ] -> (get_subst_vars pred)@(get_subst_vars exp)
+      | <ForAll>[ _ pred ] -> get_subst_vars pred
+      | <Exists>[ _ pred ] -> get_subst_vars pred
+      | <id>[ _ ] -> 
+	  (
+	    match v with
+		<id>[ b::PCDATA ] ->
+		  if is_property_of(!model_sys,string_of(b),!context)
+		  then [ <id>[ b ] ]
+		  else []
+	      | _ -> []
+	  )
+      | <(_) ..>[ a b ] -> (get_subst_vars a)@(get_subst_vars b)
+      | <(_) ..>[ a ] -> get_subst_vars a
+      | _ -> raise "get_subst_vars()"
+  in 
+    elim_doubles(subst_vars v)
+
+
+(** ??? *)
+let get_res( v : expr) : Any =
+  match v with
+    | (`Log_exp2, (`And,b,c)) -> 
+	(
+	  match (get_res b,get_res c) with
+	    | (<SetEmpty>[], <SetEmpty>[]) -> <SetEmpty>[]
+	    | (<SetEmpty>[],d) -> d
+	    | (d,<SetEmpty>[]) -> d
+	    | (d,e) -> <And>[ d e ]
+	)
+    | (`Prop_call_par2, a) -> get_res(a)
+    | _ ->
+	if is_res(v)
+	then ocl_b(v)
+	else <SetEmpty>[]
+
+(** ??? teste si une expression OCL est un "résultat" ??? *)
+let is_res( v : expr ) : Bool =
+  let is_res_pnlist( v : path_name_list ) : Bool =
+    match v with
+      | (`Name_lit, a) -> a="res"
+      | (`Tlist, (a,b)) -> (is_res_pnlist a) or (is_res_pnlist b)
+      | (`Path, (a,b)) -> (is_res_pnlist a) or (is_res_pnlist b)
+      | (`Nlist, (a,b)) -> (is_res_pnlist a) or (is_res_pnlist b)
+      | _ -> `false
+  in
+    match v with
+      | (`Inv1, (_,b)) -> is_res b
+      | (`Inv2, a) -> is_res a
+      | (`Inv3, (a,b)) -> (is_res a) or (is_res b)
+      | (`Log_exp2, (_,b,c)) -> (is_res b) or (is_res c)
+      | (`Rel_exp2, (_,b,c)) -> (is_res b) or (is_res c)
+      | (`Add_exp2, (_,b,c)) -> (is_res b) or (is_res c)
+      | (`Mult_exp2, (_,b,c)) -> (is_res b) or (is_res c)
+      | (`Unary_exp1, (_,b)) -> is_res b
+      | (`Postf_exp3, (a,b)) -> (is_res a) or (is_res b)
+      | (`Postf_exp4, (a,b)) -> (is_res a) or (is_res b)
+      | (`Prim_exp, a) -> is_res_pnlist a
+      | (`If_exp, (a,b,c)) -> (is_res a) or (is_res b) or (is_res c)
+      | (`Prop_call2, a) -> is_res_pnlist a
+      | (`Prop_call3, (a,b)) -> (is_res_pnlist a) or (is_res b)
+      | (`Prop_call4, (a,b)) -> (is_res_pnlist a) or (is_res b)
+      | (`Prop_call5, (a,b)) -> (is_res_pnlist a) or (is_res b)
+      | (`Prop_call6, (a,b)) -> (is_res_pnlist a) or (is_res b)
+      | (`Prop_call7, (a,b,c)) -> (is_res_pnlist a) or (is_res b) or (is_res c)
+      | (`Prop_call8, (a,b,c)) -> (is_res_pnlist a) or (is_res b) or (is_res c)
+      | (`Select, a) -> is_res a
+      | (`Collect, a) -> is_res a
+      | (`Reject, a) -> is_res a
+      | (`Iterate, a) -> is_res a
+      | (`Exists, a) -> is_res a
+      | (`Forall, a) -> is_res a
+      | (`Intersection, a) -> is_res a
+      | (`Union, a) -> is_res a
+      | (`Difference, a) -> is_res a
+      | (`Symmdiff, a) -> is_res a
+      | (`Including, a) -> is_res a
+      | (`Excluding, a) -> is_res a
+      | (`Includes, a) -> is_res a
+      | (`Includes_all, a) -> is_res a
+      | (`At, a) -> is_res a
+      | (`Append, a) -> is_res a
+      | (`Prepend, a) -> is_res a
+      | (`Prop_call_par2, a) -> is_res a
+      | (`Prop_call_par3, (a,_)) -> is_res a
+      | (`Prop_call_par4, (a,b)) -> (is_res a) or (is_res b)
+      | (`Qualif, a) -> is_res a
+      | (`Act_p_list1, (a,b)) -> (is_res a) or (is_res b)
+      | (`Decl1, (a,_)) -> is_res_pnlist a
+      | (`Decl3, (a,b,_,d)) -> (is_res_pnlist a) or (is_res_pnlist b) or (is_res d)
+      | (`Decl4, (a,_,b,_,d)) -> (is_res_pnlist) a or (is_res_pnlist b) or (is_res d)
+      | _ -> `false
+
+/** valeur d'une liste d'identificateurs
+@return liste de chaînes de caractères correspondant aux noms de ces identificateurs */
+let devars( w : [ Any* ]) : [ Latin1* ] = 
+  match w with 
+    | [] -> []
+    | [ <id>[ nom::PCDATA ] b::_* ] -> let n = string_of(nom) in [ n ]@devars(b)
+    | _ -> raise "devars()"
+
+(** teste si un objet appartient à une liste *)
+let is_elem_of(a : [ Latin1* ], b : Latin1) : Bool = 
+  List_mem(b, a)
+
+(** ??? *)
+let map_prop(u : expr, v : expr) : expr  = 
+  let map_prop_pnlist(x : expr, y : path_name_list) : expr =
+    match y with
+      | (`Name_lit, _) ->
+ 	if is_elem_of(devars(get_vars x), List_hd(devars(get_vars((`Prim_exp, y)))))
+	then (`Prim_exp, y)
+	else (`Postf_exp3, ((`Prim_exp, (`Name_lit, (List_hd(devars(get_vars x))))),(`Prim_exp, y)))
+      | _ -> (`Prim_exp, y)
+  in
+    match v with
+      |	(`Log_exp2, (a,b,c)) -> (`Log_exp2, (a,map_prop (u,b),map_prop (u,c)))
+      | (`Rel_exp2, (a,b,c)) -> (`Rel_exp2, (a,map_prop (u,b),map_prop (u,c)))
+      | (`Add_exp2, (a,b,c)) -> (`Add_exp2, (a,map_prop (u,b),map_prop (u,c)))
+      | (`Mult_exp2, (a,b,c)) -> (`Mult_exp2, (a,map_prop (u,b),map_prop (u,c)))
+      | (`Unary_exp1, (a,b)) -> (`Unary_exp1, (a,map_prop (u,b)))
+      | (`Prim_exp, a) -> map_prop_pnlist (u,a)
+      | (`Postf_exp4, (a,b)) -> (`Postf_exp4, (map_prop (u,a),map_prop (u,b)))
+      | (`If_exp, (a,b,c)) -> (`If_exp, (map_prop (u,a),map_prop (u,b),map_prop (u,c)))
+      | (`Intersection, a) -> (`Intersection, (map_prop (u,a)))
+      | (`Union, a) -> (`Union, (map_prop (u,a)))
+      | (`Difference, a) -> (`Difference, (map_prop (u,a)))
+      | (`Symmdiff, a)  -> (`Symmdiff, (map_prop (u,a)))
+      | (`Including, a) -> (`Including, (map_prop (u,a)))
+      | (`Excluding, a) -> (`Excluding, (map_prop (u,a)))
+      | (`Includes, a) -> (`Includes, (map_prop (u,a)))
+      | (`Includes_all, a) -> (`Includes_all, (map_prop (u,a)))
+      | (`At, a) -> (`At, (map_prop(u,a)))
+      | (`Append, a) -> (`Append, (map_prop (u,a)))
+      | (`Prepend, a) -> (`Prepend, (map_prop (u,a)))
+      | (`Ocliskindof, a) -> (`Ocliskindof, (map_prop (u,a)))
+      | (`Oclistypeof, a) -> (`Oclistypeof, (map_prop (u,a)))
+      | (`Oclastype, a) -> (`Oclastype, (map_prop (u,a)))
+      | (`Prop_call_par2, a) -> (`Prop_call_par2, (map_prop (u,a)))
+      | (`Prop_call_par3, (a,b)) -> (`Prop_call_par3, (map_prop (u,a),b))
+      | (`Prop_call_par4, (a,b)) -> (`Prop_call_par4, (map_prop (u,a),map_prop (u,b)))
+      | (`Qualif, a) -> (`Qualif, map_prop(u,a))
+      | (`Act_p_list1, (a,b)) -> (`Act_p_list1, (map_prop(u,a), map_prop(u,b)))
+      | _ -> v
+
+
+(*** Traduction des attributs et des associations ***)
+
+(** teste si un nom est lié à une classe du modèle UML
+@param a le modèle UML (diagramme de classes)
+@param b un nom d'attribut ou d'association (chaîne de caractères)
+@param c un nom de classe *)
+let is_property_of( a : model, b : name, c : name) : Bool =
+  match a with 
+      (`Model, (_,_,y)) -> 
+	let (`Class, (d,_,_,_,g,_,_,_)) = get_class(a,c) in
+	  match d with
+	    | "" -> `false
+	    | _ -> not( attr_name(find_attrib1(b,g)) = "")
+		|| not( find_assoc(b,y) = ("", (`Multiplicity, (`Range,("","")))) )
+		  
+/** choisit la procédure de conversion à effectuer sur un concept UML,
+suivant qu'il s'agit d'un attribut ou d'une association
+@param a le modèle UML
+@param b un nom d'attribut ou d'association
+@param c un nom de classe */
+let get_type (a : model, b : name , c : name) : [ Any* ] =
+  let (d,e) = (* nom et attributs de la classe *)
+    match get_class(a,c) with
+	(`Class, (f,_,_,_,g,_,_,_)) -> (f,g)
+  in
+    match d with
+      | "" -> []
+      | _ ->
+	  let att = find_attrib1(b,e)
+	  in let ass = get_assoc(a,b)
+	  in
+	    ( 
+	      match attr_name(att) with
+		| "" -> 
+		    (
+		      match assoc_name(ass) with
+			| "" -> []
+			| _ -> [assoc(ass)] /* conversion d'une association */
+		    )
+		| _ -> [attrib(att,d)]  /* conversion d'un attribut */
+	    )
+
+/** traduction des associations UML en relations (ou fonctions) B
+@return une relation, une fonction partielle ou une fonction totale,
+        selon les multiplicités des rôles de l'association */
+let assoc ( assoc : association) : Any = 
+  match assoc with (`Association, (a,b)) ->
+    let (c_a,c_b,m_a,m_b) =
+      match b with
+	| [ (`Role, (_,_,c,(`Role_type, d))) (`Role, (_,_,e,(`Role_type, f))) _* ] -> (d,f,c,e)
+	| _ -> ( "undef", "undef", (`Multiplicity, (`Range, ("",""))), (`Multiplicity, (`Range, ("",""))) )
+    in
+    let (u,x,y) = 
+      ( <id>[ a ], 
+	<id>[ class_var((`Type_lit, c_a))],
+	<id>[ class_var((`Type_lit, c_b))]
+      )
+    in
+      match (m_a, m_b) with
+	| ((`Multiplicity, ((`Range, ("0","1")))), (`Multiplicity, ((`Range, ("0","1"))))) ->
+	    <In>[ u <PartialInj>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("0","1")))), (`Multiplicity, ((`Range, ("1",""))))) ->
+	    <In>[ u <PartialBij>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("0","1")))), (`Multiplicity, ((`Range, ("0","*"))))) ->
+	    <In>[ u <PartialFunc>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("0","1")))), (`Multiplicity, ((`Range, ("1","*"))))) ->
+	    <In>[ u <PartialSurj>[ x y ] ]
+	      
+	| ((`Multiplicity, ((`Range, ("1","")))), (`Multiplicity, ((`Range, ("0","1"))))) ->
+	    <In>[ u <TotalInj>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("1","")))), (`Multiplicity, ((`Range, ("1",""))))) ->
+	    <In>[ u <TotalBij>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("1","")))), (`Multiplicity, ((`Range, ("0","*"))))) ->
+	    <In>[ u <TotalFunc>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("1","")))), (`Multiplicity, ((`Range, ("1","*"))))) ->
+	    <In>[ u <TotalSurj>[ x y ] ]
+
+	| ((`Multiplicity, ((`Range, ("0","*")))), (`Multiplicity, ((`Range, ("0","1"))))) ->
+	    <In>[ u <PartialFunc>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("0","*")))), (`Multiplicity, ((`Range, ("1",""))))) ->
+	    <In>[ u <TotalFunc>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("0","*")))), (`Multiplicity, ((`Range, ("0","*"))))) ->
+	    <In>[ u <RelSet>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("0","*")))), (`Multiplicity, ((`Range, ("1","*"))))) ->
+	    <In>[ u <RelSet>[ x y ] ]
+	      
+	| ((`Multiplicity, ((`Range, ("1","*")))), (`Multiplicity, ((`Range, ("0","1"))))) ->
+	    <In>[ u <PartialSurj>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("1","*")))), (`Multiplicity, ((`Range, ("1",""))))) ->
+	    <In>[ u <TotalSurj>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("1","*")))), (`Multiplicity, ((`Range, ("0","*"))))) ->
+	    <In>[ u <RelSet>[ x y ] ]
+	| ((`Multiplicity, ((`Range, ("1","*")))), (`Multiplicity, ((`Range, ("1","*"))))) ->
+	    <In>[ u <RelSet>[ x y ] ]
+	      
+	| _ -> <In>[ u <RelSet>[ x y ] ]
+
+	  
+/** traduction des attributs de classes en relations (ou fonctions) B
+@param v un attribut
+@param w un nom de classe
+@return une relation, une fonction partielle ou une fonction totale,
+        suivant la multiplicité de l'attribut */
+let attrib(v : attribute, w : name) : Any =
+  let attrib_type( t : attribute_type) : Latin1 =
+    match t with
+      |	`Str -> "String"
+      | `Char -> "Char"
+      | `Integer -> "Integer"
+      | `Real -> "Real"           (* ??? (rajouté) ??? *)
+      | `Boolean -> "Boolean"
+      | `Undefined -> "Undefined"
+      | (`Att_type, x) -> x
+    
+  in let (a_n,a_m,a_t,_) =
+    match v with
+	(`Attribute, (a,b,c,d)) -> (a,b,(attrib_type c),d)
+  in let a_c =
+      match w with
+	  x -> x
+  in
+  let (u,x,y) = 
+    ( <id>[ a_n ], 
+      <id>[ class_var((`Type_lit, a_c))],
+      <id>[ class_var((`Type_lit, a_t))]
+    )
+  in
+    match a_m with
+      |	(`Multiplicity, (`Range, ("*",""))) -> <In>[ u <RelSet>[ x y ] ]
+      | (`Multiplicity, (`Range, ("0","*"))) -> <In>[ u <RelSet>[ x y ] ]
+      | (`Multiplicity, (`Range, ("0","1"))) -> <In>[ u <PartialFunc>[ x y ] ]
+      | (`Multiplicity, (`Range, ("1",""))) -> <In>[ u <TotalFunc>[ x y ] ]
+      | (`Multiplicity, (`Range, ("1","*"))) -> <In>[ u <RelSet>[ x y ] ]
+      | _ -> <In>[ u <RelSet>[ x y ] ]	
+
+
+(*** Traduction des expressions de requêtes (OCL2B) ***)
+
+/** conversion de l'expression de requête Select
+(sélection du sous-ensemble d'éléments vérifiant un prédicat)
+@return définition d'un ensemble en compréhension,
+        dans lequel le prédicat B est la conjonction
+        de prédicats de typage et du prédicat de filtrage */
+let selct(u : expr, v : expr) : Any =
+  match u with
+    | (`Prop_call_par2, a) ->
+	selct( (`Prop_call_par4, ((`Prim_exp, (`Name_lit, obj_n([]))), a)), v)
+    | (`Prop_call_par4, (a,b)) ->
+	(
+	  match a with
+	    | (`Decl1, (_,_)) ->
+		<SetComprPred>[ get_vars(a)
+				<And>[ <And>[ decl2(a)
+					      map_decl_prop(a,v)	
+					    ]
+				       ocl_b(map_prop(a,b)) 
+				     ]
+			      ]
+	    | (`Prim_exp, _) -> 
+		<SetComprPred>[ get_vars(a)
+				<And>[ map_decl_prop(a,v)	
+				       ocl_b(map_prop(a,b)) 
+				     ]
+			      ]
+	    | _ -> raise "select()"
+	)
+    | _ -> raise "select()"
+
+
+/** conversion de l'expression de requête Reject
+(sélection du sous-ensemble d'éléments ne vérifiant pas un prédicat)
+@return définition d'un ensemble en compréhension,
+        dans lequel le prédicat B est la conjonction
+        de prédicats de typage et de la négation du prédicat de filtrage */
+let reject(u : expr, v : expr) : Any = 
+  match u with
+    | (`Prop_call_par2, a) ->
+	reject( (`Prop_call_par4, ((`Prim_exp, (`Name_lit, obj_n([]))), a)), v)
+    | (`Prop_call_par4, (a,b)) ->
+	(
+	  match a with
+	    | (`Decl1, (_,_)) ->
+		<SetComprPred>[ get_vars(a)
+				<And>[ <And>[ decl2(a)
+					      map_decl_prop(a,v)	
+					    ]
+				       <Neg>[ ocl_b(map_prop(a,b)) ]
+				     ]
+			      ]
+	  | (`Prim_exp, _) ->
+	      <SetComprPred>[ get_vars(a)
+			      <And>[ map_decl_prop(a,v)	
+				     <Neg>[ ocl_b(map_prop(a,b)) ]
+				   ]
+			    ]
+	  | _ -> raise "reject()"
+	)
+    | _ -> raise "reject()"
+	
+
+/** conversion de l'expression de requête Collect 
+(résultat de l'application d'une expression à tous les éléments de la collection source)
+@return définition d'un ensemble en compréhension décrit à l'aide d'une union généralisée :
+        une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
+        par: union(obj).(obj:T\[source\] & T\[expression(obj)\]:Type | \{T\[expression(obj)\]\}),
+        T étant le morphisme de transformation d'une expression OCL en une expression B */
+let collect1(u : expr, v : expr) : Any =
+  match u with
+    | (`Prop_call_par2, a) ->
+	collect1 ((`Prop_call_par4, ((`Prim_exp, (`Name_lit, obj_n([]))), a)), v)
+    | (`Prop_call_par4, (a,b)) ->
+	(
+	  match a with
+	    | (`Decl1, (_,_)) ->
+		let idlist = get_vars(a)@[ <id>["res"] ]
+		in
+		  <Ran>[ <SetComprPred>[ <idList>idlist
+					 <And>[ decl2(a)
+						<And>[ map_decl_prop(a,v)
+						       <In>[ <id>[ "res" ]
+							       ocl_b(map_prop(a,b))
+							   ]
+						     ]
+					      ]
+				       ]
+		       ]
+	    | (`Prim_exp, _) ->
+		let idlist = get_vars(a)@[ <id>["res"] ]
+		in 
+		  <Ran>[ <SetComprPred>[ <idList>idlist
+					 <And>[  map_decl_prop(a,v)
+						 <In>[ <id>[ "res" ]
+							 ocl_b(map_prop(a,b))
+						     ]
+					      ]
+				       ]
+		       ]
+	    | _ -> raise "collect()"
+	)
+    | _ -> raise "collect()"
+	
+
+/** ??? conversion de l'expression de requête Collect (-> différence avec collect1 ?) ??? 
+(résultat de l'application d'une expression à tous les éléments de la collection source)
+@return définition d'un ensemble en compréhension décrit à l'aide d'une union généralisée :
+        une expression OCL: source->collect(obj:Type | expression(obj)) sera traduite en B
+        par: union(obj).(obj:T\[source\] & T\[expression(obj)\]:Type | \{T\[expression(obj)\]\}),
+        T étant le morphisme de transformation d'une expression OCL en une expression B */
+let collect2(u : expr, v : expr) : Any =
+  match u with
+    | (`Prop_call_par2, a) ->
+	collect2 ((`Prop_call_par4, ((`Prim_exp, (`Name_lit, obj_n([]))), a)), v)
+    | (`Prop_call_par4, (a,b)) ->
+	(
+	  match a with
+	    | (`Decl1, (_,_)) ->
+		let idlist = get_vars(a)
+		in <SetUnionQ>[ <idList>idlist
+				<And>[ decl2(a)
+					 map_decl_prop(a,v)
+				     ]
+				<SetEnum>[ ocl_b(map_prop(a,b)) ]
+			      ]
+	    | (`Prim_exp, _) ->
+		let idlist = get_vars(a)
+		in <SetUnionQ>[ <idList>idlist
+				  map_decl_prop(a,v)
+				<SetEnum>[ ocl_b(map_prop(a,b)) ]
+			      ]
+	    | _ -> raise "collect()"
+	)
+    | _ -> raise "collect()"
+	
+
+/** conversion de l'expression de requête Iterate
+(itération d'un calcul (avec accumulateur) sur tous les éléments de la collection)
+@return Classe.allInstances()->iterate(cl:Classe; sum:Integer=0 | sum+cl.attribut)
+        sera traduite en B par l'expression 0 + SIGMA(cl).(cl:classe | attribut(cl)) */
+let iterate(u : expr, v : expr) : Any =
+  let acc(expr -> Latin1)
+| (`Prim_exp, (`Number_lit, x)) -> x
+| _ -> raise "iterate.acc()"
+  in let fct_new_b( h : expr, e : path_name_list, i : expr) : expr =
+      if h = (`Prim_exp, e)
+      then i
+      else h
+  in
+    match u with
+      | (`Prop_call_par4, (a,b)) ->
+	  (
+	    match a with
+	      | (`Decl4, (_,_,e,_,g)) ->
+		  (
+		    match b with
+		      | (`Add_exp2, (`Plus,h,i))
+		      | (`Add_exp2, (`Minus,h,i)) -> 
+			  let new_b = fct_new_b( h, e, i) 
+			  in let b_exp = 
+			    match b 
+			    with 
+			      | (`Add_exp2,(`Minus,_,_)) -> (`Unary_exp1, (`Minus_op,new_b)) 
+			      | _ -> new_b
+			  in let sum_exp =
+			      let idlist = get_vars(a)
+			      in <SIGMA>[ <idList>idlist
+					  <And>[ decl2(a)
+						 map_decl_prop(a,v)
+					       ]
+					  ocl_b(map_prop(a,b_exp))
+					]
+			  in 
+			    if not( acc(g) = "0") 
+			    then <Plus>[ ocl_b g 
+					 sum_exp
+				       ] 
+			    else sum_exp
+		      | (`Mult_exp2, (`Multiply,h,i))
+		      | (`Mult_exp2, (`Divide,h,i)) -> 
+			  let new_b = fct_new_b( h, e, i) 
+			  in let b_exp = match b with 
+			    | (`Mult_exp2, (`Divide,_,_)) ->
+				(`Mult_exp2, (`Divide, (`Prim_exp, (`Number_lit, "1")),new_b))
+			    | _ -> new_b in 
+			  let mult_exp =
+			    let idlist = get_vars(a)
+			    in <PI>[ <idList>idlist
+				     <And>[ decl2(a)
+					    map_decl_prop(a,v)	
+					  ]
+				     ocl_b(map_prop(a,b_exp))
+				   ]
+			  in
+			    if not( acc(g) = "1") 
+			    then <Mul>[ ocl_b g
+					mult_exp
+				      ]
+			    else mult_exp
+		      | _ -> raise "iterate()"
+		  )
+	  | (`Decl3, (_,e,_,g)) -> 
+	      ( 
+		match b with
+		  | (`Add_exp2, (`Plus,h,i))
+		  | (`Add_exp2, (`Minus,h,i)) -> 
+		      let new_b = fct_new_b( h, e, i) in
+		      let b_exp = match b with 
+			| (`Add_exp2, (`Minus,_,_)) -> (`Unary_exp1, (`Minus_op,new_b))
+			| _ -> new_b
+		      in let sum_exp = 
+			  let idlist = get_vars(a)
+			  in <SIGMA>[ <idList>idlist
+				      map_decl_prop(a,v)
+				      ocl_b(map_prop(a,b_exp))
+				    ]
+		      in
+			if not( acc(g) = "0")
+			then <Plus>[ ocl_b(g) 
+				     sum_exp
+				   ]
+			else sum_exp
+		  | (`Mult_exp2, (`Multiply,h,i))
+		  | (`Mult_exp2, (`Divide,h,i)) -> 
+		      let new_b = fct_new_b( h, e, i) in
+		      let b_exp = match b with 
+			| (`Mult_exp2, (`Divide,_,_)) -> 
+			    (`Mult_exp2, (`Divide, (`Prim_exp, (`Number_lit, "1")), new_b))
+			| _ -> new_b
+		      in
+		      let mult_exp = 
+			let idlist = get_vars(a)
+			in <PI>[ <idList>idlist
+				   map_decl_prop(a,v)
+				   ocl_b(map_prop(a,b_exp))
+				  ]
+		      in
+			if not( acc(g) = "1") 
+			then <Mul>[ ocl_b(g)
+				    mult_exp
+				  ]
+			else mult_exp
+		  | _ -> raise "iterate()"
+	      )
+	  | _ -> raise "iterate()"
+	  )
+      | _ -> raise "iterate()" 
+
+
+/** conversion de l'expression de requête ForAll
+(expression vraie si tous les éléments de la collection vérifient un prédicat)
+@return la quantification universelle s'exprime en B
+        par une expression de la forme !(x).(P_typage(x)=>P_filtrage(x)),
+        où x est une liste d'identificateurs, P_typage et P_filtrage étant
+        des prédicats qui contraignent les variables de x */
+let forall(u : expr, v : expr) : Any =
+  match u with
+    | (`Prop_call_par2, a) ->
+	forall ((`Prop_call_par4, ((`Prim_exp, (`Name_lit, obj_n([]))), a)), v) 
+    | (`Prop_call_par4, (a,b)) ->
+	(
+	  match a with
+	    |  (`Decl1, (_,_)) ->
+		 let idlist = get_vars(a)
+		 in <ForAll>[ <idList>idlist
+			      <Implies>[ <And>[ decl2(a)
+						map_decl_prop(a,v)
+					      ]
+					 ocl_b(map_prop(a,b)) 
+				       ]
+			    ]
+	    | (`Prim_exp, _) ->
+		let idlist = get_vars(a)
+		 in <ForAll>[ <idList>idlist
+			      <Implies>[ map_decl_prop(a,v)
+					 ocl_b(map_prop(a,b)) 
+				       ]
+			    ]
+	    | _ -> raise "forall()"
+	)
+    | _ -> raise "forall()"
+	
+
+/** conversion de l'expression de requête Exists
+(expression vraie si au moins un élément de la collection vérifie le prédicat)
+@return la quantification existentielle s'exprime en B
+        par une expression de la forme #(x).(P_typage(x)=>P_filtrage(x)),
+        où x est une liste d'identificateurs, P_typage et P_filtrage étant
+        des prédicats qui contraignent les variables de x */
+let exists(u : expr, v : expr) : Any =
+  match u with
+    | (`Prop_call_par2, a) ->
+	exists ((`Prop_call_par4, ((`Prim_exp, (`Name_lit, obj_n([]))), a)), v)
+    | (`Prop_call_par4, (a,b)) ->
+	(
+	  match a with
+	    | (`Decl1, (_,_)) ->
+		let idlist = get_vars(a)
+		in <Exists>[ <idlist>idlist
+			     <Implies>[ <And>[ decl2(a)
+					       map_decl_prop(a,v)
+					     ]
+					 ocl_b(map_prop(a,b)) 
+				      ]
+			   ]
+	    | (`Prim_exp, _) ->
+		let idlist = get_vars(a)
+		in <Exists>[ <idlist>idlist
+			     <Implies>[ map_decl_prop(a,v)
+					ocl_b(map_prop(a,b)) 
+				      ]
+			   ]
+	    | _ -> raise "exists()"
+	)
+    | _ -> raise "exists()"
+	
