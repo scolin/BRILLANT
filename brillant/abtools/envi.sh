@@ -5,7 +5,7 @@
 #
 # USING		:	sh envi.sh
 # 
-ABPARSER=/usr/home/boulange/S_T/abtools/bin
+ABPARSER=/usr/boulanger/GNA/abtools/bin
 export ABPARSER
 
 CLASSPATH=.:..:$CLASSPATH:$ABPARSER/ABTOOLS.jar:$ABPARSER/Bout.jar:$ABPARSER/Btypage.jar:$ABPARSER/Bdebug.jar:$ABPARSER/BTools.jar:$ABPARSER
