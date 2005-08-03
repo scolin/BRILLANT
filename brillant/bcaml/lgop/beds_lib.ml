@@ -2,7 +2,31 @@
 open Project
 open Po_adt 
 
+  
+let mk_Idvar =
+  Blast_mk.mk_ExprId ( (Blast_mk.mk_Id "t"))
+ 
+let mk_Seq s =
+  Blast.ExprUn ( Bbop.Seq , s )
+    
+let mk_In var expr =
+  Blast.ExprPred(Blast.PredAtom (Bbop.In, var , expr))
 
+
+let mk_PredIn var expr =
+  Blast.PredAtom (Bbop.In, var , expr)
+    
+let mkTrue = 
+  Blast.ExprBoolConstant(Blast.TrueConstant) 
+    
+    
+let mkPredBin op x y = Blast.PredBin (op , x, y)
+    
+let mk_PredAnd x y =  mkPredBin Bbop.And x  y
+
+let mk_PredImplies x y =  mkPredBin Bbop.Implies x  y
+
+    
 
 (* fonction qui renvoie deux predicats associés par l'opérateur op *) 
 let mk_PredBin (op,pred1,pred2) =
@@ -28,7 +52,7 @@ let expr_to_string expr = "A revoir ... MG"
 *)
   
  
-module OrderedString=
+(*module OrderedString=
   struct
     type t=string
     let compare=compare
@@ -47,7 +71,7 @@ let get_number filename=
     Not_found ->
       unique_numbering := StringMap.add filename 1 !unique_numbering;
       1
-    
+ 
 let basic_path () = 
   try
     Sys.getenv "BASICS_PATH"      
@@ -58,7 +82,7 @@ let basic_path () =
 
 let basic_name file_path =
   (basic_path () ^"/"^(Bfile.base_name file_path))
-
+  
 
 let retrieve_ast_from filename=
   (*  Error.debug ("Retrieving"^filename) ;*)
@@ -96,3 +120,4 @@ let retrieve_ast_from filename=
     | Parsing.Parse_error -> 
 	raise (Invalid_argument "retrieve_ast_from : Parse error")
 
+*)
