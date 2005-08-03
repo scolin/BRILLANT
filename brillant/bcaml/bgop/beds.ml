@@ -10,40 +10,6 @@ open Beds_lib
 open Gop_lib
 
 (*open Blast_lib2*)
-
-(* 
-   Constructeurs "utilitaires" à rassembler dans une API ...  Blast_lib2 ?
-   Ne devraient pas être ici ...
-   On ne devrait pas voir Bbop. et Blast.
- *)
-  
-let mk_Idvar =
-  Blast_mk.mk_ExprId ( (Blast_mk.mk_Id "t"))
- 
-let mk_Seq s =
-  Blast.ExprUn ( Bbop.Seq , s )
-    
-let mk_In var expr =
-  Blast.ExprPred(Blast.PredAtom (Bbop.In, var , expr))
-
-(*Même chose que Mk_In mais qui donne*)
-let mk_InBis var expr =
-  Blast.PredAtom (Bbop.In, var , expr)
-
-let mk_PredIn var expr =
-  Blast.PredAtom (Bbop.In, var , expr)
-    
-let mkTrue = 
-  Blast.ExprBoolConstant(Blast.TrueConstant) 
-    
-    
-let mkPredBin op x y = Blast.PredBin (op , x, y)
-    
-let mk_PredAnd x y =  mkPredBin Bbop.And x  y
-
-let mk_PredImplies x y =  mkPredBin Bbop.Implies x  y
-
-    
     
 (* \section{$\Delta$E : Bonne définition des expressions} *)
 let rec deltaE expr = 
@@ -78,8 +44,8 @@ let rec deltaE expr =
        | Bbop.PrefixSeq->  mkTrue
        | Bbop.SuffixSeq->  mkTrue
        | Bbop.ConcatSeq->  
-	   let e1 = mk_InBis expr1 (mk_Seq (mk_Idvar)) in
-	   let e2 =  mk_InBis expr2  (mk_Seq (mk_Idvar)) in
+	   let e1 = mk_PredIn expr1 (mk_Seq (mk_Idvar)) in
+	   let e2 =  mk_PredIn expr2  (mk_Seq (mk_Idvar)) in
            Blast.ExprPred ( mk_PredAnd e1 e2 )
              
        | Bbop.DomRestrict->  mkTrue
@@ -215,8 +181,7 @@ let rec deltaS subst =
   match subst with
     Gsl_affect(id,expr) -> deltaE (expr)
   | Gsl_precondition(expr,gsl) -> 
-      mkPredAnd
-	(deltaP expr)
+      mkPredAnd	(deltaP expr)
 	(mkPredImplies  expr    (deltaS gsl) )
 	
   | Gsl_bChoice(gsl1,gsl2) -> mkPredAnd (deltaS gsl1) (deltaS gsl2)
@@ -340,7 +305,6 @@ let eds_generate_assertion project mchid=
 
 let eds_generate_precondition project mchid =
   let machine=(snd (Project.find project mchid)).machine in
-   (* if not (gop_mch.candidate_simple_po machine) then raise No_po;*)  
     let mchgoal=
       try Po_acc.get_component (Invariant(mchid)) machine
       with Not_found -> Blast_mk.mk_PredTrue ()
@@ -381,8 +345,6 @@ let all_mypos=
 
 let eds_generate_operations project mchid =
   let machine=(snd (Project.find project mchid)).machine in
-  (*  if not (gop_mch.candidate_simple_po machine) then raise No_po;*)
-  
     let mchgoal=
       try Po_acc.get_component (Invariant(mchid)) machine
       with Not_found -> Blast_mk.mk_PredTrue ()
@@ -408,6 +370,51 @@ let eds_generate_operations project mchid =
       if all_mypos=[]
       then raise No_po
       else all_mypos
+
+
+
+let eds_ref_params project mchid=
+  let machine=(snd (Project.find project mchid)).machine in
+
+    let mchgoal=
+      try [Po_acc.get_component (Properties(mchid)) machine]
+      with Not_found -> []
+    in 
+    let mchreq=
+      fun id -> [Parameters(id); Sets(id); Constraints(id); Properties(id)] 
+    in
+    let seenhyps=Gop_lib.seen_hypos project mchid in
+    let hyprequest=(mchreq mchid)@seenhyps@[Properties(mchid)] in
+
+    let refid_sequence=Gop_lib.create_refid_sequence project mchid in
+    let reverse_refids=List.rev refid_sequence in
+    let firstmchid=List.hd reverse_refids in
+
+    let hypACreq=(fun id -> [Parameters(id); Constraints(id)]) in
+    let coregoal= (hypACreq firstmchid) in
+
+    let finalgoal=
+      match (Po_acc.mkPoPredicate coregoal project mchid) with
+	| None -> raise No_po
+	| Some(pred) -> pred 
+    in
+    let basepo=
+      { hypos = Po_acc.mkHypothesis hyprequest project mchid ;
+	goal = finalgoal;
+	filename = (Id_acc.name_of mchid) ^ ".eds";
+	trace= "Refines_params_eds"; 
+      } 
+    in [basepo]
+
+
+
+
+
+
+
+
+
+
 
 (* TP bon restes obsolétes vu que maintenant les PO sont généré avec un type intermédiaire.
   let cout = open_out eds_file_path
