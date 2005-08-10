@@ -7,14 +7,17 @@
 #The path towards files defining common variables
 
 TOPPATH=$(CURDIR)
+
 include $(TOPPATH)/make/Make.gen
+
 
 
 #Installation paths
 DIST=
-BINDIR = $(DIST)/usr/bin
+PREFIX=/usr/local
+BINDIR = $(DIST)$(PREFIX)/bin
 ETCDIR = $(DIST)/etc
-SHAREDIR = $(DIST)/usr/share/brillant/
+SHAREDIR = $(DIST)$(PREFIX)/share/brillant/
 
 DESTDIR=../BCaml-files
 
@@ -39,6 +42,7 @@ DIRS+=lib
 DIRS+=bparser
 #DIRS+=btyper
 DIRS+=lgop 
+#
 DIRS+=bgop
 #DIRS+=lunfold
 #DIRS+=bunfold
@@ -63,16 +67,22 @@ DIRS+=bgop
 
 ocamldoc: 				# Build all tools
 	@for i in $(DIRS); do \
-	(echo "compiling	[$$i]" ;\
-	$(MAKE) -C $$i TOPPATH=.. DIR=$$i ocamldoc);\
+	(echo "ocamldoc	[$$i]" ;\
+	$(MAKE) -C $$i TOPPATH=. DIR=$$i ocamldocs);\
 	done
 
-all: 				# Build all tools
-	@for i in $(DIRS); do \
-	(echo "compiling	[$$i]" ;\
-	$(MAKE) -C $$i TOPPATH=.. ARCH=byte all;\
-	$(MAKE) -C $$i TOPPATH=.. ARCH=native all);\
+byte:
+	-@for i in $(DIRS); do \
+	($(MAKE) -C $$i TOPPATH=.. ARCH=byte all);\
 	done
+
+native:
+	-@for i in $(DIRS); do \
+	($(MAKE) -C $$i TOPPATH=.. ARCH=native all);\
+	done
+
+all: byte  native
+	 # Build all tools
 	-cp bparser/$(PARSEREXEC) bin/bparser
 	-cp bgop/$(GOPEXEC) bin/bgop
 	-cp btyper/tools/$(TYPEREXEC) bin/btyper
@@ -91,8 +101,8 @@ install: 0install		# Installation
 	-cp bin/bxml2tex $(BINDIR)/
 
 0install-share:
-	cp bin/brillant.conf $(ETCDIR)
-	mkdir -p $(SHAREDIR)/bxml/xsl
+	-cp bin/brillant.conf $(ETCDIR)
+	-mkdir -p $(SHAREDIR)/bxml/xsl
 	-cp -p COPYRIGHT $(SHAREDIR)
 	-cp -p README $(SHAREDIR)
 	-cp -p  bxml/xsl/*.xsl $(SHAREDIR)/bxml/xsl/
@@ -156,3 +166,4 @@ veryclean: clean		# Cleaning and purging
 
 .PHONY: docs
 
+#include $(TOPPATH)/Makefile.odoc 
