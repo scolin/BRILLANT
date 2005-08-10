@@ -4,7 +4,7 @@
 //	Date		:	Creation 01/01/2001
 //	Descripton	:	Another B Parser written in ANTLR
 //	
-//	Copyright 2001-2004 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 //	0.1	1/01/2001	Creation de cette version pour BPRIME

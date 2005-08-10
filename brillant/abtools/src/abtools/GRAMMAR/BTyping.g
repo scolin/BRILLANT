@@ -5,7 +5,7 @@
 //	Date		:	Creation 03/06/2000
 //	Descripton	:	Typing based on Tree Walker for Another B Parser written in ANTLR
 //	
-//	Copyright 2000-2004 Boulanger Jean-Louis
+//	Copyright 2000-2005 Boulanger Jean-Louis
 //
 
 // Releases

@@ -5,7 +5,7 @@
 //	Descripton	:	Another B Parser written in ANTLR 2.7.2
 //	Version		:	0.1
 //	
-//	Copyright 2001-2003 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 // Releases

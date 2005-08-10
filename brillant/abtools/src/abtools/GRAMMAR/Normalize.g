@@ -7,7 +7,7 @@
 //	Descripton	:	A pre-processor based on Tree Walker for Another B Tools written
 //	 			    with ANTLR
 //	
-//	Copyright 2001-2004 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 // Releases

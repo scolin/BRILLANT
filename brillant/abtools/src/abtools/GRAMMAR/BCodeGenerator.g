@@ -5,7 +5,7 @@
 //	Date		:	Creation 27/03/2003
 //	Descripton	:	Code Generator for Another B Parser written in ANTLR
 //	
-//	Copyright 2000-2004 Boulanger Jean-Louis
+//	Copyright 2000-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -42,7 +42,7 @@ header
 {
 	import java.io.*;
 
-// Necesaire pour gerer la classe Date pour creer 
+// Necessaire pour gerer la classe Date pour creer 
 // des variables temporelles uniques
 	import java.util.*;
 
@@ -236,7 +236,7 @@ implementation
 }
         tmp = pparamName
 {
-    System.out.println("Module en cour :"+tmp);
+    System.out.println("Module a traiter :"+tmp);
 	cg.BeginGen(tmp);
 
 }
@@ -495,7 +495,7 @@ set_declaration :	#(B_EQUAL
 		;
 // (01/2001)
 is_record	:
-			#(t1:"rec"
+			#("rec"
 {
 	;
 }
@@ -522,7 +522,7 @@ valuation_set	:	#(B_CURLYOPEN
 			|
 			 is_record
 			|
-			#(t2:B_MULT 
+			#(B_MULT 
 				valuation_set
 {
 	;
@@ -530,7 +530,7 @@ valuation_set	:	#(B_CURLYOPEN
 				valuation_set
 			)
 			|
-			#(t3:B_ADD 
+			#(B_ADD 
 				valuation_set
 {
 	;
@@ -538,14 +538,14 @@ valuation_set	:	#(B_CURLYOPEN
 				valuation_set
 			)
 			|
-			#(t4:B_MINUS 
+			#(B_MINUS 
 				valuation_set
 {
 	;
 }
 				valuation_set
 			)
-			|	t5:B_IDENTIFIER
+			|	B_IDENTIFIER
 {
 	;
 }
@@ -1838,19 +1838,19 @@ quantification	{
 // Attention il peut y avoir des parentheses
 // Mais on les gardes pas
 
-q_lambda	:		#(t1:B_LAMBDA
+q_lambda	:	#(B_LAMBDA
 {
 	;
 } 
 					q_operande
 				)
-			|	#(t2:"PI"
+			|	#("PI"
 {
 	;
 } 
 					q_operande
 				)
-			|	#(t3:"SIGMA"
+			|	#("SIGMA"
 {
 	;
 }
@@ -1862,7 +1862,7 @@ q_lambda	:		#(t1:B_LAMBDA
 }
 					 q_operande
 				)
-			|	#(t5:"INTER"
+			|	#("INTER"
 {
 	;
 }

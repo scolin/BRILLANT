@@ -7,7 +7,7 @@
 //	Descripton	:	Another B Parser written in ANTLR 2.7.0 and more
 //
 //	
-//	Copyright 1999-2004 Boulanger Jean-Louis
+//	Copyright 1999-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -36,7 +36,8 @@
 //		Ajoute la prise en compte d'une nouvelle extension les commentaires a la C++ "// toto "
 //
 //	April	2000
-//		Correct the ListInstanciation in composition clause, func_call is not correct
+//		Correct the ListInstanciation in composition clause, func_call 
+//      is not correct
 //		but list_New_Predicate is correct parameter
 //		Second Distributed version v 0.2.1 (Bug correction)			
 //
@@ -44,9 +45,9 @@
 //		For a more usefull TREE, I change somes rule (func_call and similar)
 //		Add some documentations
 //		Add some imaginary token
-//	es tokens imaginaires permettent de regler les pb d'ambiguites
-//		F; G peut etre une suite d'operation, une substitution Sequentiel 
-//		et/ou une composition de fonction
+//	     Les tokens imaginaires permettent de regler les pb d'ambiguites
+//		 F; G peut etre une suite d'operation, une substitution Sequentiel 
+//		 et/ou une composition de fonction
 //
 //	June 	2000
 //		Add Record in predicate and expression

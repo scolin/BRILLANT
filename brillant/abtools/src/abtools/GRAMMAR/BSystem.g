@@ -4,9 +4,8 @@
 // 	File		:	BSystem.g
 //	Date		:	Creation 18/09/2001
 //	Descripton	:	Another B Parser written in ANTLR
-//	Version		:	0.1
 //	
-//	Copyright 2001-2002 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 // Releases
