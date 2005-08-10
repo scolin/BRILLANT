@@ -59,36 +59,47 @@ val deltaE : Blast.expr -> Blast.expr
 val deltaP : Blast.predicate -> Blast.predicate
 
 (**Generate EDS PO related to properties
-@author Samuel Colin
+@author Tisserant Pierre
 @param expr the expr to be parsed*)
 val eds_generate_properties : Project.t -> Blast.id -> Po_adt.t list
 
 (**Generate EDS PO related to initialization
-@author Samuel Colin
+@author Tisserant Pierre
 @param expr the expr to be parsed*)
 val eds_generate_initialization : Project.t -> Blast.id -> Po_adt.t list
 
 (**Generate EDS PO related to invariant
-@author Samuel Colin
+@author Tisserant Pierre
 @param expr the expr to be parsed*)
 val eds_generate_invariant : Project.t -> Blast.id -> Po_adt.t list
 
 (**Generate EDS PO related to assertion
-@author Samuel Colin
+@author Tisserant Pierre
 @param expr the expr to be parsed*)
 val eds_generate_assertion : Project.t -> Blast.id -> Po_adt.t list
 
 (**Generate EDS PO related to precondition
-@author Samuel Colin
+@author Tisserant Pierre
 @param expr the expr to be parsed*)
 val eds_generate_precondition : Project.t -> Blast.id -> Po_adt.t list
 
 (**Generate EDS PO related to operation
-@author Samuel Colin
+@author Tisserant Pierre
 @param expr the expr to be parsed*)
 val eds_generate_operations : Project.t -> Blast.id -> Po_adt.t list
 
 (**Generate EDS PO related to refinements' parameters
-@author Samuel Colin
+@author Tisserant Pierre
 @param expr the expr to be parsed*)
 val eds_ref_params : Project.t -> Blast.id -> Po_adt.t list
+
+(**Generate EDS PO related to refinements' initialisation
+@author Tisserant Pierre
+@param expr the expr to be parsed*)
+val eds_ref_invariant : Project.t -> Blast.id -> Po_adt.t list
+
+
+(**Generate EDS PO related to refinements' initialisation
+@author Tisserant Pierre
+@param expr the expr to be parsed*)
+val eds_ref_invariant_2 : Project.t -> Blast.id -> Po_adt.t list
