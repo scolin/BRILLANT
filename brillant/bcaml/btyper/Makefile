@@ -25,11 +25,20 @@ DIRS += typing
 DIRS += tools
 
 
-all:
+byte:
 	@for i in $(DIRS); do \
-	($(MAKE) -C $$i TOPPATH=../$(TOPPATH) ARCH=$(ARCH) all;\
+	($(MAKE) -C $$i  ARCH=byte all ;\
 	) || break ;\
 	done
+
+native:
+	@for i in $(DIRS); do \
+	($(MAKE) -C $$i  ARCH=native all ;\
+	) || break ;\
+	done
+
+all: byte native
+
 
 clean: typ-clean
 	@for i in $(DIRS); do \
