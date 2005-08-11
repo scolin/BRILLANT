@@ -5,7 +5,7 @@
 // 	File		:	TreeWalker.g
 //	Descripton	:	Tree Walker for Another's B Parser written in ANTLR
 //	
-//	Copyright 2000-2003 Boulanger Jean-Louis
+//	Copyright 2000-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -73,7 +73,7 @@
 //  October   2004  v 1.2
 //              - Add POST
 //  November  2004  v 1.3
-//              - slit Expression and B langage
+//              - split Expression and B langage
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
