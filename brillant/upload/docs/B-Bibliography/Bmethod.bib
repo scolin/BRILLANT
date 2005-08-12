@@ -22,7 +22,7 @@
 @Comment{B98-* keys == 2nd B Conference / 1998 Avpril / Montpellier}
 @Comment{B96-* keys == 1st B Conference / 1996 November 24-26 / Nantes}
 @Comment{AFM-* keys == Book Application of Formal Methods / 1995}
-@Comment{"AFADL98-* keys == AFADL1998 / (LISI-ENSMA) 1998 / Poitiers"}
+@Comment{AFADL98-* keys == AFADL1998 / (LISI-ENSMA) 1998 / Poitiers}
 
 @Comment{"SEE AFADL'2000 at http://www-lsr.imag.fr/afadl/Programme/ProgrammeAFADL2000.html"}
 
@@ -30,7 +30,8 @@
 
 @Comment{"AFADL2001-* keys == AFADL2001 / (LORIA) 2001 / Nancy"}
 @Comment{"AFADL2000-* keys == AFADL2000 / (LSR-IMAG) 2000 / Grenoble"}
-@Comment{"AFADL2003-* keys == AFADL2003 / (IRISA) 2003 / Rennes"}
+@Comment{"AFADL03-* keys == AFADL2003 / (IRISA) 2003 / Rennes"}
+@Comment{"AFADL04-* keys == AFADL04 / (IRISA) 2004 / Besançon"}
 
 @INPROCEEDINGS{AFADL04-Barradas,
   AUTHOR =	 {Hector and Ruiz-Barradas and Didier, Bert},
@@ -100,7 +101,7 @@
   address =	 {LSR/IMAG -- BP 72 38402 Saint-Martin d'Heres Cedex
                   -- Grenoble -- France},
   month =	 jan,
-  organization = {LSR/IMAG},
+  organization = {AFADL2000, LSR/IMAG},
   local =	 "yes",
   url =
                   {http://www-lsr.imag.fr/afadl/Programme/ProgrammeAFADL2000.html},
@@ -214,7 +215,7 @@
   year =	 2001,
   address =	 {ADER/LORIA Nancy -- France},
   month =	 jun,
-  organization = {ADER/LORIA},
+  organization = {AFADL2001, ADER/LORIA},
   local =	 "yes",
   url =		 {http://www.loria.fr/conferences/afadl/},
   publisher =	 {ADER/LORIA}
@@ -361,7 +362,7 @@
   year =	 2003,
   address =	 {IRISA Rennes -- France},
   month =	 jan,
-  organization = {IRISA},
+  organization = {AFADL2003, IRISA},
   local =	 "yes",
   url =		 {},
   publisher =	 {IRISA}
@@ -457,7 +458,7 @@
   YEAR =	 2004,
   ADDRESS =	 {LIFC, 16, route de Gray, F-25030 Besançon -- France},
   MONTH =	 JUN,
-  ORGANIZATION = {Laboratoire d'Informatique de Franche-Comté},
+  ORGANIZATION = {AFADL2004, Laboratoire d'Informatique de Franche-Comté},
   URL =		 {http://lifc.univ-fcomte.fr/afadl2004/},
   PUBLISHER =	 {Jacques Julliand -- LIFC}
 }
@@ -469,7 +470,7 @@
   address =	 {T{\'e}l{\'e}port2 - Avenue 1 - BP109 - 86960
                   FUTUROSCOPE Cedex},
   month =	 oct,
-  organization = {LISI/ENSMA},
+  organization = {AFADL1998, LISI/ENSMA},
   publisher =	 {LISI/ENSMA}
 }
 
@@ -1113,7 +1114,7 @@
   editor =	 {Henri Habrias},
   series =	 {Putting into Practice methods and tools for
                   information system design},
-  organization = {{IRIN} Institut de recherche en informatique de
+  organization = {B1996, {IRIN} Institut de recherche en informatique de
                   Nantes},
   address =	 {3 rue du Mar{\'e}chal Joffre, BP 34103, 44041 Nantes
                   Cedex 1},
@@ -1183,7 +1184,7 @@
   series =	 LNCS,
   volume =	 "1393",
   year =	 1998,
-  organization = {{LIRRM} Laboratoire d'Informatique, de Robotique et
+  organization = {B1998, {LIRRM} Laboratoire d'Informatique, de Robotique et
                   de Micro-{\'e}lectronique de Montpellier},
   publisher =	 "Springer Verlag",
   address =	 "Montpellier",
@@ -2897,7 +2898,6 @@ volume = 1,
   OPTMONTH =	 {},
   OPTORGANIZATION ={},
   OPTPUBLISHER = {},
-  NOTE =	 {To appear},
   ABSTRACT =	 {In this paper, we present a new approach to
                   generating different codes from specifications
                   developped with the B method. This code generator is
@@ -3111,7 +3111,7 @@ volume = 1,
                   {C}omponent {B}ased {S}oftware {A}rchitectures},
   YEAR =	 2003,
   NOTE =	 {Special topic session of the Seventh Conference on
-                  Integrated Design and Process Technology. To appear},
+                  Integrated Design and Process Technology.},
   ABSTRACT =	 {The aim of this paper is to merge two approaches of
                   software development. The first one is the component
                   approach. Developping software components is now a
@@ -4048,7 +4048,7 @@ volume = 1,
   number =	 377,
   month =	 dec,
   local =	 "yes",
-  keywords =	 {Asynchronous circuits, {B} Method, action systems,
+  keywords =	 {Hardware, Asynchronous circuits, {B} Method, action systems,
                   data refinement},
   url =
                   {http://www.tucs.abo.fi/publications/techreports/TR377.html},
@@ -4176,7 +4176,7 @@ volume = 1,
   pages =	 {150-155},
   year =	 2004,
   volume =	 {IX},
-  keywords =	 {hardware formal specification, BHDL},
+  keywords =	 {Hardware Formal Specification, BHDL},
   month =	 {July 18-21},
   organization = {International Institute of Informatics and
                   Systemics}
@@ -4639,8 +4639,8 @@ volume = 1,
 @InProceedings{WB95,
   title =	 "The Role of Testing in the {B} Formal Development
                   Process",
-  author =	 "H{\'e}l{\`e}ne Wa{\"e}selynck and Jean-Louis
-                  Boulanger",
+  author =	 {H{\'e}l{\`e}ne Wa{\"e}selynck and Jean-Louis
+                  Boulanger},
   organization = "Toulouse",
   volume =	 "",
   pages =	 "p.205-28",
@@ -5444,6 +5444,7 @@ volume = 1,
   crossref =	 {ZB03},
   pages =	 {101-102},
   year =	 2003,
+keywords = {Hardware, Event-B},
   abstract =	 {We present the design of a parallel synchronous
                   hardware component from a purely functional
                   description of its behaviour. Starting from an
@@ -5848,7 +5849,7 @@ volume = 1,
 @InProceedings{BRILLANT05a,
   author = 	 {{Colin}, Samuel and {Petit}, Dorian and {Rocheteau}, J\'er\^ome and {Marcano}, Rafa\"el and {Mariano}, Georges and {Poirriez}, Vincent},
   title = 	 {{BRILLANT} : An Open Source and {XML}-based platform for Rigourous Software Development},
-  booktitle =	 {SEFM (Software Engineering and Formal Methods) -- to appear},
+  booktitle =	 {SEFM (Software Engineering and Formal Methods)},
   year =	 {2005},
   month =	 {september},
   organization = {AGKI (Artificial Intelligence Research Koblenz)},
@@ -5877,4 +5878,192 @@ CSP and B. Finally we describe the UML-B profile and associated
 U2B tool that allows {UML} and B to be combined and is intended to
 make modelling with B more appealing to software engineers. 
 }
+}
+
+
+@InProceedings{EDCC4,
+  author = 	 {Jean-Louis Boulanger and Ammar Aljer and Georges Mariano},
+  title = 	 {{B/HDL}, an experiment to formalizing hardware by software formals specifications.},
+  booktitle = 	 {EDCC4, Fourth European Dependable Computing Conference, 
+                  Parc des Expositions,Toulouse , France},
+  keywords =	 {Hardware, {B} method, formal development, software verification, safety-critical applications, BHDL, {VHDL}.},
+  year = 	 2002,
+  month   = 	 {October 23-25 },
+  url          = {http://www.laas.fr/edcc-4/},
+  urlps        = {documents/2002/edcc4.ps},
+  urlpdf       = {documents/2002/edcc4.pdf},
+  abstract     = {
+In this paper, we presented a part of our work to create $B$ libraries
+which correspond to some VHDL packages, as the STD\_LOGIC\_1164 package.  
+This project enables us to take advantage of the
+power of the $B$ method to develop a secure circuit. We write the
+specification of a desired circuit, then little by little we refine
+our specifications to reach to the implementation of this circuit
+which depends on the desired libraries.  The $B$ method due to J.R
+Abrial  is a formal method for the incremental development
+of specifications and their refinements down to an implementation. It
+is a model-based approach similar to  Z  and VDM.  
+The software design in $B$ starts from
+mathematical specifications.  Little by little, through many
+refinement steps , the designer tries to obtain a
+complete and executable specification. This process must be monotonic,
+that is any refinement has to be proven coherent according to the
+previous steps of refinement. The $B$ tool can automatically decide
+which induced proofs are necessary to verify this correctness.  Then
+these proofs are produced either automatically for the simple ones or
+in cooperation with the designer for the comlex ones.  
+The abstract machine is the basic element of a $B$ development.  It
+encapsulates some state data and offers some operations. In the $B$
+development, the proofs accompany the construction of software. Each
+time an abstract machine is defined or modified, there are proof
+obligations related to its mathematical consistency; if the machine is
+a refinement or an implementation, there are also proofs of its
+correctness with respect to the previous steps of the development
+chain. The $B$ tool allow to generate automatically the proof
+obligations for each abstract machine.  Generally speaking, the proof
+obligations will be all the more complex as concrete details are
+introduced.  So, at the last refinement, the implementation, we obtain
+a secure software which does not need to be tested.  On the other
+hand, VHDL (VHSIC - Very High Speed Integrated Circuits - Hardware
+Description Language) is an IEEE
+Standard since 1987.  It is "a formal notation intended for use in all
+phases of the creation of electronic systems [ ... ] it supports the
+development, verification, synthesis, and testing of hardware designs,
+the communication of hardware design data ..." (Preface to
+  the IEEE Standard VHDL Language Reference Manual).  This
+presentation is devoted to showing the cross fertilisation between the
+circuit design methodology and the $B$ method concepts. In fisrt work
+, the famous standard VHDL package, the STD\_LOGIC\_1164, is
+transposed in the form of a $B$ library as an example to be used as a 
+set of $B$ elementary components.In the same way, other VHDL packages
+can be translated as $B$ circuit components in order to give to the
+designer a high-level view.  Using this approach, one can develop a
+circuit of which each part of the specification is proven to be
+correct. A $B$ circuit may be easily improved and it may be integrated
+with the other elements in the environment to satisfy safety
+conditions.  We intend to create several libraries in $B$ equivalent
+to the VHDL libraries, in order to facilitate the circuit design in
+$B$. Also this facilitates the transformation operation from $B$ to
+VHDL. We try to find a common rule which may be used to automise the
+translation.  Also we may solve this problem by creating a physical
+library in $B$ that contains the characteristics of the basic
+electronic elements or by retranslating the results of a circuit
+development from $B$ to VHDL. Semi-automatic translation of similar VHDL
+specification to $B$ abstract machine is another way of work. In a
+first step, where we define the properties of the new compoents. The
+second step, is graphical, it introduce the components synthesis by
+composition of basic components.
+
+}
+}
+
+
+@InProceedings{COMPRAIL8,
+  author = 	 {Georges Mariano and Jean-Louis Boulanger and  Ammar Aljer},
+  title = 	 {Formalization of Digital Circuits Using the {B} Method},
+  booktitle = 	 {CompRail VIII, Eighth International Conference on Computer Aided Design, 
+                  Manufacture and Operation in the Railway and Other Advanced Mass Transit Systems, Lemnos, Greece },
+  keywords =	 {B method, formal development, software verification, safety-critical applications, VHDL, BHDL, Hardware},
+  year = 	 2002,
+  month =	 {12 - 14 June},
+  url       =    {http://www.wessex.ac.uk/conferences/2002/cr02/},
+  urlps        = {documents/2002/comprail.ps},
+  urlpdf       = {documents/2002/comprail.pdf},
+}
+
+@InProceedings{AFIS02,
+  author = 	 {Jean-Louis Boulanger and Georges Mariano},
+  title = 	 {Formalization of Digital Circuits Using the {B} Method},
+  booktitle = 	 {AFIS, 
+                  EUSEC 3rd European Systems Engineering Conference Systems Engineering: a focus of European expertise,
+                  session 10 Modelling \& Tool, 
+                  Toulouse (France).},
+  pages =	 {pp 281-290},
+  year = 	 2002,
+  month = 	 {May 21st-24th},
+  url       =    {http://www.afis.fr}
+}
+
+
+
+@TechReport{INRETS01-717,
+  author = 	 {Jean-Louis Boulanger and  Ammar Aljer and  Georges Mariano and Sophie Tison and Philippe Devienne},
+  title = 	 {Formalization of Digital Circuits Using the {B} Method},
+  institution =  {INRETS-ESTAS},
+  year = 	 2001,
+  type = 	 {RT},
+  number = 	 {01-717},
+  month = 	 {Juillet}
+}
+
+
+@TechReport{INRETS9925,
+  author = 	 {Jean-Louis Boulanger and Mariano Georges},
+  title = 	 {Modélisation Formelle de circuits numériques par la méthode B},
+  institution =  {INRETS-ESTAS},
+  year = 	 1999,
+  number =	 {TR-99-25},
+  month = 	 {Octobre},
+  urlps     =    {documents/1999/1999-25-RT.ps},
+  urlpdf    =    {documents/1999/1999-25-RT.pdf},
+  url       =    {http://www3.inrets.fr/B@INRETS/BHDL/rapport/},
+keywords = {Hardware, BHDL}
+}
+
+
+@InProceedings{ICSSEA01,
+  author = 	 {Jean-Louis Boulanger and  Georges Mariano and Ammar Aljer},
+  title = 	 {Conception sûre de circuit basée sur la notion de propriété },
+  booktitle = 	 {14èmes Journées Internationales
+GÉNIE LOGICIEL \& INGÉNIERIE DE SYSTÈMES et leurs APPLICATIONS. SESSION 8 : MÉTHODES FORMELLES},
+  year = 	 2001,
+  month = 	 {4-6 décembre},
+  organization = {ICSSEA'01},
+  Tpublisher = {CNAM  Paris},
+  slides       =    {Presentation/ICSSEA01/index.html},
+  url          =    {http://deptinfo.cnam.fr/CMSL/icssea/icssea2001/},
+Abstract     = { The {B} method is a formal approach covering all the
+  software development process, through a series of proved refinement
+  steps. The formal {B} method is used in France more and more for the
+  development of safety-critical software for railway systems. The B
+  method due to J.R Abrial is a formal method for the
+  incremental development of specifications and their refinements down
+  to an implementation. It is a model-based approach similar to Z and
+  VDM .  The goal of this paper is to show how it is possible to
+  combine the advantages of the {B} method in order to design secure
+  digital circuits that may be easily developed and does not need a
+  design test. The circuit design may be based on the libraries of
+  well-known circuit design language like VHDL. Our goal is to make
+  use of {B} method to produce the electronic or numeric circuits.  At
+  the beginning, the circuit specifications are written in the
+  abstract machine. The refinement direction is determined by the
+  basic elements which are used to construct the desired circuit. So
+  the designer can orient the development to the needed level. This
+  level can be found as a basic library in B.  We demonstrate how VHDL
+  packages can be tanslated as circuit components for giving to the
+  designer a high-level view. Using this approach, one can develop a
+  circuit of which each part of the specification has proved to be
+  correct. From the {B} model it is possible to generate the VHDL
+  code. In this paper, we describes and models some synchronized basic
+  components which will be then reused. A synchronized circuit is view
+  as a box, within which an (or more) input line is entering, and out
+  of which an output line (or more) is emerging. A synchronized
+  circuit is supposed to be synchronized by a clock. Our aim is to
+  give a general method to model a circuit without knowing the details
+  of the desired circuit. At first the analogy of development between
+  the b method and the numeric circuits design is presented. Using
+  this approach, one can develop a circuit of which each part of the
+  specification is proved to be correct. A circuit may be easily
+  improved and it may be integrated with the other elements in the
+  environment to satisfy safety conditions. The last section of this
+  paper summarises this work and shows its advantages and
+  disadvantages. This paper continue the previous work.  We illustrate
+  the method with an example extract from [2] which describes a
+  fail-safe interface able to generate the fail-safe signaIs required
+  in this railways system. Actuators in safety critical systems must
+  be driven by failsafe signais. Under a failure in the system, such a
+  signal must be either on the correct or on the safe state (e.g. red
+  colour in traffic contra! lights).} ,
+  urlps = {documents/2001/resume_icssea01.ps},
+  urlpdf = {documents/2001/resume_icssea01.pdf}
 }
