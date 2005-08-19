@@ -1,78 +1,548 @@
-namespace UML = "org.omg/standards/UML";;
+include "uml.cd"
+
+(*TODO : voir si on peut récupérer dynamiquement ce namespace*)
+namespace UML = "org.omg.xmi.namespace.UML";;
+(*namespace UML = "org.omg/standards/UML";;*)
 
 (*let xmi2uml( x: Any ) : model =
   xtransform x with
       <UML:Model ..>[] *)
-	
+
+let mod = ref Any <UML:Model>[]
+let generalizations = ref [ Any* ] []
+let classes = ref [ Any* ] []
+let comments = ref [ Any* ] []
+let constraints = ref [ Any* ] []
+let packages = ref [ Any* ] []
+let state_machines = ref [ Any* ] []
+let events = ref [ Any* ] []
+
+let get_model( x : Any ) : Any =
+  match x with
+    | <XMI ..>[ _* <XMI\.content ..>[ _* mod&<UML:Model ..>_ _* ] _* ] -> mod
+    | _ -> raise "get_model()"
+
+let get_classes( x : Any ) : [ Any* ] = 
+  match x with
+    | <UML:Model ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_classes(owned)
+    | <UML:Namespace\.ownedElement ..>[	( cl::<UML:Class ..>_ | cl::<UML:AssociationClass ..>_ | pkg::<UML:Package ..>_ | _ )* ] -> 
+      let pkg_cl = transform pkg with p -> get_classes(p) in cl@pkg_cl
+    | <UML:Package ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_classes(owned)
+    | _ -> []
+
+let get_packages( x : Any ) : [ Any* ] = 
+  match x with
+    | <UML:Model ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_packages(owned)
+    | <UML:Namespace\.ownedElement ..>[	( pkg::<UML:Package ..>_ | _ )* ] -> pkg
+(*
+     let pkg_cl = transform pkg with p -> get_classes(p) in cl@pkg_cl
+    | <UML:Package ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_classes(owned)
+*)
+    | _ -> []
+
+let get_generalizations( x : Any ) : [ Any* ] = 
+  match x with
+    | <UML:Model ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_generalizations(owned)
+    | <UML:Namespace\.ownedElement ..>[	( gen::<UML:Generalization ..>_ | _ )* ] -> gen
+    | _ -> []
+
+let get_comments( x : Any ) : [ Any* ] = 
+  match x with
+    | <UML:Model ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_comments(owned)
+    | <UML:Namespace\.ownedElement ..>[	( com::<UML:Comment ..>_ | _ )* ] -> com
+    | _ -> []
+
+let get_constraints( x : Any ) : [ Any* ] = 
+  match x with
+    | <UML:Model ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_constraints(owned)
+    | <UML:Namespace\.ownedElement ..>[	( cons::<UML:Constraint ..>_ | _ )* ] -> cons
+    | _ -> []
+
+let get_state_machines( x : Any ) : [ Any* ] = 
+  match x with
+    | <XMI ..>[ _* <XMI\.content ..>[ ( sm::<UML:StateMachine ..>_ | _ )* ] _* ] -> sm
+    | _ -> []
+
+let get_events( x : Any ) : [ Any* ] = 
+  match x with
+    | <UML:Model ..>[ owned&<UML:Namespace\.ownedElement ..>_ ] -> get_events(owned)
+    | <UML:Namespace\.ownedElement ..>[	( ev::<UML:CallEvent ..>_ | _ )* ] -> ev
+    | _ -> []
 
 let mk_model( x : Any) : model =
-  xtransform x with
-    | <UML:Model name=nom & Latin1 ..>[ ( cl::( 
-					    <UML:Class ..>_ 
-					  | <UML:AssociationClass ..>_ 
-					  )
-					| ass::<UML:Association ..>_
-					| pkg::<UML:Package ..>_
-					| _
-					)*
+  match x with
+    | <UML:Model name=nom & Latin1 ..>[ <UML:Namespace\.ownedElement>[ ( cl::<UML:Class ..>_ 
+								       | cl::<UML:AssociationClass ..>_ 
+								       | ass::<UML:Association ..>_
+								       | pkg::<UML:Package ..>_
+								       | _
+								       )*
+								     ]
 				      ] -> (`Model, (nom, mk_class_list( cl@pkg ), mk_assoc_list( ass@pkg )))
+    | _ -> raise "mk_model()"
       
 let mk_class_list( x : [ Any* ]) : [ uml_class* ] =
   match x with
     | [] -> []
-    | [ t & <UML:Package ..>_ q::_* ] -> get_pkg_class(t)@mk_class_list(q)
-    | [ t q::_*] -> [ mk_class(t) ]@mk_class_list(q)
+    | [ t&<UML:Package ..>_ q::_* ] -> mk_class_list(get_pkg_class(t)@q)
+    | [ t q::_*] -> mk_class(t)@mk_class_list(q)
 
 let mk_assoc_list( x : [ Any* ]) : [ association* ] =
   match x with
     | [] -> []
-    | [ t & <UML:Package ..>_ q::_* ] -> get_pkg_assoc(t)@mk_assoc_list(q)
-    | [ t q::_*] -> [ mk_assoc(t) ]@mk_assoc_list(q)
+    | [ t&<UML:Package ..>_ q::_* ] -> mk_assoc_list(get_pkg_assoc(t)@q)
+    | [ t q::_*] -> mk_assoc(t)@mk_assoc_list(q)
 
-let get_pkg_class( x : [ Any ]) : [ uml_class* ] =
+let get_pkg_class( x : Any ) : [ Any* ] =
   match x with
-    | <UML:Package ..>[ ( cl::( 
-			    <UML:Class ..>_ 
-			  | <UML:AssociationClass ..>_ 
-			  | <UML:Package ..>_
-			  )
-			| _
-			)*
-		      ] -> mk_class_list( cl )
-    | _ -> raise "get_pkg_class"
+    | <UML:Package ..>[ <UML:Namespace\.ownedElement ..>[ ( cl::<UML:Class ..>_ 
+							  | cl::<UML:AssociationClass ..>_ 
+							  | cl::<UML:Package ..>_
+							  | _ )*
+							]
+		      ] -> cl
+    | _ -> print(string_of(x));raise "get_pkg_class"
 
-let get_pkg_assoc( x : [ Any ]) : [ uml_class* ] =
+let get_pkg_assoc( x : Any ) : [ Any* ] =
   match x with
-    | <UML:Package ..>[ ( cl::( 
-			    <UML:Association ..>_ 
-			  | <UML:Package ..>_
-			  )
-			| _
-			)*
-		      ] -> mk_assoc_list( cl )
+    | <UML:Package ..>[ <UML:Namespace\.ownedElement ..>[ ( ass::<UML:Association ..>_ 
+							  | ass::<UML:Package ..>_
+							  | _ )*
+							] 
+		      ] -> ass 
     | _ -> raise "get_pkg_class"
-			    
-let mk_class( x : Any ) : uml_class =
+	
+let mk_class( x : Any ) : [ uml_class* ] =
   match x with
-    | <(balise) name=nom xmi\.id=id ..>[ <UML:Classifier\.feature ..>[ ( att::<UML:Attribute ..>_
-								     | op::<UML:Operation ..>_
-								     | _)*
-								   ]
-				      ] -> 
+    | <(balise) name=nom&Latin1 xmi\.id=id&Latin1 ..>[ ( cf::<UML:Classifier\.feature ..>_
+						       | ass::<UML:Association ..>_ 
+						       | _ )*
+						     ] -> 
 	if nom = ""
 	then []
 	else 
 	  let mult = (`Multiplicity, (`Range, ("", "")))
 	  in let assoc =
 	      if balise = `UML:AssociationClass
-	      then get_assoc(x)
+	      then mk_assoc_list(ass)
 	      else []
 	  in let inherit = get_inherit(id)
-	  in let attrib = mk_attrib(att)
-	  in let oper = mk_oper(op)
+	  in let (att, op) = match cf with
+		| [] -> ([], [])
+		| [ <UML:Classifier\.feature ..>[ ( a::<UML:Attribute ..>_
+						  | o::<UML:Operation ..>_
+						  | _)*
+						]
+		  ] -> (a, o)
+		| _ -> print(string_of(x));raise "mk_class()"
+	  in let attrib = transform att with a -> mk_attrib(a, x)
+	  in let oper = transform op with o -> mk_oper(o, x)
 	  in let const = get_const(id)
-	  in let state_m = get_state_m(id)
-	  in (`Class, ( nom, mult, inherit, attrib, oper, const, state_m))
-	      
-let mk_assoc( x : Any ) : association =
+	  in let state_m = mk_state_m(id)
+	  in [ (`Class, ( nom, mult, assoc, inherit, attrib, oper, const, state_m)) ]
+    | _ -> print(string_of(x));raise "mk_class()"
+
+let mk_attrib( x : Any, cl : Any ) : [ attribute* ] =
   match x with
+    | <UML:Attribute name=nom&Latin1 ..>[ mul::<UML:StructuralFeature\.multiplicity ..>_? 
+					  typ&<UML:StructuralFeature\.type ..>_ 
+					  ini::<UML:Attribute\.initialValue ..>_?
+					] -> 
+      if nom = ""
+      then []
+      else 
+	let mult = 
+	  match mul with 
+	    | [] -> (`Multiplicity, (`Range, ("1", "1")))
+	    | [ t _* ] -> mk_mult(t)
+	in let att_type = mk_type(typ, cl)
+	in let init_val = 
+	    match ini with
+	      | [ <UML:Attribute\.initialValue ..>[ exp::<UML:Expression ..>_ _* ] ] -> mk_expr(exp)
+	      | _ -> ""
+	in [ (`Attribute, (nom, mult, att_type, init_val)) ]
+    | _ -> raise "mk_attrib()"
+
+let mk_oper( x : Any, cl : Any) : [ operation* ] =
+  match x with 
+    | <UML:Operation name=nom&Latin1 ..>[ ( par::<UML:BehavioralFeature\.parameter ..>_ | _* ) ] ->
+      if nom = ""
+      then [] 
+      else
+	let oper_in = mk_oper_in(par, cl)
+	in let oper_out = mk_oper_out(par, cl)
+	in [ (`Operation, (nom, oper_in, oper_out)) ]
+    | _ -> raise "mk_oper()"
+
+let mk_oper_in( x : [ Any* ], cl : Any) : [ parameter* ] =
+  match x with
+    | [] -> [] 
+    | [ <UML:BehavioralFeature\.parameter ..>[ <UML:Parameter kind=kind name=nom&Latin1 ..>[ typ&<UML:Parameter\.type ..>_ _* ] _* ] 
+	  q::_* 
+      ] ->
+	if ( kind = "return" )
+	then mk_oper_in(q, cl)
+	else 
+	  let par_type = mk_type(typ, cl)
+	  in [(`Parameter, (nom, par_type))]@mk_oper_in(q, cl)
+    | _ -> raise "mk_oper_in()"
+
+let mk_oper_out( x : [ Any* ], cl : Any ) : [ parameter* ] =
+  match x with
+    | [] -> [] 
+    | [ <UML:BehavioralFeature\.parameter ..>[ <UML:Parameter kind=kind name=nom&Latin1 ..>[ typ&<UML:Parameter\.type ..>_ _* ] _* ] 
+	  q::_* 
+      ] ->
+	if not( kind = "return" )
+	then mk_oper_out(q, cl)
+	else 
+	  let par_type = mk_type(typ, cl)
+	  in [(`Parameter, (nom, par_type))]@mk_oper_out(q, cl)
+    | _ -> raise "mk_oper_out()"
+
+let get_inherit( child_id : Latin1 ) : [ inheritance* ] =
+  let parent_ids = 
+    select idp 
+    from <UML:Generalization ..>[ <UML:Generalization\.child ..>[ <(`UML:Class | `UML:AssociationClass) xmi\.idref=idc ..>_ ]
+				  <UML:Generalization\.parent ..>[ <(`UML:Class | `UML:AssociationClass) xmi\.idref=idp ..>_ ]  
+				] in !generalizations
+    where idc = child_id  
+  in let parent_names = 
+    transform parent_ids with
+	| p_id -> select nom 
+	  	  from
+	          	<(`UML:Class | `UML:AssociationClass) xmi\.idref=id name=nom ..>_ in !classes
+		  where id = p_id
+  in transform parent_names with
+	| "" -> []	
+      	| p_name&Latin1 -> [ (`Generalization, (`Parent, p_name)) ]
+	
+
+let get_const( id : Latin1 ) : [ ocl_constraint* ] =
+  let comment = 
+    select cst
+    from <UML:Comment body=cst ..>[ <UML:Comment\.annotatedElement ..>[ <(`UML:Class | `UML:AssociationClass ) xmi\.idref=idc ..>_ ] _* ] in !comments
+    where idc = id
+  in let constraint =
+    select cst
+    from <UML:Constraint ..>[ <UML:Constraint\.body ..>[ <UML:BooleanExpression body=cst ..>_ _* ]
+			      <UML:Constraint\.constrainedElement ..>[ <(`UML:Class | `UML:AssociationClass ) xmi\.idref=idc ..>_ _* ]
+			    ] in !constraints
+    where idc = id
+  in transform comment@constraint with 
+    | "" -> []
+    | x&Latin1 -> [ x ]
+
+
+let mk_assoc( x : Any ) : [ association* ] =
+  match x with
+    | <UML:Association  ..>[ <UML:Association\.connection>[ assEnd1&<UML:AssociationEnd ..>_
+							    assEnd2&<UML:AssociationEnd ..>_ 
+							    _*
+							  ]  
+			   ] ->
+      let assoc_name = match x with
+	| <UML:Association name=nom&Latin1 ..>_ -> nom
+	| _ -> ""
+      in let (isNav, id1) = match assEnd1 with
+	| <UML:AssociationEnd isNavigable=isNav ..>[ _* <UML:AssociationEnd\.participant ..>[ <UML:Class xmi\.idref=id ..>_ ]] -> (isNav, id)
+	| <UML:AssociationEnd isNavigable=isNav ..>[ _* <UML:AssociationEnd\.participant ..>[ <UML:AssociationClass xmi\.idref=id ..>_ ]] -> (isNav, id)
+	| _ -> ("", "")
+      in let id2 = match  assEnd2  with
+	| <UML:AssociationEnd ..>[ _* <UML:AssociationEnd\.participant ..>[ <UML:Class xmi\.idref=id ..>_ ]] -> id
+	| <UML:AssociationEnd ..>[ _* <UML:AssociationEnd\.participant ..>[ <UML:AssociationClass xmi\.idref=id ..>_ ]] -> id
+	| _ -> ("", "") 
+      in let nom1 = 
+	  (
+	    select nom 
+	    from <UML:Class name=nom xmi\.id=id ..>_ in !classes
+	    where id = id1
+          )
+      in let nom2 =
+	  (
+            select nom 
+	    from <UML:Class name=nom xmi\.id=id ..>_ in !classes
+	    where id = id2
+          )
+      in let roleType1 = match nom1 with
+	| [ n&Latin1 _* ] -> n
+	| _ -> ""
+      in let roleType2 = match nom2 with
+	| [ n&Latin1 _* ] -> n
+	| _ -> ""	    
+      in if not( ( roleType1 = "" ) || (roleType2 = "" ) )
+	then 
+	  let nom = 
+	    if assoc_name = ""
+	    then "assoc_"@roleType1@"_"@roleType2
+	    else assoc_name
+	  in let role1 = mk_role(assEnd1, roleType1)
+	  in let role2 = mk_role(assEnd2, roleType2)
+	  in let roles =
+	      if not( isNav = "true" )
+	      then [ role1 role2 ]
+	      else [ role2 role1 ]
+	  in [ (`Association, (nom, roles)) ]
+	else []
+    | _ -> print(string_of(x));raise "mk_assoc()"
+	
+let mk_role( x : Any, roleType : Latin1 ) : role =
+  match x with
+    | <UML:AssociationEnd aggregation=aggType ..>[ mul&<UML:AssociationEnd\.multiplicity ..>_ _* ] ->
+      let nom = match x with 
+	| <UML:AssociationEnd name=n&Latin1 ..>_ -> n
+	| _ -> ""
+      in let agg = match aggType with
+	| "aggregate" -> `Aggregate
+	| "composite" -> `Composite
+	| _ -> `Ass_end
+      in let mult = mk_mult(mul)
+      in (`Role, (nom, agg, mult, (`Role_type, roleType)))
+    | _ -> print(string_of(x));raise "mk_role()"
+
+let mk_mult( x : Any) : multiplicity =
+  match x with
+    | <UML:AssociationEnd\.multiplicity ..>[ m&<UML:Multiplicity ..>_ _* ] -> mk_mult(m)
+    | <UML:Multiplicity ..>[ m&<UML:Multiplicity\.range ..>_ _* ] -> mk_mult(m)
+    | <UML:Multiplicity\.range ..>[ m&<UML:MultiplicityRange ..>_ _* ] -> mk_mult(m)
+    | <UML:MultiplicityRange lower=lw&Latin1 upper=up&Latin1 ..>_ ->
+      let low = 
+	if( lw = "-1")
+	then "*"
+	else lw
+      in let upp = 
+	  if( up = "-1")
+	  then "*"
+	  else up
+      in (`Multiplicity, (`Range, (low, upp)))
+    | _ -> print(string_of(x));raise "mk_mult()"
+
+let mk_expr( x : Any ) : Latin1 =
+  match x with
+    | <UML:Expression body=exp&Latin1 ..>_ -> exp
+    | _ -> raise "mk_expr()"
+
+let mk_type( x : Any, cl : Any ) : attribute_type =
+  match x with 
+    | <UML:StructuralFeature\.type ..>[ <UML:DataType xmi\.idref=id ..>_ _* ]
+    | <UML:StructuralFeature\.type ..>[ <UML:Class xmi\.idref=id ..>_ _* ]
+    | <UML:StructuralFeature\.type ..>[ <UML:AssociationClass xmi\.idref=id ..>_ _* ]
+    | <UML:Parameter\.type ..>[ <UML:DataType xmi\.idref=id ..>_ _* ]
+    | <UML:Parameter\.type ..>[ <UML:Class xmi\.idref=id ..>_ _* ]
+    | <UML:Parameter\.type ..>[ <UML:AssociationClass xmi\.idref=id ..>_ _* ] ->
+      let search_class( id : Any, cl : Any ) : [ Any* ] =
+	(
+	  select nom 
+	    from
+	  <UML:Namespace\.ownedElement ..>
+	    [
+	      <UML:DataType ..>
+		[
+		  <(`UML:DataType | `UML:Class | `UML:AssociationClass) xmi\.idref=idt name=nom ..>_ 
+		]
+	    ] in [cl]/<UML:Namespace\.ownedElement ..>_    
+		   where idt = id
+         )
+      in let search_package( id : Any) : [ Any* ] =
+	 (
+	   select nom
+	     from
+	   <UML:Package ..>
+	     [ 
+	       <UML:Namespace\.ownedElement ..>
+		 [ 
+		   <UML:Package ..>
+		     [
+		       <UML:Namespace\.ownedElement ..>
+			 [
+			   <(`UML:DataType | `UML:Class | `UML:AssociationClass) xmi\.idref=idt name=nom ..>_ 
+			 ]
+		     ]
+		 ]
+	     ] in !packages
+		    where idt = id
+          )
+      in let search_classes( id : Any ) : [ Any* ] =
+	  (
+	    select (`Att_type, nom)
+	      from
+	    <(`UML:Class | `UML:AssociationClass) xmi\.idref=idt name=nom ..>_ in !classes
+		where idt = id
+          )
+      in let typ =
+	  (
+	    (* First, we search the type into the class the attribute belongs to *)
+	    match search_class(id, cl) with
+	      | [] -> 
+		  (* If we did not find it, we search for it into the packages *)
+		  search_package(id)
+	      | t -> t
+	  )
+      in 
+	( 
+	  match typ with 
+	    | [] -> 
+		(* If we did not found it, we try to find it among the classes *)
+		( 
+		  match search_classes(id) with
+		    | [ nom&Latin1 _* ]-> (`Att_type, nom)
+		    | _ -> `Undefined
+		)
+	    | [ "boolean" _* ]
+	    | [ "Boolean" _* ] -> `Boolean
+	    | [ "char" _* ]
+	    | [ "Character" _* ] -> `Char
+	    | [ "int" _* ]
+	    | [ "Integer" _* ] -> `Integer
+	    | [ "float" _* ]
+	    | [ "Float" _* ]
+	    | [ "double" _* ]
+	    | [ "Double" _* ] -> `Real
+	    | [ "String" _* ] -> `Str
+	    | _ -> `Undefined
+	)
+    | _ -> print(string_of(x)); raise "mk_type()"
+
+let mk_state_m( id : Latin1) : [ state_machine* ] =
+  (* get the state machines corresponding to the given id *)
+  let st_machines = 
+    select x 
+    from
+      x in !state_machines ,
+      <UML:StateMachine\.context ..>
+	[
+	  <UML:Class xmi\.idref=idc ..>_
+	    _*
+	] in [x]/<UML:StateMachine\.context ..>_
+    where idc = id
+  (*then translate them *)
+  in map st_machines with
+    | <UML:StateMachine name=nom&Latin1 ..>[ ( st::<UML:StateMachine\.top ..>_
+					     | tr::<UML:StateMachine\.transitions ..>_
+					     | _ )*
+					   ] -> (`State_machine, (nom, mk_states(get_all_states(st)), mk_transitions(tr,get_all_states(st))))
+    | _ -> raise "mk_state_m()"
+
+let get_all_states( sm_top : [ Any* ] ) : [ Any* ] =
+  let ps = select x from
+    x in sm_top//<UML:Pseudostate ..>_
+  in let ss = select x from
+    x in sm_top//<UML:SimpleState ..>_
+  in let fs = select x from
+    x in sm_top//<UML:FinalState ..>_
+  in ps@ss@fs
+
+
+let mk_states( states : [ Any* ]) : [ state* ] =
+  let mk_state( st : Any ) : [ state* ] =
+    match st with
+      | <UML:Pseudostate name=nom&Latin1 ..>_ -> if not( nom = "") then [ (`Pseudostate, nom) ] else []
+      | <UML:SimpleState name=nom&Latin1 ..>_ -> if not( nom = "") then [ (`Simplestate, nom) ] else []
+      | <UML:FinalState name=nom&Latin1 ..>_ -> if not( nom = "") then [ (`Finalstate, nom) ] else []
+(*
+      | <_ ..>[] -> []
+      | <_ ..>[ c::_* ] -> mk_states(c)
+*)
+      | _ -> raise "mk_states()"
+  in match states with
+    | [] -> []
+    | [ t q::_* ] -> (mk_state(t))@mk_states(q)
+
+let mk_transitions( trans : [ Any* ], states : [ Any* ]) : [ transition* ] =
+  let mk_transition(tr : Any) : [ transition* ] =
+    match tr with
+      | <UML:StateMachine\.transitions ..>[ (c::<UML:Transition ..>_ | _)* ] -> mk_transitions(c, states)
+      | <UML:Transition ..>[ ( tri::<UML:Transition\.trigger ..>_
+			     | src::<UML:Transition\.source ..>_
+			     | trg::<UML:Transition\.target ..>_
+			     | gua::<UML:Transition\.guard ..>_
+			     | eff::<UML:Transition\.eff ..>_
+			     | _ )* 
+			   ] ->
+	let nom = match tr with
+	  | <UML:Transition name=n&Latin1 ..>_ -> n
+	  | _ -> ""
+	in let so = match src with
+	  | [ <UML:Transition\.source ..>[ s&<(`UML:Pseudostate | `UML:SimpleState | `UML:FinalState) ..>_ ] ] -> mk_trans_state(s, states)
+	  | _ -> mk_trans_state([], states)
+	in let ta = match trg with
+	  | [ <UML:Transition\.target ..>[ t&<(`UML:Pseudostate | `UML:SimpleState | `UML:FinalState) ..>_ ] ] -> mk_trans_state(t, states)
+	  | _ -> mk_trans_state([], states)
+	in let ev = mk_event(tri)
+	in let gu = mk_guard(gua)
+	in let ac = mk_action(eff)
+	in [ (`Transition, (nom, (`Source, so), (`Target, ta), ev, gu, ac)) ]
+      | _ -> []
+  in match trans with
+    | [] -> []
+    | [ t q::_* ] -> (mk_transition(t))@mk_transitions(q, states)
+
+let mk_trans_state( st : Any, states : [ Any* ] ) : state =
+  let id = match st with
+    | <_ xmi\.idref=idref ..>_ -> idref
+    | _ -> raise "mk_trans_state() 1"
+  in let st_name =
+    ( 
+      select nom 
+      from
+        <(`UML:Pseudostate | `UML:SimpleState | `UML:FinalState ) name=nom xmi\.id=idref ..>_ in states
+      where idref = id
+    )
+  in let nom =
+      match st_name with
+	| [ n&Latin1 _* ] -> n
+	| _ -> raise "mk_trans_state() 2"
+  in match st with
+    | <UML:Pseudostate ..>_ -> (`Pseudostate, nom)
+    | <UML:SimpleState ..>_ -> (`Simplestate, nom)
+    | <UML:FinalState ..>_ -> (`Finalstate, nom)
+    | _ -> raise "mk_trans_state() 3" 
+
+let mk_event( trigger : [ Any* ] ) : event =
+  let id = match trigger with
+    | [ <UML:Transition\.trigger ..>[ <UML:CallEvent xmi\.idref=idref ..>_ ] ] -> idref
+    | [] -> ""
+    | _ -> raise "mk_event()"
+  in let ev = 
+      (
+	select nom
+	from
+          <UML:CallEvent xmi\.id=idref name=nom ..>_ in !events
+	where idref = id
+      )
+  in match ev with
+    | [ e&Latin1 _* ] -> e
+    | _ -> ""
+	
+let mk_guard( gua : [ Any*] ) : guard =
+  match gua with
+    | [ <UML:Transition\.guard ..>[ <UML:Guard name=nom&Latin1 ..>_ _* ] ] -> nom
+    | [] -> ""
+    | _ -> raise "mk_guard()"
+      
+
+let mk_action( eff : [ Any*] ) : action =
+  match eff with
+    | [ <UML:Transition\.effect ..>[ <UML:CallAction name=nom&Latin1 ..>_ _* ] ]-> nom
+    | [] -> ""
+    | _ -> raise "mk_action()"
+
+
+let umlparser( file : Latin1 ) : model =
+  let xmi = load_xml file
+  in
+    mod := get_model( xmi ); 
+    classes := get_classes( !mod);
+    packages := get_packages( !mod);
+    generalizations := get_generalizations( !mod);
+    comments := get_comments( !mod);
+    constraints := get_constraints( !mod);
+    state_machines := get_state_machines( xmi );
+    events := get_events( !mod);
+    mk_model( !mod );;
+
+(*
+let m = umlparser "PN.xmi"
+
+in print(string_of( m ))
+*)
