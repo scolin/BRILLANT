@@ -96,10 +96,15 @@ val eds_ref_params : Project.t -> Blast.id -> Po_adt.t list
 (**Generate EDS PO related to refinements' initialisation
 @author Tisserant Pierre
 @param expr the expr to be parsed*)
-val eds_ref_invariant : Project.t -> Blast.id -> Po_adt.t list
+val eds_ref_initialization : Project.t -> Blast.id -> Po_adt.t list
 
 
-(**Generate EDS PO related to refinements' initialisation
+(**Generate EDS PO related to refinements' invariant
 @author Tisserant Pierre
 @param expr the expr to be parsed*)
-val eds_ref_invariant_2 : Project.t -> Blast.id -> Po_adt.t list
+val eds_ref_invariant : Project.t -> Blast.id -> Po_adt.t list
+
+(**Generate EDS PO related to refinements' operations
+@author Tisserant Pierre
+@param expr the expr to be parsed*)
+val eds_ref_operation : Project.t -> Blast.id -> Po_adt.t list

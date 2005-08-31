@@ -78,7 +78,7 @@ let rec args =
      "\t\t debug mode");
   ]
     
-let treat_machine project mchid dir=
+let treat_machine project mchid=
   begin
     Gop.gop_machine project mchid !output_directory;
     Gop.gop_refinement project mchid !output_directory;
@@ -102,7 +102,7 @@ let process_file filename =
 	   let parsed_machines=Parser_lib.overParse !include_directories filename in
 	   let built_project=Project.buildProject parsed_machines in
 	   let (mchid, _)=Project.find_name built_project (Bfile.root_name filename) in
-	     treat_machine built_project mchid !output_directory
+	     treat_machine built_project mchid
   end
    
  
@@ -119,7 +119,7 @@ let process_project filename =
 	   let built_project=Project.build_project parsed_machines in
 	   let mchids=Project.machines_ids built_project in
 	     List.iter
-	       (fun i -> treat_machine built_project i !output_directory)
+	       (fun i -> treat_machine built_project i)
 	       mchids
   end
  *)   
@@ -136,7 +136,7 @@ let process_project filename =
 	   let built_project=Project.buildProject parsed_machines in
 	   let mchids=Project.machines_ids built_project in
 	     List.iter
-	       (fun i -> treat_machine built_project i !output_directory)
+	       (fun i -> treat_machine built_project i)
 	       mchids
   end
     

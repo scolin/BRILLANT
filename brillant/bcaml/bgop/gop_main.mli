@@ -55,7 +55,7 @@ val args : (Arg.key * Arg.spec * Arg.doc) list
 
 (**Create all POs for the given project and machine
 @author Samuel Colin*)
-val treat_machine : Project.t -> Blast.id -> 'a -> unit
+val treat_machine : Project.t -> Blast.id -> unit
 
 (**Create all POs for the given project and machine
 @author Samuel Colin*)

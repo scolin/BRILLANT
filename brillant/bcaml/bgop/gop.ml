@@ -17,9 +17,7 @@ let eds_generation = ref false
 
 let set_atelierB_generation () = atelierB_generation:=true
 
-
 let set_bbook_generation () = bbook_generation:=true
-
 
 let set_eds_generation () = eds_generation := true
 
@@ -112,7 +110,7 @@ let eds_pos=[
   (Beds.eds_generate_precondition, "Checking non-sens precondition of operation");
   (Beds.eds_generate_operations, "Checking non-sens operation")]
 
-(*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donenr la bonne fonction de génération à po_generate*)
+(*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donner la bonne fonction de génération à po_generate*)
 let gop_machine project mchid output_directory=
   let _ = Error.debug ("Entering gop_machine") in
   let generate description genfunction=
