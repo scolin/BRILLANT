@@ -77,12 +77,14 @@ JARNAME         = GRAMMAR.jar
 
 
 javafiles =  		\
-		ExpressionTokenTypes.java		ExpressionLexerTokenTypes.java					\
-		ExpressionLexer.java			ExpressionParser.java	\
-		BTokenTypes.java			BLexerTokenTypes.java						\
-		BLexer.java  				BParser.java							\
-		BPrimeTokenTypes.java			BPrimeLexer.java   			BPrimeParser.java	\
-		BEventTokenTypes.java 			BEventLexer.java 			BEventParser.java 	\
+		ExpressionTokenTypes.java		ExpressionLexerTokenTypes.java	\
+		ExpressionLexer.java			ExpressionParser.java		\
+		BTokenTypes.java			BLexerTokenTypes.java		\
+		BLexer.java  				BParser.java			\
+		BPrimeTokenTypes.java			BPrimeLexerTokenTypes.java					\
+		BPrimeLexer.java   			BPrimeParser.java		\
+		BEventTokenTypes.java 			BEventLexerTokenTypes.java 	\
+		BEventLexer.java 			BEventParser.java 		\
 		BSystemTokenTypes.java			BSystemLexer.java 			BSystemParser.java 	\
 		ExpressionTreeWalkerTokenTypes.java	ExpressionTreeWalker.java    					\
 		TreeWalkerTokenTypes.java		TreeWalker.java    						\
@@ -102,24 +104,26 @@ javafiles =  		\
 
 classfiles =  		\
 		ExpressionTokenTypes.class		ExpressionLexerTokenTypes.class					\
-		ExpressionLexer.class			ExpressionParser.class	\
+		ExpressionLexer.class			ExpressionParser.class					\
 		BTokenTypes.class			BLexerTokenTypes.class	 				\
 		BLexer.class                    	BParser.class						\
 		ExpressionTreeWalkerTokenTypes.class	ExpressionTreeWalker.class    				\
 		BSystemTokenTypes.class			BSystemLexer.class       	BSystemParser.class	\
-		BPrimeTokenTypes.class   		BPrimeLexer.class		BPrimeParser.class	\
-		BEventTokenTypes.class 			BEventLexer.class       	BEventParser.class	\
+		BPrimeTokenTypes.class   		BPrimeLexerTokenTypes.class   				\
+		BPrimeLexer.class			BPrimeParser.class					\
+		BEventTokenTypes.class 			BEventLexerTokenTypes.class 			\
+		BEventLexer.class       		BEventParser.class	\
 		TreeWalkerTokenTypes.class		TreeWalker.class                 			\
-		BXML.class 				BXMLTokenTypes.class						\
-		POTokenTypes.class  			generic.class		\
+		BXML.class 				BXMLTokenTypes.class					\
+		POTokenTypes.class  			generic.class						\
 		PO_GSLTokenTypes.class			Substitution.class      				\
-		GSLTokenTypes.class		GSL.class		\
+		GSLTokenTypes.class			GSL.class						\
 		POWalker.class				POWalkerTokenTypes.class				\
 		SystemTreeWalkerTokenTypes.class	SystemTreeWalker.class           	                \
 		NormalizeTokenTypes.class		Normalize.class            	 			\
 		EventTreeWalkerTokenTypes.class		EventTreeWalker.class           			\
 		BTypingTokenTypes.class			BTyping.class						\
-		BCodeGeneratorTokenTypes.class		BCodeGenerator.class 			\
+		BCodeGeneratorTokenTypes.class		BCodeGenerator.class 					\
 		GeneralisedSubstitutionLanguageTokenTypes.class		GeneralisedSubstitutionLanguageLexer.class 	\
 		GeneralisedSubstitutionLanguageParser.class	
 
@@ -148,7 +152,7 @@ html :
 
 # Sans DEBUG
 # ----------
-ExpressionLexer.java ExpressionTokenTypes.java ExpressionParser.java: Expression.g
+ExpressionLexer.java ExpressionLexerTokenTypes.java ExpressionTokenTypes.java ExpressionParser.java: Expression.g
 	@echo "Generation du langage des Expressions"
 	$(ANTLR) Expression.g 2> Expression.g.err
 
@@ -185,7 +189,7 @@ typingTrace : B.g
 
 # Generation du BPRIME
 # --------------------
-BPrimeLexer.java BPrimeParser.java BPrimeTokenTypes.java : B.g BPrime.g
+BPrimeLexer.java BPrimeLexerTokenTypes.java BPrimeParser.java BPrimeTokenTypes.java : B.g BPrime.g
 	@echo "Generation du langage BPrime"
 	$(ANTLR) -glib "expandedB.g" BPrime.g 2> BPrime.g.err
 
@@ -204,7 +208,7 @@ SystemTreeWalker.java SystemTreeWalkerTokenTypes.java : ExpressionTreeWalker.g T
 
 # Generation du BEvent 
 # ---------------------
-BEventLexer.java BEventParser.java BEventTokenTypes.java : B.g BEvent.g
+BEventLexer.java BEventLexerTokenTypes.java BEventParser.java BEventTokenTypes.java : B.g BEvent.g
 	@echo "Generation du langage BEvent "
 	$(ANTLR) -glib "expandedB.g" BEvent.g 2> BEvent.g.err
 #	$(ANTLR) -trace -glib "expandedB.g" BEvent.g
@@ -216,8 +220,8 @@ BEventLexer.java BEventParser.java BEventTokenTypes.java : B.g BEvent.g
 # Normalizateur
 NormalizeTokenTypes.java Normalize.java : BTokenTypes.java Normalize.g
 	@echo "Generation du Normalisateur"
-	$(ANTLR)  Normalize.g 2> Normalize.g.err
-#	$(ANTLR) -trace Normalize.g 2> Normalize.g.err
+#	$(ANTLR)  Normalize.g 2> Normalize.g.err
+	$(ANTLR) -trace Normalize.g 2> Normalize.g.err
 
 
 # Normalizateur
@@ -255,7 +259,7 @@ BTyping.java BTypingTokenTypes.java : BTokenTypes.java BTyping.g
 
 # Generation du GOP
 # -----------------
-generic.java POTokenTypes.java : B.g generic.g
+POTokenTypes.java generic.java : B.g generic.g
 	@echo "Generation du GOP pour le langage B"
 	$(ANTLR) -glib "Expression.g" generic.g 2> generic.g.err
 

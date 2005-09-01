@@ -5,7 +5,7 @@
 //	Descripton	:	A grmmar for the special substitution ":=" tools written in ANTLR
 //
 //	
-//	Copyright 2001-2003 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 // Releases

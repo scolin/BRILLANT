@@ -25,9 +25,11 @@
 // September 2004  v 1.1
 //       Add informations and service for variable implementation
 //       Add ErrorMessages treatment
-
 // September 2004  v 1.2
 //       Add an operation currentScopeWithoutComponent
+// August    2005  v 1.3
+//       Correct the lookup operation (see BUG number 20).
+//       Research a Name always in scopedName.
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.
@@ -185,8 +187,8 @@ public class MySymbolTable
 
 	    buf.append(e.nextElement().toString());
 	}
-      return buf.toString();
 
+	return buf.toString();
     }
 
     /**
@@ -243,11 +245,11 @@ public class MySymbolTable
 	debugging.println("CLASS MySymbolTable, OP lookupNameInCurrentScope, PARAMETER name = " + name);
 
 	String scope       = currentScopeAsString();
-	String scopedName;
-	MyNode tnode       = (MyNode) symbolTable.get(name);
+	String scopedName  = addScopeToName(scope, name);
+	MyNode tnode       = (MyNode) symbolTable.get(scopedName);
 
 	debugging.println( "\n"+ this.toString() );
-
+ 
 	while (tnode == null && scope != null) 
 	{
 	    scopedName = addScopeToName(scope, name);
@@ -256,7 +258,7 @@ public class MySymbolTable
 
 	    tnode = (MyNode) symbolTable.get(scopedName);
 	    scope = removeOneLevelScope(scope);
-	}
+	};
 
 	return tnode;
     }

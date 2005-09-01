@@ -20,7 +20,9 @@
 //      - Change LExpression in Expression
 //  November 2004
 //      - Add basic functor
-
+//  August   2005
+//      - Correct Identifer rules by introduction of protected rules
+//        called DIGIT and ALPHA 
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -57,7 +59,7 @@ class ExpressionParser extends Parser;
 options 
 {
     exportVocab			        =	ExpressionLexer;// Call its vocabulary "predicate" 
-    k				            =	1;		        // k tokens lookahead
+    k				            =	2;		        // k tokens lookahead
 
     codeGenMakeSwitchThreshold 	= 	2;  		    // Some optimizations
     codeGenBitsetTestThreshold 	= 	3;
@@ -122,35 +124,58 @@ analyse_predicate :
         }
     ;
 
+// A (possibly-qualified) B identifier.  
+// We start with the first B_IDENTIFIER 
+// and expand its name by adding dots and following B_IDENTIFIER
 
-
-protected
+// Dans cette regle, nous introduisons la gestion de la table des symboles 
 nameRenamed	:
-		    B_IDENTIFIER (B_POINT^ B_IDENTIFIER)*
+        B_IDENTIFIER 
+        (
+            B_POINT^ 
+            B_IDENTIFIER
+        )*
 ;
 
-protected
 nameRenamedDecorated:
-		    nameRenamed (B_CPRED^)?
+        nameRenamed 
+        (
+            B_CPRED^
+        )?
 ;
 
+// Some usefull list of specific objects
+
+/**
+ * Is_rec 	is applicable for no typing predicate
+ * Is_record    is applicable for    typing predicate (expression)
+ **/
 
 is_struct	:
-		    "struct"^ B_LPAREN! listRecord B_RPAREN!
+        "struct"^ 
+            B_LPAREN! 
+                listRecord 
+            B_RPAREN!
 ;
 
-
-is_record		:
-            "rec"^    B_LPAREN! listRecord B_RPAREN!
+is_rec:
+        "rec"^
+            B_LPAREN! 
+                listRecord 
+            B_RPAREN!
 ;
 
-protected
+is_record	:
+        is_rec
+    |	is_struct
+;
+
 listRecord	:
-		    a_record 
-            (   
-                B_COMMA^ 
-                a_record
-            )*
+        a_record 
+        (   
+            B_COMMA^ 
+            a_record
+        )*
 ;
 
 /**
@@ -160,7 +185,6 @@ listRecord	:
  *
  * On change le : en SELECTOR pour retirer les conflits dans les treewalker
  **/
-protected
 a_record	:		
                 (B_IDENTIFIER B_INSET^) => B_IDENTIFIER a:B_INSET^ {#a.setType(B_SELECTOR);} cfunctional_set
 			|	cfunctional_set
@@ -168,29 +192,38 @@ a_record	:
 		;
 
 
-protected
 listPredicate	:
-		    predicate ( B_COMMA^ predicate )*
+        predicate 
+        ( 
+            B_COMMA^ 
+            predicate 
+        )*
 ;
 
-protected
 list_identifier	:
- 		    B_IDENTIFIER  ( B_COMMA^ B_IDENTIFIER )*
+        B_IDENTIFIER  
+        ( 
+            B_COMMA^ 
+            B_IDENTIFIER 
+        )*
 ;
 
-protected
 list_New_Predicate:
-		    new_predicate 	(B_COMMA^ new_predicate)*
+        new_predicate
+        (
+            B_COMMA^ 
+            new_predicate
+        )*
 ;
 
 new_predicate	:
-		        expression
-				(
-					(	B_SEMICOLON^
-					|	B_PARALLEL^
-					) 
-					predicate
-				)* 
+        expression
+        (
+            (	B_SEMICOLON^
+            |	B_PARALLEL^
+            ) 
+            predicate
+        )* 
 ;
 
 
@@ -240,7 +273,6 @@ predicate	:
 				)*
     ;
 
-protected
 clogical_1	:
 		        clogical_2 
 				( 
@@ -252,18 +284,17 @@ clogical_1	:
     ;
 
 // On inhibe juste le typing
-protected
 clogical_2	:
 		        csubset_description
 			 	( 
-					( 	B_EQUIV^ 
+					( 	
+                            B_EQUIV^ 
 				    	|	B_EQUAL^  
 					) 
 					csubset_description
 				)*
     ;
 
-protected
 csubset_description:
 		        cextended_pair
 				(
@@ -277,7 +308,6 @@ csubset_description:
 				)*
     ;
 
-protected
 cextended_pair	:
 		        carithmetic_3	
 				( 
@@ -289,7 +319,6 @@ cextended_pair	:
 				)*
 ;
 
-protected
 carithmetic_3	:
                 csequence_description
 				(
@@ -304,7 +333,6 @@ carithmetic_3	:
 				)*
 ;
 
-protected
 csequence_description:
                 cset_description 
 				(
@@ -322,13 +350,11 @@ csequence_description:
 //	Afin de traiter le cas particulier de bool(xx:INT) qui 
 //	n'est pas permis pour f(x+1)
 //	On a une expression dans bool(E) car il peut y avoir l'appartenance
-protected
 cset_description :
                 "bool"^ B_LPAREN! expression B_RPAREN!
 			|	cfunctional_set
 ;
 
-protected
 cfunctional_set	:
                 cfunctional_const_set 
 				(
@@ -345,7 +371,6 @@ cfunctional_set	:
 				)*
 ;
 
-protected
 cfunctional_const_set:
                 cset_constructors     
 				(
@@ -361,7 +386,6 @@ cfunctional_const_set:
 				)*
 ;
 
-protected
 cset_constructors:
                 cpaire 
 				(
@@ -372,28 +396,23 @@ cset_constructors:
 				)*
 ;
 
-protected
 cpaire		:
                 carithmetic_0	( B_MAPLET^ carithmetic_0)*
 ;
 
-protected
 carithmetic_0	:
                 carithmetic_1 	( ( B_POWER^ |B_MULT^)		carithmetic_1)*	
 ;
 
-protected
 carithmetic_1	:
                 carithmetic_2 	( (B_DIV^ | "mod"^) 		carithmetic_2)*
 ;
 
-protected
 carithmetic_2	:
                 cbases 	( (B_ADD^ | B_MINUS^) 			cbases)*
 ;
 
 // Dans la regle suivante on remplace <t,u> par [t,u]
-protected
 cbases		:
                 B_SEQEMPTY
 			|	B_BRACKOPEN^ 	listPredicate B_BRACKCLOSE!
@@ -407,14 +426,12 @@ cbases		:
 ;
 
 // Dans un ensemble il peut y avoir 
-protected
 cvalue_set	:
-                (list_var B_SUCH) 	=> list_var 	 B_SUCH^  expression
+                (alist_var B_SUCH) 	=> alist_var 	 B_SUCH^  expression
             |	    			       predicate 	(B_COMMA^ predicate)*
 ;
 
 // Dans la egle on renomme +aa en unary_add aa idem avec -
-protected
 cbasic_value	:
                 a:B_ADD^   {#a.setType(UNARY_ADD);} 	cunary_basic_value_inverted
 			|	b:B_MINUS^ {#b.setType(UNARY_MINUS);} 	cunary_basic_value_inverted
@@ -426,12 +443,10 @@ cbasic_value	:
 ;
 
 // On a eu un cas ff~(..)~[ .. ]~
-protected
 cunary_basic_value_inverted:
 	            cunary_basic_value (B_TILDE^)?
 ;
 
-protected
 cunary_basic_value:
                 predInvertedParamInvertedQuoted 
 				(	c:B_BRACKOPEN^ {#c.setType(APPLY_TO);}  
@@ -443,7 +458,6 @@ cunary_basic_value:
 
 // Attention on en fait peut etre beaucoup
 //		( ....)' (.....)
-protected
 predInvertedParamInvertedQuoted:
 				predInvertedParamInverted 
 				(
@@ -451,19 +465,16 @@ predInvertedParamInvertedQuoted:
 				)*
 ;
 
-protected
 predInvertedParamInverted:	
         predInvertedParam (B_TILDE^)?
 		;
 
-protected
 predInvertedParam:		
         predParentInverted (B_LPAREN^ list_New_Predicate B_RPAREN!)*
 		;
 
 // For all functor who are reserved word in B grammar.
 // in some case I can write ran(f) or ran f
-protected
 predParentInverted:	
                     r:"ran"^  {#r.setType(B_RAN);}  	pred_parent (B_TILDE^)? 
 				|   n:"not"^  {#n.setType(B_NOT);}  	pred_parent (B_TILDE^)?
@@ -475,7 +486,6 @@ predParentInverted:
 						 
 ;
 
-protected
 pred_parent	:
                 c:B_LPAREN^ {#c.setType(PARENT);}
                     pred_func_composition
@@ -483,7 +493,6 @@ pred_parent	:
 			|	nameRenamedDecorated 
 ;
 
-protected
 pred_func_composition:
                 predicate 
 				( 
@@ -506,13 +515,13 @@ expression
                 logical_1 		(B_IMPLIES^		logical_1)*
 		;
 
-protected
 logical_1	:
                 logical_2 		(("or"^ | B_AND^) 	logical_2)*
 		;
 
 logical_2	:		subset_description
-				( ( 	B_EQUIV^ 
+				( 
+                  ( 	B_EQUIV^ 
 				    |	B_EQUAL^  
 				    |	B_INSET^	// Il faut pouvoir prendre en compte f(xx) : T
 				  )   
@@ -520,7 +529,6 @@ logical_2	:		subset_description
 				)*
 		;
 
-protected
 subset_description:
                 extended_pair
 				(
@@ -533,7 +541,6 @@ subset_description:
 				)*
 		;
 
-protected
 extended_pair	:
                 arithmetic_3
 				( 
@@ -561,7 +568,8 @@ arithmetic_3	:
 				)*
 		;
 
-sequence_description:		set_description 
+sequence_description:
+                set_description 
 				(
 					(	B_CONCATSEQ^
 					|	B_PREAPPSEQ^
@@ -572,7 +580,6 @@ sequence_description:		set_description
 				 	set_description
 				)*
 		;
-
 
 set_description :
                 "bool"^ B_LPAREN! expression B_RPAREN!
@@ -600,50 +607,71 @@ functional_set	:
 ;
 
 functional_const_set:
-                basic_constructors 
-				(	
-					(	B_DOMAINRESTRICT^
-					|	B_RANGERESTRICT^
-					|	B_DOMAINSUBSTRACT^
-					|	B_RANGESUBSTRACT^
-					|	B_OVERRIDEFORWARD^
-					|	B_OVERRIDEBACKWARD^
-					|	B_RELPROD^
-					)
-					basic_constructors
-				)*
+    basic_constructors 
+    (	
+        (	B_DOMAINRESTRICT^
+        |	B_RANGERESTRICT^
+        |	B_DOMAINSUBSTRACT^
+        |	B_RANGESUBSTRACT^
+        |	B_OVERRIDEFORWARD^
+        |	B_OVERRIDEBACKWARD^
+        |	B_RELPROD^
+        )
+        basic_constructors
+    )*
 ;
 
-protected
 basic_constructors:
-                new_couple 
-				(
-					(	B_UNION^
-					|	B_INTER^
-					)
-					new_couple
-				)*
+    new_couple 
+    (
+        (	B_UNION^
+        |	B_INTER^
+        )
+        new_couple
+    )*
 ;
 
-protected
 new_couple	:
-                arithmetic_0
-	            (
-                    B_MAPLET^
-                    arithmetic_0
-                )*
+    arithmetic_0
+    (
+        B_MAPLET^
+        arithmetic_0
+    )*
 ;
 
-arithmetic_0	:		arithmetic_1 	( (B_POWER^ | B_MULT^)			arithmetic_1)*	
-		;
+arithmetic_0	:	
+    arithmetic_1 	
+    ( 
+        (
+            B_POWER^ 
+        |   B_MULT^
+        )
+        arithmetic_1
+    )*	
+;
 
-arithmetic_1	:		arithmetic_2 	( (B_DIV^   | "mod"^)   		arithmetic_2)*
-		;
+arithmetic_1	:
+    arithmetic_2 	
+    ( 
+        (
+            B_DIV^   
+        |   "mod"^
+        )
+        arithmetic_2
+    )*
+;
 
-arithmetic_2	:		bases	 	( (B_ADD^   | B_MINUS^) 		bases)*
-		;
+arithmetic_2:
+    bases
+    ( 
+        (
+            B_ADD^   
+        |   B_MINUS^
+        )
+        bases
+    )*
+;
 
-protected
 bases		:
                 basic_sets
 			|	basic_value 				(B_RANGE^ 	arithmetic_0)?
@@ -658,13 +686,11 @@ bases		:
 
 // Dans un ensemble il peut y avoir 
 // Decembre 2000, un seul B_SUCH
-protected
 value_set	:
-            (list_var B_SUCH) 	=> list_var 	(B_SUCH^  expression)
+            (alist_var B_SUCH) 	=> alist_var 	(B_SUCH^  expression)
     |	            			   predicate 	(B_COMMA^ predicate)*
 		;
 
-protected
 basic_value	:
                 a:B_ADD^   {#a.setType(UNARY_ADD);} 	unary_basic_value_inverted
 			|	b:B_MINUS^ {#b.setType(UNARY_MINUS);} 	unary_basic_value_inverted
@@ -675,98 +701,89 @@ basic_value	:
 			|	"FALSE"^
 		;
 
-
 // On a eu un cas ff~(..)~[ .. ]~
-protected
 unary_basic_value_inverted:	unary_basic_value (B_TILDE^)?
 			;
 
-protected
 unary_basic_value:
-                expInvertedParamInvertedQuoted 
-				(	c:B_BRACKOPEN^
+    expInvertedParamInvertedQuoted 
+    (	c:B_BRACKOPEN^
 {
 	#c.setType(APPLY_TO);
 } 
-						predicate 
-				   	B_BRACKCLOSE!
-				)?
-			|	B_NUMBER
-		;
+        predicate 
+        B_BRACKCLOSE!
+    )?
+|	B_NUMBER
+;
 
-protected
 expInvertedParamInvertedQuoted:	
-                expInvertedParamInverted 
-				(
-                    B_QUOTEIDENT^ expInvertedParamInverted
-				)*
-				// Attention on en fait peut etre beaucoup
-				//			( ....)' (.....)
-		;
+    expInvertedParamInverted 
+    (
+        B_QUOTEIDENT^ expInvertedParamInverted
+    )*
+    // Attention on en fait peut etre beaucoup
+    //			( ....)' (.....)
+;
 
-protected
-expInvertedParamInverted:	expInvertedParam (B_TILDE^)?
-		;
+expInvertedParamInverted:
+	expInvertedParam (B_TILDE^)?
+;
 
-protected
 expInvertedParam:
-                expParentInverted 
-				(
-					B_LPAREN^ 
-						list_New_Predicate 
-					B_RPAREN!
-				)*
-		;
+    expParentInverted 
+    (
+        B_LPAREN^ 
+        list_New_Predicate 
+        B_RPAREN!
+    )*
+;
 
-protected
 expParentInverted	:
-                    r:"ran"^ {#r.setType(B_RAN);} 	expression_parent (B_TILDE^)?
-				| 	n:"not"^ {#n.setType(B_NOT);} 	expression_parent (B_TILDE^)?
-				|	d:"dom"^ {#d.setType(B_DOM);} 	expression_parent (B_TILDE^)?
+                    r:"ran"^  {#r.setType(B_RAN);} 	expression_parent (B_TILDE^)?
+				| 	n:"not"^  {#n.setType(B_NOT);} 	expression_parent (B_TILDE^)?
+				|	d:"dom"^  {#d.setType(B_DOM);} 	expression_parent (B_TILDE^)?
                 |   e:"min"^  {#e.setType(B_MIN);}  expression_parent (B_TILDE^)?
                 |   f:"max"^  {#f.setType(B_MAX);}  expression_parent (B_TILDE^)?
                 |   g:"card"^ {#g.setType(B_CARD);} expression_parent (B_TILDE^)?
 				|					                expression_parent (B_TILDE^)?
-		;
+;
 
-protected
 expression_parent:
-                c:B_LPAREN^ 
+    c:B_LPAREN^ 
 {
 	#c.setType(PARENT);
 }
-					expression_func_composition
-				B_RPAREN!
-			|	nameRenamedDecorated 
-		;
+        expression_func_composition
+        B_RPAREN!
+    |	nameRenamedDecorated 
+;
 
-protected
 expression_func_composition:
-                expression 
-				( 
-					(
-						B_SEMICOLON^ 
-					| 	B_PARALLEL^
-					) 
-					expression
-				)* 
-		;
+        expression 
+        ( 
+            (
+                B_SEMICOLON^ 
+            | 	B_PARALLEL^
+            ) 
+            expression
+        )* 
+;
 
-protected
 basic_sets	:
-		        "INT"
-			|	"INT1"
-			|	"INTEGER"
-			|	"INTEGER1"
-			|	"BOOL"
-			|	"NAT"
-			|	"NAT1"
-			|	"NATURAL"
-			|	"NATURAL1"
-			|	"STRING"
-		;
+        "INT"
+    |	"INT1"
+    |	"INTEGER"
+    |	"INTEGER1"
+    |	"BOOL"
+    |	"NAT"
+    |	"NAT1"
+    |	"NATURAL"
+    |	"NATURAL1"
+    |	"STRING"
+    ;
+
 // Il faut absorber toutes les parentheses
-protected
 quantification	:		
                 (B_FORALL^ | B_EXISTS^)
 			(
@@ -783,67 +800,61 @@ quantification	:
 			|	(B_IDENTIFIER) =>
 					q_quantification
 			)
-		;
+;
 
-protected
 q_quantification:
-                list_var 
-				B_POINT!
-				B_LPAREN! 
-					expression 
-				B_RPAREN!
-		;
+        alist_var 
+        B_POINT!
+        B_LPAREN! 
+            expression 
+        B_RPAREN!
+;
 
 // Attention il peut y avoir des parentheses
 // Mais on les gardes pas
 
 // Il y a de nombreux cas posant des pb d'ambiguite
 //
-protected
-q_lambda	:	(	B_LAMBDA^
-			|	"PI"^
-			|	"SIGMA"^
-			|	"UNION"^
-			|	"INTER"^
-			)	
-			(
-				(B_LPAREN B_LPAREN B_IDENTIFIER B_COMMA)  =>	(B_LPAREN! q_operande B_RPAREN!)
-			|	(B_LPAREN B_IDENTIFIER B_COMMA)           =>	(q_operande)
-			|	(B_LPAREN B_IDENTIFIER B_POINT)           =>	(B_LPAREN! q_operande B_RPAREN!)
-			|	(B_LPAREN B_LPAREN B_IDENTIFIER B_RPAREN) =>	(B_LPAREN! q_operande B_RPAREN!)	
-			|	(B_LPAREN B_IDENTIFIER B_RPAREN)          =>	(q_operande)	
-			|	(B_IDENTIFIER)                            =>	(q_operande)
-			)
-		;
+q_lambda	:	
+        (	B_LAMBDA^
+        |	"PI"^
+        |	"SIGMA"^
+        |	"UNION"^
+        |	"INTER"^
+        )	
+        (
+            (B_LPAREN B_LPAREN B_IDENTIFIER B_COMMA)  =>	(B_LPAREN! q_operande B_RPAREN!)
+        |	(B_LPAREN B_IDENTIFIER B_COMMA)           =>	(q_operande)
+        |	(B_LPAREN B_IDENTIFIER B_POINT)           =>	(B_LPAREN! q_operande B_RPAREN!)
+        |	(B_LPAREN B_LPAREN B_IDENTIFIER B_RPAREN) =>	(B_LPAREN! q_operande B_RPAREN!)	
+        |	(B_LPAREN B_IDENTIFIER B_RPAREN)          =>	(q_operande)	
+        |	(B_IDENTIFIER)                            =>	(q_operande)
+        )
+;
 
 
 // ATTENTION
 // A verifier plus tard si on a predicate ou expression
-
-protected
 q_operande	:
-                list_var
-				B_POINT!
-				B_LPAREN!
-					expression
-				B_SUCH^
-					expression
-				B_RPAREN!
-		;
+        alist_var
+        B_POINT!
+        B_LPAREN!
+            expression
+        B_SUCH^
+            expression
+        B_RPAREN!
+;
 
-
-
-protected
-list_var	:
+alist_var:
 	 	(B_LPAREN) =>	B_LPAREN^   list_identifier B_RPAREN!
     |                               list_identifier 
-		;
+;
 
 // Somes imaginaries tokens for conflict
 dummy 		:
         UNARY_ADD
     |	UNARY_MINUS
-        
+
     |	APPLY_TO
     |	B_SELECTOR
     |	LIST_VAR
@@ -875,13 +886,16 @@ dummy 		:
 class ExpressionLexer extends Lexer;
 options 
 {
-    importVocab             =   ExpressionLexer;
-    exportVocab		        =	Expression;		
-	caseSensitive		    =	true	;
-	caseSensitiveLiterals	=	true	;
+    importVocab                 =   ExpressionLexer;
+    exportVocab		            =	Expression;		
+	caseSensitive		        =	true	;
+	caseSensitiveLiterals	    =	true	;
 
-	testLiterals		    =	true	;
-    k			            =	4	;
+	charVocabulary              =   '\u0003' .. '\uFFFF';
+	codeGenBitsetTestThreshold  =   20;
+
+	testLiterals	    	    =	true	;		    // automatically test for literals
+    k			                =	4	;
 }
 
 // Introduce some behaviours....
@@ -1035,12 +1049,12 @@ B_CPRED			    : "$0"			;
 B_NUMBER 
 options { paraphrase = "a number";}
     : 
-        ('0'..'9')+ 		;
+        (DIGIT)+ 		;
 
-
-//DIGIT :
-//        '0'..'9'
-//;
+protected
+DIGIT :
+        '0'..'9'
+;
 
 B_ASTRING 
 options { paraphrase = "a string literal";}
@@ -1058,14 +1072,15 @@ options { paraphrase = "an escape sequence";}
         '\3'..'\377'
     ;
 
-// ALPHA
-// 	:	'a'..'z' 
-// 	|	'A'..'Z'
+protected
+ALPHA
+ 	:	'a'..'z' 
+ 	|	'A'..'Z'
 	//For Unicode compatibility (from 0000 to 00ff)
-//	|	'\u00C0' .. '\u00D6'
-//	|	'\u00D8' .. '\u00F6'
-//	|	'\u00F8' .. '\u00FF'
-//	;
+	|	'\u00C0' .. '\u00D6'
+	|	'\u00D8' .. '\u00F6'
+	|	'\u00F8' .. '\u00FF'
+	;
 
 // an identifier.  Note that testLiterals is set to true!  This means
 // that after we match the rule, we look in the literals table to see
@@ -1076,8 +1091,7 @@ options
 	paraphrase   = "an identifer";
 } 
     :
-//        (ALPHA) (ALPHA|DIGIT|'_')*
-        ('a'..'z'|'A'..'Z') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
+        (ALPHA|'_') (ALPHA|DIGIT|'_')*
     ;
 
 

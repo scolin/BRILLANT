@@ -17,9 +17,10 @@
 //  June      2004    v 0.2.2  Passage de CodeGenerator a BCodeGenerator
 //                             Pretty-Printing
 //  Septembre 2004    v 0.2.3
-//                             Mise en place d'un début de génération de code JAVA
+//                             Mise en place d'un debut de generation de code JAVA
 //
-
+//  August    2005    v 0.2.4  Preety printing
+//
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -371,314 +372,325 @@ imports	:
      )
 ;
 
-promotes	:	#(tt:"PROMOTES"
+promotes	:
+    #("PROMOTES"
 {
 	;
 }
-			  	listNames
+        listNames
 {
 	;
 }
-			)
-		;
+    )
+;
 
-refines		:	#(tt:"REFINES"				
+refines		:	
+    #("REFINES"				
 {
 	;
 }
-				 name:B_IDENTIFIER
+        name:B_IDENTIFIER
 {
 	;
 }
-			)
-		;
+    )
+;
 
-constants	:	#(t1:"CONSTANTS"
+constants	:	
+    #("CONSTANTS"
 {
 	;
 }
-				listTypedIdentifier		
+        listTypedIdentifier		
 {
 	;
 }
-			)
-			|
-			#(t2:"CONCRETE_CONSTANTS"
+    )
+|
+    #("CONCRETE_CONSTANTS"
 {
 	;
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	;
 }
-			)
-			|
-			#(t3:"VISIBLE_CONSTANTS"
+    )
+|
+    #("VISIBLE_CONSTANTS"
 {
 	;
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	;
 }
-			)
-			|
-			#(t4:"ABSTRACT_CONSTANTS"
+    )
+|
+    #("ABSTRACT_CONSTANTS"
 {
 	;
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	;
 }
-			)
-			|
-			#(t5:"HIDDEN_CONSTANTS"
+    )
+|
+    #("HIDDEN_CONSTANTS"
 {
 	;
 }
-				listTypedIdentifier
+        listTypedIdentifier
 {
 	;
 }
-			)
-		;
+    )
+;
 
-sets		:	#(tt:"SETS"
+sets:
+    #("SETS"
 {
 	;
 }
-				  sets_declaration
+        sets_declaration
 {
 	;
 }
-			)
-		;
+    )
+;
 
 
 // Extension B', on autorise soit le caractere ; ou le caractere , 
 // cela permet de rendre uniforme la notation B
 
-sets_declaration:	#(B_SEMICOLON  
-				sets_declaration
+sets_declaration:	
+    #(B_SEMICOLON  
+        sets_declaration
 {
 	;
 }  
-				sets_declaration
-			)	
-			|
-			#(B_COMMA
-				sets_declaration 
+        sets_declaration
+    )	
+|
+    #(B_COMMA
+        sets_declaration 
 {
 	;
 }  
-				sets_declaration
-			)
-			|	set_declaration		
-		;
+        sets_declaration
+    )
+|	set_declaration		
+;
 
 
 // 12/2001 ajout impression du type de chaque ensemble
 //
-set_declaration :	#(B_EQUAL 
-				  set:B_IDENTIFIER
+set_declaration :
+    #(B_EQUAL 
+        set:B_IDENTIFIER
 {
 	;
 }
-				  valuation_set
-			)
-			|	
-				name:B_IDENTIFIER
+        valuation_set
+    )
+|	
+    name:B_IDENTIFIER
 {
-	;
+   ;
 }
-		;
-// (01/2001)
+;
+
 is_record	:
-			#("rec"
+    #("rec"
 {
 	;
 }
-				listrecord
+        listrecord
 {
 	;
 }
-			)
-			|
-#("struct"
+    )
+|
+    #("struct"
         listrecord
     )
 ;
 
-valuation_set	:	#(B_CURLYOPEN
+valuation_set	:	
+    #(B_CURLYOPEN
 {
 	;
 }
-				  list_couple
+        list_couple
 {
 	;
 }
-			)
-			|
-			 is_record
-			|
-			#(B_MULT 
-				valuation_set
-{
-	;
-}
-				valuation_set
-			)
-			|
-			#(B_ADD 
-				valuation_set
-{
-	;
-}
-				valuation_set
-			)
-			|
-			#(B_MINUS 
-				valuation_set
-{
-	;
-}
-				valuation_set
-			)
-			|	B_IDENTIFIER
-{
-	;
-}
-			|	basic_sets
-		;
-
-listrecord	:	#(tt:B_COMMA 
-				listrecord
-{
-	;
-}
-				a_record
-			)
-			|	a_record
-		;
-
-list_couple	: 	#(tt:B_COMMA 
-				list_couple
-{
-	;
-}
-				couple 
-			)
-			|	couple
-		;
-
-couple		:	#(t1:B_MAPLET 
-				a_set_value
-{
-	;
-}
-				a_set_value
-			)
-			|
-			#(t2:B_LPAREN
-{
-	;
-}
-				parent_couple
-{
-	;
-}
-			)
-			|	a_set_value
-		;
-
-parent_couple	:	#(t1:B_MAPLET 
-				a_set_value
-{
-	;
-}
-				a_set_value
-			)
-			|
-			#(t2:B_COMMA  
-				a_set_value
-{
-	;
-}
-				a_set_value
     )
-			|	a_set_value
-		;
+|
+    is_record
+|
+    #(B_MULT 
+        valuation_set
+{
+	;
+}
+        valuation_set
+    )
+|
+    #(B_ADD 
+        valuation_set
+{
+	;
+}
+        valuation_set
+    )
+|
+    #(B_MINUS 
+        valuation_set
+{
+	;
+}
+        valuation_set
+    )
+|	B_IDENTIFIER
+{
+	;
+}
+    |	basic_sets
+;
 
-a_set_value	:		name:B_IDENTIFIER
+listrecord	:
+    #(B_COMMA 
+        listrecord
 {
 	;
 }
-			|	
-			#(mi:B_MINUS 	
-				val1:B_NUMBER
+        a_record
+    )
+|	a_record
+;
+
+list_couple	:
+ 	#(B_COMMA 
+        list_couple
 {
 	;
 }
-			)
-			|	val:B_NUMBER
+        couple 
+    )
+|	couple
+;
+
+couple:
+    #(B_MAPLET 
+        a_set_value
 {
 	;
 }
-			|	tr:"TRUE"
+        a_set_value
+    )
+|
+    #(B_LPAREN
 {
 	;
 }
-			|	fa:"FALSE"
+        parent_couple
 {
 	;
 }
-		;
+    )
+|	a_set_value
+;
+
+parent_couple	:	
+    #(B_MAPLET 
+        a_set_value
+{
+	;
+}
+        a_set_value
+    )
+|
+    #(B_COMMA  
+        a_set_value
+{
+	;
+}
+        a_set_value
+    )
+|	a_set_value
+;
+
+a_set_value	:
+		B_IDENTIFIER
+{
+	;
+}
+    |	
+    #(mi:B_MINUS 	
+            val1:B_NUMBER
+{
+	;
+}
+    )
+|	val:B_NUMBER
+{
+	;
+}
+|	tr:"TRUE"
+{
+	;
+}
+|	fa:"FALSE"
+{
+	;
+}
+;
 
 a_record
 {
     String tmp1;
 }  	:
-            #(B_SELECTOR 
-				name:B_IDENTIFIER
-			    tmp1 =	predicate
-			)
-			|	
-			tmp1 =	predicate			
-		;
+    #(B_SELECTOR 
+            name:B_IDENTIFIER
+            tmp1 =	predicate
+     )
+|	tmp1 =	predicate			
+;
 
 values		:	
-            #(tt:"VALUES"
+    #(tt:"VALUES"
 {
 	;
 }
-			 	list_valuation
+        list_valuation
 {
 	;
 }
-			)
-		;
+    )
+;
 
 list_valuation	:	
-            #(tt:B_SEMICOLON 
-				list_valuation 
+    #(tt:B_SEMICOLON 
+        list_valuation 
 {
 	;
 }
-				set_valuation
-			)
-			|	set_valuation
-		;
+        set_valuation
+    )
+|	set_valuation
+;
 
 set_valuation	:
-            #(tt:B_EQUAL 
-				name:B_IDENTIFIER
+    #(tt:B_EQUAL 
+        name:B_IDENTIFIER
 {
 	;
 }
-				new_set_or_constant_valuation
-			)
-		;
+        new_set_or_constant_valuation
+    )
+;
 
 // On prend en compte le fait qu'on ait 
 //	un ensemble de base
@@ -690,24 +702,25 @@ new_set_or_constant_valuation
     String tmp1;
 }
 :
-			 tmp1 =	predicate
+        tmp1 =	predicate
 ;
 
 set_interval_value:	
-            #(B_EQUAL 
-				B_IDENTIFIER
-				interval_declaration
-			)
-		;
+    #(B_EQUAL 
+            B_IDENTIFIER
+            interval_declaration
+        )
+;
 
 interval_declaration
 {
     String tmp1;
-}  :
-        #(B_RANGE 
+}
+    :
+    #(B_RANGE 
 			tmp1 =	predicate
 			tmp1 =	predicate
-			)
+        )
 ;
 
 
@@ -1382,7 +1395,8 @@ list_func_call	:
 afc_bis
 {
    String tmp1;
-}  :
+}
+    :
     #(FUNC_CALL_PARAM
             afc_bis
             tmp1 = listPredicate
@@ -1597,8 +1611,8 @@ predicate returns [String st]
         tmp2 =	predicate
     )
 |	#(B_CONCATSEQ
-			tmp1 =	predicate
-			tmp2 =	predicate
+        tmp1 =	predicate
+        tmp2 =	predicate
     )
 |   #(B_PREAPPSEQ
         tmp1 =	predicate
@@ -1737,7 +1751,8 @@ cvalue_set	 returns [String st]
 {
     String tmp1;
     st = "Not Defined";
-}  :
+}  
+    :
     #(B_SUCH
             list_var
             tmp1 =	 predicate
@@ -1753,8 +1768,8 @@ cbasic_value returns [String st]
 {
     String tmp1,tmp2;
     st = "Not Defined";
-}  :
-
+}
+    :
         B_ASTRING
     |	t2:B_NUMBER
 {
@@ -1822,14 +1837,16 @@ basic_sets:
 	|	"STRING"
     ;
 
-quantification	{
+quantification	
+{
     String tmp1;
-}  :
+}
+    :
     #(B_FORALL
         list_var
         tmp1 =	predicate
     )
-|	#(t71:B_EXISTS
+|	#(B_EXISTS
         list_var
         tmp1 =	predicate
     )
@@ -1870,10 +1887,13 @@ q_lambda	:	#(B_LAMBDA
 				)
 		;
 
-q_operande	{
+q_operande	
+{
     String tmp1,tmp2;
-}  :	#(t1:B_SUCH
-				list_var 
+}
+    :
+    #(t1:B_SUCH
+            list_var 
 {
 	;
 }
@@ -1886,24 +1906,24 @@ q_operande	{
 	;
 }
 			)
-		;
+;
 
-// Dans le second cas il y a un blanc car pas de ( pour separer
-list_var	:	#(B_LPAREN
+list_var	:	
+    #(B_LPAREN
 {
 	;
 }
-				list_identifier
+        list_identifier
 {
 	;
 }
-			)
-			|
+    )
+|
 {
 	;
 }
-				list_identifier 
-		;
+        list_identifier 
+;
 
 
 

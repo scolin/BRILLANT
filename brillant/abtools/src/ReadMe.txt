@@ -10,19 +10,23 @@ FILE:
 
 ReadMe.txt  	:	This file ...
 Makefile  	:	The general makefile
+Using.txt	:	Describe how use ABTOOLS
+Todo.txt	:	Describe some futur evolution
 
-
-
+makefile.gcj	:       a makefile for generate a binary file 
+                        use the command make -f makefile.gcj ABTools
 
 DIRECTORY:
 ==========
 
 The directory 
-    make
-contains a general makefile that introduce some general command
+1. make
+--------
+	Contains a general makefile that introduce some general command
 
 
-    abtools
-Contains all sources files.
+2. abtools
+-----------
+	Contains all sources files.
 
 // End of file ReadMe.txt

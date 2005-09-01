@@ -60,10 +60,11 @@ endif
  
 # The Java runtime to use (e.g., java, kaffe)
 JAVA            = @java
- 
+
 # The Java compiler to use (e.g., javac, jikes, pizza)
+#JAVAC           = gcj -g -O -c 
 JAVAC           = @javac
-JAVACARG        = -classpath .:..:../..:../../..:/home/local/antlr-2.7.4/antlr.jar -extdirs ../../bin 
+JAVACARG        = -classpath .:..:../..:../../..:/home2/antlr-2.7.5/antlr-2.7.5.jar
 
 JAR             = @jar
 JARSIGNER       = jarsigner

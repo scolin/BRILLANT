@@ -7,7 +7,7 @@
 //	Descripton	:	A GSL
 //
 //	
-//	Copyright 2003-2004 Boulanger Jean-Louis
+//	Copyright 2003-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -22,7 +22,9 @@
 //
 //  September 2004   v 0.3.1
 //     Change LExpression to Expression
-
+//
+//  August    2005   v 0.3.2
+//     Pretty printing
 
 
 header

@@ -21,6 +21,8 @@
 
 package abtools.CODEG;
 
+import java.io.*;
+
 import abtools.DEBUGGING.*;
 
 public class CG_JAVA extends CodeGenerator

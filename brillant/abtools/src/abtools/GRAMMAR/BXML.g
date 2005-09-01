@@ -6,7 +6,7 @@
 
 //	Descripton	:	Tree Walker that generate BXML written in ANTLR
 //	
-//	Copyright 2000-2004 Boulanger Jean-Louis
+//	Copyright 2000-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -29,6 +29,9 @@
 //      - splitting with POWalker for predicate parsing
 //      - pretty pretting
 //      - finalisation
+//
+//  August   2005       v1.2
+//      - Pretty printing
 
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -177,11 +180,11 @@ composant 	:
 	initializeString();
 	printToStringln("<AMN>");
 }
-				(
-                    machine
-				|	refinement
-				|	implementation
-				)
+        (
+            machine
+        |	refinement
+        |	implementation
+        )
 {
 	printToStringln("</AMN>");
 	initializeString();
@@ -240,7 +243,7 @@ entete_composant :
 {
 	printToString("<HEAD>");
 }
-                paramName
+        paramName
 {
 	printToString("</HEAD>");
 }
@@ -387,7 +390,7 @@ sees:
 ;
 
 // BJL
-// A vérifier l'impression des listes
+// A verifier l'impression des listes
 listNames	:	
     #(B_COMMA 
         listNames
@@ -508,7 +511,7 @@ constants	:
 ;
 
 sets :	
-#("SETS"
+    #("SETS"
 {
 	printToStringln("<Sets>");
 }

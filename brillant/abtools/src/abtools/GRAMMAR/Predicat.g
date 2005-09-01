@@ -7,7 +7,7 @@
 //	Descripton	:	Another B Parser written in ANTLR
 //
 //	
-//	Copyright 2001-2002 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -20,6 +20,11 @@
 //		- Modify some commentary and prepare the integration in abtools
 //  April     2004      v 0.2
 //      - Restructuring and Packaging
+//  August    2005      v 0.3
+//      - pretty printing
+//      - introduce DIGIT and ALPHA rules
+//
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -598,10 +603,27 @@ B_SUCH 			: '|' 			;
 
 B_CPRED			: "$0"			;
 
+protected 
+DIGIT
+:
+        '0' .. '9'
+;
+
+protected
 B_NUMBER 
 options {
   	paraphrase = "a number";
-}   			: ('0'..'9')+ 		;
+}
+    : 
+        (DIGIT)+
+;
+
+protected 
+ALPHA
+:
+      'a' .. 'z' 
+    | 'A' .. 'Z'
+;
 
 B_ASTRING 
 options {
@@ -615,8 +637,10 @@ protected
 VOCAB
 options {
   	paraphrase = "an escape sequence";
-}   			:	'\3'..'\377'
-			;
+}
+:
+	'\3'..'\377'
+;
 
 
 // an identifier.  Note that testLiterals is set to true!  This means
@@ -627,10 +651,9 @@ options
 {	testLiterals = true;  
 	paraphrase   = "an identifer";
 } 
-			:
-				('a'..'z'|'A'..'Z') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
-				
-			;
+    :
+        (ALPHA) (ALPHA | DIGIT |'_')*			
+    ;
 
 WS
 options {

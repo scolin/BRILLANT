@@ -25,7 +25,15 @@ import antlr.*;
 
 // Java graphic librarie
 import java.awt.event.*;
-import abtools.*;
+
+// Some personnal usefull paquetages
+import abtools.DEBUGGING.*;
+import abtools.PRINTING.*;
+import abtools.TYPING.*;
+import abtools.ANTLR_TOOLS.*;
+import abtools.CODEG.*;
+import abtools.GRAMMAR.*;
+
 class Predicate 
 {
 

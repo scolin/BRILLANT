@@ -5,7 +5,7 @@
 // 	File		:	POWalker.g
 //	Descripton	:	PO Tree Walker for Another's B Parser written in ANTLR
 //	
-//	Copyright 2000-2004 Boulanger Jean-Louis
+//	Copyright 2000-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -307,7 +307,7 @@ predicate	:
 }
 			)
 |			#(B_POWER
-// Normalement on devrait générer "Power" 
+// Normalement on devrait generer "Power" 
 // mais pour etre compatble BCAML 
 {
 	printToString("<Puissance>");

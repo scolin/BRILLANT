@@ -138,7 +138,10 @@
 //
 //  October     2004    v 1.2
 //      - Pretty Printing
-
+//
+//  August      2005    v 1.3
+//      - Pretty Printing
+//      - cleaning and simplification
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -298,243 +301,227 @@ composant [boolean loadLinked] 	:
 // car il existe des exemples ou elle se trouve en fin de fichier
 
 machine		:
-                "MACHINE"^ 
-					paramName
-					(	constraints
-					 |	mchlink
-					 |	sets
-					 |	constants
-					 |	aconstants
-					 |	properties
-					 |	variables
-					 |	cvariables
-					 |	invariant
-					 |	assertions
-					 |	definitions_mch
-					 |	initialisation_mch
-					)*
-					(	operations_mch  (definitions_mch )? )?
-				"END"! 
-				EOF!
-    ;
+        "MACHINE"^ 
+        paramName
+        (	constraints
+        |	mchlink
+        |	sets
+        |	constants
+        |	aconstants
+        |	properties
+        |	variables
+        |	cvariables
+        |	invariant
+        |	assertions
+        |	definitions_mch
+        |	initialisation_mch
+        )*
+        (	operations_mch  (definitions_mch )? )?
+        "END"! 
+        EOF!
+;
 
 refinement	:
-                "REFINEMENT"^
-					paramName 
-					(	refines
-					 |	constraints
-					 |	reflink
-					 |	sets 
-					 |	aconstants
-					 |	constants
-					 |	properties
-					 |	variables
-					 |	cvariables
-					 |	invariant
-					 |	assertions
-					 |	definitions_ref
-					 |	initialisation_ref
-                    )*
-					(	operations_ref  (definitions_ref )? )?
-				"END"!
-				EOF!
-    ;
+        "REFINEMENT"^
+        paramName 
+        (	refines
+        |	constraints
+        |	reflink
+        |	sets 
+        |	aconstants
+        |	constants
+        |	properties
+        |	variables
+        |	cvariables
+        |	invariant
+        |	assertions
+        |	definitions_ref
+        |	initialisation_ref
+        )*
+        (	operations_ref  (definitions_ref )? )?
+        "END"!
+        EOF!
+;
 
 implementation	:
-		        "IMPLEMENTATION"^
-					paramName
-					(	refines 
-					 |	implink
-					 |	values
-					 |	sets			// Et oui il y a des ensembles
-					 |	constants
-					 |	properties
-					 |	variables
-					 |	cvariables
-					 |	invariant
-					 |	assertions
-					 |	definitions_imp
-					 |	initialisation_imp
-					)*
-					(	operations_imp  (definitions_imp )? )?
-				"END"!
-				EOF! 	
-    ;
-
+        "IMPLEMENTATION"^
+        paramName
+        (	refines 
+        |	implink
+        |	values
+        |	sets			// Et oui il y a des ensembles
+        |	constants
+        |	properties
+        |	variables
+        |	cvariables
+        |	invariant
+        |	assertions
+        |	definitions_imp
+        |	initialisation_imp
+        )*
+        (	operations_imp  (definitions_imp )? )?
+        "END"!
+        EOF! 	
+;
 
 // For all Name with parameters
-protected
+
 paramName	:
-		        aa:B_IDENTIFIER 
+        aa:B_IDENTIFIER 
 { 
 	#aa.memorizeOpname(#aa.getText());
 }
-				(
-					bb:B_LPAREN^
-						listIdentifier
+        (
+            bb:B_LPAREN^
+                listIdentifier
 { 
 	#bb.memorizeOpname(#aa.getText());
 }
-					B_RPAREN!
-				)?
+            B_RPAREN!
+        )?
 ;
 
-protected
 paramRename	:
-                nameRenamed 
-				(
-					B_LPAREN^
-						listIdentifier
-					B_RPAREN!
-				)?
+    nameRenamed 
+    (
+        B_LPAREN^
+            listIdentifier
+        B_RPAREN!
+    )?
 ;
-
-protected	
+	
 listIdentifier	:
-                nameRenamed 
-                ( 
-                    B_COMMA^ 
-                    nameRenamed  
-                )*
+    nameRenamed 
+    ( 
+        B_COMMA^ 
+        nameRenamed  
+    )*
 ;
 
-protected
 constraints	:
-        "CONSTRAINTS"^	
-            t1:expression
+    "CONSTRAINTS"^	
+        t1:expression
 {
 	previous_gop.putC(#t1);
 }
-    ;
+;
 
-protected
 mchlink		:
-		        uses
-			|	includes
-			|	sees
-			|	extendeds
-			|	promotes
-    ;
+        uses
+    |	includes
+    |	sees
+    |	extendeds
+    |	promotes
+;
 
-protected
 reflink		:
 // pas de clause USES dans les REFINEMENTS d'apres Manuel de REF B
 // a verifier
 //				uses
 //			|
-				includes
-			|	sees
-			|	extendeds
-			|	promotes
-    ;
+        includes
+    |	sees
+    |	extendeds
+    |	promotes
+;
 
-protected
 implink		:
-		        sees
-			|	imports
-			|	extendeds
-			|	promotes
-    ;
+        sees
+    |	imports
+    |	extendeds
+    |	promotes
+;
 
-protected
 extendeds	:
-		    "EXTENDS"^ 	
-                listInstanciation["EXTENDS"]
-    ;
+        "EXTENDS"^ 	
+            listInstanciation["EXTENDS"]
+;
 
-protected
 uses		:
-		    "USES"^
-		        listNames["USES"]
-    ;
+        "USES"^
+            listNames["USES"]
+;
 
-protected
 includes	:
-		    "INCLUDES"^
-                listInstanciation ["INCLUDES"]
-    ;
+        "INCLUDES"^
+            listInstanciation ["INCLUDES"]
+;
 
-protected
 sees		:
-		    "SEES"^
-		        listNames["SEES"]
-    ;
+        "SEES"^
+            listNames["SEES"]
+;
 
 
 /**
  * We control the clause name for verify if it's an access 
  **/
-protected
 listNames[String type]	:
-		    nameRenamedWithSave[type] 
-            (
-                B_COMMA^ 
-                nameRenamedWithSave[type]
-            )*
+        nameRenamedWithSave[type] 
+        (
+            B_COMMA^ 
+            nameRenamedWithSave[type]
+        )*
     ;
 
 // Dans cette regle, nous introduisons la gestion de la table des machines
-protected
+
 nameRenamedWithSave[String type]	:
-				(B_IDENTIFIER B_POINT) => B_IDENTIFIER (B_POINT^ nameRenamedWithSave[type] )
-			|
-				t1:B_IDENTIFIER
+        (B_IDENTIFIER B_POINT) => B_IDENTIFIER (B_POINT^ nameRenamedWithSave[type] )
+    |
+        t1:B_IDENTIFIER
 {
 		add_AM((MyNode)#t1,type);
 }
     ;
 
-protected
 listParamNames	:
-		    paramName 	
-            (
-                B_COMMA^ 
-                paramName
-            )*
+        paramName 	
+        (
+            B_COMMA^ 
+            paramName
+        )*
     ;
 
-protected
 listInstanciation [String type]:
-		    paramRenameValuation[type] 
-            (
-                B_COMMA^
-                paramRenameValuation[type]
-            )*	
+        paramRenameValuation[type] 
+        (
+            B_COMMA^
+            paramRenameValuation[type]
+        )*	
     ;
 
-protected
 paramRenameValuation[String type] :
-		    nameRenamedWithSave[type] 
-            (
-                B_LPAREN^ 
-                list_New_Predicate 
-                B_RPAREN!
-            )* 
+        nameRenamedWithSave[type] 
+        (
+            B_LPAREN^ 
+            list_New_Predicate 
+            B_RPAREN!
+        )* 
     ;
 
-protected
+
 imports		:
-		    "IMPORTS"^
-                listInstanciation ["IMPORTS"]
+        "IMPORTS"^
+            listInstanciation ["IMPORTS"]
     ;
 
-protected
+
 promotes	:
-		    "PROMOTES"^
-                listNames["PROMOTES"]
+        "PROMOTES"^
+            listNames["PROMOTES"]
     ;
 
-protected
+
 refines		:
-		    "REFINES"^ 
-                t1:B_IDENTIFIER
+        "REFINES"^ 
+            t1:B_IDENTIFIER
 {
 		add_AM((MyNode)#t1,"REFINES");
 }
     ;
 
 // He oui il y a trois valeurs pour la clause CONSTANTS
-protected
 constants	:
 		(
             "CONSTANTS"^
@@ -544,7 +531,6 @@ constants	:
             listIdentifier
     ;
 
-protected
 aconstants	:
 		(
             "ABSTRACT_CONSTANTS"^
@@ -553,15 +539,14 @@ aconstants	:
             listIdentifier
     ;
 
-protected
-sets		:
-		    "SETS"^ 
-                sets_declaration
-    ;
+sets:
+        "SETS"^ 
+            sets_declaration
+;
 
 // Extension B', on autorise soit le caractere ; ou le caractere , 
 // cela permet de rendre uniforme la notation B
-protected
+
 sets_declaration:
         set_declaration 
         ( 
@@ -570,7 +555,6 @@ sets_declaration:
         )*
     ;
 
-protected
 set_declaration :
         B_IDENTIFIER 
         (
@@ -579,7 +563,6 @@ set_declaration :
         )?
     ;
 
-protected
 set_construction:
         valuation_set 
         ( 
@@ -592,17 +575,13 @@ set_construction:
         )*
     ;
 
-protected
 valuation_set	:
-		        B_CURLYOPEN^ list_couple B_CURLYCLOSE!
-			|	is_record
-			|	basic_sets
-			|	B_IDENTIFIER
+        B_CURLYOPEN^ list_couple B_CURLYCLOSE!
+    |	is_record
+    |	basic_sets
+    |	B_IDENTIFIER
     ;
 
-
-
-protected
 list_couple	:
         couple_parent	
         (
@@ -611,7 +590,6 @@ list_couple	:
         )*
     ;
 
-protected
 couple_parent	:
         B_LPAREN^ extended_couple B_RPAREN!
     |	couple
@@ -628,7 +606,6 @@ extended_couple :
         )*
     ;
 
-protected
 couple	:
         a_set_value 
         (
@@ -637,12 +614,10 @@ couple	:
         )*
     ;
 
-protected
 a_set_value	:
         B_IDENTIFIER
     |	b:B_MINUS^ 
         // declarations are ambiguous with "- a"
-
 {
 	#b.setType(UNARY_MINUS);
 }
@@ -650,17 +625,13 @@ a_set_value	:
     |	B_NUMBER
     |	"TRUE"^
     |	"FALSE"^ 
-    ;
+;
 
-
-
-protected
 values	:
-		"VALUES"^ 
+        "VALUES"^ 
             list_valuation
-    ;
+;
 
-protected
 list_valuation	:
 		set_valuation 
         (
@@ -669,7 +640,7 @@ list_valuation	:
         )*
     ;
 
-protected
+
 set_valuation	:
 		B_IDENTIFIER B_EQUAL^ 
             new_set_or_constant_valuation
@@ -679,7 +650,7 @@ set_valuation	:
 //	un ensemble de base
 //	un ensemble de valeur
 //	un intervalle avec ou sans parenthese		=> (1..5) est surement du B'
-protected
+
 new_set_or_constant_valuation	:
         basic_sets
     |	(B_CURLYOPEN^ list_couple) => B_CURLYOPEN^ list_couple B_CURLYCLOSE!
@@ -689,22 +660,18 @@ new_set_or_constant_valuation	:
     |	basic_value ( B_RANGE^ basic_value )?
     ;
 
-protected
 set_interval_value:
         B_IDENTIFIER B_EQUAL^ interval_declaration
     ;
 
-protected
 interval_declaration:
         basic_value B_RANGE^ basic_value
     ;
 
-protected
 set_rename_value:
         B_IDENTIFIER B_EQUAL^ B_IDENTIFIER
     ;
 
-protected
 properties	:
         "PROPERTIES"^ 
             t1:expression
@@ -716,7 +683,6 @@ properties	:
 /** 
  * Declaration of a variable.
  **/
-protected
 variables	:
         (
             "VARIABLES"^
@@ -726,16 +692,14 @@ variables	:
         listIdentifier
     ;
 
-protected
 invariant	:
         "INVARIANT"^ 
-        t1:expression
+            t1:expression
 {
 	previous_gop.putI(#t1);	// We memorize the node Invariant for GOP
 }
-    ;
+;
 
-protected
 cvariables	:
         (
             "HIDDEN_VARIABLES"^
@@ -748,19 +712,17 @@ cvariables	:
 // annexes de definitions introduit par STERIA dans l'atelier B
 // On ne guarde pas le mot cles DEFINITION car on est deja dans la clause DEFINITION
 
-protected
+
 definitions_mch_bis:
 		"DEFINITIONS"! 
             list_def_mch
-    ;
+;
 
-protected
 definitions_mch	:
 		"DEFINITIONS"^ 
             list_def_mch
     ;
 
-protected
 list_def_mch	:
 		definition_mch 
         (
@@ -781,8 +743,8 @@ list_def_mch	:
 //		-- < too >	a faire
 
 definition_mch	:
-                paramName B_DOUBLE_EQUAL^ formalText_mch
-			|	f:B_ASTRING!
+    paramName B_DOUBLE_EQUAL^ formalText_mch
+|	f:B_ASTRING!
     {
                 	// create lexer to handle include
                 	String name = f.getText();
@@ -819,13 +781,13 @@ definition_mch	:
 
 // L'ordre suivant est preferable car TOTO == f(x) peut etre soit un predicate soit un func_call (substitution)
 // et si on a TOTO = f(x)~ avec en premier la reconnaissance de substitution on a une erreur de parsing 
-protected
+
 formalText_mch	:
-				expression
+        expression
 {
 	## = #( #[EXP_DEF, "EXP_DEF"], ##);
 } 
-			|	substitution_mch
+    |	substitution_mch
 {
 	## = #( #[SUBST_DEF, "SUBST_DEF"], ##);	
 } 
@@ -837,34 +799,32 @@ formalText_mch	:
 // Cette regle complementaire est utilisee pour a lectures des fichiers 
 // annexes de definitions introduit par STERIA dans l'atelier B
 // On ne guarde pas le mot cles DEFINITION car on est deja dans la clause DEFINITION
-protected
+
 definitions_ref_bis:
 		"DEFINITIONS"! 
             list_def_ref
 ;
 
-protected
 definitions_ref	:
 		"DEFINITIONS"^
 	        list_def_ref
 ;
 
-protected
 list_def_ref	:
-                definition_ref 
-				(
-					c:B_SEMICOLON^  {#c.setType(LIST_DEF);} 
-					definition_ref
-				)*
+        definition_ref 
+        (
+            c:B_SEMICOLON^  {#c.setType(LIST_DEF);} 
+            definition_ref
+        )*
 ;
 
 // Attention deux cas
 //	- Une definition
 //	- un acces a un fichier de definition
-protected
+
 definition_ref	:
-                paramName B_DOUBLE_EQUAL^ formalText_ref
-			|	f:B_ASTRING!
+        paramName B_DOUBLE_EQUAL^ formalText_ref
+    |	f:B_ASTRING!
     {
                 	// create lexer to handle include
                 	String name = f.getText();
@@ -899,13 +859,13 @@ definition_ref	:
     }
 ;
 
-protected
+
 formalText_ref	:
-                expression
+        expression
 {
 	## = #( #[EXP_DEF, "EXP_DEF"], ##);	
 } 
-			|	substitution_ref
+    |	substitution_ref
 {
    ## = #( #[SUBST_DEF, "SUBST_DEF"], ##);	   
 } 
@@ -916,37 +876,34 @@ formalText_ref	:
 // annexes de definitions introduit par STERIA dans l'atelier B
 // On ne guarde pas le mot cles DEFINITION car on est deja dans la clause DEFINITION
 
-protected
 definitions_imp_bis:
 		"DEFINITIONS"! 
             list_def_imp
 ;
 
-protected
 definitions_imp	:
         "DEFINITIONS"^ 
             list_def_imp
 ;
 
-protected
 list_def_imp	:
-                definition_imp 
-				(
-					c:B_SEMICOLON^  
+        definition_imp 
+        (
+            c:B_SEMICOLON^  
 {
 	#c.setType(LIST_DEF);
 } 
-					definition_imp
-				)*
+            definition_imp
+        )*
 ;
 
 // Attention deux cas
 //	- Une definition
 //	- un acces a un fichier de definition
-protected
+
 definition_imp	:
-                paramName B_DOUBLE_EQUAL^ formalText_imp
-			|	f:B_ASTRING!
+    paramName B_DOUBLE_EQUAL^ formalText_imp
+|	f:B_ASTRING!
     {
                 	// create lexer to handle include
                 	String name = f.getText();
@@ -981,20 +938,18 @@ definition_imp	:
     }
 ;
 
-protected
 formalText_imp	:
-            expression
+        expression
 {
 	## = #( #[EXP_DEF, "EXP_DEF"], ##);	
 } 
-    |       substitution_imp
+    |   substitution_imp
 {
     ## = #( #[SUBST_DEF, "SUBST_DEF"], ##);
 } 
 //			|	operationImp
 ;
 
-protected
 assertions	:
         "ASSERTIONS"^ 
             list_assertions
@@ -1008,7 +963,6 @@ list_assertions	:
         )*
 ;
 
-protected
 initialisation_mch:
         "INITIALISATION"^ 
             t1:substitution_mch
@@ -1017,7 +971,6 @@ initialisation_mch:
 }
     ;
 
-protected
 initialisation_ref:
 		"INITIALISATION"^ 
             t1:parallele_ref
@@ -1026,7 +979,6 @@ initialisation_ref:
 }
     ;
 
-protected
 initialisation_imp:
 		"INITIALISATION"^ 
             t1:sequential
@@ -1035,14 +987,11 @@ initialisation_imp:
 }
     ;
 
-protected
 operations_mch	:
 		"OPERATIONS"^ 
             listOperationMch
     ;
 
-
-protected
 listOperationMch:
 		operationMch 
         (
@@ -1051,7 +1000,6 @@ listOperationMch:
         )*				
     ;
 
-protected
 operationMch	:
         operationHeader 
             c:B_EQUAL^ 
@@ -1062,13 +1010,11 @@ operationMch	:
         substitution_mch
     ;
 
-protected
 operations_ref	:
 		"OPERATIONS"^ 
             listOperationRef
     ;
 
-protected
 listOperationRef:
 		operationRef 
         (
@@ -1077,7 +1023,6 @@ listOperationRef:
         )*
     ;
 
-protected
 operationRef	:
 		operationHeader 
         c:B_EQUAL^ 
@@ -1088,13 +1033,11 @@ operationRef	:
         substitution_ref
 		;
 
-protected
 operations_imp	:
 		"OPERATIONS"^ 
             listOperationImp
     ;
 
-protected
 listOperationImp:
 		operationImp 
         (
@@ -1103,7 +1046,6 @@ listOperationImp:
         )*
     ;
 
-protected
 operationImp	:
 		operationHeader 
         c:B_EQUAL^ 
@@ -1114,10 +1056,9 @@ operationImp	:
         substitution_imp
     ;
 
-protected
 operationHeader :
-		        paramName
-			|	listIdentifier bb:B_OUT^ pp:paramName 
+        paramName
+    |	listIdentifier bb:B_OUT^ pp:paramName 
 {
 	// Memorization pour introduction dans la table des symboles
 	// ce n'est pas simple car les parametres de sortie sont introduit 
@@ -1127,77 +1068,74 @@ operationHeader :
     ;
 
 // The Generalised Substitution Language
-protected
+
 substitution_mch:
 		parallele_mch
     ;
 
-protected
 parallele_mch	:
-		        subst_mch 
-				(	c:B_PARALLEL^ 
+        subst_mch 
+        (	c:B_PARALLEL^ 
 // declarations are ambiguous with "a || b" in predicate
 {
 	#c.setType(PARALLEL);
 } 
-					subst_mch
-				)*
+            subst_mch
+        )*
 ;
 
-protected
+
 subst_mch	:
-                identite
-			|	substitution_block_mch
-			|	substitution_precondition_mch
-			|	assert_mch
-			|	anif_mch
-			|	choice_mch
-			|	substitution_unbounded_choice_mch
-			|	substitution_selection_mch
-			|	let_mch
-			|	case_mch
-			|	simple_affect_ref
-		;
+    identite
+|	substitution_block_mch
+|	substitution_precondition_mch
+|	assert_mch
+|	anif_mch
+|	choice_mch
+|	substitution_unbounded_choice_mch
+|	substitution_selection_mch
+|	let_mch
+|	case_mch
+|	simple_affect_ref
+;
 
 // the Generalised Substitution Language
-protected
+
 substitution_ref:
     subst_ref
 ;
 
-protected
 parallele_ref	:
-                subst_ref 
-				(
-					(	c:B_PARALLEL^ 	{#c.setType(PARALLEL  );}  // declarations are ambiguous with "a||b" in predicate
-					|	d:B_SEMICOLON^	{#d.setType(SEQUENTIAL);}  // declarations are ambiguous with "a;b" in predicate
-					) 
-					subst_ref
-				)*
+    subst_ref 
+    (
+        (	c:B_PARALLEL^ 	{#c.setType(PARALLEL  );}  // declarations are ambiguous with "a||b" in predicate
+        |	d:B_SEMICOLON^	{#d.setType(SEQUENTIAL);}  // declarations are ambiguous with "a;b" in predicate
+        ) 
+        subst_ref
+    )*
 ;
 
-protected
+
 subst_ref	:
-                identite
-			|	substitution_block_ref
-			|	substitution_precondition_ref
-			|	assert_ref
-			|	anif_ref
-			|	choice_ref
-			|	substitution_unbounded_choice_ref
-			|	substitution_selection_ref
-			|	case_ref
-			|	let_ref
-			|	simple_affect_ref
-			|	var_ref
+    identite
+|	substitution_block_ref
+|	substitution_precondition_ref
+|	assert_ref
+|	anif_ref
+|	choice_ref
+|	substitution_unbounded_choice_ref
+|	substitution_selection_ref
+|	case_ref
+|	let_ref
+|	simple_affect_ref
+|	var_ref
 ;
 
-protected
 substitution_imp:
     subst_imp
 ;
 
-protected
+
 sequential	:
     subst_imp 
     (
@@ -1210,7 +1148,7 @@ sequential	:
     )*
 ;	
 
-protected
+
 subst_imp	:
                 identite
 			|	substitution_block_imp
@@ -1222,33 +1160,33 @@ subst_imp	:
 			|	simple_affect
 		;
 
-protected
+
 identite	:
     "skip"^
 ;
 
-protected
+
 substitution_block_mch	:
     "BEGIN"^
         substitution_mch
     "END"!
 ;
 
-protected
+
 substitution_block_ref	:
     "BEGIN"^
         parallele_ref
     "END"!
 ;
 
-protected
+
 substitution_block_imp	:
     "BEGIN"^
         sequential
     "END"!
 ;
 
-protected
+
 substitution_precondition_mch	:
     "PRE"^
         expression
@@ -1257,7 +1195,7 @@ substitution_precondition_mch	:
     "END"!
 ;
 
-protected
+
 substitution_precondition_ref	:
     "PRE"^
         expression
@@ -1266,7 +1204,7 @@ substitution_precondition_ref	:
     "END"!
 ;
 
-protected
+
 assert_mch	:
 	"ASSERT"^ 
         expression
@@ -1275,7 +1213,7 @@ assert_mch	:
     "END"!
 ;
 
-protected
+
 assert_ref	:
 	"ASSERT"^ 
         expression
@@ -1284,7 +1222,7 @@ assert_ref	:
     "END"!
 ;
 
-protected
+
 assert_imp	:
 	"ASSERT"^ 
         expression
@@ -1293,7 +1231,7 @@ assert_imp	:
     "END"!
 ;
 
-protected
+
 anif_mch	:
 	"IF"^ 
         expression
@@ -1303,13 +1241,13 @@ anif_mch	:
     "END"!
 ;
 
-protected
+
 then_branch_mch	:
     "THEN"^ 
         substitution_mch 
 ;
 
-protected
+
 elsif_branch_mch:
     "ELSIF"^
         expression 
@@ -1317,7 +1255,7 @@ elsif_branch_mch:
         substitution_mch
 ;
 
-protected
+
 anif_ref	:
 	"IF"^ expression
         then_branch_ref
@@ -1326,13 +1264,13 @@ anif_ref	:
     "END"!
 ;
 
-protected
+
 then_branch_ref	:
     "THEN"^
         parallele_ref
 ;
 
-protected
+
 elsif_branch_ref:
     "ELSIF"^ 
         expression  
@@ -1340,7 +1278,7 @@ elsif_branch_ref:
         parallele_ref
 ;
 
-protected
+
 anif_imp	:
     "IF"^ expression
         then_branch_imp
@@ -1349,13 +1287,13 @@ anif_imp	:
     "END"!
 ;
 
-protected
+
 then_branch_imp	:
     "THEN"^ 
         sequential 
 ;
 
-protected
+
 elsif_branch_imp:
     "ELSIF"^ 
         expression 
@@ -1363,14 +1301,14 @@ elsif_branch_imp:
         sequential 
 ;
 
-protected
+
 choice_mch	:
     "CHOICE"^ 
         list_or_mch 
     "END"!
 ;
 
-protected
+
 list_or_mch	:
     substitution_mch  
     (
@@ -1379,14 +1317,14 @@ list_or_mch	:
     )*
 ;
 
-protected
+
 choice_ref	:
     "CHOICE"^ 
         list_or_ref
     "END"!
 ;
 
-protected
+
 list_or_ref	:
     parallele_ref 
     (
@@ -1395,14 +1333,14 @@ list_or_ref	:
     )*
 ;
 
-protected
+
 case_mch	:
-                "CASE"^	predicate "OF"!
-					branche_either_mch
-					(branche_or_mch)*
-					(branche_else_mch)?
-				"END"!
-				"END"!
+    "CASE"^	predicate "OF"!
+        branche_either_mch
+        (branche_or_mch)*
+        (branche_else_mch)?
+        "END"!
+    "END"!
 ;
 
 branche_either_mch:
@@ -1424,7 +1362,7 @@ branche_else_mch:
         substitution_mch
 ;
 
-protected
+
 case_ref	:
     "CASE"^	
         predicate 
@@ -1436,7 +1374,7 @@ case_ref	:
     "END"!
 ;
 
-protected
+
 branche_either_ref:
     "EITHER"^
  	    predicate
@@ -1444,7 +1382,7 @@ branche_either_ref:
 	    parallele_ref
 ;
 
-protected
+
 branche_or_ref	:
     "OR"^
         predicate
@@ -1452,13 +1390,13 @@ branche_or_ref	:
         parallele_ref
 ;
 
-protected
+
 branche_else_ref:
     "ELSE"^
         parallele_ref
 ;
 
-protected
+
 case_imp	:
     "CASE"^	
         predicate 
@@ -1470,7 +1408,7 @@ case_imp	:
     "END"!
 ;
 
-protected
+
 branche_either_imp:
     "EITHER"^
  	    predicate
@@ -1478,7 +1416,7 @@ branche_either_imp:
 	    sequential
 ;
 
-protected
+
 branche_or_imp	:
     "OR"^
         predicate
@@ -1486,13 +1424,13 @@ branche_or_imp	:
         sequential
 ;
 
-protected
+
 branche_else_imp:
     "ELSE"^
         sequential
 ;
 
-protected
+
 substitution_unbounded_choice_mch		:
     "ANY"^ 
         listIdentifier 
@@ -1503,7 +1441,7 @@ substitution_unbounded_choice_mch		:
     "END"!
 ;
 
-protected
+
 substitution_unbounded_choice_ref:
     "ANY"^ 
         listIdentifier 
@@ -1514,7 +1452,7 @@ substitution_unbounded_choice_ref:
     "END"!
 ;
 
-protected
+
 substitution_selection_mch:	
     "SELECT"^ 
         expression
@@ -1525,7 +1463,7 @@ substitution_selection_mch:
     "END"!
 ;
 
-protected
+
 when_branch_mch:
     "WHEN"^ 
         expression 
@@ -1533,13 +1471,13 @@ when_branch_mch:
         substitution_mch
 ;
 
-protected
+
 e_branch_mch	:
     "ELSE"^ 
         substitution_mch
 ;
 
-protected
+
 substitution_selection_ref:	
     "SELECT"^ 
         expression
@@ -1550,7 +1488,6 @@ substitution_selection_ref:
     "END"!
 ;
 
-protected
 when_branch_ref	:
     "WHEN"^ 
         expression 
@@ -1558,19 +1495,16 @@ when_branch_ref	:
         parallele_ref
 ;
 
-protected
 e_branch_ref	:
     "ELSE"^ 
         parallele_ref
 ;
 
-protected
 e_branch_imp	:
     "ELSE"^ 
         sequential
 ;
 
-protected
 let_ref		:
     "LET"^
         list_identifier 
@@ -1581,7 +1515,6 @@ let_ref		:
     "END"!
 ;
 
-protected
 let_mch		:
     "LET"^
         list_identifier 
@@ -1592,7 +1525,6 @@ let_mch		:
     "END"!
 ;
 
-protected
 variant_or_no	:
     "VARIANT"^ 	    
         predicate 	
@@ -1604,7 +1536,6 @@ variant_or_no	:
   	    predicate 
 ;
 
-protected
 while_loop	:
     "WHILE"^	
         predicate
@@ -1614,7 +1545,6 @@ while_loop	:
     "END"!
 ;
 
-protected
 list_equal	:
     an_equal 
     (
@@ -1623,7 +1553,6 @@ list_equal	:
     )*
 ;
 
-protected
 an_equal	:
     B_IDENTIFIER
         B_EQUAL^ 
@@ -1636,69 +1565,50 @@ an_equal	:
 //	soit f(x)~
 //	soit f(x)~[z]
 //	soit f~(xx)
-protected
-func_call	: 		nameRenameDecoratedInvertedParamInverted 
-				(
-					c:B_BRACKOPEN^ 
+func_call	: 		
+    nameRenameDecoratedInvertedParamInverted 
+    (
+        c:B_BRACKOPEN^ 
 // declarations are ambiguous with "[b]" in sequence definition
 {
 	#c.setType(APPLY_TO);
 } 
-						expression
-					B_BRACKCLOSE!
-				)?
-		;
-
-
-protected
-nameRenameDecoratedInvertedParamInverted:
-				nameRenameDecoratedInvertedParam (B_TILDE^)?
-		;
-
-protected
-nameRenameDecoratedInvertedParam: 
-				nameRenameDecoratedInverted 
-				(	B_LPAREN^ 
-						list_New_Predicate 
-					B_RPAREN!
-				)* 
-		;
-
-protected
-nameRenameDecoratedInverted:	nameRenamedDecorated (B_TILDE^)?
-		;
-
-
-// il peut y avoir d'autre parametre 
-// parse the formal parameter declarations.
-protected
-applyto		:		B_BRACKOPEN^ predicate B_BRACKCLOSE!
-		;
-
-
-// A (possibly-qualified) B identifier.  
-// We start with the first B_IDENTIFIER 
-// and expand its name by adding dots and following B_IDENTIFIER
-
-// Dans cette regle, nous introduisons la gestion de la table des symboles 
-protected
-nameRenamed	:
-    B_IDENTIFIER 
-    (
-        B_POINT^ 
-        B_IDENTIFIER
-    )*
-;
-
-protected
-nameRenamedDecorated:
-    nameRenamed 
-    (
-        B_CPRED^
+        expression
+        B_BRACKCLOSE!
     )?
 ;
 
-protected
+nameRenameDecoratedInvertedParamInverted:
+    nameRenameDecoratedInvertedParam 
+    (
+        B_TILDE^
+    )?
+;
+
+nameRenameDecoratedInvertedParam: 
+    nameRenameDecoratedInverted 
+    (
+        B_LPAREN^ 
+            list_New_Predicate 
+        B_RPAREN!
+    )* 
+;
+
+nameRenameDecoratedInverted:
+	nameRenamedDecorated 
+    (
+        B_TILDE^
+    )?
+;
+
+// il peut y avoir d'autre parametre 
+// parse the formal parameter declarations.
+applyto		:
+    B_BRACKOPEN^ 
+        predicate 
+    B_BRACKCLOSE!
+;
+
 a_func_call_quoted:
     a_func_call 
     (
@@ -1710,7 +1620,6 @@ a_func_call_quoted:
 //}
     ;
 
-protected
 a_func_call	:
                 nameRenamed 
 				(	c:B_LPAREN^ 
@@ -1723,7 +1632,6 @@ a_func_call	:
 				)*
 		;
 
-protected
 list_func_call	:
     a_func_call_quoted 
     (
@@ -1737,7 +1645,6 @@ list_func_call	:
 //	soit	a,b,c <-- f(x)
 //	soit	a'b
 // il y avait list predicate et comme predicate contient l'operateur , ce n'est plus la peine ...
-protected
 simple_affect	:		
         (list_func_call B_SIMPLESUBST) 	=> l1:list_func_call 	B_SIMPLESUBST^ 	predicate
 {
@@ -1753,7 +1660,6 @@ simple_affect	:
 //	soit	a,b,c :( P )
 //	soit	a,b,c :: P
 //	soit	a'b'c
-protected
 simple_affect_ref:
 		(list_func_call B_SIMPLESUBST) 	=> l1:list_func_call 	B_SIMPLESUBST^ 			predicate 
 {
@@ -1775,8 +1681,6 @@ simple_affect_ref:
 // extension B'
 // 	VAR x,y,z IN ...
 //	VAR x:P, y:Q, z:R IN ...
-
-protected
 var_ref		:
 		"VAR"^
             listIdentifier
@@ -1785,7 +1689,6 @@ var_ref		:
         "END"!
 		;
 
-protected
 var_imp		:
 		"VAR"^
             listIdentifier
@@ -1793,95 +1696,6 @@ var_imp		:
             sequential
         "END"!
 		;
-
-/**
- *
- * Attention a ne pas mettre n'importe quoi ....
- *	- ne pas oublie que ca peut etre un autre record (01/2001)
- *
- * On change le : en SELECTOR pour retirer les conflits dans les treewalker
- **/
-protected
-a_record	:
-        (B_IDENTIFIER B_INSET^) => B_IDENTIFIER a:B_INSET^ {#a.setType(B_SELECTOR);} cfunctional_set
-    |	cfunctional_set
-    |	is_struct
-    ;
-
-
-
-
-// Some usefull list of specific objects
-
-/**
- * Is_rec 	is applicable for no typing predicate
- * Is_record    is applicable for    typing predicate (expression)
- **/
-protected
-is_struct	:
-		        "struct"^ B_LPAREN! listRecord B_RPAREN!
-    ;
-
-protected
-is_rec		:
-		        "rec"^    B_LPAREN! listRecord B_RPAREN!
-    ;
-
-protected
-is_record	:
-        is_rec
-    |	is_struct
-    ;
-
-protected
-listRecord	:
-        a_record 
-        (
-            B_COMMA^ 
-            a_record
-        )*
-    ;
-
-
-protected
-list_identifier	:
- 		B_IDENTIFIER  
-        (
-            B_COMMA^ 
-            B_IDENTIFIER 
-        )*
-    ;
-
-protected
-listPredicate:
-		predicate 
-        ( 
-            B_COMMA^ 
-            predicate 
-        )*
-    ;
-
-protected
-list_New_Predicate:	
-        new_predicate
-        (
-            B_COMMA^ 
-            new_predicate
-        )*
-    ;
-
-protected
-new_predicate:
-        expression
-        (
-            (
-                B_SEMICOLON^
-            |	B_PARALLEL^
-            ) 
-            predicate
-        )* 
-    ;
-
 
 
 // Somes imaginaries tokens for conflict
@@ -1970,11 +1784,11 @@ options
 	{   
 		if ( t != Token.SKIP && countingTokens) 
 		{
-        		tokenNumber++;
-    		}
+            tokenNumber++;
+        }
 		MyToken tok = (MyToken) super.makeToken(t);
 		tok.setColumn(tokcolumn);
-    		tok.setTokenNumber(tokenNumber);
+        tok.setTokenNumber(tokenNumber);
 		return tok;
 	}
 }
@@ -1985,9 +1799,7 @@ options
 //B_BEGIN			: "BEGIN"		;
 //B_END			    : "END" 		;
 
-B_LPAREN		    : '('			;
-B_COMMA			    : ','			;
-B_RPAREN		    : ')'			;
+
 
 //B_CONSTRAINTS		: "CONSTRAINTS"	;
 
@@ -2052,158 +1864,16 @@ B_RPAREN		    : ')'			;
 
 //B_FBOOL		    : "bool"		;
 
-B_PARALLEL 		    : "||" 			;
-
-B_DOUBLE_EQUAL 	    : "==" 			;
-
-
-B_MINUS 		    : '-' 			;
-B_ADD 			    : '+' 			;
-
-B_POWER 		    : "**" 			;
-B_MULT 			    : '*' 			;
-B_DIV 	    		: '/' 			;
-
-
-// //B_NOT			    : "not"			;
-B_AND 	    		: '&' 			; 
-// //B_or			    : "or"			;
-
-
-B_dollars   		: '$' 			;
-B_OUT 	    		: "<--" 		; 
-B_garde     		: "==>" 		;
-
-
-B_SEMICOLON     	: ';' 			;
-
-B_BECOME_ELEM   	: "::"  		;
-B_SIMPLESUBST   	: ":=" 			;
-
-B_IMPLIES 	    	: "=>" 			;
-B_EQUIV 	    	: "<=>" 		;
-
-B_INSET 	    	: ':' 			;
-B_NOTINSET 	    	: "/:" 			;
-B_SUBSET 	    	: "<:" 			;
-B_NOTSUBSET 	    : "/<:" 		;
-B_STRICTSUBSET	    : "<<:" 		;
-B_NOTSTRICTSBSET    : "/<<:" 		;
-
-B_EMPTYSET 		    : "{}" 			;
-
-B_CURLYOPEN 	    : '{' 			;
-B_CURLYCLOSE 	    : '}' 			;
-
-B_EQUAL 		    : '=' 			;
-B_LESS 			    : '<' 			;
-B_GREATER 		    : '>' 			;
-B_NOTEQUAL 		    : "/=" 			;
-B_LESSTHANEQUAL 	: "<=" 			;
-B_GREATERTHANEQUAL 	: ">=" 			;
-
-B_PARTIAL 		    : "+->" 		;
-B_RELATION 		    : "<->" 		;
-B_TOTAL 		    : "-->" 		;
-B_PARTIAL_INJECT 	: ">+>" 		;
-B_TOTAL_INJECT 		: ">->" 		;
-B_PARTIAL_SURJECT 	: "+->>" 		;
-B_TOTAL_SURJECT 	: "-->>" 		;
-B_BIJECTION 		: ">->>" 		;
-B_TILDE 		    : '~' 			;
-
-B_BRACKOPEN 		: '[' 			;
-B_BRACKCLOSE 		: ']' 			;
-
-B_QUOTEIDENT 		: "'" 			;
-
-B_MAPLET 		    : "|->" 		;
-
-B_DOMAINRESTRICT 	: "<|" 			;
-B_RANGERESTRICT 	: "|>" 			;
-B_DOMAINSUBSTRACT 	:"<<|" 			;
-B_RANGESUBSTRACT 	: "|>>" 		;
-B_OVERRIDEFORWARD 	: "<+" 			;
-B_OVERRIDEBACKWARD 	: "+>" 			;
-B_RELPROD 		    : "><"  		;
-
-
-B_CONCATSEQ 		: '^' 			;
-B_PREAPPSEQ 		: "->" 			;
-B_APPSEQ 		    : "<-" 			;		// We double the \ its a antlr constraints
-B_PREFIXSEQ 		: "/|\\" 		;		// We double the \ its a antlr constraints
-B_SUFFIXSEQ 		: "\\|/" 		;
-
-B_RANGE 		    : ".." 			;
-
-B_UNION 		    : "\\/" 		;		// We double the \ its a antlr constraints
-B_INTER 		    : "/\\" 		;		// We double the \ its a antlr constraints
-
-B_LAMBDA 		    : '%' 			;
-B_FORALL 		    : '!' 			;
-B_EXISTS 		    : '#' 			;
-
-
-B_SEQEMPTY 		    : "<>" 
-                    | "[]" 		    ;
-
-B_POINT 		    : '.' 			;
-//B_BECOME 		    : ":(" 			; 
-B_SUCH 			    : '|' 			;
-
-B_CPRED			    : "$0"			;
-
-B_NUMBER 
-options { paraphrase = "a number"; }
-    :
-        ('0'..'9')+
-//   ( (DIGIT) => (DIGIT)+)
-// (('.'DIGIT)=> '.' (DIGIT)+ {$setType(FLOAT);})?
-    ;
-
-// DIGIT:
-//         '0'..'9'
-// 	;
-
-B_ASTRING 
-options {
-  	paraphrase = "a string literal";
-}  			: '"'! ( ~('"') )* '"'!	;
-
-
-
 // February 2003
 // En plus
-
 SUBST_TO        : "[["              ;
-
-// a dummy rule to force vocabulary to be all characters (except special
-// ones that ANTLR uses internally (0 to 2))
-protected
-VOCAB
-options {
-  	paraphrase = "an escape sequence";
-}   			:	'\3'..'\377'
-			;
-
-
-// an identifier.  Note that testLiterals is set to true!  This means
-// that after we match the rule, we look in the literals table to see
-// if it's a literal or really an identifer
-B_IDENTIFIER
-options 
-{	testLiterals = true;  
-	paraphrase   = "an identifer";
-} 
-			:
-				('a'..'z'|'A'..'Z') ('a'..'z'|'A'..'Z'|'0'..'9'|'_')*
-				
-			;
 
 WS
 options {
   	paraphrase = "white space";
-}  	:	(	' '
+}
+    :	
+        (	' '
 		|	'\t'
 		|	'\f'
 		// handle newlines

@@ -6,7 +6,7 @@
 //	Descripton	:	A PO Generator written in ANTLR
 //
 //	
-//	Copyright 2001-2004 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -194,18 +194,24 @@ options
 
     }
 
+    private void poOPref()
+    {
+		MyNode tmp1 = null;
+
+    }
+
 	public  void generate()
 	{
 		ASTFactory astFactory = new ASTFactory();
 		astFactory.setASTNodeType("MyNode");
 
-System.out.println("Début du processus de génération");
+System.out.println("Debut du processus de generation des POs");
 
 		generateContext();
 		poINITmch();
         poOPmch();
 
-System.out.println("Fin du processus de génération");
+System.out.println("Fin du processus de generation des POs");
 	}
 
 // Fournit les PO

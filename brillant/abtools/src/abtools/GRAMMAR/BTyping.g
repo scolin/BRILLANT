@@ -93,7 +93,10 @@
 //
 // November     2004    v 1.4
 //              - Add basic functor
-
+// August       2005    v 1.6
+//              - pretty printing 
+//              - analysis for BUG number 20
+//              - add a message error link to INVARIANT Clause
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
@@ -174,8 +177,8 @@ options
 	public 	MyNode 	hidden_constant;
 	public 	MyNode 	concrete_constant;
 
-
 	private boolean param_machine_valide		= false;
+    private boolean set_valide                  = false;
 	private boolean variable_valide			    = false;
 	private boolean concrete_variable_valide	= false;
 	private boolean local_variable_valide		= false;
@@ -388,7 +391,7 @@ options
 			// Recherche si il existe dans la table des symboles
  			MyNode current = symbolTable.lookupNameInCurrentScope(name.getText());
 
-System.out.println("A pour type :"+current.getBType().toString());
+System.out.println("SearchId : A pour type :"+current.getBType().toString());
 
             debug.println("CLASS Typing, OP searchId, son type est  =" +current.toString());
 
@@ -411,7 +414,8 @@ System.out.println("A pour type :"+current.getBType().toString());
 
 // Il faut verifier la compatibilite des types
 
-                System.out.println("A pour type :"+tmp.toString());
+System.out.println("SearchId : A pour type :"+tmp.toString());
+
 				// Le type de retour est celui de la table
 				return tmp;
 			}
@@ -428,7 +432,7 @@ System.out.println("Projet existe");
 			if (lam != null)
 			{
 
-System.out.println("il y a des machines");
+System.out.println("Il y a des machines");
 
 				lam.init();
 				while (lam.isNotEmpty() && !(trouve))
@@ -670,6 +674,11 @@ System.out.println("End TypedDeclaratedVariable");
 		{
 			System.out.println(errors.IsNeeding("PROPERTIES"));
 		}
+        if (set_valide == true)
+        {
+			System.out.println(errors.IsNeeding("PROPERTIES"));
+        }
+
 	}
 
 
@@ -699,28 +708,28 @@ composant 	:
 // simple name or with one or more parameters
 
 machine         :
-                    #("MACHINE"
+    #("MACHINE"
 {
 	// on active la memorisation des parametres pour typage en fin de constraints.
 	param_module = true;
     machine      = true;
 }
-                                	 paramName
+                          paramName
 {
 	param_module = false;
 }
-                                       	(	    constraints
-                                       	|      	link
-                                       	|      	sets
-                                        |      	constants
-                                        |      	properties
-                                       	|      	variables
-                                        |      	invariant
-                                        |      	assertions
-                                        |      	definitions
-                                        |      	initialisation
-                                        |      	operations
-                                        )*
+        (	    constraints
+        |      	link
+        |      	sets
+        |      	constants
+        |      	properties
+        |      	variables
+        |      	invariant
+        |      	assertions
+        |      	definitions
+        |      	initialisation
+        |      	operations
+        )*
 {
 // Verification de la declaration des operations promotes
 	if (promote != null)
@@ -734,32 +743,33 @@ machine         :
     machine = false;
 }
 
-                 	 )
-                ;
+    )
+;
 
-refinement      :	#("REFINEMENT" 
+refinement      :	
+    #("REFINEMENT" 
 {
-	// on active la memorisation des parametres pourtypage en fin de constraints.
+	// on active la memorisation des parametres pour typage en fin de constraints.
 	param_module = true;
 }
  				paramName
 {
 	param_module = false;
 }
-				(
-					   refines
-				|      constraints
- 				|      link
-				|      sets 
-				|      constants
-				|      properties
-				|      variables
-				|      invariant
-				|      assertions
-				|      definitions
-				|      initialisation
-				|      operations  
-				)*
+        (
+            refines
+        |      constraints
+        |      link
+        |      sets 
+        |      constants
+        |      properties
+        |      variables
+        |      invariant
+        |      assertions
+        |      definitions
+        |      initialisation
+        |      operations  
+        )*
 {
 // Verification de la declaration des operations promotes
 	if (promote != null)
@@ -770,10 +780,11 @@ refinement      :	#("REFINEMENT"
 
 	popScope(); 				// Celui la c'est celui associe a la clause paramName 
 }
-			)
-                ;
+    )
+;
 
-implementation  :		#("IMPLEMENTATION"
+implementation  :
+    #("IMPLEMENTATION"
 {
 	// on active la memorisation des parametres pourtypage en fin de constraints.
 	param_module = true;
@@ -782,20 +793,20 @@ implementation  :		#("IMPLEMENTATION"
 {
 	param_module = false;
 }
-					(
-                                                refines 
-                                        |      	link
-                                        |	    sets
-                                        |      	values
-                                        |      	constants
-                                        |      	properties
-                                        |      	variables
-                                        |      	invariant
-                                        |      	assertions
-                                        |      	definitions
-                                        |      	initialisation
-                                        |      	operations 
-					)*
+        (
+                refines 
+        |      	link
+        |	    sets
+        |      	values
+        |      	constants
+        |      	properties
+        |      	variables
+        |      	invariant
+        |      	assertions
+        |      	definitions
+        |      	initialisation
+        |      	operations 
+        )*
 {
 // Verification de la declaration des operations promotes
 	if (promote != null)
@@ -806,8 +817,8 @@ implementation  :		#("IMPLEMENTATION"
 
 	popScope(); 				// Celui la c'est celui associe au paramName 
 }
-                                        )
-                ;
+    )
+;
 
 
 /**
@@ -826,7 +837,9 @@ paramName	:		#(tt:B_LPAREN
 	#name.setBType(tmp);
 
 	if (param_module)
+    {
 		param_machine = ll;
+    }
 
 	popScope();
  	symbolTable.add(#name.getText(),(MyNode)#name);
@@ -941,14 +954,19 @@ System.out.println("-- II \n");
  	#name1.setBType(newType);
 	addIdInCurrentScope(#name1,newType); 
 
+    if (machine == true)
+    {
+     
+    }
 }
 		;
 
-constraints	:		#(c1:"CONSTRAINTS"
+constraints	:
+    #(c1:"CONSTRAINTS"
 {
  	Type type=new Type(); 
 }
-					type = tt:predicate
+        type = tt:predicate
 {
 	typeControleTreatement (tt, type);
 
@@ -966,55 +984,62 @@ constraints	:		#(c1:"CONSTRAINTS"
 		Type ltype = param_machine.getBType();
 	}
 }
-				)
-		;
+    )
+;
 
-link		:		uses 
-			|	includes
-			|	sees
-			|	extendeds
-			|	promotes
-			|	imports
-		;
+link		:
+    uses 
+|	includes
+|	sees
+|	extendeds
+|	promotes
+|	imports
+;
 
 
-extendeds	:		#("EXTENDS"						
-					listInstanciation
-				)
-		;
+extendeds	:
+    #("EXTENDS"
+        listInstanciation
+    )
+;
 
-uses		:		#("USES"						
-				  	listNames						
-				)
-		;
+uses	:
+    #("USES"						
+        listNames						
+    )
+;
 
-includes	:		#("INCLUDES"						
-					listInstanciation					
-				)
-		;
+includes:
+    #("INCLUDES"						
+        listInstanciation					
+    )
+;
 
-sees		:		#("SEES"						
-					listNames						
-				)
-		;
+sees:
+    #("SEES"						
+        listNames						
+    )
+;
 
-listNames	:		#(B_COMMA
-					listNames
-					listNames
-				)
-			|
+listNames	:
+    #(B_COMMA
+        listNames
+        listNames
+    )
+|
 {
  	String newCurrent="";
 }
-				newCurrent=nameRenamed
-		;
+        newCurrent=nameRenamed
+;
 
-listInstanciation:		#(B_COMMA 
-					listInstanciation
-					listInstanciation
-				)
-			|	paramRenameValuation
-		;
+listInstanciation:
+    #(B_COMMA 
+            listInstanciation
+            listInstanciation
+     )
+    |	paramRenameValuation
+;
 
 
 /**
@@ -1069,20 +1094,22 @@ paramRenameValuation
  	type.setLineNumber(#name1.getLineNum());			// On reaffecte le numero de ligne
   	#name1.setBType(type);
 }
-		;
+;
 
-imports		:		#("IMPORTS"
-				  	listInstanciation
-				)
-		;
+imports	:
+    #("IMPORTS"
+            listInstanciation
+     )
+;
 
-promotes	:		#("PROMOTES"							
-				  	lv:listNames							
+promotes:
+    #("PROMOTES"							
+            lv:listNames							
 {
 		promote = #lv;
 }
-				)
-		;
+    )
+;
 
 
 /**
@@ -1094,57 +1121,58 @@ promotes	:		#("PROMOTES"
  *	- le raffinement de la machine est correct au niveau parametre
  *
  */
-refines		:		#("REFINES"
-				  	name:B_IDENTIFIER
+refines	:
+    #("REFINES"
+        name:B_IDENTIFIER
 {
 	// Pour l'instant c'est un FUNC_DEF on pourrait imaginer mettre un MCH_DEF
 	addId(name,new FUNC_DEF());
 }
-				)
-		;
+    )
+;
 
 constants	:
-				#("CONSTANTS"
-					lv1:listTypedIdentifier
+    #("CONSTANTS"
+        lv1:listTypedIdentifier
 {
 	constant = #lv1;
 	constant_valide	= true;
 }
-				)
-			|	#("CONCRETE_CONSTANTS"
-					lv2:listTypedIdentifier
+    )
+|	#("CONCRETE_CONSTANTS"
+        lv2:listTypedIdentifier
 {
 	concrete_constant = #lv2;
 	constant_valide	= true;
 }
-				)
-			|	#("VISIBLE_CONSTANTS"
-					lv3:listTypedIdentifier
+    )
+|	#("VISIBLE_CONSTANTS"
+        lv3:listTypedIdentifier
 {
 	visible_constant = #lv3;
 	constant_valide	= true;
 }
-				)
-			|	#("ABSTRACT_CONSTANTS"
-					lv4:listTypedIdentifier
+    )
+|	#("ABSTRACT_CONSTANTS"
+        lv4:listTypedIdentifier
 {
 	abstract_constant = #lv4;
 	constant_valide	= true;
 }
-				)
-			|	#("HIDDEN_CONSTANTS"
-					lv5:listTypedIdentifier
+    )
+|	#("HIDDEN_CONSTANTS"
+        lv5:listTypedIdentifier
 {
 	hidden_constant = #lv5;
 	constant_valide	= true;
 }
-				)
-		;
+    )
+;
 
 sets		:
-            #("SETS"							
-                sets_declaration
-            )
+    #("SETS"							
+        sets_declaration
+    )
 ;
 
 
@@ -1158,7 +1186,6 @@ sets_declaration:
 		;
 
 set_declaration :
-
 // Definition d'un ensemble ID = ....
 				#(t1:B_EQUAL
 				  set:B_IDENTIFIER
@@ -1270,7 +1297,7 @@ valuation_set[AST set] returns [Type type]
  	#t6.setBType(type);
 }
 			|	type = basic_sets
-		;
+;
 
 listrecord[boolean bb] returns [Type type]
 {
@@ -1291,7 +1318,7 @@ listrecord[boolean bb] returns [Type type]
 	type.setLineNumber(#aa.getLineNum());				// On reaffecte le numero de ligne
   	#aa.setBType(type);
 }
-		;
+;
 
 list_couple[AST set] returns [Type type]
 {
@@ -1313,7 +1340,7 @@ list_couple[AST set] returns [Type type]
  	type.setLineNumber(#cc.getLineNum());				// On reaffecte le numero de ligne
  	#cc.setBType(type);
 }
-		;
+;
 
 couple[AST set]	returns [Type type]
 {type = new Type();}
@@ -1351,7 +1378,8 @@ parent_couple[AST set] returns [Type type]
 {
 	type.setLineNumber(#bb.getLineNum());				// On reaffecte le numero de ligne
   	#bb.setBType(type);
-}			;
+}
+;
 
 a_comma[AST set] returns [Type type] 
 {
@@ -1385,7 +1413,7 @@ a_maplet[AST set] returns [Type type]
   	#tt.setBType(type);
 }
 				)
-		;
+;
 
 a_set_value[AST set] returns [Type type]
 {
@@ -1461,8 +1489,8 @@ a_set_value_ returns [Type type]
 	type.setLineNumber(#fa.getLineNum());				// On reaffecte le numero de ligne
 
 	#fa.setBType(type);
-}		
-	;
+}
+;
 
 /**
  *	La regle "a_record" permet de definir le type de chaque champs
@@ -1484,28 +1512,36 @@ a_record[boolean b] returns [Type type]
 }
 				)
 			|	type = predicate
-		;
+;
 
-values		:		#("VALUES"	list_valuation	)
-		;
+values	:
+    #("VALUES"	
+        list_valuation	
+    )
+;
 
-list_valuation	:		#(B_SEMICOLON list_valuation 	list_valuation	)
-			|	set_valuation
-		;
+list_valuation	:	
+    #(B_SEMICOLON 
+        list_valuation 	
+        list_valuation	
+    )
+|	set_valuation
+;
 
-set_valuation	:		#(aa:B_EQUAL 
-					name:B_IDENTIFIER
+set_valuation	:
+    #(aa:B_EQUAL 
+        name:B_IDENTIFIER
 {
  	Type newType= new Type();
 }
-					newType = new_set_or_constant_valuation[name]
+        newType = new_set_or_constant_valuation[name]
 {
 	addTypeToId(name,newType);
 	newType.setLineNumber(#aa.getLineNum());				// On reaffecte le numero de ligne
 	#aa.setBType(newType);
 }
-				 )
-		;
+    )
+;
 
 // On prend en compte le fait qu'on ait 
 //	un ensemble de base
@@ -1547,40 +1583,41 @@ new_set_or_constant_valuation[AST name] returns [Type newType]
 			newType = predicate
 ;
 
-set_interval_value:		#(tt:B_EQUAL 
-					a:B_IDENTIFIER 	
+set_interval_value:
+    #(tt:B_EQUAL 
+        a:B_IDENTIFIER 	
 {
  	Type newType = new Type();
  	pushScope(#a.getText());
 }
-					newType =interval_declaration
+        newType =interval_declaration
 {
 	newType.setLineNumber(#tt.getLineNum());				// On reaffecte le numero de ligne
   	#tt.setBType(newType);
 	addId(a,newType);
  	popScope();
 }
-				)
-		;
+    )
+;
 
 interval_declaration returns [Type newType]
 { 
 	newType = new Type();
 }
 		:		
-				#(t1:B_RANGE
+    #(t1:B_RANGE
 {
   	Type newType1= new Type();
   	Type newType2= new Type();
 } 
-					newType1 = predicate
-				 	newType2 = predicate
+        newType1 = predicate
+        newType2 = predicate
 {
   	newType = new RANGE(newType1,newType2);
   	#t1.setBType(newType);
 }
-				)
-		;
+    )
+;
 
 properties	:		#("PROPERTIES"
 {
@@ -1593,6 +1630,7 @@ properties	:		#("PROPERTIES"
 	typeControleTreatement (tt, type);
 
 // Verification de la declaration des constantes
+
 	if (constant != null)
 	{
 		list_var_bis(constant);
@@ -1630,6 +1668,9 @@ properties	:		#("PROPERTIES"
 		;
 
 variables	:
+{
+        variable_valide	= true;
+}
 			(	#("VARIABLES" 
 					lv1:listTypedIdentifier 
 {
@@ -1677,7 +1718,7 @@ invariant	:		#(b1:"INVARIANT"
 	#tt.setBType(type);
 	#b1.setBType(type);
 
-	// Une fois l'invariant declare, toutes les variables sont typees
+// Une fois l'invariant declare, toutes les variables sont typees
 
 // Verification de la declaration des variables
 	tmpType 	= TypedDeclaratedVariable(variable);
@@ -1688,6 +1729,10 @@ invariant	:		#(b1:"INVARIANT"
 
 	typant = false;						// Fin de phase typante
 
+    if (type != null)
+    {
+       variable_valide = false;
+    }
 }
 				)
 		;
@@ -2530,7 +2575,7 @@ predicate 	returns [Type theType]
 	#a2.setBType(theType);	
 }
     )
-|    #(a1:B_MIN 
+|   #(a1:B_MIN 
             newType1 = predicate
 { 
  	theType = compatibilityReduceType (#a1, new SET(), newType1);
@@ -2539,7 +2584,7 @@ predicate 	returns [Type theType]
 	#a1.setBType(theType);	
 }
     )
-|    #(a0:B_MAX 
+|   #(a0:B_MAX 
             newType1 = predicate
 { 
  	theType = compatibilityReduceType (#a0, new SET(), newType1);
@@ -2557,20 +2602,15 @@ predicate 	returns [Type theType]
 	#t0.setBType(theType);	
 }
     )
-|    #(b0:B_MAX 
-        newType1 = predicate
-{ 
- 	theType = compatibilityReduceType (#b0, new SET(), newType1);
-
-	theType.setLineNumber(#b0.getLineNum());				// On reaffecte le numero de ligne
-	#b0.setBType(theType);	
-}
-    )
-|   #(o0:B_RAN 
+|    #(o0:B_RAN 
 					newType1 = predicate
 { 
+
+ 	theType = compatibilityReduceType (#o0, new PROD(new SET(), new SET()), newType1);
+
 // A FAIRE
- 	theType = compatibilityReduceType (#o0, new BOOL(), newType1);
+//  verifier que c'est un produit
+//  Recuperer la partie droite
 
 	theType.setLineNumber(#o0.getLineNum());				// On reaffecte le numero de ligne
 	#o0.setBType(theType);	
@@ -2580,7 +2620,7 @@ predicate 	returns [Type theType]
         newType1 = predicate
 { 
 // A FAIRE
- 	theType = compatibilityReduceType (#o1, new BOOL(), newType1);
+ 	theType = compatibilityReduceType (#o1, new SET(), newType1);
 
 	theType.setLineNumber(#o1.getLineNum());				// On reaffecte le numero de ligne
 	#o1.setBType(theType);	
@@ -2597,8 +2637,8 @@ predicate 	returns [Type theType]
 }
     )	
 |	#(t2:"or" 
-					newType  = predicate
-					newType1 = predicate
+        newType  = predicate
+        newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t2, newType, newType1);
 
@@ -2606,9 +2646,9 @@ predicate 	returns [Type theType]
 	#t2.setBType(theType);	
 }
 				)
-			|	#(t3:B_IMPLIES	
-					newType  = predicate
-					newType1 = predicate
+|	#(t3:B_IMPLIES	
+        newType  = predicate
+        newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t3, newType, newType1);
 
@@ -2616,58 +2656,58 @@ predicate 	returns [Type theType]
 	#t3.setBType(theType);	
 }
 				)
-			|	#(t4:B_EQUIV
-					newType  = predicate
-					newType1 = predicate
+|	#(t4:B_EQUIV
+        newType  = predicate
+        newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t4, newType, newType1);
 
 	theType.setLineNumber(#t4.getLineNum());				// On reaffecte le numero de ligne
 	#t4.setBType(theType);	
 }
-				)
-			|	#(t5:B_MULT
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t5:B_MULT
+        newType  = predicate
+        newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t5, newType, newType1);
 
 	theType.setLineNumber(#t5.getLineNum());				// On reaffecte le numero de ligne
 	#t5.setBType(theType);	
 }
-				)
-			|	#(t6:B_POWER 
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t6:B_POWER 
+        newType  = predicate
+        newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t6, newType, newType1);
 
 	theType.setLineNumber(#t6.getLineNum());				// On reaffecte le numero de ligne
 	#t6.setBType(theType);	
 }
-				)
-			|	#(t7:B_DIV
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t7:B_DIV
+        newType  = predicate
+        newType1 = predicate
 {
  	theType = compatibilityReduceType (#t7, newType, newType1);
 
 	theType.setLineNumber(#t7.getLineNum());				// On reaffecte le numero de ligne
 	#t7.setBType(theType);	
 }
-				)
-			|	#(t8:"mod"
-					newType = predicate
-					newType1 = predicate
+    )
+|	#(t8:"mod"
+        newType = predicate
+        newType1 = predicate
 {
  	theType = compatibilityReduceType (#t8, newType, newType1);
 
 	theType.setLineNumber(#t8.getLineNum());				// On reaffecte le numero de ligne
 	#t8.setBType(theType);	
 }
-				)
-			|	#(t9:UNARY_ADD
-					newType = predicate
+    )
+|	#(t9:UNARY_ADD
+        newType = predicate
 {
 	// Pas d'evolution du type car A et +A sont du meme type.
 	// Mais il faut que ce soit un INTEGER.
@@ -2676,9 +2716,9 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t9.getLineNum());				// On reaffecte le numero de ligne
 	#t9.setBType(theType);	
 }
-				)
-			|	#(t10:UNARY_MINUS
-					newType = predicate
+    )
+|	#(t10:UNARY_MINUS
+        newType = predicate
 {
 	// Par contre pour -A, il y a des verifications de type a faire,
 	// avant de construire le nouveau type
@@ -2689,32 +2729,32 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t10.getLineNum());				// On reaffecte le numero de ligne
 	#t10.setBType(theType);	
 }
-				)
-			| 	#(t11:B_ADD
-					newType  = predicate
-					newType1 = predicate
+    )
+| 	#(t11:B_ADD
+        newType  = predicate
+        newType1 = predicate
 { 
  	theType = compatibilityReduceType (#t11, newType, newType1);
 
 	theType.setLineNumber(#t11.getLineNum());				// On reaffecte le numero de ligne
 	#t11.setBType(theType);	
 }
-				)
-			|	#(t12:B_MINUS
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t12:B_MINUS
+        newType  = predicate
+        newType1 = predicate
 { 
 	theType = compatibilityReduceType (#t12, newType, newType1);
 
 	theType.setLineNumber(#t12.getLineNum());				// On reaffecte le numero de ligne
 	#t12.setBType(theType);	
 }
-				)
-			|	#(t131:B_EQUAL
- 										 
-					(	
-                        (	p131:B_IDENTIFIER
-							newType1 = predicate
+    )
+|	#(t131:B_EQUAL
+        
+        (	
+            (	p131:B_IDENTIFIER
+                newType1 = predicate
 {
 	addTypeToId(p131,newType1);
 	theType = new BOOL();
@@ -2722,11 +2762,11 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t131.getLineNum());				// On reaffecte le numero de ligne
 	#t131.setBType(theType);	
 }
-						)
-					|
- 						(						 
-							newType  = predicate
-							newType1 = predicate
+            )
+        |
+            (						 
+                newType  = predicate
+                newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2734,12 +2774,12 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t131.getLineNum());				// On reaffecte le numero de ligne
 	#t131.setBType(theType);
 }
-						)
-					)
-				)
-			|	#(t14:B_LESS
-					newType  = predicate
-					newType1 = predicate
+            )
+        )
+)
+|	#(t14:B_LESS
+        newType  = predicate
+        newType1 = predicate
 {
 	// Il faut que les deux types soit compatible si OUI => BOOL
 	tmpType = new EQUAL (newType,newType1);
@@ -2749,11 +2789,10 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t14.getLineNum());				// On reaffecte le numero de ligne
 	#t14.setBType(theType);	
 }
-				)
-			|	#(t15:B_GREATER
-	 									 
-					newType = predicate
-					newType1 = predicate
+    )
+|	#(t15:B_GREATER
+        newType = predicate
+        newType1 = predicate
 {
 	// Il faut que les deux types soit compatible si OUI => BOOL
 	tmpType = new EQUAL (newType,newType1);
@@ -2763,10 +2802,10 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t15.getLineNum());				// On reaffecte le numero de ligne
 	#t15.setBType(theType);	
 }
-				)
-			|	#(t16:B_NOTEQUAL
-					newType = predicate				 
-					newType1 = predicate
+    )
+|	#(t16:B_NOTEQUAL
+        newType = predicate				 
+        newType1 = predicate
 {
 	// Il faut que les deux types soit compatible si OUI => BOOL
 	tmpType = new EQUAL (newType,newType1);
@@ -2776,10 +2815,10 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t16.getLineNum());				// On reaffecte le numero de ligne
 	#t16.setBType(theType);	
 }
-				)
-			|	#(t17:B_LESSTHANEQUAL
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t17:B_LESSTHANEQUAL
+        newType  = predicate
+        newType1 = predicate
 {
 	// Il faut que les deux types soit compatible si OUI => BOOL
 	tmpType = new EQUAL (newType,newType1);
@@ -2789,10 +2828,10 @@ predicate 	returns [Type theType]
 	theType.setLineNumber(#t17.getLineNum());				// On reaffecte le numero de ligne
 	#t17.setBType(theType);	
 }
-				)
-			|	#(t18:B_GREATERTHANEQUAL
-					newType  = predicate 										 
-					newType1 = predicate
+    )
+|	#(t18:B_GREATERTHANEQUAL
+        newType  = predicate 										 
+        newType1 = predicate
 {
 System.out.println("debut GE");
 
@@ -2808,10 +2847,10 @@ System.out.println("t1"+newType.toString()+" t2 "+newType1.toString());
 
 System.out.println("fin GE");
 }
-				)
-			|	#(t19:B_INSET
-					newType  = p191:predicate
-					newType1 = p192:predicate
+    )
+|	#(t19:B_INSET
+        newType  = p191:predicate
+        newType1 = p192:predicate
 { 
 
 System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType().toString());
@@ -2838,10 +2877,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t19.getLineNum());
 	#t19.setBType(theType);
 }
-				)
-			|	#(t20:B_NOTINSET
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t20:B_NOTINSET
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2850,10 +2889,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t20.getLineNum());				// On reaffecte le numero de ligne
 	#t20.setBType(theType);
 }
-				)
-			|	#(t21:B_SUBSET
-					newType  = p211:predicate
-					newType1 = p212:predicate
+    )
+|	#(t21:B_SUBSET
+        newType  = p211:predicate
+        newType1 = p212:predicate
 {
 	if (p211.getBType().toString().compareTo(newType.toString())== 0)
 	{
@@ -2869,10 +2908,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t21.getLineNum());				// On reaffecte le numero de ligne
 	#t21.setBType(theType);	
 }
-				)
-			|	#(t22:B_NOTSUBSET
-					newType = predicate
-					newType1 = predicate
+    )
+|	#(t22:B_NOTSUBSET
+        newType = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2881,10 +2920,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t22.getLineNum());				// On reaffecte le numero de ligne
 	#t22.setBType(theType);
 }
-				)
-			|	#(t23:B_STRICTSUBSET
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t23:B_STRICTSUBSET
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2893,10 +2932,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t23.getLineNum());				// On reaffecte le numero de ligne
 	#t23.setBType(theType);
 }
-				)
-			|	#(t24:B_NOTSTRICTSBSET
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t24:B_NOTSTRICTSBSET
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2905,10 +2944,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t24.getLineNum());				// On reaffecte le numero de ligne
 	#t24.setBType(theType);
 }
-				)
-			|	#(t25:B_CONCATSEQ
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t25:B_CONCATSEQ
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2921,10 +2960,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t25.getLineNum());				// On reaffecte le numero de ligne
 	#t25.setBType(theType);
 }
-			)
-			|	#(t26:B_PREAPPSEQ
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t26:B_PREAPPSEQ
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2936,10 +2975,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t26.getLineNum());				// On reaffecte le numero de ligne
 	#t26.setBType(theType);
 }
-				)
-			|	#(t27:B_APPSEQ
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t27:B_APPSEQ
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2951,11 +2990,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t27.getLineNum());				// On reaffecte le numero de ligne
 	#t27.setBType(theType);
 }
-				)
-			|	#(t28:B_PREFIXSEQ
-					newType  = predicate
-					newType1 = predicate
-
+    )
+|	#(t28:B_PREFIXSEQ
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2967,10 +3005,10 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	theType.setLineNumber(#t28.getLineNum());				// On reaffecte le numero de ligne
 	#t28.setBType(theType);
 }
-				)
-			|	#(t29:B_SUFFIXSEQ		 
-					newType  = predicate			 
-					newType1 = predicate
+    )
+|	#(t29:B_SUFFIXSEQ		 
+        newType  = predicate			 
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -2981,141 +3019,143 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 
 	theType.setLineNumber(#t29.getLineNum());				// On reaffecte le numero de ligne
 	#t29.setBType(theType);
-}					)
-			|	#(t30:B_RELATION
-					newType  = predicate
-					newType1 = predicate
+}
+    )
+|	#(t30:B_RELATION
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t30.getLineNum());				// On reaffecte le numero de ligne
 	#t30.setBType(theType);
 }
-				)
-			|	#(t31:B_PARTIAL
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t31:B_PARTIAL
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t31.getLineNum());				// On reaffecte le numero de ligne
 	#t31.setBType(theType);
 }
-				)
-			|	#(t32:B_TOTAL
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t32:B_TOTAL
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t32.getLineNum());				// On reaffecte le numero de ligne
 	#t32.setBType(theType);
 }
-				)
-			|	#(t33:B_PARTIAL_INJECT
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t33:B_PARTIAL_INJECT
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t33.getLineNum());				// On reaffecte le numero de ligne
 	#t33.setBType(theType);
 }
-				)
-			|	#(t34:B_TOTAL_INJECT
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t34:B_TOTAL_INJECT
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t34.getLineNum());				// On reaffecte le numero de ligne
 	#t34.setBType(theType);
 }
-				)
-			|	#(t35:B_PARTIAL_SURJECT	
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t35:B_PARTIAL_SURJECT	
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t35.getLineNum());				// On reaffecte le numero de ligne
 	#t35.setBType(theType);
 }
-				)
-			|	#(t36:B_TOTAL_SURJECT
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t36:B_TOTAL_SURJECT
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t36.getLineNum());				// On reaffecte le numero de ligne
 	#t36.setBType(theType);
 }
-				)
-			|	#(t37:B_BIJECTION
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t37:B_BIJECTION
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new PROD(newType,newType1);					// Creation d'un nouveau type
 
 	theType.setLineNumber(#t37.getLineNum());				// On reaffecte le numero de ligne
 	#t37.setBType(theType);
 }
-				)
-			|	#(t38:B_DOMAINRESTRICT
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t38:B_DOMAINRESTRICT
+        newType  = predicate
+        newType1 = predicate
 {
 theType = newType;
 }
-				)
-			|	#(t39:B_RANGERESTRICT	 
-					newType  = predicate	 
-					newType1 = predicate
+    )
+|	#(t39:B_RANGERESTRICT	 
+        newType  = predicate	 
+        newType1 = predicate
 {
 theType = newType;
 }
-				)
-			|	#(t40:B_DOMAINSUBSTRACT
-					newType  = predicate
-					newType1 = predicate
-{
-theType = newType;
-}				)
-			|	#(t41:B_RANGESUBSTRACT
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t40:B_DOMAINSUBSTRACT
+        newType  = predicate
+        newType1 = predicate
 {
 theType = newType;
 }
-				)
-			|	#(t42:B_OVERRIDEFORWARD
-					newType  = predicate			 
-					newType1 = predicate
+    )
+|	#(t41:B_RANGESUBSTRACT
+        newType  = predicate
+        newType1 = predicate
+{
+theType = newType;
+}
+    )
+|	#(t42:B_OVERRIDEFORWARD
+        newType  = predicate			 
+        newType1 = predicate
 {
 	theType = newType;
 	theType.setLineNumber(#t42.getLineNum());				// On reaffecte le numero de ligne
 }
-				)
-			|	#(t43:B_OVERRIDEBACKWARD			 
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t43:B_OVERRIDEBACKWARD			 
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = newType;
 	theType.setLineNumber(#t43.getLineNum());				// On reaffecte le numero de ligne
 }
-				)
-			|	#(t44:B_RELPROD
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t44:B_RELPROD
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = newType;
 	theType.setLineNumber(#t44.getLineNum());				// On reaffecte le numero de ligne
 }
-				)
-			|	#(t45:B_UNION
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t45:B_UNION
+        newType  = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -3127,10 +3167,10 @@ theType = newType;
 	theType.setLineNumber(#t45.getLineNum());				// On reaffecte le numero de ligne
 	#t45.setBType(theType);
 }
-				)
-			|	#(t46:B_INTER
-					newType = predicate
-					newType1 = predicate
+    )
+|	#(t46:B_INTER
+        newType = predicate
+        newType1 = predicate
 {
 	tmpType = new EQUAL (newType,newType1);
 
@@ -3141,30 +3181,30 @@ theType = newType;
 
 	theType.setLineNumber(#t46.getLineNum());
 }
-				)
-			|	#(t48:B_MAPLET 
-					newType  = predicate
-					newType1 = predicate
+    )
+|	#(t48:B_MAPLET 
+        newType  = predicate
+        newType1 = predicate
 {
 	theType = new PROD(newType, newType1);
 	theType.setLineNumber(#t48.getLineNum());				// On reaffecte le numero de ligne
 	#t48.setBType(theType);
 }
-				)
-			|	#(t49:LIST_VAR
-					newType  = predicate										 
-					newType1 = predicate
+    )
+|	#(t49:LIST_VAR
+        newType  = predicate										 
+        newType1 = predicate
 {
 	theType = new PROD(newType, newType1);
 	theType.setLineNumber(#t49.getLineNum());				// On reaffecte le numero de ligne
 	#t49.setBType(theType);
 }
-				)
-			|	theType = t50:cset_description
+    )
+|	theType = t50:cset_description
 {
 	#t50.setBType(theType);
 }
-			;
+;
 
 cset_description returns [Type theType]
 {
@@ -3242,7 +3282,7 @@ cset_description returns [Type theType]
 // Dans un ensemble il peut y avoir 
 cvalue_set returns [Type type]
 {
-		type 	= new Type();
+		    type 	= new Type();
 	Type 	tmp1	= new Type();
 	Type 	tmp2	= new Type();
 }
@@ -3305,7 +3345,7 @@ cvalue_set returns [Type type]
 
 cbasic_value returns [Type type]
 {
- 	type 		= new Type();
+ 	     type 		= new Type();
  	Type newType1	= new Type();
  	Type newType2	= new Type();
 } 

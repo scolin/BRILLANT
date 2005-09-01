@@ -3,10 +3,10 @@
 // 	Author		:	Boulanger Jean-Louis
 //  Email       :   jean.louis.boulanger@wanadoo.fr
 // 	File		:	Substitution.g
-//	Descripton	:	A Substitution tools written in ANTLR 2.7.0
+//	Descripton	:	A Substitution tools written in ANTLR 2.7.0 and more
 //
 //	
-//	Copyright 2001-2004 Boulanger Jean-Louis
+//	Copyright 2001-2005 Boulanger Jean-Louis
 //
 
 // Releases
@@ -29,7 +29,8 @@
 //      - Debugging
 //  November    2004
 //      - Add PO and APO token 
-
+//  August      2005
+//      - Pretty printing
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -128,7 +129,8 @@ options
 buildAndEvalGoal [MyNode pp, MyNode ii] returns [MyNode res]
 {
    res = null;
-}   :
+}
+    :
 {
 System.out.println("BEGIN : buildAndEZvalGoal");
 
@@ -142,7 +144,8 @@ System.out.println("END : buildAndEZvalGoal");
 agoal returns [MyNode res]
 {
    res = null;
-}   :
+}
+    :
 !			#(SUBST_TO ii:instruction pp:predicate
 {
     if (ii == null)                       // cas du skip qui produit null
@@ -183,7 +186,7 @@ info :
     )
 ;
 
-goal!:
+goal! :
         #(SUBST_TO ii:instruction pp:predicate
 {
 	if (ii == null)
@@ -246,7 +249,7 @@ instruction	:
 }
 				)
 			|	
-
+//
 			#("IF"
  				tp7:predicate
 				tb7:branche_then[tp7]
@@ -319,7 +322,7 @@ instruction	:
 
 list_or		:
 // 	MR 6.6
-!			#(t1:"OR"  		
+!			#(t1:"OR"
 				l1:list_or
 				i1:instruction
 {
@@ -422,7 +425,7 @@ an_equal	:
 //	soit f~(x) [z]
 //	soit f (x)~
 
-func_call	: 	
+func_call	:
     #(t1:B_TILDE
         func_call
     )
@@ -470,7 +473,6 @@ new_predicate	:
 |
     predicate
 ;
-
 
 nameRenamed	:
 	B_IDENTIFIER
@@ -771,86 +773,95 @@ predicate	:
 			;
 
 cset_description :
-				basic_sets 
-			|	cbasic_value
-			|	#("bool"	predicate			)
-			|	#(B_BRACKOPEN	listPredicate			)
-			|	#(B_RANGE 	predicate 	predicate	)
-			|	B_EMPTYSET 
-			|	#(B_CURLYOPEN 	cvalue_set			)
-			|	B_SEQEMPTY
-			|	is_record 
-			|	quantification
-			|	q_lambda
-		;
+    basic_sets 
+|	cbasic_value
+|	#("bool"	predicate			)
+|	#(B_BRACKOPEN	listPredicate			)
+|	#(B_RANGE 	predicate 	predicate	)
+|	B_EMPTYSET 
+|	#(B_CURLYOPEN 	cvalue_set			)
+|	B_SEQEMPTY
+|	is_record 
+|	quantification
+|	q_lambda
+;
 
 // Dans un ensemble il peut y avoir 
-cvalue_set	:		#(t1:B_SUCH
-			 		list_var
-			 		predicate
-				)
-			|	#(t2:B_COMMA
-			 		cvalue_set
-			 		predicate
-				)
-			|	predicate
-		;
+cvalue_set	:
+    #(B_SUCH
+        list_var
+        predicate
+    )
+|	#(B_COMMA
+        cvalue_set
+        predicate
+    )
+|	predicate
+;
 
-cbasic_value	:		t1:B_ASTRING
+cbasic_value	:
+    B_ASTRING
+    
+|	B_NUMBER
 
-			|	t2:B_NUMBER
+|	#(B_TILDE
+ 		predicate
+    )
+|	nameRenamedDecorated
+|	#(B_LPAREN
+        predicate
+        list_New_Predicate
+    )
+|	#(PARENT 
+        pred_func_composition
+    )
+|	#(B_QUOTEIDENT 
+        predicate
+        predicate 		
+    )
+|	#(APPLY_TO
+		predicate
+        predicate
+    )
+|	"TRUE"
+|	"FALSE"
+;
 
-			|	#(t3:B_TILDE 		predicate
-				)
-			|	nameRenamedDecorated
-			|	#(B_LPAREN 		predicate
-					 		list_New_Predicate
-				)
-			|	#(PARENT 
-					pred_func_composition
-				)
-			|	#(t4:B_QUOTEIDENT 
-		 			predicate
-		 			predicate 		
-		 		 )
-			|	#(APPLY_TO		predicate
-					 		predicate
-				)
-			|	t6:"TRUE"
-			|	t7:"FALSE"
-		;
-
-pred_func_composition:		#(t1:B_SEMICOLON pred_func_composition 		 predicate)
-			|	#(t2:B_PARALLEL  
-					pred_func_composition 		 
-					predicate
-				)
-			|	#(t3:B_COMMA	 
-					pred_func_composition 		 
-					predicate
-				)
-			|	predicate
-		;
+pred_func_composition:
+    #(B_SEMICOLON 
+        pred_func_composition
+        predicate
+    )
+|	#(B_PARALLEL  
+        pred_func_composition 		 
+        predicate
+    )
+|	#(B_COMMA	 
+        pred_func_composition 		 
+        predicate
+    )
+|	predicate
+;
 
 basic_sets	:		
-    t1:"INT"			
-|	t2:"INT1"			
-|	t3:"INTEGER"			
-|	t4:"INTEGER1"			
-|	t5:"BOOL"			
-|	t6:"NAT"			
-|	t7:"NAT1"			
-|	t8:"NATURAL"			
-|	t9:"NATURAL1"
-|	t10:"STRING"			
+    "INT"			
+|	"INT1"			
+|	"INTEGER"			
+|	"INTEGER1"			
+|	"BOOL"			
+|	"NAT"			
+|	"NAT1"			
+|	"NATURAL"			
+|	"NATURAL1"
+|	"STRING"			
 ;
 
 quantification	:
-    #(t70:B_FORALL 				
+    #(B_FORALL 				
         list_var 		 
         predicate 		 
     )
-|	#(t71:B_EXISTS 				
+|	#(B_EXISTS 				
         list_var 		 
         predicate 		
     )
@@ -859,88 +870,88 @@ quantification	:
 // Attention il peut y avoir des parentheses
 // Mais on les gardes pas
 
-q_lambda	:		#(t1:B_LAMBDA 
-					q_operande
-				)
-			|	#(t2:"PI"
+q_lambda	:
+    #(B_LAMBDA 
+        q_operande
+    )
+|	#("PI"
+        q_operande
+    )
+|	#("SIGMA"
+        q_operande
+    )
+|	#("UNION"
+        q_operande
+    )
+|	#("INTER"
+        q_operande
+    )
+;
 
-					q_operande
-				)
-			|	#(t3:"SIGMA"
-					q_operande
-				)
-			|	#(t4:"UNION"
-					 q_operande
-				)
-			|	#(t5:"INTER"
-					 q_operande
-				)
-		;
-
-q_operande	:	#(t1:B_SUCH
-				list_var 
-				predicate
-				predicate
-			)
-		;
+q_operande	:	
+    #(t1:B_SUCH
+        list_var 
+        predicate
+        predicate
+    )
+;
 
 // Dans le second cas il y a un blanc car pas de ( pour separer
-list_var	:	#(B_LPAREN
-				list_identifier
-			)
-			|
-				list_identifier 
-		;
+list_var	:	
+    #(B_LPAREN
+        list_identifier
+    )
+|   list_identifier 
+;
 
-listTypedIdentifier: 	#(B_COMMA
-				listTypedIdentifier	
-{
-
-}
-			 	listTypedIdentifier
-			)	
-			|	typedIdentifier
-		;
+listTypedIdentifier: 	
+    #(B_COMMA
+        listTypedIdentifier
+        listTypedIdentifier
+    )	
+|	typedIdentifier
+;
 
 typedIdentifier	:
-			#(B_INSET
-				nameRenamed
-				predicate 
-			)	
-			|	nameRenamed
-
-		;
+    #(B_INSET
+        nameRenamed
+        predicate 
+    )	
+|	nameRenamed
+;
 
 is_record	:
-			#(t1:"rec"
-				listrecord
-			)
-			|
-			#(t01:"struct"
-				listrecord 
-			)
-		;
+    #("rec"
+        listrecord
+    )
+|
+    #("struct"
+        listrecord 
+    )
+;
 
-listrecord	:	#(tt:B_COMMA 
-				listrecord 
-				a_record
-			)
-			|	a_record
-		;
-a_record	:	#(B_SELECTOR 
-				name:B_IDENTIFIER
-				predicate
-			)
-			|	predicate			
-		;
+listrecord	:	
+    #(B_COMMA 
+        listrecord 
+        a_record
+    )
+|	a_record
+;
 
+a_record:
+    #(B_SELECTOR 
+        B_IDENTIFIER
+        predicate
+    )
+|	predicate			
+;
 
 // Somes imaginaries tokens for manipulate PO
-dummy	:
-		GSL_SUCH
-	|	GSL_FOR_SUCH
-	|	GSL_GUARD
-	|	GSL_BOUNDED
+dummy:
+    GSL_SUCH
+|	GSL_FOR_SUCH
+|	GSL_GUARD
+|	GSL_BOUNDED
 ;
 
 // END Of FILE Substitution.g

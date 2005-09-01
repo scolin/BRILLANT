@@ -6,7 +6,7 @@
 //	Date		:	Creation 10/04/2003
 //	Descripton	:	Predicate Tree Walker for Another's B Parser written in ANTLR
 //	
-//	Copyright 2003-2003 Boulanger Jean-Louis
+//	Copyright 2003-2005 Boulanger Jean-Louis
 //
 
 // Releases

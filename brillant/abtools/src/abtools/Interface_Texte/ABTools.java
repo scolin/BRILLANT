@@ -298,11 +298,11 @@ class ABTools {
 	     if ( args[i].equals("-codeGenerator"))
 	     {
 		 // La generation de code implique une connaissance des types
-		 // de chaque objet et un lien sur les composants liés
+		 // de chaque objet et un lien sur les composants lies
 	      codegenerator = true;
 
 	      symbolTable   = true;    // Typage des objets
-	      loadLinked    = true;    // analyse des composants dépendants
+	      loadLinked    = true;    // analyse des composants dependants
 	      normalize     = true;    // expansion et normalisation du code
 	     }
 	     else
@@ -1144,22 +1144,22 @@ class ABTools {
 		      System.out.println(ast.toStringTree());   
 
 // Make a windows with tree
-		      ((CommonAST)ast).setVerboseStringConversion(true, tokenNames);
-		      ASTFactory factory = new ASTFactory();
-		      AST r = factory.create(0,"AST ROOT");
-		      r.setFirstChild(ast);
-		      final ASTFrame frame = new ASTFrame("Java AST", r);
-		      frame.setVisible(true);
-		      frame.addWindowListener(
-					      new WindowAdapter() 
-		      {
-		            public void windowClosing (WindowEvent e) 
-			    {
-				frame.setVisible(false); // hide the Frame
-				frame.dispose();
-				//				System.exit(0);
-                            }
-		      });
+// 		      ((CommonAST)ast).setVerboseStringConversion(true, tokenNames);
+// 		      ASTFactory factory = new ASTFactory();
+// 		      AST r = factory.create(0,"AST ROOT");
+// 		      r.setFirstChild(ast);
+// 		      final ASTFrame frame = new ASTFrame("Java AST", r);
+// 		      frame.setVisible(true);
+// 		      frame.addWindowListener(
+// 					      new WindowAdapter() 
+// 		      {
+// 		            public void windowClosing (WindowEvent e) 
+// 			    {
+// 				frame.setVisible(false); // hide the Frame
+// 				frame.dispose();
+// 				//				System.exit(0);
+//                             }
+// 		      });
 	      }
 	  }
 	 }

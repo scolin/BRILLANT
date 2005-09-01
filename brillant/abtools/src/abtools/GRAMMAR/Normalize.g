@@ -92,7 +92,7 @@ options
         codeGenMakeSwitchThreshold = 3;
         codeGenBitsetTestThreshold = 4;
 
-        k = 1;							        // On a besoin d'un seul token 
+        k = 2;							        // On a besoin d'un seul token 
 }
 
 // Indtroduce some behaviours....
@@ -678,10 +678,11 @@ simple_affect	:
 			|	                   a_func_call 						//_quoted a verifier 	BJL A VOIR
 ;
 
-affectation returns [MyNode res]
+affectation ! returns [MyNode res]
 {
 	res = null;
-}	:
+}
+	:
 !				#(B_SIMPLESUBST	
 					lf:list_func_call
 					lp:predicate
@@ -753,48 +754,51 @@ getAFunc	:
 		;
 
 getAPred 	:
-        (LIST_VAR listPredicate predicate)=>
-        #(LIST_VAR
-            p1:listPredicate
-            r1:predicate 
+    #(LIST_VAR
+            p1:ml_var
+            r1:nameRenamedDecorated 
 {
-System.out.println(", A B");
+System.out.println("LIST_VAR A B");
 	T3 = (MyNode) astFactory.dupTree(#p1);
 	T4 = (MyNode) astFactory.dupTree(#r1);
 }
     )
-|	    p2:predicate
+
+|
+    p3:	nameRenamedDecorated
 {
 	T3 = null;
-	T4 = (MyNode) astFactory.dupTree(#p2);
+	T4 = (MyNode) astFactory.dupTree(#p3);
 }
-		;
+;
 
 getATerm	:
-        (B_MULT predicate predicate) =>
-            #(B_MULT  
-					a1:predicate
-					r1:predicate
+//        (B_MULT predicate predicate) =>
+    #(B_MULT  
+            a1:expression_typage 
+            r1:cset_description
 {
 	T1 = (MyNode) astFactory.dupTree(#a1);
 	T2 = (MyNode) astFactory.dupTree(#r1);
 }
 				)
-			|
-				a2:predicate
+|
+        a2:cset_description
 {
 	T1 = null;
 	T2 = (MyNode) astFactory.dupTree(#a2);
 }
-		;
+;
 
-inset returns [MyNode res]
+inset ! returns [MyNode res]
 {
 	res = null;
-}	:
+}
+
+	:
 !				#(B_INSET	
-					lf:predicate
-					lp:predicate
+					lf:ml_var
+					lp:expression_typage
 {
 System.out.println("INSET >>");
 
@@ -847,94 +851,95 @@ System.out.println("INSET <<");
 		;
 
 
+expression_typage :
+    #(B_MULT    expression_typage	cset_description)
+|               cset_description
+;
+    
 /** 
  * Clause Predicate
  **/
 
 predicate	:
-                #(B_AND			predicate	predicate	)
-			|	#("or" 			predicate	predicate	)
-			|	#(B_IMPLIES		predicate	predicate	)
-			|	#(B_EQUIV		predicate	predicate	)
-			|	#(B_MULT		predicate	predicate	)
-			|	#(B_POWER		predicate	predicate	)
-			|	#(B_DIV			predicate	predicate	)
-			|	#("mod"			predicate	predicate	)
-			|	#(UNARY_ADD		predicate			    )
-			|	#(UNARY_MINUS	predicate			    )
-			| 	#(B_ADD			predicate	predicate	)
-			|	#(B_MINUS		predicate	predicate	)
-			|	#(B_EQUAL		predicate	predicate	)
-			|	#(B_LESS		predicate	predicate	)
-			|	#(B_GREATER		predicate	predicate	)
-			|	#(B_NOTEQUAL		    predicate	predicate	)
-			|	#(B_LESSTHANEQUAL	    predicate	predicate	)
-			|	#(B_GREATERTHANEQUAL	predicate	predicate	)
-			|!	#(B_INSET
-					(
+    #(B_AND			        predicate	predicate	)
+|	#("or" 			        predicate	predicate	)
+|	#(B_IMPLIES		        predicate	predicate	)
+|	#(B_EQUIV		        predicate	predicate	)
+|	#(B_MULT		        predicate	predicate	)
+|	#(B_POWER		        predicate	predicate	)
+|	#(B_DIV		        	predicate	predicate	)
+|	#("mod"			        predicate	predicate	)
+|	#(UNARY_ADD		        predicate			    )
+|	#(UNARY_MINUS	        predicate			    )
+| 	#(B_ADD			        predicate	predicate	)
+|	#(B_MINUS		        predicate	predicate	)
+|	#(B_EQUAL		        predicate	predicate	)
+|	#(B_LESS		        predicate	predicate	)
+|	#(B_GREATER		        predicate	predicate	)
+|	#(B_NOTEQUAL		    predicate	predicate	)
+|	#(B_LESSTHANEQUAL	    predicate	predicate	)
+|	#(B_GREATERTHANEQUAL	predicate	predicate	)
 
-            (LIST_VAR predicate predicate)=>
-						(
-							#(LIST_VAR 	p1:predicate p2:predicate) p3:predicate
+|! #(B_INSET         
+        p1:ml_var 
+        p2:predicate
 {
 
 // Expansion d'un B_INSET
+System.out.println("Expansion INSET - LIST_VAR");
 
 	MyNode a1 	= 	(MyNode) astFactory.dupTree(#p1) ;
 	MyNode a2 	= 	(MyNode) astFactory.dupTree(#p2) ;
-	MyNode #t1 	= 	#(#LIST_VAR, #a1, #a2);
-
-	MyNode a3 	= 	(MyNode) astFactory.dupTree(#p3) ;
-	MyNode #t2 	= 	#(#[B_INSET,":"], #t1, #a3);
+	MyNode #t2 	= 	#(#B_INSET, #a1, #a2);
 
 	#predicate	=	inset(#t2);
 }
-						)
-					|
-	                   (p4:predicate	p5:predicate
-{
-	#predicate	=	#(#[B_INSET,":"], #p4, #p5);
-}
-						)
-					)
-				)
-			|	#(B_NOT				predicate				)
-			|	#(B_DOM				predicate				)
-			|	#(B_MAX				predicate				)
-			|	#(B_MIN				predicate				)
-			|	#(B_CARD			predicate				)
-			|	#(B_RAN				predicate				)
-			|	#(B_NOTINSET		predicate	predicate	)
-			|	#(B_SUBSET			predicate	predicate	)
-			|	#(B_NOTSUBSET		predicate	predicate	)
-			|	#(B_STRICTSUBSET	predicate	predicate	)
-			|	#(B_NOTSTRICTSBSET	predicate	predicate	)
-			|	#(B_CONCATSEQ		predicate	predicate	)
-			|	#(B_PREAPPSEQ		predicate	predicate	)
-			|	#(B_APPSEQ			predicate	predicate	)
-			|	#(B_PREFIXSEQ		predicate	predicate	)
-			|	#(B_SUFFIXSEQ    	predicate	predicate	)
-			|	#(B_RELATION		predicate	predicate	)
-			|	#(B_PARTIAL			predicate	predicate	)
-			|	#(B_TOTAL			predicate	predicate	)
-			|	#(B_PARTIAL_INJECT	predicate	predicate	)
-			|	#(B_TOTAL_INJECT	predicate	predicate	)
-			|	#(B_PARTIAL_SURJECT	predicate	predicate	)
-			|	#(B_TOTAL_SURJECT	predicate	predicate	)
-			|	#(B_BIJECTION		predicate	predicate	)
-			|	#(B_DOMAINRESTRICT	predicate	predicate	)
-			|	#(B_RANGERESTRICT	predicate	predicate	)
-			|	#(B_DOMAINSUBSTRACT predicate	predicate	)
-			|	#(B_RANGESUBSTRACT	predicate	predicate	)
-			|	#(B_OVERRIDEFORWARD	predicate	predicate	)
-			|	#(B_OVERRIDEBACKWARD predicate	predicate	)
-			|	#(B_RELPROD			predicate	predicate	)
-			|	#(B_UNION			predicate	predicate	)
-			|	#(B_INTER			predicate	predicate	)
-			|	#(B_MAPLET			predicate	predicate	)
-			|	#(LIST_VAR			predicate	predicate	)
-			|	cset_description
-			;
+    )
+
+|	#(B_NOT				predicate				)
+|	#(B_DOM				predicate				)
+|	#(B_MAX				predicate				)
+|	#(B_MIN				predicate				)
+|	#(B_CARD			predicate				)
+|	#(B_RAN				predicate				)
+|	#(B_NOTINSET		predicate	predicate	)
+|	#(B_SUBSET			predicate	predicate	)
+|	#(B_NOTSUBSET		predicate	predicate	)
+|	#(B_STRICTSUBSET	predicate	predicate	)
+|	#(B_NOTSTRICTSBSET	predicate	predicate	)
+|	#(B_CONCATSEQ		predicate	predicate	)
+|	#(B_PREAPPSEQ		predicate	predicate	)
+|	#(B_APPSEQ			predicate	predicate	)
+|	#(B_PREFIXSEQ		predicate	predicate	)
+|	#(B_SUFFIXSEQ    	predicate	predicate	)
+|	#(B_RELATION		predicate	predicate	)
+|	#(B_PARTIAL			predicate	predicate	)
+|	#(B_TOTAL			predicate	predicate	)
+|	#(B_PARTIAL_INJECT	predicate	predicate	)
+|	#(B_TOTAL_INJECT	predicate	predicate	)
+|	#(B_PARTIAL_SURJECT	predicate	predicate	)
+|	#(B_TOTAL_SURJECT	predicate	predicate	)
+|	#(B_BIJECTION		predicate	predicate	)
+|	#(B_DOMAINRESTRICT	predicate	predicate	)
+|	#(B_RANGERESTRICT	predicate	predicate	)
+|	#(B_DOMAINSUBSTRACT predicate	predicate	)
+|	#(B_RANGESUBSTRACT	predicate	predicate	)
+|	#(B_OVERRIDEFORWARD	predicate	predicate	)
+|	#(B_OVERRIDEBACKWARD predicate	predicate	)
+|	#(B_RELPROD			predicate	predicate	)
+|	#(B_UNION			predicate	predicate	)
+|	#(B_INTER			predicate	predicate	)
+|	#(B_MAPLET			predicate	predicate	)
+|	cset_description
+;
+
+ml_var :
+    #(LIST_VAR
+        ml_var
+        nameRenamedDecorated
+    )
+|   nameRenamedDecorated
+;
 
 cset_description	:
     basic_sets
@@ -963,14 +968,15 @@ cbasic_value
 { 
 	boolean afaire = false;
 }
- 	:			B_ASTRING
-			|	B_NUMBER
-			|	#(B_TILDE	predicate)
-			|	nameRenamedDecorated
-			|
-!				#(B_LPAREN	
-                    pp:predicate
-                    lp:list_New_Predicate
+ 	:
+        B_ASTRING
+    |	B_NUMBER
+    |	#(B_TILDE	predicate)
+    |	nameRenamedDecorated
+    |
+!	#(B_LPAREN	
+            pp:predicate
+            lp:list_New_Predicate
 {
 		String      st = #pp.toString();
 		ADefinition ll = listdefinition.lookupName(st);
@@ -1006,12 +1012,12 @@ cbasic_value
 			#cbasic_value 		= #(#B_LPAREN, #pp, #lp);
         }
 }
-				)
-            |	#(PARENT 	    pred_func_composition 	    )
-			|	#(B_QUOTEIDENT 	predicate	predicate		)
-            |	#(APPLY_TO	    predicate	predicate		)
-			|	"TRUE"
-			|	"FALSE"
+    )
+|	#(PARENT 	    pred_func_composition 	    )
+|	#(B_QUOTEIDENT 	predicate	predicate		)
+|	#(APPLY_TO	    predicate	predicate		)
+|	"TRUE"
+|	"FALSE"
 ;
 
 pred_func_composition 	:
