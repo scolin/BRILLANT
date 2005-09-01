@@ -1,0 +1,28 @@
+$Id$
+
+Ce répertoire est destiné à recueillir des exemples de spécifications 
+formelles B à utiliser comme jeux de tests pour les outils.
+
+Afin de préserver une organisation minimale, il est convenu de respecter 
+dans la mesure du possible les conventions suivantes:
+
+Ce répertoire est consacré aux tests des structures du langage B .
+
+
+Chaque contribution doit présenter une structure uniforme de projet :
+
+	* un répertoire maître donnant le nom de la contribution
+
+	* un répertoire 'spec' contenant les spécifications formelles
+
+	* les autres répertoires nécessaires
+
+	* un certain ensemble de noms de répertoires auxiliaires 
+	devraient être considérés comme «réservés» (à discuter)
+
+	bdp lang	compatibilité Atelier B
+	xml, tex, gop	 
+
+
+Contacts :	mailto:georges.mariano@inrets.fr
+========	mailto:jean-louis.boulanger@utc.fr
