@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!ENTITY % term "var | fun">
+
+<!ENTITY % formula "rel | equal	| true | false | not | and | or | if | iff | forall | exists">
+
+<!ENTITY % theory "symb | axiom | theorem">
+
+<!ENTITY % rule "trivial">
+
+<!ELEMENT var EMPTY>
+<!ATTLIST var id CDATA #REQUIRED>
+
+<!ELEMENT fun (%term;)*>
+<!ATTLIST fun id CDATA #REQUIRED arity CDATA #IMPLIED>
+
+<!ELEMENT rel (%term;)*>
+<!ATTLIST rel id CDATA #REQUIRED arity CDATA #IMPLIED>
+
+<!ELEMENT equal	((%term;),(%term;))>
+<!ELEMENT true EMPTY>
+<!ELEMENT false EMPTY>
+<!ELEMENT not (%formula;)>
+<!ELEMENT and ((%formula;),(%formula;))>
+<!ELEMENT or ((%formula;),(%formula;))>
+<!ELEMENT if ((%formula;),(%formula;))>
+<!ELEMENT iff ((%formula;),(%formula;))>
+
+<!ELEMENT forall (%formula;)>
+<!ATTLIST forall id CDATA #REQUIRED>
+
+<!ELEMENT exists (%formula;)>
+<!ATTLIST exist id CDATA #REQUIRED>
+
+<!ELEMENT symb EMPTY>
+<!ATTLIST symb type (fun | rel) #REQUIRED symb ID #REQUIRED arity CDATA #REQUIRED>
+
+<!ELEMENT axiom (%formula;)>
+<!ATTLIST axiom id ID #REQUIRED>
+
+<!ELEMENT theorem ((%formula;),(%rule;)+)>
+<!ATTLIST theorem id ID #REQUIRED>
+
+<!ELEMENT theory (%theory;)*>
+<!ATTLIST theory id CDATA #REQUIRED>
+
+<!ELEMENT trivial EMPTY>

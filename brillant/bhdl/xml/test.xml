@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!DOCTYPE theory SYSTEM "first-order-logic.dtd">
+
+<theory id="circuits">
+
+  <symb type="fun" id="high" arity="0"/>
+  <symb type="fun" id="low" arity="0"/>
+  <symb type="rel" id="vss" arity="1"/>
+  <symb type="rel" id="vdd" arity="1"/>
+  <symb type="rel" id="nmos" arity="3"/>
+  <symb type="rel" id="pmos" arity="3"/>
+
+  <axiom id="high_not_low">
+    <not>
+      <equal>
+	<fun id="high"/>
+	<fun id="low"/>
+      </equal>
+    </not>
+  </axiom>
+
+  <axiom id="vss_axiom">
+    <forall id="x">
+      <iff>
+	<rel id="vss">
+	  <var id="x"/>
+	</rel>
+	<equal>
+	  <var id="x"/>
+	  <fun id="high"/>
+	</equal>
+      </iff>
+    </forall>
+  </axiom>
+
+  <axiom id="vdd_axiom">
+    <forall id="x">
+      <iff>
+	<rel id="vdd">
+	  <var id="x"/>
+	</rel>
+	<equal>
+	  <var id="x"/>
+	  <fun id="low"/>
+	</equal>
+      </iff>
+    </forall>
+  </axiom>
+
+  <axiom id="nmos_axiom">
+    <forall id="x">
+    <forall id="y">
+    <forall id="z">
+      <iff>
+	<rel id="nmos">
+	  <var id="x"/>
+	  <var id="y"/>
+	  <var id="z"/>
+	</rel>
+	<if>
+	  <equal>
+	  <var id="x"/>
+	  <fun id="high"/>
+	  </equal>
+	  <equal>
+	  <var id="z"/>
+	  <var id="y"/>
+	  </equal>
+	</if>
+      </iff>
+    </forall>
+    </forall>
+    </forall>
+  </axiom>
+
+  <axiom id="pmos_axiom">
+    <forall id="x">
+    <forall id="y">
+    <forall id="z">
+      <iff>
+	<rel id="pmos">
+	  <var id="x"/>
+	  <var id="y"/>
+	  <var id="z"/>
+	</rel>
+	<if>
+	  <equal>
+	  <var id="x"/>
+	  <fun id="low"/>
+	  </equal>
+	  <equal>
+	  <var id="z"/>
+	  <var id="y"/>
+	  </equal>
+	</if>
+      </iff>
+    </forall>
+    </forall>
+    </forall>
+  </axiom>
+
+</theory>
