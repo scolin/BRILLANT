@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+
+AUTHOR=
+
+BIB2BIB=bib2bib
+BIB2BIB = bib2bib -d
+
+all:
+
+	-$(BIB2BIB) -ob Bmethod-$(AUTHOR).bib -oc author-$(AUTHOR) -c 'author : "$(AUTHOR)"' Bmethod.bib
+	-bibtex2html -t "B-Method $(AUTHOR)" Bmethod-Laleau.bib
