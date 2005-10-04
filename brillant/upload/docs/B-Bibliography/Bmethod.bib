@@ -15,6 +15,8 @@
 @String{LNCS = {Lecture Notes in Computer Science (Springer-Verlag)}}
 @String{TSI = {Technique et Science Informatique}}
 
+@Comment{ZB05-* keys == ZB 2005 / 2005 April / Guildford}
+@Comment{ZB03-* keys == ZB 2003 / 2003 June / Turku}
 @Comment{ZB02-* keys == ZB 2002 / 2002 January / Grenoble}
 @Comment{ZB00-* keys == ZB 2000 / 2000 August / Oxford}
 @Comment{FM99-* keys == FM 99 / 1999 September / Toulouse}
@@ -3143,7 +3145,7 @@ volume = 1,
   address =	 {Dagstuhl Castle},
   month =	 nov,
   note =	 {Springer Verlag},
-  keywords =	 "B abstract systems ; case study",
+  keywords =	 {B abstract systems ; case study},
   abstract =	 {Cet article pr{\'e}sente une {\'e}tude pour
                   repr{\'e}senter le comportement de syst{\`e}mes
                   abstraits {B} par des syst{\`e}mes de transitions
@@ -5671,8 +5673,8 @@ keywords = {Hardware, Event-B},
   year =	 1997
 }
 
-@InProceedings{bicarregui99,
-  author =	 {J. C. Bicarregui and Th. Dimitrakos and K. Lano and
+@InProceedings{Bicarregui99,
+  author =	 {Juan C. Bicarregui and Th. Dimitrakos and K. Lano and
                   T. Maibaum and B.M Matthews and B. Ritchie },
   title =	 {The {VDM+B} Project : Objectives and Progress},
   booktitle =	 {FM'99 VDM workshop at FM'99 World Congress On Formal
@@ -5682,7 +5684,7 @@ keywords = {Hardware, Event-B},
   month =	 sep
 }
 
-@InProceedings{bieber95,
+@InProceedings{Bieber95,
   author =	 {Pierre Bieber},
   title =	 {Sp{\'e}cification et V{\'e}rification avec la
                   m{\'e}thode {B} d'un protocole de s{\'e}curit{\'e}},
@@ -5703,7 +5705,7 @@ keywords = {Hardware, Event-B},
                   {{http://www.atelierb.societe.com/ressources/evt2b/eventb_reference_manual.pdf}},
 }
 
-@InProceedings{jambon-2001,
+@InProceedings{Jambon-2001,
   author =	 {Francis Jambon and Patrick Girard and Yamine
                   Aït-Ameur},
   title =	 { Engineering for Human-Computer Interaction},
@@ -5784,7 +5786,7 @@ keywords = {Hardware, Event-B},
   pages =	 {242-275},
 }
 
-@InProceedings{sekerinski2001,
+@InProceedings{Sekerinski2001,
   author =	 {E. Sekerinski and R. Zurob},
   title =	 {iState: A Statechart Translator},
   booktitle =	 {{UML} 2001 - The Unified Modeling Language, Toronto,
@@ -5797,7 +5799,7 @@ keywords = {Hardware, Event-B},
   publisher =	 {Lecture Notes in Computer Science, Springer-Verlag}
 }
 
-@InProceedings{sekerinski2002,
+@InProceedings{Sekerinski2002,
   author =	 {E. Sekerinski and R. Zurob.},
   title =	 {Translating Statecharts to B},
   booktitle =	 {Proceedings of Integrated Formal Methods, Turku,
@@ -6012,60 +6014,77 @@ keywords = {Hardware, BHDL}
 
 
 @InProceedings{ICSSEA01,
-  author = 	 {Jean-Louis Boulanger and  Georges Mariano and Ammar Aljer},
-  title = 	 {Conception sûre de circuit basée sur la notion de propriété },
-  booktitle = 	 {14èmes Journées Internationales
-GÉNIE LOGICIEL \& INGÉNIERIE DE SYSTÈMES et leurs APPLICATIONS. SESSION 8 : MÉTHODES FORMELLES},
-  year = 	 2001,
-  month = 	 {4-6 décembre},
+  author =	 {Jean-Louis Boulanger and Georges Mariano and Ammar
+                  Aljer},
+  title =	 {Conception sûre de circuit basée sur la notion de
+                  propriété },
+  booktitle =	 {14èmes Journées Internationales GÉNIE LOGICIEL \&
+                  INGÉNIERIE DE SYSTÈMES et leurs
+                  APPLICATIONS. SESSION 8 : MÉTHODES FORMELLES},
+  year =	 2001,
+  month =	 {4-6 décembre},
   organization = {ICSSEA'01},
-  Tpublisher = {CNAM  Paris},
-  slides       =    {Presentation/ICSSEA01/index.html},
-  url          =    {http://deptinfo.cnam.fr/CMSL/icssea/icssea2001/},
-Abstract     = { The {B} method is a formal approach covering all the
-  software development process, through a series of proved refinement
-  steps. The formal {B} method is used in France more and more for the
-  development of safety-critical software for railway systems. The B
-  method due to J.R Abrial is a formal method for the
-  incremental development of specifications and their refinements down
-  to an implementation. It is a model-based approach similar to Z and
-  VDM .  The goal of this paper is to show how it is possible to
-  combine the advantages of the {B} method in order to design secure
-  digital circuits that may be easily developed and does not need a
-  design test. The circuit design may be based on the libraries of
-  well-known circuit design language like VHDL. Our goal is to make
-  use of {B} method to produce the electronic or numeric circuits.  At
-  the beginning, the circuit specifications are written in the
-  abstract machine. The refinement direction is determined by the
-  basic elements which are used to construct the desired circuit. So
-  the designer can orient the development to the needed level. This
-  level can be found as a basic library in B.  We demonstrate how VHDL
-  packages can be tanslated as circuit components for giving to the
-  designer a high-level view. Using this approach, one can develop a
-  circuit of which each part of the specification has proved to be
-  correct. From the {B} model it is possible to generate the VHDL
-  code. In this paper, we describes and models some synchronized basic
-  components which will be then reused. A synchronized circuit is view
-  as a box, within which an (or more) input line is entering, and out
-  of which an output line (or more) is emerging. A synchronized
-  circuit is supposed to be synchronized by a clock. Our aim is to
-  give a general method to model a circuit without knowing the details
-  of the desired circuit. At first the analogy of development between
-  the b method and the numeric circuits design is presented. Using
-  this approach, one can develop a circuit of which each part of the
-  specification is proved to be correct. A circuit may be easily
-  improved and it may be integrated with the other elements in the
-  environment to satisfy safety conditions. The last section of this
-  paper summarises this work and shows its advantages and
-  disadvantages. This paper continue the previous work.  We illustrate
-  the method with an example extract from [2] which describes a
-  fail-safe interface able to generate the fail-safe signaIs required
-  in this railways system. Actuators in safety critical systems must
-  be driven by failsafe signais. Under a failure in the system, such a
-  signal must be either on the correct or on the safe state (e.g. red
-  colour in traffic contra! lights).} ,
-  urlps = {documents/2001/resume_icssea01.ps},
-  urlpdf = {documents/2001/resume_icssea01.pdf}
+  Tpublisher =	 {CNAM Paris},
+  slides =	 {Presentation/ICSSEA01/index.html},
+  url =		 {http://deptinfo.cnam.fr/CMSL/icssea/icssea2001/},
+  Abstract =	 { The {B} method is a formal approach covering all
+                  the software development process, through a series
+                  of proved refinement steps. The formal {B} method is
+                  used in France more and more for the development of
+                  safety-critical software for railway systems. The B
+                  method due to J.R Abrial is a formal method for the
+                  incremental development of specifications and their
+                  refinements down to an implementation. It is a
+                  model-based approach similar to Z and VDM . The goal
+                  of this paper is to show how it is possible to
+                  combine the advantages of the {B} method in order to
+                  design secure digital circuits that may be easily
+                  developed and does not need a design test. The
+                  circuit design may be based on the libraries of
+                  well-known circuit design language like VHDL. Our
+                  goal is to make use of {B} method to produce the
+                  electronic or numeric circuits. At the beginning,
+                  the circuit specifications are written in the
+                  abstract machine. The refinement direction is
+                  determined by the basic elements which are used to
+                  construct the desired circuit. So the designer can
+                  orient the development to the needed level. This
+                  level can be found as a basic library in B. We
+                  demonstrate how VHDL packages can be tanslated as
+                  circuit components for giving to the designer a
+                  high-level view. Using this approach, one can
+                  develop a circuit of which each part of the
+                  specification has proved to be correct. From the {B}
+                  model it is possible to generate the VHDL code. In
+                  this paper, we describes and models some
+                  synchronized basic components which will be then
+                  reused. A synchronized circuit is view as a box,
+                  within which an (or more) input line is entering,
+                  and out of which an output line (or more) is
+                  emerging. A synchronized circuit is supposed to be
+                  synchronized by a clock. Our aim is to give a
+                  general method to model a circuit without knowing
+                  the details of the desired circuit. At first the
+                  analogy of development between the b method and the
+                  numeric circuits design is presented. Using this
+                  approach, one can develop a circuit of which each
+                  part of the specification is proved to be correct. A
+                  circuit may be easily improved and it may be
+                  integrated with the other elements in the
+                  environment to satisfy safety conditions. The last
+                  section of this paper summarises this work and shows
+                  its advantages and disadvantages. This paper
+                  continue the previous work. We illustrate the method
+                  with an example extract from [2] which describes a
+                  fail-safe interface able to generate the fail-safe
+                  signaIs required in this railways system. Actuators
+                  in safety critical systems must be driven by
+                  failsafe signais. Under a failure in the system,
+                  such a signal must be either on the correct or on
+                  the safe state (e.g. red colour in traffic contra!
+                  lights).} ,
+  urlps =	 {documents/2001/resume_icssea01.ps},
+  urlpdf =	 {documents/2001/resume_icssea01.pdf}
 }
 
 
@@ -6080,3 +6099,458 @@ Abstract     = { The {B} method is a formal approach covering all the
 url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
 }
 
+@Article{Schneider05,
+  author =	 {Steve Schneider and Thai Son Hoang and Ken Robinson
+                  and Helen Treharne},
+  title =	 {Tank Monitoring: A {pAMN} Case Study },
+  journal =	 {Electronic Notes in Theoretical Computer Science},
+  year =	 2005,
+  abstract =	 {The introduction of probabilistic behaviour into the
+                  B-Method is a recent development. In addition to
+                  allowing probabilistic behaviour to be modelled, the
+                  relationship between expected values of the machine
+                  state can be expressed and verified. This paper
+                  explores the application of probabilistic B to a
+                  simple case study: tracking the volume of liquid
+                  held in a tank by measuring the flow of liquid into
+                  it. The flow can change as time progresses, and
+                  sensors are used to measure the flow with some
+                  degree of accuracy and reliability, modelled as
+                  non-deterministic and probabilistic behaviour
+                  respectively. At the specification level, the
+                  analysis is concerned with the expectation clause in
+                  the probabilistic B machine and its consistency with
+                  machine operations. At the refinement level,
+                  refinement and equivalence laws on probabilistic GSL
+                  are used to establish that a particular design of
+                  sensors delivers the required level of reliability.},
+  keywords =	 {Probabilistic B; refinement; formal methods;
+                  probabilistic predicate transformers},
+  volume =	 137,
+  number =	 2,
+  pages =	 {183-204}
+}
+
+
+@proceedings{ZB05,
+  editor    = {Helen Treharne and
+               Steve King and
+               Martin C. Henson and
+               Steve Schneider},
+  title     = {ZB 2005: Formal Specification and Development in Z and B,
+               4th International Conference of B and Z Users, Guildford,
+               UK, April 13-15, 2005, Proceedings},
+  booktitle = {ZB05},
+  publisher = {Springer},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {3455},
+  year      = {2005},
+  isbn      = {3-540-25559-1},
+  bibsource = {DBLP, http://dblp.uni-trier.de}
+}
+
+@inproceedings{ZB05-Leuschel,
+  author =	 {Michael Leuschel and Edd Turner},
+  title =	 {Visualising Larger State Spaces in {Pro B}},
+  booktitle =	 {ZB05},
+  year =	 2005,
+  pages =	 {6-23},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {ProB is an animator and model checker for the B
+                  method. It also allows to visualise the state space
+                  of a B machine in graphical way. This is often very
+                  useful and allows users to quickly spot whether the
+                  machine behaves as expected. However, for larger
+                  state spaces the visualisation quickly becomes
+                  difficult to grasp by users (and the computation of
+                  the graph layout takes considerable time). In this
+                  paper we present two relatively simple algorithms to
+                  often considerably reduce the complexity of the
+                  graphs, while still keeping relevant
+                  information. This makes it possible to visualise
+                  much larger state spaces and gives the user
+                  immediate feedback about the overall behaviour of a
+                  machine. The algorithms have been implemented within
+                  the ProB toolset and we highlight their potential on
+                  several examples. We also conduct a thorough
+                  experimentation of the algorithm on 47 B machines
+                  and analyse the results.},
+  keywords =	 {Formal Methods, B-Method, Tool Support, Model
+                  Checking, Animation, Visualisation, Logic
+                  Programming.}
+}
+
+@inproceedings{ZB05-Dunne,
+  author =	 {Steve Dunne and Stacey Conroy},
+  title =	 {Process Refinement in {B}},
+  booktitle =	 {ZB2005},
+  year =	 2005,
+  pages =	 {45-64},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  keywords =	 {CSP, refinement},
+  abstract =	 {We describe various necessary and sufficient
+                  conditions with which to augment Brsquos existing
+                  refinement proof obligations for forward and
+                  backward refinement in order to capture within the B
+                  Method a variety of CSP process refinement
+                  relations, including most significantly that of
+                  failures-divergences which provides the standard
+                  denotational semantics of CSP processes.}
+}
+
+@inproceedings{ZB05-Attiogbe,
+  author =	 {Christian Attiogb{\'e}},
+  title =	 {A Stepwise Development of the {Peterson}'s Mutual
+                  Exclusion Algorithm Using {B Abstract Systems}.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {124-141},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {We present a stepwise formal development of the
+                  Petersonrsquos mutual exclusion algorithm using
+                  {Event B}. We use a bottom-up approach where we
+                  introduce the parallel composition of subsystems
+                  which are separately specified. First, we specify
+                  subsystems as B abstract systems; then we compose
+                  the subsystems to get a first abstract solution for
+                  the mutual exclusion. This solution is improved to
+                  obtain the Peterson's algorithm. This is
+                  achieved by refinement and composition of the former
+                  abstract subsystems. Therefore the result is
+                  formally proved on the basis of correctness (safety)
+                  properties added to the invariant. Atelier B (a B
+                  prover) is used to check completely the
+                  development.},
+  keywords =	 {Event B, Parallel Composition, Refinement, Mutual
+                  Exclusion.}
+}
+
+@inproceedings{ZB05-Bostrom,
+  author =	 {Pontus Bostr{\"o}m and Marina A. Wald{\'e}n},
+  title =	 {An Extension of {Event B} for Developing Grid
+                  Systems.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {142-161},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {Computational grids have become widespread in
+                  organizations for handling their need for
+                  computational resources and the vast amount of
+                  available information. Grid systems, and other
+                  distributed systems, are often complex and formal
+                  reasoning about them is needed, in order to ensure
+                  their correctness and to structure their
+                  development. {Event B} is a formal method with tool
+                  support that is meant for stepwise development of
+                  distributed systems. To facilitate the
+                  implementation of grid systems we here propose
+                  extensions to {Event B} that take grid specific
+                  features into account. We add new constructs to
+                  model the client-server architecture of grid
+                  systems, as well as important features like
+                  communication and synchronisation. We introduce the
+                  extensions in such a manner that the necessary proof
+                  obligations are automatically generated and the
+                  system can be implemented in a straightforward
+                  manner.},
+  keywords =	 {Grid computing}
+}
+
+@inproceedings{ZB05-Morgan,
+  author =	 {Carroll Morgan and Thai Son Hoang and Jean-Raymond
+                  Abrial},
+  title =	 {The Challenge of Probabilistic {\it vent B} -
+                  Extended Abstract.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {162-171},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {Among the many opportunities offered by
+                  computational semantics for probability, the
+                  challenge of probabilistic {Event B} (pEB) is one of
+                  the most attractive. The B method itself is now
+                  almost 20 years old, and has been much improved and
+                  adapted over that time by the many projects to which
+                  it has been applied, and by its philosophy -- right
+                  from the start -- that it must be practical,
+                  effective and amenable to tool support.; more
+                  recently, {Event B} has extended it and altered its
+                  style of use. The probabilistic-program semantics we
+                  appeal to is even older (in Kozenrsquos original
+                  form), but has only recently been ldquorevivedrdquo
+                  in the context of B-style abstraction and
+                  refinement. The especial attraction of putting the
+                  two together is the likely interplay between the
+                  probabilistic theory, on the one hand, and the
+                  decades of practical experience that have by now
+                  been built-in to the B approach, on the other. In
+                  particular, there are areas where a full theoretical
+                  treatment of probability, concurrency, abstraction
+                  and refinement -- all at once -- seems prohibitively
+                  complex; and yet in practice either the complexities
+                  seldom occur, or the exigencies of Brsquos having
+                  been so-often applied to real, non-toy problems has
+                  forced it to evolve styles for avoiding such
+                  complexities. In short, we want to use (event) B to
+                  guide us towards the issues that truly are
+                  important. Rabin's randomized mutual-exclusion
+                  algorithm is used as a motivating case study. },
+  keywords =	 {Event B}
+}
+
+@inproceedings{ZB05-Zeyda,
+  author =	 {Frank Zeyda and Bill Stoddart and Steve Dunne},
+  title =	 {A Prospective-Value Semantics for the {GSL}.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {187-202},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {We present a prospective-value (pv) semantics for
+                  the Generalised Substitution Language. Whereas wp
+                  semantics captures the meaning of a computation in
+                  terms of the weakest precondition that must be
+                  fulfilled for a generalised substitution S to
+                  establish any given postcondition Q, pv semantics
+                  expresses the meaning of a computation in terms of
+                  the value any expression E would take were the
+                  computation to be carried out. To integrate
+                  non-termination we formulate improper bunch theory,
+                  an extended version of Hehnerrsquos bunch theory
+                  where each type is augmented with an improper
+                  bunch. Algebraic simplification laws for the pv
+                  expression transformer are presented, and proved to
+                  be sound. Iteration is treated as a fixed-point in
+                  expressions, and a corresponding theorem is
+                  presented allowing us to infer the pv effect of the
+                  while-loop construct.},
+  keywords =	 {Generalised substitution, bunch theory,
+                  prospective-value semantics, expression
+                  transformers, {WP} calculus, B Method}
+}
+
+@inproceedings{ZB05-Banach,
+  author =	 {Richard Banach and Simon Fraser},
+  title =	 {Retrenchment and the {B-Toolkit}.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {203-221},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+ keywords =	 {Retrenchment},
+  abstract =	 {An experiment to incorporate retrenchment into the
+                  B-Toolkit is described. The syntax of a retrenchment
+                  construct is given, as is the proof obligation which
+                  gives retrenchment its semantics. The practical
+                  aspects of incorporating these into the existing
+                  B-Toolkit are then investigated. It transpires that
+                  the B-Toolkit's internal architecture is heavily
+                  committed to monolithic refinement, because of
+                  B-Method philosophy, and this restricts what can be
+                  done without a complete rebuild of the
+                  toolkit. Experience with case studies is outlined.}
+}
+
+@inproceedings{ZB05-Abrial,
+  author =	 {Jean-Raymond Abrial and Dominique Cansell and
+                  Dominique M{\'e}ry},
+  title =	 {Refinement and Reachability in {Event B}},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {222-241},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {Since the early 90's (after the seminal article of
+                  R. Back [4]), the refinement of stuttering steps [5]
+                  are performed by means of new actions (called here
+                  events) refining skip. It is shown in this article
+                  that such a refinement method is not always possible
+                  in the development of large systems. We shall
+                  instead use events refining some kind of
+                  non-deterministic actions maintaining the invariant
+                  (sometimes called keep). We show that such new
+                  refinements are completely safe. In a second part,
+                  we explain how such a mechanism can be used to
+                  express some reachability conditions that were
+                  otherwise expressed using some special temporal
+                  logic statements à la TLA [5] in a previous article
+                  [2]. Examples will be used to illustrate our
+                  proposals.},
+  keywords =	 {Event B, Stuttering, Refinement, Reachability}
+}
+
+
+@inproceedings{ZB05-Zimmermann,
+  author =	 {Yann Zimmermann and Diana Toma},
+  title =	 {Component Reuse in {B} Using {ACL2}.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {279-298},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {We present a new methodology that permits to reuse
+                  an existing hardware component that has not been
+                  developed within the B framework while maintaining a
+                  correct design flow. It consists of writing a
+                  specification of the component in B and proving that
+                  the VHDL description of the component implements the
+                  specification using the ACL2 system. This paper
+                  focuses on the translation of the B specification
+                  into ACL2.},
+  keywords =	 {ACL2, BHDL, VHDL}
+}
+
+
+
+
+@inproceedings{ZB05-Bert,
+  author =	 {Didier Bert and Marie-Laure Potet and Nicolas
+                  Stouls},
+  title =	 {{GeneSyst}: A Tool to Reason About Behavioral Aspects
+                  of {B Event} Specifications. Application to Security
+                  Properties.},
+  booktitle =	 {ZB},
+  year =	 {2005},
+  pages =	 {299-318},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {In this paper, we present a method and a tool to
+                  build symbolic labelled transition systems from B
+                  specifications. The tool, called GeneSyst, can take
+                  into account refinement levels and can visualize the
+                  decomposition of abstract states in concrete
+                  hierarchical states. The resulting symbolic
+                  transition system represents all the behaviors of
+                  the initial B event system. So, it can be used to
+                  reason about them. We illustrate the use of GeneSyst
+                  to check security properties on a model of
+                  electronic purse. This work was done in the GECCOO
+                  project of program "ACI : Sécurité
+                  Informatique" supported by the French Ministry
+                  of Research and New Technologies. It is also
+                  suported by CNRS and ST-Microelectronics by the way
+                  of a doctoral grant.},
+  keywords =	 {Object-Z}
+}
+
+
+@inproceedings{ZB05-Badeau,
+  author =	 {Fr{\'e}d{\'e}ric Badeau and Arnaud Amelot},
+  title =	 {Using {B} as a High Level Programming Language in an
+                  Industrial Project: Roissy {VAL}.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {334-354},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {In this article we would like to go back on B used
+                  to design software, by presenting the industrial
+                  process established through years by Siemens
+                  Transportation Systems on a real project: the VAL
+                  shuttle for Roissy Charles de Gaulle airport. In
+                  this project, the logical core of an equipment
+                  located along the tracks and driving the shuttles is
+                  designed with B. By confronting this B software
+                  development, with the historical context, we show
+                  that B can be used as a high-level programming
+                  language offering the feature of proving
+                  properties. We show how this process is used to
+                  build, by construction, a large size software with
+                  very few design errors ever since its first release,
+                  and for a predefined cost. },
+  keywords =	 {}
+}
+
+
+
+
+@inproceedings{ZB05-Hoang,
+  author =	 {Thai Son Hoang and Zhendong Jin and Ken Robinson and
+                  Annabelle McIver and Carroll Morgan},
+  title =	 {Development via Refinement in {Probabilistic B} -
+                  Foundation and Case Study.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {355-373},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {In earlier work, we introduced probability to the B
+                  by providing a probabilistic choice substitution and
+                  by extending Brsquos semantics to incorporate its
+                  meaning [8]. This, a first step, allowed
+                  probabilistic programs to be written and reasoned
+                  about within B. This paper extends the previous work
+                  into refinement within B. To allow probabilistic
+                  specification and development within B, we must add
+                  a probabilistic specification substitution; and we
+                  must determine the rules and techniques for its
+                  rigorous refinement into probabilistic
+                  code. Implementation in B frequently contains
+                  loops. We generalise the standard proof obligation
+                  rules for loops giving a set of rules for reasoning
+                  about the correctness of probabilistic loops. We
+                  present a small case-study that uses those rules,
+                  the randomised Min-Cut algorithm. },
+  keywords =	 {Probability, program correctness, generalised substitutions, weakest preconditions, B method, randomised algorithms, Refinement.}
+}
+
+@inproceedings{ZB05-Bouquet,
+  author =	 {Fabrice Bouquet and Fr{\'e}d{\'e}ric Dadeau and
+                  Julien Groslambert},
+  title =	 {Checking {JML} Specifications with {B} Machines.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {434-453},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {This paper presents a solution to the lack of
+                  tool-support for the JML models verification. We
+                  propose an approach for expressing JML
+                  specifications within the B abstract machines
+                  notation. The B machines generated from the JML can
+                  then be checked to ensure their correctness. Thus,
+                  we deduce the correctness of the original JML
+                  specification, ensured by rewriting rules which give
+                  the semantical equivalence of the two models. More
+                  generally, this translation can be applied to
+                  object-oriented specification languages using
+                  before-after predicates.},
+  keywords =	 {Java Modeling Language, JML, object-oriented, B
+                  method, specifications, abstract machines.}
+}
+
+
+@inproceedings{ZB05-Rezazadeh,
+  author =	 {Abdolbaghi Rezazadeh and Michael Butler},
+  title =	 {Some Guidelines for Formal Development of Web-Based
+                  Applications in {B}-Method.},
+  booktitle =	 {ZB05},
+  year =	 {2005},
+  pages =	 {472-492},
+  crossref =	 {ZB05},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  abstract =	 {Web-based applications are the most common form of
+                  distributed systems that have gained a lot of
+                  attention in the past ten years. Today many of us
+                  are relying on scores of mission-critical Web-based
+                  systems in different areas such as banking, finance,
+                  e-commerce and government. The development process
+                  of these systems needs a sound methodology, which
+                  ensures quality, consistency and integrity. Formal
+                  Methods provide systematic and quantifiable
+                  approaches to create coherent systems. Despite this
+                  there has been limited work on the formal modelling
+                  of Web-based applications. In this paper our aim is
+                  to provide researchers with some guidelines based on
+                  results from ongoing work to model a Web-based
+                  system using the B-Method. Session and state
+                  management, developing formal models for complex
+                  data types, abstraction of distributed database
+                  systems and formal representation of communication
+                  links between different components of a web-based
+                  system are the main issues that we have examined.},
+  keywords =	 {}
+}

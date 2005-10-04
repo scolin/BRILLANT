@@ -40,7 +40,7 @@
 \fancyfoot[]{}
 \fancyhead[]{}
 \fancyhead[R]{Georges Mariano}
-\fancyhead[C]{\small{\texttt{http://download.gna.org/brillant/docs/B-Bibliography}}}
+%\fancyhead[C]{\small{\texttt{http://download.gna.org/brillant/docs/B-Bibliography}}}
 \fancyhead[L]{$B$ Method Bibliography}
 \fancyfoot[C]{\copyright 1999--2005 INRETS-ESTAS}
 \fancyfoot[L]{\texttt{georges.mariano@inrets.fr}}
@@ -50,15 +50,19 @@
   \begin{center}
 %    \begin{Large}
       \begin{tabular}{c}
-        The  \footurl{B-Bibliography.ps}{PS version}\\
+%        The  \footurl{B-Bibliography.ps}{PS version}\\
         The  \footurl{B-Bibliography.pdf}{PDF version}\\
-        The  \footurl{B-Bibliography.dvi}{DVI version}\\
+%        The  \footurl{B-Bibliography.dvi}{DVI version}\\
         The \footurl{Bmethod.bib}{BibTeX file}\\
         \footurl{Bmethod-online.html}{Online papers}
       \end{tabular}
 %    \end{Huge}
       \begin{large}
         \begin{tabular}{lll}
+          \\
+          \ahref{Bmethod-ZB2005.html}{B @ ZB'2005} 
+          & 11 Papers
+          & \ahref{http://www.zb2005.org/}{ZB'2005 Site}
           \\
           \ahref{Bmethod-AFADL2004.html}{B @ AFADL'2004} 
           & 6 Papers
@@ -151,7 +155,9 @@ est désormais
 %\bibliographystyle{frealfullname}
 %\bibliographystyle{plain}
 \nocite{*}
+%
 \bibliography{Bmethod}
+%\bibliography{Bmethod-ZB2005}
 
 %%% Local Variables: 
 %%% mode: latex

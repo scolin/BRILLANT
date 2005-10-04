@@ -2,12 +2,14 @@ FILE = B-Bibliography
 
 include $(HOME)/texmf/Makefile.source
 
+TEXMODE=pdflatex
 
 HEVEA_OPTS = -v
 HEVEA_OPTS+= $(HOME)/HVA/bug.hva 
 HEVEA_OPTS+= $(HOME)/HVA/trouble.hva 
 
 AUTHORS =
+AUTHORS+= Attiogbe
 AUTHORS+= Legeard
 AUTHORS+= Laleau
 AUTHORS+= Marcano
@@ -18,6 +20,8 @@ AUTHORS+= Mariano
 AUTHORS+= Colin
 AUTHORS+= Petit
 AUTHORS+= Butler
+AUTHORS+= Banach
+
 
 
 HTMLDIR=.
@@ -28,7 +32,7 @@ BIB2BIB = bib2bib -d
 bib:
 	cp $(HOME)/texmf/bibtex/Bmethod.bib Bmethod2.bib
 
-all: latex latex-all prosper hevea  web bibtex2html all-clean
+all: bibs $(TEXMODE) latex-all  hevea  web bibtex2html all-clean
 	-gzip -f $(FILE).ps
 	-cp $(HOME)/texmf/Makefile.source .
 	-cd ../.. ; make do-it
@@ -39,8 +43,11 @@ authors:
 	make -f make.author AUTHOR=$$author ;\
 	done
 
-bibs: zb2003
+bibs: zb2003 zb2005
 
+zb2005:
+	-$(BIB2BIB) -d -ob Bmethod-ZB2005.bib -oc ZB2005 -c 'crossref : "ZB05"' Bmethod.bib
+	-bibtex2html -t "B-Method @ ZB'2005 (Guildford, United-Kingdom)" Bmethod-ZB2005.bib
 
 zb2003:
 	-$(BIB2BIB) -d -ob Bmethod-ZB2003.bib -oc ZB2003 -c 'crossref : "ZB03"' Bmethod.bib
