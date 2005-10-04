@@ -43,7 +43,7 @@ authors:
 	make -f make.author AUTHOR=$$author ;\
 	done
 
-bibs: zb2003 zb2005
+bibs: bibtex2html zb2003 zb2005
 
 zb2005:
 	-$(BIB2BIB) -d -ob Bmethod-ZB2005.bib -oc ZB2005 -c 'crossref : "ZB05"' Bmethod.bib
@@ -64,13 +64,6 @@ bibtex2html:
 	-$(BIB2BIB) -ob Bmethod-online.bib -oc online -c 'url : "://"' Bmethod.bib
 	-bibtex2html -t "B-Method online" Bmethod-online.bib
 
-#AUTHORS
-# Régine LALEAU
-	-$(BIB2BIB) -ob Bmethod-Laleau.bib -oc Laleau -c 'author : "Laleau"' Bmethod.bib
-	-bibtex2html -t "B-Method Régine Laleau" Bmethod-Laleau.bib
-# Jean-Raymond ABRIAL
-	-$(BIB2BIB) -ob Bmethod-Abrial.bib -oc Abrial -c 'author : "Abrial"' Bmethod.bib
-	-bibtex2html -t "B-Method Jean-Raymond Abrial" Bmethod-Abrial.bib
 # Jean-Louis LANET
 	-$(BIB2BIB) -ob Bmethod-GEMPLUS.bib -oc GEMPLUS -c 'source : "GEMPLUS"' Bmethod.bib
 	-bibtex2html -t "B-Method / GEMPLUS" Bmethod-GEMPLUS.bib
@@ -80,6 +73,10 @@ bibtex2html:
 #Hardware
 	-$(BIB2BIB) -ob Bmethod-hardware.bib -oc Hardware -c 'keywords : "Hardware"' Bmethod.bib
 	-bibtex2html -t "B-Method / Hardware" Bmethod-hardware.bib
+
+#Probabilistic B
+	-$(BIB2BIB) -ob Bmethod-pAMN.bib -oc Protocols -c 'keywords : "Probabilistic B"' Bmethod.bib
+	-bibtex2html -t "B-Method / Probabilistic B" Bmethod-pAMN.bib
 
 #Protocols
 	-$(BIB2BIB) -ob Bmethod-protocols.bib -oc Protocols -c 'keywords : "protocol"' Bmethod.bib
