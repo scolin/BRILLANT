@@ -1,6 +1,6 @@
 (* $Id *)
 
-(** Module spécifique de gestion des identificateurs *)
+(**  Id management module *)
 
 
 val org2prefix : Blast.origin -> string list
@@ -9,7 +9,7 @@ val add_org : string -> string -> Blast.origin -> Blast.origin
 
 val name_of : Blast.id -> string
 val prefix_of : Blast.id -> string list
-val id2ty : Blast.id -> Blast.type_B
+val typeof : Blast.id -> Blast.type_B
 
 val remote_amn_org : Blast.id -> Blast.origin
 val refine_amn_org : Blast.id -> Blast.origin

@@ -22,7 +22,7 @@ let name_of = function Id(_,s,_,_) -> let _ = Error.debug ("name_of "^s) in s
 
 let prefix_of = function Id(p,_,_,_) -> org2prefix p
 
-let id2ty = function Id (_,_,Some t,_) -> t | _ -> Untyped
+let typeof = function Id (_,_,Some t,_) -> t | _ -> Untyped
 
 
 let remote_amn_org mid =

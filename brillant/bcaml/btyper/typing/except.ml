@@ -1,6 +1,6 @@
 (* $Id$ *)
 
-(** Exceptions relatives à la vérification de type *)
+(** Exceptions related with type checking *)
 
 open Blast
 

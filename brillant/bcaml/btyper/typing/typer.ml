@@ -1,6 +1,6 @@
 (* $Id *)
 
-(** Capture et affichage des erreurs de typage *)
+(** Catching and displaying type check errors *)
 
 open Blast
 open Utils

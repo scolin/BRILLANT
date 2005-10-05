@@ -271,18 +271,18 @@ let rec in_env ()=
 	in
 	  Blast_maps.map_id_amn prefix_id amn
 	    
-      let env_of_cst_id i = add_tyvar (Id.as_Cst i,0) (Id.id2ty i) Local 
+      let env_of_cst_id i = add_tyvar (Id.as_Cst i,0) (Id.typeof i) Local 
 	(*BUG loc*)
 	
-      let env_of_var_id org i = add_tyvar (Id.as_StateVar i,0) (Id.id2ty i) org 
+      let env_of_var_id org i = add_tyvar (Id.as_StateVar i,0) (Id.typeof i) org 
 	(* BUG loc *)
 	
       let env_of_op org (op,res,args,_) =
 	let res_ty = 
 	  if res = [] 
 	  then mk_subst
-	  else mk_ProdType mk_subst (list_mk_prod(List.map Id.id2ty res)) in
-	let op_ty = mk_ftype (List.map Id.id2ty args) res_ty in
+	  else mk_ProdType mk_subst (list_mk_prod(List.map Id.typeof res)) in
+	let op_ty = mk_ftype (List.map Id.typeof args) res_ty in
 	add_tyvar (Id.as_OpName op,0) op_ty org (* BUG loc *)
 
       let env_of_set = function 
@@ -1074,7 +1074,7 @@ let rec in_env ()=
 	  let ne2 = expr_ty2 e in
 	  let nids = List.map extract_id_type kids in
 	    ExprLambda (nids, ne1, valueof ne2), 
-	    mk_ftype (List.map Id.id2ty nids) (typeof ne2)
+	    mk_ftype (List.map Id.typeof nids) (typeof ne2)
 	      
       (*YP MRB 5.17 p 66 *)
       let mk_ExprSeq self exprSeq_ty =
@@ -1248,7 +1248,7 @@ let rec in_env ()=
 	  let e = pred_ty ([],kids) in
 	  let nids = List.map extract_id_type kids in
 	    (SetComprPred (nids, e), 
-	     Fin_B (list_mk_prod (List.map Id.id2ty nids)))
+	     Fin_B (list_mk_prod (List.map Id.typeof nids)))
 	    
       (*YP MRB 5.6 p 44 Ensemble vide*)
       let mk_SetEmpty self =
