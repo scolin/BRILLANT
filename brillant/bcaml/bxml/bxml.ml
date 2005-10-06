@@ -43,14 +43,14 @@ let flatten f l = flatten_list "\n" f l
 
 let rec id ident = 
   match ident with
-      Id(path) -> balise "id" [] [Xml.Echunk(Id_acc.name_of ident)]
+      Id(path) -> balise "Id" [] [Xml.Echunk(Id_acc.name_of ident)]
 (* SC : garder ces commentaires, ils servent au débuggage du scoping! *)
 (*      Id(path) -> balise "id" [] [Xml.Echunk(Id_acc.debug_id ident)] *)    
 (*      Id(path) -> balise "id" [] [Xml.Echunk(Id_acc.name_of_path path)] *)   
     | IdTy(id2,_) -> id id2 
 
 
-let  ids idlist =  balise "idList" [] (List.map (id) idlist)
+let  ids idlist =  balise "IdList" [] (List.map (id) idlist)
 
 (* XML output of a string *)
 let string s =   balise "STRING" [] [Xml.Echunk(s)]
@@ -128,12 +128,6 @@ and
 and
     substitution subs =
   match subs with
-    | SubstPost(subst,pred) ->
-	balise "SubstPost" [] [
-	  (balise "POST" [] [substitution subst]);
-	  (balise "IS" [] [pred_top pred ])
-	] 
-	
     | SubstBlock(subst) ->
 	balise "SubstBlock" [] [substitution subst]
 
@@ -144,11 +138,6 @@ and
     | SubstSetEqualFun(expr1,exprlist,expr2) ->      
 	balise "SetEqualFun" [] 
         [(expr (ExprFunCall(expr1,exprlist)));(expr_top expr2)]
-(*MG
-    | SubstSetEqualRecords(record,expr) ->      
-	balise "SetEqualRecord" [] 
-	([exprRecords record;(expr_top expr)])
-*)
     | SubstBecomeSuch(idlist,pred1) ->
 	balise "SubstBecome" [] [(ids idlist); pred_top pred1]
 
