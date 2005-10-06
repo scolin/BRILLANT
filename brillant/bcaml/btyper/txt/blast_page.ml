@@ -44,7 +44,7 @@ module Blast_page = struct
     mkClause "Expr" _x1
       
   let mk_idList (_x1:expr_ty)=
-    mkClause "idList" _x1
+    mkClause "IdList" _x1
       
   let mk_exprList (_x1:expr_ty list) = 
     mkClause "ExprList" 
@@ -681,9 +681,9 @@ module Blast_page = struct
 	  Some ty ->
 	    (if  pr or !Options.prall 
 	     then 
-	       (mkClause "idtyped" 
+	       (mkClause "IdTyped" 
 		  (mk_VBox 
-		     [(mkBalise "id" fullname
+		     [(mkBalise "Id" fullname
 		      )
 		     ;
 		      (mkTypeB ty)
@@ -692,10 +692,10 @@ module Blast_page = struct
 	       )
 	     else 
 	       (mk_VBox 
-		  ((mkBalise "id" fullname ::[]))))
+		  ((mkBalise "Id" fullname ::[]))))
 	    
 	| None -> 
-	    mkBalise "id" fullname
+	    mkBalise "Id" fullname
 end
   
 module TXT = Blast_it.Blast_it(Blast_page)
