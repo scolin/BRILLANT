@@ -74,17 +74,21 @@ let initialization project mchid =
 (*Crée les PO liées aux assertions d'une machine*)
 let assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
-    if not (candidate_simple_po machine) then raise No_po;
-     
-    let mchreq=
-      fun id -> [Parameters(id); Sets(id); Constraints(id); Properties(id); Invariant(id)] 
-    in
-    let seenhyps=Gop_lib.seen_hypos project mchid in
-    let hyprequest=(mchreq mchid)@seenhyps in
+    if not (candidate_simple_po machine) 
+    then raise No_po;
     let finalgoal=
       try Po_acc.get_component (Assertions(mchid)) machine 
       with Not_found -> raise No_po
+    in     
+    let mchreq=
+      fun id -> [Parameters(id); Sets(id); Constraints(id); Properties(id); Invariant(id)] 
     in
+
+    let seenhyps=Gop_lib.seen_hypos project mchid in
+
+    let hyprequest=(mchreq mchid)@seenhyps in
+      
+
     let finalpo=
       { hypos = Po_acc.mkHypothesis hyprequest project mchid;
 	goal = finalgoal;
@@ -93,12 +97,11 @@ let assertions project mchid=
       } 
     in
       [finalpo]
-    
+	
 
 (* \section{Opérations/Invariant} *)
 (* \gopdoc{gop-mch-operations} *)
 
-(*Crée les PO liées aux opérations d'une machine*)
 let operations project mchid =
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_simple_po machine) then raise No_po;
@@ -108,7 +111,13 @@ let operations project mchid =
       with Not_found -> Blast_mk.mk_PredTrue ()
     in 
     let mchreq=
-      fun id -> [Parameters(id); Sets(id); Constraints(id); Properties(id); Invariant(id); Assertions(id)] 
+      fun id -> [
+	(* A *) Parameters(id); 
+	(* B *) Sets(id); 
+	(* C *) Constraints(id); 
+	(* P *) Properties(id); 
+	(* I *) Invariant(id); 
+	(* J *) Assertions(id)] 
     in
     let seenhyps=Gop_lib.seen_hypos project mchid in
     let hyprequest=(mchreq mchid)@seenhyps in
@@ -128,7 +137,7 @@ let operations project mchid =
       if all_mypos=[]
       then raise No_po
       else all_mypos
-	  
+	
 	  
 (* \section{Includes/included machines constraints} *)
 

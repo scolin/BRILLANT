@@ -1,6 +1,8 @@
+(* $Id$ *)
+
 (* 
  Traitement des expressions dépourvues de sens
- Référence principale : thèse de Lilian Burdy (mai 2000)
+ Main reference : Lilian Burdy PhD Thesis (mai 2000)
 *)
 
 open Project
@@ -10,182 +12,204 @@ open Gop_lib
 
 (*open Blast_lib2*)
     
-(* \section{$\Delta$E : Bonne définition des expressions} *)
-let rec deltaE expr = 
-  match expr with
+exception NotDefined of string 
 
-    Blast.ExprPred p -> (Blast.ExprPred(deltaP p))
-  | Blast.ExprParen e -> deltaE e
-  | Blast.ExprBin (op2 , expr1 , expr2) ->
-      (
-       match op2 with
-       | Bbop.Minus ->  mkTrue
-       | Bbop.NatSetRange->  mkTrue
-       | Bbop.Puissance->  mkTrue
-       | Bbop.Mul->  mkTrue
-       | Bbop.Div->  mkTrue
-       | Bbop.Mod->  mkTrue
-       | Bbop.Plus ->  mkTrue
-       | Bbop.PartialFunc->  mkTrue
-       | Bbop.TotalFunc->  mkTrue
-       | Bbop.PartialInj->  mkTrue
-       | Bbop.TotalInj->  mkTrue
-       | Bbop.PartialSurj->  mkTrue
-       | Bbop.TotalSurj->  mkTrue
-       | Bbop.PartialBij->  mkTrue
-       | Bbop.TotalBij->  mkTrue
-             
-       | Bbop.OverRideFwd->  mkTrue
-       | Bbop.OverRideBck->  mkTrue	
-             
-       | Bbop.AppendSeq->  mkTrue
-       | Bbop.PrependSeq->  mkTrue
-       | Bbop.PrefixSeq->  mkTrue
-       | Bbop.SuffixSeq->  mkTrue
-       | Bbop.ConcatSeq->  
-	   let e1 = mk_PredIn expr1 (mk_Seq (mk_Idvar)) in
-	   let e2 =  mk_PredIn expr2  (mk_Seq (mk_Idvar)) in
-           Blast.ExprPred ( mk_PredAnd e1 e2 )
-             
-       | Bbop.DomRestrict->  mkTrue
-       | Bbop.RanRestrict->  mkTrue
-       | Bbop.DomSubstract->  mkTrue
-       | Bbop.RanSubstract->  mkTrue
-             
-       | Bbop.InterSets->  mkTrue
-       | Bbop.UnionSets->  mkTrue
-             
-       | Bbop.RelProd->  mkTrue
-       | Bbop.ParallelComp->  mkTrue
-      )
-  | Blast.ExprUn (op1 , expr) 
+let rec deltaE expr = 
+  match 
+    expr 
+  with     
+(*GM    | Blast.ExprPred p -> (Blast.ExprPred(deltaP p)) *)
+    | Blast.ExprParen e -> deltaE e
+    | Blast.ExprBin (op2 , expr1 , expr2) -> (* Binary Expressions *)
+	(
+	  match op2 with
+	    (* *)
+	    | Bbop.Arity
+	    | Bbop.SubTree
+	    | Bbop.Father
+	    | Bbop.Rank
+	    | Bbop.Prj2
+	    | Bbop.Prj1
+	    | Bbop.Image
+	    | Bbop.SetMinus
+	    | Bbop.CartesianProd -> raise (NotDefined "delta E non définie?")
+
+	    | Bbop.Minus ->  mkTrue
+	    | Bbop.NatSetRange->  mkTrue
+	    | Bbop.Puissance->  mkTrue
+	    | Bbop.Mul->  mkTrue
+	    | Bbop.Div->  mkTrue
+	    | Bbop.Mod->  mkTrue
+	    | Bbop.Plus ->  mkTrue
+	    | Bbop.PartialFunc->  mkTrue
+	    | Bbop.TotalFunc->  mkTrue
+	    | Bbop.PartialInj->  mkTrue
+	    | Bbop.TotalInj->  mkTrue
+	    | Bbop.PartialSurj->  mkTrue
+	    | Bbop.TotalSurj->  mkTrue
+	    | Bbop.PartialBij->  mkTrue
+	    | Bbop.TotalBij->  mkTrue
+		
+	    | Bbop.OverRideFwd->  mkTrue
+	    | Bbop.OverRideBck->  mkTrue	
+		
+	    | Bbop.AppendSeq->  mkTrue
+	    | Bbop.PrependSeq->  mkTrue
+	    | Bbop.PrefixSeq->  mkTrue
+	    | Bbop.SuffixSeq->  mkTrue
+
+	    | Bbop.DomRestrict->  mkTrue
+	    | Bbop.RanRestrict->  mkTrue
+	    | Bbop.DomSubstract->  mkTrue
+	    | Bbop.RanSubstract->  mkTrue
+		
+	    | Bbop.InterSets->  mkTrue
+	    | Bbop.UnionSets->  mkTrue
+		
+	    | Bbop.RelProd->  mkTrue
+	    | Bbop.ParallelComp->  mkTrue
+
+	    | Bbop.ConcatSeq->  
+		let e1 = mk_PredIn expr1 (mk_Seq (mk_Idvar)) in
+		let e2 =  mk_PredIn expr2  (mk_Seq (mk_Idvar)) in
+		  Blast.ExprPred ( mk_PredAnd e1 e2 )
+		    
+
+	)
+  | Blast.ExprUn (op1 , expr) (* Unary Expressions *)
     -> (
       match op1 with 
-      | Bbop.Closure ->  mkTrue 
-      | Bbop.ClosureOne ->  mkTrue 
-      | Bbop.Cod ->  mkTrue
-      (*| Bbop.Perm ->
-          mk_pred_to_expr (mk_PredIn expr (Blast.ExprUn(Bbop.Fin , Blast_mk.mk_INTEGER )))*)
-      | Bbop.Min ->  mkTrue
-      | Bbop.Max ->  mkTrue
-      | Bbop.Card ->  mkTrue
-      | Bbop.Pow ->  mkTrue
-      | Bbop.PowOne ->  mkTrue
-      | Bbop.Fin ->  mkTrue
-      | Bbop.FinOne ->  mkTrue
-      | Bbop.Identity ->  mkTrue
-      | Bbop.Dom ->  mkTrue
-      | Bbop.Ran ->  mkTrue
-      | Bbop.UnionGen ->  mkTrue
-      | Bbop.InterGen ->  mkTrue
-      | Bbop.Seq ->  mkTrue
-      | Bbop.SeqOne ->  mkTrue
-      | Bbop.ISeq ->  mkTrue
-      | Bbop.ISeqOne ->  mkTrue
-      | Bbop.Size ->   mk_In  expr (mk_Seq mk_Idvar)
-      | Bbop.First ->  mk_In  expr (mk_Seq mk_Idvar)
-      | Bbop.Last ->   mk_In  expr (mk_Seq mk_Idvar)
-      | Bbop.Front ->  mk_In  expr (mk_Seq mk_Idvar)
-      | Bbop.Tail ->   mk_In  expr (mk_Seq mk_Idvar)
-      | Bbop.Rev ->    mk_In  expr (mk_Seq mk_Idvar)
-      | Bbop.Conc ->   mk_In  expr (mk_Seq (mk_Seq mk_Idvar))
-      | Bbop.RelFnc ->  mkTrue
-      | Bbop.FncRel ->  mkTrue
-      | Bbop.Bool ->  mkTrue
-      | Bbop.Pred ->  mkTrue
-      | Bbop.Succ ->  mkTrue
-      | Bbop.Tilde ->  mkTrue
-      | Bbop.UMinus ->  mkTrue
-     )   
-  |  _ ->  mkTrue
-	
-and 
+	    (*
+	      | Bbop.Perm ->
+              mk_pred_to_expr 
+	      (mk_PredIn expr 
+	      (Blast.ExprUn(Bbop.Fin , Blast_mk.mk_INTEGER )))
+	    *)
+	| Bbop.Mirror 
+	| Bbop.SizeT 
+	| Bbop.Postfix 
+	| Bbop.Prefix 
+	| Bbop.Sons 
+	| Bbop.Top 
+	| Bbop.Infix 
+	| Bbop.Right 
+	| Bbop.Left 
+	| Bbop.Btree 
+	| Bbop.Tree 
+	| Bbop.Perm -> raise (NotDefined "delta E non definie ?")
+	| Bbop.Min 
+	| Bbop.Max 
+	| Bbop.Card
+	| Bbop.Pow 
+	| Bbop.PowOne
+	| Bbop.Fin 
+	| Bbop.FinOne 
+	| Bbop.Identity 
+	| Bbop.Dom 
+	| Bbop.Ran 
+	| Bbop.UnionGen 
+	| Bbop.InterGen 
+	| Bbop.Seq 
+	| Bbop.SeqOne 
+	| Bbop.ISeq
+	| Bbop.ISeqOne 
+	| Bbop.RelFnc 
+	| Bbop.FncRel 
+	| Bbop.Bool 
+	| Bbop.Pred
+	| Bbop.Succ 
+	| Bbop.Tilde
+	| Bbop.UMinus
+	| Bbop.Closure
+	| Bbop.ClosureOne 
+	| Bbop.Cod ->  mkTrue
+	| Bbop.Size ->   mk_In  expr (mk_Seq mk_Idvar)
+	| Bbop.First ->  mk_In  expr (mk_Seq mk_Idvar)
+	| Bbop.Last ->   mk_In  expr (mk_Seq mk_Idvar)
+	| Bbop.Front ->  mk_In  expr (mk_Seq mk_Idvar)
+	| Bbop.Tail ->   mk_In  expr (mk_Seq mk_Idvar)
+	| Bbop.Rev ->    mk_In  expr (mk_Seq mk_Idvar)
+	| Bbop.Conc ->   mk_In  expr (mk_Seq (mk_Seq mk_Idvar))
 
-(* \section{$\Delta$P : Bonne définition des prédicats} *)
+    )   
+  |  _ ->  mkTrue
+       
+and 
     
-deltaP pred = 
+    (* \section{$\Delta$P : Bonne définition des prédicats} *)
+    
+    deltaP pred = 
   match pred with 
-    Blast.PredParen(pred) 
-    -> deltaP pred
-  | Blast.PredNegation(pred) 
-    -> deltaP pred
-  | Blast.PredExists(ids,pred) 
-    -> Blast.PredForAll(ids,deltaP pred)
-  | Blast.PredForAll(ids,pred) 
-    -> Blast.PredForAll(ids,deltaP pred)        
-  | Blast.PredBin (op,pred1,pred2) ->
-      (
-       match op with
-       | Bbop.And -> 
-           let p1 = (deltaP pred1) in
-	   let p2 = (mk_PredImplies pred1 (deltaP pred2)) in
-	   mk_PredAnd p1 p2
-       | Bbop.Ou -> 
-	   Blast.PredBin(Bbop.And,
-			 (deltaP pred1),
-			 Blast.PredBin(Bbop.Implies,
-				       Blast.PredNegation(pred1),
-				       (deltaP pred2)))
-       | Bbop.Implies -> 
-	   Blast.PredBin(Bbop.And,(deltaP pred1),
-			 Blast.PredBin(Bbop.Implies,pred1,(deltaP pred2)))
-       | Bbop.Equiv -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.Equal -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.NotEqual -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.Less -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.LessEqual-> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.Greater -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.GreaterEqual -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.SubSet -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.NotSubSet -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.StrictSubSet -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.NotStrictSubSet -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.In -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-       | Bbop.NotIn -> 
-	   let e1 = deltaP pred1 in
-	   let e2 = deltaP pred2 in  mk_PredAnd e1 e2
-      )
-  | _ -> pred
+      Blast.PredParen(pred) 
+      -> deltaP pred
+    | Blast.PredNegation(pred) 
+      -> deltaP pred
+    | Blast.PredExists(ids,pred) 
+      -> Blast.PredForAll(ids,deltaP pred)
+    | Blast.PredForAll(ids,pred) 
+      -> Blast.PredForAll(ids,deltaP pred)        
+    | Blast.PredBin (op,pred1,pred2) ->
+	(
+	  match op with
+	      
+	    (* Burdy2000 Def. 4.7 *)		  
+
+	    | Bbop.And -> (* P1 & P2 *)
+		let p1 = (deltaP pred1) in
+		let p2 = (mk_PredImplies pred1 (deltaP pred2)) in
+		  mk_PredAnd p1 p2
+	    | Bbop.Ou -> 
+		(* d(P1 \/ P2) = d(P1) & (-P1 => d(P2)) *)
+		Blast.PredBin(Bbop.And,
+			      (deltaP pred1),
+			      Blast.PredBin(Bbop.Implies,
+					    Blast.PredNegation(pred1),
+					    (deltaP pred2)))
+
+	    | Bbop.Implies -> 
+		Blast.PredBin(
+		  Bbop.And,
+		  (deltaP pred1),
+		  Blast.PredBin(
+		    Bbop.Implies,
+		    pred1,
+		    (deltaP pred2)))
+
+
+	    | Bbop.Equiv
+	    | Bbop.Equal 
+	    | Bbop.NotEqual (* ? *)
+	    | Bbop.Less 
+	    | Bbop.LessEqual
+	    | Bbop.Greater 
+	    | Bbop.GreaterEqual 
+
+	    | Bbop.SubSet 
+	    | Bbop.StrictSubSet
+	    | Bbop.NotSubSet (* ? *)
+	    | Bbop.NotStrictSubSet (* ? *)
+	    | Bbop.In 
+	    | Bbop.NotIn (* ? *)-> 
+		let e1 = deltaP pred1 in
+		let e2 = deltaP pred2 in  mk_PredAnd e1 e2
+	)
+    | _ -> pred
 	
 	
 (* \section{$\Delta$S : Bonne définition des substitutions} *)
 (*i 4.2.4 p93 définition 4.17 i*)
-(*
+(* 
 	
 let rec deltaS subst = 
   match subst with
-    Gsl_affect(id,expr) -> deltaE (expr)
-  | Gsl_precondition(expr,gsl) -> 
-      mkPredAnd	(deltaP expr)
-	(mkPredImplies  expr    (deltaS gsl) )
-	
-  | Gsl_bChoice(gsl1,gsl2) -> mkPredAnd (deltaS gsl1) (deltaS gsl2)
-  | Gsl_guard(expr,gsl) -> mkPredAnd (deltaP expr) (mkPredImplies expr (deltaS gsl) ) 
-  | Gsl_uChoice(ids,gsl) -> mkPredForAll ids  (deltaS gsl)
+   | Gsl_affect(id,expr) -> deltaE (expr) 
+   | Gsl_precondition(expr,gsl) -> 
+   mkPredAnd	(deltaP expr)
+   (mkPredImplies  expr    (deltaS gsl) )
+   
+   | Gsl_bChoice(gsl1,gsl2) -> mkPredAnd (deltaS gsl1) (deltaS gsl2)
+   | Gsl_guard(expr,gsl) -> mkPredAnd (deltaP expr) (mkPredImplies expr (deltaS gsl) ) 
+   | Gsl_uChoice(ids,gsl) -> mkPredForAll ids  (deltaS gsl)
   | Gsl_parallel(gsl1,gsl2) -> mkPredAnd (deltaS gsl1) (deltaS gsl2)
   | Gsl_sequence(Gsl_parallel(gsl1,gsl2),gsl3) 
     -> 
@@ -199,35 +223,38 @@ let rec deltaS subst =
   | Gsl_sequence(gsl1,gsl2) -> mkPredFalse ()
   | Gsl_while(exprP,gslS,exprI,exprV) -> mkPredFalse()
   | Gsl_skip -> mkPredTrue ()
-	;;
-	*)
+	;;	
+
+*)
     
 (* fonction qui genere les EDS à partir d'un prédicat et
    prend une description de cette génération *)
-let eds_generate_properties project mchid=
 
+(*MG  let eds_generate_properties project mchid= *)
+  
+let properties project mchid = 
   let machine=(snd (Project.find project mchid)).machine in
-
-    let mchgoal=
-      try Po_acc.get_component (Po_adt.Properties(mchid)) machine
-      with Not_found -> raise No_po
-    in 
-    let mchreq=
-      fun id -> [Parameters(id); Po_adt.Sets(id); Constraints(id); Properties(id)] 
-    in
-    let seenhyps=Gop_lib.seen_hypos project mchid in
-    let hyprequest=(mchreq mchid)@seenhyps in
-    let finalpo=
-      { hypos = Po_acc.mkHypothesis hyprequest project mchid;
-	goal = (deltaP mchgoal);
-	filename = (Id_acc.name_of mchid) ^ ".eds";
-	trace= "EDS properties"; 
-      } 
-    in [finalpo]
-
+    
+  let mchgoal=
+    try Po_acc.get_component (Po_adt.Properties(mchid)) machine
+    with Not_found -> raise No_po
+  in 
+  let mchreq=
+    fun id -> [Parameters(id); Po_adt.Sets(id); Constraints(id); Properties(id)] 
+  in
+  let seenhyps=Gop_lib.seen_hypos project mchid in
+  let hyprequest=(mchreq mchid)@seenhyps in
+  let finalpo=
+    { hypos = Po_acc.mkHypothesis hyprequest project mchid;
+      goal = (deltaP mchgoal);
+      filename = (Id_acc.name_of mchid) ^ ".eds";
+      trace= "EDS properties"; 
+    } 
+  in [finalpo]
+       
 (* fonction qui genere les EDS à partir d'un prédicat et
    prend une description de cette génération *)
-let eds_generate_initialization project mchid=
+let initialization project mchid=
 
   let machine=(snd (Project.find project mchid)).machine in
     let g=
@@ -259,7 +286,7 @@ let eds_generate_initialization project mchid=
       }
     in [finalpo]
 
-let eds_generate_invariant project mchid=
+let invariant project mchid=
 
   let machine=(snd (Project.find project mchid)).machine in
 	let inv=try 
@@ -281,7 +308,7 @@ let eds_generate_invariant project mchid=
       }
     in [finalpo]
 
-let eds_generate_assertion project mchid=
+let assertion project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     (*if not (gop_mch.candidate_simple_po machine) then raise No_po;*)
     let mchreq=
@@ -302,7 +329,7 @@ let eds_generate_assertion project mchid=
     in
       [finalpo]
 
-let eds_generate_precondition project mchid =
+let precondition project mchid =
   let machine=(snd (Project.find project mchid)).machine in
     let mchgoal=
       try Po_acc.get_component (Invariant(mchid)) machine
@@ -342,7 +369,7 @@ let all_mypos=
   then raise No_po
   else all_mypos
 
-let eds_generate_operations project mchid =
+let operations project mchid =
   let machine=(snd (Project.find project mchid)).machine in
     let mchgoal=
       try Po_acc.get_component (Invariant(mchid)) machine

@@ -1,12 +1,13 @@
 # BGOP Makefile
 #
-# Copyright 2000 -- INRETS-ESTAS (contact georges.mariano@inrets.fr)
+# Copyright INRETS-ESTAS (contact georges.mariano@inrets.fr)
 #
 # This file is used to generate the Bgop binary
 # $Id$
 
 # Setting default values for variables, allowing work in a single directory
 TOPPATH=..
+
 include $(TOPPATH)/make/Make.gen
 
 
@@ -66,3 +67,4 @@ LIBS+= libBgop
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
+include ../Makefile.odoc

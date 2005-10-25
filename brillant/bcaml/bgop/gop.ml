@@ -103,12 +103,12 @@ let implementation_pos=[
 
 (*Idem avec les fonctions de créations de PO liées aux EDS*)
 let eds_pos=[
-  (Beds.eds_generate_properties, "Checking non-sens properties");
-  (Beds.eds_generate_initialization, "Checking non-sens Initialization");
-  (Beds.eds_generate_invariant, "Checking non-sens invariant");
-  (Beds.eds_generate_assertion, "Checking non-sens assertion");
-  (Beds.eds_generate_precondition, "Checking non-sens precondition of operation");
-  (Beds.eds_generate_operations, "Checking non-sens operation")]
+  (Beds.properties, "Checking non-sens properties");
+  (Beds.initialization, "Checking non-sens Initialization");
+  (Beds.invariant, "Checking non-sens invariant");
+  (Beds.assertion, "Checking non-sens assertion");
+  (Beds.precondition, "Checking non-sens precondition of operation");
+  (Beds.operations, "Checking non-sens operation")]
 
 (*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donner la bonne fonction de génération à po_generate*)
 let gop_machine project mchid output_directory=
