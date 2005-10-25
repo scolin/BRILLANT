@@ -8,7 +8,7 @@
 
 # Doit être appelé par ../Makefile
 
-ODOCDIR=$(TOPPATH)/odoc/$(DIR)
+ODOCDIR=./odoc/$(DIR)
 
 ODOC=ocamldoc -v
 
@@ -21,7 +21,7 @@ DOCS = $(patsubst %.mll, , $(DOC1))
 
 # Génération html
 #
-ODOCOPTS=-html -d $(ODOCDIR)  $(INCDIRS:%=-I %) 
+ODOCOPTS=-html  -keep-code -d $(ODOCDIR)  $(INCDIRS:%=-I %) 
 
 #Génération LateX
 # ODOCOPTS=-latex -d $(ODOCDIR)  $(INCDIRS:%=-I %) 

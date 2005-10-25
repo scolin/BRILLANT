@@ -65,15 +65,26 @@ DIRS+=bgop
 	@echo "-------				------"
 	@grep '^[a-z]*\:' Makefile
 
-ocamldoc: 				# Build all tools
-	@for i in $(DIRS); do \
-	(echo "ocamldoc	[$$i]" ;\
-	$(MAKE) -C $$i TOPPATH=. DIR=$$i ocamldocs);\
-	done
+
 
 byte:
 	-@for i in $(DIRS); do \
 	($(MAKE) -C $$i TOPPATH=.. ARCH=byte all);\
+	done
+
+ocamldoc:			# OCamlDoc'umentation -- Building
+	-@for i in $(DIRS); do \
+	echo "OCamldoc in $$i" ;\
+	($(MAKE) -C $$i TOPPATH=.. ocamldoc);\
+	done
+
+WEB="../../../brillant-web"
+
+pub:				# OCamlDoc'umentation -- Publishing
+	-for i in $(DIRS); do \
+	echo "Publishing ocamldoc  $$i" ;\
+	mkdir -p $(WEB)/brillant/odoc/$$i/ ;\
+	cp $$i/odoc/* $(WEB)/brillant/odoc/$$i/ ;\
 	done
 
 native:
@@ -81,11 +92,11 @@ native:
 	($(MAKE) -C $$i TOPPATH=.. ARCH=native all);\
 	done
 
-all: byte  native
+all: byte native
 	 # Build all tools
 	-cp bparser/$(PARSEREXEC) bin/bparser
 	-cp bgop/$(GOPEXEC) bin/bgop
-	-cp btyper/tools/$(TYPEREXEC) bin/btyper
+#	-cp btyper/tools/$(TYPEREXEC) bin/btyper
 
 install: 0install		# Installation
 
