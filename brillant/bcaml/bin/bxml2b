@@ -6,7 +6,7 @@
 
 # $Id$
 
--include $(HOME)/.boulinette
+-include $(HOME)/.boulinette.conf
 
 file=
 
@@ -14,13 +14,13 @@ f=$(file:.xml=)
 
 xsldir=/usr/share/brillant/bxml/xsl
 
-XSL=$(XSLDIR)/bxml2txt.xsl
+XSL=$(xsldir)/bxml2txt.xsl
 
 
 XSLT=xsltproc 
 
 all:
-	@$(XSLT) $(XSL) $(f).xml 
+	$(XSLT) $(XSL) $(f).xml 
 
 usage:
 	@echo "Usage   : bxml2b file=basename_of_bxmlfile"

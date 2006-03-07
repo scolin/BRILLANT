@@ -7,11 +7,18 @@ refs=$(wildcard *.ref)
 
 imps=$(wildcard *.imp)
 
+xmls=$(wildcard *.xml)
 
-MKDIR=@mkdir -p
+
+MKDIR=mkdir -p
+
 BPARSER=-@bparser
+BGOP=-@bgop
+
 MV=mv -u
 RM=@rm -f
+
+specdir=../spec
 
 xmldir=../xml
 
@@ -21,7 +28,12 @@ txtdir=../txt
 
 gopdir=../bgop
 
--include $(HOME)/.boulinette
+
+-include /etc/boulinette.conf
+
+#
+-include $(HOME)/.boulinette.conf
+
 
 all: dirs parsing latex txt typing gop clean
 
@@ -30,37 +42,57 @@ dirs:
 	mkdir -p $(xmldir)
 	mkdir -p $(texdir)
 	mkdir -p $(txtdir)
+	chown a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
+
+# Parsing 
 
 parsing: parsing-do parsing-post
 
 parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
 
+parsing-post:
+	$(MKDIR) -p $(xmldir) ; 
+	$(MV) *.xml $(xmldir)
+
+# Typing
+
 typing: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
 
-parsing-post:
-	$(MKDIR) -p $(xmldir) ; # $(MV) *.xml $(xmldir)
 
+# LaTeX 
 
 latex: latex-clean latex-do latex-post
 
 latex-clean:
-	$(RM) $(texdir)/$@ ; rm *.tex
+	-$(RM) $(texdir)/$@ ; rm *.tex
 
-latex-do: $(mchs:.mch=.tex) $(refs:.ref=.tex) $(imps:.imp=.tex)
+latex-do:
+	boulinette -s -C $(xmldir) latex-clean
+	boulinette -s -C $(xmldir) latex-run	
+	boulinette -s -C $(xmldir) latex-post
+
+latex-run: $(xmls:.xml=.tex)
 
 latex-post:
 	$(MKDIR) -p $(texdir) ; $(MV) *.tex $(texdir)
 
-txt: parsing txt-clean txt-do txt-post
+txt:  txt-clean txt-do txt-post
 
 txt-clean:
 	$(RM) $(txtdir)/$@
-	-rm *.mcht *.reft *.impt
 
-txt-do: $(mchs:.mch=.mcht) $(refs:.ref=.reft) $(imps:.imp=.impt)
+txt-do: 
+	boulinette -s -C $(xmldir) txt-clean
+	boulinette -s -C $(xmldir) txt-run	
+	boulinette -s -C $(xmldir) txt-post
+
+txt-run: $(xmls:.xml=.txt)
 
 txt-post:
-	$(MKDIR) -p $(txtdir) ; $(MV) *.*t $(txtdir)
+	$(MKDIR) -p $(txtdir) ; $(MV) *.txt $(txtdir)
+
+
+# Proof obligation generation
 
 gop: gop-pre gop-do
 
@@ -72,14 +104,13 @@ gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 clean:
 	-rm *.log
 
-.SUFFIXES: .mch .ref .imp .xml .tex .mcht .reft .impt .gop .mtc .rtc .itc
+.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc
 
-.xml.mcht .xml.reft .xml.impt: $<
-	$(RM) $(txtdir)/$@
-	bxml2b xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
+.xml.txt: $<
+	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.tex: $<
-	@bxml2tex xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
+	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 #
 .mch.gop: $<
@@ -93,22 +124,22 @@ clean:
 	-$(BGOP) --dest $(gopdir)  $<
 
 .mch.mtc: $<
-	btyper $< > $@
+	-btyper $< > $@
 
 .ref.rtc: $<
-	btyper $< > $@
+	-btyper $< > $@
 
 .imp.itc: $<
-	btyper $< > $@
+	-btyper $< > $@
 #
 .mch.xml: $<
 	@echo $<
-	$(BPARSER) $< > $@
+	-$(BPARSER) $< > $@
 
 .ref.xml: $<
 	@echo $<
-	$(BPARSER) $< > $@
+	-$(BPARSER) $< > $@
 
 .imp.xml: $<
 	@echo $<
-	$(BPARSER) $< > $@
+	-$(BPARSER) $< > $@
