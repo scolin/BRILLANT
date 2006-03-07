@@ -55,7 +55,7 @@ ARBRE VIDE
 </xsl:template>
   
 <xsl:template match="Head">
-  <xsl:value-of select="id"/>
+  <xsl:value-of select="Id"/>
   <xsl:if test="child::HeadPar and string(child::HeadPar)">
     <xsl:apply-templates select="HeadPar"/>
   </xsl:if>
@@ -83,7 +83,7 @@ ARBRE VIDE
 </xsl:template>
   
 <xsl:template match="IdentTypedPar">
-  <xsl:apply-templates select="id"/>
+  <xsl:apply-templates select="Id"/>
   <xsl:text> : </xsl:text>
   <xsl:apply-templates select="Type"/>
 </xsl:template>
@@ -100,7 +100,7 @@ ARBRE VIDE
       <xsl:apply-templates select="Record"/>
     </xsl:when>
     <xsl:when test="child::TypeIdentifier">
-      <xsl:apply-templates select="id"/>
+      <xsl:apply-templates select="Id"/>
     </xsl:when>
   </xsl:choose>
 </xsl:template>
@@ -135,7 +135,7 @@ ARBRE VIDE
 </xsl:template>
   
 <xsl:template match="SetAbstract">
-  <xsl:apply-templates select="id"/>
+  <xsl:apply-templates select="Id"/>
 </xsl:template>
   
 <!-- INITIALISATION -->
@@ -185,7 +185,7 @@ ARBRE VIDE
 
 <xsl:template match="DefHead">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:if test="child::idList and string(child::idList)">
+  <xsl:if test="child::IdList and string(child::IdList)">
     <xsl:text>(</xsl:text>
     <xsl:apply-templates select="child::*[position()=2]"/>
     <xsl:text>)</xsl:text>
@@ -220,7 +220,7 @@ ARBRE VIDE
 <!-- Clauses CONSTANTS, PROMOTES, USES, var, TypeIdentifier -->
 
 <xsl:template match="CONSTANTS | var | TypeIdentifier">
-  <xsl:apply-templates select="id"/>
+  <xsl:apply-templates select="Id"/>
 </xsl:template>
 
 <xsl:template match="PROMOTES | USES">
@@ -242,7 +242,7 @@ ARBRE VIDE
 <!-- Clauses avec une liste d'identifiant -->
 
 <xsl:template match="VARIABLES | CVARIABLES | AVARIABLES | HVARIABLES | HCONSTANTS | CCONSTANTS | ACONSTANTS">
-  <xsl:apply-templates select="idList"/>
+  <xsl:apply-templates select="IdList"/>
 </xsl:template>
 
 <!-- clause PROPERTIES, CONSTRAINTS, INVARIANT, ASSERTIONS -->
@@ -279,8 +279,8 @@ ARBRE VIDE
 <xsl:template name="instance">
   <xsl:for-each select="*">
     <xsl:choose>
-      <xsl:when test="self::id">
-        <xsl:apply-templates select="../id"/>
+      <xsl:when test="self::Id">
+        <xsl:apply-templates select="../Id"/>
       </xsl:when>
       <xsl:when test="self::ExprList">
         <xsl:if test="count(*)!=0">
@@ -360,7 +360,7 @@ ARBRE VIDE
 
 <xsl:template match="Exists">
   <xsl:text> # </xsl:text>
-  <xsl:apply-templates select="idList"/>
+  <xsl:apply-templates select="IdList"/>
   <xsl:text>.(</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>)</xsl:text>
@@ -368,7 +368,7 @@ ARBRE VIDE
 
 <xsl:template match="ForAll">
   <xsl:text> ! </xsl:text>
-  <xsl:apply-templates select="idList"/>
+  <xsl:apply-templates select="IdList"/>
   <xsl:text> . ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>)</xsl:text>
@@ -1268,22 +1268,22 @@ struct(
 </xsl:template>
 
 <xsl:template match="OperName">
-  <xsl:apply-templates select="id"/>
+  <xsl:apply-templates select="Id"/>
 </xsl:template>
 
 <xsl:template match="OperOut">
-  <xsl:apply-templates select="idList"/>
+  <xsl:apply-templates select="IdList"/>
 </xsl:template>
 
 <xsl:template match="OperIn">
-  <xsl:apply-templates select="idList"/>
+  <xsl:apply-templates select="IdList"/>
 </xsl:template>
 
 <xsl:template match="OperBody">
   <xsl:apply-templates select="*"/>
 </xsl:template>
 
-<xsl:template match="idList">
+<xsl:template match="IdList">
   <xsl:for-each select="*">
     <xsl:value-of select="."/>
     <xsl:if test="position() != last()">
@@ -1630,7 +1630,7 @@ END /* IF */
 <xsl:template match="SubstOperCall">
   <xsl:for-each select="*">
     <xsl:choose>
-      <xsl:when test="self::idList and string(self::idList)">
+      <xsl:when test="self::IdList and string(self::IdList)">
         <xsl:apply-templates select="."/>
 	<xsl:text disable-output-escaping="yes"> &lt;-- </xsl:text>
       </xsl:when>
@@ -1709,8 +1709,8 @@ END /* IF */
   
 
 <!-- Afficher l'identifiant -->
-<xsl:template match="id">
-  <xsl:for-each select="self::id">
+<xsl:template match="Id">
+  <xsl:for-each select="self::Id">
     <xsl:value-of select="."/>
     <xsl:if test="position()!=last()">
       <xsl:text>, </xsl:text>
