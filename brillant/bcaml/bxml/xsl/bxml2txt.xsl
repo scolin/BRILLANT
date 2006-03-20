@@ -681,7 +681,7 @@ ARBRE VIDE
 
 <!-- Intersection et union Quantifiee -->
 
-<xsl:template match="InterQ">
+<xsl:template match="SetInterQ">
   <xsl:text>(</xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> | </xsl:text>
@@ -691,7 +691,7 @@ ARBRE VIDE
   <xsl:text>}</xsl:text>
 </xsl:template>
 
-<xsl:template match="UnionQ">
+<xsl:template match="SetUnionQ">
   <xsl:text>(</xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> | </xsl:text>
@@ -1221,7 +1221,7 @@ struct(
 </xsl:template>
 
 <xsl:template match="ExprId">
-  <xsl:apply-templates select="id"/>
+  <xsl:apply-templates select="Id"/>
 </xsl:template>
 
 <xsl:template match="ExprList">

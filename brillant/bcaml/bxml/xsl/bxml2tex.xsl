@@ -280,8 +280,8 @@ ARBRE VIDE
 <xsl:template name="instance">
   <xsl:for-each select="*">
     <xsl:choose>
-      <xsl:when test="self::id">
-        <xsl:apply-templates select="../id"/>
+      <xsl:when test="self::Id">
+        <xsl:apply-templates select="../Id"/>
       </xsl:when>
       <xsl:when test="self::ExprList">
         <xsl:if test="count(*)!=0">
@@ -1712,7 +1712,7 @@ struct(
   </xsl:for-each>
 </xsl:template>
   
-<xsl:template match="idrename">
+<xsl:template match="IdRename">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
