@@ -1,0 +1,11 @@
+2006-03-20  Georges Mariano  <mariano@alix>
+
+	* RoadUser.mch: idem ci-dessous
+	le btyper ne traite pas la clause USES(!)
+
+	* LCC_System.mch: idem ci-dessous
+
+	* Barrier.mch: le btyper échoue sur bSTATE 
+	(cf machine use de BarrierSensor.mch)
+	
+
