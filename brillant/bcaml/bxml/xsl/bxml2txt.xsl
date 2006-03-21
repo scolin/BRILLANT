@@ -24,29 +24,24 @@
   <xsl:apply-templates/>
 </xsl:template>
 
+
+
+
 <!-- MACHINE / REFINEMENT / IMPLEMENTATION-->
 
 <xsl:template match="MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
   <xsl:choose>
     <xsl:when test="self::MACHINE">
-      <xsl:text>
-MACHINE
-      </xsl:text>
+      <xsl:text> MACHINE      </xsl:text>
     </xsl:when>
     <xsl:when test="self::REFINEMENT">
-      <xsl:text>
-REFINEMENT
-      </xsl:text>
+      <xsl:text> REFINEMENT      </xsl:text>
     </xsl:when>
     <xsl:when test="self::IMPLEMENTATION">
-      <xsl:text>
-IMPLEMENTATION
-      </xsl:text>
+      <xsl:text> IMPLEMENTATION      </xsl:text>
     </xsl:when>
     <xsl:otherwise>
-      <xsl:text>
-ARBRE VIDE
-      </xsl:text>
+      <xsl:text> ARBRE VIDE      </xsl:text>
     </xsl:otherwise>
   </xsl:choose>
   <xsl:apply-templates select="Head"/>
@@ -60,35 +55,35 @@ ARBRE VIDE
     <xsl:apply-templates select="HeadPar"/>
   </xsl:if>
 </xsl:template>
-  
+
 <xsl:template match="HeadPar">
   <xsl:text>(</xsl:text>
-    <xsl:for-each select="*">
+  <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
       <xsl:text>, </xsl:text>
     </xsl:if>
-    </xsl:for-each>
+  </xsl:for-each>
   <xsl:text>)</xsl:text>
 </xsl:template>
-  
+
 <xsl:template match="IdentListPar">
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
   </xsl:for-each>
 </xsl:template>
-  
+
 <xsl:template match="IdentTypedListPar">
   <xsl:apply-templates select="IdentTypedPar"/>
 </xsl:template>
-  
+
 <xsl:template match="IdentTypedPar">
   <xsl:apply-templates select="Id"/>
   <xsl:text> : </xsl:text>
-  <xsl:apply-templates select="Type"/>
+  <xsl:apply-templates select="BType"/>
 </xsl:template>
 
-<xsl:template match="Type">
+<xsl:template match="BType">
   <xsl:choose>
     <xsl:when test="child::ExprNatRange">
       <xsl:apply-templates select="ExprNatRange"/>
@@ -287,7 +282,7 @@ ARBRE VIDE
         <xsl:text>(</xsl:text>
         <xsl:apply-templates select="../ExprList"/>
         <xsl:text>)</xsl:text>
-        </xsl:if>
+	</xsl:if>
       </xsl:when>
     </xsl:choose>
   </xsl:for-each>
@@ -312,8 +307,8 @@ ARBRE VIDE
 </xsl:template>
 
 <xsl:template match="PredParen">
-  <xsl:text>(</xsl:text>
-  <xsl:apply-templates select="*"/>
+  <xsl:text>(</xsl:text>  
+  <xsl:apply-templates select="*"/>  
   <xsl:text>)</xsl:text>
 </xsl:template>
 
@@ -367,11 +362,11 @@ ARBRE VIDE
 </xsl:template>
 
 <xsl:template match="ForAll">
-  <xsl:text> ! </xsl:text>
-  <xsl:apply-templates select="IdList"/>
-  <xsl:text> . ( </xsl:text>
-  <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text> ! </xsl:text>  <xsl:apply-templates select="IdList"/>
+  <xsl:text> . (</xsl:text>
+  <xsl:apply-templates select="Predicate"/>
   <xsl:text>)</xsl:text>
+
 </xsl:template>
 
 <!-- 4.3 -->
@@ -1221,7 +1216,7 @@ struct(
 </xsl:template>
 
 <xsl:template match="ExprId">
-  <xsl:apply-templates select="Id"/>
+  <xsl:apply-templates select="id"/>
 </xsl:template>
 
 <xsl:template match="ExprList">
@@ -1283,14 +1278,6 @@ struct(
   <xsl:apply-templates select="*"/>
 </xsl:template>
 
-<xsl:template match="IdList">
-  <xsl:for-each select="*">
-    <xsl:value-of select="."/>
-    <xsl:if test="position() != last()">
-      <xsl:text>,</xsl:text>
-    </xsl:if>
-  </xsl:for-each>
-</xsl:template>
 
 <!-- 6 -->
 <!-- Substitutions -->
@@ -1337,20 +1324,14 @@ struct(
 </xsl:template>
 
 <xsl:template match="PRE">
-  <xsl:text>
-    PRE
-  </xsl:text>
+  <xsl:text> PRE  </xsl:text>
   <xsl:apply-templates select="Predicate"/>
 </xsl:template>
 
 <xsl:template match="THEN">
-  <xsl:text>
-    THEN
-  </xsl:text>
+  <xsl:text> THEN  </xsl:text>
   <xsl:apply-templates select="*"/>
-  <xsl:text>
-    END /*PRE*/
-  </xsl:text>
+  <xsl:text> END /*PRE*/  </xsl:text>
 </xsl:template>
 
 <!-- 6.5 -->
@@ -1709,16 +1690,51 @@ END /* IF */
   
 
 <!-- Afficher l'identifiant -->
-<xsl:template match="Id">
-  <xsl:for-each select="self::Id">
+
+<xsl:template match="IdList">
+  <xsl:text>dbg idlist</xsl:text>
+  <xsl:for-each select="*">
     <xsl:value-of select="."/>
+    <xsl:if test="position() != last()">
+      <xsl:text>,</xsl:text>
+    </xsl:if>
+  </xsl:for-each>
+</xsl:template>
+
+<xsl:template match="BType">
+  <xsl:text>un type B</xsl:text>
+</xsl:template>
+  
+
+
+
+<xsl:template match="Id">
+<xsl:value-of select="."/>
+<!--
+ ????
+  <xsl:for-each select="self::Id">
     <xsl:if test="position()!=last()">
       <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
+-->
 </xsl:template>
-  
-<xsl:template match="idrename">
+
+<xsl:template match="IdTyped">
+  <xsl:apply-templates select="Id"/>
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text>:</xsl:text>
+  <xsl:apply-templates select="BType"/>
+</xsl:template>
+
+
+<xsl:template match="FunType">
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text>type fonction</xsl:text>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+</xsl:template>
+
+<xsl:template match="IdRename">
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
@@ -1820,150 +1836,104 @@ END /* IF */
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::SEES">
-        <xsl:text>
-SEES
-      </xsl:text>
+        <xsl:text>SEES      </xsl:text>
         <xsl:apply-templates select="//SEES"/>
       </xsl:when>
       <xsl:when test="self::DEFINITIONS">
-        <xsl:text>
-DEFINITIONS
-      </xsl:text>
+        <xsl:text> DEFINITIONS       </xsl:text>
         <xsl:apply-templates select="//DEFINITIONS"/>
       </xsl:when>
       <xsl:when test="self::CONSTRAINTS">
-        <xsl:text>
-CONSTRAINTS
-      </xsl:text>
+        <xsl:text> CONSTRAINTS      </xsl:text>
         <xsl:apply-templates select="//CONSTRAINTS"/>
       </xsl:when>
       <xsl:when test="self::AVARIABLES">
-        <xsl:text>
-VARIABLES
-      </xsl:text>
+        <xsl:text> VARIABLES      </xsl:text>
 	<xsl:apply-templates select="//AVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::INVARIANT">	  
-        <xsl:text>
-INVARIANT
-      </xsl:text>
+        <xsl:text> INVARIANT  </xsl:text>
         <xsl:apply-templates select="//INVARIANT"/>
       </xsl:when>
       <xsl:when test="self::SETS">	  
-        <xsl:text>
-SETS
-      </xsl:text>
+        <xsl:text> SETS      </xsl:text>
         <xsl:apply-templates select="//SETS"/>
       </xsl:when>
       <xsl:when test="self::INITIALISATION">
-        <xsl:text>
-INITIALISATION
-      </xsl:text>
+        <xsl:text> INITIALISATION      </xsl:text>
         <xsl:apply-templates select="//INITIALISATION"/>
       </xsl:when>
       <xsl:when test="self::CONSTANTS">	  
-        <xsl:text>
-CONSTANTS
-      </xsl:text>
+        <xsl:text> CONSTANTS      </xsl:text>
         <xsl:apply-templates select="//CONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::CCONSTANTS">
-        <xsl:text>
-CONSTANTS
-      </xsl:text>
+        <xsl:text> CONSTANTS       </xsl:text>
         <xsl:apply-templates select="//CCONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::ACONSTANTS">	  
-        <xsl:text>
-ABSTRACT_CONSTANTS
-      </xsl:text>
+        <xsl:text> ABSTRACT_CONSTANTS      </xsl:text>
         <xsl:apply-templates select="//ACONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::HCONSTANTS">
-        <xsl:text>
-HIDDEN_CONSTANTS
-      </xsl:text>
+        <xsl:text> HIDDEN_CONSTANTS      </xsl:text>
         <xsl:apply-templates select="//HCONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::PROPERTIES">	  
-        <xsl:text>
-PROPERTIES
-      </xsl:text>
+        <xsl:text> PROPERTIES </xsl:text>
         <xsl:apply-templates select="//PROPERTIES"/>
       </xsl:when>
       <xsl:when test="self::VARIABLES">
-        <xsl:text>
-VARIABLES
-      </xsl:text>
+        <xsl:text> VARIABLES      </xsl:text>
         <xsl:apply-templates select="//VARIABLES"/>
       </xsl:when>
       <xsl:when test="self::CVARIABLES">
-        <xsl:text>
-CONCRETE_VARIABLES
-      </xsl:text>
+        <xsl:text> CONCRETE_VARIABLES      </xsl:text>
         <xsl:apply-templates select="//CVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::HVARIABLES">
-        <xsl:text>
-HIDDEN VARIABLES
-      </xsl:text>
+        <xsl:text> HIDDEN VARIABLES      </xsl:text>
         <xsl:apply-templates select="//HVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::PROMOTES">
-        <xsl:text>
-PROMOTES
-      </xsl:text>
+        <xsl:text> PROMOTES      </xsl:text>
         <xsl:apply-templates select="//PROMOTES"/>
       </xsl:when>
       <xsl:when test="self::EXTENDS">	  
-        <xsl:text>
-EXTENDS
-      </xsl:text>
+        <xsl:text> EXTENDS      </xsl:text>
         <xsl:apply-templates select="//EXTENDS"/>
       </xsl:when>
       <xsl:when test="self::ASSERTIONS">	  
-        <xsl:text>
-ASSERTIONS
-      </xsl:text>
+        <xsl:text> ASSERTIONS </xsl:text>
         <xsl:apply-templates select="//ASSERTIONS"/>
       </xsl:when>
       <xsl:when test="self::OPERATIONS">
-        <xsl:text>
-OPERATIONS
-      </xsl:text>
+        <xsl:text> OPERATIONS </xsl:text>
         <xsl:apply-templates select="//OPERATIONS"/>
       </xsl:when>
       <xsl:when test="self::USES">
-        <xsl:text>
-USES
-      </xsl:text>
+        <xsl:text> USES      </xsl:text>
         <xsl:apply-templates select="//USES"/>
       </xsl:when>
       <xsl:when test="self::INCLUDES">
-        <xsl:text>
-INCLUDES
-      </xsl:text>
+        <xsl:text> INCLUDES      </xsl:text>
         <xsl:apply-templates select="//INCLUDES"/>
       </xsl:when>
       <xsl:when test="self::REFINES">
-        <xsl:text>
-REFINES
-      </xsl:text>
+        <xsl:text> REFINES      </xsl:text>
         <xsl:apply-templates select="//REFINES"/>
       </xsl:when>
       <xsl:when test="self::IMPORTS">	  
-        <xsl:text>
-IMPORTS
-      </xsl:text>
+        <xsl:text> IMPORTS      </xsl:text>
         <xsl:apply-templates select="//IMPORTS"/>
       </xsl:when>
       <xsl:when test="self::VALUES">
-        <xsl:text>
-VALUES
-      </xsl:text>
+        <xsl:text> VALUES      </xsl:text>
         <xsl:apply-templates select="//VALUES"/>
       </xsl:when>
       </xsl:choose>
+      <xsl:text> /* */
+</xsl:text>
     </xsl:for-each>
   </xsl:template>
 
