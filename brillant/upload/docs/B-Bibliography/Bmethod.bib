@@ -14,6 +14,7 @@
 @String{FACIT = {Formal Approaches to Computing and Information Technology}}
 @String{LNCS = {Lecture Notes in Computer Science (Springer-Verlag)}}
 @String{TSI = {Technique et Science Informatique}}
+@String{ENTCS = {Electronique Notes in Theoretical Computer Science}}
 
 @Comment{ZB05-* keys == ZB 2005 / 2005 April / Guildford}
 @Comment{ZB03-* keys == ZB 2003 / 2003 June / Turku}
@@ -369,7 +370,7 @@
 
 @InProceedings{AFADL2003-Badeau,
   author =	 {Frédéric Badeau and Didier Bert and Sylvain Boulmé
-                  and Marie-Laure Potet and Nicoals Stouls and Laurent
+                  and Marie-Laure Potet and Nicolas Stouls and Laurent
                   Voisin},
   title =	 {Traduction de {B} vers des langages de
                   programmation: points de vue du projet {BOM}},
@@ -416,7 +417,7 @@
 }
 
 @InProceedings{AFADL2003-Hammad,
-  author =	 {A. Hammad and Jacques Julliand and H. Mountassir and
+  author =	 {Ahmed Hammad and Jacques Julliand and Hassan Mountassir and
                   D. Okalas Ossami},
   title =	 {Expression en {B} et raffinement des sytèmes
                   réactifs temps réel},
@@ -792,11 +793,11 @@
   editor =	 "R. Bloomfield; L. Marshall; R. Jones",
   booktitle =	 "Proceedings of the 2nd {VDM}-Europe Symposium",
   month =	 sep,
-  series =	 "LNCS",
-  volume =	 "328",
+  series =	 LNCS,
+  volume =	 328,
   publisher =	 "Springer",
   address =	 "Berlin",
-  year =	 "1988",
+  year =	 1988,
 }
 
 @InProceedings{Abrial98,
@@ -815,7 +816,7 @@
 @Article{Abrial:1998:B,
   author =	 "J.-R Abrial",
   title =	 "On {B}",
-  journal =	 "Lecture Notes in Computer Science",
+  journal =	 LNCS,
   volume =	 "1393",
   pages =	 "1--??",
   year =	 "1998",
@@ -1004,7 +1005,7 @@
 }
 
 @InProceedings{B96-Bert,
-  author =	 {D. Bert and M.-L. Potet and Y. Rouzaud},
+  author =	 {Didier Bert and Marie-Laure Potet and Yves Rouzaud},
   title =	 {A Study on Components and Assembly Primitives in
                   {B}},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
@@ -1026,7 +1027,7 @@
 }
 
 @InProceedings{B96-Butler,
-  author =	 {{Butler} Michael J. and M. Walden},
+  author =	 {{Butler}, Michael J. and M. Walden},
   title =	 {Distributed System Development in {B}},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
   crossref =	 {B96-Habrias},
@@ -1657,8 +1658,8 @@
 }
 
 @InProceedings{BUGM99-Butler,
-  author =	 {{Butler} Michael J.},
-  title =	 {An overview of the csp2B Tool},
+  author =	 {{Butler}, Michael J.},
+  title =	 {An overview of the {CSP2B} Tool},
   booktitle =	 {FM'99 -- {B} Users Group Meeting -- Applying {B} in
                   an industrial context : Tools, Lessons and
                   Techniques},
@@ -2224,7 +2225,7 @@
 }
 
 @Article{Butler02,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {A System-based Approach to the Formal Development of
                   Embedded Controllers for a Railway},
   journal =	 {Design Automation for Embedded Systems},
@@ -2443,7 +2444,7 @@
 }
 
 @TechReport{DSSE-TR-96-6,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {An Approach to the Design of Distributed Systems
                   with {B} AMN},
   institution =	 {Declarative Systems \& Software Engineering Group,
@@ -2470,7 +2471,7 @@
 }
 
 @TechReport{DSSE-TR-99-2,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {{CSP2B}: A Practical Approach To Combining {CSP} and
                   {B}},
   institution =	 {Declarative Systems \& Software Engineering Group,
@@ -2649,7 +2650,7 @@ volume = 1,
   publisher =	 {Springer Verlag},
   year =	 2002,
   number =	 {ISBN: 1-85233-353-7 },
-  series =	 {FACIT}
+  series =	 FACIT
 }
 
 @InProceedings{FEM98-Waeselynck,
@@ -2699,7 +2700,7 @@ volume = 1,
 }
 
 @InProceedings{FM99-Butler,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {{CSP2B} : A Practical Approach to Combining {CSP}
                   and {B}},
   booktitle =	 {Proceedings of FM'99: World Congress on Formal
@@ -2817,7 +2818,7 @@ volume = 1,
 }
 
 @InProceedings{FME03-Butler,
-  author =	 {Michael Leuschel and {Butler} Michael J.},
+  author =	 {Michael Leuschel and {Butler}, Michael J.},
   title =	 {{ProB}: A Model Checker for {B}},
   booktitle =	 {Proceedings of Formal Methods Europe 2003},
   pages =	 {855-874},
@@ -2826,17 +2827,17 @@ volume = 1,
   address =	 {Pisa, Ital},
   keywords =	 {Tool Support, Model Checking, Animation,Logic
                   Programming, Constraints, proB},
-  abstract =	 {We present ProB, an animation and model checking
-                  tool for the {B} method. ProB's animation facilities
+  abstract =	 {We present {ProB}, an animation and model checking
+                  tool for the {B} method. {ProB}'s animation facilities
                   allow users to gain confidence in their
                   specifications, and unlike the animator provided by
                   the B-Toolkit, the user does not have to guess the
                   right values for the operation arguments or choice
-                  variables. ProB contains a model checker and a
+                  variables. {ProB} contains a model checker and a
                   constraint-based checker, both of which can be used
                   to detect various errors in {B} specifications. We
-                  present our first experiences in using ProB on
-                  several case studies, highlighting that ProB enables
+                  present our first experiences in using {ProB} on
+                  several case studies, highlighting that {ProB} enables
                   users to uncover errors that are not easily
                   discovered by existing tools.}
 }
@@ -3415,7 +3416,7 @@ keywords = {B, UML, UML2B},
   author =	 {Philippe Facon and R{\'e}gine Laleau and Hong Phuong
                   Nguyen},
   editor =	 {Marc Frappier and Henri Habrias},
-  title =	 {From OMT Diagrams to {B} Specifications},
+  title =	 {From {OMT} Diagrams to {B} Specifications},
   chapter =	 {Software Specification Methods : an Overview Using a
                   Case Study},
   publisher =	 {Springer, FACIT series},
@@ -3681,7 +3682,7 @@ keywords = {B, UML, UML2B},
 
 @inproceedings{Marcano02b,
   Author =	 {{Marcano}, Rafael and {Levy}, Nicole},
-  Title =	 {Transformation rules of {OCL} constraints into B
+  Title =	 {Transformation rules of {OCL} constraints into {B}
                   formal expressions},
   BookTitle =	 {CSDUML'2002, Workshop on critical systems
                   development with UML. 5th International Conference
@@ -4465,7 +4466,7 @@ keywords = {B, UML, UML2B},
   month =	 nov
 }
 
-@Article{TSI-Boite,
+@Article{TSI21-Boite,
   author =	 {Olivier Boite},
   title =	 {Automatiser les preuves d'un sous-langage de la
                   méthode {B}},
@@ -4499,7 +4500,7 @@ keywords = {B, UML, UML2B},
 }
 
 @TechReport{TUCS-TR-53,
-  author =	 {{Butler} Michael J. and M. Walden},
+  author =	 {{Butler}, Michael J. and M. Walden},
   title =	 {Distributed System Development in {B}},
   institution =	 {Turku Centre for Computer Science, Finland},
   year =	 1996,
@@ -4929,7 +4930,7 @@ keywords = {B, UML, UML2B},
 @InProceedings{ZB00-Bontron,
   author =	 {Pierre Bontron and Marie\-Laure Potet},
   title =	 {Automatic Construction of Validated {B} components
-                  from Structured Developments },
+                  from Structured Developments},
   booktitle =	 {ZB'2000 -- International Conference of {B} and {Z}
                   Users},
   crossref =	 {ZB00},
@@ -4938,7 +4939,7 @@ keywords = {B, UML, UML2B},
 }
 
 @InProceedings{ZB00-Butler,
-  author =	 {{Butler} Michael J. and Mairead Meagher},
+  author =	 {{Butler}, Michael J. and Mairead Meagher},
   title =	 {Performing Algorithmic Refinement before Data
                   Refinement in {B}},
   booktitle =	 {ZB'2000 -- International Conference of {B} and {Z}
@@ -5220,7 +5221,7 @@ keywords = {B, UML, UML2B},
 }
 
 @InProceedings{ZB02-Mikhailov,
-  author =	 {Leonid Mikhailov and {Butler} Michael J.},
+  author =	 {Leonid Mikhailov and {Michael J.} Butler},
   title =	 {An Approach to Combining {B} and {Alloy}},
   booktitle =	 {ZB'2002 -- Formal Specification and Development in
                   {Z} and {B}},
@@ -5440,7 +5441,7 @@ keywords = {B, UML, UML2B},
 }
 
 @InProceedings{ZB03-Ferreira,
-  author =	 {Carla Ferreira and {Butler} Michael J.},
+  author =	 {Carla Ferreira and {Butler}, Michael J.},
   title =	 {Using {B} Refinement to Analyse Compensating
                   Business Processes},
   keywords =	 {Refinement, Business process, StAC},
@@ -5834,8 +5835,8 @@ keywords = {B, UML, UML2B},
 @Article{reactive-B,
   author =	 {{Lano}, Kevin},
   title =	 {Specifying reactive systems in {B AMN}},
-  journal =	 {LNCS},
-  series =	 {LNCS},
+  journal =	 LNCS,
+  series =	 LNCS,
   year =	 {1997},
   volume =	 {1212},
   pages =	 {242-275},
@@ -5843,7 +5844,7 @@ keywords = {B, UML, UML2B},
 
 @InProceedings{Sekerinski2001,
   author =	 {E. Sekerinski and R. Zurob},
-  title =	 {iState: A Statechart Translator},
+  title =	 {{iState}: A Statechart Translator},
   booktitle =	 {{UML} 2001 - The Unified Modeling Language, Toronto,
                   Canada},
   pages =	 {376 - 390},
@@ -5856,7 +5857,7 @@ keywords = {B, UML, UML2B},
 
 @InProceedings{Sekerinski2002,
   author =	 {E. Sekerinski and R. Zurob.},
-  title =	 {Translating Statecharts to B},
+  title =	 {Translating Statecharts to {B}},
   booktitle =	 {Proceedings of Integrated Formal Methods, Turku,
                   Finland},
   year =	 2002,
@@ -5931,13 +5932,13 @@ keywords = {B, UML, UML2B},
   address =	 {Paris},
   abstract =	 {In this paper we give an overview of some tools that
                   we have developed to support the application of the
-                  {B} Method. ProB is an animation and model checking
-                  tool for the {B} method. ProB's animation facilities
+                  {B} Method. {ProB} is an animation and model checking
+                  tool for the {B} method. {ProB}'s animation facilities
                   allow users to gain confidence in their
-                  specifications. ProB contains a temporal and a
+                  specifications. {ProB} contains a temporal and a
                   state-based model checker, both of which can be used
                   to detect various errors in B specifications. We
-                  also overview a recent extension of ProB that
+                  also overview a recent extension of {ProB} that
                   supports checking of specifications written in a
                   combination of CSP and B. Finally we describe the
                   UML-B profile and associated U2B tool that allows
@@ -6216,7 +6217,7 @@ keywords = {B, UML, UML2B},
   pages =	 {6-23},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
-  abstract =	 {ProB is an animator and model checker for the B
+  abstract =	 {{ProB} is an animator and model checker for the B
                   method. It also allows to visualise the state space
                   of a {B} machine in graphical way. This is often
                   very useful and allows users to quickly spot whether
@@ -6231,7 +6232,7 @@ keywords = {B, UML, UML2B},
                   much larger state spaces and gives the user
                   immediate feedback about the overall behaviour of a
                   machine. The algorithms have been implemented within
-                  the ProB toolset and we highlight their potential on
+                  the {ProB} toolset and we highlight their potential on
                   several examples. We also conduct a thorough
                   experimentation of the algorithm on 47 {B} machines
                   and analyse the results.},
@@ -6689,7 +6690,7 @@ keywords = {B, UML, UML2B},
   author =	 {D. Dollé and D. Essamé and J. Falampin},
   title =	 {{B} dans le transport ferroviaire. L'expérience de
                   Siemens},
-  journal =	 {TSI},
+  journal =	 TSI,
   year =	 2003,
   volume =	 22,
   number =	 1,
@@ -6697,10 +6698,10 @@ keywords = {B, UML, UML2B},
 }
 
 @Article{TSI22-Burdy,
-  author =	 {L. Burdy and L. Casset and A. Requet},
+  author =	 {Lilian Burdy and Ludovic Casset and Antoine Requet},
   title =	 {Développement formel d'un vérifieur embarqué de
                   byte-code Java},
-  journal =	 {TSI},
+  journal =	 TSI,
   keywords =	 {smartcard, javacard},
   year =	 2003,
   volume =	 22,
@@ -6712,7 +6713,7 @@ keywords = {B, UML, UML2B},
   author =	 {Marie-Laure Potet},
   title =	 {Spécificiation et développements structurés dans la
                   méthode {B} - Principes et validation},
-  journal =	 {TSI},
+  journal =	 TSI,
   year =	 2003,
   volume =	 22,
   number =	 1,
@@ -6722,7 +6723,7 @@ keywords = {B, UML, UML2B},
 @Article{TSI22-Abrial,
   author =	 {Jean-Raymond Abrial},
   title =	 {{B} : passé, présent, futur},
-  journal =	 {TSI},
+  journal =	 TSI,
   year =	 2003,
   volume =	 22,
   number =	 1,
@@ -6753,7 +6754,7 @@ keywords = {B, UML, UML2B},
   note =	 {ISBN: 3-540-29797-9}
 }
 
-@InProceedings{ICFEM2005:Idani,
+@InProceedings{ICFEM2005-Idani,
   author =	 {Akram Idani and Yves Ledru and Didier Bert},
   title =	 {Derivation of {UML} Class Diagrams as Static Views
                   of Formal {B} Developments},
@@ -6919,7 +6920,7 @@ keywords = {B, UML, UML2B},
   pages =	 {89-108},
   keywords =	 {Component based verification, B-Method, CSP,
                   decomposition},
-  abstract =	 {CSP||B is an approach to combining the process
+  abstract =	 {{CSP||B} is an approach to combining the process
                   algebra CSP with the formal development method B,
                   enabling the formal description of systems involving
                   both event-oriented and state-oriented aspects of
@@ -6937,8 +6938,7 @@ keywords = {B, UML, UML2B},
                   applicable not only to CSP||B specification but to
                   CSP specifications. This makes it an attractive
                   technique to decomposing large systems for analysing
-                  with FDR.},
-  crossref =	 {IFM05}
+                  with FDR.}
 }
 
 @Proceedings{IMF05,
@@ -6953,7 +6953,7 @@ keywords = {B, UML, UML2B},
 }
 
 @InProceedings{SAC06-Fekih,
-  author = 	 {Houda Fekih1 and Leila Jemni Ben Ayed and Stephan Merz},
+  author = 	 {Houda Fekih and Leila Jemni Ben Ayed and Stephan Merz},
   title = 	 {Transformation of {B} Specifications into {UML} Class Diagrams and State Machines},
 keywords ={B2UML,UML,refinement,class diagram,state machine},
   booktitle =	 {21st Annual ACM Symposium on Applied Computing - SAC 2006},
@@ -6962,5 +6962,39 @@ keywords ={B2UML,UML,refinement,class diagram,state machine},
   volume =	 2,
   address =	 {Dijon, France},
   month =	 apr
+}
+
+@inproceedings{VoisinetTJ05,
+  author    = {Jean-Christophe Voisinet and Bruno Tatibouët and Isabelle Jacques},
+  title     = {Generation of {OCL} Constraints from {B} Abstract Machines.},
+  booktitle = {Software Engineering Research and Practice},
+  year      = {2005},
+  pages     = {260-266},
+  bibsource = {DBLP, http://dblp.uni-trier.de},
+keywords = {OCL, UML, B2UML}
+}
+
+@InProceedings{ENTCS-Idani,
+  author = 	 {Akram Idani and Yves Ledru},
+  title = 	 {Object Oriented Concepts Identification from Formal {B} Specifications},
+keywords = {B, UML, B2UML},
+  booktitle =	 ENTCS,
+  pages =	 {159-174},
+  year =	 2005,
+  volume =	 133,
+  publisher =	 {Elsevier},
+  note =	 {sciencedirect.com}
+}
+
+@PhdThesis{HDR-Potet,
+  author = 	 {Marie-Laure Potet},
+  title = 	 {Spécifications et développements formels : Etude des aspects compositionnels dans la méthode B},
+  school = 	 {LSR-IMAG},
+  year = 	 2002,
+  keywords = {développement formel de logiciels, modularité, méthode B, vérification compositionnelle},
+url = {http://tel.ccsd.cnrs.fr/tel-00004580/en/},
+abstract = {À ce jour, les méthodes formelles ont montré qu'elles étaient applicables avec succès au développement de logiciels industriels. Pour maîtriser la complexité croissante de ces applications, la mise en oeuvre des paradigmes d'abstraction et de composition est incontournable. La méthode B permet d'assister le processus de développement des spécifications au code et offre une notion de modularité qui permet de composer à la fois les spécifications et les développements. La compositionnalité des preuves est assurée par des restrictions imposées par le langage, qui limitent les formes d'architectures autorisées. A la suite de nos précédents travaux, le manuscrit présenté ici explicite les principes de composition des spécifications et des développements, énonce les théorèmes sous-jacents à la composition des preuves et complète et valide les restrictions imposées par la méthode B. Bien que dédiés à la méthode B, les résultats présentés sont plus généraux : ils peuvent s'appliquer à d'autres approches formelles basées sur la notion d'état, comme les approches objet.
+},
+  type =	 {Thèse d'habilitation}
 }
 
