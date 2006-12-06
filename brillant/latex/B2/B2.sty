@@ -1,0 +1,114 @@
+
+\RequirePackage{listings}
+%\RequirePackage{color}
+\RequirePackage{amssymb}
+
+
+\def\p#1{\mathrel{\ooalign{\hfil$\mapstochar\mkern 5mu$\hfil\cr$#1$}}}
+\def\f#1{\mathrel{\ooalign{\hfil$\mapstochar\mkern 3mu\mapstochar\mkern 5mu$\hfil\cr$#1$}}}
+
+\def\rel{\leftrightarrow}
+
+\def\tfun{\rightarrow}
+\def\pfun{\p\tfun}
+\def\tinj{\rightarrowtail}
+\def\pinj{\p\tinj}
+\def\tsurj{\ooalign{$\tfun$\hfil\cr$\mkern4mu\tfun$}}
+\def\psurj{\p\tsurj}
+\def\tbij{\ooalign{$\tinj$\hfil\cr$\mkern5mu\tfun$}}
+\def\pbij{\p\tbij}
+
+\def\dres{\vartriangleleft}
+\def\rres{\vartriangleright}
+%\def\dsub{\rlap{\raise.05ex\hbox{$-$}}{\dres}}
+%\def\rsub{\rlap{\raise.05ex\hbox{$-$}}{\rres}}
+\def\dsub{\vartriangleleft\mkern-19mu-}
+\def\rsub{\vartriangleright\mkern-19mu-}
+\def\ovl{\vartriangleleft\mkern-14mu-}
+
+\lstdefinelanguage{Bmethod}
+{
+morekeywords=[1]{MACHINE,REFINEMENT,IMPLEMENTATION,REFINES,
+CONSTRAINTS,DEFINITIONS,%
+INVARIANT,SETS,INITIALISATION,PROPERTIES,VALUES,ASSERTIONS,OPERATIONS,%
+CONSTANTS,CONCRETE_CONSTANTS,ABSTRACT_CONSTANTS,HIDDEN_CONSTANTS,VISIBLE_CONSTANTS,%
+VARIABLES,CONCRETE_VARIABLES,ABSTRACT_VARIABLES,HIDDEN_VARIABLES,VISIBLE_VARIABLES,%
+PROMOTES,SEES,USES,EXTENDS,INCLUDES,IMPORTS},%
+%keywordstyle=[1]{\color{red}},%
+morekeywords=[2]{BEGIN,END,PRE,IF,THEN,ELSE,SELECT,WHEN,WHILE,DO,VARIANT,CHOICE,% 
+OR,CASE,LET,VAR,ANY,WHERE,skip},%
+%keywordstyle=[2]{\color{blue}},%
+otherkeywords={==,/\\},%
+commentstyle=\itshape,%
+columns=[c]flexible,%
+sensitive=true,%
+morecomment=[s]{/*}{*/},%
+escapeinside={*?}{?*},%
+keepspaces=true,
+literate=%
+{<}{$<$}{2}%
+{>}{$>$}{2}%
+{<=}{$\le$}{2}%
+{>=}{$\ge$}{2}%
+{/=}{$\ne$}{2}%
+{&}{$\land$}{2}%
+{\ or}{ $\lor$}{2}%
+%{\ or\ }{ $\lor$ }{2}%
+%{\ or\^^M}{ $\lor$ }{2}%
+{not}{$\lnot$}{1}%
+{!}{$\forall$}{1}%
+{\#}{$\exists$}{1}%
+{=>}{$\Rightarrow$}{2}%
+{<=>}{$\Leftrightarrow$}{2}%
+%
+%{-}{$\setminus$}{1}%
+{\\}{$\setminus$}{1}% An unofficial way of typesetting set difference
+{/\\}{$\binter$}{2}%
+{\\/}{$\cup$}{2}%
+{|->}{$\mapsto$}{1}%
+{\{\}}{$\varnothing$}{1}%
+{POW}{$\mathbb{P}$}{1}%
+{POW1}{$\mathbb{P}_1$}{1}%
+{\ FIN}{$\mathbb{F}$}{1}%
+{\ FIN1}{$\mathbb{F}_1$}{1}%
+{\ *\ }{$\times$}{1}%
+{<:}{$\subseteq$}{2}%
+{<<:}{$\subset$}{2}%>>
+{/<:}{$\not\subseteq$}{2}%
+{/<<:}{$\not\subset$}{2}%>>
+{:}{$\in$}{2}%
+{:/}{$\notin$}{2}%
+{::}{$:\in$}{2}%
+%
+{:=}{$:=$}{2}%
+{<--}{$\longleftarrow$}{3}
+%
+{+->}{$\mathrel{\pfun}$}{2}%
+{-->}{$\mathrel{\tfun}$}{2}%
+{>+>}{$\mathrel{\pinj}$}{2}%
+{>->}{$\mathrel{\tinj}$}{2}%
+{+->>}{$\mathrel{\psurj}$}{2}%
+{-->>}{$\mathrel{\tsurj}$}{2}%
+{>->>}{$\mathrel{\tbij}$}{2}%
+{<->}{$\mathrel{\rel}$}{2}
+{~}{$^{-1}$}{1}%
+{<|}{$\mathbin{\dres}$}{2}%
+{|>}{$\mathbin{\rres}$}{2}%
+{<<|}{$\mathbin{\dsub}$}{2}%
+{|>>}{$\mathbin{\rsub}$}{2}%
+{<+}{$\ovl$}{2}%
+% {+>}{$ $}{2}% Some docs state it exists... Well, reverse the args
+% and use <+
+{><}{$\times$}{2}% An unofficial way of typesetting a cartesian product
+%
+{||}{$\|$}{2}%
+{==}{$\widehat{=}$}{1}%
+%
+{BOOL}{$\mathbb{B}$}{1}%
+{NATURAL}{$\mathbb{N}$}{1}%
+{NATURAL1}{$\mathbb{N}_1$}{1}%
+{INTEGER}{$\mathbb{Z}$}{1}
+%{/*}{/* (*}{2}
+%{*/}{*) */}{2}
+%
+}

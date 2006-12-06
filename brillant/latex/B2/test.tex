@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+\usepackage{B2}
+
+
+
+\begin{document}
+
+%\tracingcommands=1
+
+\pagestyle{empty}
+
+\lstset{language=Bmethod}
+
+\begin{lstlisting}
+MACHINE Truc
+INVARIANT xysdfishfq
+VARIABLES a,b
+ASSERTIONS huh
+PROPERTIES Y
+INVARIANT 
+   x : NATURAL & 1 <= 2
+ & x <<: y  
+ & x /<<: y 
+ & x <: y   /* :>> */
+ & x /<: y  /*(*\LaTeX ? $\Sigma_0^n$*)*/
+ & x +-> z --> y  
+ & x >+> z >-> y  
+ & x +->> bidule -->> y 
+ & x >->> 3 <--> y
+ & x : y & x - y & x \ y
+ & x * y & x >< y
+ & x <| FIN1(y) |> z
+ & x <<| y |>> z <+ 42
+ & #y.!x.(y <= x) & x : y & x :/ y
+INITIALISATION
+ machin :(machin <= 5)
+OPERATIONS 
+
+ b == 
+ BEGIN
+  SELECT x : FIN1(Y) 
+     or  x : FIN(Z) or x : Z 
+   THEN x := 1
+  WHEN Y = {}  
+   THEN x :: {OK,BAD}
+  ELSE 
+    x:=5 || y:=8
+  END 
+ END;
+
+ x <-- op(y) ==
+   PRE truc : MACHIN
+   THEN
+    WHILE x >= 5 
+    DO
+     x := x - 1
+    INVARIANT not(x = 2)
+    VARIANT x * x
+    END
+   END;
+
+END
+\end{lstlisting}
+
+
+\begin{lstlisting}
+MACHINE
+   Couleurs
+SETS              COULEURS = { rouge , vert , bleu }
+
+ABSTRACT_VARIABLES cols
+
+INVARIANT         cols <: COULEURS
+
+INITIALISATION    cols :: POW ( COULEURS - {bleu} )
+
+OPERATIONS
+
+  ajouter ( cc ) =
+  PRE cc : COULEURS THEN cols := cols \/ { cc } END ;
+
+cc <-- obtenir =
+  PRE cols /= {} THEN cc :: cols END ;
+
+  changer =
+  BEGIN
+    cols :: POW ( COULEURS ) - { cols }
+  END
+END
+\end{lstlisting}
+
+
+\lstinputlisting{Access.mch}
+
+\end{document}

@@ -1,0 +1,10 @@
+Le fichier B2.sty a besoin des packages LaTeX suivants
+- amssymb
+- listings
+Le premier se trouve dans toutes les distributions LaTeX, le second
+dans les plus répandues, et doit se trouver sur le CTAN
+(http://www.ctan.org)
+
+
+Le fichier Access.mch est repris d'un des exemples du benchmark
+fourni pour le projet Brillant, dans le sous-répertoire Schneider_0.
