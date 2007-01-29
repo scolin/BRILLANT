@@ -5,21 +5,21 @@ MAKE = make -s --no-print-directory
 NAME = brillant-bphox
 VERSION = 0.1
 
+THIS=./Makefile 
+
+TAG=$(shell date -I)
+
 help: 
-	@echo "make build : Build the librairies of B/PhoX"
-	@echo "make install : Install B/PhoX on GNU/Linux"
-	@echo "make archive : Create Gunzipped Tar archives"
-	@echo "make package : Create Debian packages"
-	@echo "make help : Display this help message"
+	@grep \#\# $(THIS)
 
 all: build
 
-build: 
+build: 				## Build the librairies of B/PhoX
 	cd bin ; $(MAKE) build
 	cd xsl ; $(MAKE) build
 	cd lib ; $(MAKE) build
 
-install:
+install:			## Install B/PhoX on GNU/Linux
 	cd bin ; $(MAKE) install
 	cd xsl ; $(MAKE) install
 	cd lib ; $(MAKE) install 
@@ -30,10 +30,11 @@ clean:
 	cd lib ; $(MAKE) clean
 	rm -f Makefile~
 
-archive: clean
-	cd .. ; tar zcvf $(notdir $(shell pwd)).tar.gz $(notdir $(shell pwd))
-	cd .. ; tar jcvf $(notdir $(shell pwd)).tar.bz2 $(notdir $(shell pwd))
+archive: clean 			## Create Gunzipped Tar archives
+	cd .. ; tar zcvf $(notdir $(shell pwd))-$(TAG).tar.gz $(notdir $(shell pwd))
+	cd .. ; tar jcvf $(notdir $(shell pwd))-$(TAG).tar.bz2 $(notdir $(shell pwd))
+	ls -l ../*.tar.*
 
-package: 
+package: 			## Create Debian packages
 	dpkg-buildpackage -rfakeroot
 	fakeroot debian/rules clean
