@@ -15,9 +15,26 @@
 
 \lstset{language=Bmethod}
 
+Warning : the following listing is totally wrong. Its sole purpose is
+for testing keywords highlightings, alignments, rewritings and so
+on...
+
 \begin{lstlisting}
 MACHINE Truc
-INVARIANT xysdfishfq
+MODEL Truc
+REFINEMENT Truc
+IMPLEMENTATION Truc
+REFINES Truc_abs
+SETS
+  S;
+  T = {value1, value2}
+ABSTRACT_VARIABLES
+CONCRETE_VARIABLES
+HIDDEN_VARIABLES
+ABSTRACT_CONSTANTS
+CONCRETE_CONSTANTS
+HIDDEN_CONSTANTS
+VALUES
 VARIABLES a,b
 ASSERTIONS huh
 PROPERTIES Y
@@ -27,7 +44,7 @@ INVARIANT
  & x /<<: y 
  & x <: y   /* :>> */
  & x /<: y  /*(*\LaTeX ? $\Sigma_0^n$*)*/
- & x +-> z --> y  
+   & x +-> z --> y  
  & x >+> z >-> y  
  & x +->> bidule -->> y 
  & x >->> 3 <--> y
@@ -37,18 +54,18 @@ INVARIANT
  & x <<| y |>> z <+ 42
  & #y.!x.(y <= x) & x : y & x :/ y
 INITIALISATION
- machin :(machin <= 5)
+ machin :(machin <= SIGMA(x).(P|E))
 OPERATIONS 
 
- b == 
+ ororor == 
  BEGIN
-  SELECT x : FIN1(Y) 
-     or  x : FIN(Z) or x : Z 
-   THEN x := 1
+  SELECT x : FIN1(Y) & x = \%(z).(z+1)
+     or  x : FIN(Z) or x : (Z /\ Z) \/ (Z \ Z)
+   THEN x := 1 ^ <>
   WHEN Y = {}  
    THEN x :: {OK,BAD}
   ELSE 
-    x:=5 || y:=8
+    x:=5 || y:= ([5] <- 1) -> [7]
   END 
  END;
 
@@ -66,34 +83,7 @@ OPERATIONS
 END
 \end{lstlisting}
 
-
-\begin{lstlisting}
-MACHINE
-   Couleurs
-SETS              COULEURS = { rouge , vert , bleu }
-
-ABSTRACT_VARIABLES cols
-
-INVARIANT         cols <: COULEURS
-
-INITIALISATION    cols :: POW ( COULEURS - {bleu} )
-
-OPERATIONS
-
-  ajouter ( cc ) =
-  PRE cc : COULEURS THEN cols := cols \/ { cc } END ;
-
-cc <-- obtenir =
-  PRE cols /= {} THEN cc :: cols END ;
-
-  changer =
-  BEGIN
-    cols :: POW ( COULEURS ) - { cols }
-  END
-END
-\end{lstlisting}
-
-
-\lstinputlisting{Access.mch}
+%For including directly a listing :
+%\lstinputlisting{Access.mch}
 
 \end{document}

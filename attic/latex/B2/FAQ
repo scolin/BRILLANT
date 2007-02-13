@@ -1,6 +1,0 @@
-- Pourquoi ne pas réutiliser les définitions proposées par bsymb.sty
-dans Rodin ?
-Le fichier bsymb.sty est sous licence LPPL1.3, incompatible avec la
-gpl. Il n'aurait donc pas été possible de redistribuer bsymb.sty ici
-avec B2. Nous avons donc repris les définitions de symboles de B1.sty,
-en nettoyant un peu.

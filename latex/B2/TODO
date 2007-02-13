@@ -1,0 +1,6 @@
+- Autres connecteurs moins utilisés (il n'en reste plus beaucoup qui
+   soient faisables, je pense)
+- Ajouter les clauses manquantes d'eventB (mais certaines définitions
+   sont très éloignées, peut-être vaut-il mieux considérer un nouveau
+   fichier, genre evB2.sty)
+
