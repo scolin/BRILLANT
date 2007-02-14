@@ -1,0 +1,53 @@
+REFINEMENT AlarmDB_4
+REFINES AlarmDB_3
+SEES Types
+CONSTANTS
+  type_cast, status_cast
+PROPERTIES
+  type_cast : AlarmTypes >->> 1..card(AlarmTypes)
+& status_cast : AlarmStatus >->> 1..card(AlarmStatus)
+CONCRETE_VARIABLES	
+  uid_gen
+VARIABLES	
+  ids_nn, status_nn, type_nn
+INVARIANT 
+  uid_gen : NATURAL
+& ids_nn = nat_ids
+& status_nn : nat_ids --> 1..card(AlarmStatus)
+& type_nn : nat_ids --> 1..card(AlarmTypes)
+& uid_gen > max(nat_ids)
+& status_nn = (nat_status; status_cast)
+& type_nn = (nat_type; type_cast)
+ASSERTIONS
+  status_cast~[status_cast[{Active}]] = {Active}
+INITIALISATION
+  uid_gen := 0
+|| ids_nn := {}
+|| status_nn := {} 
+|| type_nn := {}
+OPERATIONS
+
+  nb <-- number_of_active_alarms =
+  BEGIN
+    nb := card(status_nn~[status_cast[{Active}]])
+  END;
+
+  active <-- get_active_alarms =
+  BEGIN
+    active := id_cast~[ status_nn~[status_cast[{Active}]] ]
+  END;
+
+  reset_alarm(aid) =
+  BEGIN
+    status_nn := status_nn <+ { id_cast(aid) |-> status_cast(Inactive) }
+  END;
+
+  aid <-- new_alarm(type) =
+  BEGIN
+    aid := id_cast~(uid_gen)
+  || ids_nn := ids_nn \/ {uid_gen}
+  || type_nn := type_nn <+ { uid_gen |-> type_cast(type) }
+  || status_nn := status_nn <+ { uid_gen |-> status_cast(Active) }
+  || uid_gen := uid_gen + 1 
+  END
+END

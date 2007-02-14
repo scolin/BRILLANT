@@ -1,0 +1,31 @@
+REFINEMENT AlarmDB_2
+REFINES AlarmDB_1
+SEES Types
+CONSTANTS
+  id_cast
+PROPERTIES
+  id_cast : AlarmIds >->> NATURAL
+VARIABLES 
+  nat_ids, alarms_status, alarms_type
+INVARIANT
+  nat_ids = id_cast[alarms_ids]
+ASSERTIONS
+  !aid.((aid : alarms_ids) => (id_cast(aid) : id_cast[dom(alarms_type)]) )
+INITIALISATION
+  nat_ids := {}
+|| alarms_status := {} * AlarmStatus
+|| alarms_type := {} * AlarmTypes
+OPERATIONS
+
+  aid <-- new_alarm(type) =
+  ANY uid_nat
+  WHERE 
+    uid_nat : NATURAL
+  & uid_nat /: nat_ids
+  THEN
+    aid := id_cast~(uid_nat)
+  || nat_ids := nat_ids \/ {uid_nat}
+  || alarms_type := alarms_type <+ { id_cast~(uid_nat) |-> type }
+  || alarms_status := alarms_status <+ { id_cast~(uid_nat) |-> Active }
+  END
+END

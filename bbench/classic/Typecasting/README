@@ -1,0 +1,7 @@
+This example illustrates adaptation of datamodels through typecasting
+expressed via B refinement. It is presented in the following paper : 
+
+http://hal.archives-ouvertes.fr/hal-00123884
+
+The example has been fully proved with the following tools : 
+- B4free

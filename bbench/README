@@ -1,0 +1,26 @@
+This module contains several examples of B projects.
+
+classic/ contains examples expressed with the "classical" B method
+
+prime/ contains examples expressed in a not-yet-fully-specified
+transformed B method. Thus this subdirectory is the most likely to get a
+lot of changes
+
+system/ contains examples expressed with a pre-version of event
+B. They are here mostly for historical purposes (note : subjective
+interpretation of yours truly)
+
+eventB/ contains (will contain) examples expressed with event B.
+
+
+Ideally, for each presented project, _especially_ for the classic/ and
+eventB/ subdirectory, a README should state its goal (if one) and with
+what trustworthy tools it has been proved.
+
+A tool (or a chain of tools) is considered fit for trusting the proof
+of this project only if it is agreed upon that it has at least reached
+a beta stage.  For commercial tools, the word of the vendor about this
+topic is taken for granted.
+
+Hence at the time of writing (2007-02-14), B4free is considered fit,
+but the couple BCaml+BPhoX is not (yet), for instance.

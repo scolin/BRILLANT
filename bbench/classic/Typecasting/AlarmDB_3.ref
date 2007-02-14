@@ -1,0 +1,43 @@
+REFINEMENT AlarmDB_3
+REFINES AlarmDB_2
+SEES Types
+VARIABLES 
+  nat_status, nat_type, nat_ids
+INVARIANT
+  nat_status : nat_ids --> AlarmStatus
+& nat_type : nat_ids --> AlarmTypes
+& nat_status~ = (alarms_status~; id_cast)
+INITIALISATION
+  nat_ids := {}
+|| nat_status := {}
+|| nat_type := {}
+OPERATIONS
+
+  nb <-- number_of_active_alarms =
+  BEGIN
+    nb := card(nat_status~[{Active}])
+  END;
+
+  active <-- get_active_alarms =
+  BEGIN
+    active := id_cast~[ nat_status~[{Active}] ]
+  END;
+
+  reset_alarm(aid) =
+  BEGIN
+    nat_status := nat_status <+ { id_cast(aid) |-> Inactive }
+  END;
+
+  aid <-- new_alarm(type) =
+  ANY uid_nat
+  WHERE 
+    uid_nat : NATURAL
+  & uid_nat /: nat_ids
+  THEN
+    aid := id_cast~(uid_nat)
+  || nat_ids := nat_ids \/ {uid_nat}
+  || nat_type := nat_type <+ { uid_nat |-> type }
+  || nat_status := nat_status <+ { uid_nat |-> Active }
+  END
+
+END

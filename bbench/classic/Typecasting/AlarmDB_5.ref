@@ -1,0 +1,34 @@
+REFINEMENT AlarmDB_5
+REFINES AlarmDB_4
+SEES Types
+INCLUDES Database
+INVARIANT
+  table(Uid)[dom(table(Uid))] = ids_nn
+& ( table(Uid)~;table(Attribute) ) = status_nn
+& ( table(Uid)~;table(Value) ) = type_nn
+INITIALISATION
+  uid_gen := 0
+OPERATIONS
+
+  nb <-- number_of_active_alarms =
+  BEGIN
+    nb := card(table(Uid) [table(Attribute)~[status_cast[{Active}]] ])
+  END;
+
+  active <-- get_active_alarms =
+  BEGIN
+    active := id_cast~[table(Uid)[ (table(Attribute))~[status_cast[{Active}]] ]]
+  END;
+
+  reset_alarm(aid) =
+  BEGIN
+    update_attribute(id_cast(aid), status_cast(Inactive))
+  END;
+
+  aid <-- new_alarm(type) =
+  BEGIN
+    aid := id_cast~(uid_gen)
+  || uid_gen := uid_gen + 1
+  || add_row(uid_gen, type_cast(type), status_cast(Active))
+  END
+END
