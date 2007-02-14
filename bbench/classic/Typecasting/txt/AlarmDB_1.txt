@@ -1,0 +1,44 @@
+
+REFINEMENT
+      AlarmDB_1
+REFINES
+      AlarmDB
+SEES
+      Types
+VARIABLES
+      alarms_ids,alarms_status,alarms_type
+INVARIANT
+      alarms_ids = alarms & alarms_status : alarms_ids --> AlarmStatus & alarms_type : alarms_ids --> AlarmTypes & alarms_status = active_alarms * {Active} \/ (alarms_ids - active_alarms) * {Inactive}
+ASSERTIONS
+      ({Active} * active_alarms \/ {Inactive} * (alarms - active_alarms)){Active} = active_alarms
+INITIALISATION
+      alarms_ids :=  {}  ||
+      alarms_status :=  {}  * AlarmStatus ||
+      alarms_type :=  {}  * AlarmTypes
+OPERATIONS
+      nb <-- number_of_active_alarms = 
+    BEGIN
+  nb :=  card(alarms_status ~ {Active})
+    END /*BLOCK*/
+  ;
+    active <-- get_active_alarms = 
+    BEGIN
+  active := alarms_status ~ {Active}
+    END /*BLOCK*/
+  ;
+    reset_alarm(aid) = 
+    BEGIN
+  alarms_status := alarms_status<+{aid |-> Inactive}
+    END /*BLOCK*/
+  ;
+    aid <-- new_alarm(type) = 
+    ANY uid
+    WHERE
+  uid : AlarmIds - alarms_ids
+    THEN
+  aid := uid ||
+      alarms_ids := alarms_ids \/ {uid} ||
+      alarms_type := alarms_type<+{uid |-> type} ||
+      alarms_status := alarms_status<+{uid |-> Active}
+    END /* ANY */
+   END 

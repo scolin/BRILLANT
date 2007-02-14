@@ -1,0 +1,13 @@
+
+REFINEMENT
+      DB_Sensor_1
+REFINES
+      DB_Sensor
+SEES
+      Types
+INCLUDES
+      AlarmDB
+PROMOTES
+      new_alarm, number_of_active_alarms
+INVARIANT
+      active_alarms = sensor_alarms END 
