@@ -1,0 +1,19 @@
+<AMN>
+  <MACHINE>
+    <Head>
+    <Id>Types</Id>
+    </Head>
+      <ClausesList>
+        <SETS>
+        <Id>DeviceIds</Id><Id>AlarmIds</Id><Id>AlarmTypes</Id>
+            <SetEnumDec>
+              <Id>AlarmStatus</Id>
+                <IdList>
+                  <Id>Inactive</Id>
+                    <Id>Active</Id>
+                </IdList>
+            </SetEnumDec>
+        </SETS>
+      </ClausesList>
+  </MACHINE>
+</AMN>
