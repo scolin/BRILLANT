@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<AMN><MACHINE><Head><Id>Types</Id><HeadPar></HeadPar></Head><ClausesList><SETS><SetAbstract><Id>DeviceIds</Id></SetAbstract><SetAbstract><Id>AlarmIds</Id></SetAbstract><SetAbstract><Id>AlarmTypes</Id></SetAbstract><SetEnumDec><Id>AlarmStatus</Id><IdList><Id>Inactive</Id><Id>Active</Id></IdList></SetEnumDec></SETS></ClausesList></MACHINE></AMN>
+
