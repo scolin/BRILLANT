@@ -28,8 +28,6 @@ let ab_like () = Gop.set_atelierB_generation ()
 
 let bbook_set () = Gop.set_bbook_generation ()
 
-let eds_set () = Gop.set_eds_generation ()
-
 let filenames=ref []
 
 let projectnames=ref []
@@ -61,10 +59,6 @@ let rec args =
      Arg.Unit(ab_like),
      "\t\t\t compatibily mode <<à la Atelier B>> (default to false)")
     ;
-    ("--EDS",
-     Arg.Unit(eds_set),
-     "\t\t non-sense expression generation (default to false)")
-    ;
     ("--bbook",
      Arg.Unit(bbook_set),
      "\t\t do not apply substitution calculus (default to false)")
@@ -82,62 +76,29 @@ let treat_machine project mchid=
   begin
     Gop.gop_machine project mchid !output_directory;
     Gop.gop_refinement project mchid !output_directory;
-    Gop.gop_implementation project mchid !output_directory;
-    match 
-      (!Gop.eds_generation) 
-    with
-	true -> Gop.gop_EDS project mchid !output_directory 
-      |  _ -> ();
+    Gop.gop_implementation project mchid !output_directory
   end
   
 
 let process_file filename =
   begin
     let _ = Error.debug ("Processing file : "^filename) in
-(*    match 
-      (!Gop.eds_generation) 
-    with
-	true -> Gop.gop_EDS filename; 
-      |  _ ->*)
-	   let parsed_machines=Parser_lib.overParse !include_directories filename in
-	   let built_project=Project.buildProject parsed_machines in
-	   let (mchid, _)=Project.find_name built_project (Bfile.root_name filename) in
-	     treat_machine built_project mchid
+    let parsed_machines=Parser_lib.overParse !include_directories filename in
+    let built_project=Project.buildProject parsed_machines in
+    let (mchid, _)=Project.find_name built_project (Bfile.root_name filename) in
+      treat_machine built_project mchid
   end
    
  
-(*
 let process_project filename =
   begin
     Error.debug ("Processing project : "^filename) ;
-    match 
-      (!Gop.eds_generation) 
-    with
-	true -> Gop_lib.not_implemented_yet "POs of EDS"
-      |  _ ->
-	   let parsed_machines=Parser_lib.retrieve_machines !include_directories filename in
-	   let built_project=Project.build_project parsed_machines in
-	   let mchids=Project.machines_ids built_project in
-	     List.iter
-	       (fun i -> treat_machine built_project i)
-	       mchids
-  end
- *)   
- 
-let process_project filename =
-  begin
-    Error.debug ("Processing project : "^filename) ;
-    (*match 
-      (!Gop.eds_generation) 
-    with
-	true -> Gop_lib.not_implemented_yet "POs of EDS"
-      |  _ ->*)
-	   let parsed_machines=Parser_lib.overParse !include_directories filename in
-	   let built_project=Project.buildProject parsed_machines in
-	   let mchids=Project.machines_ids built_project in
-	     List.iter
-	       (fun i -> treat_machine built_project i)
-	       mchids
+    let parsed_machines=Parser_lib.overParse !include_directories filename in
+    let built_project=Project.buildProject parsed_machines in
+    let mchids=Project.machines_ids built_project in
+      List.iter
+	(fun i -> treat_machine built_project i)
+	mchids
   end
     
     

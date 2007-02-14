@@ -29,10 +29,6 @@ val ab_like : unit -> unit
 @author Samuel Colin*)
 val bbook_set : unit -> unit
 
-(**Initialize the EDS PO generation option ; see gop.mli for details
-@author Samuel Colin*)
-val eds_set : unit -> unit
-
 (**List the file currently in use
 @author Samuel Colin*)
 val filenames : string list ref

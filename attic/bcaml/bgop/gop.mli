@@ -14,10 +14,6 @@ val atelierB_generation : bool ref
 *)
 val bbook_generation : bool ref
 
-(** Activate the Meaningless Expression Handling
-*)
-val eds_generation : bool ref
-
 (**Initialize the atelierB_generation
 *)
 val set_atelierB_generation : unit -> unit
@@ -25,10 +21,6 @@ val set_atelierB_generation : unit -> unit
 (**Initialize the BBook_generation
 *)
 val set_bbook_generation : unit -> unit
-
-(**Initialize the EDS_generation
-*)
-val set_eds_generation : unit -> unit
 
 (**Apply the PO-generating function po_gen to the given machine, then post-proceed the POs depending on the options (see above) and finally write it
 
@@ -77,10 +69,3 @@ val gop_refinement : Project.t -> Blast.id -> string -> unit
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
 val gop_implementation : Project.t -> Blast.id -> string -> unit
-
-(**Create PO related with non-sens expression by using po_generate with the PO-generating function stored in machine_pos
-@author Tisserant Pierre
-@param project the active project
-@param mchid the machine that is to be worked on
-@param output_directory the directory where PO should be written*)
-val gop_EDS : Project.t -> Blast.id -> string -> unit

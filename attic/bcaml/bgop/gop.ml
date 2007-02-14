@@ -12,14 +12,10 @@
 let atelierB_generation = ref false 
 (*Cette option est là pour générer des PO au plus prés du modéle de l'atelier B*)
 let bbook_generation = ref false 
-(*Cette option est là pour activer le mode Expression Depourvue de Sens*)
-let eds_generation = ref false 
 
 let set_atelierB_generation () = atelierB_generation:=true
 
 let set_bbook_generation () = bbook_generation:=true
-
-let set_eds_generation () = eds_generation := true
 
 (*i*)
 
@@ -101,15 +97,6 @@ let implementation_pos=[
   (Gop_imp.operations, 
    "[??] Checking Operations of Implementation")]
 
-(*Idem avec les fonctions de créations de PO liées aux EDS*)
-let eds_pos=[
-  (Beds.properties, "Checking non-sens properties");
-  (Beds.initialization, "Checking non-sens Initialization");
-  (Beds.invariant, "Checking non-sens invariant");
-  (Beds.assertion, "Checking non-sens assertion");
-  (Beds.precondition, "Checking non-sens precondition of operation");
-  (Beds.operations, "Checking non-sens operation")]
-
 (*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donner la bonne fonction de génération à po_generate*)
 let gop_machine project mchid output_directory=
   let _ = Error.debug ("Entering gop_machine") in
@@ -148,19 +135,4 @@ let gop_implementation project mchid output_directory=
   in
   let (mchfuns, descriptions)=List.split implementation_pos in
     List.iter2 generate descriptions mchfuns
-
-
-(*idem avec les PO d'EDS*)
-let gop_EDS project mchid output_directory=
-  let _ = Error.debug ("Entering beds") in
-  let generate description genfunction=
-    try
-      po_generate description genfunction project mchid output_directory
-    with
-      | Error.Error msg -> Error.debug ("beds: " ^ msg)
-      | err -> (Error.warning "Beds : unexpected error"; raise err)
-  in
-  let (mchfuns, descriptions)=List.split eds_pos in
-    List.iter2 generate descriptions mchfuns
-
 

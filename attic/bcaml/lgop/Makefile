@@ -16,8 +16,8 @@ SOURCES+= po_acc.mli
 SOURCES+= po_acc.ml
 SOURCES+= gop_dc.mli 
 SOURCES+= gop_dc.ml 
-SOURCES+= beds_lib.mli
-SOURCES+= beds_lib.ml  
+#SOURCES+= beds_lib.mli
+#SOURCES+= beds_lib.ml  
 SOURCES+= gop_lib.ml 
 
 ############################################################################
