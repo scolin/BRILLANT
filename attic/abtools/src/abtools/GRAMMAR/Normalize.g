@@ -92,7 +92,7 @@ options
         codeGenMakeSwitchThreshold = 3;
         codeGenBitsetTestThreshold = 4;
 
-        k = 2;							        // On a besoin d'un seul token 
+        k = 1;							        // On a besoin d'un seul token 
 }
 
 // Indtroduce some behaviours....

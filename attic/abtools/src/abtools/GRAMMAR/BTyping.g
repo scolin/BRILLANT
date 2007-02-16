@@ -289,7 +289,7 @@ options
 
 // Ajout d'un Identificateur dans la table le cas echeant 
 // et possibilite d'emission d'un erreur
-	public void addId (MyNode name, Type type)
+	public void addId (MyNode name, ABType type)
 	{
 		debug.println("CLASS Typing, OP addId, PARAMETER name =" + name+" type ="+type.toString());
 
@@ -306,7 +306,7 @@ options
 
 // Ajout d'un Identificateur dans la table le cas echeant 
 // et possibilite d'emission d'un erreur
-	public void addIdInCurrentScope (MyNode name, Type type)
+	public void addIdInCurrentScope (MyNode name, ABType type)
 	{
 		debug.println("CLASS Typing, OP addIdInCurrentScope, PARAMETER name =" + name+" type ="+type.toString());
 
@@ -323,7 +323,7 @@ options
 	}
 
 // Complete le type d'un identificateur => il doit exister ...
-	public void addTypeToId (MyNode name, Type type)
+	public void addTypeToId (MyNode name, ABType type)
 	{
  		debug.println("CLASS Typing, OP addTypeToId, PARAMETER name =" + name.getText()+" type ="+type.toString());
 
@@ -336,7 +336,7 @@ options
  			MyNode current = symbolTable.lookupNameInCurrentScope(name.getText());
 
 			// Si il existe et qu'il n'est pas type on le complete
-			if (current.getBType().toString().compareTo((new Type()).toString())== 0)
+			if (current.getBType().toString().compareTo((new ABType()).toString())== 0)
 			{
 				// ensemble non value, on surcharge le type 
 				// et ce qu'il y a dans la table des symboles
@@ -350,7 +350,7 @@ options
 				// et on le reduit
 
                 System.out.println("adTypeToId "+current.toString() +"T1 "+current.getBType().toString()+ " T2 :" +type.toString());
-				Type tmp  = new EQUAL(current.getBType(), type);
+				ABType tmp  = new EQUAL(current.getBType(), type);
 
 				// 
 				if (!(typeControle(tmp)))
@@ -377,7 +377,7 @@ options
 
 
 // Search an IDENTIFICATEUR, and generate an error if not found
-	public Type searchId (MyNode name, Type type)
+	public ABType searchId (MyNode name, ABType type)
 	{
 		debug.println("CLASS Typing, OP searchId, PARAMETER name =" + name.getText()+" type ="+type.toString());
 
@@ -396,7 +396,7 @@ System.out.println("SearchId : A pour type :"+current.getBType().toString());
             debug.println("CLASS Typing, OP searchId, son type est  =" +current.toString());
 
 			// Si il existe et qu'il n'est pas type on le complete
-			if (current.getBType().toString().compareTo((new Type()).toString())== 0)
+			if (current.getBType().toString().compareTo((new ABType()).toString())== 0)
 			{
                 debug.println("CLASS Typing, OP searchId, on lui donne le type  =" +type.toString());
 
@@ -410,7 +410,7 @@ System.out.println("SearchId : A pour type :"+current.getBType().toString());
 			}
 			else
 			{	// Si il existe et qu'il est type on recupere le type
-				Type tmp = current.getBType();
+				ABType tmp = current.getBType();
 
 // Il faut verifier la compatibilite des types
 
@@ -426,7 +426,7 @@ System.out.println("SearchId : A pour type :"+tmp.toString());
 System.out.println("Projet existe");
 
 			boolean trouve  = false;
-			Type    current = new Type();
+			ABType    current = new ABType();
 
 			ListAM lam = currentProject.lookupName(filename).getLinked();
 			if (lam != null)
@@ -487,7 +487,7 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
 //                         else
 //                         {
 //                             trouve  = false;
-//                             current = new Type();
+//                             current = new ABType();
 //                             System.out.println(errors.IdNotDefined(nodeToString(name)));
 //                         }
 					}
@@ -519,7 +519,7 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
 //                         else
 //                         {
 //                             trouve  = false;
-//                             current = new Type();
+//                             current = new ABType();
 //                             System.out.println(errors.IdNotDefined(nodeToString(name)));
 //                         }
 					}
@@ -536,26 +536,26 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
 			System.out.println(errors.IdNotDefined(nodeToString(name)));
 
 			// On retourne un type de base
-			return new Type();
+			return new ABType();
 		}
 	}
 
 
 // Typing verification of type
-	protected boolean typeControle(Type type)
+	protected boolean typeControle(ABType type)
 	{
 		return (type.reduce(errors).toString().compareTo((new BOOL()).toString())== 0);
 	}
 
-// Type Controle and traitement
-	protected void typeControleTreatement (MyNode name, Type type)
+// ABType Controle and traitement
+	protected void typeControleTreatement (MyNode name, ABType type)
 	{
 		debug.println("CLASS Typing, OP typeControleTreatement, PARAMETER name =" + name+" type ="+type.toString());
 
 		// Normalement il faut verifier le type de retour afin de verifier
 		// que tout c'est bien passe ...
 
-		Type tmp = new EQUAL(name.getBType(), type);
+		ABType tmp = new EQUAL(name.getBType(), type);
 
 		if (typeControle(tmp))
 			name.setBType(type);
@@ -568,7 +568,7 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
  **/
 	protected void transfertType(MyNode source, MyNode target)
 	{
-		Type tmp = source.getBType();
+		ABType tmp = source.getBType();
 		tmp.setLineNumber(target.getLineNum());				// On reaffecte le numero de ligne
 
 		#target.setBType(tmp);
@@ -578,11 +578,11 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
 
 // Verification de la compatibilite et reduction
 
-	protected Type compatibilityReduceType (MyNode target, Type tmp1, Type tmp2)
+	protected ABType compatibilityReduceType (MyNode target, ABType tmp1, ABType tmp2)
 	{
-		Type type;
+		ABType type;
 
-  		Type tmpType = new EQUAL (tmp1,tmp2);
+  		ABType tmpType = new EQUAL (tmp1,tmp2);
 
 System.out.println("compatibility "+target.toString() +" t2:"+tmpType.toString());
 
@@ -605,9 +605,9 @@ System.out.println("compatibility "+target.toString() +" t2:"+tmpType.toString()
 /**
  * Verfication que toutes les variables appartenant a une liste sont typees
  **/
-	protected Type TypedDeclaratedVariable (MyNode list)
+	protected ABType TypedDeclaratedVariable (MyNode list)
 	{
-		Type type = null;
+		ABType type = null;
 
 System.out.println("Begin TypedDeclaratedVariable");
 
@@ -735,7 +735,7 @@ machine         :
 	if (promote != null)
 	{
 		list_var_bis(promote);
-		Type type = promote.getBType();
+		ABType type = promote.getBType();
 	}
 
 	popScope(); 				// Celui la c'est celui associe au paramName 
@@ -775,7 +775,7 @@ refinement      :
 	if (promote != null)
 	{
 		list_var_bis(promote);
-		Type type = promote.getBType();
+		ABType type = promote.getBType();
 	}
 
 	popScope(); 				// Celui la c'est celui associe a la clause paramName 
@@ -812,7 +812,7 @@ implementation  :
 	if (promote != null)
 	{
 		list_var_bis(promote);
-		Type type = promote.getBType();
+		ABType type = promote.getBType();
 	}
 
 	popScope(); 				// Celui la c'est celui associe au paramName 
@@ -832,7 +832,7 @@ paramName	:		#(tt:B_LPAREN
 }
 					ll:listTypedIdentifier
 {
-	Type tmp = new FUNC_DEF(new Type(), #ll.getBType());
+	ABType tmp = new FUNC_DEF(new ABType(), #ll.getBType());
  	tmp.setLineNumber(#tt.getLineNum());				// On reaffecte le numero de ligne
 	#name.setBType(tmp);
 
@@ -851,7 +851,7 @@ paramName	:		#(tt:B_LPAREN
 {
 	pushScope(#name1.getText());
 
- 	Type type = new FUNC_DEF(new CONSTANT(), new Type());
+ 	ABType type = new FUNC_DEF(new CONSTANT(), new ABType());
  	type.setLineNumber(#name1.getLineNum());				// On reaffecte le numero de ligne
 	#name1.setBType(type);
 
@@ -870,7 +870,7 @@ paramNameOP	:		#(tt:B_LPAREN
 {
 	param_in = #ll;
 
-	Type tmp = new FUNC_DEF(new Type(), #ll.getBType());
+	ABType tmp = new FUNC_DEF(new ABType(), #ll.getBType());
  	tmp.setLineNumber(#tt.getLineNum());				// On reaffecte le numero de ligne
 	#name.setBType(tmp);
 
@@ -884,7 +884,7 @@ paramNameOP	:		#(tt:B_LPAREN
 {
 	pushScope(#name1.getText());
 
- 	Type type = new FUNC_DEF(new CONSTANT(), new Type());
+ 	ABType type = new FUNC_DEF(new CONSTANT(), new ABType());
  	type.setLineNumber(#name1.getLineNum());				// On reaffecte le numero de ligne
 	#name1.setBType(type);
 
@@ -900,7 +900,7 @@ listTypedIdentifier: 		#(t1:B_COMMA
 {
 	// C'est bien un produit cartesien de type ...
 
-  	Type type = new PROD(#t2.getBType(),#t3.getBType());
+  	ABType type = new PROD(#t2.getBType(),#t3.getBType());
  	type.setLineNumber(#t1.getLineNum());				// On reaffecte le numero de ligne
   	#t1.setBType(type);
 }
@@ -916,7 +916,7 @@ listTypedIdentifier: 		#(t1:B_COMMA
 typedIdentifier	
 {
  	String newCurrent="";
- 	Type newType=new Type(); 
+ 	ABType newType=new ABType(); 
 }
 			:	#(t1:B_INSET
 					newCurrent 	= name:nameRenamed
@@ -936,7 +936,7 @@ typedIdentifier
 			|
 					newCurrent 	= name1:nameRenamed
 {
- 	newType = new Type();
+ 	newType = new ABType();
 
     if (machine == true)
     {
@@ -964,7 +964,7 @@ System.out.println("-- II \n");
 constraints	:
     #(c1:"CONSTRAINTS"
 {
- 	Type type=new Type(); 
+ 	ABType type=new ABType(); 
 }
         type = tt:predicate
 {
@@ -981,7 +981,7 @@ constraints	:
 	if (param_machine != null)
 	{
 		list_var_bis(param_machine);
-		Type ltype = param_machine.getBType();
+		ABType ltype = param_machine.getBType();
 	}
 }
     )
@@ -1060,13 +1060,13 @@ listInstanciation:
 
 paramRenameValuation 
 {
-	Type type = new Type();
+	ABType type = new ABType();
 }
 		:		#(t1:B_LPAREN 
 					pp:paramRenameValuation
 				  	type = list_New_Predicate
 {
-	Type tmp = pp.getBType();
+	ABType tmp = pp.getBType();
 	type 	 = new PROD(tmp, type);
 
 // Il faut etudier comment faire :
@@ -1190,7 +1190,7 @@ set_declaration :
 				#(t1:B_EQUAL
 				  set:B_IDENTIFIER
 {
-	Type type = new Type();
+	ABType type = new ABType();
 }
 				  type = valuation_set[set]
 {
@@ -1204,17 +1204,17 @@ set_declaration :
 // Definition d'un ID
 				name:B_IDENTIFIER
 {
-	Type type = new Type(#name.getText());
+	ABType type = new ABType(#name.getText());
 	type.setLineNumber(#name.getLineNum());
 	#name.setBType(type);
 	addId(name,type);
 }
 		;
 
-is_record returns [Type type]
+is_record returns [ABType type]
 {
-            type  	= new Type();
-	Type 	tmp1  	= new Type();
+            type  	= new ABType();
+	ABType 	tmp1  	= new ABType();
 }
 		:		#(t1:"rec"  
 {
@@ -1246,11 +1246,11 @@ is_record returns [Type type]
 				)
 ;
 
-valuation_set[AST set] returns [Type type]
+valuation_set[AST set] returns [ABType type]
 {
-            type  = new Type();
-	Type 	tmp1  = new Type();
-	Type 	tmp2  = new Type();
+            type  = new ABType();
+	ABType 	tmp1  = new ABType();
+	ABType 	tmp2  = new ABType();
 }
 		:		#(t1:B_CURLYOPEN
 				  	tmp1 = list_couple[set]
@@ -1299,10 +1299,10 @@ valuation_set[AST set] returns [Type type]
 			|	type = basic_sets
 ;
 
-listrecord[boolean bb] returns [Type type]
+listrecord[boolean bb] returns [ABType type]
 {
-	type = new Type();
-	Type tmp1, tmp2;
+	type = new ABType();
+	ABType tmp1, tmp2;
 }
 		:		#(t1:B_COMMA 
 					tmp1 = listrecord[bb]
@@ -1320,11 +1320,11 @@ listrecord[boolean bb] returns [Type type]
 }
 ;
 
-list_couple[AST set] returns [Type type]
+list_couple[AST set] returns [ABType type]
 {
-	      type = new Type();
-	 Type list = new Type();
-	 Type temp = new Type();
+	      type = new ABType();
+	 ABType list = new ABType();
+	 ABType temp = new ABType();
 }
 		: 		#(t1:B_COMMA 
 					list = list_couple[set]  
@@ -1342,8 +1342,8 @@ list_couple[AST set] returns [Type type]
 }
 ;
 
-couple[AST set]	returns [Type type]
-{type = new Type();}
+couple[AST set]	returns [ABType type]
+{type = new ABType();}
 		:
 				type = xx:a_maplet[set]
 { 
@@ -1364,9 +1364,9 @@ couple[AST set]	returns [Type type]
 }
 		;
 
-parent_couple[AST set] returns [Type type]
+parent_couple[AST set] returns [ABType type]
 {
-	type = new Type();
+	type = new ABType();
 }
 		:
 				type = aa:a_maplet[set]
@@ -1381,10 +1381,10 @@ parent_couple[AST set] returns [Type type]
 }
 ;
 
-a_comma[AST set] returns [Type type] 
+a_comma[AST set] returns [ABType type] 
 {
-	type = new Type();
- 	Type t1, t2;
+	type = new ABType();
+ 	ABType t1, t2;
 }
 		:
 				#(tt:B_COMMA 
@@ -1398,10 +1398,10 @@ a_comma[AST set] returns [Type type]
 				)
 ;
 
-a_maplet[AST set] returns [Type type] 
+a_maplet[AST set] returns [ABType type] 
 {
-	type = new Type();
- 	Type t1, t2;
+	type = new ABType();
+ 	ABType t1, t2;
 }
 		:
 				#(tt:B_MAPLET 
@@ -1415,14 +1415,14 @@ a_maplet[AST set] returns [Type type]
 				)
 ;
 
-a_set_value[AST set] returns [Type type]
+a_set_value[AST set] returns [ABType type]
 {
-	type = new Type();
+	type = new ABType();
 }
 		:
 				name:B_IDENTIFIER
 {
-	type= new ENUM (new Type(set.getText()));
+	type= new ENUM (new ABType(set.getText()));
 	addId(name,type);
 	type.setLineNumber(#name.getLineNum());				// On reaffecte le numero de ligne
 	#name.setBType(type);
@@ -1445,7 +1445,7 @@ a_set_value[AST set] returns [Type type]
 }
 		;
 
-a_set_value_ returns [Type type]
+a_set_value_ returns [ABType type]
 { 
 	type = new ENUM();						// On est dans la famille des types ENUMERE
 }
@@ -1495,9 +1495,9 @@ a_set_value_ returns [Type type]
 /**
  *	La regle "a_record" permet de definir le type de chaque champs
  **/
-a_record[boolean b] returns [Type type]	
+a_record[boolean b] returns [ABType type]	
 {
-	type= new Type();
+	type= new ABType();
 }
 		:		#(tt:B_SELECTOR
 					name:B_IDENTIFIER 
@@ -1532,7 +1532,7 @@ set_valuation	:
     #(aa:B_EQUAL 
         name:B_IDENTIFIER
 {
- 	Type newType= new Type();
+ 	ABType newType= new ABType();
 }
         newType = new_set_or_constant_valuation[name]
 {
@@ -1549,9 +1549,9 @@ set_valuation	:
 //	un intervalle avec ou sans parenthese		=> (1..5) est surement du B'
 
 // En fait en faisant simple c'est un "predicate"
-new_set_or_constant_valuation[AST name] returns [Type newType]
+new_set_or_constant_valuation[AST name] returns [ABType newType]
 {
-  	newType = new Type();
+  	newType = new ABType();
 }
 		:
 //				newType = basic_sets
@@ -1568,8 +1568,8 @@ new_set_or_constant_valuation[AST name] returns [Type newType]
 // Pour les tableaux
 //			|	#(t2:B_MULT 
 //{
-// 	Type newType1 = new Type();
-// 	Type newType2 = new Type();
+// 	ABType newType1 = new ABType();
+// 	ABType newType2 = new ABType();
 //}
 //					newType1 = predicate
 //					newType2 = predicate
@@ -1587,7 +1587,7 @@ set_interval_value:
     #(tt:B_EQUAL 
         a:B_IDENTIFIER 	
 {
- 	Type newType = new Type();
+ 	ABType newType = new ABType();
  	pushScope(#a.getText());
 }
         newType =interval_declaration
@@ -1600,15 +1600,15 @@ set_interval_value:
     )
 ;
 
-interval_declaration returns [Type newType]
+interval_declaration returns [ABType newType]
 { 
-	newType = new Type();
+	newType = new ABType();
 }
 		:		
     #(t1:B_RANGE
 {
-  	Type newType1= new Type();
-  	Type newType2= new Type();
+  	ABType newType1= new ABType();
+  	ABType newType2= new ABType();
 } 
         newType1 = predicate
         newType2 = predicate
@@ -1621,8 +1621,8 @@ interval_declaration returns [Type newType]
 
 properties	:		#("PROPERTIES"
 {
- 	Type type 	= new Type();
- 	Type type1	= new Type();
+ 	ABType type 	= new ABType();
+ 	ABType type1	= new ABType();
 	typant 		= true;				// Debut de phase typante
 } 
 					type1 = tt:predicate
@@ -1705,8 +1705,8 @@ variables	:
 
 invariant	:		#(b1:"INVARIANT"
 { 
-	Type type	    = new Type();
-	Type tmpType	= new Type();
+	ABType type	    = new ABType();
+	ABType tmpType	= new ABType();
          typant     = true;					// Debut de phase typante
 } 
 					type = tt:predicate
@@ -1785,7 +1785,7 @@ definition	:
 
 formalText	:
 { 
-	Type type= new Type();
+	ABType type= new ABType();
 } 
         #(EXP_DEF    type = predicate)
     |	#(SUBST_DEF         instruction)
@@ -1805,7 +1805,7 @@ list_assertions	:
             )
 			|
 {
- 	Type type= new Type();
+ 	ABType type= new ABType();
 }
             type = predicate
 {
@@ -1845,7 +1845,7 @@ operation	:
 
 def_operation
 {
-	Type type = null;
+	ABType type = null;
 }		:
 				(
 					#(tt:B_OUT
@@ -1893,8 +1893,8 @@ def_operation
 
 instruction
 {
-	Type newType	= new Type();
-	Type type	    = new Type();
+	ABType newType	= new ABType();
+	ABType type	    = new ABType();
 }
 		:		#(PARALLEL	    instruction	instruction	)
 			|	#(SEQUENTIAL	instruction	instruction	)
@@ -2009,7 +2009,7 @@ list_or		:		#("OR"
 
 branche_when	:		#("WHEN"		
 { 
-	Type type= new Type();
+	ABType type= new ABType();
 } 
 					type = tt:predicate
 {
@@ -2020,7 +2020,7 @@ branche_when	:		#("WHEN"
 		;
 branche_either	:		#("EITHER" 
 {
-	Type type= new Type();
+	ABType type= new ABType();
 } 
 					type = tt:predicate
 {
@@ -2032,7 +2032,7 @@ branche_either	:		#("EITHER"
 
 branche_or	:		#("OR"		
 { 
-	Type type= new Type();
+	ABType type= new ABType();
 } 
 					type = tt:predicate
 {
@@ -2054,7 +2054,7 @@ branche_else	:		#("ELSE"
 
 branche_elsif	:		#("ELSIF"				
 { 
-	Type type= new Type();
+	ABType type= new ABType();
 } 
 					type = tt:predicate
 {
@@ -2066,7 +2066,7 @@ branche_elsif	:		#("ELSIF"
 
 variant_or_no
 { 
-	Type type= new Type();
+	ABType type= new ABType();
 } 
 		:		#("VARIANT"
 
@@ -2109,7 +2109,7 @@ an_equal	:
                 #(B_EQUAL 
 					name:B_IDENTIFIER
 { 
-	Type type= new Type();
+	ABType type= new ABType();
 } 
 					type = predicate
 {
@@ -2127,8 +2127,8 @@ an_equal	:
  **/
 func_call
 {
- 	Type type = new Type();
-	Type tmp1 = new Type();
+ 	ABType type = new ABType();
+	ABType tmp1 = new ABType();
 }
 		: 		#(t1:B_TILDE
 			 		func_call
@@ -2164,18 +2164,18 @@ func_call
 				newCurrent=nameRenamed
 		;
 
-func_param returns [Type type]
+func_param returns [ABType type]
 {
-	type = new Type();
+	type = new ABType();
 }
 		:		type = list_New_Predicate
 		;
 
-list_New_Predicate returns [Type type]
+list_New_Predicate returns [ABType type]
 {
-		type = new Type();
-	Type 	tmp1 	= new Type();
-	Type 	tmp2 	= new Type();
+		type = new ABType();
+	ABType 	tmp1 	= new ABType();
+	ABType 	tmp2 	= new ABType();
 }
 		:
 				#(t1:B_COMMA 
@@ -2191,11 +2191,11 @@ list_New_Predicate returns [Type type]
 			|	type = new_predicate
 		;
 
-new_predicate	returns [Type type]
+new_predicate	returns [ABType type]
 {
-	type = new Type();
-	Type tmp1 = new Type();
-	Type tmp2 = new Type();
+	type = new ABType();
+	ABType tmp1 = new ABType();
+	ABType tmp2 = new ABType();
 } 
 		:
 // A FAIRE g;f et g||f pas si simple a calculer
@@ -2226,7 +2226,7 @@ nameRenamed returns [String currentName]
 { 
 	currentName = #name.getText();
 									// On retrourne un ID.
-	Type type = new ID();
+	ABType type = new ID();
 	type.setLineNumber(#name.getLineNum());				// On reaffecte le numero de ligne
  	#name.setBType(type);
 }
@@ -2241,7 +2241,7 @@ nameRenamed returns [String currentName]
 //	#v.setText(currentName);
 
 									// On retrourne un ID.
-	Type type = new ID();
+	ABType type = new ID();
 	type.setLineNumber(#v.getLineNum());				// On reaffecte le numero de ligne
  	#v.setBType(type);
 }
@@ -2257,7 +2257,7 @@ nameRenamedDecorated returns [String currentName]
 {
 	// Etant donne qu'on parle de la valeur precedente d'un ID il faut qu'il soit deja definit
 
-	Type tmp = searchId(name,new Type());		// On recupere le type 
+	ABType tmp = searchId(name,new ABType());		// On recupere le type 
 	tmp.setLineNumber(#t1.getLineNum());		// On reaffecte le numero de ligne
 	#name.setBType(tmp);				// et on le re-affecte
 	#t1.setBType(tmp);				// et on le re-affecte
@@ -2285,7 +2285,7 @@ nameRenamedDecoratedInverted returns [String currentName]
 
 listPredicate	
 { 
-	Type type = new Type();
+	ABType type = new ABType();
 } 
 		:
 // cette regle est inutile ......
@@ -2315,13 +2315,13 @@ a_func_call
 					name = a1:afc
 {
 
-	Type tmp = #a1.getBType();
+	ABType tmp = #a1.getBType();
 
 // March 2003
 // Cette ID existe 
 //    si oui est-ce le bon type 
 //    sinon on le cre avec ce type.
-	Type tmp1= searchId(name, #tmp);
+	ABType tmp1= searchId(name, #tmp);
 
 // F e1* ... * en --> s1 * .. * sn a pour type e1* ...* en * s1* ... *sn
 // et on a F( p1, ... ,pm) a pour type P1* ...*Pn et le resultat est un sous interval du type precedent
@@ -2341,13 +2341,13 @@ a_func_call
 					name = a2:afc
 {
 
-	Type tmp = #a2.getBType();
+	ABType tmp = #a2.getBType();
 
 // March 2003
 // Cette ID existe 
 //    si oui est-ce le bon type 
 //    sinon on le cre avec ce type.
-	Type tmp1= searchId(name, #tmp);
+	ABType tmp1= searchId(name, #tmp);
 
 // F e1* ... * en --> s1 * .. * sn a pour type e1* ...* en * s1* ... *sn
 // et on a F( p1, ... ,pm) a pour type P1* ...*Pn et le resultat est un sous interval du type precedent
@@ -2375,10 +2375,10 @@ afc returns [MyNode cNode]
 					cNode = a1:afc
 				  	lp:listPredicate
 {
-    Type tmp1 = #a1.getBType();					        // on a un f(x)...(y)
-	Type tmp2 = #lp.getBType();					        // on ajoute un (zz)
+    ABType tmp1 = #a1.getBType();					        // on a un f(x)...(y)
+	ABType tmp2 = #lp.getBType();					        // on ajoute un (zz)
 
-	Type tmptype  = new PROD(tmp1,tmp2);				// c'est pourquoi on fait le product
+	ABType tmptype  = new PROD(tmp1,tmp2);				// c'est pourquoi on fait le product
 	tmptype.setLineNumber(#t1.getLineNum());			// On reaffecte le numero de ligne
 	#t1.setBType(tmptype);
 
@@ -2392,10 +2392,10 @@ afc returns [MyNode cNode]
                     cNode = a2:afc
                     lp2:listPredicate
 {
-    Type tmp1 = #a2.getBType();					        // on a un f(x)...(y)
-	Type tmp2 = #lp2.getBType();					    // on ajoute un (zz)
+    ABType tmp1 = #a2.getBType();					        // on a un f(x)...(y)
+	ABType tmp2 = #lp2.getBType();					    // on ajoute un (zz)
 
-	Type tmptype  = new PROD(tmp1,tmp2);				// c'est pourquoi on fait le product
+	ABType tmptype  = new PROD(tmp1,tmp2);				// c'est pourquoi on fait le product
 	tmptype.setLineNumber(#t2.getLineNum());			// On reaffecte le numero de ligne
 
 	#t2.setBType(tmptype);
@@ -2424,7 +2424,7 @@ afc returns [MyNode cNode]
 {
 	cNode = name;
 
-	Type tmptype = searchId(name,new Type());			// On recupere le type 
+	ABType tmptype = searchId(name,new ABType());			// On recupere le type 
 	tmptype.setLineNumber(#name.getLineNum());			// On reaffecte le numero de ligne
 	#name.setBType(tmptype);
 
@@ -2438,7 +2438,7 @@ list_func_call	:
 					lf2:list_func_call
 {
 	// On construit le produit cartesien ...
-	Type type = new PROD(#lf1.getBType(),#lf2.getBType());
+	ABType type = new PROD(#lf1.getBType(),#lf2.getBType());
 	type.setLineNumber(#tt.getLineNum());
 
 	#tt.setBType(type);
@@ -2457,9 +2457,9 @@ list_func_call	:
 
 simple_affect	
 { 
-	Type type	= new Type();
-	Type tmp1	= new Type();
-	Type tmp	= new Type();
+	ABType type	= new ABType();
+	ABType tmp1	= new ABType();
+	ABType tmp	= new ABType();
 } 
 		:		#(sa1:B_SIMPLESUBST
 					lf1:list_func_call
@@ -2558,12 +2558,12 @@ simple_affect
  **/
 
 // PREDICATE 
-predicate 	returns [Type theType]
+predicate 	returns [ABType theType]
 {
- 	     theType 	= new Type();
- 	Type newType  	= new Type();
- 	Type newType1 	= new Type();
- 	Type tmpType 	= new Type();
+ 	     theType 	= new ABType();
+ 	ABType newType  	= new ABType();
+ 	ABType newType1 	= new ABType();
+ 	ABType tmpType 	= new ABType();
 }
 		:
     #(a2:B_CARD 
@@ -3206,11 +3206,11 @@ theType = newType;
 }
 ;
 
-cset_description returns [Type theType]
+cset_description returns [ABType theType]
 {
-	theType 	= new Type();
-	Type newType  	= new Type();
-	Type newType1 	= new Type();
+	theType 	= new ABType();
+	ABType newType  	= new ABType();
+	ABType newType1 	= new ABType();
 }
 			:
 				theType = basic_sets
@@ -3280,11 +3280,11 @@ cset_description returns [Type theType]
 		;
 
 // Dans un ensemble il peut y avoir 
-cvalue_set returns [Type type]
+cvalue_set returns [ABType type]
 {
-		    type 	= new Type();
-	Type 	tmp1	= new Type();
-	Type 	tmp2	= new Type();
+		    type 	= new ABType();
+	ABType 	tmp1	= new ABType();
+	ABType 	tmp2	= new ABType();
 }
 		:
 
@@ -3343,11 +3343,11 @@ cvalue_set returns [Type type]
 				type = predicate
 		;
 
-cbasic_value returns [Type type]
+cbasic_value returns [ABType type]
 {
- 	     type 		= new Type();
- 	Type newType1	= new Type();
- 	Type newType2	= new Type();
+ 	     type 		= new ABType();
+ 	ABType newType1	= new ABType();
+ 	ABType newType2	= new ABType();
 } 
 		:		#(as:B_ASTRING	
 {
@@ -3385,7 +3385,7 @@ cbasic_value returns [Type type]
 	}
 	else if ((t2.toString()).compareTo("POW") == 0)
 	{
-		type = new Type();					// on a pas besoin de typer ....
+		type = new ABType();					// on a pas besoin de typer ....
 	}
 	else
 	{    // Autre cas
@@ -3393,7 +3393,7 @@ cbasic_value returns [Type type]
 
 System.out.println("On cherche cc= "+cc+" t2= "+t2.toString());
 
-		type = searchId(t2, new Type());
+		type = searchId(t2, new ABType());
 	}
 System.out.println("Attention on a le type "+ type.toString());
 
@@ -3461,11 +3461,11 @@ System.out.println("LPARENT");
 }
 		;
 
-pred_func_composition returns [Type type]
+pred_func_composition returns [ABType type]
 {
-		type 	= new Type();
- 	Type 	newType	= new Type();
- 	Type 	newType1= new Type();
+		type 	= new ABType();
+ 	ABType 	newType	= new ABType();
+ 	ABType 	newType1= new ABType();
 }
 		:		#(B_SEMICOLON 
 					newType  = pred_func_composition
@@ -3485,9 +3485,9 @@ pred_func_composition returns [Type type]
 /**
  * Les Types de base
  **/
-basic_sets returns [Type type]
+basic_sets returns [ABType type]
 {
- 	type = new Type();
+ 	type = new ABType();
 }
 		:
 			(
@@ -3534,9 +3534,9 @@ basic_sets returns [Type type]
 			)
 		;
 
-quantification returns [Type type]
+quantification returns [ABType type]
 {
- 	type= new Type();
+ 	type= new ABType();
 } 
 		:		#(t1:B_FORALL
 {
@@ -3552,7 +3552,7 @@ quantification returns [Type type]
  //  si oui faut le faire ....
  //  OUI : C'est fait ...
 
-	Type tmpType = TypedDeclaratedVariable(lv1);
+	ABType tmpType = TypedDeclaratedVariable(lv1);
 
 	type.setLineNumber(#t1.getLineNum());				// On reaffecte le numero de ligne
  	#t1.setBType(type);
@@ -3577,7 +3577,7 @@ quantification returns [Type type]
  //  si oui faut le faire ....
  //  OUI : C'est fait ...
 
-	Type tmpType = TypedDeclaratedVariable(lv2);
+	ABType tmpType = TypedDeclaratedVariable(lv2);
 	
 	type.setLineNumber(#t2.getLineNum());				// On reaffecte le numero de ligne
  	#t2.setBType(type);
@@ -3593,9 +3593,9 @@ quantification returns [Type type]
 
 
 
-q_lambda returns [Type type]	
+q_lambda returns [ABType type]	
 {
- 	type= new Type();
+ 	type= new ABType();
 } 
 :
 		        #(t1:B_LAMBDA 	
@@ -3642,8 +3642,8 @@ System.out.println("fin Lambda");
 
 q_operande
 {
- 	Type type  = new Type();
- 	Type newType1 = new Type();
+ 	ABType type  = new ABType();
+ 	ABType newType1 = new ABType();
 }
 		:		#(t1:B_SUCH
 // Un ensemble de variable
@@ -3699,9 +3699,9 @@ list_identifier	:
 					a1:list_identifier 
 					a2:list_identifier 
 {
-	Type tmp1 = #a1.getBType();
-	Type tmp2 = #a2.getBType();
-	Type type = new PROD(tmp1, tmp2);
+	ABType tmp1 = #a1.getBType();
+	ABType tmp2 = #a2.getBType();
+	ABType type = new PROD(tmp1, tmp2);
 	type.setLineNumber(#tt.getLineNum());
  	#tt.setBType(type);
 }
@@ -3709,7 +3709,7 @@ list_identifier	:
 			|
 				#(name:B_IDENTIFIER 
 {
-	Type tmp = new Type();
+	ABType tmp = new ABType();
 	addId(#name,tmp);
 	tmp.setLineNumber(#name.getLineNum());			// On reaffecte le numero de ligne
  	#name.setBType(tmp);
@@ -3734,16 +3734,16 @@ list_var_bis		:
 
 list_identifier_bis	
 {
-	Type newType = new Type();
+	ABType newType = new ABType();
 }
 			:
 		 		#(tt:B_COMMA
 					a1:list_identifier_bis
 					a2:list_identifier_bis
 {
-	Type tmp1 = #a1.getBType();
-	Type tmp2 = #a2.getBType();
-	Type type = new PROD(tmp1, tmp2);
+	ABType tmp1 = #a1.getBType();
+	ABType tmp2 = #a2.getBType();
+	ABType type = new PROD(tmp1, tmp2);
 
  	#tt.setBType(type);
 }
@@ -3775,7 +3775,7 @@ list_identifier_bis
 id_bis    :
         name:B_IDENTIFIER
 {
-	Type tmp = new Type();
+	ABType tmp = new ABType();
     tmp      = searchId(#name,tmp);
 
 	if (tmp.IsDefined() != true)
