@@ -64,7 +64,7 @@ JAVA            = @java
 # The Java compiler to use (e.g., javac, jikes, pizza)
 #JAVAC           = gcj -g -O -c 
 JAVAC           = @javac
-JAVACARG        = -classpath .:..:../..:../../..:/home2/antlr-2.7.5/antlr-2.7.5.jar
+JAVACARG        = -classpath .:..:../..:../../..:/home2/antlr-2.7.5/antlr.jar
 
 JAR             = @jar
 JARSIGNER       = jarsigner
