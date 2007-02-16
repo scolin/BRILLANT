@@ -27,7 +27,7 @@ public class RANGE extends INFIXE
 	setType("RANGE");
     }
 
-    public RANGE( Type t1,Type t2)  
+    public RANGE( ABType t1,ABType t2)  
     {
 	super(t1,t2);
 	setType("RANGE");
@@ -36,7 +36,7 @@ public class RANGE extends INFIXE
     /** Fonction de Reduction
      */
  
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
         return (new LIST(this.membre1,this.membre2)).reduce(err) ;
     } 

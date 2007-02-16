@@ -29,7 +29,7 @@ public class CONSTANT extends UNARY
 	setType("CONSTANT");
     }
 
-    public CONSTANT( Type t1)  
+    public CONSTANT( ABType t1)  
     {
 	super(t1);
 	setType("CONSTANT");

@@ -28,7 +28,7 @@ public class ENUM extends UNARY
         setType("ENUM");      
     }
  
-    public ENUM(Type t1)  
+    public ENUM(ABType t1)  
     {
         super(t1);
         setType("ENUM");      

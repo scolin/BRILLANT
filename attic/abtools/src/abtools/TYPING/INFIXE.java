@@ -18,43 +18,43 @@ package abtools.TYPING;
 
 import  abtools.DEBUGGING.*;
                  
-public class INFIXE extends Type
+public class INFIXE extends ABType
 
 {
-    Type membre1,membre2;
+    ABType membre1,membre2;
 
     /** Fonction de creation de base
      */
     public INFIXE()  
     {
-	membre1 = new Type();
-	membre2 = new Type();
+	membre1 = new ABType();
+	membre2 = new ABType();
     }
 
-    public INFIXE( Type t1,Type t2)  
+    public INFIXE( ABType t1,ABType t2)  
     {
 	membre1 = t1;
 	membre2 = t2;
     }
 
-    public Type getMember1 ()
+    public ABType getMember1 ()
     {
 	return membre1;
     }
 
 
-    public Type getMember2 ()
+    public ABType getMember2 ()
     {
 	return membre2;
     }
 
-    public void putMember1 (Type t1)
+    public void putMember1 (ABType t1)
     {
 	membre1 = t1;
     }
 
 
-    public void putMember2 (Type t2)
+    public void putMember2 (ABType t2)
     {
 	membre2 = t2;
     }
@@ -69,7 +69,7 @@ public class INFIXE extends Type
     /** Methode demandant la normalisation du sous arbre.
 	Dans le cas des types simples, elle n'a aucun effet
     */
-    public Type normalize ()
+    public ABType normalize ()
     {
 
 	membre1 = membre1.normalize();
@@ -77,7 +77,7 @@ public class INFIXE extends Type
 	return this;
     }
 
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
 
 	membre1 = membre1.reduce(err);

@@ -2,7 +2,7 @@
 // Author         : Boulanger Jean-Louis
 // Email          : jl.boulanger@wanadoo.fr
 //
-// File           : Type.java
+// File           : ABType.java
 // Description    : This class introduced the basic behaviors for B TYPE.
 //
 
@@ -33,7 +33,7 @@ package abtools.TYPING;
 
 import abtools.DEBUGGING.*;
 
-public class Type 
+public class ABType 
 {
     // Line Number for Error message
     private int lineNumber;
@@ -79,7 +79,7 @@ public class Type
 
     /** Fonction de creation de base
      */
-    public Type()  
+    public ABType()  
     {
 	textType = "Not Defined";
     }
@@ -96,7 +96,7 @@ public class Type
 
     /** Possibilite de creer un nouvel ensemble
      */
-    public Type(String new_set)
+    public ABType(String new_set)
     {
 	textType = new_set;
     }
@@ -104,7 +104,7 @@ public class Type
     /**
      *  Possibilite de creer un nouvel ensemble avec le Numero de ligne
      **/
-    public Type(String new_set, int num)
+    public ABType(String new_set, int num)
     {
 	textType   = new_set;
 	lineNumber = num;
@@ -131,7 +131,7 @@ public class Type
      * Dans le cas des types simples, elle n'a aucun effet
      **/
 
-    public Type normalize ()
+    public ABType normalize ()
     {
 	return this;
     }
@@ -141,7 +141,7 @@ public class Type
      * Fonction de Reduction
      **/
 
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
 	return this;
     }
@@ -151,14 +151,14 @@ public class Type
      * Fonction d'inversion
      **/
 
-    public Type inverse (ErrorMessage err)
+    public ABType inverse (ErrorMessage err)
     {
 	return this;
     }
 
-    public Type getMembre ()
+    public ABType getMembre ()
     {
 	return this;
     }
 
-} /* End of class Type.java */
+} /* End of class ABType.java */

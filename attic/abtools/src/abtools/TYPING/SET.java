@@ -27,7 +27,7 @@ public class SET extends UNARY
 	setType("SET");
     }
 
-    public SET( Type t1)  
+    public SET( ABType t1)  
     {
 	super(t1);
 	setType("SET");
@@ -36,10 +36,10 @@ public class SET extends UNARY
     /** Fonction de Reduction
      */
  
-    public Type reduce(ErrorMessage err)
+    public ABType reduce(ErrorMessage err)
     {
         // Le cas echeant on tente la reduction
-        Type tmp1 = (new POW(membre1)).reduce(err);
+        ABType tmp1 = (new POW(membre1)).reduce(err);
 
         return(tmp1); 
     }                 

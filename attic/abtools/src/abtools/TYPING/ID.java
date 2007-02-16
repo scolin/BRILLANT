@@ -16,7 +16,7 @@ package abtools.TYPING;
 
 import  abtools.DEBUGGING.*;
                  
-public class ID extends Type
+public class ID extends ABType
 {
     /** Fonction de creation de base
      */
@@ -28,7 +28,7 @@ public class ID extends Type
    /** Methode demandant la normalisation du sous arbre.
         Dans le cas des types simples, elle n'a aucun effet
     */
-    public Type normalize ()
+    public ABType normalize ()
     {
         return new POW (this);
     }

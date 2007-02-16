@@ -16,7 +16,7 @@ package abtools.TYPING;
 
 import abtools.DEBUGGING.*;
                  
-public class EMPTYSEQ extends Type
+public class EMPTYSEQ extends ABType
 {
     /** Fonction de creation de base
      */
@@ -33,13 +33,13 @@ public class EMPTYSEQ extends Type
     // Le type de [] est P(T*Z) avec T et Z qcq
     // dans notre cas on met T=Z={}
 
-    public Type normalize ()
+    public ABType normalize ()
     {
 	/** Le type de [] est P(T*Z) avec T et Z qcq
 	    dans notre cas on met T=Z={}
 	*/
 
-	Type empty = new EMPTYSET();
+	ABType empty = new EMPTYSET();
 
         return new POW ( new PROD(empty,empty) );
     }

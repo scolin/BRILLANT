@@ -17,7 +17,7 @@ package abtools.TYPING;
 
 import  abtools.DEBUGGING.*;
                  
-public class INTEGER extends Type
+public class INTEGER extends ABType
 {
     /** Fonction de creation de base
      */
@@ -38,7 +38,7 @@ public class INTEGER extends Type
        Elle sera heritee par tous les descendants
     */
 
-    public Type normalize ()
+    public ABType normalize ()
     {
         return new POW(new INTEGER()); 
     }
@@ -47,7 +47,7 @@ public class INTEGER extends Type
      * Fonction de Reduction
      **/
 
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
 	return new INTEGER();
     }

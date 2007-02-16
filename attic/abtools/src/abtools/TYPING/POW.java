@@ -27,7 +27,7 @@ public class POW extends UNARY
 	setType("POW");
     }
 
-    public POW( Type t1)  
+    public POW( ABType t1)  
     {
 	super(t1);
 	setType("POW");

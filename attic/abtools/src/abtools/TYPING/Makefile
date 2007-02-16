@@ -52,13 +52,13 @@ JARNAME         = TYPING.jar
 
 javafiles = 	BOOL.java 	EMPTYSET.java 		FUNC_DEF.java 	INT.java 	\
 		INTEGER1.java 	NAT1.java 		POW.java 	SET.java 	\
-		Type.java 	CONSTANT.java 		ENUM.java 	ID.java 	\
+		ABType.java 	CONSTANT.java 		ENUM.java 	ID.java 	\
 		INT1.java 	LIST.java 		NATURAL.java 	PROD.java	\
 		STRING.java  	Typing_ERROR.java 	EMPTYSEQ.java  	EQUAL.java	\
 		INFIXE.java    	INTEGER.java  		NAT.java	NATURAL1.java	\
 		RANGE.java  	STRUCT.java  		UNARY.java 	JOKER.java
 
-classfiles = 	Type.class	Typing_ERROR.class	UNARY.class 	INFIXE.class 	\
+classfiles = 	ABType.class	Typing_ERROR.class	UNARY.class 	INFIXE.class 	\
 		POW.class 	JOKER.class		ENUM.class	PROD.class  	\
 		STRUCT.class 	CONSTANT.class 		BOOL.class	EQUAL.class    	\
 		SET.class	EMPTYSET.class 		EMPTYSEQ.class 			\

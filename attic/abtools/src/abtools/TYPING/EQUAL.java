@@ -22,7 +22,7 @@ import  abtools.DEBUGGING.*;
 public class EQUAL extends INFIXE 
 
 {
-    Type joker = new JOKER();
+    ABType joker = new JOKER();
 
     /** 
      * Fonction de creation de base
@@ -32,7 +32,7 @@ public class EQUAL extends INFIXE
 	setType("=");
     }
 
-    public EQUAL(Type t1, Type t2)  
+    public EQUAL(ABType t1, ABType t2)  
     {
 	super(t1,t2);
 	setType("=");
@@ -42,7 +42,7 @@ public class EQUAL extends INFIXE
      * Fonction de Reduction
      **/
 
-    public Type reduce(ErrorMessage err)
+    public ABType reduce(ErrorMessage err)
     {
 
 	String tmp = this.toString();
@@ -57,8 +57,8 @@ public class EQUAL extends INFIXE
 			System.out.println("t2 = "+membre2.toString());
 
 	// 1. la normalisation
-	Type tmp1 = membre1.normalize();
-	Type tmp2 = membre2.normalize();
+	ABType tmp1 = membre1.normalize();
+	ABType tmp2 = membre2.normalize();
 
 			System.out.println("t1 n = "+tmp1.toString());
 			System.out.println("t2 n = "+tmp2.toString());
@@ -104,10 +104,10 @@ public class EQUAL extends INFIXE
 		    		    System.out.println("M1:"+tmp1.getMembre().toString());
 		    		    System.out.println("M2:"+tmp2.getMembre().toString());
 
-		    Type tmp3 = new EQUAL(tmp1.getMembre(),tmp2.getMembre());
+		    ABType tmp3 = new EQUAL(tmp1.getMembre(),tmp2.getMembre());
 
 		    //		    System.out.println("R1:"+tmp3.toString());
-		    //		    Type tmp4 = tmp3.reduce(err);
+		    //		    ABType tmp4 = tmp3.reduce(err);
 		    //		    System.out.println("R2:"+tmp4.toString());
 
 		    // Begin May 2003

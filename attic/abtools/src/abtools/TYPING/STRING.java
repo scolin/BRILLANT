@@ -16,7 +16,7 @@ package abtools.TYPING;
 
 import  abtools.DEBUGGING.*;
    
-public class STRING extends Type
+public class STRING extends ABType
 {
     /** Fonction de creation de base
      */

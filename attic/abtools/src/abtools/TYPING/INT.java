@@ -30,7 +30,7 @@ public class INT extends INTEGER
      * Dans le cas des types simples, elle n'a aucun effet
      **/
 
-    public Type normalize ()
+    public ABType normalize ()
     {
 	return  new POW(new INTEGER());
     }
@@ -40,7 +40,7 @@ public class INT extends INTEGER
      * Fonction de Reduction
      **/
 
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
 	return this;
     }

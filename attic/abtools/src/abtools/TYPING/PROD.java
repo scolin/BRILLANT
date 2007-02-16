@@ -39,14 +39,14 @@ public class PROD extends INFIXE
 	setType("PROD");
     }
 
-    public PROD( Type t1,Type t2)  
+    public PROD( ABType t1,ABType t2)  
     {
 	super(t1,t2);
 	setType("PROD");
     }
 
 
-    public Type reduce(ErrorMessage err)
+    public ABType reduce(ErrorMessage err)
     {
 	//BJL December 2001
 	Class c1 = membre1.getClass();
@@ -69,7 +69,7 @@ public class PROD extends INFIXE
 
 
     // BJL August 2001
-    public Type inverse (ErrorMessage err)
+    public ABType inverse (ErrorMessage err)
     {
 	return new PROD(membre2.inverse(err), membre1.inverse(err));
     }
@@ -85,7 +85,7 @@ public class PROD extends INFIXE
 	{
 	    membre1.typingVerification(err);
 	}
-	else if (c1.isInstance(new Type()))
+	else if (c1.isInstance(new ABType()))
 	{
 	    if (!(membre1.IsDefined() == true))
             {
@@ -97,7 +97,7 @@ public class PROD extends INFIXE
 	{
 	    membre2.typingVerification(err);
 	}
-	else if (c2.isInstance(new Type()))
+	else if (c2.isInstance(new ABType()))
 	{
 	    if (!(membre2.IsDefined() == true))
 		System.out.println(err.IdNotDefined(membre2.toString()));

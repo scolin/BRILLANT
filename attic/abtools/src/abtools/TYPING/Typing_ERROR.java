@@ -27,7 +27,7 @@ package abtools.TYPING;
 
 import  abtools.DEBUGGING.*;
 
-public class Typing_ERROR extends Type
+public class Typing_ERROR extends ABType
 {
 
     String Message;

@@ -16,7 +16,7 @@ package abtools.TYPING;
 
 import  abtools.DEBUGGING.*;
                  
-public class EMPTYSET extends Type
+public class EMPTYSET extends ABType
 {
     /** Fonction de creation de base
      */

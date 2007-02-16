@@ -32,7 +32,7 @@ public class NAT extends NATURAL
      * Dans le cas des types simples, elle n'a aucun effet
      **/
 
-    public Type normalize ()
+    public ABType normalize ()
     {
 	return new POW(new INTEGER());
     }
@@ -42,7 +42,7 @@ public class NAT extends NATURAL
      * Fonction de Reduction
      **/
 
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
 	return new NATURAL();
     }

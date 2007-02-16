@@ -27,7 +27,7 @@ public class STRUCT extends UNARY
 	setType("STRUCT");
     }
 
-    public STRUCT( Type t1)  
+    public STRUCT( ABType t1)  
     {
 	super(t1);
 	setType("STRUCT");

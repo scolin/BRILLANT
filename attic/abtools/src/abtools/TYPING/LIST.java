@@ -19,7 +19,7 @@ import  abtools.DEBUGGING.*;
 public class LIST extends INFIXE 
 
 {
-    Type joker = new JOKER();	// On cree une fois pour toute le joker car il est souvent utilise.
+    ABType joker = new JOKER();	// On cree une fois pour toute le joker car il est souvent utilise.
 
     /** Fonction de creation de base
      */
@@ -28,7 +28,7 @@ public class LIST extends INFIXE
 	setType(",");
     }
 
-    public LIST(Type t1,Type t2)  
+    public LIST(ABType t1,ABType t2)  
     {
 	super(t1,t2);
 	setType(",");
@@ -37,11 +37,11 @@ public class LIST extends INFIXE
     /** Fonction de Reduction
      */
 
-    public Type reduce(ErrorMessage err)
+    public ABType reduce(ErrorMessage err)
     {
 	// Le cas echeant on tente la reduction
-	Type tmp1 = membre1.reduce(err);
-	Type tmp2 = membre2.reduce(err);
+	ABType tmp1 = membre1.reduce(err);
+	ABType tmp2 = membre2.reduce(err);
 
 	// Le compare fonctionne mieux que le simple == entre deux chaines
 	// surprenant mais c'est comme ca

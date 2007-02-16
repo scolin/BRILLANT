@@ -16,20 +16,20 @@ package abtools.TYPING;
 
 import  abtools.DEBUGGING.*;
                  
-public class UNARY extends Type
+public class UNARY extends ABType
 
 {
-    Type membre1;
+    ABType membre1;
 
     /** Fonction de creation de base
      */
     public UNARY()  
     {
 	super("UNARY");
-	membre1 = new Type();
+	membre1 = new ABType();
     }
 
-    public UNARY( Type t1)  
+    public UNARY( ABType t1)  
     {
 	membre1 = t1;
     }
@@ -44,7 +44,7 @@ public class UNARY extends Type
     /** Methode demandant la normalisation du sous arbre.
 	Dans le cas des types simples, elle n'a aucun effet
     */
-    public Type normalize ()
+    public ABType normalize ()
     {
 
 	membre1 = membre1.normalize();
@@ -53,7 +53,7 @@ public class UNARY extends Type
 
     /** Va cherche le membre
      */
-    public Type getMembre ()
+    public ABType getMembre ()
     {
 	return membre1;
     }

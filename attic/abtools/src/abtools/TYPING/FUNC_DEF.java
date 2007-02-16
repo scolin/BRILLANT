@@ -27,7 +27,7 @@ public class FUNC_DEF extends INFIXE
 	setType("FUNC_DEF");
     }
 
-    public FUNC_DEF( Type t1, Type t2)
+    public FUNC_DEF( ABType t1, ABType t2)
     {
         super(t1,t2);
         setType("FUNC_DEF");

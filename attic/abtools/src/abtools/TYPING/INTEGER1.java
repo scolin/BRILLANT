@@ -32,7 +32,7 @@ public class INTEGER1 extends INTEGER
      * Dans le cas des types simples, elle n'a aucun effet
      **/
 
-    public Type normalize ()
+    public ABType normalize ()
     {
 	return new INTEGER();
     }
@@ -41,7 +41,7 @@ public class INTEGER1 extends INTEGER
      * Fonction de Reduction
      **/
 
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
 	return new INTEGER();
     }

@@ -40,7 +40,7 @@ public class NATURAL extends INTEGER
 
        Elle sera heritee par tous les descendants
     */
-    public Type normalize ()
+    public ABType normalize ()
     {
         return new POW(new INTEGER()); 
     }
@@ -49,7 +49,7 @@ public class NATURAL extends INTEGER
      * Fonction de Reduction
      **/
 
-    public Type reduce (ErrorMessage err)
+    public ABType reduce (ErrorMessage err)
     {
 	return new INTEGER();
     }

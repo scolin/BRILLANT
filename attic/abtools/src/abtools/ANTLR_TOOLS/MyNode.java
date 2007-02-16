@@ -79,7 +79,7 @@ public class MyNode extends CommonAST
     protected boolean init = false ;
 
 // Usefull information for ABTools
-    protected Type    Btype = new Type();
+    protected ABType    Btype = new ABType();
     protected boolean InImp = false;
 
     static String tokenVocabulary;  
@@ -126,7 +126,7 @@ public class MyNode extends CommonAST
         setType(tok.getType());
         setLineNum(tok.getLine());
 
-	Btype = new Type();
+	Btype = new ABType();
 	InImp = false;
     }  
      
@@ -139,20 +139,20 @@ public class MyNode extends CommonAST
         setType(t.getType());
         setLineNum(t.getLineNum());
 
- 	Btype = new Type();
+ 	Btype = new ABType();
 	InImp = false;
    }
 
     /** 
      *defined the BType
      **/
-    public  Type getBType()
+    public  ABType getBType()
     { 
 	debugging.println("CLASS MyNode, OP getBType");
 	return Btype;
     }
 
-    public void setBType(Type type_) 
+    public void setBType(ABType type_) 
     { 
 	debugging.println("CLASS MyNode, OP setBType");
 	Btype = type_; 
