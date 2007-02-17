@@ -1,12 +1,6 @@
 #!/bin/sh   
 
 ABPARSER=/home2/users/atelierb/dev/Grammar/B-Antlr/BJL/ABTools/bin/
-export ABPARSER
+ANTLR_PATH=/home2/antlr.2-7-5
 
-CLASSPATH=$CLASSPATH:$ABPARSER/ABTOOLS.jar:$ABPARSER/Bout.jar:$ABPARSER/Btypage.jar:$ABPARSER/Bdebug.jar:$ABPARSER/BTools.jar:$ABPARSER
-export CLASSPATH
-
-PATH=$ABPARSER:$PATH
-export PATH
-
-java ABTools  $1 $2 $3 $4 $5 $6 $7 $8 $9 
+java -classapth $ABPARSER $ANTLR_PATH ABTools  $1 $2 $3 $4 $5 $6 $7 $8 $9 
