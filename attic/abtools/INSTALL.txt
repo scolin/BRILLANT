@@ -20,3 +20,8 @@ or offline in your ABTools release
   (do not use http://... ,because that may complain about missing includes !)
 
 
+Requirements:
+------------
+ABTools has been confirmed to compile with the following combinations
+of tools :
+- gcj-4.1, antlr-2.7.6, antlr-2.7.6 sources

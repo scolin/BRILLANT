@@ -135,6 +135,9 @@ SOURCES = abtools/ANTLR_TOOLS/ADefinition.java \
 	$(ANTLR)/ANTLRTokdefParser.java \
 	$(ANTLR)/ANTLRTokdefParserTokenTypes.java \
 	$(ANTLR)/ANTLRTokenTypes.java \
+	$(ANTLR)/ASdebug/ASDebugStream.java \
+	$(ANTLR)/ASdebug/IASDebugStream.java \
+	$(ANTLR)/ASdebug/TokenOffsetInfo.java \
 	$(ANTLR)/ASTFactory.java \
 	$(ANTLR)/ASTIterator.java \
 	$(ANTLR)/ASTNULLType.java \
@@ -216,6 +219,7 @@ SOURCES = abtools/ANTLR_TOOLS/ADefinition.java \
 	$(ANTLR)/debug/TraceListener.java \
 	$(ANTLR)/debug/Tracer.java \
 	$(ANTLR)/DefaultFileLineFormatter.java \
+	$(ANTLR)/DefaultJavaCodeGeneratorPrintWriterManager.java \
 	$(ANTLR)/DefaultToolErrorHandler.java \
 	$(ANTLR)/DefineGrammarSymbols.java \
 	$(ANTLR)/DiagnosticCodeGenerator.java \
@@ -236,6 +240,7 @@ SOURCES = abtools/ANTLR_TOOLS/ADefinition.java \
 	$(ANTLR)/JavaBlockFinishingInfo.java \
 	$(ANTLR)/JavaCharFormatter.java \
 	$(ANTLR)/JavaCodeGenerator.java \
+	$(ANTLR)/JavaCodeGeneratorPrintWriterManager.java \
 	$(ANTLR)/LexerGrammar.java \
 	$(ANTLR)/LexerSharedInputState.java \
 	$(ANTLR)/LLkAnalyzer.java \
@@ -262,6 +267,7 @@ SOURCES = abtools/ANTLR_TOOLS/ADefinition.java \
 	$(ANTLR)/preprocessor/Rule.java \
 	$(ANTLR)/preprocessor/Tool.java \
 	$(ANTLR)/PreservingFileWriter.java \
+	$(ANTLR)/PrintWriterWithSMAP.java \
 	$(ANTLR)/RecognitionException.java \
 	$(ANTLR)/RuleBlock.java \
 	$(ANTLR)/RuleEndElement.java \
@@ -296,6 +302,7 @@ SOURCES = abtools/ANTLR_TOOLS/ADefinition.java \
 	$(ANTLR)/TreeParserSharedInputState.java \
 	$(ANTLR)/TreeSpecifierNode.java \
 	$(ANTLR)/TreeWalkerGrammar.java \
+	$(ANTLR)/Utils.java \
 	$(ANTLR)/Version.java \
 	$(ANTLR)/WildcardElement.java \
 	$(ANTLR)/ZeroOrMoreBlock.java 
