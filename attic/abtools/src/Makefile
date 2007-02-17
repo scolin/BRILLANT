@@ -44,7 +44,8 @@
 #       July            2004    Stabilized                                                      V 0.7
 #       September	2004	Add CodeGenerator Class						V 0.8
 #       August          2005    Active install switch that generat the abtools jar              V 1.4
-
+#       February        2007    Correct distribution item
+#
 ANTLR_RUN_TIME_CLASSES = \
 	antlr/DefineGrammarSymbols.class \
 	antlr/CharStreamException.class \
@@ -169,7 +170,7 @@ install:					# Install
 #	else
 #		@echo "Sorry, only Linux install are now supported"
 #	endif
-	jar -cf abtools.jar abtools/*/*.class
+	jar -cf ../bin/abtools.jar $(Distribution_FILES) 
 
 javaApplet:
 	#
