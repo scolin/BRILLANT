@@ -112,7 +112,7 @@ SOURCES = abtools/ANTLR_TOOLS/ADefinition.java \
 	abtools/TYPING/SET.java \
 	abtools/TYPING/STRING.java \
 	abtools/TYPING/STRUCT.java \
-	abtools/TYPING/Type.java \
+	abtools/TYPING/ABType.java \
 	abtools/TYPING/Typing_ERROR.java \
 	abtools/TYPING/UNARY.java \
 	$(ANTLR)/ActionElement.java \
