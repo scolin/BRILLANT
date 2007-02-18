@@ -1,6 +1,6 @@
 #
 # AUTHOR	:	Boulanger Jean-Louis
-# EMAIL		:	jl.boulanger@wanadoo.fr
+# EMAIL		:	jean.louis.boulanger@wanadoo.fr
 #
 # FILE		:	Makefile
 # DESCRIPTION	:	Fichier de compilation et d'installation des

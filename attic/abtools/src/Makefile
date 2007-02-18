@@ -10,7 +10,7 @@
 # This is a general makefile for ABTools.
 # It may depend on features of GNU make.  If other makes fail, please send
 # a bug report (and, better yet, a fix) to the ABTools project maintainer:
-# Boulanger Jean-Louis <jl.boulanger@wanadoo.fr>.
+# Boulanger Jean-Louis <jean.louis.boulanger@wanadoo.fr>.
  
 # ABTools is free software; you can redistribute it and/or modify it
 # under the terms of the GNU Lesser General Public License as published
@@ -132,7 +132,7 @@ Distribution_FILES = \
 include make/make.inc
 
 help:						# Some Help
-	@echo "Usage: make [ distribution | all | clean]"
+	@echo "Usage: make [ install | all | clean | clean_all]"
 
 
  
@@ -190,11 +190,5 @@ dump:						# Some usefull informations
 	: OSTYPE    is ......... "$(OSTYPE)"
 	: JDK       is ......... "$(JDK)"
 	: JAVA_HOME is ......... "$(JAVA_HOME)"
-
-
-dis:
-#	sh distribution.sh
-#	$(JAR) fvc Distribution/ABTools.jar Distribution/*.class
-	$(JAR) fvc Distribution/ABTools.jar $(Distribution_FILES) 
 
 # End of file Makefile

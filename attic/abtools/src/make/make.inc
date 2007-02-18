@@ -1,6 +1,6 @@
 #
 # AUTHOR        :       Boulanger Jean-Louis
-# EMAIL         :       jl.boulanger@wanadoo.fr
+# EMAIL         :       jean.louis.boulanger@wanadoo.fr
 #
 # FILE          :       make.inc
 # DESCRIPTION   :       This file introduce some reused command
@@ -10,7 +10,8 @@
 #       July   		2001   	Ceation                 	V 0.1
 #	August 		2001   	Completion			V 0.2
 #	February	2003	Add switch for distribution	V 0.3	
- 
+#	February	200R73	Add ANTLR_PATH variable 
+
 # ABTools is free software; you can redistribute it and/or modify it
 # under the terms of the GNU Lesser General Public License as published
 # by the Free Software Foundation; either version 2.1, or (at your
@@ -64,7 +65,8 @@ JAVA            = @java
 # The Java compiler to use (e.g., javac, jikes, pizza)
 #JAVAC           = gcj -g -O -c 
 JAVAC           = @javac
-JAVACARG        = -classpath .:..:../..:../../..:/home2/antlr-2.7.5/antlr.jar
+ANTLR_PATH      = /Users/jean-louisboulanger/MyWORLD/antlr-2.7.7/
+JAVACARG        = -classpath .:..:../..:../../..:$(ANTLR_PATH)/antlr.jar
 
 JAR             = @jar
 JARSIGNER       = jarsigner
@@ -114,11 +116,4 @@ install : $(classfiles)
 my_install: 
 	$(JAR) $(JAR_FLAG) ABTOOLS.jar abtools/*/*.class
 
-
-# Distribution
-# ------------
-
-prep_distribution: $(classfiles)
-	$(CP) $(classfiles) ../Distribution
- 
 # End of file Makefile         
