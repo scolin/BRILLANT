@@ -10,7 +10,7 @@ export DH_COMPAT=4
 
 MAKE=make -s
 
-DIST=`pwd`/debian/tmp
+DIST=`pwd`/debian/brillant-bcaml
 
 build: build-stamp
 build-stamp:
@@ -38,8 +38,8 @@ install: build
 	dh_installdirs
 
 	# Add here commands to install the package into debian/tmp.
-	$(MAKE) install DIST=`pwd`/debian/tmp
-	find `pwd`/debian/tmp  -name "CVS" | xargs rm -rf 
+	$(MAKE) install DIST=`pwd`/debian/brillant-bcaml
+	find `pwd`/debian/brillant-bcaml  -name "CVS" | xargs rm -rf 
 
 # Build architecture-independent files here.
 binary-indep: build install
@@ -52,7 +52,7 @@ binary-arch: build install
 	dh_testroot
 #	dh_installdebconf	
 	dh_installdocs
-	dh_installexamples docs/examples/BOILER
+#	dh_installexamples docs/examples/BOILER
 #	dh_installexamples docs/examples/PILE
 #	dh_installexamples docs/examples/BEVENTS
 #	dh_installmenu
