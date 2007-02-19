@@ -202,7 +202,7 @@
                                         |       PI
                                         |       SIGMA
                                         |       BoolEvaluation
-                                        |       id
+                                        |       Id
 ">
 <!--                    B Components                               -->
 
@@ -218,20 +218,20 @@
 <!ELEMENT IMPLEMENTATION            (Head,ClausesList)>
 <!ELEMENT EmptyTree                 EMPTY>
 
-<!ELEMENT Head                      (id, HeadPar?)>
+<!ELEMENT Head                      (Id, HeadPar?)>
 
-<!ELEMENT HeadPar                   (id)*>
+<!ELEMENT HeadPar                   (Id)*>
 
 <!ELEMENT ClausesList               ((%clause;))*>
 
-<!ELEMENT REFINES                   (id)>
+<!ELEMENT REFINES                   (Id)>
 
-<!ELEMENT CONSTANTS                     (id)*>
-<!ELEMENT CCONSTANTS                    (idList)>
-<!ELEMENT ACONSTANTS                    (idList)>
-<!ELEMENT PROMOTES                      (id)*>
-<!ELEMENT SEES                          (id)*>
-<!ELEMENT USES                          (id)*>
+<!ELEMENT CONSTANTS                     (Id)*>
+<!ELEMENT CCONSTANTS                    (IdList)>
+<!ELEMENT ACONSTANTS                    (IdList)>
+<!ELEMENT PROMOTES                      (Id)*>
+<!ELEMENT SEES                          (Id)*>
+<!ELEMENT USES                          (Id)*>
 
 <!ELEMENT CONSTRAINTS                   (Predicate)>
 <!ELEMENT INVARIANT                     (Predicate)>
@@ -246,14 +246,14 @@
 <!ELEMENT IMPORTS                       (instance)*>
 <!ELEMENT VALUES                        (Valuation)*>
 
-<!ELEMENT Valuation                     (id,Expr)>
+<!ELEMENT Valuation                     (Id,Expr)>
 
 
 <!ELEMENT DEFINITIONS                   (Definition|DefFile)*>
 <!ELEMENT Definition                    (DefHead,DefBody)>
 <!ELEMENT DefFile                       (STRING)>
 
-<!ELEMENT DefHead                   (id, idList)>
+<!ELEMENT DefHead                   (Id, IdList)>
 
 <!ELEMENT DefBody                       (DefBodyExpr
                                         |ExprParen
@@ -268,26 +268,26 @@
 <!ELEMENT SETS				(%sets;)*>
 
 
-<!ELEMENT SetEnumDec                    (id,idList)> 
-<!ELEMENT SetAbstract                   (id)> 
+<!ELEMENT SetEnumDec                    (Id,IdList)> 
+<!ELEMENT SetAbstract                   (Id)> 
 
 
-<!ELEMENT VARIABLES                     (idList)>
-<!ELEMENT CVARIABLES                    (idList)>
-<!ELEMENT AVARIABLES                    (idList)>
-<!ELEMENT HVARIABLES                    (idList)>
-<!ELEMENT HCONSTANTS                    (idList)>
+<!ELEMENT VARIABLES                     (IdList)>
+<!ELEMENT CVARIABLES                    (IdList)>
+<!ELEMENT AVARIABLES                    (IdList)>
+<!ELEMENT HVARIABLES                    (IdList)>
+<!ELEMENT HCONSTANTS                    (IdList)>
 
-<!ELEMENT var                       (id)>
-<!ELEMENT varTyped                  (id,Type)>
+<!ELEMENT var                       (Id)>
+<!ELEMENT varTyped                  (Id,Type)>
 
-<!ELEMENT instance                  (id,ExprList)>
+<!ELEMENT instance                  (Id,ExprList)>
 
 <!ELEMENT Type (                    ExprNatRange 
                                   | Record
                                   | TypeIdentifier)>
 
-<!ELEMENT TypeIdentifier            (id)>
+<!ELEMENT TypeIdentifier            (Id)>
 
 <!ELEMENT ExprNatRange              (Expr, Expr)>
 
@@ -314,8 +314,8 @@
 
 <!--	4.2                                           		-->
 <!--	Predicats quantifies                           		-->
-<!ELEMENT Exists		(idList, Predicate)>
-<!ELEMENT ForAll		(idList, Predicate)>
+<!ELEMENT Exists		(IdList, Predicate)>
+<!ELEMENT ForAll		(IdList, Predicate)>
 
 <!--	4.3                                           		-->
 <!--	Predicats egalite                              		-->
@@ -370,8 +370,8 @@
 <!ELEMENT Min				(Expr)>
 <!ELEMENT Max				(Expr)>
 <!ELEMENT Card				(Expr)>
-<!ELEMENT PI                            (idList,Predicate,Expr)>
-<!ELEMENT SIGMA                         (idList,Predicate,Expr)>
+<!ELEMENT PI                            (IdList,Predicate,Expr)>
+<!ELEMENT SIGMA                         (IdList,Predicate,Expr)>
 
 
 <!--	5.5                                         		 -->
@@ -409,8 +409,8 @@
 
 <!ELEMENT InterSets		        ((Expr),(Expr))>
 <!ELEMENT UnionSets		        ((Expr),(Expr))>
-<!ELEMENT UnionQ			(idList, Expr, Expr)>
-<!ELEMENT InterQ			(idList, Expr, Expr)>
+<!ELEMENT UnionQ			(IdList, Expr, Expr)>
+<!ELEMENT InterQ			(IdList, Expr, Expr)>
 <!ELEMENT UnionGen 			(Expr)>
 <!ELEMENT InterGen 			(Expr)>
 
@@ -419,10 +419,10 @@
 <!--	Records expressions                          		 -->
 
 <!ELEMENT Record                        (Expr)*>
-<!ELEMENT RecordAccess                  ((Expr),id)>
+<!ELEMENT RecordAccess                  ((Expr),Id)>
 <!ELEMENT RecordWithFields              (RecordItem)+>
-<!ELEMENT RecordItem                    (id,(Expr))>
-<!ELEMENT Field                         (id, Type)> 
+<!ELEMENT RecordItem                    (Id,(Expr))>
+<!ELEMENT Field                         (Id, Type)> 
 
 <!--	5.10                                         		 -->
 <!--	Ensembles de relations                        		 -->
@@ -485,7 +485,7 @@
 <!--	Expressions de fonctions                       	        -->
 <!--	Function expressions                          	        -->
 
-<!ELEMENT Lambda                        (idList,Predicate,Expr)>
+<!ELEMENT Lambda                        (IdList,Predicate,Expr)>
 <!ELEMENT ExprFunCall                   (Expr,ExprList)>
 <!ELEMENT RelFnc                        (Expr)>
 <!ELEMENT FncRel                        (Expr)>
@@ -567,10 +567,10 @@
 
 <!ELEMENT OverRideFwd			((Expr),(Expr))>
 <!ELEMENT OverRideBck			((Expr),(Expr))>
-<!ELEMENT ExprId                    (id)>
+<!ELEMENT ExprId                    (Id)>
 
 <!ELEMENT ExprList                  ((Expr)*) >
-<!ELEMENT Assign                    (id, Expr)>
+<!ELEMENT Assign                    (Id, Expr)>
 
 
 <!-- OPERATIONS                                               -->
@@ -579,12 +579,12 @@
 <!ELEMENT EVENTS                        (Operation)*>
 <!ELEMENT Operation                     (OperHead, OperBody)>
 <!ELEMENT OperHead                      (OperName, OperOut?, OperIn?)>
-<!ELEMENT OperName                      (id)>
-<!ELEMENT OperOut                       (idList)>
-<!ELEMENT OperIn		        (idList)>
+<!ELEMENT OperName                      (Id)>
+<!ELEMENT OperOut                       (IdList)>
+<!ELEMENT OperIn		        (IdList)>
 <!ELEMENT OperBody                      ((%substitution;))>
 
-<!ELEMENT idList                    (id)*>
+<!ELEMENT idList                    (Id)*>
 
 
 <!--	6                                        		-->
@@ -597,7 +597,7 @@
 <!ELEMENT SubstSkip			EMPTY>
 
 <!--	6.3                                        		-->
-<!ELEMENT SetEqualIds          (idList, ExprList)>
+<!ELEMENT SetEqualIds          (IdList, ExprList)>
 <!ELEMENT SetEqualFun          (ExprFunCall, Expr)>
 <!ELEMENT SetEqualRecord       ((%expr-records;), Expr)>
 
@@ -635,27 +635,27 @@
 
 <!--	6.10                                        		-->
 <!--	ANY Substitution                            		-->
-<!ELEMENT SubstAny                 (idList, Predicate, (%substitution;))>
+<!ELEMENT SubstAny                 (IdList, Predicate, (%substitution;))>
 
 <!--	6.11                                        		-->
 <!--	LET Substitution                            		-->
-<!ELEMENT SubstLet                 (idList,  Predicate, (%substitution;))> 
+<!ELEMENT SubstLet                 (IdList,  Predicate, (%substitution;))> 
 
 <!--	6.12                                        		-->
-<!ELEMENT SubstSetIn               (idList, Expr)>
+<!ELEMENT SubstSetIn               (IdList, Expr)>
 
 <!--	6.13                                        		-->
-<!ELEMENT SubstBecome         (idList, Predicate)>
+<!ELEMENT SubstBecome         (IdList, Predicate)>
 
 <!--	6.14                                        		-->
 <!--	VAR Substitution                            		-->
-<!ELEMENT SubstVar                 (idList, (%substitution;))>
+<!ELEMENT SubstVar                 (IdList, (%substitution;))>
 
 <!--	6.15                                        		-->
 <!ELEMENT SubstSeq            ((%substitution;))*>
 
 <!--	6.16                                        		-->
-<!ELEMENT SubstOperCall            (idList?, Expr, ExprList)>
+<!ELEMENT SubstOperCall            (IdList?, Expr, ExprList)>
 
 <!--	6.17                                        		-->
 <!ELEMENT SubstWhile               (WhileTest,
@@ -672,14 +672,15 @@
 <!ELEMENT SubstParallel                     ((%substitution;), (%substitution;))>
 
 <!--	6.19                                      		-->
-<!ELEMENT SubstInstanciation		(idList, ExprList, (%substitution;))>
+<!ELEMENT SubstInstanciation		(IdList, ExprList, (%substitution;))>
 
 
 
 
 
-<!ELEMENT id                            (#PCDATA)>
-<!ELEMENT idrename                      (id, id)>
+<!ELEMENT Id                            (#PCDATA)>
+<!ELEMENT IdList                        (Id)*>
+<!ELEMENT Idrename                      (Id, Id)>
 
 <!ELEMENT Constant                      (number | string)>
 
@@ -693,16 +694,16 @@
 <!ELEMENT SeqEmpty			EMPTY>
 
 
-<!ELEMENT Set                           (id|(%set-names;))>
+<!ELEMENT Set                           (Id|(%set-names;))>
 
 <!ELEMENT SetRange			((Expr),(Expr)) >
 
 <!ELEMENT SetEnum	      (Expr)+>
 <!ELEMENT SetCompr	      (Expr)+>
-<!ELEMENT SetComprPred	      (idList, Predicate)>
+<!ELEMENT SetComprPred	      (IdList, Predicate)>
 
-<!ELEMENT SetInterQ           (idList, Predicate, Expr)>
-<!ELEMENT SetUnionQ           (idList, Predicate, Expr)>
+<!ELEMENT SetInterQ           (IdList, Predicate, Expr)>
+<!ELEMENT SetUnionQ           (IdList, Predicate, Expr)>
 
 <!ELEMENT BoolEvaluation      (Predicate)>
 
