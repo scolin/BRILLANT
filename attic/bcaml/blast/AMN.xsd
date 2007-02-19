@@ -60,7 +60,7 @@
   <xs:element name="Head">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element minOccurs="0" ref="HeadPar"/>
       </xs:sequence>
     </xs:complexType>
@@ -68,7 +68,7 @@
   <xs:element name="HeadPar">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="id"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -82,49 +82,49 @@
   <xs:element name="REFINES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="CONSTANTS" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="id"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="CCONSTANTS" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="ACONSTANTS" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="PROMOTES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="id"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="SEES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="id"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="USES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="id"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -201,7 +201,7 @@
   <xs:element name="Valuation">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
     </xs:complexType>
@@ -232,8 +232,8 @@
   <xs:element name="DefHead">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
-        <xs:element ref="idList"/>
+        <xs:element ref="Id"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -273,64 +273,64 @@
   <xs:element name="SetEnumDec" substitutionGroup="sets">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
-        <xs:element ref="idList"/>
+        <xs:element ref="Id"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="SetAbstract" substitutionGroup="sets">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="VARIABLES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="CVARIABLES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="AVARIABLES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="HVARIABLES" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="HCONSTANTS" substitutionGroup="clause">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="var">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="varTyped">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element ref="Type"/>
       </xs:sequence>
     </xs:complexType>
@@ -338,7 +338,7 @@
   <xs:element name="instance">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element ref="ExprList"/>
       </xs:sequence>
     </xs:complexType>
@@ -355,7 +355,7 @@
   <xs:element name="TypeIdentifier">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -441,7 +441,7 @@
   <xs:element name="Exists" substitutionGroup="pred-elems">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
       </xs:sequence>
     </xs:complexType>
@@ -449,7 +449,7 @@
   <xs:element name="ForAll" substitutionGroup="pred-elems">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
       </xs:sequence>
     </xs:complexType>
@@ -678,7 +678,7 @@
   <xs:element name="PI" substitutionGroup="expr-elems">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
@@ -687,7 +687,7 @@
   <xs:element name="SIGMA" substitutionGroup="expr-elems">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
@@ -790,7 +790,7 @@
   <xs:element name="UnionQ">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Expr"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
@@ -799,7 +799,7 @@
   <xs:element name="InterQ">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Expr"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
@@ -833,7 +833,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element ref="Expr"/>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -847,7 +847,7 @@
   <xs:element name="RecordItem">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
     </xs:complexType>
@@ -855,7 +855,7 @@
   <xs:element name="Field">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element ref="Type"/>
       </xs:sequence>
     </xs:complexType>
@@ -1030,7 +1030,7 @@
   <xs:element name="Lambda" substitutionGroup="expr-elems">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
@@ -1375,7 +1375,7 @@
   <xs:element name="ExprId">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1389,7 +1389,7 @@
   <xs:element name="Assign">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
     </xs:complexType>
@@ -1429,21 +1429,21 @@
   <xs:element name="OperName">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="OperOut">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="OperIn">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1457,7 +1457,7 @@
   <xs:element name="idList">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" maxOccurs="unbounded" ref="id"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1479,7 +1479,7 @@
   <xs:element name="SetEqualIds" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="ExprList"/>
       </xs:sequence>
     </xs:complexType>
@@ -1610,7 +1610,7 @@
   <xs:element name="SubstAny" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
         <xs:element ref="substitution"/>
       </xs:sequence>
@@ -1621,7 +1621,7 @@
   <xs:element name="SubstLet" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
         <xs:element ref="substitution"/>
       </xs:sequence>
@@ -1631,7 +1631,7 @@
   <xs:element name="SubstSetIn" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
     </xs:complexType>
@@ -1640,7 +1640,7 @@
   <xs:element name="SubstBecome" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
       </xs:sequence>
     </xs:complexType>
@@ -1650,7 +1650,7 @@
   <xs:element name="SubstVar" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="substitution"/>
       </xs:sequence>
     </xs:complexType>
@@ -1667,7 +1667,7 @@
   <xs:element name="SubstOperCall" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" ref="idList"/>
+        <xs:element minOccurs="0" ref="IdList"/>
         <xs:element ref="Expr"/>
         <xs:element ref="ExprList"/>
       </xs:sequence>
@@ -1725,18 +1725,25 @@
   <xs:element name="SubstInstanciation" substitutionGroup="substitution">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="ExprList"/>
         <xs:element ref="substitution"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="id" substitutionGroup="expr-elems" type="xs:string"/>
-  <xs:element name="idrename">
+  <xs:element name="Id" substitutionGroup="expr-elems" type="xs:string"/>
+  <xs:element name="IdList">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="id"/>
-        <xs:element ref="id"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Id"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Idrename">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="Id"/>
+        <xs:element ref="Id"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1766,7 +1773,7 @@
   <xs:element name="Set" substitutionGroup="expr-elems">
     <xs:complexType>
       <xs:choice>
-        <xs:element ref="id"/>
+        <xs:element ref="Id"/>
         <xs:element ref="set-names"/>
       </xs:choice>
     </xs:complexType>
@@ -1796,7 +1803,7 @@
   <xs:element name="SetComprPred" substitutionGroup="expr-elems">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
       </xs:sequence>
     </xs:complexType>
@@ -1804,7 +1811,7 @@
   <xs:element name="SetInterQ" substitutionGroup="sets">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
         <xs:element ref="Expr"/>
       </xs:sequence>
@@ -1813,7 +1820,7 @@
   <xs:element name="SetUnionQ" substitutionGroup="sets">
     <xs:complexType>
       <xs:sequence>
-        <xs:element ref="idList"/>
+        <xs:element ref="IdList"/>
         <xs:element ref="Predicate"/>
         <xs:element ref="Expr"/>
       </xs:sequence>

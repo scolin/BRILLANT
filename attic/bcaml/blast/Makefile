@@ -30,7 +30,7 @@ SOURCETEX = $(patsubst %.ml, %.ml.tex, $(SOURCES))
 
 RESULT= libBlast
 
-all: $(ARCH)-code-library
+all: $(ARCH)-code-library AMN.rng
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
 	@echo " ========================================================"
 
@@ -45,6 +45,10 @@ LIBS+= str
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
 
+.SUFFIXES: .dtd .rng .xsd
 
+.dtd.rng:
+	trang  -I dtd  -O rng  $<  $@ 
 
-
+.dtd.xsd:
+	trang  -I dtd  -O xsd  $<  $@ 

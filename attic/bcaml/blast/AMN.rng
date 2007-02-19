@@ -193,7 +193,6 @@
       <ref name="MININT"/>
       <ref name="Maplet"/>
       <ref name="SeqEnum"/>
-      <ref name="SeqComp"/>
       <ref name="SeqEmpty"/>
       <ref name="Dom"/>
       <ref name="Ran"/>
@@ -209,7 +208,7 @@
       <ref name="PI"/>
       <ref name="SIGMA"/>
       <ref name="BoolEvaluation"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </choice>
   </define>
   <!-- B Components -->
@@ -269,7 +268,7 @@
   <define name="Head">
     <element name="Head">
       <ref name="attlist-Head"/>
-      <ref name="id"/>
+      <ref name="Id"/>
       <optional>
         <ref name="HeadPar"/>
       </optional>
@@ -282,7 +281,7 @@
     <element name="HeadPar">
       <ref name="attlist-HeadPar"/>
       <zeroOrMore>
-        <ref name="id"/>
+        <ref name="Id"/>
       </zeroOrMore>
     </element>
   </define>
@@ -303,7 +302,7 @@
   <define name="REFINES">
     <element name="REFINES">
       <ref name="attlist-REFINES"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </element>
   </define>
   <define name="attlist-REFINES" combine="interleave">
@@ -313,7 +312,7 @@
     <element name="CONSTANTS">
       <ref name="attlist-CONSTANTS"/>
       <zeroOrMore>
-        <ref name="id"/>
+        <ref name="Id"/>
       </zeroOrMore>
     </element>
   </define>
@@ -323,7 +322,7 @@
   <define name="CCONSTANTS">
     <element name="CCONSTANTS">
       <ref name="attlist-CCONSTANTS"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-CCONSTANTS" combine="interleave">
@@ -332,7 +331,7 @@
   <define name="ACONSTANTS">
     <element name="ACONSTANTS">
       <ref name="attlist-ACONSTANTS"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-ACONSTANTS" combine="interleave">
@@ -342,7 +341,7 @@
     <element name="PROMOTES">
       <ref name="attlist-PROMOTES"/>
       <zeroOrMore>
-        <ref name="id"/>
+        <ref name="Id"/>
       </zeroOrMore>
     </element>
   </define>
@@ -353,7 +352,7 @@
     <element name="SEES">
       <ref name="attlist-SEES"/>
       <zeroOrMore>
-        <ref name="id"/>
+        <ref name="Id"/>
       </zeroOrMore>
     </element>
   </define>
@@ -364,7 +363,7 @@
     <element name="USES">
       <ref name="attlist-USES"/>
       <zeroOrMore>
-        <ref name="id"/>
+        <ref name="Id"/>
       </zeroOrMore>
     </element>
   </define>
@@ -474,7 +473,7 @@
   <define name="Valuation">
     <element name="Valuation">
       <ref name="attlist-Valuation"/>
-      <ref name="id"/>
+      <ref name="Id"/>
       <ref name="Expr"/>
     </element>
   </define>
@@ -517,8 +516,8 @@
   <define name="DefHead">
     <element name="DefHead">
       <ref name="attlist-DefHead"/>
-      <ref name="id"/>
-      <ref name="idList"/>
+      <ref name="Id"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-DefHead" combine="interleave">
@@ -572,8 +571,8 @@
   <define name="SetEnumDec">
     <element name="SetEnumDec">
       <ref name="attlist-SetEnumDec"/>
-      <ref name="id"/>
-      <ref name="idList"/>
+      <ref name="Id"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-SetEnumDec" combine="interleave">
@@ -582,7 +581,7 @@
   <define name="SetAbstract">
     <element name="SetAbstract">
       <ref name="attlist-SetAbstract"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </element>
   </define>
   <define name="attlist-SetAbstract" combine="interleave">
@@ -591,7 +590,7 @@
   <define name="VARIABLES">
     <element name="VARIABLES">
       <ref name="attlist-VARIABLES"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-VARIABLES" combine="interleave">
@@ -600,7 +599,7 @@
   <define name="CVARIABLES">
     <element name="CVARIABLES">
       <ref name="attlist-CVARIABLES"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-CVARIABLES" combine="interleave">
@@ -609,7 +608,7 @@
   <define name="AVARIABLES">
     <element name="AVARIABLES">
       <ref name="attlist-AVARIABLES"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-AVARIABLES" combine="interleave">
@@ -618,7 +617,7 @@
   <define name="HVARIABLES">
     <element name="HVARIABLES">
       <ref name="attlist-HVARIABLES"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-HVARIABLES" combine="interleave">
@@ -627,7 +626,7 @@
   <define name="HCONSTANTS">
     <element name="HCONSTANTS">
       <ref name="attlist-HCONSTANTS"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-HCONSTANTS" combine="interleave">
@@ -636,7 +635,7 @@
   <define name="var">
     <element name="var">
       <ref name="attlist-var"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </element>
   </define>
   <define name="attlist-var" combine="interleave">
@@ -645,7 +644,7 @@
   <define name="varTyped">
     <element name="varTyped">
       <ref name="attlist-varTyped"/>
-      <ref name="id"/>
+      <ref name="Id"/>
       <ref name="Type"/>
     </element>
   </define>
@@ -655,7 +654,7 @@
   <define name="instance">
     <element name="instance">
       <ref name="attlist-instance"/>
-      <ref name="id"/>
+      <ref name="Id"/>
       <ref name="ExprList"/>
     </element>
   </define>
@@ -667,7 +666,6 @@
       <ref name="attlist-Type"/>
       <choice>
         <ref name="ExprNatRange"/>
-        <ref name="PredType"/>
         <ref name="Record"/>
         <ref name="TypeIdentifier"/>
       </choice>
@@ -679,7 +677,7 @@
   <define name="TypeIdentifier">
     <element name="TypeIdentifier">
       <ref name="attlist-TypeIdentifier"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </element>
   </define>
   <define name="attlist-TypeIdentifier" combine="interleave">
@@ -785,7 +783,7 @@
   <define name="Exists">
     <element name="Exists">
       <ref name="attlist-Exists"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
     </element>
   </define>
@@ -795,7 +793,7 @@
   <define name="ForAll">
     <element name="ForAll">
       <ref name="attlist-ForAll"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
     </element>
   </define>
@@ -1094,7 +1092,7 @@
   <define name="PI">
     <element name="PI">
       <ref name="attlist-PI"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
       <ref name="Expr"/>
     </element>
@@ -1105,7 +1103,7 @@
   <define name="SIGMA">
     <element name="SIGMA">
       <ref name="attlist-SIGMA"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
       <ref name="Expr"/>
     </element>
@@ -1284,7 +1282,7 @@
   <define name="UnionQ">
     <element name="UnionQ">
       <ref name="attlist-UnionQ"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Expr"/>
       <ref name="Expr"/>
     </element>
@@ -1295,7 +1293,7 @@
   <define name="InterQ">
     <element name="InterQ">
       <ref name="attlist-InterQ"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Expr"/>
       <ref name="Expr"/>
     </element>
@@ -1339,7 +1337,7 @@
     <element name="RecordAccess">
       <ref name="attlist-RecordAccess"/>
       <ref name="Expr"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </element>
   </define>
   <define name="attlist-RecordAccess" combine="interleave">
@@ -1359,7 +1357,7 @@
   <define name="RecordItem">
     <element name="RecordItem">
       <ref name="attlist-RecordItem"/>
-      <ref name="id"/>
+      <ref name="Id"/>
       <ref name="Expr"/>
     </element>
   </define>
@@ -1369,7 +1367,7 @@
   <define name="Field">
     <element name="Field">
       <ref name="attlist-Field"/>
-      <ref name="id"/>
+      <ref name="Id"/>
       <ref name="Type"/>
     </element>
   </define>
@@ -1654,7 +1652,7 @@
   <define name="Lambda">
     <element name="Lambda">
       <ref name="attlist-Lambda"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
       <ref name="Expr"/>
     </element>
@@ -2085,7 +2083,7 @@
   <define name="ExprId">
     <element name="ExprId">
       <ref name="attlist-ExprId"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </element>
   </define>
   <define name="attlist-ExprId" combine="interleave">
@@ -2105,7 +2103,7 @@
   <define name="Assign">
     <element name="Assign">
       <ref name="attlist-Assign"/>
-      <ref name="id"/>
+      <ref name="Id"/>
       <ref name="Expr"/>
     </element>
   </define>
@@ -2163,7 +2161,7 @@
   <define name="OperName">
     <element name="OperName">
       <ref name="attlist-OperName"/>
-      <ref name="id"/>
+      <ref name="Id"/>
     </element>
   </define>
   <define name="attlist-OperName" combine="interleave">
@@ -2172,7 +2170,7 @@
   <define name="OperOut">
     <element name="OperOut">
       <ref name="attlist-OperOut"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-OperOut" combine="interleave">
@@ -2181,7 +2179,7 @@
   <define name="OperIn">
     <element name="OperIn">
       <ref name="attlist-OperIn"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
     </element>
   </define>
   <define name="attlist-OperIn" combine="interleave">
@@ -2200,7 +2198,7 @@
     <element name="idList">
       <ref name="attlist-idList"/>
       <zeroOrMore>
-        <ref name="id"/>
+        <ref name="Id"/>
       </zeroOrMore>
     </element>
   </define>
@@ -2233,7 +2231,7 @@
   <define name="SetEqualIds">
     <element name="SetEqualIds">
       <ref name="attlist-SetEqualIds"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="ExprList"/>
     </element>
   </define>
@@ -2410,7 +2408,7 @@
   <define name="SubstAny">
     <element name="SubstAny">
       <ref name="attlist-SubstAny"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
       <ref name="substitution"/>
     </element>
@@ -2423,7 +2421,7 @@
   <define name="SubstLet">
     <element name="SubstLet">
       <ref name="attlist-SubstLet"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
       <ref name="substitution"/>
     </element>
@@ -2435,7 +2433,7 @@
   <define name="SubstSetIn">
     <element name="SubstSetIn">
       <ref name="attlist-SubstSetIn"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Expr"/>
     </element>
   </define>
@@ -2446,7 +2444,7 @@
   <define name="SubstBecome">
     <element name="SubstBecome">
       <ref name="attlist-SubstBecome"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
     </element>
   </define>
@@ -2458,7 +2456,7 @@
   <define name="SubstVar">
     <element name="SubstVar">
       <ref name="attlist-SubstVar"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="substitution"/>
     </element>
   </define>
@@ -2482,7 +2480,7 @@
     <element name="SubstOperCall">
       <ref name="attlist-SubstOperCall"/>
       <optional>
-        <ref name="idList"/>
+        <ref name="IdList"/>
       </optional>
       <ref name="Expr"/>
       <ref name="ExprList"/>
@@ -2555,7 +2553,7 @@
   <define name="SubstInstanciation">
     <element name="SubstInstanciation">
       <ref name="attlist-SubstInstanciation"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="ExprList"/>
       <ref name="substitution"/>
     </element>
@@ -2563,23 +2561,34 @@
   <define name="attlist-SubstInstanciation" combine="interleave">
     <empty/>
   </define>
-  <define name="id">
-    <element name="id">
-      <ref name="attlist-id"/>
+  <define name="Id">
+    <element name="Id">
+      <ref name="attlist-Id"/>
       <text/>
     </element>
   </define>
-  <define name="attlist-id" combine="interleave">
+  <define name="attlist-Id" combine="interleave">
     <empty/>
   </define>
-  <define name="idrename">
-    <element name="idrename">
-      <ref name="attlist-idrename"/>
-      <ref name="id"/>
-      <ref name="id"/>
+  <define name="IdList">
+    <element name="IdList">
+      <ref name="attlist-IdList"/>
+      <zeroOrMore>
+        <ref name="Id"/>
+      </zeroOrMore>
     </element>
   </define>
-  <define name="attlist-idrename" combine="interleave">
+  <define name="attlist-IdList" combine="interleave">
+    <empty/>
+  </define>
+  <define name="Idrename">
+    <element name="Idrename">
+      <ref name="attlist-Idrename"/>
+      <ref name="Id"/>
+      <ref name="Id"/>
+    </element>
+  </define>
+  <define name="attlist-Idrename" combine="interleave">
     <empty/>
   </define>
   <define name="Constant">
@@ -2627,7 +2636,7 @@
     <element name="Set">
       <ref name="attlist-Set"/>
       <choice>
-        <ref name="id"/>
+        <ref name="Id"/>
         <ref name="set-names"/>
       </choice>
     </element>
@@ -2670,7 +2679,7 @@
   <define name="SetComprPred">
     <element name="SetComprPred">
       <ref name="attlist-SetComprPred"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
     </element>
   </define>
@@ -2680,7 +2689,7 @@
   <define name="SetInterQ">
     <element name="SetInterQ">
       <ref name="attlist-SetInterQ"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
       <ref name="Expr"/>
     </element>
@@ -2691,7 +2700,7 @@
   <define name="SetUnionQ">
     <element name="SetUnionQ">
       <ref name="attlist-SetUnionQ"/>
-      <ref name="idList"/>
+      <ref name="IdList"/>
       <ref name="Predicate"/>
       <ref name="Expr"/>
     </element>
@@ -2753,12 +2762,6 @@
   <define name="attlist-ProofObligation" combine="interleave">
     <empty/>
   </define>
-  <define name="PredType" combine="choice">
-    <notAllowed/>
-  </define>
-  <define name="SeqComp" combine="choice">
-    <notAllowed/>
-  </define>
   <start>
     <choice>
       <ref name="InterQ"/>
@@ -2783,15 +2786,16 @@
       <ref name="Prefix"/>
       <ref name="Infix"/>
       <ref name="Const"/>
-      <ref name="idrename"/>
       <ref name="Field"/>
       <ref name="Bin"/>
       <ref name="Subtree"/>
       <ref name="FALSE"/>
       <ref name="Postfix"/>
       <ref name="var"/>
+      <ref name="idList"/>
       <ref name="SizeT"/>
       <ref name="SetRange"/>
+      <ref name="Idrename"/>
       <ref name="Constant"/>
       <ref name="Top"/>
     </choice>
