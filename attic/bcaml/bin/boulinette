@@ -1,22 +1,32 @@
 #!/usr/bin/make -f
 
+# In the current directory
 
+# MACHINE components
 mchs=$(wildcard *.mch)
-
+# REFINEMENT components
 refs=$(wildcard *.ref)
-
+# IMPLEMENTATION components
 imps=$(wildcard *.imp)
-
+# BXML files 
 xmls=$(wildcard *.xml)
 
 
-MKDIR=mkdir -p
+# System commands
+MKDIR=@mkdir -p
+MV=mv -u -v
+RM=@rm -f
+
+# BRILLANT tools & stuff
+XSLDIR=/usr/share/brillant/bcaml/bxml/xsl
+# 
+xsldir=/usr/share/brillant/bcaml/bxml/xsl
+
+BOULINETTE=/usr/bin/boulinette
 
 BPARSER=-@bparser
 BGOP=-@bgop
 
-MV=mv -u
-RM=@rm -f
 
 specdir=../spec
 
@@ -28,68 +38,75 @@ txtdir=../txt
 
 gopdir=../bgop
 
+# System level configuration (optional)
+#-include /etc/boulinette.conf
 
--include /etc/boulinette.conf
-
+# User level configuration (optional)
 #
 -include $(HOME)/.boulinette.conf
 
+help:
 
 all: dirs parsing latex txt typing gop clean
 
-dirs:
-	mkdir -p $(gopdir)
-	mkdir -p $(xmldir)
-	mkdir -p $(texdir)
-	mkdir -p $(txtdir)
-	chown a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
+dirs: ## 
+	$(MKDIR)  $(gopdir)
+	$(MKDIR)  $(xmldir)
+	$(MKDIR)  $(texdir)
+	$(MKDIR)  $(txtdir)
+	-chmod a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
 
-# Parsing 
 
-parsing: parsing-do parsing-post
+
+parsing: parsing-do parsing-post ## Parsing 
 
 parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
-
-parsing-post:
-	$(MKDIR) -p $(xmldir) ; 
+	$(MKDIR) $(xmldir) ; 
 	$(MV) *.xml $(xmldir)
 
-# Typing
+parsing-post: check
 
+
+check:
+	-$(BOULINETTE)  -C $(xmldir) xmlcheck
+
+xmlcheck: $(xmls:.xml=.rxp)
+
+ 
+# Typing
 typing: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
 
 
 # LaTeX 
-
 latex: latex-clean latex-do latex-post
 
 latex-clean:
 	-$(RM) $(texdir)/$@ ; rm *.tex
 
 latex-do:
-	boulinette -s -C $(xmldir) latex-clean
-	boulinette -s -C $(xmldir) latex-run	
-	boulinette -s -C $(xmldir) latex-post
+	-$(BOULINETTE)  -C $(xmldir) latex-clean
+	-$(BOULINETTE)  -C $(xmldir) latex-run	
+	-$(BOULINETTE)  -C $(xmldir) latex-post
 
 latex-run: $(xmls:.xml=.tex)
 
 latex-post:
-	$(MKDIR) -p $(texdir) ; $(MV) *.tex $(texdir)
+	$(MKDIR) $(texdir) ; $(MV) *.tex $(texdir)
 
 txt:  txt-clean txt-do txt-post
 
-txt-clean:
+txt-clean:  # removing previously generated txt-files
 	$(RM) $(txtdir)/$@
 
 txt-do: 
-	boulinette -s -C $(xmldir) txt-clean
-	boulinette -s -C $(xmldir) txt-run	
-	boulinette -s -C $(xmldir) txt-post
+	$(BOULINETTE) -s -C $(xmldir) txt-clean
+	$(BOULINETTE) -s -C $(xmldir) txt-run	
+	$(BOULINETTE) -s -C $(xmldir) txt-post
 
 txt-run: $(xmls:.xml=.txt)
 
 txt-post:
-	$(MKDIR) -p $(txtdir) ; $(MV) *.txt $(txtdir)
+	$(MKDIR)  $(txtdir) ; $(MV) *.txt $(txtdir)
 
 
 # Proof obligation generation
@@ -97,14 +114,14 @@ txt-post:
 gop: gop-pre gop-do
 
 gop-pre:
-	@mkdir -p $(gopdir)
+	$(MKDIR)  $(gopdir)
 
 gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 
 clean:
-	-rm *.log
+#	-rm *.log
 
-.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc
+.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp
 
 .xml.txt: $<
 	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
@@ -112,6 +129,8 @@ clean:
 .xml.tex: $<
 	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
+.xml.rxp: $<
+	-rxp  -V $< 2> $@
 #
 .mch.gop: $<
 	@echo $<
