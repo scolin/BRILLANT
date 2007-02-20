@@ -152,7 +152,7 @@ all:
 	done
 
 clean:
- 	for i in $(ABDIRS); do \
+	for i in $(ABDIRS); do \
 	($(MAKE) -C abtools/$$i clean);\
 	done
 	$(RM) *~
