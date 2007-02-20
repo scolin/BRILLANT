@@ -1,7 +1,7 @@
 //
 //      File            : README.txt
 //      Author          : Boulanger Jean-Louis
-//      Email           : jl.boulanger@wanadoo.fr
+//      Email           : jean.louis.boulanger@wanadoo.fr
 //
  
 // RELEASES
@@ -21,7 +21,7 @@ The Latest Version
 
 See the file VERSION.txt for the current version.
 
-This directory tree holds version 0.3.1.1 of ABTools, a parser for B 
+This directory tree holds version 0.4.1 of ABTools, a parser for B 
 source programs.  
 
 ABTools itself is written in Java, so it will run on
@@ -53,7 +53,7 @@ BUG !
 -----
 
 Reports of bugs in ABTools should be sent to the ABTools maintainer.  
-The maintainer is currently Jean-Louis Boulanger <jl.boulanger@wanadoo.fr>.  
+The maintainer is currently Jean-Louis Boulanger <jean.louis.boulanger@wanadoo.fr>.  
 
 See the file `BUGS.txt' in this directory for a list of known bugs in the current
 version.

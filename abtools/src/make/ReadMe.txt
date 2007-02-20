@@ -1,6 +1,6 @@
 //
 //	AUTHOR		:	Boulanger Jean-Louis
-//	EMAIL		:	jl.boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 //	FILE		:	ReadMe.txt
 //	DESCRIPTION	:	A ReadMe that explain contain of directory
 

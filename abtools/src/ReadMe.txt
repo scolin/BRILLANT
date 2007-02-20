@@ -10,6 +10,9 @@ FILE:
 
 ReadMe.txt  	:	This file ...
 Makefile  	:	The general makefile
+                        use in first stage "make all" for generation and compilation
+                        use "make clean" for cleaning (remove all .class and .o)
+                        use "make clean_all" for removing java file generating by ANTLR
 Using.txt	:	Describe how use ABTOOLS
 Todo.txt	:	Describe some futur evolution
 

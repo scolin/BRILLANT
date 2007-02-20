@@ -1,5 +1,5 @@
 # 
-# AUTHOR : Boulanger  Jean-Louis 
+# AUTHOR : Boulanger  Jean-Louis (jean.louis.boulanger@wanadoo.fr)
 # File   : makefile.gcj
 #
 
@@ -8,9 +8,11 @@
 
 # Usage:	make -f makefile.gcj
 
-ANTLR =/home2/antlr-2.7.5/antlr
+ANTLR_PATH = /home2/antlr-2.7.5/
+ANTLR =$i(ANTLR_PATH)/antlr
 GCJ = gcj
-COMPOPTS = -O3 -classpath .:/home2/antlr-2.7.5/antlr-2.7.5.jar
+
+COMPOPTS = -O3 -classpath .:$(ANTLR_PATH)/antlr.jar
 
 SOURCES = abtools/ANTLR_TOOLS/ADefinition.java \
 	abtools/ANTLR_TOOLS/ASTterme.java \

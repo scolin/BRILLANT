@@ -10,7 +10,7 @@
 #       July   		2001   	Ceation                 	V 0.1
 #	August 		2001   	Completion			V 0.2
 #	February	2003	Add switch for distribution	V 0.3	
-#	February	200R73	Add ANTLR_PATH variable 
+#	February	2007	Add ANTLR_PATH variable 
 
 # ABTools is free software; you can redistribute it and/or modify it
 # under the terms of the GNU Lesser General Public License as published

@@ -1,7 +1,7 @@
 //
 // Part of	: ABTools distribution
 // Authors	: Boulanger Jean-Louis
-// Mails	: jl.boulanger@wanadoo.fr
+// Mails	: jean.louis.boulanger@wanadoo.fr
 //
 // File		: Contents.txt
 // Description	: Describe the content of this directory
@@ -16,13 +16,18 @@ Some text file:
 	VERSION.txt	This file describe the current version
 
 Somes Directories :
-	DOC  
-	HTML  
-	bin  
-	man  
-	src
-	RPM
-	TEX
+	DOC :
+         Documentation for compilation, insallation and using  
+	HTML:  
+	bin : 
+         Directory that received the abtools.jar and that give the basic command ABTOOLS
+        logo :
+         The ABTOOLS Logo
+	man :  
+	src :
+         All sources for generate and compile ABTOOLS
+	RPM :
+	TEX :
 
 
 // End of file "Contents.txt"
