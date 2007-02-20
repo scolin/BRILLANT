@@ -135,8 +135,31 @@ help:						# Some Help
 	@echo "Usage: make [ install | all | clean | clean_all]"
 
 
- 
-all:						# Build all 
+ABDIRS+=
+ABDIRS+=DEBUGGING
+ABDIRS+=PRINTING
+ABDIRS+=TYPING
+ABDIRS+=ANTLR_TOOLS
+ABDIRS+=CODEG
+ABDIRS+=PO
+ABDIRS+=GRAMMAR
+ABDIRS+=Interface_Texte
+#ABDIRS+=Interface_Graphique
+
+all:
+	for i in $(ABDIRS); do \
+	($(MAKE) -C abtools/$$i install);\
+	done
+
+clean:
+ 	for i in $(ABDIRS); do \
+	($(MAKE) -C abtools/$$i clean);\
+	done
+	$(RM) *~
+	$(RM) core
+	$(RM) ../bin/*.class ../bin/*.jar
+
+all2:						# Build all 
 	$(CD) abtools/DEBUGGING;       		make install
 	$(CD) abtools/PRINTING;    		make install
 	$(CD) abtools/TYPING;      		make install
@@ -147,7 +170,7 @@ all:						# Build all
 	$(CD) abtools/Interface_Texte ;        	make install
 #	$(CD) abtools/Interface_Graphique ;	make install
 
-clean:						# Destroy all produced files
+clean2:						# Destroy all produced files
 	$(CD) abtools/DEBUGGING;       		make clean
 	$(CD) abtools/PRINTING;    		make clean
 	$(CD) abtools/TYPING;      		make clean
