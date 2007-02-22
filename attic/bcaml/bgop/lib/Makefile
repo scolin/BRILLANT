@@ -6,7 +6,7 @@
 # $Id$
 
 # Setting default values for variables, allowing work in a single directory
-TOPPATH=..
+TOPPATH=../..
 include $(TOPPATH)/make/Make.gen
 
 
@@ -37,19 +37,19 @@ LIBS+= libBparser
 
 
 LIBDIRS = 
-LIBDIRS+= ../messages
-LIBDIRS+= ../blast 
-LIBDIRS+= ../lparser 
-LIBDIRS+= ../bxml 
-LIBDIRS+= ../lib
+LIBDIRS+= $(TOPPATH)/messages
+LIBDIRS+= $(TOPPATH)/blast 
+LIBDIRS+= $(TOPPATH)/bparser/lib
+LIBDIRS+= $(TOPPATH)/bxml 
+LIBDIRS+= $(TOPPATH)/lib
 
 INCDIRS = 
-INCDIRS+= ../messages
-INCDIRS+= ../blast
-INCDIRS+= ../lparser 
-INCDIRS+= ../bxml 
-INCDIRS+= ../xml
-INCDIRS+= ../lib 
+INCDIRS+= $(TOPPATH)/messages
+INCDIRS+= $(TOPPATH)/blast
+INCDIRS+= $(TOPPATH)/bparser/lib
+INCDIRS+= $(TOPPATH)/bxml 
+INCDIRS+= $(TOPPATH)/xml
+INCDIRS+= $(TOPPATH)/lib 
 
 ############################################################################
 

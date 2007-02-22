@@ -1,0 +1,20 @@
+
+* Séparer bcaml en les outils suivants:
+
+- bgop
+
+- bparser
+
+- btyper (à transformer en vérificateur statique, à réintégrer à
+   bparser éventuellement)
+
+- bunfold/code generator
+
+- bhll (à réunir avec bhll ?)
+
+- bcaml-common (fonctions de base de manipulation des AST de projets B)
+
+- bgsl (la librairie d'abord, puis compléter en un outil/jouet pour la
+   manipulation de GSLs)
+
+

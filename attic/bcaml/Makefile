@@ -37,11 +37,11 @@ DIRS+=messages
 DIRS+=blast 	
 DIRS+=xml
 DIRS+=bxml
-DIRS+=lparser
+DIRS+=bparser/lib
 DIRS+=lib
 DIRS+=bparser
 #DIRS+=btyper
-DIRS+=lgop 
+DIRS+=bgop/lib 
 #
 DIRS+=bgop
 #DIRS+=lunfold
@@ -69,13 +69,13 @@ DIRS+=bgop
 
 byte:
 	-@for i in $(DIRS); do \
-	($(MAKE) -C $$i TOPPATH=.. ARCH=byte all);\
+	($(MAKE) -C $$i ARCH=byte all);\
 	done
 
 ocamldoc:			# OCamlDoc'umentation -- Building
 	-@for i in $(DIRS); do \
 	echo "OCamldoc in $$i" ;\
-	($(MAKE) -C $$i TOPPATH=.. ocamldoc);\
+	($(MAKE) -C $$i ocamldoc);\
 	done
 
 WEB="../../../brillant-web"
@@ -89,7 +89,7 @@ pub:				# OCamlDoc'umentation -- Publishing
 
 native:
 	-@for i in $(DIRS); do \
-	($(MAKE) -C $$i TOPPATH=.. ARCH=native all);\
+	($(MAKE) -C $$i ARCH=native all);\
 	done
 
 all: byte native
@@ -153,8 +153,8 @@ distrib: packages archive
 clean:				# Cleaning
 	@for i in $(DIRS); do\
 	(echo "cleaning	[$$i]" ;\
-	$(MAKE) -C $$i TOPPATH=.. ARCH=byte clean ;\
-	$(MAKE) -C $$i TOPPATH=.. ARCH=native clean) ;\
+	$(MAKE) -C $$i ARCH=byte clean ;\
+	$(MAKE) -C $$i ARCH=native clean) ;\
 	done
 
 

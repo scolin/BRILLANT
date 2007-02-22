@@ -36,16 +36,16 @@ all: $(ARCH)-code-library
 	@echo " ========================================================"
 
 INCDIRS = 
-INCDIRS+= ../messages
-INCDIRS+= ../blast
-INCDIRS+= ../bxml
-INCDIRS+= ../lparser
+INCDIRS+= $(TOPPATH)/messages
+INCDIRS+= $(TOPPATH)/blast
+INCDIRS+= $(TOPPATH)/bxml
+INCDIRS+= $(TOPPATH)/bparser/lib
 
 LIBDIRS = 
-LIBDIRS+= ../messages
-LIBDIRS+= ../blast
-LIBDIRS+= ../bxml
-LIBDIRS+= ../lparser
+LIBDIRS+= $(TOPPATH)/messages
+LIBDIRS+= $(TOPPATH)/blast
+LIBDIRS+= $(TOPPATH)/bxml
+LIBDIRS+= $(TOPPATH)/bparser/lib
 
 LIBS =
 LIBS+= libMessages

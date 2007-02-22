@@ -35,22 +35,22 @@ all: $(ARCH)-code
 
 
 INCDIRS = 
-INCDIRS+= ../messages 
-INCDIRS+= ../blast 
-INCDIRS+= ../lparser 
-INCDIRS+= ../xml
-INCDIRS+= ../bxml
-INCDIRS+= ../lib
-INCDIRS+= ../lgop 
+INCDIRS+= $(TOPPATH)/messages 
+INCDIRS+= $(TOPPATH)/blast 
+INCDIRS+= $(TOPPATH)/bparser/lib
+INCDIRS+= $(TOPPATH)/xml
+INCDIRS+= $(TOPPATH)/bxml
+INCDIRS+= $(TOPPATH)/lib
+INCDIRS+= lib
 
 LIBDIRS = 
-LIBDIRS+= ../messages 
-LIBDIRS+= ../blast 
-LIBDIRS+= ../lparser 
-LIBDIRS+= ../xml
-LIBDIRS+= ../bxml
-LIBDIRS+= ../lib 
-LIBDIRS+= ../lgop 
+LIBDIRS+= $(TOPPATH)/messages 
+LIBDIRS+= $(TOPPATH)/blast 
+LIBDIRS+= $(TOPPATH)/bparser/lib
+LIBDIRS+= $(TOPPATH)/xml
+LIBDIRS+= $(TOPPATH)/bxml
+LIBDIRS+= $(TOPPATH)/lib 
+LIBDIRS+= lib
 
 LIBS =
 LIBS+= unix 
@@ -67,4 +67,4 @@ LIBS+= libBgop
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
-include ../Makefile.odoc
+include $(TOPPATH)/Makefile.odoc

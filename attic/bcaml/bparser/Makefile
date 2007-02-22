@@ -19,20 +19,20 @@ all: $(ARCH)-code
 
 
 INCDIRS = 
-INCDIRS+= ../messages
-INCDIRS+= ../blast
-INCDIRS+= ../xml
-INCDIRS+= ../bxml
-INCDIRS+= ../lib
-INCDIRS+= ../lparser
+INCDIRS+= $(TOPPATH)/messages
+INCDIRS+= $(TOPPATH)/blast
+INCDIRS+= $(TOPPATH)/xml
+INCDIRS+= $(TOPPATH)/bxml
+INCDIRS+= $(TOPPATH)/lib
+INCDIRS+= lib
 
 LIBDIRS = 
-LIBDIRS+= ../messages 
-LIBDIRS+= ../blast 
-LIBDIRS+= ../xml
-LIBDIRS+= ../bxml 
-LIBDIRS+= ../lib 
-LIBDIRS+= ../lparser
+LIBDIRS+= $(TOPPATH)/messages 
+LIBDIRS+= $(TOPPATH)/blast 
+LIBDIRS+= $(TOPPATH)/xml
+LIBDIRS+= $(TOPPATH)/bxml 
+LIBDIRS+= $(TOPPATH)/lib 
+LIBDIRS+= lib
 
 LIBS =
 LIBS+= unix 

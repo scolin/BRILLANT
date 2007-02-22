@@ -3,7 +3,7 @@
 # Variables shared by the BCaml tools
 # Setting default values for variables, allowing work in a single directory
 
-TOPPATH=..
+TOPPATH=../..
 include $(TOPPATH)/make/Make.gen
 
 
@@ -28,12 +28,12 @@ all: $(ARCH)-code-library
 
 
 INCDIRS = 
-INCDIRS+= ../messages
-INCDIRS+= ../blast
+INCDIRS+= $(TOPPATH)/messages
+INCDIRS+= $(TOPPATH)/blast
 
 LIBDIRS = 
-LIBDIRS+= ../messages
-LIBDIRS+= ../blast 
+LIBDIRS+= $(TOPPATH)/messages
+LIBDIRS+= $(TOPPATH)/blast 
 
 LIBS = 
 LIBS+= libMessages
