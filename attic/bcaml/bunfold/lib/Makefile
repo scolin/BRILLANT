@@ -7,7 +7,7 @@
 
 
 # Setting default values for variables, allowing work in a single directory
-TOPPATH=..
+TOPPATH=../..
 include $(TOPPATH)/make/Make.gen
 
 
@@ -37,6 +37,7 @@ LIBS+= libXml
 LIBS+= libBxml
 LIBS+= libBparser
 LIBS+= libBlib
+LIBS+= libGsl
 
 
 LIBDIRS = 
@@ -46,6 +47,7 @@ LIBDIRS+= $(TOPPATH)/xml
 LIBDIRS+= $(TOPPATH)/bxml 
 LIBDIRS+= $(TOPPATH)/bparser/lib
 LIBDIRS+= $(TOPPATH)/lib
+LIBDIRS+= $(TOPPATH)/gsl
 
 INCDIRS = 
 INCDIRS+= $(TOPPATH)/messages
@@ -54,6 +56,7 @@ INCDIRS+= $(TOPPATH)/xml
 INCDIRS+= $(TOPPATH)/bxml 
 INCDIRS+= $(TOPPATH)/bparser/lib
 INCDIRS+= $(TOPPATH)/lib 
+INCDIRS+= $(TOPPATH)/gsl
 
 ############################################################################
 

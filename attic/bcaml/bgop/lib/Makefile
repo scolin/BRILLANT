@@ -33,6 +33,7 @@ LIBS =
 LIBS+= libMessages
 LIBS+= libBlast
 LIBS+= libBlib
+LIBS+= libGsl
 LIBS+= libBparser
 
 
@@ -40,16 +41,19 @@ LIBDIRS =
 LIBDIRS+= $(TOPPATH)/messages
 LIBDIRS+= $(TOPPATH)/blast 
 LIBDIRS+= $(TOPPATH)/bparser/lib
+LIBDIRS+= $(TOPPATH)/xml 
 LIBDIRS+= $(TOPPATH)/bxml 
 LIBDIRS+= $(TOPPATH)/lib
+LIBDIRS+= $(TOPPATH)/gsl
 
 INCDIRS = 
 INCDIRS+= $(TOPPATH)/messages
 INCDIRS+= $(TOPPATH)/blast
 INCDIRS+= $(TOPPATH)/bparser/lib
+INCDIRS+= $(TOPPATH)/xml 
 INCDIRS+= $(TOPPATH)/bxml 
-INCDIRS+= $(TOPPATH)/xml
-INCDIRS+= $(TOPPATH)/lib 
+INCDIRS+= $(TOPPATH)/lib
+INCDIRS+= $(TOPPATH)/gsl 
 
 ############################################################################
 

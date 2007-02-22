@@ -41,6 +41,7 @@ INCDIRS+= $(TOPPATH)/bparser/lib
 INCDIRS+= $(TOPPATH)/xml
 INCDIRS+= $(TOPPATH)/bxml
 INCDIRS+= $(TOPPATH)/lib
+INCDIRS+= $(TOPPATH)/gsl
 INCDIRS+= lib
 
 LIBDIRS = 
@@ -50,6 +51,7 @@ LIBDIRS+= $(TOPPATH)/bparser/lib
 LIBDIRS+= $(TOPPATH)/xml
 LIBDIRS+= $(TOPPATH)/bxml
 LIBDIRS+= $(TOPPATH)/lib 
+LIBDIRS+= $(TOPPATH)/gsl
 LIBDIRS+= lib
 
 LIBS =
@@ -61,6 +63,7 @@ LIBS+= libXml
 LIBS+= libBxml
 LIBS+= libBparser
 LIBS+= libBlib
+LIBS+= libGsl
 LIBS+= libBgop
 
 ############################################################################

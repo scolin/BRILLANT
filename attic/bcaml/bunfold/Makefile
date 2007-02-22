@@ -30,7 +30,8 @@ INCDIRS+= $(TOPPATH)/xml
 INCDIRS+= $(TOPPATH)/bxml
 INCDIRS+= $(TOPPATH)/bparser/lib
 INCDIRS+= $(TOPPATH)/lib
-INCDIRS+= $(TOPPATH)/lunfold
+INCDIRS+= $(TOPPATH)/gsl
+INCDIRS+= lib
 
 LIBDIRS = 
 LIBDIRS+= $(TOPPATH)/messages
@@ -39,7 +40,8 @@ LIBDIRS+= $(TOPPATH)/xml
 LIBDIRS+= $(TOPPATH)/bxml
 LIBDIRS+= $(TOPPATH)/bparser/lib
 LIBDIRS+= $(TOPPATH)/lib 
-LIBDIRS+= $(TOPPATH)/lunfold
+LIBDIRS+= $(TOPPATH)/gsl
+LIBDIRS+= lib
 
 LIBS =
 LIBS+= unix 
@@ -50,6 +52,7 @@ LIBS+= libXml
 LIBS+= libBxml
 LIBS+= libBparser
 LIBS+= libBlib
+LIBS+= libGsl
 LIBS+= libBunfold
 
 ############################################################################

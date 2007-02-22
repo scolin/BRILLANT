@@ -39,11 +39,12 @@ DIRS+=xml
 DIRS+=bxml
 DIRS+=bparser/lib
 DIRS+=lib
+DIRS+=gsl
 DIRS+=bparser
 DIRS+=bgop/lib 
 #
 DIRS+=bgop
-DIRS+=lunfold
+DIRS+=bunfold/lib
 DIRS+=bunfold
 
 DIRS+=btyper

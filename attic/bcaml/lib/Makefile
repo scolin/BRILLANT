@@ -19,12 +19,6 @@ SOURCES+= bgraph.mli
 SOURCES+= bgraph.ml
 SOURCES+= project.mli
 SOURCES+= project.ml
-SOURCES+= gsl_adt.ml
-SOURCES+= gsl_acc.ml
-SOURCES+= gsl_lib.ml
-SOURCES+= gsl_lib.mli
-SOURCES+= gsl.ml
-SOURCES+= gsl.mli
 
 
 #####################################################################
