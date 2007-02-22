@@ -25,9 +25,9 @@ all: $(ARCH)-code-library
 	@echo " ========================================================"
 
 INCDIRS = 
-INCDIRS += ../blast
-INCDIRS += ../messages
-#INCDIRS += ../
+INCDIRS += $(TOPPATH)/blast
+INCDIRS += $(TOPPATH)/messages
+#INCDIRS += $(TOPPATH)/
 
 LIBDIRS = 
 

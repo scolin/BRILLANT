@@ -2,9 +2,10 @@
 
 # $Id$
 
+TOPDIR=..
 
 
-IOXMLDIR=../ioXML
+IOXMLDIR=$(TOPDIR)/ioXML
 IOXMLOPTIONS=-I $(IOXMLDIR) -pp "camlp4o $(IOXMLDIR)/pa_ioXML.cmo" -c
 
 

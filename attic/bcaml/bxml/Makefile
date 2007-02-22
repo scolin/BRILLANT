@@ -22,9 +22,9 @@ all: $(ARCH)-code-library
 	@echo " ========================================================"
 
 INCDIRS =  
-INCDIRS+= ../messages
-INCDIRS+= ../blast
-INCDIRS+= ../xml
+INCDIRS+= $(TOPPATH)/messages
+INCDIRS+= $(TOPPATH)/blast
+INCDIRS+= $(TOPPATH)/xml
 
 LIBS =
 LIBS+= unix 
@@ -33,9 +33,9 @@ LIBS+= libXml
 LIBS+= libBlast
 
 LIBDIRS = 
-LIBDIRS+= ../messages
-LIBDIRS+= ../blast
-LIBDIRS+= ../xml 
+LIBDIRS+= $(TOPPATH)/messages
+LIBDIRS+= $(TOPPATH)/blast
+LIBDIRS+= $(TOPPATH)/xml 
 
 ############################################################################
 

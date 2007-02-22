@@ -16,9 +16,9 @@ all: $(ARCH)-code-library
 
 
 INCDIRS =
-INCDIRS+=../amn
-INCDIRS+=../ocl
-INCDIRS+=../uml
+INCDIRS+=$(TOPDIR)/amn
+INCDIRS+=$(TOPDIR)/ocl
+INCDIRS+=$(TOPDIR)/uml
 
 LIBS=
 LIBS+=libAMN

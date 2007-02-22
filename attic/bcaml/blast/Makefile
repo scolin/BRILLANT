@@ -35,7 +35,7 @@ all: $(ARCH)-code-library AMN.rng
 	@echo " ========================================================"
 
 INCDIRS = 
-INCDIRS+=../messages
+INCDIRS+=$(TOPPATH)/messages
 
 LIBS = 
 LIBS+= str 

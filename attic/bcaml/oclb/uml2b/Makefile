@@ -2,13 +2,14 @@
 
 # $Id$
 
+TOPDIR=..
 
 
-IOXMLDIR=../ioXML
-AMNDIR=../amn
-OCLDIR=../ocl
-UMLDIR=../uml
-LOCLBDIR=../loclb
+IOXMLDIR=$(TOPDIR)/ioXML
+AMNDIR=$(TOPDIR)/amn
+OCLDIR=$(TOPDIR)/ocl
+UMLDIR=$(TOPDIR)/uml
+LOCLBDIR=$(TOPDIR)/loclb
 
 LIBDIRS=-I $(IOXMLDIR) -I $(AMNDIR) -I $(OCLDIR) -I $(UMLDIR) -I $(LOCLBDIR)
 

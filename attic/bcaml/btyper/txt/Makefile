@@ -2,6 +2,7 @@
 
 # Setting default values for variables, allowing work in a single directory
 TOPPATH=../..
+BTYPERTOPPATH=..
 include $(TOPPATH)/make/Make.gen
 include $(TOPPATH)/Makefile.odoc
 
@@ -22,15 +23,15 @@ all: $(ARCH)-code-library
 	@echo " ========================================================"
 
 INCDIRS = 
-INCDIRS+= ../lib
-INCDIRS+= ../blast
-INCDIRS+= ../parser
+INCDIRS+= $(BTYPERTOPPATH)/lib
+INCDIRS+= $(BTYPERTOPPATH)/blast
+INCDIRS+= $(BTYPERTOPPATH)/parser
 
 
 LIBDIRS = 
-LIBDIRS+= ../lib
-LIBDIRS+= ../blast 
-LIBDIRS+= ../parser 
+LIBDIRS+= $(BTYPERTOPPATH)/lib
+LIBDIRS+= $(BTYPERTOPPATH)/blast 
+LIBDIRS+= $(BTYPERTOPPATH)/parser 
 
 LIBS = 
 LIBS+= unix 
