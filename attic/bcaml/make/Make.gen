@@ -22,9 +22,9 @@ OCAMLMAKEFILE = $(TOPPATH)/make/OCamlMakefile
 # old OCAMLMAKEFILE = /usr/share/ocaml-tools/OcamlMakefile
 
 OCAMLDOT = ocamldot
-OCAMLWEB = ocamlweb
-LATEX = latex
-DVIPS = dvips
+#OCAMLWEB = ocamlweb
+#LATEX = latex
+#DVIPS = dvips
 PDFLATEX = ps2pdf
 LATEX2HTML = hevea
 LATEX2HTMLOPTIONS = /usr/share/texmf/tex/latex/misc/ocamlweb.sty
@@ -51,16 +51,8 @@ UNFOLDNAME = bunfold
 TYPERNAME  = btyper
 BHLLNAME = bhll
 
-PARSEREXEC = bparser$(TAG)
-GOPEXEC = bgop$(TAG)
-UNFOLDEXEC = bunfold$(TAG)
-TYPEREXEC  = btyper$(TAG)
-BHLLEXEC = bhll$(TAG)
-
-
-OCAMLWEB = ocamlweb
-OCAMLWEBOPTIONS = --noweb --no-preamble --no-index
-OPTIONS = --noweb
-
-
-
+PARSEREXEC = $(PARSERNAME)$(TAG)
+GOPEXEC = $(GOPNAME)$(TAG)
+UNFOLDEXEC = $(UNFOLDNAME)$(TAG)
+TYPEREXEC  = $(TYPERNAME)$(TAG)
+BHLLEXEC = $(BHLLNAME)$(TAG)

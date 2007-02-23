@@ -27,7 +27,7 @@ SOURCES+= gop_main.ml
 
 ############################################################################
 
-RESULT = $(GOPEXEC) 
+RESULT = $(GOPEXEC)
 
 all: $(ARCH)-code
 	@echo " Seems OK for $(RESULT)"
