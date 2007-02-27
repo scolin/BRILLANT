@@ -106,4 +106,5 @@ show: result
 	@xsltproc -novalid $(XSLDIR)/bgop2phox.xsl $< > $@
 
 .phx.pho:
-	@chronos --time $(time) "phox -c $<" >> /dev/null
+#	@chronos --time $(time) "phox -c $<" >> /dev/null
+	@timeout $(time) phox -c $<
