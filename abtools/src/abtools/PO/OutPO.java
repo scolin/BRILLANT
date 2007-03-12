@@ -3,7 +3,7 @@
 // Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : OutPO.java
-// Description    : 
+// Description    : this class provide tools for generate XML from PO
 //
 
 

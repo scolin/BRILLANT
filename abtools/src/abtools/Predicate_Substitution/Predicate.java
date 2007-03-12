@@ -3,7 +3,7 @@
 // Email           : jean-louis.boulanger@utc.fr
 //
 // File            : Predicate.java
-// Description     : Main class of this "Another B Tool"
+// Description     : Main class of this "Another B Tool" part that manage predicate
 //
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -42,7 +42,7 @@ class Predicate
 	try
 	{
 	    BLexer  lexer  = new BLexer(new BufferedInputStream(new FileInputStream(args[0])));
-lexer.setTokenObjectClass("MyToken");
+		lexer.setTokenObjectClass("MyToken");
 
 	    BParser parser = new BParser(lexer);
 	    parser.setASTNodeType(MyNode.class.getName());
@@ -51,20 +51,20 @@ lexer.setTokenObjectClass("MyToken");
 
 	    try 
 	    {
-		parser.predicate();
+			parser.predicate();
 		//parser.substitution_mch();
 	    } 
 	    catch (ANTLRException ex) 
 	    {
-		System.err.println(ex.getMessage());
+			System.err.println(ex.getMessage());
 	    }
                         
 	    CommonAST ast = (CommonAST)parser.getAST();
 	
 	    if (ast == null)
-		System.err.println("Cannot create AST");
+			System.err.println("Cannot create AST");
 	    else
-		System.out.println(ast.toStringList());
+			System.out.println(ast.toStringList());
 	} 
 	catch (FileNotFoundException ex) 
 	{

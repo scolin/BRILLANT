@@ -12,8 +12,12 @@ Version :
 
 Content:
 
- The file CodeGenerator.java is the spécification of code generation service,
- They are two iomplementation:
+ ReadMe.txt : this file.
+
+ CodeGeneration.java :
+   The file CodeGenerator.java is the specification of code generation service.
+
+ They are two implementation:
    CG_ADA 
    CG_JAVA
 

@@ -31,7 +31,7 @@ OU l'autre solution
 
 5. Finir Gop
 
-6. Mise en place du générateur de code JAVA
+6. Mise en place du generateur de code JAVA
 
 7. Affichage d'arbre:
 I would like to know if anyone besides me would like an AST printing routine

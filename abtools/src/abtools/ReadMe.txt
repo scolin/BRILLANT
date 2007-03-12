@@ -1,6 +1,6 @@
 //
 //	AUTHOR		:	Boulanger Jean-Louis
-//	EMAIL		:	jl.boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 //	FILE		:	ReadMe.txt
 //	DESCRIPTION	:	A ReadMe that explain contain of directory
 
@@ -18,7 +18,8 @@ These directories introduces all basic behavior describe in JAVA
 	ANTLR_TOOLS  
 	DEBUGGING 
 	PRINTING  
-	TYPING  
+	TYPING
+	CODEG
 	Predicate_Substitution
 
 This directory introduces all GRAMMAR describes in ANTLR

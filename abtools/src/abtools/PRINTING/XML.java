@@ -1,11 +1,11 @@
-// 
+ea// 
 // 	Author		:	Boulanger Jean-Louis	
-//	EMAIL		:	jl.boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	XML.java
 //	Descripton	:	
 //	Version		:	0.1
 //	
-//	Copyright 2000 Boulanger Jean-Louis
+//	Copyright 2000-2007 Boulanger Jean-Louis
 //
 
 // Releases
@@ -13,7 +13,7 @@
 //
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
 
 import java.io.*;

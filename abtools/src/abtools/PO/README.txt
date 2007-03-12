@@ -11,7 +11,7 @@
 
 Ce repertoire contient l'ensemble des sources permettant de manipuler les PO.
 
-A partir d'un arbre syntaxique (AST) généré par le parseur, on veut
+A partir d'un arbre syntaxique (AST) genere par le parseur, on veut
 pouvoir imprimer cette arbre sous forme ASCII ou XML.
 
 

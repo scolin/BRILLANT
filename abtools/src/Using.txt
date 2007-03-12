@@ -1,4 +1,12 @@
+// Boulanger Jean-Louis
+// File Using.txt
+
+Expliquer comment lancer la construction de l'application et son utilisation.
+
+
  * Run 'java Main [-showtree] directory-full-of-java-files'
  *
  * [The -showtree option pops up a Swing frame that shows
  *  the AST constructed from the parser.]
+
+// End of file Using.txt
