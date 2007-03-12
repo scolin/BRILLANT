@@ -1,6 +1,12 @@
-
+//
+// Jean-louis Boulanger : jean-louis.boulanger@utc.fr
+//
+// Todo file : in french
+//
 
 ABTOOLS:
+
+00. passage a ANTLR 3.0
 
 0. Introduire la notion de paquetage.
 header{
@@ -50,7 +56,7 @@ ID_LETTER
 
 4. Mettre appel parser dans .g:
 
-A étudier, l'utilisation de TokenBuffer ... regarder si gain de parsing.
+A Etudier, l'utilisation de TokenBuffer ... regarder si gain de parsing.
 
 
 // Code local
