@@ -1,0 +1,193 @@
+[mk] cl
+[zm] /*i$0 = j$0*/
+[mk]    xp
+[mk]    ov(i$0 : dom((tables<+{table_id|->(tables(table_id)<+rows_updated)})(tid)))
+[mk]    ov(j$0 : dom((tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)))
+[mk]    ah(i$0 : dom(rows_updated) or i$0 : dom(tables(table_id))-dom(rows_updated))
+[zm]    /*i$0 : dom(rows_updated) or i$0 : dom(tables(table_id))-dom(rows_updated)*/
+[mk]       ph(table_id,rows_selected,rows_updated,i$0,!(tid,subtable$0,rows$0,i$0).(tid : dom(tables) & subtable$0 <: tables(tid) & rows$0 : dom(subtable$0) +-> (dom(tables_constraints(tid)) --> NATURAL) & i$0 : dom(tables(tid)<+rows$0) => i$0 : dom(rows$0) or (i$0 : dom(tables(tid)) & not(i$0 : dom(rows$0)))))
+[mk]       pr
+[mk]    ah(j$0 : dom(rows_updated) or j$0 : dom(tables(table_id))-dom(rows_updated))
+[zm]    /*j$0 : dom(rows_updated) or j$0 : dom(tables(table_id))-dom(rows_updated)*/
+[mk]       ph(table_id,rows_selected,rows_updated,j$0,!(tid,subtable$0,rows$0,i$0).(tid : dom(tables) & subtable$0 <: tables(tid) & rows$0 : dom(subtable$0) +-> (dom(tables_constraints(tid)) --> NATURAL) & i$0 : dom(tables(tid)<+rows$0) => i$0 : dom(rows$0) or (i$0 : dom(tables(tid)) & not(i$0 : dom(rows$0)))))
+[mk]       pr
+[mk]    dcs(i$0 : dom(rows_updated) or i$0 : dom(tables(table_id))-dom(rows_updated))
+[mk]    dcs(j$0 : dom(rows_updated) or j$0 : dom(tables(table_id))-dom(rows_updated))
+[mk]    ph(i$0,!i.(i : dom(rows_updated) => rows_updated(i) = rows_selected(i)<+field_updates))
+[mk]    ph(j$0,!i.(i : dom(rows_updated) => rows_updated(i) = rows_selected(i)<+field_updates))
+[mk]    ph(i$0,j$0,!(i,j).(i : dom(tables(table_id)) & j : dom(tables(table_id)) & dom(field_specs)<|tables(table_id)(i) = field_specs => (dom(field_specs)<|tables(table_id)(j) = field_specs & tables_keys(table_id)<|(tables(table_id)(i)<+field_updates) = tables_keys(table_id)<|(tables(table_id)(j)<+field_updates) => i = j) & (not(dom(field_specs)<|tables(table_id)(j) = field_specs) & tables_keys(table_id)<|(tables(table_id)(i)<+field_updates) = tables_keys(table_id)<|tables(table_id)(j) => i = j)))
+[zm]    /*i$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*j$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*dom(field_specs)<|tables(table_id)(i$0) = field_specs*/
+[mk]       ph(i$0,!i.(i : dom(tables(table_id)) & i : dom(rows_selected) => dom(field_specs)<|tables(table_id)(i) = field_specs))
+[zm]       /*i$0 : dom(tables(table_id))*/
+[mk]          pr
+[zm]       /*i$0 : dom(rows_selected)*/
+[mk]          pr
+[mk]    mh(dom(field_specs)<|tables(table_id)(j$0) = field_specs & tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) => i$0 = j$0)
+[zm]    /*dom(field_specs)<|tables(table_id)(j$0) = field_specs*/
+[mk]       ph(j$0,!i.(i : dom(tables(table_id)) & i : dom(rows_selected) => dom(field_specs)<|tables(table_id)(i) = field_specs))
+[zm]       /*j$0 : dom(tables(table_id))*/
+[mk]          pr
+[zm]       /*j$0 : dom(rows_selected)*/
+[mk]          pr
+[zm]    /*tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates)*/
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(j$0))
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0))
+[mk]       ds(j$0 : dom(tables(table_id)<+rows_updated))
+[mk]       ds(i$0 : dom(tables(table_id)<+rows_updated))
+[mk]       ds(!i.(i : dom(rows_updated) => rows_updated(i) = rows_selected(i)<+field_updates))
+[mk]       ds(!i.(i : dom(tables(table_id)) & i : dom(rows_selected) => dom(field_specs)<|tables(table_id)(i) = field_specs))
+[mk]       ds(!i.(i : dom(tables(table_id)) & dom(field_specs)<|tables(table_id)(i) = field_specs => i : dom(rows_selected)))
+[mk]       ss
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates)*/
+[mk]          ov
+[zm]          /*i$0 : dom(rows_updated) => tables_keys(table_id)<|rows_updated(i$0) = tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates)*/
+[zm]             /*tables_keys(table_id)<|rows_updated(i$0) = tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates)*/
+[mk]                ph(i$0,!i.(i : dom(rows_updated) => rows_updated(i) = rows_selected(i)<+field_updates))
+[mk]                ah(rows_selected(i$0) = tables(table_id)(i$0))
+[zm]                /*rows_selected(i$0) = tables(table_id)(i$0)*/
+[mk]                   ph(table_id,rows_selected,i$0,!(tid,rows$0,i$0).(tid : dom(tables) & rows$0 <: tables(tid) & i$0 : dom(rows$0) => rows$0(i$0) = tables(tid)(i$0)))
+[zm]                   /*i$0 : dom(rows_selected)*/
+[mk]                      pr
+[mk]                eh(rows_updated(i$0),rows_selected(i$0)<+field_updates,Goal)
+[zm]                /*tables_keys(table_id)<|(rows_selected(i$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates)*/
+[mk]                   eh(tables(table_id)(i$0),rows_selected(i$0),Goal)
+[zm]          /*not(i$0 : dom(rows_updated)) => tables_keys(table_id)<|tables(table_id)(i$0) = tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates)*/
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates)*/
+[mk]          ov
+[zm]          /*j$0 : dom(rows_updated) => tables_keys(table_id)<|rows_updated(j$0) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates)*/
+[zm]             /*tables_keys(table_id)<|rows_updated(j$0) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates)*/
+[mk]                eh(rows_updated(j$0),rows_selected(j$0)<+field_updates,Goal)
+[zm]                /*tables_keys(table_id)<|(rows_selected(j$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates)*/
+[mk]                   ah(rows_selected(j$0) = tables(table_id)(j$0))
+[zm]                   /*rows_selected(j$0) = tables(table_id)(j$0)*/
+[mk]                      ph(table_id,rows_selected,j$0,!(tid,rows$0,i$0).(tid : dom(tables) & rows$0 <: tables(tid) & i$0 : dom(rows$0) => rows$0(i$0) = tables(tid)(i$0)))
+[zm]                      /*j$0 : dom(rows_selected)*/
+[mk]                         pr
+[mk]                   eh(rows_selected(j$0),tables(table_id)(j$0),Goal)
+[zm]          /*not(j$0 : dom(rows_updated)) => tables_keys(table_id)<|tables(table_id)(j$0) = tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates)*/
+[mk]       eh(tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0),Goal)
+[zm]       /*tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0)*/
+[mk]          eh(tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0),Goal)
+[mk]    ph(i$0,j$0,!(i,j).(i : dom(tables(table_id)) & j : dom(tables(table_id)) & dom(field_specs)<|tables(table_id)(i) = field_specs => (dom(field_specs)<|tables(table_id)(j) = field_specs & tables_keys(table_id)<|(tables(table_id)(i)<+field_updates) = tables_keys(table_id)<|(tables(table_id)(j)<+field_updates) => i = j) & (not(dom(field_specs)<|tables(table_id)(j) = field_specs) & tables_keys(table_id)<|(tables(table_id)(i)<+field_updates) = tables_keys(table_id)<|tables(table_id)(j) => i = j)))
+[zm]    /*i$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*j$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*dom(field_specs)<|tables(table_id)(i$0) = field_specs*/
+[mk]       ph(i$0,!i.(i : dom(tables(table_id)) & i : dom(rows_selected) => dom(field_specs)<|tables(table_id)(i) = field_specs))
+[zm]       /*i$0 : dom(tables(table_id))*/
+[mk]          pr
+[zm]       /*i$0 : dom(rows_selected)*/
+[mk]          pr
+[mk]    mh(not(dom(field_specs)<|tables(table_id)(j$0) = field_specs) & tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|tables(table_id)(j$0) => i$0 = j$0)
+[zm]    /*not(dom(field_specs)<|tables(table_id)(j$0) = field_specs)*/
+[mk]       pr
+[zm]    /*tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(j$0))
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0))
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|tables(table_id)(j$0))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]          ss
+[mk]          ov
+[zm]          /*j$0 : dom(rows_updated) => tables_keys(table_id)<|rows_updated(j$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[zm]          /*not(j$0 : dom(rows_updated)) => tables_keys(table_id)<|tables(table_id)(j$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]       ss
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0)*/
+[mk]          ov
+[zm]          /*i$0 : dom(rows_updated) => tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|rows_updated(i$0)*/
+[zm]             /*tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|rows_updated(i$0)*/
+[mk]                ph(i$0,!i.(i : dom(rows_updated) => rows_updated(i) = rows_selected(i)<+field_updates))
+[mk]                eh(rows_updated(i$0),rows_selected(i$0)<+field_updates,Goal)
+[zm]                /*tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|(rows_selected(i$0)<+field_updates)*/
+[mk]                   ah(rows_selected(i$0) = tables(table_id)(i$0))
+[zm]                   /*rows_selected(i$0) = tables(table_id)(i$0)*/
+[mk]                      pr
+[mk]                   eh(rows_selected(i$0),tables(table_id)(i$0),Goal)
+[zm]          /*not(i$0 : dom(rows_updated)) => tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]       eh(tables_keys(table_id)<|(tables(table_id)(i$0)<+field_updates),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0),Goal)
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]          eh(tables_keys(table_id)<|tables(table_id)(j$0),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0),Goal)
+[mk]    dcs(j$0 : dom(rows_updated) or j$0 : dom(tables(table_id))-dom(rows_updated))
+[mk]    ph(j$0,i$0,!(i,j).(i : dom(tables(table_id)) & j : dom(tables(table_id)) & dom(field_specs)<|tables(table_id)(i) = field_specs => (dom(field_specs)<|tables(table_id)(j) = field_specs & tables_keys(table_id)<|(tables(table_id)(i)<+field_updates) = tables_keys(table_id)<|(tables(table_id)(j)<+field_updates) => i = j) & (not(dom(field_specs)<|tables(table_id)(j) = field_specs) & tables_keys(table_id)<|(tables(table_id)(i)<+field_updates) = tables_keys(table_id)<|tables(table_id)(j) => i = j)))
+[zm]    /*j$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*i$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*dom(field_specs)<|tables(table_id)(j$0) = field_specs*/
+[mk]       ph(j$0,!i.(i : dom(tables(table_id)) & i : dom(rows_selected) => dom(field_specs)<|tables(table_id)(i) = field_specs))
+[zm]       /*j$0 : dom(tables(table_id))*/
+[mk]          pr
+[zm]       /*j$0 : dom(rows_selected)*/
+[mk]          pr
+[mk]    mh(not(dom(field_specs)<|tables(table_id)(i$0) = field_specs) & tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|tables(table_id)(i$0) => j$0 = i$0)
+[zm]    /*not(dom(field_specs)<|tables(table_id)(i$0) = field_specs)*/
+[mk]       pr
+[zm]    /*tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(j$0))
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0))
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|tables(table_id)(i$0))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]          ov
+[zm]          /*i$0 : dom(rows_updated) => tables_keys(table_id)<|rows_updated(i$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[zm]             /*tables_keys(table_id)<|rows_updated(i$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]                pr
+[zm]          /*not(i$0 : dom(rows_updated)) => tables_keys(table_id)<|tables(table_id)(i$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0)*/
+[mk]          ov
+[zm]          /*j$0 : dom(rows_updated) => tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|rows_updated(j$0)*/
+[zm]             /*tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|rows_updated(j$0)*/
+[mk]                ss
+[mk]                ph(j$0,!i.(i : dom(rows_updated) => rows_updated(i) = rows_selected(i)<+field_updates))
+[mk]                eh(rows_updated(j$0),rows_selected(j$0)<+field_updates,Goal)
+[zm]                /*tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|(rows_selected(j$0)<+field_updates)*/
+[mk]                   ah(rows_selected(j$0) = tables(table_id)(j$0))
+[zm]                   /*rows_selected(j$0) = tables(table_id)(j$0)*/
+[mk]                      pr
+[mk]                   eh(rows_selected(j$0),tables(table_id)(j$0),Goal)
+[zm]          /*not(j$0 : dom(rows_updated)) => tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]       eh(tables_keys(table_id)<|(tables(table_id)(j$0)<+field_updates),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0),Goal)
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]          eh(tables_keys(table_id)<|tables(table_id)(i$0),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0),Goal)
+[zm]          /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0)*/
+[mk]             eh(tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0),Goal)
+[mk]    ph(table_id,i$0,j$0,!(tid,i$0,j$0).(tid : dom(tables) & (i$0 : ROWS & j$0 : ROWS) & (i$0 : dom(tables(tid)) & j$0 : dom(tables(tid))) & tables_keys(tid)<|tables(tid)(i$0) = tables_keys(tid)<|tables(tid)(j$0) => i$0 = j$0))
+[zm]    /*i$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*j$0 : dom(tables(table_id))*/
+[mk]       pr
+[zm]    /*tables_keys(table_id)<|tables(table_id)(i$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(j$0))
+[mk]       ov(tables_keys(table_id)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(table_id)(i$0) = tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0))
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|tables(table_id)(i$0))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]          ov
+[zm]          /*tables_keys(table_id)<|rows_updated(i$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]             ss
+[mk]             pr
+[zm]          /*not(i$0 : dom(rows_updated)) => tables_keys(table_id)<|tables(table_id)(i$0) = tables_keys(table_id)<|tables(table_id)(i$0)*/
+[mk]       ah(tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|tables(table_id)(j$0))
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]          ov
+[zm]          /*j$0 : dom(rows_updated) => tables_keys(table_id)<|rows_updated(j$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[zm]             /*tables_keys(table_id)<|rows_updated(j$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]                pr
+[zm]          /*not(j$0 : dom(rows_updated)) => tables_keys(table_id)<|tables(table_id)(j$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]       eh(tables_keys(table_id)<|tables(table_id)(i$0),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0),Goal)
+[zm]       /*tables_keys(table_id)<|(tables(table_id)<+rows_updated)(i$0) = tables_keys(table_id)<|tables(table_id)(j$0)*/
+[mk]          eh(tables_keys(table_id)<|tables(table_id)(j$0),tables_keys(table_id)<|(tables(table_id)<+rows_updated)(j$0),Goal)
+[mk]    ov(j$0 : dom((tables<+{table_id|->(tables(table_id)<+rows_updated)})(tid)))
+[mk]    ph(tid,i$0,j$0,!(tid,i$0,j$0).(tid : dom(tables) & (i$0 : ROWS & j$0 : ROWS) & (i$0 : dom(tables(tid)) & j$0 : dom(tables(tid))) & tables_keys(tid)<|tables(tid)(i$0) = tables_keys(tid)<|tables(tid)(j$0) => i$0 = j$0))
+[zm]    /*tid : dom(tables)*/
+[mk]       pr
+[zm]    /*tables_keys(tid)<|tables(tid)(i$0) = tables_keys(tid)<|tables(tid)(j$0)*/
+[mk]       ov(tables_keys(tid)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(tid)(i$0) = tables_keys(tid)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(tid)(j$0))
+[mk]       ov(tables_keys(tid)<|(tables<+{table_id|->(tables(table_id)<+rows_updated)})(tid)(i$0) = tables_keys(tid)<|tables(tid)(j$0))
+ /*SUCCESS*/

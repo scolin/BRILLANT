@@ -1,0 +1,21 @@
+This example is an example of a database interface (aims at being such
+an example, rather) with the classical SQL request statements.  It is
+composed of only one machine, Database.mch, at the moment.  It allows
+specifying constraints (of the type "less than") on fields, and
+specifying keys (in the database domain, a key is a group of fields
+that allows to uniquely identify a row in a table).
+
+It is also a very good benchmark for provers that claim dealing well
+with universal quantification, as well as a benchmark for the human
+that will prove it.
+
+SC: it is probably the most complicated mechanized proof I have ever
+done at the time of writing. The file "update_equal.9.txt" contains
+the proof comands for the most difficult proof obligation of the
+machine, i.e. the verification that the operation "update_equal" keeps
+the unicity properties of the key of the table that is being updated.
+
+		OPO	PO	IPO
+Database	16	57	12
+
+Total		16	57	12
