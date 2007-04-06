@@ -13,9 +13,15 @@
 # i.e. son utilisation avec paramétrage est facultative
 
 
-TOPPATH = ..
+TOPPATH = .
 
 include $(TOPPATH)/make/Make.gen
+
+REALLY_QUIET=y
+export REALLY_QUIET
+
+# Silent make command
+MAKE=make -s
 
 DIRS += lib
 DIRS += blast

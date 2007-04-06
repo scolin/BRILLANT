@@ -1,8 +1,8 @@
 # $Id$ 
 
 # Setting default values for variables, allowing work in a single directory
-TOPPATH=../..
 BTYPERTOPPATH=..
+TOPPATH=$(BTYPERTOPPATH)
 include $(TOPPATH)/make/Make.gen
 include $(TOPPATH)/Makefile.odoc
 

@@ -1,0 +1,58 @@
+# This file is part of the Bcaml project
+#
+# Copyright INRETS-ESTAS 
+# contact  mailto:georges.mariano@inrets.fr
+# $Id$
+
+
+# Date ISO format
+DATEISO = $(shell date -I)
+
+# Version numbering
+DISTRIB = 0.35
+
+VERSION = $(DATEISO)
+
+# new Ocaml makefile (Markus -- new library building semantics )
+OCAMLMAKEFILE = $(TOPPATH)/make/OCamlMakefile
+
+
+# using ocaml-tools package for Debian
+# OCAMLMAKEFILE = /usr/share/ocaml-tools/OCamlMakefile
+# old OCAMLMAKEFILE = /usr/share/ocaml-tools/OcamlMakefile
+
+OCAMLDOT = ocamldot
+#OCAMLWEB = ocamlweb
+#LATEX = latex
+#DVIPS = dvips
+PDFLATEX = ps2pdf
+LATEX2HTML = hevea
+LATEX2HTMLOPTIONS = /usr/share/texmf/tex/latex/misc/ocamlweb.sty
+
+TEXDIR = tex
+HTMLDIR = html
+DVIDIR = dvi
+PSDIR = ps
+PDFDIR = pdf
+
+BCAMLRELEASE = bcaml-$(VERSION)
+
+MACHTYPE = $(shell uname -m)
+OSTYPE = $(shell uname -s)
+
+ARCH=native
+
+TAG=-$(VERSION)-$(ARCH)
+
+
+PARSERNAME = bparser
+GOPNAME = bgop
+UNFOLDNAME = bunfold
+TYPERNAME  = btyper
+BHLLNAME = bhll
+
+PARSEREXEC = $(PARSERNAME)$(TAG)
+GOPEXEC = $(GOPNAME)$(TAG)
+UNFOLDEXEC = $(UNFOLDNAME)$(TAG)
+TYPEREXEC  = $(TYPERNAME)$(TAG)
+BHLLEXEC = $(BHLLNAME)$(TAG)
