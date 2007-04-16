@@ -979,7 +979,7 @@ endif
 
 .PRECIOUS:		%.ml
 %.ml:			%.mll
-			$(OCAMLLEX) $(LFLAGS) $<
+			$(QUIET)$(OCAMLLEX) $(LFLAGS) $<
 
 .PRECIOUS:              %.ml %.mli
 %.ml %.mli:             %.mly

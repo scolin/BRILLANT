@@ -1,24 +1,41 @@
-$Id$
+# $Id$
 
-* Mettre ici l'historique des contributions principales brillant/bcaml
+Contributeurs toujours présents, avec leurs contributions :
+- Georges Mariano : idée(s) du projet, Makefiles, boulinette
+- Dorian Petit : bparser, bhll
+- Samuel Colin : gsl, bgop, bunfold 2e version, et fourre son nez dans
+toutes les autres contributions
+- Jérôme Rocheteau : voir BPhoX
 
-
+Historique des contributeurs, avec leur contribution initiale (encore
+à compléter) :
 
 2005
-	* Pierre Tisserant (mail?) -- ... compl�tez
-
-	* Vincent Szyndler (mail?) -- ... compl�tez
-
-	* Julien �lu (mail?) -- ... compl�tez 
+* Pierre Tisserant
+* Vincent Szyndler : oclb
+* Julien Élu : interfaçage avec XUL
 
 2004
 
 2003
+* Stéphane Leitao-Louro : chaîne des OPs vers BPhoX
+* Yann Picco : feuilles xsl, bhll/bunfold, 
+* Jérôme Rocheteau : prouveur BPhoX
 
 2002
 
 2001
+* Stéphanie Duroux
+* Arnaud Doniec ?
 
 2000
+* Samuel Colin
 
-Contact mailto:brillant-contact@gna.org
+1999
+* David Dubois : 
+
+1998
+* Dorian Petit : bparser
+
+
+Contact: brillant-devel@gna.org
