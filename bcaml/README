@@ -7,94 +7,67 @@ Bcaml
 	processing.
 
 	The distributions is provided as a set of (OCaml) 'modules' 
-	Each module implements a tool or a library
+	Each module implements a tool and/or a library
 
-	tools (names starting with b [except 'blast'!]
-		bparser 
-		bgop
+Architecture
+============
+We list here the main directories of BCaml and their purposes, in the
+order of dependency.
 
-	library (names starting with l)
-		lparser
-		lgop
+[3rdparty/]
+Contains the libraries BCaml depends on. They can have an existence on
+their own, and might even be found already built elsewhere (as a
+package in your favourite GNU/Linux distribution, for instance).
+  [xml] A library for reading/writing in xml format
 
-	each module should/will be provided with its own 'doc','test'
-	directory.
+[make/]
+Contains template makefiles used for building the rest of BCaml and
+defining configuration variables. If you consider contributing to
+Brillant/BCaml, you should use these makefiles (follow the example of
+the existing tools to know how)
 
-[blast]		B Language Abstract Syntactic Tree
---------------------------------------------------
+[base/]
+Contains everything needed for handling abstract structures of B
+projects and anything within, i.e. functions for handling Abstract
+syntax trees, projects graphs and xml input/output. If you consider
+contributing to Brillant/BCaml, you will include the libBcaml library
+built in [base/]
 
+[toolchain/]
+Contains what are considered required tools for developing a B project
+: a parser [bparser], a proof obligation generator [bgop] and an
+unfolder [bunfold] for later code generation. Contains also the
+corresponding libraries (in lib/ subdirectories) and a [gsl] library for
+weakest precondition calculus. This directory is not complete (a
+typechecker and a static checker are missing) but it is usable
 
-[lparser] 	Parsing library for the B language
---------------------------------------------------
-		
-builds		libBparser
-		
-
-[bparser] 	Parser for the B language
------------------------------------------
-
-builds		bparser
-
-
-[btyper]	Type cheking module (Mamoun Filali  filali@irit.fr)
------------------------------------
-
-builds 		btyper
-
-[lgop]		Library for Proof Obligation Generator
-------------------------------------------------------
-
-builds		libBgop
-
-[bgop]		Proof Obligation Generator
-------------------------------------------
-		An **experimental** proof obligation generator based on
-		the B-book indications.
-
-		bgop
+[extensions/]
+B extensions and their tools shall go here. As of now, there is only
+[bhll], a formulation of B modularity in terms of the HLL
+(Harper-Lillibridge-Leroy) system
 
 
+Requirements
+============
+bcaml is known to compile with the following versions of OCaml:
+- OCaml 3.09.2
 
 
-For more details see :
-	http://savannah.gnu.org/projects/brillant/
-
-Source distribution and binaries are available at
-	http://savannah.gnu.org/projects/brillant/
-
-Decompressing
-=============
-	If you download the source archive, decompress it
-		gunzip bcaml-n.k-src.tar.gz
-		tar -xvf bcaml-n.k-src.tar
-	This will result in a new directory bcaml-n.k
-
-Compiling
+Building
 =========
-** WARNING : 
-**	You need to install OCaml (>= 3.06) see http://caml.inria.fr
-
-        The tools (bparser, bgop and btyper)
-        ---------------------------------
-        Just : 'make all' in the source directory.
-
+- The tools/libraries: "make all" in any directory, but be aware that
+for tools in subdirectories, their dependencies must already be
+built. It you don't know what this means, just type "make all" at the
+root directory of bcaml
+- Documentation: not working yet, but shall be built with "make doc"
+under the same circumstances as above
+- Dependency graph: same as above, with "make depgraph" (the name of
+the target is not decided yet)
 
 Installing 
 ==========
-	1) type 'make install' in the BCaml directory (with id root)
-	2) tune the bcaml.conf to feet your needs 	  
-
-Quick test
-===========
-
-	1) The command 'bcaml' should display the status of your bcaml installation
-
-	2) 'bcaml run' to test bcaml on all the available projects
-
-
-
-	
-	
-----------------------------------------------------------------------------
-Copyright INRETS-ESTAS 2000,2001,2002 -- mailto:georges.mariano@inrets.fr
-----------------------------------------------------------------------------
+1) tune the make/Makefile.conf to fit your needs 	  
+2) type "make install" in the BCaml directory (with id root) for
+installing tools _and_ libraries (will change in the future)
+3) type "make install-doc" in the same context to install the
+documentation (not working yet)
