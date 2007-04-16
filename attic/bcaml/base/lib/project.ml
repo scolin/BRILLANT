@@ -1,6 +1,6 @@
 (* $Id$ *)
 
-open Parser_lib
+(* open Parser_lib *)
 
 (* *)
 open Bgraph 
