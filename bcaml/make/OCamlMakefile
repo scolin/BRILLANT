@@ -341,6 +341,21 @@ ifndef PS2PDF
 endif
 export PS2PDF
 
+ifndef OCAMLDOT
+  OCAMLDOT := ocamldot
+endif
+export OCAMLDOT
+
+ifndef OCAMLDOTFLAGS
+  OCAMLDOTFLAGS := 
+endif
+export OCAMLDOT
+
+ifndef DOT
+  DOT := dot
+endif
+export DOT
+
 ifndef OCAMLMAKEFILE
   OCAMLMAKEFILE := OCamlMakefile
 endif
@@ -865,6 +880,9 @@ pdfdoc:	doc/$(RESULT)/latex/doc.pdf
 # generates all supported forms of documentation
 doc: htdoc tidoc infodoc ladoc dvidoc psdoc pdfdoc
 
+# generates dependency graph
+depgraph: doc/$(RESULT)/$(RESULT)-graph.ps
+
 ###########################################################################
 # LOW LEVEL RULES
 
@@ -997,7 +1015,7 @@ endif
 
 .PRECIOUS:              %.ml %.mli
 %.ml %.mli:             %.mly
-			$(OCAMLYACC) $(YFLAGS) $<
+			$(QUIET)$(OCAMLYACC) $(YFLAGS) $<
 			$(QUIET)pp=`sed -n -e 's/.*(\*pp \([^*]*\) \*).*/\1/p;q' $<`; \
 			if [ ! -z "$$pp" ]; then \
 			  mv $*.ml $*.ml.temporary; \
@@ -1132,6 +1150,18 @@ doc/$(RESULT)/latex/doc.ps: doc/$(RESULT)/latex/doc.dvi
 
 doc/$(RESULT)/latex/doc.pdf: doc/$(RESULT)/latex/doc.ps
 	cd doc/$(RESULT)/latex && $(PS2PDF) $(<F)
+
+# .ml dependencies imply .mli dependencies, hence we don't take .mli
+# files into account
+doc/$(RESULT)/$(RESULT).dep: $(MLDEPS)
+	mkdir -p $(dir $@)
+	cat $^ >$@
+
+doc/$(RESULT)/$(RESULT).dot: doc/$(RESULT)/$(RESULT).dep
+	$(OCAMLDOT) $(OCAMLDOTFLAGS) $< >$@
+
+doc/$(RESULT)/$(RESULT)-graph.ps: doc/$(RESULT)/$(RESULT).dot
+	$(DOT) -Tps -o $@ $<
 
 define make_subproj
 .PHONY:

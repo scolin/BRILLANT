@@ -50,6 +50,9 @@ install-pdf: pdf
 	mkdir -p $(pdfdir)
 	$(INSTALL_DATA) doc/$(RESULT)/latex/doc.pdf $(pdfdir)
 
+#
+graph: depgraph
+
 ##
 uninstall::
 	-rm -f $(pdfdir)/doc.pdf $(psdir)/doc.ps $(dvidir)/doc.dvi $(htmldir)/*
