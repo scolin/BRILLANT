@@ -321,6 +321,11 @@ ifndef OCAMLDOC
 endif
 export OCAMLDOC
 
+ifndef MAKEINFO
+  MAKEINFO := makeinfo
+endif
+export MAKEINFO
+
 ifndef LATEX
   LATEX := latex
 endif
@@ -839,8 +844,17 @@ panc:	pack-native-code
 # generates HTML-documentation
 htdoc:	doc/$(RESULT)/html
 
+# generates TeXinfo-documentation
+tidoc:	doc/$(RESULT)/texinfo
+
+# generates TeXinfo-documentation
+infodoc:doc/$(RESULT)/texinfo/doc.info
+
 # generates Latex-documentation
 ladoc:	doc/$(RESULT)/latex
+
+# generates Dvi-documentation
+dvidoc:	doc/$(RESULT)/latex/doc.dvi
 
 # generates PostScript-documentation
 psdoc:	doc/$(RESULT)/latex/doc.ps
@@ -849,7 +863,7 @@ psdoc:	doc/$(RESULT)/latex/doc.ps
 pdfdoc:	doc/$(RESULT)/latex/doc.pdf
 
 # generates all supported forms of documentation
-doc: htdoc ladoc psdoc pdfdoc
+doc: htdoc tidoc infodoc ladoc dvidoc psdoc pdfdoc
 
 ###########################################################################
 # LOW LEVEL RULES
@@ -1057,7 +1071,7 @@ $(BCDIDIR)/%.di $(NCDIDIR)/%.di:	%.mli
 			    -pp "$$pp $(PPFLAGS)" $(DINCFLAGS) $< > $@; \
 			fi
 
-doc/$(RESULT)/html: $(DOC_FILES)
+doc/$(RESULT)/html: $(DOC_FILES) $(INTF)
 	rm -rf $@
 	mkdir -p $@
 	$(QUIET)pp=`sed -n -e '/^#/d' -e 's/(\*pp \([^*]*\) \*)/\1/p;q' $<`; \
@@ -1071,7 +1085,27 @@ doc/$(RESULT)/html: $(DOC_FILES)
 	  	$(INCFLAGS) $(DOC_FILES); \
 	fi
 
-doc/$(RESULT)/latex: $(DOC_FILES)
+doc/$(RESULT)/texinfo: $(DOC_FILES) $(INTF)
+	rm -rf $@
+	mkdir -p $@
+	$(QUIET)pp=`sed -n -e '/^#/d' -e 's/(\*pp \([^*]*\) \*)/\1/p;q' $<`; \
+	if [ -z "$$pp" ]; then \
+	  $(ECHO) $(OCAMLDOC) -texi $(OCAMLDOCFLAGS) $(INCFLAGS) \
+	  	$(DOC_FILES) -o $@/doc.texi; \
+	  $(OCAMLDOC) -texi $(OCAMLDOCFLAGS) $(INCFLAGS) $(DOC_FILES) \
+	  	-o $@/doc.texi; \
+	else \
+	  $(ECHO) $(OCAMLDOC) -pp \"$$pp $(PPFLAGS)\" -texi $(OCAMLDOCFLAGS) \
+	  	$(INCFLAGS) $(DOC_FILES) -o $@/doc.texi; \
+	  $(OCAMLDOC) -pp "$$pp $(PPFLAGS)" -texi $(OCAMLDOCFLAGS) \
+	  	$(INCFLAGS) $(DOC_FILES) -o $@/doc.texi; \
+	fi
+
+doc/$(RESULT)/texinfo/doc.info: doc/$(RESULT)/texinfo
+	cd doc/$(RESULT)/texinfo && \
+	  $(MAKEINFO) doc.texi
+
+doc/$(RESULT)/latex: $(DOC_FILES) $(INTF)
 	rm -rf $@
 	mkdir -p $@
 	$(QUIET)pp=`sed -n -e '/^#/d' -e 's/(\*pp \([^*]*\) \*)/\1/p;q' $<`; \
@@ -1087,10 +1121,13 @@ doc/$(RESULT)/latex: $(DOC_FILES)
 	  	$(INCFLAGS) $(DOC_FILES) -o $@/doc.tex; \
 	fi
 
-doc/$(RESULT)/latex/doc.ps: doc/$(RESULT)/latex
+doc/$(RESULT)/latex/doc.dvi: doc/$(RESULT)/latex
 	cd doc/$(RESULT)/latex && \
 	  $(LATEX) doc.tex && \
-	  $(LATEX) doc.tex && \
+	  $(LATEX) doc.tex
+
+doc/$(RESULT)/latex/doc.ps: doc/$(RESULT)/latex/doc.dvi
+	cd doc/$(RESULT)/latex && \
 	  $(DVIPS) $(DVIPSFLAGS) doc.dvi -o $(@F)
 
 doc/$(RESULT)/latex/doc.pdf: doc/$(RESULT)/latex/doc.ps

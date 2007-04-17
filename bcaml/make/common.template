@@ -1,0 +1,102 @@
+# $Id$
+
+include $(MAKEPATH)/Makefile.conf
+
+#
+help::
+	@echo "Self-help of the Makefile"
+	@echo "Format of the help:"
+	@echo "#Purpose (double ## means mandatory for GNU make good practices)"
+	@echo "Target: prerequisites"
+	@echo "(note: some targets may appear twice, because additional behaviour has "
+	@echo " been defined for them)"
+	@echo "######################################################################"
+	@GREP_OPTIONS="--color=auto" grep -B 1 '^[a-zA-Z%-]*\:' $(MAKEPATH)/common.template
+
+##
+all::
+
+## Installation
+install::
+
+##
+info: infodoc
+##
+dvi: dvidoc
+##
+html: htdoc
+##
+ps: psdoc
+##
+pdf: pdfdoc
+
+##
+install-dvi: dvi
+	mkdir -p $(dvidir)
+	$(INSTALL_DATA) doc/$(RESULT)/latex/doc.dvi $(dvidir)
+
+##
+install-html: html
+	mkdir -p $(htmldir)
+	$(INSTALL_DATA) doc/$(RESULT)/html/* $(htmldir)
+
+##
+install-ps: ps
+	mkdir -p $(psdir)
+	$(INSTALL_DATA) doc/$(RESULT)/latex/doc.ps $(psdir)
+
+##
+install-pdf: pdf
+	mkdir -p $(pdfdir)
+	$(INSTALL_DATA) doc/$(RESULT)/latex/doc.pdf $(pdfdir)
+
+##
+uninstall::
+	-rm -f $(pdfdir)/doc.pdf $(psdir)/doc.ps $(dvidir)/doc.dvi $(htmldir)/*
+	-rm -rf $(pdfdir) $(psdir) $(dvidir) $(htmldir)
+
+## Bad idea for bytecode executables, thus it does nothing
+install-strip:
+
+## Cleaning (cleans everything built, except configuration) -- provided by OCamlMakefile
+clean::
+	-rm -f TAGS
+
+## Cleaning and purging (deletes even configuration, keeps only sources)
+distclean: clean
+
+## like distclean, but keep libraries/binaries
+mostlyclean:
+	-rm -f $(TRASH) $(INTF) $(IMPL_CMO) $(IMPL_CMX) $(IMPL_ASM) $(IMPL_S) $(OBJ_FILES) $(PRE_TARGETS) 
+	-rm -rf $(BCDIDIR) $(NCDIDIR) $(MLDEPDIR)
+
+## clean all that can be rebuilt, thus distclean plus more
+maintainer-clean: distclean
+
+## Generates a TAGS file for use with emacs/vi
+TAGS:
+	otags $(SOURCES)
+
+# Build Linux packages (XX:TODO)
+packages:
+
+## Builds a tarball of the sources (not relevant here)
+dist: 
+
+## Unit tests go here, should work even when not installed
+check:
+
+## like check, but once installed. $bindir not in path
+installcheck:
+
+## build install dirs
+installdirs:
+
+
+include $(MAKEPATH)/OCamlMakefile
+
+# Emacs variables
+# 
+# Local Variables:
+# mode:makefile
+# End:

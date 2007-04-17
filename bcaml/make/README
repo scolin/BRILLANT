@@ -1,0 +1,37 @@
+# $Id$
+
+Files
+=====
+
+[common.template] Defines a default Makefile that can (and should) be
+further refined
+
+[exec.template] A redefinition of common.template for producing
+executables
+
+[library.template] same as above, for producing libraries
+
+[Makefile.conf] All the variables used for building/installing/etc go
+here
+
+[OCamlMakefile] A OCaml-oriented Makefile provided by Markus Mottl,
+patched to define additional behaviour
+
+
+Targets
+=======
+A Makefile for bcaml should be GNU-compliant, thus defines the
+following targets:
+
+all install install-html install-dvi install-pdf install-ps
+uninstall install-strip clean distclean mostlyclean
+maintainer-clean TAGS info dvi html pdf ps dist check installcheck
+installdirs
+
+All these targets are already defined in common.template, they can be
+overloaded (thanks to the double-colon semantics) to do additional
+commands (see library.template and exec.template for an example).
+
+Notes
+=====
+Html documentation generation is *long* with all the files.

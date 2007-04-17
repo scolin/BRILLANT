@@ -1,101 +1,31 @@
 # $Id$
 
 MAKEPATH=$(TOPPATH)/make
-include $(MAKEPATH)/Makefile.conf
-
-# This Makefile must provide the following targets for GNU compliancy
-# 
-# all install install-html install-dvi install-pdf install-ps
-# uninstall install-strip clean distclean mostlyclean
-# maintainer-clean TAGS info dvi html pdf ps dist check installcheck
-# installdirs
-
 
 #
-help:
-	@echo "Self-help of the Makefile"
-	@echo "Format of the help:"
-	@echo "#Purpose (double ## means mandatory for GNU make good practices)"
-	@echo "Target: prerequisites"
-	@echo "######################################################################"
+help::
 	@GREP_OPTIONS="--color=auto" grep -B 1 '^[a-zA-Z%-]*\:' $(MAKEPATH)/exec.template
 
 BCSUFFIX=_bc
 NCSUFFIX=_nc
 
 ##
-all: byte-code native-code
+all:: byte-code native-code
 
 ## Installation
-install: 
+install:: all
 	mkdir -p $(bindir)
 	$(INSTALL) $(RESULT)$(BCSUFFIX) $(bindir)
 	$(INSTALL) $(RESULT)$(NCSUFFIX) $(bindir)
 
 ##
-info:
-##
-dvi:
-##
-html:
-##
-pdf:
-##
-ps:
-##
-install-dvi:
-##
-install-html:
-##
-install-ps:
-##
-install-pdf:
+uninstall::
+	-rm -f $(bindir)/$(RESULT)$(BCSUFFIX)
+	-rm -f $(bindir)/$(RESULT)$(NCSUFFIX)
+	-rmdir $(bindir)
 
-##
-uninstall:
-	-rm -f $(libdir)/$(RESULT).cmxa $(libdir)/$(RESULT).a
-	-rm -f $(libdir)/$(RESULT).cma
-	-rmdir $(libdir)
+include $(MAKEPATH)/common.template
 
-## Bad idea for bytecode executables, thus it does nothing
-install-strip:
-
-## Cleaning (cleans everything built, except configuration) -- provided by OCamlMakefile
-clean::
-	-rm -f TAGS
-
-## Cleaning and purging (deletes even configuration, keeps only sources)
-distclean: clean
-
-## like distclean, but keep libraries/binaries
-mostlyclean:
-	-rm -f $(TRASH) $(INTF) $(IMPL_CMO) $(IMPL_CMX) $(IMPL_ASM) $(IMPL_S) $(OBJ_FILES) $(PRE_TARGETS) 
-	-rm -rf $(BCDIDIR) $(NCDIDIR) $(MLDEPDIR)
-
-## clean all that can be rebuilt, thus distclean plus more
-maintainer-clean: distclean
-
-## Generates a TAGS file for use with emacs/vi
-TAGS:
-	otags $(SOURCES)
-
-# Build Linux packages (XX:TODO)
-packages:
-
-## Builds a tarball of the sources (not relevant here)
-dist: 
-
-## Unit tests go here, should work even when not installed
-check:
-
-## like check, but once installed. $bindir not in path
-installcheck:
-
-## build install dirs
-installdirs:
-
-
-include $(MAKEPATH)/OCamlMakefile
 
 # Emacs variables
 # 
