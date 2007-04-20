@@ -16,23 +16,27 @@ Historique des contributeurs, avec leur contribution initiale (encore
 * Julien Élu : interfaçage avec XUL
 
 2004
+* Thomas Moniot : intégration de la conversion UML vers B dans Brillant
+* Jean-Luc Boulanger : intégration de postconditions, BDC dans bcaml (partie BDC en branche, mais ne sera vraisemblablement pas intégrée)
 
 2003
 * Stéphane Leitao-Louro : chaîne des OPs vers BPhoX
-* Yann Picco : feuilles xsl, bhll/bunfold, 
+* Yann Picco : feuilles xsl pour la génération de Code Ada,Eiffel,...
 * Jérôme Rocheteau : prouveur BPhoX
 
 2002
+* Nicolas Gaillard : makefiles pour la génération de documentation
+* Arnaud Doniec : intégration de btyper dans bhll
 
 2001
-* Stéphanie Duroux
-* Arnaud Doniec ?
+* Arnaud Doniec : bxml et feuilles de style
+* Stéphanie Duroux : intégration du couplage UML/B dans BCaml
 
 2000
 * Samuel Colin
 
 1999
-* David Dubois : 
+* David Dubois
 
 1998
 * Dorian Petit : bparser
