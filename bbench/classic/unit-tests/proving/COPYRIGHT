@@ -1,0 +1,20 @@
+This directory and all its subdirectories and files are redistributed
+under the terms specified in the LICENSE file (LGPL version 2.1).
+
+It is difficult to assign a copyright for mathematical formulas,
+especially when the axiomatic theory (here set theory) is widespread.
+
+As a rule of thumb, the copyright owner should be the one who has
+written the machines, hence here Samuel Colin (and by extension the
+members of the Brillant project) are the copyright owners.
+
+Let it be known that a more mathematical formulation is in the chapter
+2 of the BBook by Jean-Raymond Abrial. Adaptations and «implementation
+choices» had to be done, thus the machines can not be considered as a
+faithful translation of the formulas. They exist only for the purpose
+of being used as unit tests.
+
+As for the choice of the LGPL instead of the GFDL, I (SC) prefer to
+see B machines as programming code in this context, while in other
+contexts it might rather be seen as a highly formal form of
+documentation.

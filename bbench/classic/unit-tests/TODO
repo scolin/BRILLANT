@@ -1,0 +1,14 @@
+- Machines avec axiomes et théorèmes de la logique. Utiliser x : S (S
+<: GS), y : T (T <: GS) comme prédicats ? Des trucs dont on ne peut
+pas connaître la valeur de vérité, en tout cas
+
+- Machines avec définitions ensemblistes de base, pour vérifier la
+cohérence de celles-ci
+
+- Machines de vérification de parsing (prédicats, expressions,
+substitutions)
+
+- Machines de vérification de clauses de modularité (à générer
+automatiquement sur la base des tableaux du BBook, probablement). Ne
+pas oublier de prendre en compte les «bugs»
+

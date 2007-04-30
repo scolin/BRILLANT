@@ -1,0 +1,11 @@
+This directory contains unit tests directed at the prover. This means
+that all the machines should be parsed, typed, statically checked and
+proved (if possible, automatically) successfully.
+
+Their content comes from the chapter 2 of the BBook.
+
+Current state (tools used between parentheses):
+- Parsing: (human(SC))
+- typing: none
+- static checking: none
+- proof: none
