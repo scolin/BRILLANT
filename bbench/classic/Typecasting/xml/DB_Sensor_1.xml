@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
-<!DOCTYPE AMN SYSTEM "AMN.dtd">
-
-<AMN><REFINEMENT><Head><Id>DB_Sensor_1</Id><HeadPar></HeadPar></Head><ClausesList><REFINES><Id>DB_Sensor</Id></REFINES><SEES><Id>Types</Id></SEES><INCLUDES><instance><Id>AlarmDB</Id><ExprList></ExprList></instance></INCLUDES><PROMOTES><Id>new_alarm</Id><Id>number_of_active_alarms</Id></PROMOTES><INVARIANT><Predicate><Equal><Id>active_alarms</Id><Id>sensor_alarms</Id></Equal></Predicate></INVARIANT></ClausesList></REFINEMENT></AMN>
-

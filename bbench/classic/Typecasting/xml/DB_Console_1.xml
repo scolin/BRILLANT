@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
-<!DOCTYPE AMN SYSTEM "AMN.dtd">
-
-<AMN><REFINEMENT><Head><Id>DB_Console_1</Id><HeadPar></HeadPar></Head><ClausesList><REFINES><Id>DB_Console</Id></REFINES><SEES><Id>Types</Id></SEES><INCLUDES><instance><Id>AlarmDB</Id><ExprList></ExprList></instance></INCLUDES><PROMOTES><Id>reset_alarm</Id><Id>get_active_alarms</Id></PROMOTES><INVARIANT><Predicate><And><Equal><Id>console_alarms</Id><Id>alarms</Id></Equal><Equal><Id>active_alarms</Id><Image><Expr><Tilde><Expr><Id>alarms_status</Id></Expr></Tilde></Expr><Expr><SetCompr><Expr><Id>Active</Id></Expr></SetCompr></Expr></Image></Equal></And></Predicate></INVARIANT></ClausesList></REFINEMENT></AMN>
-
