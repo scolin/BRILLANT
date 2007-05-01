@@ -1,0 +1,166 @@
+#!/usr/bin/make -f
+
+# In the current directory
+
+# MACHINE components
+mchs=$(wildcard *.mch)
+# REFINEMENT components
+refs=$(wildcard *.ref)
+# IMPLEMENTATION components
+imps=$(wildcard *.imp)
+# BXML files 
+xmls=$(wildcard *.xml)
+
+
+# System commands
+MKDIR=@mkdir -p
+MV=mv -u -v
+RM=@rm -f
+
+# BRILLANT tools & stuff
+XSLDIR=/usr/share/brillant/bcaml/bxml/xsl
+# 
+xsldir=/usr/share/brillant/bcaml/bxml/xsl
+
+BOULINETTE=/usr/bin/boulinette
+
+BPARSER=-@bparser
+BGOP=-@bgop
+
+specdir=../spec
+
+xmldir=../xml
+
+texdir=../tex
+
+txtdir=../txt
+
+gopdir=../bgop
+
+# System level configuration (optional)
+#-include /etc/boulinette.conf
+
+# User level configuration (optional)
+#
+-include $(HOME)/.boulinette.conf
+
+help:
+	@grep \#\# ./boulinette
+
+all: dirs parsing latex txt typing gop clean
+
+dirs: ## 
+	$(MKDIR)  $(gopdir)
+	$(MKDIR)  $(xmldir)
+	$(MKDIR)  $(texdir)
+	$(MKDIR)  $(txtdir)
+	-chmod a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
+
+
+
+parsing: parsing-do parsing-post ## Parsing 
+
+parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
+	$(MKDIR) $(xmldir) ; 
+	$(MV) *.xml $(xmldir)
+
+parsing-post: check
+
+
+check: ## XML checking with rxp
+	-$(BOULINETTE)  -C $(xmldir) xmlcheck
+
+xmlcheck: $(xmls:.xml=.rxp)
+
+ 
+
+typing: typing-do ## Typing with btyper
+
+typing-do: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
+
+
+
+latex: latex-clean latex-do latex-post ## LaTeX 
+
+latex-clean:
+	-$(RM) $(texdir)/$@ ; rm *.tex
+
+latex-do:
+	-$(BOULINETTE)  -C $(xmldir) latex-clean
+	-$(BOULINETTE)  -C $(xmldir) latex-run	
+	-$(BOULINETTE)  -C $(xmldir) latex-post
+
+latex-run: $(xmls:.xml=.tex)
+
+latex-post:
+	$(MKDIR) $(texdir) ; $(MV) *.tex $(texdir)
+
+txt:  txt-clean txt-do txt-post
+
+txt-clean:  # removing previously generated txt-files
+	$(RM) $(txtdir)/$@
+
+txt-do: 
+	$(BOULINETTE) -s -C $(xmldir) txt-clean
+	$(BOULINETTE) -s -C $(xmldir) txt-run	
+	$(BOULINETTE) -s -C $(xmldir) txt-post
+
+txt-run: $(xmls:.xml=.txt)
+
+txt-post:
+	$(MKDIR)  $(txtdir) ; $(MV) *.txt $(txtdir)
+
+
+# Proof obligation generation
+
+gop: gop-pre gop-do
+
+gop-pre:
+	$(MKDIR)  $(gopdir)
+
+gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
+
+clean:
+#	-rm *.log
+
+.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp
+
+.xml.txt: $<
+	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
+
+.xml.tex: $<
+	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
+
+.xml.rxp: $<
+	-@rxp  -V $< 2> $@
+#
+.mch.gop: $<
+	@echo $<
+	-$(BGOP) --dest $(gopdir)  $<
+
+.ref.gop: $<
+	-$(BGOP) --dest $(gopdir)  $<
+
+.imp.gop: $<
+	-$(BGOP) --dest $(gopdir)  $<
+
+.mch.mtc: $<
+	-btyper $< > $@
+
+.ref.rtc: $<
+	-btyper $< > $@
+
+.imp.itc: $<
+	-btyper $< > $@
+#
+.mch.xml: $<
+	@echo $<
+	-$(BPARSER) $< > $@
+
+.ref.xml: $<
+	@echo $<
+	-$(BPARSER) $< > $@
+
+.imp.xml: $<
+	@echo $<
+	-$(BPARSER) $< > $@
