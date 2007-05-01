@@ -1,0 +1,19 @@
+bbench/classic/unit-tests/proving/
+
+			bparser	bgop	
+Derived_constructs	ok(1)
+Equality_laws_compose	ok	ok
+Equality_laws_dom	
+Equality_laws_domres	ok	ok
+Equality_laws_domsub	ok	ok
+Equality_laws_funct	
+Equality_laws_id	ok	ok
+Equality_laws_image	ok	ok
+Equality_laws_inverse	ok	ok
+Equality_laws_override	ok	ok
+Equality_laws_ran	ok	ok
+Inclusion_laws		ok	ok
+Membership_laws
+Monotonicity_laws
+
+(1) sauf Derived_constructs / model
