@@ -22,10 +22,10 @@ XSLDIR=/usr/share/brillant/bcaml/bxml/xsl
 # 
 xsldir=/usr/share/brillant/bcaml/bxml/xsl
 
-BOULINETTE=/usr/bin/boulinette
+BOULINETTE=boulinette
 
-BPARSER=-@bparser
-BGOP=-@bgop
+BPARSER=-@bparser_nc
+BGOP=-@bgop_nc
 
 specdir=../spec
 
