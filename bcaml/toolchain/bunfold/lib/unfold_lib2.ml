@@ -524,10 +524,6 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
 	  Blast_mk.mk_SubstPrecondition c (expandSubstitution s)
-    | Blast.SubstPost(_) ->
-	let c=Subst_acc.cond_from subst in
-	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstPost (expandSubstitution s) c
     | Blast.SubstAssertion(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in

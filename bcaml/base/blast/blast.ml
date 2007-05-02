@@ -163,7 +163,6 @@ and
    | SubstBecomeSuch of id list * predicate
    | SubstSetIn of id list * expr 
    | SubstInstanciation of id list * expr list * substitution
-   | SubstPost of substitution * predicate
  and
    ids = id list
  and   id =

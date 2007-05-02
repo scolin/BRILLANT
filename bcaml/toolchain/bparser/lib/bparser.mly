@@ -15,7 +15,7 @@ let thisdebug s = (prerr_string s ; prerr_newline()) ;;
 
 let make_subst subst vend =
   match vend with
-    Some(p) -> SubstPost(subst,p)
+(*    Some(p) -> SubstPost(subst,p) *)
   | None -> subst
 ;;
 

@@ -12,7 +12,6 @@ let subst_from subst=
   match subst with
   | SubstBlock(s) -> s
   | SubstPrecondition(_,s) -> s
-  | SubstPost(s,_) -> s
   | SubstAny(_, _, s) -> s 
   | SubstWhile(_, s, _, _) -> s
   | SubstVar(_, s) -> s
@@ -30,7 +29,6 @@ let subst_from subst=
 let cond_from subst=
   match subst with
   | SubstPrecondition(c,_) -> c
-  | SubstPost(_,c) -> c
   | SubstAny(_, c, _) -> c 
   | SubstLet(_, c, _) -> c
   | SubstWhile(c, _, _, _) -> c

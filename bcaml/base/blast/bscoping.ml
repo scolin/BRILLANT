@@ -802,5 +802,4 @@ and
         (SubstSetIn(fst(scope_ids_value scope_env ids),
 		    fst(scope_expr scope_env expr)),
 	 scope_env)
-    | SubstPost(_) -> raise (Error.Not_implemented("bscoping:scope_substitution:SubstPost"))
     | SubstInstanciation(_) -> invalid_arg "bscoping:scope_substitution:SubstInstanciation"

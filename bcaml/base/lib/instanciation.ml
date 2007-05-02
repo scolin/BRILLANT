@@ -170,11 +170,6 @@ and
       let c=cond_from subst in
       let s=subst_from subst in
 	mk_SubstPrecondition (replace_pred x e c) (replace_subst x e s)
-(*  | SubstPost(_) ->
-      let c=cond_from subst in
-      let s=subst_from subst in
-	mk_SubstPost (replace_subst x e s) (replace_pred x e c) 
-*)
   | SubstAssertion(c,s) ->
       let c=cond_from subst in
       let s=subst_from subst in
@@ -431,12 +426,6 @@ and
 	  mk_SubstPrecondition
 	    (id_subst_pred x y c)
 	    (id_subst_subst x y s)
-(*    | SubstPost(_) ->
-	let c=cond_from subst in
-	let s=subst_from subst in
-	  mk_SubstPost
-	    (id_subst_subst x y s)
-	    (id_subst_pred x y c)*)
     | SubstAssertion(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
@@ -743,10 +732,6 @@ let rec apply_inner_instanciations subst=
 	let c=cond_from subst in
 	let s=subst_from subst in
 	  mk_SubstPrecondition c (apply_inner_instanciations s)
-(*    | SubstPost(_) ->
-	let c=cond_from subst in
-	let s=subst_from subst in
-	  mk_SubstPost (apply_inner_instanciations s) c*)
     | SubstAssertion(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
@@ -1188,9 +1173,6 @@ and
 		    map_substitution map_id st_table rename_list subst2)
   | SubstSkip -> 
       SubstSkip
-(*
-  | SubstPost(_) -> raise (Error.Not_implemented("instanciation:map_substitution:SubstPost")) 
-*)
   | SubstInstanciation(_) -> invalid_arg "instanciation:map_substitution:SubstInstanciation"
 and 
     map_substitution_option map_id st_table rename_list substOption =
@@ -1348,9 +1330,6 @@ and
       SubstParallel(replace_operCall_substitution opl subst1,
                     replace_operCall_substitution opl subst2)
   | SubstSkip -> SubstSkip
-(*
-  | SubstPost(_) -> raise (Error.Not_implemented("instanciation:replace_operCall_substitution:SubstPost"))
-*)
   | SubstInstanciation(_) -> invalid_arg "instanciation:replace_operCall_substitution:SubstInstanciation"
 and
     replace_operCall_substitution_option opl substOption =

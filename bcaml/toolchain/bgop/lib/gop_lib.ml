@@ -142,10 +142,6 @@ let rec expand_substitution project mchid subst=
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
 	  Blast_mk.mk_SubstPrecondition c (expand_substitution project mchid s)
-    | Blast.SubstPost(_) ->
-	let c=Subst_acc.cond_from subst in
-	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstPost (expand_substitution project mchid s) c
     | Blast.SubstAssertion(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
