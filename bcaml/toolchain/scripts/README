@@ -1,0 +1,27 @@
+
+==========
+Boulinette (a "moulinette" for B)
+==========
+
+(basic) requirements
+--------------------
+
+- bparser and bgop tools installed (and available in the execution PATH)
+
+- (optional) rxp, the validating XML parser
+
+
+(basic) usage
+-------------
+
+- boulinette is intended to be called *from the specification directory* !
+
+- 'boulinette parsing' should apply the parser on every *.mch, *.ref, *.imp in the current (specification) directory
+
+- 'boulinette gop' should apply the gop on every *.mch, *.ref, *.imp in the current (specification) directory
+
+(enhanced) usage
+----------------
+
+- not yet documented (just look at the code ;-)
+
