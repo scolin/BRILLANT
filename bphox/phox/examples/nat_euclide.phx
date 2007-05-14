@@ -61,7 +61,7 @@ left H1.
 left H1.
 rewrite H2.
 intro.
-instance ?1 (S x0).
+instance ?1 (S z).
 intro.
 intro.
 intro.
@@ -75,7 +75,7 @@ left H1.
 left H1.
 rewrite H2.
 intro.
-instance ?1 (S x0).
+instance ?1 (S z).
 intro.
 intro.
 intro.
@@ -219,7 +219,7 @@ fact (* induction on divisibility *) div.rec.N
                                    -> /\y:N  (x | y -> X x y)).
 intro 8.
 left H3.
-prove /\y:N(y = d*x -> X x y).
+prove /\y:N(y = z*x -> X x y).
 (* rmh H2 H4. avec -i *)
 rmh H2 H3 H5.
 (* elim H3. avec -i *)
@@ -522,11 +522,14 @@ intros.
 apply -5H1 div.lesseq.N.
 apply -5H2 div.lesseq.N.
 left G.
+select 2.
 left G0.
+select 2.
 elim lesseq.anti_sym.N.
 trivial =H H0 H1 H4.
 (* rewrite_hyp H1 H4. left H1. trivial. *)
 left G0.
+select 2.
 trivial = H H0 H2 H3.
 trivial = H3 H4.
 save.
@@ -564,8 +567,10 @@ print div.lesseq_left.N.
 elim div.lesseq_left.N with ? and H0 ;; Try intros.
 trivial.
 left H1.
+select 2.
 trivial.
 left H1.
+select 2.
 rewrite_hyp H0 H1 calcul.div.N.
 trivial.
 trivial.
@@ -580,11 +585,14 @@ elim  div.lesseq_left.N with ? and H0 ;; Try intros.
 trivial.
 left H1 ;; Try trivial 0.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 calcul.div.N.
 trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 (* rewrite_hyp H0 H1 calcul.div.N ne fonctionne pas : rewrite failed ! *)
 rewrite_hyp H0 H1.
 rewrite_hyp H0  calcul.div.N ;; trivial.
@@ -603,17 +611,22 @@ elim  div.lesseq_left.N with ? and H0 ;; Try intros.
 trivial.
 left H1 ;; Try trivial 0.
 left H1 ;; Try trivial 0. 
+select 2.
 (* le Try qui échoue interrompt la suite de calculs donc 
 left H1 ;; Try trivial 0 ;; rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 ne fonctionne pas. *)
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial.
 save.
@@ -626,24 +639,34 @@ intros.
 elim  div.lesseq_left.N with ? and H0 ;; Try intros.
 trivial.
 left H1 ;; Try trivial 0.
+select 2.
 trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial 0.
+select 2.
 rewrite_hyp H0 H1 ;; rewrite_hyp H0 calcul.div.N ;; trivial.
 left H1 ;; Try trivial.
 save.

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			data_base.mli			*)
 (*######################################################*)
@@ -73,6 +73,7 @@ module type Base = sig
 
   val capsule_object : string -> symbol -> int -> obj
   val is_capsule : obj -> bool
+  val rename_capsule : obj -> string -> unit -> unit
 
   val dummy_base : unit -> base
 

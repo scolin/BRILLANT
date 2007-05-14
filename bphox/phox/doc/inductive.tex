@@ -1,4 +1,4 @@
-% $State$ $Date$ $Revision$
+% $State: Exp $ $Date$ $Revision$
 
 \chapter{Inductive predicates and data-types.}
 
@@ -94,7 +94,7 @@ The definition of inductive data-types is similar. Let us start with
 an example:
 
 \begin{verbatim}
- Data List A l =
+ Data List A =
   nil : List A nil
 | cons x l : A x -> List A l -> List A (cons x l)
 .
@@ -112,14 +112,22 @@ definition to define the predicate \verb#List# and the corresponding
 lemmas:
 
 \begin{verbatim}
- Inductibe List A l =
+ Inductive List A l =
   nil : List A nil
 | cons : /\x,l (A x -> List A l -> List A (cons x l))
 .
 \end{verbatim}
 
+There is also a syntax more similar to ML:
 
-The general syntax is:
+\begin{verbatim}
+type List A =
+  nil  List A nil
+| cons of A and List A
+.
+\end{verbatim}
+
+The general syntax is (\verb#Data# can be replaced by \verb#type#):
 
 \begin{center}
 \begin{tabular}{l}
@@ -128,10 +136,12 @@ The general syntax is:
 \hspace{1cm} \verb#[# {\it alpha-ident} \verb#]# {\it syntax} \\
 \verb#Data# {\it syntax} $[$ \verb#-ce# $]$ $[$ \verb#-cc# $]$ $[$
 \verb#-nd# $]$ $[$ \verb#-ty# $]$ = \\
-\hspace{1cm} {\it constr-def}  $[$ \verb#-ci# $]$ $[$ \verb#-ni# $]$ : {\it expr} \\
+\hspace{1cm} {\it constr-def}  $[$ \verb#-ci# $]$ $[$ \verb#-ni# $]$ :
+{\it expr} $|$ \\
 \hspace{1cm} $\{$ \verb#|#  {\it constr-def}  $[$ \verb#-ci# $]$  $[$
 \verb#-ni# $]$ : {\it expr} $\}$
-\end{tabular}
+\hspace{1cm} $\{$ \verb#|#  {\it constr-def}  $[$ \verb#-ci# $]$  $[$
+\verb#-ni# $]$ \verb#of# {\it expr} $[$ \verb#and# {\it expr} \dots $]$ \end{tabular}
 \end{center}
 
 We can remark three new options: \verb#-nd# to tell PhoX not to generate
@@ -148,7 +158,7 @@ constructor, but one still need to give an alphanumeric identifier
 Here is an example with a special syntax:
 
 \begin{verbatim}
-Data List A l =
+Data List A =
   nil : List A nil
 | [cons] rInfix[3.0] x "::" l : A x -> List A l -> List A (x::l)
 .

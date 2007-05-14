@@ -1,4 +1,4 @@
-(* $State$ $Date$ $ReVision: 1.6 $ *)
+(* $State: Exp $ $Date$ $ReVision: 1.6 $ *)
 (*######################################################*)
 (*			lambda_util.ml			*)
 (*######################################################*)
@@ -256,7 +256,7 @@ let rec order t = match norm2 t with
   KArrow(k,k') -> max (1 + order k) (order k')
 | _ -> 1
 
-let norm_expr, norm_sexpr, norm_st_expr, norm_lexpr, norm_ldexpr, norm_lsexpr =
+let norm_expr, norm_sexpr, norm_env_expr, norm_st_expr, norm_lexpr, norm_ldexpr, norm_lsexpr, subst_expr =
   let stack = ref [] and env = ref [] and depth = ref 0 and odepth = ref 0 in
   let open_def = ref (fun _ -> false) in
   let open_cst = ref (fun _ -> None) in
@@ -312,6 +312,9 @@ let norm_expr, norm_sexpr, norm_st_expr, norm_lexpr, norm_ldexpr, norm_lsexpr =
      (fun e s -> getu:= getuvar;reset_open ();
 	         stack:=List.map (fun x -> (x,[],0)) s;
                  env:=[];depth:=0;odepth:=0;reset_open ();f e),
+     (fun e genv -> getu:= getuvar;reset_open (); stack:=[];
+                 env:=List.map (fun x -> A(x,[],0)) genv;
+                 depth:=0;odepth:=0;reset_open ();f e),
      (fun e s -> getu:= getuvar;reset_open ();
 	         stack:=List.map (fun (x,_ (*:kind*)) -> (x,[],0)) s;
                  env:=[];depth:=0;odepth:=0;f e),
@@ -322,7 +325,9 @@ let norm_expr, norm_sexpr, norm_st_expr, norm_lexpr, norm_ldexpr, norm_lsexpr =
 	         stack:=[];env:=[];depth:=0;odepth:=0;f e),
      (fun ma e s -> getu:=(fun n -> Map.find n ma);reset_open ();
 	         stack:=List.map (fun x -> (x,[],0)) s;
-                 env:=[];depth:=0;odepth:=0;f e)
+                 env:=[];depth:=0;odepth:=0;f e),
+     (fun ma e -> getu:=(fun n -> try List.assoc n ma with Not_found -> getuvar n);reset_open ();
+	         stack:=[];env:=[];depth:=0;odepth:=0;f e)
 
 let rec eta_red = function
   EAbs(_,e',_) as e -> 
@@ -665,6 +670,33 @@ let rec fn e1 e2 = match e1,e2 with
 | _ -> false in
 fn e1 e1' & fn e2 e2'
 
+
+let eqi_expr (rl,e1,e2) (rl',e1',e2') = 
+let rec fn e1 e2 = match e1,e2 with
+  (EVar n), (EVar m) -> n = m
+| (UCst (n,_)), (UCst (m,_)) -> n = m
+| (Path (path,e)), (Path (path',e')) -> equal_path' path path' & fn e e'
+| (UVar (n,_) as t1), (UVar (m,_) as t2) -> 
+    (try fn (Map.find n rl) t2 with Not_found -> 
+    try fn t1 (Map.find m rl') with Not_found -> 
+    n = m)
+| (UVar (n,_) as t1), t2 -> 
+    (try fn (Map.find n rl) t2 with Not_found -> false) 
+| t1, (UVar (m,_) as t2) -> 
+    (try fn t1 (Map.find m rl') with Not_found -> false)
+| (EAtom (o,k)), (EAtom (o',k')) -> (o == o') & (List.for_all2 equal_kind k k')
+| (EApp(t1,t2)), (EApp(t1',t2')) -> 
+    (fn t1 t1') & (fn t2 t2') 
+| (EAbs (_,t,k)), (EAbs (_,t',k')) -> (equal_kind k k') & (fn t t')
+| (EAbs (_,t,_)), t' -> 
+    (fn t (EApp((lift t'),EVar 0)))
+| t, (EAbs (_,t',_)) -> 
+    (fn (EApp((lift t),EVar 0)) t')
+| EData d, EData d' -> Data.eq_data d d'
+| _ -> false in
+fn e1 e1' & fn e2 e2'
+
+
 let rec cmp_kind t1 t2 = match norm t1, norm t2 with
   | Unknown, Unknown -> 
       0
@@ -925,6 +957,12 @@ let rec path_diff k k' =
       1 + (path_diff k k')
   | _ -> failwith "bug in path_diff"
 
+let expr_local s =
+  let rec f = function
+      [] -> raise Not_found
+    | (b,c)::l -> if equal_expr s c then b else f l
+  in f !cur_local.cst_def
+
 let rec head  = function
   EApp(t,_) -> head t
 | EAbs(_,t,_) -> head t
@@ -932,6 +970,14 @@ let rec head  = function
 | UVar (p,_) -> (try head (getuvar p) with Not_found -> (Uveq,dummy_obj))
 | UCst (p,_) -> (Uneq p,dummy_obj)
 | _ -> (Alleq,dummy_obj)
+
+let rec assoc_eq o l = match o, l with
+  (_, []) -> raise Not_found
+| Uneq n, (Uneq n',x)::l when n == n' -> x
+| Oneq o, (Oneq o',x)::l when o == o' -> x
+| Alleq, (Alleq,x)::l -> x
+| Uveq, (Uveq,x)::l -> x
+| _, _:: l -> assoc_eq o l
 
 let rec count_lambdas =  function
   EAbs(_,t,_) -> 1 +  count_lambdas t
@@ -974,7 +1020,7 @@ let rec equal_kind_no_unif t1 t2 = match norm2 t1, norm2 t2 with
     (KVar ptr), (KVar ptr') ->
       ptr == ptr'
   | KAtom (n, ln), KAtom (m, lm) -> 
-      n = m && List.for_all2 equal_kind_no_unif ln lm
+      n == m && List.for_all2 equal_kind_no_unif ln lm
   | (KBVar n), (KBVar m) -> n = m
   | (KArrow (t1,t2)), (KArrow (t1',t2')) -> 
        equal_kind_no_unif t1 t1' && equal_kind_no_unif t2 t2'
@@ -1207,7 +1253,7 @@ let add_Equations sym rf o2 ld e1 e2 nl e3 k cl sy ncond exported =
     let l = eqhash_find old rf in
     let rec add acc = function
       (o2',e1',e2',nl',k',sy',eqtl as tpl)::l ->
-        if sy <> sy' or o2 <> o2' or not (equal_kind k k')
+        if sy <> sy' or o2 != o2' or not (equal_kind k k')
           then add (tpl::acc) l
         else (try
           let perm = eqcmp e1 e2 e1' e2' in
@@ -1239,6 +1285,12 @@ let add_Equations sym rf o2 ld e1 e2 nl e3 k cl sy ncond exported =
   | Exit -> 
       print_string "Warning: equation already exists"; print_newline ()
 
+let equal_rule_option o1 o2 =
+  match o1, o2 with
+    Elim_opt l1, Elim_opt l2 -> l1 = l2
+  | Intro_opt(n1,None), Intro_opt(n2,None) -> n1 = n2
+  | Intro_opt(n1,Some o1), Intro_opt(n2,Some o2) -> o1 == o2
+
 let add_Rules sym rf s expr expr' pat n ln order exported =
   let expr = ctexpr_copy expr in
   let old = get_Rules (get_ext_tbl sym) in
@@ -1249,7 +1301,7 @@ let add_Rules sym rf s expr expr' pat n ln order exported =
       let oexpr,oexpr',opat,on,oln,order,oex = List.assoc s l in
       if not 
          (oexpr' == expr' &
-          n = on & ln = oln & (oex or not exported)) then
+          n = on & equal_rule_option ln oln & (oex or not exported)) then
 	begin
           print_string "Error: Can't add the rule \"";
 	  print_string (get_name expr');

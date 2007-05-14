@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*header 1998/09/08
 
 	title = "The boolean"
@@ -175,11 +175,13 @@ Local lemma (*  The predicate [ ifP ] defines a function  *) ifP_unique
 	/\b:B/\x,y\/!z  ifP b x y z.
 intros.
 left H.
+select 2.
 intros.
 intro r.
 trivial.
 intros.
 left H2.
+select 2.
 elim H2 with [r].
 elim H0.
 elim H2.

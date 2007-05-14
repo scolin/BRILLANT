@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			parser.ml			*)
 (*######################################################*)
@@ -89,13 +89,23 @@ and parse_kind_argl n str =
     [<  'Kwd ","; k = parse_kind_aux; l = parse_kind_argl (n-1) >] -> k::l
   
 and parse_kind_aux = parser
-  [< t = parse_kind_atom; t' = parse_kind_suit t >] -> t'
+  [< t = parse_kind_aux2; t' = parse_kind_suit t >] -> t'
 
 and parse_kind_suit t str = match str with parser
   [< 'Kwd "->"; 
-     t' = parse_kind_atom ?? serror "a kind" str ; 
+     t' = parse_kind_aux2 ?? serror "a kind" str ; 
      t'' = parse_kind_suit t' >] ->
        KArrow(t,t'')
+| [< >] -> t
+
+and parse_kind_aux2 = parser
+  [< t = parse_kind_atom; t' = parse_kind_suit2 t >] -> t'
+
+and parse_kind_suit2 t str = match str with parser
+  [< 'Kwd "*"; 
+     t' = parse_kind_atom ?? serror "a kind" str ; 
+     t'' = parse_kind_suit2 t' >] ->
+       KAtom(sym_get "product",[t;t''])
 | [< >] -> t
 
 let parse_kind s = let k = parse_kind_aux s in reset_kvar (); k
@@ -114,7 +124,7 @@ let set_proof_mode, not_proof_mode, get_goal =
   (function () -> parse_goal := not_proof),
   (function n -> !parse_goal n)
 
-let reserved = ["with"; "and"; "then"; "let"; "show"; "assume"; "deduce"; "trivial"; "by"; "named"; "begin"; "end";"match"; "of"; "function"]
+let reserved = ["with"; "and"; "then"; "let"; "show"; "assume"; "deduce"; "trivial"; "by"; "named"; "begin"; "end";"match"; "of"; "function"; "unknown"; "discover"]
 
 let is_ident = function
   Ident s ->
@@ -204,6 +214,8 @@ let apply_tperm p l = match p with
 
 let cur_env = ref 0
 
+let inlet = ref false
+
 let rec parse_prefix s = 
   let tok = stream_check (is_prefix) s in
   let (sy,o,perm) = sy_prefix tok in
@@ -258,7 +270,9 @@ and parse_semi semi =
 
 and parse_semii semi = 
   if semi = Nosemi then raise Stream.Failure else parser
-  [< t = parse_infix_bind (EVar 0) >] -> t
+  [< t = (if !inlet then 
+    fun st -> fst (parse_infix (EVar 0) min_level max_level st) else
+    parse_infix_bind (EVar 0)) >] -> t
 
 and parse_type_ass (_,coma,semi as l) str tstr = match tstr with parser
   [< 'Kwd ":<"; 
@@ -460,6 +474,7 @@ and parse_atom tstr = match tstr with parser
      lt = parse_aux max_level ?? serror "an expression" tstr; 
      'Rpar ?? serror ")" tstr >] -> lt
 | [< 'Uid n >] -> new_ivar n
+| [< 'Unid n >] -> new_ivar (get_uvar_by_name n)
 
 and parse_infix_suit lt ll lr = parser
   [< lt',ll' = parse_infix lt ll lr; t = parse_infix_suit lt' ll' lr >] -> t
@@ -793,6 +808,11 @@ let syntax_of_string b s =
   let strm = stream_map next_token cstrm in
   let (s,sy,_) = parse_syntax_def b strm in 
   s, sy
+
+let expr_of_string s = 
+  let cstrm = Stream.of_string s in
+  let strm = stream_map next_token cstrm in
+  parse_expr strm 
 
 let rec parse_renaming str = 
   let default = ref "" in

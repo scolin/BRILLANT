@@ -1,4 +1,4 @@
-% $State$ $Date$ $Revision$
+% $State: Exp $ $Date$ $Revision$
 
 
 \section{Proof commands.}\label{proof-commands}
@@ -442,10 +442,10 @@ Old syntax for apply, don't use it ! See {\tt elim}.
 
   Equivalent to {\tt elim absurd. intro.}
 
+\item[{\tt by\_contradiction.}\idx{by\_contradiction}]
 
-  
+  Equivalent to {\tt elim contradiction. intro.}
 
-  
 \item[{\tt from {\em expr}.}\idx{from}]
 
   Try to unify {\tt\em expr} (which can be a formula or a
@@ -491,13 +491,14 @@ proved
 
 
 \item[{\tt left {\em hypname} \{{\em num} | {\em ident\_list}\}.}\idx{left}]
-  
+
   An elimination rule whose conclusion can be any formula is called a left
   rule. The left command applies left rules to the hypothesis of name {\em
   hypname}. If an integer {\em num} is given, then {\em num} left rule are
   applied. If a list of identifier is given, they are used when the left rule
   needs to generate new names (like the standard left rule for the existential
-  quantifier).
+  quantifier) or when there is a choice of left rules, in this case
+  you give the abbreviated name of the rule (see {\tt intro}).
 
   \begin{verbatim}
 >phox> goal /\X,Y (\/x (X x or Y) -> Y or \/x X x).

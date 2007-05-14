@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (* Propositionnal calculus and other basic stuff *)
 
 (*header
@@ -47,7 +47,8 @@ save.
 
 (*endprop *)
 
-new_elim -n -i $& s conjunction.left.
+new_elim -n -i $& s conjunction.left. 
+(* do not change the abbreviated name s, it is used in the code (bad hack) *)
 new_elim $& l conjunction.left.elim.
 new_elim $& r conjunction.right.elim.
 close_def $&.
@@ -131,7 +132,7 @@ new_elim -i False n false.elim.
 
 close_def False.
 
-proposition contradiction 
+proposition not.elim 
   /\X,Y (X -> ~ X -> Y).
 trivial.
 save.
@@ -166,6 +167,7 @@ proposition exists.elim
 trivial.
 save.
 new_elim -i $\/ l exists.elim.
+(* do not change the abbreviated name l, it is used in the code (bad hack) *)
 
 close_def $\/.
 
@@ -323,6 +325,13 @@ intros.
 elim peirce_law.
 axiom H.
 save absurd.
+
+proposition contradiction
+	 /\X(~ ~ X -> X).
+intros.
+elim peirce_law.
+trivial.
+save contradiction.
 
 proposition excluded_middle 
 	/\X (X or ~X).
@@ -513,4 +522,15 @@ def_thlist demorganr =
   conjarrowright.demorgan
   negation.demorgan. 
 
+def Prefix "Let" \e'\ "=" e "inside" e' = e' e.
+(* Let x= e inside e' = (\x e') e *)
+  
 
+
+proposition and_arrow /\X,Y,Z ((X & Y -> Z) -> X -> Y -> Z).
+trivial.
+save and_arrow.
+
+proposition exists_arrow /\X,Z ((\/x X x -> Z) -> /\x (X x -> Z)).
+trivial.
+save exists_arrow.

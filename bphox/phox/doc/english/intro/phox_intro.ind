@@ -1,0 +1,33 @@
+\begin{theindex}
+
+  \item \verb~Cst~, 6
+  \item \verb~Import~, 7
+  \item \verb~Sort~, 6
+  \item \verb~apply~, 11
+  \item \verb~auto~, 13
+  \item \verb~axiom~, 10
+  \item \verb~by_absurd~, 12
+  \item \verb~claim~, 7
+  \item \verb~corollary~, 8
+  \item \verb~elim~, 11
+  \item \verb~fact~, 8
+  \item \verb~from~, 14
+  \item \verb~instance~, 13
+  \item \verb~intros~, 10
+  \item \verb~intro~, 10
+  \item \verb~lefts~, 12
+  \item \verb~left~, 12
+  \item \verb~lemma~, 8
+  \item \verb~print~, 6
+  \item \verb~proposition~, 8
+  \item \verb~prove~, 12
+  \item \verb~rewrite_hyp~, 14
+  \item \verb~rewrite~, 14
+  \item \verb~select~, 13
+  \item \verb~theorem~, 8
+  \item \verb~trivial~, 13
+  \item \verb~unfold_hyp~, 13
+  \item \verb~unfold~, 13
+  \item \verb~use~, 12
+
+\end{theindex}

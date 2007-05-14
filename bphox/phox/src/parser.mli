@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			parser.mli			*)
 (*######################################################*)
@@ -13,6 +13,8 @@ exception Not_def of string
 exception Invalid_kwd of string
 exception Cant_bind of string list
 exception Dup_arg of string
+
+val inlet : bool ref
 
 val bind_free : bool -> int -> (string * int) list -> expr -> expr
 
@@ -52,6 +54,7 @@ val parse_args : token Stream.t -> (string * kind) list
 
 (* Get a syntax from a string, usefull to construct object of type syntax !*)
 val syntax_of_string : bool -> string -> string * syntax
+val expr_of_string : string -> expr
 
 val parse_renaming : token Stream.t -> renaming
 

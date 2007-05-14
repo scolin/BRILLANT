@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (* Hash tables and hash functions *)
 
 (* Hash tables are hashed association tables, with in-place modification. *)

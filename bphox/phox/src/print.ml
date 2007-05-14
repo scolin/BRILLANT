@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			print.ml			*)
 (*######################################################*)
@@ -14,10 +14,29 @@ open Typunif
 open Data_base
 open Types
 open Format
+open Option
 
 exception Stack
 
 (* printing function *)
+
+let print_to_string f arg =
+  let fsave, psave = get_formatter_output_functions()  in
+  try
+    let ptr = ref "" in
+    let flush () = () in
+    let pr s p len =
+      ptr := !ptr ^ String.sub s p len
+    in
+    set_formatter_output_functions pr flush;
+    f arg;
+    print_flush ();
+    set_formatter_output_functions fsave psave;
+    !ptr
+  with
+    e -> 
+      set_formatter_output_functions fsave psave;
+      raise e
 
 let in_mmath = ref false
 let in_verb = ref false
@@ -35,7 +54,7 @@ let ftbl_tex_syntax = ref (symhash_new 1)
 let rec print_kind t = 
   reset_kind_var ();
   let lt = ref [] in
-  let rec f b t = match norm t with
+  let rec f b b' t = match norm t with
       KVar ptr  -> 
 	begin
 	  try print_string (List.assq ptr !lt) 
@@ -47,25 +66,35 @@ let rec print_kind t =
     | KAtom (n,[]) -> 
 	print_string (get_name n)
     | KAtom (n,l) -> 
-	print_string (get_name n);
-	print_string "["; open_hovbox 0;
-	let rec fn = function
-	    [] -> close_box (); print_string "]"
-	  | k::l -> 
-              f false k; 
-         if l <> [] then (print_string ","; print_break 1 2);
-         fn l
-	in fn l
+	let name = get_name n in
+	(match name, l with
+	  "product", [t;t'] ->
+	    if b' then (print_string "("; open_hovbox 0) else if invisible_parenthesis then print_string "\171";
+            f true true t;
+            print_string " *"; 
+	    print_break 1 2; 
+	    f true false t';
+            if b' then (close_box (); print_string ")") else if invisible_parenthesis then print_string "\187";
+	| _ ->
+	    print_string name;
+	    print_string "["; open_hovbox 0;
+	    let rec fn = function
+		[] -> close_box (); print_string "]"
+	      | k::l -> 
+		  f false false k; 
+		  if l <> [] then (print_string ","; print_break 1 2);
+		  fn l
+	    in fn l)
     | KArrow (t,t') -> 
-	if b then (print_string "("; open_hovbox 0);
-        f true t;
-        print_string " ->"; print_break 1 2; f false t';
-        if b then (close_box (); print_string ")")
+	if b or b' then (print_string "("; open_hovbox 0) else if invisible_parenthesis then print_string "\171";
+        f true false t;
+        print_string " ->"; print_break 1 2; f false false t';
+        if b or b' then (close_box (); print_string ")") else if invisible_parenthesis then print_string "\187";
     | KBVar n -> 
 	print_string ("'"^int_to_alpha false n)
     | Unknown ->
 	print_string "??"
-in open_hovbox 0;f false t; close_box ()
+in open_hovbox 0;f false false t; close_box ()
 
 let _ =
   fprint_kind := print_kind
@@ -88,12 +117,13 @@ let free_name s l =
   let sd = String.sub s 0 !i in   
   let rec g n = 
     let s = sd^(string_of_int n)^sp in
-    if List.mem s l then g (n + 1) else
+    if List.mem s l then g (n + 1) else 
     if List.mem_assoc s !tex_local then g (n + 1) else
     if is_local s then g (n + 1) else
     try let _ = sym_get s in g (n + 1) with Not_found -> s
   in 
-  if List.mem s l then g 0 else
+  if List.mem s l then g 0 else 
+    if List.mem_assoc s !tex_local then g 0 else
   if is_local s then g 0 else
   try let _ = sym_get s in g 0  with Not_found -> s
 
@@ -130,7 +160,7 @@ let rec fn env = function
 | LApp::ls -> let r = fn env ls in print_string "L"; r
 | RApp::ls -> let r = fn env ls in print_string "R"; r
 | (PAbs (s,k))::ls -> let nenv = fn env ls in 
-                  let s = free_name s nenv in 
+(*                  let s = free_name s nenv in *)
                   print_string "\\"; print_string s; print_string "\\";
                   s::nenv
 
@@ -175,7 +205,7 @@ let do_texify theo var s =
        if !state = Special then (store '}');
        if !state <> Alpha then (
          state := Alpha; store_str "\\text{";
-         if var then store_str "\it " else store_str "\\rm "); 
+         if var then store_str "\\it " else store_str "\\rm "); 
        store c; 
        fn str
    | [< ' ('_' as c); str >] -> 
@@ -217,9 +247,60 @@ let do_texify theo var s =
 
 let texify theo var s = if not !in_tex then s else do_texify theo var s
 
-let make_op s = if !in_tex then "{\mathop{"^texify false false s^"}}" else s
+
+let rec get_arg = function
+	[] -> []
+  | (PArg (p,_))::al -> p::(get_arg al)
+  | _::al -> get_arg al
 
 type tex_name = Tex of string | Notex
+
+let get_rsyntax o =
+  if !in_tex then
+    try 
+      let name, sy  = assq o !cur_local.local_tex_tbl in
+      Tex name, sy
+    with
+      Not_found ->
+    try 
+      let name, sy, _  = symhash_find !ftbl_tex_syntax o in
+      Tex name, sy
+    with
+      Not_found -> Notex, get_syntax o
+  else Notex, get_syntax o
+
+let get_tex_name o = function
+  Notex -> get_name o
+| Tex s -> s
+
+let rename e =
+  let rec fn depth env = function
+      EAbs(x,e,t) ->
+	let e', vars = fn (depth+1) ((depth,x)::env) e in
+	let vars = List.filter (fun (d,x) -> d <> depth) vars in
+	let x' = free_name x (List.map snd vars) in
+	EAbs(x',e',t), vars
+    | EVar n as e ->
+	let vars = [List.nth env n] in
+	e, vars
+    | EApp(e1,e2) ->
+	let e1', vars1 = fn depth env e1 in 
+	let e2', vars2 = fn depth env e2 in 
+	EApp(e1',e2'), unionq vars1 vars2
+    | UCst (n,k) as e ->
+	let name =
+	  if not !in_tex then 
+	    try texify false true (expr_local e) 
+            with Not_found -> ("UCst"^(string_of_int n))
+	  else
+	    fst (List.assoc n !cur_local.local_ctex_tbl)
+	in e, [-1, name]
+    | EAtom(o,_) as e ->
+	let tex, sy = get_rsyntax o in 
+	e, [-1, get_tex_name o tex]
+    | e -> e, []
+  in
+  fst (fn 0 [] e)
 
 let space_string lvl =
   let a = float (!min_tex_space) and 
@@ -238,20 +319,23 @@ let rec
     [] -> f a
   | _::_ -> 
       (if lisp_app then
-	 if (level_cmp llvl min_level) then 
-	if !in_mmath & not !in_verb then print_string "\left(" 
-        else print_string (if !in_tex then "{(}" else "(")
-	 else
-           if !in_mmath & not !in_verb then print_string "\prettybox{}" else ());
+	if (level_cmp llvl min_level) then 
+	  if !in_mmath & not !in_verb then print_string "\\left(" 
+          else print_string (if !in_tex then "{(}" else "(")
+	else
+          if !in_mmath & not !in_verb then print_string "\\prettybox{}");
       open_hovbox 0;
+       if invisible_parenthesis && not !in_tex then 
+	 for i = 1 to List.length stack do print_string "\171" done;
       f a; do_item_stack stack;
       close_box ();
       (if lisp_app then
-	 if (level_cmp llvl min_level) then 
-	   if !in_mmath & not !in_verb then print_string "\\right)" 
-	   else print_string (if !in_tex then "{)}" else ")")
-	 else
-        if !in_mmath & not !in_verb then print_string "\endprettybox{}" else ())
+	if (level_cmp llvl min_level) then 
+	  if !in_mmath & not !in_verb then print_string "\\right)" 
+	  else print_string (if !in_tex then "{)}" else ")")
+	else
+          if !in_mmath & not !in_verb then print_string "\\endprettybox{}" 
+	  else ()) 
       
 and do_item_stack stack = 
     if stack = [] then () else begin
@@ -259,29 +343,32 @@ and do_item_stack stack =
       let indent = space_of_int !tex_indent in
       if lisp_app then begin
         if !in_tex then print_string (
-	  if !in_mmath then "\ibreak{"^spaces^"}{"^indent^"}" 
-	  else "\hspace{"^spaces^"}");
+	  if !in_mmath then "\\ibreak{"^spaces^"}{"^indent^"}" 
+	  else "\\hspace{"^spaces^"}");
         print_break 1 2
       end else print_string (
-	if !in_mmath & not !in_verb then "\left(" else "(");
+	if !in_mmath & not !in_verb then "\\left(" else "(");
       let rec fn = function
         [i] -> 
           if lisp_app then print_aux min_level min_level [] env i
-                      else print_aux max_level max_level [] env i
+                      else print_aux max_level max_level [] env i;
+	  if not !in_tex && invisible_parenthesis then 
+	    print_string "\187";
       | i::l ->
           (if lisp_app then print_aux min_level min_level [] env i
                        else print_aux max_level max_level [] env i);
           if !in_tex then print_string (
 	    if lisp_app then 	  
-	      if !in_mmath then "\ibreak{"^spaces^"}{"^indent^"}"
-  	      else "\hspace{"^spaces^"}"
+	      if !in_mmath then "\\ibreak{"^spaces^"}{"^indent^"}"
+  	      else "\\hspace{"^spaces^"}"
 	    else 
 	      if !in_mmath then 
-		",\ibreak{"^space_of_int !comma_tex_space^"}{"^indent^"}"
-	      else ",\hspace{"^space_of_int !comma_tex_space^"}"
-	  );
+		",\\ibreak{"^space_of_int !comma_tex_space^"}{"^indent^"}"
+	      else ",\\hspace{"^space_of_int !comma_tex_space^"}")
+	  else
+	    if invisible_parenthesis then print_string "\187";
           print_break 1 2;
-          fn l
+          fn l;
       | _ -> failwith "bug in do_item_stack"
       in fn stack;
       if not lisp_app then print_string (
@@ -321,36 +408,14 @@ and build_infix name stack ll al spb spa = match stack with
 			  ((PArg (ref (e,env),ll))::(PSpace (spb,spa))::
 			     (PKey name)::l),ns
 
-and get_arg = function
-	[] -> []
-  | (PArg (p,_))::al -> p::(get_arg al)
-  | _::al -> get_arg al
-
-and get_rsyntax o =
-  if !in_tex then
-    try 
-      let name, sy  = assq o !cur_local.local_tex_tbl in
-      Tex name, sy
-    with
-      Not_found ->
-    try 
-      let name, sy, _  = symhash_find !ftbl_tex_syntax o in
-      Tex name, sy
-    with
-      Not_found -> Notex, get_syntax o
-  else Notex, get_syntax o
-
-and get_tex_name o = function
-  Notex -> get_name o
-| Tex s -> s
-
 and do_bind lr the_binder al = 
   let args = get_arg al in
   let rec do_arg co se ps n kr = 
-    let p = try List.nth args (n - 1) with e -> failwith "bug nth 5" in
+    let p = try List.nth args (n - 1) with e when e <> Out_of_memory 
+      -> failwith "bug nth 5" in
     match !p with 
       EAbs(s,e,k),env -> 
-        let s = if s = "#" then default_name k env else free_name s env in
+        let s = if s = "#" then default_name k env else s (*free_name s env*) in
         let e,ass = fn k se e in
         let e,l = gn k co se ass env [s] e in 
         ps := (l,ass); p := (e,l@env); kr := k
@@ -416,7 +481,7 @@ and do_bind lr the_binder al =
        let e = List.assoc n1 subst in
        let e,s = match e with 
          EAbs(s,e,k) when equal_kind_no_unif k k0 -> 
-	     e, free_name s (env0@env)
+	     e, s (*free_name s (env0@env)*)
                         
        | _ -> raise Not_found in
        let n1 = new_uvar () in
@@ -457,7 +522,7 @@ and print_vars  = function
     print_vars l;
     print_string (
       if !in_tex then
-      	",\hspace{"^space_of_int !comma_tex_space^"}"
+      	",\\hspace{"^space_of_int !comma_tex_space^"}"
       else ","); 
     print_string (texify false true s)
 
@@ -466,7 +531,7 @@ and print_ass env = function
   | Ass e -> 
       print_string (
 	if !in_tex then 
-	  ":\hspace{"^space_of_int !comma_tex_space^"}"
+	  ":\\hspace{"^space_of_int !comma_tex_space^"}"
       	else 
 	  ":");
       print_aux min_level min_level [] env e;
@@ -478,14 +543,23 @@ and print_ass env = function
           let c = space_of_int !comma_tex_space in
 	  if !in_mmath then 
             let i = space_of_int !tex_indent in
-	    "\ibreak{"^c^"}{"^i^"}"^s^"\ibreak{"^c^"}{"^i^"}" 
+	    "\\ibreak{"^c^"}{"^i^"}"^s^"\\ibreak{"^c^"}{"^i^"}" 
 	  else 
-	    "\hspace{"^c^"}"^s^"\hspace{"^c^"}"
+	    "\\hspace{"^c^"}"^s^"\\hspace{"^c^"}"
       	else 
 	  s);
       print_string " ";
       print_aux min_level min_level [] env e;
       print_break 1 2
+
+and size_print s = 
+  match proof_general, s with
+    true,
+    (">=" | "<=" | "!=" | "in" | "notin" | "subset" | "inter" | "union"  | "minus"
+          | "/\\" | "\\/" | "or" | "<->" | "->" | "=>") ->
+	print_as 1 s
+  | _ ->
+      print_string s
 
 and print_args lr the_head tex b llvl rlvl = function
     [] -> ()
@@ -498,9 +572,9 @@ and print_args lr the_head tex b llvl rlvl = function
 	      then "0em" else spa
           | _ -> spa
           in
-	  print_string ("\ibreak{"^spb^"}{"^spa^"}") 
+	  print_string ("\\ibreak{"^spb^"}{"^spa^"}") 
 	else if spb <> "0em" then
-          print_string ("\hspace{"^spb^"}"));
+          print_string ("\\hspace{"^spb^"}"));
       print_args lr the_head tex b llvl rlvl al
   | (PBind ({contents = ls,ass},_,_,_,kr))::al -> 
       if b & not !in_tex then print_string " ";
@@ -523,8 +597,11 @@ and print_args lr the_head tex b llvl rlvl = function
           print_aux max_level max_level [] env e;
 	print_args lr the_head tex true llvl rlvl al
   | (PKey s)::al ->  
-      if b & not !in_tex then print_string " ";
-      if tex <> Notex then print_string s else print_string (make_op s); 
+      if b & not !in_tex then print_space ();
+      if !in_tex then 
+	if tex <> Notex then print_string s else
+	print_string ("{\\mathop{"^texify false false s^"}}") 
+      else size_print s;
       let b = 
         let rec fn = function 
             PBind _::_ -> (
@@ -540,14 +617,14 @@ and print_args lr the_head tex b llvl rlvl = function
 		
 and print_lam env = function
     EAbs(s,e,k) ->
-      let s = (if s = "#" then default_name k env else free_name s env) in
+      let s = (if s = "#" then default_name k env else s (*free_name s env*)) in
 	print_string (
 	  if !in_tex then
 	    if !in_mmath then 
-	      ",\ibreak{"^space_of_int !comma_tex_space^"}{"^
+	      ",\\ibreak{"^space_of_int !comma_tex_space^"}{"^
 	      (space_of_int !tex_indent)^"}"
 	    else 
-	      ",\hspace{"^space_of_int !comma_tex_space^"}"
+	      ",\\hspace{"^space_of_int !comma_tex_space^"}"
 	  else ",");
 	print_string (texify false true s); 
 	if !print_sort then begin
@@ -575,9 +652,9 @@ and print_syntax the_head the_expr the_name tex = function
 	let llvl = if b then max_level else llvl in
 	let rlvl = if b then max_level else rlvl in
 	(if b then 
-          print_string (if !in_mmath & not !in_verb then "\left(" else "(")
+          print_string (if !in_mmath & not !in_verb then "\\left(" else "(")
 	else
-	  if b' then print_string "\prettybox{}" else ()); 
+	  if b' then print_string "\\prettybox{}" else if invisible_parenthesis then print_string "\171"); 
 	if l0 <> lr then open_hovbox 0;
 	print_args lr the_head tex false llvl rlvl al; 
 	if l0 <> lr then close_box ();
@@ -585,7 +662,7 @@ and print_syntax the_head the_expr the_name tex = function
           print_string (
 	  if !in_mmath & not !in_verb then "\\right)" else ")")
 	else
-	  if b' then print_string "\endprettybox{}" else ()); 
+	  if b' then print_string "\\endprettybox{}" else  if invisible_parenthesis then print_string "\187"); 
       in 
       do_stack fn () ns
   | Infix  (ll,lr,al0,perm,spb,spa)  ->  
@@ -600,9 +677,9 @@ and print_syntax the_head the_expr the_name tex = function
 	let llvl = if b then max_level else llvl in
 	let rlvl = if b then max_level else rlvl in
 	(if b then 
-          print_string (if !in_mmath & not !in_verb then "\left(" else "(")
+          print_string (if !in_mmath & not !in_verb then "\\left(" else "(")
 	else
-	  if b' then print_string "\prettybox{}" else ()); 
+	  if b' then print_string "\\prettybox{}" else if invisible_parenthesis then print_string "\171"); 
 	if l0 <> lr then open_hovbox 0;
 	print_args lr the_head tex false llvl rlvl al; 
 	if l0 <> lr then close_box ();
@@ -610,7 +687,7 @@ and print_syntax the_head the_expr the_name tex = function
           print_string (
 	  if !in_mmath & not !in_verb then "\\right)" else ")")
 	else
-	  if b' then print_string "\endprettybox{}" else ()); 
+	  if b' then print_string "\\endprettybox{}" else if invisible_parenthesis then print_string "\187"); 
       in 
       do_stack fn () ns
   | Trivial -> 
@@ -675,9 +752,9 @@ and print_match stack e =
 	let o = EApp(o',o) in
 	gn envl acc o n t
     | _, _, EAbs(s,t,k) when n > 0 ->
-	let s = if s = "#" then default_name k envl else free_name s envl in
+	let s = if s = "#" then default_name k envl else s (*free_name s envl*) in
 	let envl = s::envl in
-	gn envl (List.map (fun n,o -> n, lift o) acc)
+	gn envl (List.map (fun (n,o) -> n, lift o) acc)
 		   (EApp(lift o,EVar 0)) (n-1) t
     | _, _, EApp(EApp(EAtom(oc,k),a),fail) when is_case oc ->
 	let case_name = get_name oc in
@@ -757,8 +834,11 @@ in function
 | UVar (n,k) -> (
     try
       print_aux llvl rlvl stack env (getuvar n)
-    with Not_found -> 	
-      do_stack print_string ("?"^(string_of_int n)) stack)
+    with Not_found -> 
+      let name =
+	try get_uvar_name n with Not_found -> string_of_int n
+      in
+      do_stack print_string ("?"^name) stack)
 | Path (p,e1) -> print_string "[["; 
                 let nenv = print_path env p in 
                 print_string "<--"; 
@@ -772,7 +852,7 @@ in function
     else (
       match eta_red e with
         EAbs (s,e1,k) ->
-        let s = if s = "#" then default_name k env else free_name s env in
+        let s = if s = "#" then default_name k env else s (*free_name s env*) in
         print_string (if !in_tex then "\\lambda " else "\\"); 
         print_string (texify false true s);
 	if !print_sort then begin
@@ -797,43 +877,46 @@ in function
     with Stack -> 
       do_stack (print_object tex) o stack
 
+let print_aux' llvl rlvl s e t =
+  print_aux llvl rlvl s e (rename t)
+
 let print_expr t = 
   open_hovbox 0; in_tex := false;
   let save = !trace_pmatch in trace_pmatch := false;
-  print_aux max_level max_level [] [] t; close_box ();
+  print_aux' max_level max_level [] [] t; close_box ();
   trace_pmatch := save    
 
 let print_expr_sy b t = 
   open_hovbox 0; in_tex := false;
   let save = !trace_pmatch in trace_pmatch := false;
   let save' = !no_syntax in no_syntax := b;
-  print_aux max_level max_level [] [] t; close_box ();
+  print_aux' max_level max_level [] [] t; close_box ();
   trace_pmatch := save; no_syntax := save'   
 
 let print_expr_sorted t = 
   open_hovbox 0; in_tex := false;
   let save = !trace_pmatch in trace_pmatch := false;
   let save_sort = !print_sort in print_sort := true;
-  print_aux max_level max_level [] [] t; close_box ();
+  print_aux' max_level max_level [] [] t; close_box ();
   trace_pmatch := save; print_sort := save_sort
 
 let print_expr_env env t = 
   let env' = List.fold_left (fun l x -> (free_name x l)::l) env [] in
   open_hovbox 0; in_tex := false;
   let save = !trace_pmatch in trace_pmatch := false;
-  print_aux max_level max_level [] env' t; close_box ();
+  print_aux' max_level max_level [] env' t; close_box ();
   trace_pmatch := save
 
 let print_expr_tr t = 
   open_hovbox 0; in_tex := false;
   let save = !trace_pmatch in trace_pmatch := false;
-  print_aux max_level max_level [] [] t; close_box ();
+  print_aux' max_level max_level [] [] t; close_box ();
   trace_pmatch := save
 
 let print_tex_expr t = 
   open_hovbox 0; in_tex := true;
   let save = !trace_pmatch in trace_pmatch := false;
-  print_aux max_level max_level [] [] t; close_box ();
+  print_aux' max_level max_level [] [] t; close_box ();
   trace_pmatch := save
 
 let print_object o = 
@@ -850,11 +933,9 @@ let print_local loc =
   in
   List.iter fn loc.caps_def
 
-let pipe_exit = ref None
-
 let print_pipe_and_stdout f =
   f false;
-  match !pipe_exit with None -> () | Some ch ->
+  match pipe_exit with None -> () | Some ch ->
     let save = get_formatter_output_functions () in
     set_formatter_out_channel ch; 
     print_string "<phox>";

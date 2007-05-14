@@ -1,6 +1,5 @@
-phox (0.84-1) unstable; urgency=low
+phox (0.86.1-1) stable; urgency=low
 
   * Initial Release.
 
- -- Jerome Rocheteau <jerome.rocheteau@inrets.fr>  Tue, 21 Oct 2003 12:59:59 +0200
-
+ -- Jerome Rocheteau <jerome.rocheteau@free.fr>  Sat, 14 Jul 2007 12:45:00 +0200

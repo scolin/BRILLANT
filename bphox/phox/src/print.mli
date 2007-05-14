@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			print.mli			*)
 (*######################################################*)
@@ -39,7 +39,8 @@ val do_texify : bool -> bool -> string -> string
 
 val print_local : local_defs -> unit
 
-val pipe_exit : out_channel option ref
 val print_pipe_and_stdout : (bool -> unit) -> unit
 val print_eq : eq_type -> unit
 val is_case : af2_obj -> bool
+
+val print_to_string : ('a -> unit) -> 'a -> string

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			lambda_util.mli			*)
 (*######################################################*)
@@ -77,6 +77,10 @@ val hashi_expr : int -> expr -> int
    variables *)
 val uni_expr : expr Map.t * expr * expr -> 
                  expr Map.t * expr * expr -> bool
+
+val eqi_expr : expr Map.t * expr * expr -> 
+                 expr Map.t * expr * expr -> bool
+
 (* uniformise a pair of [expr] so that equal_expr and uni_expr coincide *)
 val uniform : expr Map.t -> expr -> expr -> expr * expr
 
@@ -88,8 +92,12 @@ val norm_lexpr : expr Map.t -> expr -> expr
 (* with a list of arguments (with or without kind) *)
 val norm_ldexpr : expr Map.t -> (af2_obj -> bool) -> (int -> expr option) -> expr -> expr
 val norm_st_expr : expr -> (expr * kind) list -> expr
+(* normalisation with an arguments stack *)
 val norm_sexpr : expr -> expr list -> expr
+(* normalisation with an environment *)
+val norm_env_expr : expr -> expr list -> expr
 val norm_lsexpr : expr Map.t -> expr -> expr list -> expr
+val subst_expr : (int * expr) list ->  expr -> expr
 
 (* eta reduction (used for printing only) *)
 val eta_red : expr -> expr
@@ -111,8 +119,11 @@ val list_ucst : expr -> Set.t
 val has_uvar : expr Map.t -> expr -> bool
 val depth_uvar : expr Map.t -> expr -> int
 
+val expr_local : expr -> string
+
 (* get the head of a term *)
 val head : expr -> (pos_eq * af2_obj)
+val assoc_eq : pos_eq -> (pos_eq * 'a) list -> 'a
 val count_lambdas : expr -> int
 val advance_in_arrow : int -> kind -> kind
 val head_length : expr -> int

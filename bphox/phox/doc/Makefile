@@ -1,4 +1,4 @@
-# $State$ $Date$ $Revision$
+# $State: Exp $ $Date$ $Revision$
 
 MAKETEXT= $(AWK) -f ../tools/phoxx.awk
 MAKETEX = $(AWK) -f ../tools/phox_tex.awk
@@ -14,11 +14,14 @@ VPATH = ../lib
 
 all: text doc.dvi doc.ps libdoc.dvi libdoc.ps
 
+tools:
+	cd .. && make world
+
 .phx.pht:
 	- rm -f $@; \
 	$(MAKETEXT) $< > $@
 
-.phx.tex:
+.phx.tex: tools
 	- rm -f $@; \
 	$(MAKETEX) ../lib/$< > tmp.phx; \
 	export PHOXPATH=../lib; \
@@ -37,7 +40,7 @@ all: text doc.dvi doc.ps libdoc.dvi libdoc.ps
 	../tex/$(PRETTYVERS) $(<:.tex=); \
 	makeindex $(<:.tex=).idx; \
 	latex $<
- 
+
 .dvi.ps:
 	dvips -o $@ $<
 
@@ -48,18 +51,23 @@ tex: $(SRCS:.phx=.tex)
 #tex: $(SRCS:.phx=.tex) 
 #	mv -f $(SRCS:.phx=.tex)  TEX/
 
-examples.phi: examples.phx ../src/$(PHOXVERS) 
+examples.phi: examples.phx tools
 	export PHOXPATH=../lib; \
 	../src/$(PHOXVERS) -I ../lib -c examples.phx
 
-basic.phi: basic.phx ../src/$(PHOXVERS) 
+basic.phi: basic.phx tools
 	export PHOXPATH=../lib; \
 	../src/$(PHOXVERS) -I ../lib -c basic.phx
 
 doc.dvi: *.tex *.bib examples.phi basic.phi
 
+html: htmldoc htmllibdoc
+
 htmldoc: doc.dvi
-	latex2html doc.tex
+	latex2html -split +2 -local_icons doc.tex
+
+htmllibdoc: libdoc.dvi
+	latex2html -split +1 -local_icons libdoc.tex
 
 libdoc.dvi: tex
 
@@ -69,6 +77,7 @@ clean:
 	   *.ilg *.ind *.pho *.phi doc/TMP_* doc/images.* doc/*.pl \
            *.*.tex TEX/* $(SRCS) $(SRCS:.phx=.tex) *.dview *.wiz .\#* \
            *.fmt ; \
+	rm -rf doc libdoc; \
 	rm -rf .advi* _whizzy_* ._whizzy_*
 
 

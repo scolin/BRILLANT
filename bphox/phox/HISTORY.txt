@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 
 (**************************************************************)
 
@@ -132,4 +132,49 @@ version 0.84
    - fixed a bug in the intro tactic that could open too much definition.
    - fixed a bug: some locally defined symbols could be considered as equal
    resulting in the construction of wrong proofs.
-   - fixed long standing bug in test_clean (cleaning of useless left rules).
+   - fixed long standing bug in test_clean (cleaning of useless left
+    rules).
+
+version 0.85
+   - added support for "proof by contextual menu" with proof-general
+   - changed the semantics of "flag auto-lvl n". Old goals are also
+   tested. This means that after an instanciation of a unification
+   variables, more goals are now automatically resolved.
+   - in intros and lefts, \/ and & are now grouped (as /\ and -> were
+   in intros) (this may need an adaptation of proofs)
+   - fixed a bug in intros that prevented some introduction
+   - fixed a bug in left(s) that resulted in wrong names choosen for
+   existential (this may need an adaptation of proofs)
+   - the semantics of intro and left are now the same (either rule
+   names of names for new constant). There should be bracket arround
+   rule names as in apply and left.
+   - inversed the order in which left generate new goals. This order
+   was inversed between left and elim (for instance for a disjunction)
+   and left did present the goals in reverse order compared with the
+   order of subformulas (this may need an adaptation of proofs).
+   - you can now add a prefix to proof commands to select goal.
+     [n] cmd : apply cmd to goal n
+     [n m ...] : apply cmd to goals n, m ...
+     [*] (without spaces) : apply cmd to all goals
+   - relaxed the semantics of "with" in apply and elim:
+     * "and" is now really commutative. 
+     * the tactics backtracks more to try more combination
+     * the tactics try to unify the arguments under conjunction,
+     disjunction and existential. For instance, if the goal is
+       H := /\x (\/y (A x y & B y) -> C
+       H0 := A u v
+         |- C
+     then elim H with H0 will succeed and ask to prove B v.
+     * the usage of "then" is now limited to select among many
+     unification. Giving more argument to "with" may be now a better
+     way to achieve the same result.
+     * warning: in theory, the complexity is exponential in the number
+     of argument to "with", "then" may also be used to decrease the
+     complexity, although no complexity problem have been observed
+     yet.
+   - rewrite -l n is interpreted with n as a limite for the number of
+   equation while in unfold -l n, n is the number of equation + the
+   number of definition expansion.
+   - rename of hypothesis now works properly (there was a bug with undo)
+   - added by_contradiction command corresponding to
+     ~ A |- False     implies         |- A

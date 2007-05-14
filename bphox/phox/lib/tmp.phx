@@ -1,0 +1,96 @@
+tex 
+
+	title = "Binary relations"
+ 	author = "Christophe Raffalli, Paul Roziere"
+	institute = "Equipe de Logique, Université Chambéry, Paris VII"
+
+ documents = doc
+.
+Import bin_rel.
+(*!doc
+\section{ Usual definitions on binary relations. }
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ transitive D R :=   /\a,b,c:D (R a b -> R b c -> R a c) \]
+\SaveVerb{Verb}\{  transitive D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ reflexive D R := /\a:D R a a \]
+\SaveVerb{Verb}\{  reflexive D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ anti.reflexive D R := /\a:D (~ R a a) \]
+\SaveVerb{Verb}\{  anti.reflexive D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ symmetric D R := /\a,b:D (R a b -> R b a) \]
+\SaveVerb{Verb}\{  symmetric D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ anti.symmetric D R := /\a,b:D (R a b & R b a -> a = b) \]
+\SaveVerb{Verb}\{  anti.symmetric D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ preorder D R := transitive D R & reflexive D R \]
+\SaveVerb{Verb}\{  preorder D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ strict.order D R := transitive D R & anti.reflexive D R \]
+\SaveVerb{Verb}\{  strict.order D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ order D R := preorder D R & anti.symmetric D R \]
+\SaveVerb{Verb}\{  order D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ equivalence D R := preorder D R & symmetric D R \]
+\SaveVerb{Verb}\{  equivalence D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ total D R := /\x,y:D (R x y or R y x) \]
+\SaveVerb{Verb}\{  total D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ strict.total D R := /\x,y:D (R x y or R y x or x = y) \]
+\SaveVerb{Verb}\{  strict.total D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ well.founded D R :=   /\X(/\a:D (/\b:D (R b a -> X b) -> X a) -> /\a:D X a) \]
+\SaveVerb{Verb}\{  well.founded D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{definition}[]~
+\begin{center}\[ well.order D R := strict.order D R & strict.total D R & well.founded D R \]
+\SaveVerb{Verb}\{  well.order D R \} \marginpar{\UseVerb{Verb}}\end{center}\end{definition}
+
+*)
+(*!doc
+\begin{fact}[ Some properties of well founded relations. ]\hspace{1cm}
+\begin{itemize}
+\item \[inf.well_founded\] :  Any subset has an inf element {\textwidth=10cm \[[ 
+/\D/\R (well.founded D R ->
+  /\X (\/x:D X x -> \/x:D (X x & /\y:D (X y -> ~ R y x)))) \]] }

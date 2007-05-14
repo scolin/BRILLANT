@@ -27,7 +27,7 @@ build: build-stamp
 
 build-stamp: configure-stamp 
 	dh_testdir
-	$(MAKE)
+	$(MAKE) -f Makefile.debian build
 	touch build-stamp
 
 clean:
@@ -42,8 +42,7 @@ install: build
 	dh_testroot
 	dh_clean -k 
 	dh_installdirs
-	$(MAKE) install DESTDIR=$(CURDIR)/debian/phox
-
+	$(MAKE) -f Makefile.debian install
 
 # Build architecture-independent files here.
 binary-indep: build install

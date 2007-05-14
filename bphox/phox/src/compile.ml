@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			compile.ml			*)
 (*######################################################*)
@@ -15,6 +15,7 @@ open Type_check
 open Lambda  
 open Parse_lambda
 open Bindlib 
+open Option
 
 let rec compile_proof o a = 
   
@@ -29,7 +30,7 @@ let rec compile_proof o a =
 	
 (* Constructor with 0 argument *)
     | EAtom (o1,k1) -> 
-      if o1 = claim_obj then
+      if o1 == claim_obj then
 	let name = get_name o in
         begin
 	  try 

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			basic.ml			*)
 (*######################################################*)
@@ -42,8 +42,7 @@ val stream_map : ('a -> 'b) -> 'a -> 'b Stream.t
 val best : ('a -> int) -> 'a list -> 'a * 'a list
 val forall2 : ('a -> 'a -> bool) -> 'a list -> 'a list -> bool
 val cons_option : ('a option) -> ('a list) -> 'a list
-
-
+val flat_select_map : ('a -> 'a list) -> int list -> 'a list -> (bool * 'a) list
 
 
 

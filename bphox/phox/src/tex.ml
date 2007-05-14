@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			tex.ml				*)
 (*######################################################*)
@@ -13,6 +13,7 @@ open Format
 open Af2_basic
 open Interact
 open Flags
+open Option
 
 let rec parse_ident_list = parser
   [< s = parse_ident; l = parse_ident_list >] -> s :: l

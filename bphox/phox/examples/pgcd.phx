@@ -68,7 +68,7 @@ lefts H4 $\/ $& $divise.
 intros.
 trivial =H3 H6.
 intro.
-instance ?1 (x + x0).
+instance ?1 (r + r0).
 trivial.
 intros.
 elim H5.
@@ -79,8 +79,8 @@ trivial.
 lefts H9 Pgcd $\/ $& $divise.
 lefts H10 Pgcd $\/ $& $divise.
 intro.
-instance ?2 (x2 - x1).
-prove x1 <= x2. 
+instance ?2 (r2 - r1).
+prove r1 <= r2. 
 elim lesseq.lmul_left.N with ? and ? and ? and ? and q.
 trivial.
 from H1.

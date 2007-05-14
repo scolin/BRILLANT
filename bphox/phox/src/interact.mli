@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			interact.mli			*)
 (*######################################################*)
@@ -63,9 +63,11 @@ and proof =
 type arule = goal -> state -> (goal * state) list * state list
 
 type rule_opt =
-  RNum of int
-| Names of string list
-| Auth of af2_obj list
+  RNum of int              (* nombre de règles *)
+| Names of (string *  new_elim_option list list) list
+  (* nom des règles, sauf pour-tout et -> nom de la variables ou de l'hyp
+                              choisit par phox si "" *)
+| Auth of af2_obj list     (* intros: listes des af2_obj au quels on applique une règle *)
 | Inv_only
 | Default
 
@@ -78,7 +80,7 @@ val do_goal : expr -> string option -> string option -> bool -> unit
 
 (* do_rule b T
     applique une tactique generale T au goal courant *)
-val do_rule : int -> string -> arule -> int
+val do_rule : int -> string -> int list -> arule -> int
 
 (* do_save name
     sauve le theorem prouve sous le nom "name". La preuve courante doit 
@@ -114,7 +116,7 @@ val do_undo_cmds : int -> unit
 (* do_goals ()
     affiche tous les goals (le goal courant en dernier)*)
 val do_goals : unit -> unit
-val print_goal : bool -> int -> int -> goal -> unit
+val print_goal : bool -> bool -> int -> int -> goal -> unit
 
 (* do_abort ()
     interromp la preuve courante *)
@@ -148,6 +150,7 @@ val rule_rm : bool -> string list -> arule
 val rule_rename : string -> string -> arule
 
 val rule_absurd : arule 
+val rule_contradiction : arule 
 
 val rule_apply : trinfo -> string -> (int * elim_option) list -> int -> 
    expr -> arule
@@ -160,10 +163,13 @@ val set_local : int -> unit
 
 val apply_rewrite : bool -> state list -> goal -> state -> rrule list -> 
                       goal * state * state list
-val add_assoc :  'a -> 'b -> ('a * 'b) list -> ('a * 'b) list
+val add_assq :  pos_eq -> 'b -> (pos_eq * 'b) list -> (pos_eq * 'b) list
 val hyp_to_erule : expr -> int -> hyp_kind -> eq_type
 val hyp_to_rule : int -> hyp_kind -> rule
+type store_stack 
+val store_mark : string -> store_stack
 val store : string -> unit
+val restore_to :  store_stack -> unit
 val restore : bool -> unit
 val pop_store : unit -> unit
 val mem_expr : bool -> expr -> adone -> bool
@@ -177,6 +183,7 @@ val add_adone : adone -> expr -> int -> adone
 val compose_rule : arule -> arule -> arule
 val map_rule : arule -> arule list -> arule
 val orelse_rule : arule -> arule -> arule
+val dispatch_rule : arule -> arule list -> arule
 val try_rule : arule -> arule
 val sort_rule : arule -> arule
 val no_rule : arule
@@ -188,4 +195,26 @@ val remove_from_nomatch  : bool -> int -> unit
 val prove_claim : string -> bool -> unit
 val make_claim : string -> unit
 
-val new_cmd_opt : (string * new_elim_option list list) list option ref
+val new_cmd_opt : (string * new_elim_option list list) list ref
+val lock_intro : expr list ref
+val lock_elim : string list ref
+val lock_depth : (string * int) list ref
+
+
+(* first bool: invertible rules only *)
+(* ouvre-t-on des définitions, même si on a trouvé un règle *)
+val get_intros : bool -> (pos_eq * eqns) list -> local_defs -> bool -> expr 
+  -> bool * (string *  (expr * af2_obj * expr * int * rule_option * float * bool)) list
+val get_lefts : 'a option -> bool -> rule_opt -> string -> goal ->
+  expr * int * hyp_kind * hyp_state *
+  ((string * af2_obj list) *
+   (expr * af2_obj * expr * int * rule_option *
+    float * bool))
+  list
+
+val var_sat : goal -> unit
+val try_axiom : bool -> int -> (goal * state) list -> state list -> 
+  (goal * state) list * state list
+
+val call_trivial : trinfo -> contxt -> (goal * state * state list) -> 
+                     (int * state * Exprmap.key) list -> contxt * (goal * state * state list)

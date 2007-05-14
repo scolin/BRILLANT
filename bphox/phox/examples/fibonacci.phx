@@ -425,7 +425,6 @@ goal \/x,y:N N (Pfib x y).
 intros $\/ $&.
 intro N0.
 intro N0.
-trivial.
 save Pfib_total.
 (*
 Pfib_total = \/x,y:N  N (Pfib x y) : Theorem
@@ -666,6 +665,7 @@ prove z <=  x * x.
 G7 := x * x = z + (y * y - x * y)
 *)
 rewrite G2.
+intro.
 (*2 goals created, with 2 automatically solved.
 G10 := z <= x * x
 *)
@@ -700,6 +700,7 @@ G13 := y * y - x * y <= x * x
    |- y * y - x * y <= x * x + z
 *)
 elim -5 G7 lesseq.ltrans.N.
+intro.
 save Pfibcond.
 (*
 Pfibcond = /\x,y,z:N  (x <= y -> Pfib x y = z -> (y - x) * y <= x * x + z) : Theorem
@@ -796,12 +797,12 @@ rewrite_hyp H3 mul.right.distributive.N.
 (*1 goal created.
 H3 := x * x + x * x + x * x |-| ((x * x + x * x) + x * x + x * x) = N1
 *)
-rewrite_hyp H3 -r add.associative.N.
+rewrite_hyp H3 add.associative.N.
 rewrite_hyp H3 pm1.
 (*1 goal created.
 H3 := x * x + x * x + x * x + x * x - (x * x + x * x + x * x) = N1
 *)
-rewrite_hyp H3 sub.radd.N.
+rewrite_hyp H3 sub.ladd.N.
 (*0 goal created.
 Current goal now is:
 ...
@@ -872,13 +873,11 @@ rewrite H9.
 intros.
 instance ?2 N1.
 intros.
-rewrite  Fib_1.
 intro.
 (* fin du cas x =1, y = 1 *)
 
 (* cas  x = 1 , y >=2 *)
-left H10.
-left H10.
+lefts H10.
 rewrite_hyp H9 H11.
 prove S N0 + y <= y*y.
 prove S N0 + y <= y + y.
@@ -886,16 +885,11 @@ trivial = H3 H2.
 prove  y + y <= y * y .
 rewrite H9.
 trivial = H10.
-(* trivial 4 = H2 G G0 ne fonctionne pas *)
-elim -5 G -6 G0 lesseq.ltrans.N.
-rewrite_hyp H4 pm1.
-rewrite_hyp H4 -l 1 add.commutative.N.
-(* *)
-rewrite_hyp G -l 1 add.commutative.N.
+trivial 4 = H2 G G0.
+rewrite_hyp H4 -l 1 pm1.
 rewrite_hyp H4 -l 1 sub.lass.N.
-
 prove y <= y * y.
-prove y <= y + S N0.
+prove y <= S N0 + y.
 trivial = H2.
 elim -5 G0 -6 G lesseq.ltrans.N.
 
@@ -941,14 +935,21 @@ trivial =.
 rewrite_hyp G3 G5.
 prove y <= y * N2.
 rewrite  mul.rN2.N.
+intro.
 prove N3 <= y * N2.
 elim -5 G1 -6 G6 lesseq.ltrans.N.
 elim -5 G7 -6 G3 lesseq.ltrans.N.
 intros.
-prove N2 <=y * y - y - S N0. 
-prove N (y * y - y - S N0).
+prove N2 <= y * y - S N0 - y. 
+prove N (y * y - S N0 - y).
 rewrite H4.
 elim -1 N1 lesseq.radd_left.N.
+prove y * y >= N1.
+elim -6 G0 lesseq.ltrans.N.
+rewrite -r sub.lass.N.
+from N2 + N1 <= y * y - (y + S N0) + N1.
+rewrite -nc sub.lass.N.
+select 2.axiom G.
 rewrite -nc add.rsub.N.
 axiom G1.
 elim -5 (N1 <= N3) -6 G1 lesseq.ltrans.N.
@@ -958,8 +959,7 @@ trivial = G2.
 (* fin du cas x =1 *)
 
 (* cas x >= 2 *)
-left H7.
-left H7.
+lefts H7.
 rewrite_hyp H6 H8.
 apply -7 H4 Pfibhyprec.
 trivial = H6 H7.
@@ -969,7 +969,6 @@ apply -3 G0 equal.symmetric.
 apply -3 G -5 H0  -7 G1  H1.
 trivial =G H2 H0 H3.
 lefts G2.
-lefts H9.
 apply -8 H10 sub_to_add.N.
 rewrite_hyp G2 H11.
 rewrite_hyp G2 -l 1 add.commutative.N.

@@ -142,9 +142,7 @@ save.
 prop p13 /\A:Fini ((/\x in A x>zero) -> \/c>zero /\x in A c<=x).
 (*->*)
 intro 2.
-(* trivial +or8. bug in fast_type_infer *)
 elim H.
-intros.
 intros.
 intros.
 from or8.
@@ -204,22 +202,12 @@ local  P c = I c &
   \/A:Fini (A subset  I & /\x(a <= x -> x <= c -> \/y in A  abs (x-y) < (h y))).
 prove   P a.
 (*->*)
-intros.
+intro.
 trivial +or10.
 intro.
 instance ?1 (plus vide a).
 intros;; Try trivial.
-(* auto +or10 : bug echoue ? *)
-intros.
-left H0.
-left H0.
-intros.
-intros.
-intros.
-intro.
-intro l.
-from or10.
-trivial.
+trivial +or10.
 intros.
 prove x = a.
 trivial =H0 H1 + or1.
@@ -246,19 +234,14 @@ trivial =G0.
 left G1.
 prove   I m.
 (*->*)
-(* bug: auto echoue *)
-intros.
-left H0.
-elim H0.
-trivial =G.
-left H0.
-elim H1.
+trivial 1.
+(* trivial trop long ! *)
 (*->*)
 (*fin I m*)
 
 prove  P m.
 (*->*)
-intros.
+intro.
 local e = h m.
 prove e > zero.
 elim H.
@@ -267,7 +250,7 @@ lefts G3 $& $\/.
 prove m - e <= x.
 trivial =G2 H2 +or3.
 left H1.
-lefts H1 $& $\/.
+lefts H3 $& $\/.
 intro.
 instance ?3 (plus A m).
 intros.
@@ -295,11 +278,11 @@ intro.
 local e = h m.
 prove e > zero.
 elim H.
-apply p12 with e and m and b and H1 (* bug: with or10 ! *).
+apply p12 with G3 and H1. 
 lefts G4 $& $\/.
 prove P z.
 lefts G2 P $& $\/.
-intros.
+intro.
 trivial =G1 H2 H3 +or2 p3 p4 p5.
 intro.
 instance ?6 plus A m.
@@ -347,7 +330,7 @@ prop Heine /\f (continue f -> UC f).
 
 intro 2.
 left H.
-rename x g.
+rename f g.
 left H.
 intro 2.
 local e1 = e/deux.

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			main.ml				*)
 (*######################################################*)
@@ -20,6 +20,7 @@ open Tex
 open Flags
 open Inductive 
 open Print
+open Option
 
 let _ = 
   if not !compiling then begin
@@ -48,7 +49,7 @@ let read_fun =
         let c = input_char !cur_input in
         if c == '\n' then incr cur_line;
 	if print_echo then print_char c;
-        (match !pipe_exit with 
+        (match pipe_exit with 
 	  Some f -> output_char f c; if c = '\n' then flush f 
         | None -> ());
     	Some c
@@ -66,7 +67,7 @@ let read_fun =
     	end;
     	bol := c == '\n';
 	if print_echo then (print_char c; if c = '\n' then flush stdout);
-        (match !pipe_exit with 
+        (match pipe_exit with 
 	  Some f -> output_char f c; if c = '\n' then flush f 
         | None -> ());
     	Some c
@@ -86,12 +87,13 @@ let emergency_exit () =
 let print_pos () =
   if input_name <> "" then begin
     open_hbox ();
-    print_string "file: "; 
+    print_string "File \""; 
     print_string (Filename.concat dirname input_name);
-    print_string ", line: ";
+    print_string "\", line ";
     print_int !cur_line;
-    print_string ", column: ";
+    print_string ", characters ";
     print_int !cur_col;
+    print_string ":";
     print_newline ()
   end
 

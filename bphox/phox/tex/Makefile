@@ -1,4 +1,4 @@
-# $State$ $Date$ $Revision$
+# $State: Exp $ $Date$ $Revision$
 
 include ../config
 
@@ -13,7 +13,7 @@ prettyopt$(EXE): pretty.ml
 	$(CAMLO) $(CAMLPREPRO) -o prettyopt pretty.ml
 
 clean:
-	rm -f *.o *.cmx *.cmi *.cmo pretty prettyopt *.pout *.pin
+	rm -f *.o *.cmx *.cmi *.cmo prettyslow prettyopt *.pout *.pin
 
 veryclean: clean
 

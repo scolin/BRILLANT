@@ -30,7 +30,7 @@ We do all this with a "magic" command : inductive data types
 (see the corresponding chapter of the documentation):
 *)
 
-Data List A l =
+Data List A =
   Nil : List A Nil
 | [Cons] rInfix[3] x "::" l : A x -> List A l -> List A (x::l)
 . 
@@ -467,6 +467,7 @@ trivial.
 left H11.
 apply H2 with H5 and H9.
 lefts G $& $\/ $or.
+select 2.
 intro r.
 intro.
 instance ?3 (a::l7).
@@ -588,10 +589,7 @@ elim cdr_Insert with A and H11.
 rewrite_hyp H6 length_Insert.
 apply cdr_Insert with A and H10.
 left H6.
-axiom H9.
-axiom H14.
 axiom H10.
-axiom H13.
 elim  G with H and H2 and H3.
 select 2.
 intro.

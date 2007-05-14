@@ -120,7 +120,7 @@ Easy.
 \end{proof}
 *)
 intros.
-rewrite calcul.N.
+rewrite calcul.N mul.left.distributive.N mul.right.distributive.N add.associative.N.
 intro.
 save.
 
@@ -203,6 +203,7 @@ which implies \[ $0 \]
 rewrite H3 sum_square.N.
 rewrite add.associative.N mul.associative.N mul.left.distributive.N.
 from N1 + N4 * y + (N2 * y) ^ N2 = N1 + N4 * y + N4 * y ^ N2.
+from N1 + N4 * y + (N2 * y) ^ N2 = N1 + N4 * y + N2 ^ N2 * y ^ N2.
 intro.
 (*! math
 and this gives a contradiction by lemma \ref{not_odd_and_even.N} using ( \[ H1 \] )
@@ -214,7 +215,6 @@ select 3.
 intro.
 axiom H1.
 axiom G.
-axiom H0.
 intros.
 save.
 
@@ -231,6 +231,8 @@ intros.
 elim less_r.exp.N with N2 ;; Try intros.
 prove m^N2 = n^N2 + n^N2. axiom H1.
 elim less.ladd.N ;; Try intros.
+trivial.
+trivial.
 trivial  =H0 H2.
 save.
 
@@ -276,7 +278,7 @@ By lemma \ref{sup_zero} we get \[ $$G \]. We show that \[ n \] is the integer we
 intro.
 instance ?1 n.
 intros.
-intros.
+intro.
 trivial.
 (*! math
 We just need to prove \[ $0 \] and \[1 $0 \].
@@ -321,7 +323,6 @@ intro.
 elim minimal.element with Q.
 intros $\/ $&.
 axiom H.
-axiom H0.
 lefts H1.
 elim dec with H2.
 lefts H4.
@@ -361,6 +362,5 @@ intros $Q $\/ $&.
 trivial.
 select 2.
 axiom H1.
-trivial.
 elim G.
 save.

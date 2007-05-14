@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (* This program is a small time-profiler for Caml-Light *)
 
 (* It requires the UNIX library *)

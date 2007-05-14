@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			files.ml			*)
 (*######################################################*)
@@ -56,9 +56,9 @@ let open_path filename =
       print_newline ();
       raise Error
   | path::l ->
-     try 
+     try
        open_in (Filename.concat path filename)
-     with Sys_error _ -> 
+     with Sys_error _ ->
        try open_in (Filename.concat path (filename^ext))
      with Sys_error _ -> fn l
   in fn !path_list

@@ -58,9 +58,9 @@ let rec eval' term stack hcr =  match term, stack with
     (match hcr with
       None ->  bMu (fun a -> eval' (subst t (Stack(stack, a))) [] None)
     | Some a -> eval' (subst t (Stack(stack, a))) [] None)
-| Def t, _ ->
-    if t.value <> Def t then eval' t.value stack hcr
-    else List.fold_left (fun h a -> bApp h (eval' a [] None)) (unit term) stack
+| Def t as d, _ ->
+    if t.value != d then eval' t.value stack hcr
+    else mkCro hcr (List.fold_left (fun h a -> bApp h (eval' a [] None)) (unit term) stack)
 | TVar x, _ ->
     mkCro hcr (List.fold_left (fun h a -> bApp h (eval' a [] None)) x stack)
 | SVar s, _ ->
@@ -76,7 +76,7 @@ let rec print_term' b n t =
   match t with
     SVar name -> print_string name
   | Lam t -> 
-      if b > 0 then (print_string "("; open_hovbox 2);
+      if b > 0 then (print_string "("; open_hovbox 1);
       let name = "x"^(string_of_int n) in
       print_string "\\";
       print_string name;
@@ -84,13 +84,13 @@ let rec print_term' b n t =
       print_term' 0 (n+1) (subst t (SVar name));
       if b > 0 then (close_box (); print_string ")")	
   | App(t,u) ->
-      if b > 1 then (print_string "("; open_hovbox 2);
+      if b > 1 then (print_string "("; open_hovbox 1);
       print_term' 1 n t;
       print_space ();
       print_term' 2 n u;
       if b > 1 then (close_box (); print_string ")")	
   | Mu t ->
-      if b > 0 then (print_string "("; open_hovbox 2);
+      if b > 0 then (print_string "("; open_hovbox 1);
       let name = "a"^(string_of_int n) in
       print_string "µ";
       print_string name;
@@ -98,7 +98,7 @@ let rec print_term' b n t =
       print_term' 0 (n+1) (subst t (SStack name));
       if b > 0 then (close_box (); print_string ")");	
   | Cro(SStack name,t) ->
-      if b > 0 then (print_string "("; open_hovbox 2);
+      if b > 0 then (print_string "("; open_hovbox 1);
       print_string "[";
       print_string name;
       print_string "]";
@@ -113,7 +113,5 @@ let rec print_term' b n t =
   | _ -> failwith "bug in print_term'"
 	
 let print_term t = 
-  open_hovbox 2;
   print_term' 0 0 t; 
-  close_box ();
   print_newline ()

@@ -138,9 +138,9 @@ prove ouvert V'.
 trivial = H H2.
 apply H0 with G and G1 and G2 and G0.
 left G3.
-intro r.
-trivial = H5.
 intro l.
+trivial = H5.
+intro r.
 trivial = H5.
 (*->*)
 save th3.
@@ -407,6 +407,7 @@ apply ordre_3_cas with x and x0.
 lefts G.
 select 2.
 trivial =H2 H5 H6 H4 H7 H8.
+select 2.
 (* cas x0 < x *)
 prove V x0.
 trivial =H2 H7 H4.
@@ -438,6 +439,7 @@ elim H10.
 apply H with G3 and G2.
 apply H2 with G5.
 left G6.
+select 2.
 apply H1 with H11.
 elim ordre_lesseq_2_cas with G2.
 trivial =H12 H6 H11.
@@ -525,7 +527,6 @@ elim H10.
 apply H with G3 and G2.
 apply H2 with G5.
 left G6.
-select 2.
 apply H0 with H11.
 elim ordre_lesseq_2_cas with G2.
 trivial =H12 H7 H11.
@@ -592,7 +593,7 @@ local U z = z < x.
 local V z = z > x.
 prove ouvert U.
 intros.
-intros.
+intro.
 instance ?3 d x0 x.
 intros.
 elim d_positive.
@@ -601,7 +602,7 @@ intros.
 elim d_6r with H5 and H6.
 prove ouvert V.
 intros.
-intros.
+intro.
 instance ?4 d x x0.
 intros.
 elim d_positive.

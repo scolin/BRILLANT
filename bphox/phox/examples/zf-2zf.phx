@@ -344,6 +344,7 @@ apply H1 with H3.
 G := x0 eps x or x0 eps y
 *)
 left G.
+select 2.
 (*§ 2 goals created.*)
 
 (* cas 1.1 :
@@ -453,7 +454,6 @@ elim H8 with H2 and H3.
 left H9.
 intros.
 instance ?2 z0'.
-intro.
 slh H9 H7 H0.
 elim H0 with H7 and H9.
 save.
@@ -609,12 +609,12 @@ elim H.
 elim H.
 elim H0.
 lefts H1 $or $&.
+intro rel.
+instance ?1 z.
+(* *)
 intro equal.
 rewrite H1.
 intro.
-(* *)
-intro rel.
-instance ?1 z.
 save.
 
 lemma  (* Si [eq(R)] inclus [sub(R)] alors [R] inclus [ext(R)] *)  eq.sub.ext.ZF 
@@ -634,6 +634,7 @@ lemma (* Si [R] inclus [ext(R)] alors [eq R] inclus [sub R] *) ext.eq.subset.sub
 intros.
 left H0.
 lefts H0.
+select 2.
 (*§ 2 goals created. *)
 
 (* cas 1 :
@@ -647,7 +648,7 @@ trivial.
 H0 := R x & a eps x & b eps x
 *)
 lefts H0.
-elim H with  x.
+elim H with z.
 save.
 
 lemma (* Si [R] inclus [ext(R)] alors [eq R] inclus [eqq R] *) ext.eq.subset.eqq.ZF
@@ -655,7 +656,7 @@ lemma (* Si [R] inclus [ext(R)] alors [eq R] inclus [eqq R] *) ext.eq.subset.eqq
 intros.
 left H0.
 lefts H0.
-
+select 2.
 (*§ 2 goals created. *)
 
 (* cas 1 :
@@ -669,7 +670,7 @@ trivial.
 H0 := R x & a eps x & b eps x
 *)
 lefts H0.
-elim H with  x.
+elim H with z.
 save.
 
 
@@ -906,7 +907,7 @@ H := Ext x
 H0 := u eps x
    |- ext EQ u
 *)
-elim Ext.ext_EQ.ZF with ? and x.
+elim Ext.ext_EQ.ZF with ? and r.
 (*§ 2 goals created, with 1 automatically solved.
 H := Ext x
 H0 := u eps x
@@ -1031,6 +1032,7 @@ save.
 lemma EQ.eq.ZF /\a,b(eq EQ a b -> \/r (Ext r & eq \x(x eps r) a b)).
 intros.
 lefts H $eq $\/ $& $or.
+select 2.
 elim Singleton.exists.ZF with a.
 elim Singleton.exists.ZF with c.
 intro.
@@ -1040,10 +1042,10 @@ elim Ext.singleton.ZF with H0 and H1.
 trivial.
 lefts H $EQ $\/ $&.
 intro.
-instance ?2 x0.
+instance ?2 r.
 intro.
 intro rel.
-instance ?3 x.
+instance ?3 z.
 save.
 
 lemma EQ.in.ZF /\a,b(in EQ a b -> \/r (Ext r & in \x(x eps r) a b)).
@@ -1066,6 +1068,7 @@ H0 := EQ x0 & x eps x0 & a eps x0 or x = a
    |- \/r:Ext  in \x1 (x1 eps r) a b
 *)
 left H0.
+select 2.
 (*§ 2 goals created.
 H := x eps b
 H0 := EQ x0 & x eps x0 & a eps x0
@@ -1108,14 +1111,14 @@ H3 := x0 eps x1
    |- \/r:Ext  in \x2 (x2 eps r) a b
 *)
 intro.
-instance ?2 x1.
+instance ?2 r.
 (*§ 1 goal possibly instanced.
 Current goal is:
    |- Ext x1 & in \x2 (x2 eps x1) a b
 *)
 intro.
 intro rel.
-instance ?3 x.
+instance ?3 z.
 (*§ 2 goals possibly instanced.
 , with 1 automatically solved.Current goal is:
 H := x eps b
@@ -1126,7 +1129,7 @@ H3 := x0 eps x1
    |- eq \x2 (x2 eps x1) x a
 *)
 intro rel.
-instance ?4 x0.
+instance ?4 z0.
 save.
 
 lemma EQ.sub.ZF /\a,b(sub EQ a b -> \/r :Ext sub \x(x eps r) a b).
@@ -1441,15 +1444,17 @@ lemma (* [$eq $tr2 R] contient l'itérée deux fois de [R] *) tr2.eq.ZF
 /\R/\x,y,z(eq R x y -> eq R y z -> eq (tr2 R) x z).
 intros.
 lefts H $eq $\/ $or $&.
+select 2.
 (* cas x=y *)
 rewrite H.
 trivial.
 lefts H0 $eq $\/ $or $&.
+select 2.
 (* cas y = z *)
 rewrite -r H0.
 trivial.
 (* cas générique *)
-elim Union2.exists.ZF with x0 and x1.
+elim Union2.exists.ZF with z0 and z1.
 intro rel.
 instance ?1 c.
 trivial.
@@ -1462,6 +1467,7 @@ lemma (* l'itérée deux fois de [R] contient [$eq $tr2 R] *) eq2.tr2.ZF
 intros.
 (* cas x=z *)
 lefts H $eq $\/ $or $&.
+select 2.
 rewrite H.
 intro.
 instance ?1 z. 
@@ -1469,7 +1475,7 @@ trivial.
 (* cas générique *)
 lefts H $tr2 $\/  $&.
 intro.
-instance ?2 z0.
+instance ?2 z1.
 trivial.
 save.
 
@@ -1489,7 +1495,7 @@ apply G0 with H4.
 lefts G1 $in $\/ $&.
 apply tr2.eq.ZF with H7 and H5.
 intro rel.
-instance ?1 x1.
+instance ?1 z1.
 save.
 
 lemma (* Si [r] est inclus dans [$ext(r)] alors [$tr2(r)] est inclus dans 
@@ -1589,7 +1595,7 @@ intros.
 lefts H0 $tr2 $& $\/.
 apply H with H0 and H1 then a.
 rmh H.
-prove \/z0 eps x  z0 eps c0.
+prove \/z0 eps b  z0 eps c0.
 trivial.
 apply G with (G0 & H3).
 intro.

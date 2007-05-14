@@ -93,12 +93,12 @@ intro 3.
 by_absurd.
 rewrite_hyp H2 disjunction.demorgan.
 left H2.
-apply lemme  with H2.
+apply lemme  with I and H2.
 left G.
 left H4.
 left H5.
 
-apply lemme  with H3.
+apply lemme  with I and H3.
 left G.
 left H6.
 left H7.
@@ -139,8 +139,8 @@ prove principal J.
 apply H0 with H5.
 left G.
 left G0.
-rename x p.
-rename x0 q.
+rename a p.
+rename a0 q.
 prove I p.
 trivial = H7.
 prove J q.
@@ -166,10 +166,6 @@ prove  x * un = x * (q * y).
 intro.
 apply integre with G3.
 left G4.
-intro r.
-elim H8 with [r].
-intro.
-axiom H14.
 prove p = zero.
 intro.
 left H2.
@@ -177,6 +173,10 @@ left H2.
 elim H15.
 elim H7 with H2.
 intro.
+intro r.
+elim H8 with [r].
+intro.
+axiom H14.
 (*->*)
 save thm2.
 
@@ -192,20 +192,21 @@ intros.
 intros.
 rename x0 z.
 lefts H2 $& $\/ engendre.
-rename x0 j.
+rename a j.
+rename i a.
 lefts H3 $& $\/ engendre.
-rename x0 i.
+rename i b.
+rename a0 i.
 rewrite H4 H5.
 intros engendre $& $\/.
 select 2.
-instance ?2 a + a0.
-instance ?1 j + i.
+instance ?2 j + i.
+instance ?1 a + b.
 rewrite developpe.
 intro.
 elim H.
 intros.
 lefts H2 $& $\/ engendre.
-rename x1 i.
 rewrite H3.
 intros engendre $& $\/.
 select 2.

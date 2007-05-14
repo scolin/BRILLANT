@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*header 1999/03/19
 
 	title = "Natural numbers (2nd part)"
@@ -788,7 +788,12 @@ save.
 
 fact lesseq.or_eq_S_left.N 
 	/\ X /\ x,y : N((x <= y -> X) ->(x = S y -> X) -> x<= S y -> X).
-trivial + lesseq.or_eq_S.N.
+intros.
+elim lesseq.or_eq_S.N.
+axiom H.
+axiom H0.
+elim H1.
+elim H2.
 save.
 
 new_elim -i -n $<= or_eq_S lesseq.or_eq_S_left.N.
@@ -1098,7 +1103,7 @@ save.
 
 fact lesseq.radd.N /\x,y:N (x <= y + x).
 intros.
-elim lesseq.ladd.N.
+trivial.
 save.
 
 
@@ -1133,9 +1138,9 @@ save.
 
 (*texte these three facts added as  introduction rules *)
 
-new_intro -t lesseq.add lesseq.add.N.
-new_intro -i -t lesseq.ladd lesseq.ladd.N.
-new_intro -i -t lesseq.radd lesseq.radd.N.
+new_intro lesseq.add lesseq.add.N.
+new_intro -i lesseq.ladd lesseq.ladd.N.
+new_intro -i lesseq.radd lesseq.radd.N.
 
 
 
@@ -1157,7 +1162,6 @@ intros.
 elim H2.
 elim lesseq.ladd_left.N.
 axiom H.
-axiom H3.
 save.
 
 new_elim $<= ladd lesseq.ladd_left.N. 
@@ -1177,7 +1181,6 @@ intros.
 elim H2.
 elim lesseq.radd_left.N.
 axiom H.
-axiom H3.
 save.
 
 new_elim $<= radd lesseq.radd_left.N. 
@@ -1212,8 +1215,7 @@ trivial.
 save.
 
 fact lesseq.rmul.N /\x,y:N (y != N0 -> x <= y * x).
-intros.
-elim lesseq.lmul.N.
+trivial.
 save.
 
 fact lesseq.mul.N /\x,y,x',y':N (x <= x' -> y <= y' -> x * y <= x' * y').
@@ -1244,9 +1246,9 @@ elim -5 G0 -6 G2 lesseq.ltrans.N.
 intro.
 save.
 
-new_intro -t lesseq.mul lesseq.mul.N.
-new_intro -i -t lesseq.lmul lesseq.lmul.N.
-new_intro -i -t lesseq.rmul lesseq.rmul.N.
+new_intro lesseq.mul lesseq.mul.N.
+new_intro -i lesseq.lmul lesseq.lmul.N.
+new_intro -i lesseq.rmul lesseq.rmul.N.
 (*note these three facts are addes as introduction rules *)
 (*endfact *)
 
@@ -1295,8 +1297,8 @@ H4 := \/z:N  y = S z
 ...
 H4 := y = N0
    |- y <= N0
-*)
-intro.
+*).
+trivial.
 (*§ 1 goal created, with 1 automatically solved.
 ...
 H4 := \/z:N  y = S z
@@ -1492,6 +1494,7 @@ H5 := x + x * z0 <= x + x * y
    |- x * z0 <= x * y
 *)
 left H5.
+axiom H5.
 save.
 
 
@@ -1501,8 +1504,6 @@ intros.
 elim H2.
 elim lesseq.lmul_left.N.
 axiom H1.
-axiom H3.
-axiom H4.
 save.
 
 new_elim $<= lmul lesseq.lmul_left.N.
@@ -1512,7 +1513,6 @@ fact lesseq.rmul_left.N /\y',y,x:N (x != N0 -> y * x <= y' * x -> y <= y').
 intros.
 elim lesseq.lmul_left.N.
 axiom H1.
-axiom H2.
 from H3.
 save.
 (*note  added as invertible elimination rule. *)
@@ -1523,8 +1523,6 @@ intros.
 elim H2.
 elim lesseq.rmul_left.N.
 axiom H1.
-axiom H3.
-axiom H4.
 save.
 
 new_elim $<= rmul lesseq.rmul_left.N.
@@ -2202,16 +2200,17 @@ trivial.
 intro l.
 intro.
 lefts H1 $& $or $\/.
+select 2.
 intro.
-instance ?2 y0.
-intro.
-intro r.
-intro.
-intro.
-instance ?3 (S y0).
+instance ?2 (S y0).
 intro.
 trivial.
 intro l.
+intro.
+intro.
+instance ?3 y0.
+intro.
+intro r.
 intro.
 save.
 

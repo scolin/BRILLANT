@@ -73,6 +73,7 @@ intros.
 left H. (* raisonnement par cas, le cas x = y est traité automatiquement *)
 (*output H := x < y *)
 left H0. (* raisonnement par cas *)
+select 2.
 (* cas H0 := y = x *)
   from H0.
 (* cas H0 := y < x *)
@@ -85,10 +86,11 @@ fact ordre_large_transitif /\x,y,z (x<= y -> y <= z -> x <= z).
 intros.
 (*output H := x <= y  H0 := y <= z     |- x <= z *)
 left H. (* raisonnement par cas *)
+select 2.
 (* cas H := x = y *)
   rewrite H.
 (* cas H := x < y *)
-  left H0.
+  left H0. select 2.
   (* cas H0 := y = z *)
     rewrite_hyp H H0.
     (* H := x < z *)
@@ -111,15 +113,28 @@ fact ordre_large_total /\x,y(x<= y or y <= x).
 intros.
 apply ordre_total with x and y.
 lefts G.
-  intro r.
+  intro l.
   intro l.
 
   intro l.
   intro r.
 
-  intro l.
+  intro r.
   intro l.
 (*->*)
+save.
+(*texte cette varainte est utile pour la dernière proposition *)
+
+lem ordre_total2
+/\x,y (x <= y or y < x).
+(* -> *)
+intros.
+apply ordre_total with x and y.
+lefts G.
+ intro l. intro l.
+ intro l. intro r.
+ intro r.
+(* -> *)
 save.
 
 (*** Le sup de deux éléments, la règle d'introduction de l'existentielle. *)
@@ -257,20 +272,21 @@ sortes #d#. *)
 Cst  zero:d.
 
 (*texte Quelques prédicats sur une fonction #f:d->d#.  D'abord, la fonction #f#
-est positive. *)
+est positive sur les réels positifs. *)
 
 def positive f = /\ x >=zero (zero <= f(x)).
 
-(*texte Ce prédicat signifie pour une fonction #f#, dont on sait par ailleurs
-qu'elle est positive, qu'elle a une limite nulle en +infini. *)
+(*texte Ce prédicat signifie pour une fonction #f#, dont on sait par
+ailleurs qu'elle est positive sur les réels positifs, qu'elle a une
+limite nulle en +infini. *)
 
-def pseudo_lim f = /\ eps > zero \/ N /\ x > N (f(x) < eps).  
+def pseudo_lim f = /\ eps > zero \/ N >=zero /\ x > N (f(x) < eps).  
 
 (*texte La fonction #f# a un majorant qu'elle atteint sur tout
-intervalle fermé [a,b]. *)
+intervalle fermé [o,a]. *)
 
 def maj_comp f = 
-/\ a, b (a <= b -> \/ c ((a<=c & c<= b) & /\x(a<= x -> x <= b -> f(x) <= f(c)))).
+/\ a (zero <= a -> \/ c ((zero<=c & c<= a) & /\x(zero<= x -> x <= a -> f(x) <= f(c)))).
 
 
 
@@ -295,7 +311,7 @@ elim excluded_middle with \/x>=zero zero < f x.
   intro l.
   intros.
   apply H with H1.
-  left G.
+  left G. select 2.
   (* cas H2 := zero = f x *)
     from H2.
   (* cas H2 := zero < f x *)
@@ -331,18 +347,25 @@ save.
 (*** Le résultat annoncé. *)
 
 (*texte Prouvez maintenant l'énoncé suivant. On peut se servir de la fonction
-#sup# et des faits #sup_r# et #sup_l#, mais en fait il suffit d'utiliser le
-lemme #ordre_maj#. *)
+#sup# et des faits #sup_r# et #sup_l#, mais le plus simple est d'utiliser le
+lemme #ordre_maj#. 
+
+Idée d'une preuve -- Après avoir éliminé le cas trivial où f est partout
+nulle, choisir x tel que f(x) non nul et N tel qu'au delà de N f est
+majorée par f(x) (propriété #pseudo_lim#). Utilisez la propriété (#maj_comp#
+f) -- f atteint son majorant sur un intervalle fermé borné -- sur un
+l'intervalle [0,N]. Remarquez que forcément x <= N (utilisez
+#ordre_total2# et résoudre le cas x > N par antireflexivité). *)
 
 (*note Ce n'est pas un énoncé de la logique du premier ordre. *)
 
 prop maj_atteinte
  /\f(positive f -> pseudo_lim f -> maj_comp f ->
                          \/ d (zero<=d & /\x(zero <= x -> f(x) <= f(d)))).
-(*->*)
 intros.
 elim nulle_ou_nonnulle with H.
-(* cas H2 := /\x f x = zero *)
+(* cas H2 := /\x >=zero f x = zero *)
+(*->*)
    intro.
    instance ?1 zero.
    intro.
@@ -352,36 +375,31 @@ elim nulle_ou_nonnulle with H.
      intro r.
      rewrite H2.
      intro.
-(* cas H2 := \/x zero < f x *)
+(* cas H2 := \/x >=zero zero < f x *)
    left H2.
    left H2.
    apply H0 with H3.
    left G.
-   elim ordre_maj with N and x.
-   left H5.
-   apply H1 with zero <= z.
-     elim ordre_large_transitif with H2 and H6.
+   left H4.
+   apply H1 with H4.
    left G.
-   lefts H7.
+   lefts H6.
    intro.
    instance ?2 c.
    intro.
    intros.
-   apply ordre_total with x0 and z.
-   lefts G.
-   (* cas H11 := z < x0 *)
-     apply H4 with N < x0.
-     left H5.
-     from H11.
-     elim ordre_transitif with H5 and H11.
-     apply H8 with H2 and H6.
-     elim ordre_large_transitif with (f x0) and (f x) and (f c).
-     intro l.     
-   (* cas H11 := x0 = z *)
-     elim H8.
-     intro r.
-   (* cas H11 := x0 < z *)
-     elim H8.
-     intro l.
+   apply ordre_total2 with x0 and N.
+   left G. select 2.
+     apply H5 with H10.
+     apply ordre_total2 with x and N.
+        left G0. select 2.
+        apply H5 with H11.
+        elim ordre_antireflexif with G0.
+
+        apply H7 with H11 and H2.
+        elim ordre_large_transitif with f x0 <= f x and G0.
+        intro l.
+     
+     elim H7 with H9 and H10.
 (*->*)
 save.

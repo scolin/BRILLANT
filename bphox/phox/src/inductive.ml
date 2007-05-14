@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			inductive.ml			*)
 (*######################################################*)
@@ -23,6 +23,7 @@ open Flags
 open Undo
 open Interact
 open Rewrite
+open Option
 
 (* this function test if all the arguments of the inductive predicate
    are useful and removes the useless ones *)
@@ -261,7 +262,7 @@ let inductive export name sy go kX le tname intros =
       let tri = {nlim = !trdepth; eqlvl = 0;	
 		 from_trivial = false; first_order = false;
 		 auto_elim = true; eqflvl = 0} in
-      let _ = do_rule 1 "intros" 
+      let _ = do_rule 1 "intros" [1]
 		(compose_rule
 		   (rule_intro (ref false) tri Default)
 		   (compose_rule 
@@ -315,19 +316,19 @@ let inductive export name sy go kX le tname intros =
     let tri = {nlim = !trdepth; eqlvl = 0; 	
                from_trivial = false; first_order = false;
 	       auto_elim = true; eqflvl = 0} in
-    let _ = do_rule 1 "intros" (rule_intro (ref false) tri Default) in
+    let _ = do_rule 1 "intros" [1] (rule_intro (ref false) tri Default) in
     let gl = match !cur_proof with
 	A_proof {remain = [gl,_]} -> gl
       | _ -> failwith "bug in Inductive (proving elim)"
   in
     let (hypname, (hyp,_,_,_,_)) = List.hd gl.hyp in
     let cutform = EApp(EApp(aobj !and_obj, hyp), gl.concl) in
-    let _ = do_rule 1 "use" (rule_use true tri "" cutform) in
+    let _ = do_rule 1 "use" [1] (rule_use true tri "" cutform) in
     let eform = aobj (sym_get hypname) in
     let do_case n gl st =
       (map_rule
          (rule_intro (ref false) tri (Auth[forall_obj;!and_obj;arrow_obj]))
-         [rule_intro (ref false) tri (Names [fst (List.nth intro_objs n)]);  
+         [rule_intro (ref false) tri (Names [fst (List.nth intro_objs n),[]]);  
           let total = List.length gl.hyp in
           let pos = total - n - 1 in
 	  let eform = aobj (sym_get (fst (List.nth gl.hyp pos))) in
@@ -335,13 +336,13 @@ let inductive export name sy go kX le tname intros =
     let rec rls = function
       0 -> []
     | n -> do_case (n-1)::rls (n-1) in
-    let _ = do_rule 1 "elim+auto" 
+    let _ = do_rule 1 "elim+auto" [1]
 	      (compose_rule
 		 (map_rule
                     (rule_elim false tri false false false [] 1 eform)
                     (List.rev (rls (List.length intro_objs))))
 		 (rule_auto true [] [] tri)) in 
-    let _ = do_rule 1 "auto"  (rule_auto true [] [] tri) in
+    let _ = do_rule 1 "auto" [1] (rule_auto true [] [] tri) in
     do_save None export
   end;
   let elim_obj = sym_get ("rec."^tname) in
@@ -375,14 +376,14 @@ let inductive export name sy go kX le tname intros =
   let case = norm_expr
     (EApp(aobj(forall_obj), bind_cst "X" (-1) (knf (gn eintros) le) nkX)) in
   type_form case;
-  if (List.mem Claim_elim go) then
+  if (List.mem Claim_case go) then
       do_claim ("case."^tname) None case export
   else begin
     do_goal case (Some ("case."^tname)) None export;
     let tri = {nlim = !trdepth; eqlvl = !eqdepth; 	
                from_trivial = false; first_order = false;
 	       auto_elim = true; eqflvl = 0} in
-    let _ = do_rule 1 "intros" (rule_intro (ref false) tri Default) in
+    let _ = do_rule 1 "intros" [1] (rule_intro (ref false) tri Default) in
     let gl = match !cur_proof with
 	A_proof {remain = [gl,_]} -> gl
       | _ -> failwith "bug in Inductive (proving elim)"
@@ -390,19 +391,19 @@ let inductive export name sy go kX le tname intros =
     let (hypname, (hyp,_,_,_,_)) = List.hd gl.hyp in
     let cutform = List.fold_left (fun t (_, (hyp,_,_,_,_)) ->
 				    EApp(EApp(aobj arrow_obj, hyp), t)) gl.concl (List.tl gl.hyp) in
-    let _ = do_rule 1 "use" (rule_use true tri "" cutform) in
+    let _ = do_rule 1 "use" [1] (rule_use true tri "" cutform) in
     let eform = aobj (sym_get hypname) in
-    let _ = do_rule 1 "elim+auto" 
+    let _ = do_rule 1 "elim+auto" [1] 
 	    (compose_rule
 	       (rule_elim false tri false false false [] 1 eform)
 	       (rule_auto true [] [] tri)) in 
-    let _ = do_rule 1 "auto"  (rule_auto true [] [] tri) in
+    let _ = do_rule 1 "auto" [1] (rule_auto true [] [] tri) in
     do_save None export
   end;
   let case_obj = sym_get ("case."^tname) in
   const := case_obj :: !const;
   add_elim o "case" 1 case_obj fNONE 0.0 export;
-  add_close_def o export;
+  add_close_def [0] o export;
   intro_theos
 
   with e ->
@@ -580,8 +581,8 @@ let make_injective typed export tname ((name, lo), intro) = try
   let tri = {nlim = !trdepth; eqlvl = !eqdepth; 	
              from_trivial = false; first_order = true;
 	     auto_elim = true; eqflvl = 0} in
-  let _ = do_rule 1 "use" (rule_use true tri "" (aobj claim)) in
-  let _ = do_rule 1 "intros" (rule_intro (ref false) tri Default) in
+  let _ = do_rule 1 "use" [1] (rule_use true tri "" (aobj claim)) in
+  let _ = do_rule 1 "intros" [1] (rule_intro (ref false) tri Default) in
   let gl = match !cur_proof with
       A_proof {remain = [gl,_]} -> gl
     | _ -> failwith "bug in Data (proving inj')"
@@ -604,7 +605,7 @@ let make_injective typed export tname ((name, lo), intro) = try
     | _ -> 0
   in
   let pos = count eformn in
-  let _ = do_rule 1 "apply" (compose_rule
+  let _ = do_rule 1 "apply" [1] (compose_rule
 	    (sort_rule (rule_apply tri "" [pos, OptFl eform1] pos eformn))
 	    (orelse_rule (try_rule (rule_trivial true [] [] tri)) 
             (compose_rule
@@ -666,16 +667,16 @@ let make_distinct typed export tname ((name1, _), intro1) ((name2, _), intro2) =
   let tri = {nlim = !trdepth; eqlvl = !eqdepth; 	
              from_trivial = false; first_order = true;
 	     auto_elim = true; eqflvl = 0} in
-  let _ = do_rule 1 "use" (rule_use true tri "" (aobj claim)) in
-  let _ = do_rule 1 "intros" (rule_intro (ref false) tri Default) in
-  let _ = do_rule 1 "intros" (try_rule (rule_intro (ref false) tri Default)) in
+  let _ = do_rule 1 "use" [1] (rule_use true tri "" (aobj claim)) in
+  let _ = do_rule 1 "intros" [1] (rule_intro (ref false) tri Default) in
+  let _ = do_rule 1 "intros" [1] (try_rule (rule_intro (ref false) tri Default)) in
   let gl = match !cur_proof with
       A_proof {remain = [gl,_]} -> gl
     | _ -> failwith "bug in Data (proving inj')"
   in
   let (hypnamen, (hyp,_,_,_,_)) = last gl.hyp in
   let eformn = aobj (sym_get hypnamen) in
-  let _ = do_rule 1 "elim+auto" 
+  let _ = do_rule 1 "elim+auto" [1]
 	    (compose_rule
 	       (rule_elim false tri false false false [] 1 eformn)
 	       (rule_auto true [] [] tri)) in 

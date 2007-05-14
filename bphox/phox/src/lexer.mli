@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			lexer.mli			*)
 (*######################################################*)
@@ -12,6 +12,7 @@ type token =
   | Str of string
   | Char of char
   | Uid of int
+  | Unid of string
   | Kid of string
   | Eof
   | Joker of string

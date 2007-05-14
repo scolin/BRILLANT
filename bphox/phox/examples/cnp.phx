@@ -28,7 +28,7 @@ trivial.
 from N (S y * y!).
 trivial.
 save fact_total.
-new_intro -t fact fact_total.
+new_intro -i -t fact fact_total.
 
 
 (****************************************************************************)
@@ -60,7 +60,7 @@ intro.
 trivial 2 =H1 H0 H3.
 trivial 2 =H1 H0 H3.
 save C_total.
-new_intro -t C C_total.
+new_intro -i -t C C_total.
 
 
 (****************************************************************************)
@@ -140,7 +140,6 @@ intro.
 rewrite G. rmh G.
 prove  (y - y0) ! * (S y0) ! * C y (S y0) = y ! * (y - y0).
 next.
-rewrite G.
 intro.
 elim -5 H lesseq.case2.N.
 prove C y (S y) = N0.

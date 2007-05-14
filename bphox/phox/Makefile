@@ -8,13 +8,15 @@ world:
 	cd src; $(MAKE) $(PHOXVERS)
 	cd tex; $(MAKE) $(PRETTYVERS)
 	cd lib; $(MAKE) all
-	cd doc; $(MAKE) all 
 
 install-all: install installPG
 
 install: 
-	mkdir -p $(prefix) $(BINDIR) $(LIBDIR) $(DOCDIR) $(DOCDIR)/tools \
-                 $(TEXDIR) $(EXAMPLESDIR)
+	if [ ! -f $(BINDIR) ] ; then mkdir -p $(BINDIR) ; fi
+	if [ ! -f $(LIBDIR) ] ; then mkdir -p $(LIBDIR) ; fi
+	if [ ! -f $(DOCDIR)/tools ] ; then mkdir -p $(DOCDIR)/tools ; fi
+	if [ ! -f $(TEXDIR) ] ; then mkdir -p $(TEXDIR) ; fi
+	if [ ! -f $(EXAMPLESDIR) ] ; then mkdir -p $(EXAMPLESDIR) ; fi
 	cd tools; $(MAKE) -S install
 	cd src; $(MAKE) -S install
 	cd lib; $(MAKE) -S install
@@ -78,7 +80,7 @@ clean:
 	cd tex; $(MAKE) clean
 	cd doc; $(MAKE) clean
 	cd examples; $(MAKE) clean
-	cd private; $(MAKE) clean
+	if [ -d private ]; then  cd private; $(MAKE) clean; fi
 	cd tutorial/french; $(MAKE) clean
 	cd tutorial/english; $(MAKE) clean
 
@@ -90,7 +92,7 @@ veryclean:
 	cd doc; $(MAKE) veryclean
 	cd tex; $(MAKE) veryclean
 	cd examples; $(MAKE) veryclean
-	cd private; $(MAKE) veryclean
+	if [ -d private ]; then cd private; $(MAKE) veryclean; fi
 	cd tutorial/french; $(MAKE) veryclean
 	cd tutorial/english; $(MAKE) veryclean
 	rm -f doc/TAGS lib/TAGS

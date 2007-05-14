@@ -1,3 +1,4 @@
+Import requis.
 
 (* le but de cet exemple est de montrer que, dans un espace métrique,
 l'adhérence de la réunion de deux ensembles est égale à la réunion des
@@ -24,17 +25,14 @@ claim transitif /\x,y,z (x<y -> y<z -> x<z).
 (* d x y est la distance de deux éléments de l'ensemble *)
 Cst d : set -> set -> real.
 
-(* Union A B x se lit x est dans la réunion de A et B.
-   Union A B est donc la réunion de A et B. On la définit ainsi : *)
-def Union A B = \x (A x or B x).
-
 (* Adh A x se lit x est dans l'adhérence de A. Adh A désigne 
 donc l'adhérence de A et est définit ainsi : *)
-def Adh A x  =  /\e > R0 \/y (A y & d x y < e).
+def Adh A x  =  /\e > R0 \/y in A d x y < e.
 
-goal /\A /\B /\x (Union (Adh A) (Adh B) x <-> Adh (Union A B) x).
+goal /\A /\B (Adh A union Adh B =  Adh (A union B)).
 (*->*)
 intros.
+intro.
 intro.
 
 intros.
@@ -55,9 +53,9 @@ lefts G $& $\/.
 apply H with H4.
 lefts G $& $\/.
 left H7.
-apply H2 with H7.
-trivial +transitif.
 apply H3 with H7.
+trivial +transitif.
+apply H2 with H7.
 trivial +transitif.
 (*->*)
 save th.

@@ -54,9 +54,9 @@ lefts G $& $\/.
 apply H with H4.
 lefts G $& $\/.
 left H7.
-apply H2 with H7.
-trivial +transitif.
 apply H3 with H7.
+trivial +transitif.
+apply H2 with H7.
 trivial +transitif.
 (*->*)
 save th.

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 
 (*######################################################*)
 (*			pattern.mli			*)
@@ -50,6 +50,8 @@ val pmatch : (pos_eq * eqns) list ->
              expr -> expr -> bool * rrule list * goal_state
 
 val smatch : local_defs -> expr -> expr -> bool * rrule list
+
+val umatch : local_defs -> expr -> expr -> expr list
 
 val smatch_env : local_defs -> expr -> expr -> kind list -> bool * rrule list
 

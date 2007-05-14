@@ -75,6 +75,10 @@ elim H.
 trivial.
 intro 2.
 elim H2.
+elim H0 with [case].
+trivial.
+trivial.
+elim H0 with [case].
 trivial.
 trivial.
 save.
@@ -82,7 +86,7 @@ save.
 (*texte On indique aux tactiques de PhoX que la fonction d'Ackermann est
 totale. *)
 
-new_intro -t total ack_total.
+new_intro -t -i total ack_total.
 
 (** Quelques valeurs de la fonction d'Ackermann. *)
 
@@ -184,14 +188,10 @@ rmh H5.
 rewrite acknx.
 elim -1 [case] H3.
 elim -1 [case] H0.
-trivial.
-elim H1 ;; Try intros.
-intros.
+trivial 1.
+elim H1 ;; Try intros;; Try intros.
 apply H4 ;; rmh H4.
 trivial.
-(* prove ack (S y) y0 > y0.
-trivial. 
-*)
 prove ack (S y) y0 > N0.
 trivial.
 apply H1 with G0 ;; Try intros.
@@ -226,14 +226,14 @@ def lincreasing.N f = /\x,x':N (x <= x' -> f x
 fact inc_lem.N /\f:(N=>N) (/\x:N f x < f (S x) -> increasing.N f).
 intros.
 intros.
-elim H3 with [rec] ;; Try trivial.
+elim H3 with [rec] ;; Try trivial -H3.
 save.
 
 
 fact inc_lem'.N /\f:(N=>N) (/\x:N f x <= f (S x) -> lincreasing.N f).
 intros.
 intros.
-elim H3 with [rec] ;; Try trivial.
+elim H3 with [rec] ;; Try trivial -H3.
 save.
 
 
@@ -412,10 +412,12 @@ trivial.
 trivial.
 apply acksny_sup_2y with  n and G1.
 use y + k <= N2 * y.
-trivial = G3 G4 G1 H.
+trivial 2 = G3 G4 G1 H H0.
 rmh G3.
 use k <=y.
-trivial = G3 G1 H.
+slh G3 G1 H.
+intro lesseq.add.
+trivial 2.
 unfold y.
 rmh H0 G1 G2.
 instance ?1 k + k.
@@ -453,7 +455,6 @@ intro.
 intro.
 unfold_hyp H9 PR.
 elim H9.
-axiom H3.
 save.
 
 prove_claim rec.PR.
@@ -473,12 +474,10 @@ left H6.
 left H6.
 trivial =H7.
 trivial =H7.
-axiom H8.
 intro.
 axiom H4.
 left H6.
 trivial =H7.
-axiom H8.
 trivial.
 save.
 
@@ -549,7 +548,6 @@ instance ?3 N0.
 rewrite ack0x.
 apply H8 with p < n0.
 intros.
-flag trace_trivial true.
 trivial.
 
 intro.

@@ -1,9 +1,9 @@
-;; $State$ $Date$ $Revision$ 
+;; $State: Exp $ $Date$ $Revision$ 
 ;;--------------------------------------------------------------------------;;
 ;;--------------------------------------------------------------------------;;
 ;; program extraction.
 ;;
-;; note : program extraction is still experimental This file is very
+;; note : program extraction is still experimental. This file is very
 ;; dependant of the actual state of program extraction in phox.
 ;;--------------------------------------------------------------------------;;
 ;; configuration :
@@ -128,6 +128,32 @@ in order to obtain a programm extracted from the known proof of this theorem."
       (if (char-equal (char-after (- end 1)) ?\.)(setq end (- end 1)))
     (phox-output-theorem (buffer-substring start end))))
 
+(defun phox-eval-theorem (name)
+"Interactive function : ask for the name of a theorem and send an eval
+command to PhoX for it in order to obtain the reduct of a programm
+extracted from the known proof of this theorem."
+  (interactive "stheorem : ")
+  (proof-shell-invisible-command (concat "eval " name)))
+
+(defun phox-eval-theorem-on-cursor()
+"Interactive function : send an output command to PhoX for the theorem
+which name is under the cursor in order to obtain the reduct of a
+programm extracted from the known proof of this theorem."
+  (interactive)
+  (let (start 
+	end 
+;	(syntax (char-to-string (char-syntax ?\.)))
+	)
+    (save-excursion
+;      (modify-syntax-entry ?\. "w") ; à modifier globablement ?
+      (forward-word 1)
+      (setq start (point))
+      (forward-word -1)
+      (setq end (point)))
+;      (modify-syntax-entry ?\.  syntax)
+      (if (char-equal (char-after (- end 1)) ?\.)(setq end (- end 1)))
+    (phox-eval-theorem (buffer-substring start end))))
+
 ; Definitions of lambda-mu terms (tdef nom_de_term = terme.) and
 ; normalization (eval term.) have to be "visible" proof commands.
 
@@ -148,6 +174,9 @@ in order to obtain a programm extracted from the known proof of this theorem."
       ["Extraction for theorem on cursor" phox-output-theorem-on-cursor
        :active(string-match "\-f$" phox-prog-name)
        ]
+      ["Evaluation for theorem on cursor" phox-eval-theorem-on-cursor
+       :active(string-match "\-f$" phox-prog-name)
+       ]
       ["Extraction for all compiled theorems" phox-output
        :active(string-match "\-f$" phox-prog-name)
        ]
@@ -157,6 +186,9 @@ in order to obtain a programm extracted from the known proof of this theorem."
        :active(string-match "\-f$" phox-prog-name)
        ]
       ["Extraction for theorem : " phox-output-theorem
+       :active(string-match "\-f$" phox-prog-name)
+       ]
+      ["Evaluation for theorem : " phox-eval-theorem
        :active(string-match "\-f$" phox-prog-name)
        ]
       )

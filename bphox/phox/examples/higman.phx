@@ -69,7 +69,6 @@ next.
 axiom H14.
 axiom H11.
 trivial.
-trivial.
 save.
 
 def wqo D R =  reflexive D R & transitive D R & /\f:(N => D) \/i,j:N (i < j & R (f i) (f j)).
@@ -255,6 +254,7 @@ intros.
 intros.
 apply excluded_middle with color x y.
 left G6.
+select 2.
 prove color x y = False.
 trivial =H4 +equal.proposition.
 rewrite G6.
@@ -285,6 +285,7 @@ trivial =.
 trivial =.
 axiom H5.
 left G7.
+select 2.
 prove h n < h p.
 elim increasing' with H3.
 elim lesseq.contradiction.N with h n and h p.

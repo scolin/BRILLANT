@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*header 99/03/18
 	title = "List"
  	author = "Christophe Raffalli, Paul Roziere"
@@ -81,11 +81,10 @@ save.
 fact (* reasoning by cases on the structure of lists *) case.List 
 	/\D /\l:(List D) (l = nil or \/d:D\/l':(List D) l = d::l').
 intros.
-elim rec.List.
+elim H.
 intro l. trivial.
 intros.
-intro r. trivial -H H2.
-trivial.
+intro r. trivial -H.
 save.
 
 fact case_left.List /\D,X /\l ((l = nil -> X nil) ->
@@ -197,7 +196,7 @@ left H2.
 intro.
 trivial.
 intros.
-elim -1 \l,z' (def_rec_P.List a f l z' & (l = x::l' -> z' = f x l' z))
+elim -1 \l,z' (def_rec_P.List a f l z' & (l = a0::l' -> z' = f a0 l' z))
      -4 [s] H4.
 trivial.
 intros.
@@ -555,9 +554,9 @@ intro Exists.lcons.
 apply -1 H4 H2.
 slh G.
 left G.
-intro r.
 intro l.
 intro Exists.rcons.
+intro r.
 save.
 
 new_elim $Exists Exists.elim_append Exists.elim_append.List.

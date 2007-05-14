@@ -1,13 +1,12 @@
-# $State$ $Date$ $Revision$
+# $State: Exp $ $Date$ $Revision$
 
 # Edit this file to choose the right path 
 # on your local installation
 
 # main directory (can be use or not for the next variables).
 top=
-DESTDIR=
-# prefix=/usr/local
-prefix = $(DESTDIR)/usr
+prefix=/usr/local
+# prefix = /usr
 # prefix = ${HOME}
 
 # where to put the binary files
@@ -17,7 +16,7 @@ BINDIR = ${prefix}/bin
 LIBDIR = ${prefix}/lib/phox
 
 # where to put the doc :
-DOCDIR = ${prefix}/share/doc/phox
+DOCDIR = ${prefix}/doc/phox
 
 # The name of the emacs comand you use (may be emacs, xemacs, ...)
 # Note: xemacs displays special symbols in an elegant way 
@@ -28,7 +27,7 @@ EMACS = xemacs
 # EMACSDIR = ${prefix}/share/emacs/site-lisp
 
 # The following directory must be in your TEXINPUTS path
-TEXDIR = $(DESTDIR)/usr/share/texmf/tex/latex/phox
+TEXDIR = /usr/share/texmf/tex/latex/phox
 # TEXDIR = ${prefix}/lib/texmf/tex/latex/phox
 
 # where to put documentation files needed by PhoX
@@ -73,8 +72,7 @@ AWK = /usr/bin/gawk
 PERL = /usr/bin/perl
 
 # The default path used by PhoX (if the PHOXPATH variable is undefined)
-# DEFAULT_PATH = $(LIBDIR)
-DEFAULT_PATH = /usr/lib/phox
+DEFAULT_PATH = $(LIBDIR)
 # The character separating each directory in the path
 # (normally ':' but ';' under windows)
 DELIM=:

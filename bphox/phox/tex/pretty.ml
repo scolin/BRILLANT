@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 
 open Genlex
 
@@ -168,15 +168,15 @@ let output_file chout t =
             List.iter gn lt;
             false
           with Exit -> true in
-	output_string chout (if bt then "\iftrue\n" else "\iffalse\n");
+	output_string chout (if bt then "\\iftrue\n" else "\\iffalse\n");
       	Array.iter (fun b -> 
-	  output_string chout (if !(b.state) then "\iftrue\n" 
-                                             else "\iffalse\n")) lb;
+	  output_string chout (if !(b.state) then "\\iftrue\n" 
+                                             else "\\iffalse\n")) lb;
         List.iter fn lt
     | VBox(lt) -> 
 	List.iter fn lt
     | IBreak(_,_,ptr) ->
-	  output_string chout (if !ptr then "\iftrue\n" else "\iffalse\n");
+	  output_string chout (if !ptr then "\\iftrue\n" else "\\iffalse\n");
     | _ -> ()
   in fn t
 
@@ -336,7 +336,7 @@ let do_all filename =
   in 
   fn strm;
   close_in chin;
-  output_string chout "\prettyend";
+  output_string chout "\\prettyend";
   close_out chout
 
 let _ =

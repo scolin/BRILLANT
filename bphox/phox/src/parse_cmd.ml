@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			parse_cmd.ml			*)
 (*######################################################*)
@@ -30,6 +30,8 @@ open Inductive
 open Parse_lambda
 open Lambda
 open New_cmd
+open Option
+open Proof_general
 
 exception End_of_module
 
@@ -139,6 +141,10 @@ let parse_evaluate_opt = parser
       Until e
   | [< >] -> Ad_lib
 
+let rec parse_string_list = parser
+    [< 'Str s; l = parse_string_list >] -> s::l
+  | [< >] -> []
+
 let rec parse_depend_opt = parser
   [< 'Kwd "-"; s = parse_ident; str >] ->
     (match s with
@@ -213,15 +219,35 @@ let rec test_opt l w =
       (Gen_error "`with' is incompatible with other options");
     [0,OptWith w]
 
-let parse_inta = parser
+let rec parse_identa_list tstr = match tstr with parser
+  [< s = parse_ident; l = parse_identa_list >] -> (s,[]) :: l
+| [< 'Kwd "["; 'Ident s ?? serror "a identifier" tstr; lw = parse_with ;  'Kwd "]" ?? serror "]" tstr; 
+     l = parse_identa_list  >] -> (s,lw)::l
+| [< >] -> []
+
+let parse_inta tstr = match tstr with parser
   [< 'Num n >] -> RNum (Num.int_of_num n)
-| [< 'Ident s; l = parse_ident_list >] -> Names (s :: l)
+| [< s = parse_ident; l = parse_identa_list >] -> Names ((s,[]) :: l)
+| [< 'Kwd "["; 'Ident s ?? serror "an identifier" tstr; lw = parse_with ; 'Kwd "]" ?? serror "]" tstr; 
+     l = parse_identa_list  >] -> Names ((s,lw)::l)
 | [< >] -> RNum 1
 
 let parse_ints = parser
   [< l = parse_symlist >] -> if l = [] then Default else Auth l
 
 let rec parse_trivial_opts take_int str = 
+  let default =  {nlim = !trdepth; eqlvl = !eqdepth; 
+               	from_trivial = take_int; first_order = not take_int;
+		auto_elim = true; eqflvl = !eqflvl}
+  in
+  try
+    match Stream.peek str with
+      Some (Kwd "[") -> 
+	(match Stream.npeek 2 str with 
+	  [ Kwd "["; Ident _ ] -> default
+	| _ -> raise Exit)
+    | _ -> raise Exit
+  with Exit ->
   match str with parser
     [< 'Kwd "[" >] -> 
       let nlim = ref !trdepth in
@@ -250,9 +276,7 @@ let rec parse_trivial_opts take_int str =
         from_trivial = true; first_order = false;
 	auto_elim = true; eqflvl = !eqflvl}
 
-  | [< >] ->  {nlim = !trdepth; eqlvl = !eqdepth; 
-               	from_trivial = take_int; first_order = not take_int;
-		auto_elim = true; eqflvl = !eqflvl}
+  | [< >] -> default
 
 let rec parse_trivial_options = parser
   [< 'Kwd "-"; l = parse_ident_list; b,le,lm,lp = parse_trivial_options >] -> 
@@ -284,6 +308,35 @@ and parse_defrec_aux acc tstr  = match tstr with parser
   [< 'Ident "and" >] ->  parse_defrec acc tstr
 | [< >] -> acc
 
+let parse_goal_number tstr = 
+  let min = ref max_int in
+  let l = 
+    match tstr with parser
+      [< 'Kwd "[" >] -> 
+	let rec fn tstr = match tstr with parser
+	  [< 'Num n; l = fn >] -> 
+	    let n = Num.int_of_num n in
+	    if n < !min then min := n - 1; 
+	    n::l
+	| [< >] -> []
+	in
+	begin
+	  match tstr with parser
+	  | [< 'Num n; l = fn; 'Kwd "]"; >] -> 
+	      let n = Num.int_of_num n in
+	      if n < !min then min := n - 1; 
+	      List.sort (-) (n::l)
+	end
+    | [< 'Kwd "[*]" >] -> 
+	min := 0;
+	[0]
+    | [< >] -> 
+	min := 0;
+	[1]
+  in
+  set_local !min;
+  l
+
 let parse_export export tstr = match tstr with parser
     [< 'Ident "new_elim"; 
        order, opts = parse_options "new_elim" ["i";"n";"t";"o";"rm"];
@@ -313,22 +366,6 @@ let parse_export export tstr = match tstr with parser
        s = parse_sym ?? serror "a symbol" tstr >] -> fun () -> (
           add_elim_after_intro (sym_get s) 0 export;
           print_endline "Symbol added to \"elim_after_intro\" list.")
-  | [< 'Ident "close_def"; 
-       s = parse_sym ?? serror "a symbol" tstr >] -> fun () -> (
-          add_close_def (sym_get s) export)
-  | [< 'Ident "tex_syntax"; 
-       s = parse_syml
-           ?? serror "a symbol" tstr; 
-       n,sy = parse_tex_sym ?? serror "a syntax definition" tstr >] -> fun () -> (
-        (try match find_local s with
-          UCst(p,_) -> 
-	    let _ = do_rule !auto_lvl "tex_syntax" (do_add_csyntax p n sy) in
-	    ()
-        | _ -> failwith "bug in find_local (parse)"
-        with Not_found -> 
-	let export = export & not (is_local s) in
-        add_tex_syntax (sym_get s) n sy export);
-        print_endline "Syntax added to \"tex_syntax\" list.")
   | [< 'Ident "def"; 
        s,sy,le = parse_syntax_def false ?? serror "a syntax definition" tstr; 
        'Kwd "=" ?? serror "=" tstr;
@@ -350,7 +387,7 @@ let parse_export export tstr = match tstr with parser
 	  bind_free false 0 [] (f e (names@l))) defs
       in
       let types = 
-	List.map (fun _, k ->
+	List.map (fun (_, k) ->
 	  List.fold_left (fun acc (_, k) ->
 	    KArrow(k,acc)) k (List.rev names)) names
       in
@@ -404,7 +441,6 @@ let parse_export export tstr = match tstr with parser
           do_save s export)
   | [< 'Ident "goal"; 
        e = parse_expr ?? serror "an expression" tstr >] -> fun () -> (
-      type_form e;
       do_goal e None None export)
   | [< 'Ident ("prop" | "proposition" |
                "lem"  | "lemma"       |
@@ -413,7 +449,6 @@ let parse_export export tstr = match tstr with parser
       'Ident th_name;
       tex_name = maybe_str;
       e = parse_expr ?? serror "an expression" tstr >] -> fun () -> (
-        type_form e;
         do_goal e (Some th_name) tex_name export)
   | [< 'Ident "claim"; 
       s = parse_ident ?? serror "an identifier" tstr; 
@@ -428,6 +463,24 @@ let parse_export export tstr = match tstr with parser
       ()
  | [< _ = parse_data export >] -> fun () -> 
       ()
+(* BUG: should be a rule ! *)
+ | [< 'Ident "close_def"; 
+      s = parse_sym ?? serror "a symbol" tstr >] -> fun () -> (
+        add_close_def [0] (sym_get s) export)
+(* BUG: should be a rule ! *)
+ | [< 'Ident "tex_syntax"; 
+      s = parse_syml
+        ?? serror "a symbol" tstr; 
+      n,sy = parse_tex_sym ?? serror "a syntax definition" tstr >] -> fun () -> (
+        (try match find_local s with
+          UCst(p,_) -> 
+	    let _ = do_rule !auto_lvl "tex_syntax" [0] (do_add_csyntax p n sy) in
+	    ()
+        | _ -> failwith "bug in find_local (parse)"
+        with Not_found -> 
+	  let export = export & not (is_local s) in
+          add_tex_syntax [0] (sym_get s) n sy export);
+        print_endline "Syntax added to \"tex_syntax\" list.")
 (*
  | [< _ = parse_type export >] -> fun () -> 
       ()
@@ -519,6 +572,8 @@ let parse_one_tactic tstr = match tstr with parser
       !auto_lvl, "elim", (rule_elim false tri false false false opt n e)
   | [< 'Ident "by_absurd" >] -> 
       !auto_lvl, "by_absurd", rule_absurd
+  | [< 'Ident "by_contradiction" >] -> 
+      !auto_lvl, "by_contradiction", rule_contradiction
   | [< 'Ident "apply";
        tri = parse_trivial_opts false;
        s = parse_option ""; 
@@ -563,20 +618,40 @@ let parse_one_tactic tstr = match tstr with parser
        opt = parse_evaluate_opt;
        tri = parse_trivial_opts false >] ->
       !auto_lvl, "evaluate", (rule_rewrite_hyp tri [true, false, sym_get "eval"] hypname opt false false)
+  | [< 'Ident "idt" >] ->
+      !auto_lvl, "idt", (fun gl st -> [gl, st], [])
   | [< ncmd = parse_newcmd false >] ->
       !auto_lvl, "newcmd", interpret_newcmd ncmd
 
 let rec parse_next_tactic (auto_lvl1, name1, rl1 as rl) tstr = 
   match tstr with parser
-    | [< 'Ident "OrElse"; (auto_lvl2, name2, rl2) = parse_tactic >] ->
-	max auto_lvl1 auto_lvl2,
-	(name1 ^" OrElse "^name2),
-	orelse_rule rl1 rl2
-    | [< 'Kwd ";;"; (auto_lvl2, name2, rl2) = parse_tactic >] ->
+  | [< 'Kwd "@|@"; (auto_lvl2, name2, rl2) = parse_tactic >] ->
+      max auto_lvl1 auto_lvl2,
+      (name1 ^" @|@ "^name2),
+      orelse_rule rl1 rl2
+  | [< 'Kwd ";;"; (auto_lvl2, name2, rls) = parse_dispatch_list >] ->
+      max auto_lvl1 auto_lvl2,
+      (name1 ^" ;; "^name2),
+      dispatch_rule rl1 rls
+(*
+  | [< 'Kwd ";;"; (auto_lvl2, name2, rl2) = parse_tactic >] ->
 	max auto_lvl1 auto_lvl2,
 	(name1 ^" ;; "^name2),
 	compose_rule rl1 rl2
+*)
     | [< >] -> rl
+
+and parse_dispatch_list tstr = 
+  match tstr with parser
+  | [< (auto_lvl1, name1, rl1) = parse_tactic; (auto_lvl2, name2, rls) = parse_dispatch_list' >] ->
+      max auto_lvl1 auto_lvl2,
+      (name1 ^" @+@ "^name2),
+      rl1::rls
+
+and parse_dispatch_list' tstr = 
+  match tstr with parser
+  | [< 'Kwd "@+@"; r = parse_dispatch_list >] -> r
+  | [< >] -> !auto_lvl, "", []
 
 and parse_tactic tstr =
   match tstr with parser
@@ -731,16 +806,6 @@ let parse_cmd cstrm tstr = (try match tstr with parser
      t = parse_lambda;
      'Dot ?? terror Dot tstr >] -> 
     add_def s t
-
-(* command acceptant le prefix Local *)
-| [< 'Ident "Local"; fn = parse_export false;
-     'Dot ?? terror Dot tstr >] -> fn ()
-| [< fn = parse_export true;
-     'Dot ?? terror Dot tstr >] -> fn ()
-(* tactique *)
-| [< auto_lvl, name, rule = parse_tactic;
-     'Dot ?? terror Dot tstr >] ->
-    let _ = do_rule auto_lvl name rule in ()
 (* commande d'affichage *)
 | [< 'Ident "depend"; 
      arg = parse_depend_opt;
@@ -751,7 +816,7 @@ let parse_cmd cstrm tstr = (try match tstr with parser
       l = parse_symlist; 
       'Dot ?? terror Dot tstr >] -> 
         do_prior l
-| [< 'Ident "search"; 
+| [< 'Ident "objsearch"; 
      'Str s ?? serror "a string" tstr; 
      k = parse_kindd; 'Dot ?? terror Dot tstr >] -> 
         do_search s k
@@ -768,9 +833,66 @@ let parse_cmd cstrm tstr = (try match tstr with parser
 | [< 'Ident "print"; e = parse_expr ?? serror "an expression" tstr; 
     'Dot ?? terror Dot tstr >] ->
     do_print print_expr e
+| [< 'Ident "validate"; e = parse_free_expr ?? serror "an expression" tstr; 
+    'Dot ?? terror Dot tstr >] ->
+      print_string "OK";
+      print_newline ();
 | [< 'Ident "print_proof"; s = parse_sym;
      'Dot ?? terror Dot tstr >] ->
     print_proof s
+| [< 'Ident "is_hypothesis"; 'Num n; 'Str s;
+     'Dot ?? terror Dot tstr >] ->
+    is_hypothesis (Num.int_of_num n) s
+| [< 'Ident "is_definition"; 'Num n; 'Str s;
+     'Dot ?? terror Dot tstr >] ->
+    is_definition (Num.int_of_num n) s
+| [< 'Ident "is_equation"; 'Num n; 'Str s;
+     'Dot ?? terror Dot tstr >] ->
+    is_equation (Num.int_of_num n) s
+| [< 'Ident "is_locked" >] ->
+    begin match tstr with parser
+      [< 'Uid n; 'Dot ?? terror Dot tstr >] ->
+	is_locked n
+    | [< 'Unid n; 'Dot ?? terror Dot tstr >] ->
+	is_locked (get_uvar_by_name n)
+    end
+| [< 'Ident "menu_intro"; 'Num n; l = parse_string_list;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_intro (Num.int_of_num n) l)
+| [< 'Ident "menu_evaluate"; 'Num n;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_evaluate (Num.int_of_num n))
+| [< 'Ident "menu_evaluate_hyp"; 'Num n; 'Ident s;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_evaluate_hyp (Num.int_of_num n) s)
+| [< 'Ident "menu_left"; 'Num n; 'Ident s;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_left s (Num.int_of_num n))
+| [< 'Ident "menu_elim"; 'Num n; 'Ident s;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_elim s (Num.int_of_num n))
+| [< 'Ident "menu_apply"; 'Num n; 'Ident s; l = parse_string_list;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_apply s l (Num.int_of_num n))
+| [< 'Ident "menu_rewrite_hyp"; 'Num n; 'Ident s; l = parse_ident_list;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_rewrite_hyp s l (Num.int_of_num n))
+| [< 'Ident "menu_rewrite"; 'Num n; l = parse_ident_list;
+     'Dot ?? terror Dot tstr >] ->
+    ignore (menu_rewrite  l (Num.int_of_num n))
+| [< 'Ident "test_rule_intro";
+     e = parse_expr ?? serror "an expression" tstr; 
+     'Dot ?? terror Dot tstr>] ->
+       let rules = Logic.Logic.get_rules () e true in
+       let fn (str,w,subst,c,cl) =
+	 print_string str; print_string " : ";
+	 List.iter (fun e -> Logic.Logic.print_formula e; print_string " ; ") cl;
+	 print_newline ()
+       in
+       List.iter fn rules;
+       print_string "end";
+       print_newline ();
+
 (*
 | [< 'Ident "hilbert" >] ->
     match tstr with parser
@@ -790,6 +912,15 @@ let parse_cmd cstrm tstr = (try match tstr with parser
 	   print_float (Hilbert.angle (Hilbert.term_to_vector e) (Hilbert.term_to_vector e') (Hilbert.term_to_vector e''));
 	   print_newline ();
 *)
+(* command acceptant le prefix Local *)
+| [< 'Ident "Local"; fn = parse_export false;
+     'Dot ?? terror Dot tstr >] -> fn ()
+| [< fn = parse_export true;
+     'Dot ?? terror Dot tstr >] -> fn ()
+(* tactique *)
+| [< gn = parse_goal_number; auto_lvl, name, rule = parse_tactic;
+     'Dot ?? terror Dot tstr >] ->
+    let _ = do_rule auto_lvl name gn rule in ()
 with
     Illegal_char c -> 
       let _ = Stream.next tstr in

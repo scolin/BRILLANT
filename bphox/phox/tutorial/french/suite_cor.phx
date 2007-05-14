@@ -24,10 +24,9 @@ left H1.
 left H1.
 lefts H3.
 lefts H2.
-lefts H2.
 intro.
 intro.
-instance ?1 x*x0.
+instance ?1 n*n0.
 trivial.
 intro.
 trivial.

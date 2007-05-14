@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			local.ml			*)
 (*######################################################*)
@@ -8,6 +8,7 @@ open Types
 open Typunif
 open Types.Base
 open Data_base
+open Undo
 
 exception Fail_propagate
 
@@ -71,8 +72,9 @@ and hyp_type =
 and goal = 
   { mutable gref : int; 
     mutable hyp : hyp_type;
+    concl : expr; 
     oldhyp : hyp_type;
-    eqns : leqns; concl : expr; 
+    eqns : leqns;
     local : local_defs;
     mutable ax_test : bool; 
     mutable left_test : bool;
@@ -109,9 +111,6 @@ let find_local s =
 let is_local s =
   List.mem_assoc s !cur_local.cst_def or
   List.mem_assoc s !cur_local.caps_def
-
-let expr_local s =
-  cossa s !cur_local.cst_def
 
 let cst_local p = 
   let rec look_for = function
@@ -156,7 +155,12 @@ let rename_caps_def ld oname nname =
   let res = { ld with
     caps_def = 
       List.map (fun (n,o as c) -> 
-        if n = oname then (incr find; sym_rename o n; nname, o) else c) ld.caps_def}
+        if n = oname then begin
+	  incr find; 
+	  let undo = sym_rename_undoable o nname in
+	  add_to_undo undo;
+	  nname, o
+	end else c) ld.caps_def}
   in
   if !find = 0 then raise Not_found else res
   
@@ -172,6 +176,7 @@ let cst_count = ref 1
 let uvar_count = ref (-1)
 let vvar_count = ref 1
 let vvar_kind = ref []
+let uvar_names = ref []
 
 let new_const () = let r = !cst_count in cst_count:=r+1;r
 let new_uvar () = let r = !uvar_count in uvar_count:=r-1;r
@@ -190,6 +195,10 @@ let new_ivar n =
 
 let get_uvar () = !uvar_count
 let get_vvar () = !vvar_count
+let name_uvar n name = uvar_names := (n,name)::!uvar_names
+
+let get_uvar_name n = List.assoc n !uvar_names
+let get_uvar_by_name name = cossa name !uvar_names
 
 let set_ulocal l = ulocal_defs := l
 let get_ulocal () = !ulocal_defs
@@ -211,7 +220,8 @@ let reset_local () =
   cst_count := 1;
   uvar_count := -1;
   vvar_count := 1;
-  vvar_kind := []
+  vvar_kind := [];
+  uvar_names := []
 
 let getuvar n = 
   let (u,_,_,_) = !ulocal_defs in Map.find n u

@@ -223,7 +223,7 @@ QUESTION:
 que font les trois commandes suivantes ?
 *)
 elim H2 with l' and [case].
-left f1. (* bug: pourquoi f1 ? *)
+left H3.
 left H5.
 from H3.
 (* second lemme, prove le *)
@@ -232,7 +232,7 @@ prove -tail /\l,f,c (/\l' List \f (X (l'@l) f) (f::c) ->
 (*->*)
 intros.
 elim H2 with l' and [case].
-left f1.
+left H3.
 left H5.
 from H4.
 (*->*)
@@ -324,9 +324,9 @@ intros.
 rewrite liat1.
 intro.
 intros.
-from UList (liat (y::nil @  x0 :: l0')).
+from UList (liat (y::nil @  a0 :: l0')).
 rewrite liat2.
-from UList (y::liat (x0 :: l0')).
+from UList (y::liat (a0 :: l0')).
 intro.
 intro.
 from H6.
@@ -364,7 +364,7 @@ prove /\p (UList (p @ q) -> UList p).
 elim H.
 trivial.
 intros.
-elim lemma1 with x.
+elim lemma1 with a.
 elim H2.
 from H3.
 elim G.

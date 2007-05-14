@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			interact.ml			*)
 (*######################################################*)
@@ -22,6 +22,30 @@ open Type_check
 open Pattern
 open Flags
 open Undo
+open Option
+
+let do_add_rlocal name kind value sy gl0 st0 =
+  let nlocal, o = add_rlocal gl0.local name kind value sy in
+  let gl1 = {gl0 with gref = new_ref (); local = nlocal}
+  and st1 = Fol {sref = gl0.gref;
+                 rule = Decl_local_def (name,o); next = st0} in
+  [gl1,st1], []
+
+let do_add_csyntax n name sy gl0 st0 =
+  let nlocal = add_local_ctex gl0.local n name sy in
+  let gl1 = {gl0 with local = nlocal} in
+  [gl1,st0], []
+
+let do_add_syntax o name sy gl0 st0 =
+  let nlocal = add_local_tex gl0.local o name sy in
+  let gl1 = {gl0 with local = nlocal} in
+  [gl1,st0], []
+
+let do_add_close o gl0 st0 =
+  let nlocal = add_local_close gl0.local o in
+  let gl1 = {gl0 with gref = new_ref (); local = nlocal } in
+  let st1 = Fol {sref = gl0.gref; rule = No_rule; next = st0} in
+  [gl1,st1], []
 
 let empty_done = [], [], Exprmap.empty
 
@@ -206,8 +230,9 @@ let hyp_to_erule e n = function
 
 let cur_proof = ref No_proof
 
+type store_stack = (proof * int * (int * kind) list * contxt * string * undo_pos) list
 let save_stack = 
-  ref ([]:(proof * int * (int * kind) list * contxt * string * undo_pos) list)
+  ref ([]:store_stack)
 
 let set_local n =
   try match !cur_proof with
@@ -242,9 +267,13 @@ let var_sat gl =
   var_sat_expr gl.concl;
   List.iter (function _,(e,_,_,_,_) -> var_sat_expr e) gl.hyp
 
-let store str =
+let store_mark str =
+  let s = !save_stack in
   save_stack := (!cur_proof, !vvar_count, !vvar_kind, get_ulocal (), str, get_undo_pos ())
-                ::!save_stack
+                ::!save_stack;
+  s
+
+let store str = ignore (store_mark str)
 
 let rec restore b = 
   match !save_stack with
@@ -258,6 +287,11 @@ let rec restore b =
 	 then print_endline ("undo: "^str)
 	 else restore true
        end
+
+let restore_to s =
+  while (not (s == !save_stack)) do
+    restore false;
+  done
 
 let pop_store () =
   match !save_stack with
@@ -303,12 +337,15 @@ let unlock_instancied () =
   in
   Set.iter fn !nomatch_set
 
-let print_goal sy n i ({hyp = hl; concl = f; ax_test = b; local = local} as gl) =
+let print_goal sy new_goal n i ({hyp = hl; concl = f; ax_test = b; local = local} as gl) =
     let save_local = !cur_local in
     cur_local := local;
     open_vbox 0;
     if n <> 0 then begin
+      open_hbox ();
       print_string "goal "; print_int i; print_string "/"; print_int n;
+      if new_goal then (print_space (); print_string "(new)");
+      close_box ();
       print_cut ();
     end;
     let fn (s,(e,n,_,_,_)) = 
@@ -320,7 +357,7 @@ let print_goal sy n i ({hyp = hl; concl = f; ax_test = b; local = local} as gl) 
     cur_local := save_local
 
 
-let do_goals b =
+let do_goals () =
   if not !compiling then begin
     match !cur_proof with
       A_proof {goal = f0;remain = remain; leaf = leaf} ->
@@ -328,7 +365,7 @@ let do_goals b =
 	print_string 
 	(match remain with _::_::_ -> "Here are the goals:" | _ -> "Here is the goal:");
 	print_newline ();
-	let fn i (gl,_) = print_goal false total i gl in
+	let fn i (gl,_) = print_goal false false total i gl in
 	if proof_general then begin
 	  list_count fn remain;
 	  print_string "End of goals.";
@@ -336,7 +373,7 @@ let do_goals b =
         end else list_bcount fn remain
     | _ -> raise (Ill_rule "Not proving.")
   end;
-  match !pipe_exit with None -> () 
+  match pipe_exit with None -> () 
   | Some ch ->
       let save = get_formatter_output_functions () in
       set_formatter_out_channel ch; 
@@ -348,7 +385,7 @@ let do_goals b =
 	print_string 
 	(match remain with _::_::_ -> "Here are the goals:" | _ -> "Here is the goal:");
 	print_newline ();
-	let fn i (gl,_) = print_goal true total i gl in
+	let fn i (gl,_) = print_goal true false total i gl in
         list_bcount fn remain
       | _ -> raise (Ill_rule "Not proving."));
       print_string "</phox>";
@@ -377,13 +414,14 @@ let the_head t =
     | _ -> t
   in fn t
 
-let add_assoc k a l =
+let add_assq k a l =
   let rec fn = function
   [] -> [k,a]
   | (k',la)::l -> 
-    if k = k' then (k',a)::l
+    if equal_pos_eq k k' then (k',a)::l
     else (k',la)::(fn l)
   in fn l
+
 
 
 let test_seq loc e ng hypt =
@@ -480,7 +518,7 @@ let update_hypeq hyp eqn loc =
                find := true;
                let rec hn acc = function
 	         (o2',e1',e2',nl',k',sy',eqtl as tpl)::l ->
-		   if sy <> sy' or o2 <> o2' or not (equal_kind v k') 
+		   if sy <> sy' or o2 != o2' or not (equal_kind v k') 
                    then hn (tpl::acc) l
 		   else (
 		     try
@@ -498,16 +536,16 @@ let update_hypeq hyp eqn loc =
 		   rev_append acc [o2,e1,e2,nl,v,sy,[qq,perm,andpath,ld,nc,false]]
                in
                try
-		 let l = List.assoc o1 eqn in
-		 add_assoc o1 (hn [] l) eqn
+		 let l = assoc_eq o1 eqn in
+		 add_assq o1 (hn [] l) eqn
                with Not_found -> 
 		 let perm = mk_perm 0 e1 in 
 		 (o1,[o2,e1,e2,nl,v,sy,[qq,perm,andpath,ld,nc,false]])::eqn
 	     in
-	     let eqn = if o1 <> Alleq & 
+	     let eqn = if o1 != Alleq & 
                (d1 or (not d2 & term_size e1 >= term_size e2))
              then add eqn true else eqn in
-	     let eqn = if not sy & o2 <> Alleq &
+	     let eqn = if not sy & o2 != Alleq &
                (d2 or (not d1 & term_size e2 >= term_size e1)) 
              then add eqn false else eqn in
 	     eqn
@@ -880,36 +918,50 @@ let rule_rm b l gl0 st0 =
               eqns = select_eq (!leqn) gl0.eqns ; 
               oldhyp = !old} in
    [gl1,st0],[]
+     
+let warn_if_used gl name =
+  if not !compiling then begin
+    let save_local = !cur_local in
+    cur_local := gl.local;
+    try try
+      ignore (find_local name);
+      raise Exit
+    with Not_found -> 
+      ignore (sym_get name);
+      raise Exit
+    with 
+      Not_found -> cur_local := save_local;
+    | Exit ->
+	cur_local := save_local;
+	print_string "Warning: name \""; print_string name; 
+	print_string "\" already in use.";
+	print_newline ()
+  end
 
 let rule_rename oname nname gl0 st0 =
-   try
-     let gl1 = {gl0 with local = rename_local_cst gl0.local oname nname} in
-     [gl1,st0],[]
-   with Not_found -> try
-     let find = ref 0 in
-     let nhyp = List.map (fun (n,h as c) -> 
-		  if n = oname then (incr find; (nname, h)) else c) gl0.hyp 
-     in
-     if !find = 0 then raise Not_found;
-     let gl1 = {gl0 with 
-		local = rename_caps_def gl0.local oname nname;
-	        hyp = nhyp }
-     in
-     [gl1,st0],[]
-   with Not_found ->
-     raise (Ill_rule "tactic rename failed.")
+  warn_if_used gl0 nname;
+  try
+    let gl1 = {gl0 with local = rename_local_cst gl0.local oname nname} in
+    [gl1,st0],[]
+  with Not_found -> try
+    let find = ref 0 in
+    let nhyp = List.map (fun (n,h as c) -> 
+      if n = oname then (incr find; (nname, h)) else c) gl0.hyp 
+    in
+    if !find = 0 then raise Not_found;
+    let gl1 = {gl0 with 
+	       local = rename_caps_def gl0.local oname nname;
+	       hyp = nhyp }
+    in
+    [gl1,st0],[]
+  with Not_found ->
+    raise (Ill_rule "tactic rename failed.")
 
 let rule_use dir tri s e gl0 st0 = 
    let r1 = new_ref () and r2 = new_ref () and n1 = new_const ()in
    cur_local := gl0.local;
    let s = (if s = "" then free_name "G" [] else s) in
-   (try (try let _ = find_local s in() 
-	 with Not_found -> let _ = sym_get s in ()); 
-     open_hbox ();
-     print_string "Warning: name \""; print_string s; 
-     print_string "\" already in use.";
-     print_newline ()
-   with Not_found -> ());
+   warn_if_used gl0 s;
    try let k = type_check e in
    try 
      unif k kForm;
@@ -992,8 +1044,16 @@ let rule_axiom from_auto tri hyp gl st =
       do_undo pos;
       raise (Ill_rule "Hypothesis doesn't match.")
 
+type deep_elim =
+    NoDeep
+  | Ax of  rrule list * rule option 
+  | Intros of string list
+  | And_intro of rrule list * deep_elim * deep_elim
+  | Or_intro of rrule list * deep_elim * bool (* left = true *)
+  | Exists_intro of rrule list * deep_elim * expr
+
 type iel =
-  Ar of expr * expr * (string list) option * rrule list option * rule option
+  Ar of expr * expr * deep_elim
 | Fl of expr * expr * kind
 | Df of expr * path list * expr * kind
 | Th of expr
@@ -1003,26 +1063,31 @@ type iel =
 
 type rule_opt =
   RNum of int
-| Names of string list
+| Names of (string * new_elim_option list list) list
 | Auth of obj list
 | Inv_only
 | Default
 
 let new_names = ref []
 
+let get_exists_var addq do_open local e =
+  let rec fn e stack = match e with
+      EApp(EAtom(o,_),EAbs(n,e1,_)) 
+      when o == !exists_obj or o == !exists_one_obj
+      -> [if addq then "?"^n else n]
+    | EApp(e1,u) -> fn e1 (u::stack)
+    | EAtom(o,_) when do_open && can_open local o -> (
+	match get_value o with
+          Def e -> fn (norm_sexpr e stack) []
+	| Prg e -> fn (norm_sexpr e stack) []
+	| _ -> [])
+    | UVar(n,_) -> (try fn (getuvar n) stack
+    with Not_found -> [])
+    | _ -> [] 
+  in fn e []
+
 let make_intropt local intro_names e1 optinf =
-    let rec get_exists_var = function
-      EApp(e1,EAbs(n,_,_)) -> n::get_exists_var e1
-    | EApp(e1,_) -> get_exists_var e1
-    | EAtom(o,_) when can_open local o -> (
-        match get_value o with
-          Def e -> get_exists_var e
-        | Prg e -> get_exists_var e
-        | _ -> [])
-    | UVar(n,_) -> (try get_exists_var (getuvar n)
-                    with Not_found -> [])
-    | _ -> [] in
-    let ls = get_exists_var e1 in
+    let ls = get_exists_var false false local e1 in
     let rec fn ls d = function
       [] -> []
     | (-1 | -4)::l -> fn ls (d+1) l
@@ -1122,7 +1187,7 @@ let rec get_intros inv_only leqn loc do_open e0 =
                 in
                 let l = if do_open then 
                            (try eqhash_find tbl_rewrite o with Not_found -> [])
-                         @ (try List.assoc o leqn  with Not_found -> [])
+                         @ (try assoc_eq o leqn  with Not_found -> [])
                         else []
                 in
                 let l = List.fold_left (fun x (p, _, _, _, _, _, _) ->
@@ -1179,9 +1244,14 @@ let treat_rule gl0 flags =
     {gl0 with done_list = emapadd false_expr gl0.done_list}    
   else gl0 
 
+let new_cmd_opt = ref []
+let lock_intro = ref []
+let lock_elim = ref []
+let lock_depth = ref []
+
 let rec rule_intro did_inv tri rule_opt gl0 st0 = 
   let td, hyps, can_ope, register, inv_only = match rule_opt with
-    RNum n -> let rec f = function 0 -> [] | n -> ""::f (n-1) in 
+    RNum n -> let rec f = function 0 -> [] | n -> ("",[])::f (n-1) in 
              false, f n, ref [], ref false, false
   | Names l -> false, l, ref [], ref false, false
   | Auth l -> true, [], ref l, ref false, false
@@ -1190,7 +1260,7 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
   in
   let did_intro = ref false in
   new_names := [];
-  let test o = 
+  let test o =
     if td then
       if !register then false
       else not (List.memq o !can_ope)
@@ -1200,8 +1270,12 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
     did_intro := true; 
     if !register then begin
       can_ope := o::!can_ope; register:= false;
-      if o==forall_obj then can_ope := arrow_obj::!can_ope;
-      if o==arrow_obj then can_ope := forall_obj::!can_ope
+      if rule_opt = Default then begin 
+	if o==forall_obj then can_ope := arrow_obj::!can_ope;
+	if o==arrow_obj then can_ope := forall_obj::!can_ope;
+	if o== !exists_obj then can_ope := !and_obj::!can_ope;
+	if o== !and_obj then can_ope := !exists_obj::!can_ope
+      end
     end
   in
   let register o =
@@ -1213,29 +1287,25 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
   let rec fn ng nl gl st = function
       [] -> 
 	if td then
-          fn ng nl gl st [""]
+          fn ng nl gl st [("",[])]
 	else 
           ((gl,st)::ng),nl
-    | s::ls as ls0 -> 
+    | (s,eopt)::ls as ls0 -> 
       match norm_expr gl.concl with
 	| EApp(EApp(EAtom(o,_),a1),ncl) when o == arrow_obj ->
             if inv_only or test o then exit ((gl,st)::ng),nl else (
               set o;
               cur_local := gl.local;
-              let s = if s <> "" then 
-		if s.[0] = '?' then 
-		  free_name (String.sub s 1 (String.length s - 1)) [] 
-		else s 
-              else free_name "H" [] 
+              let s = 
+		if s <> "" then 
+		  match s.[0] with
+		    '?' ->
+		      free_name (String.sub s 1 (String.length s - 1)) [] 
+		  | '[' -> raise (Ill_rule "option mismatch")
+		  | _ -> s
+		else free_name "H" [] 
               in
-              if not !compiling then
-		(try (try let _ = find_local s in () 
-		      with Not_found -> let _ = sym_get s in ()); 
-		   open_hbox ();
-		   print_string "Warning: name \""; print_string s; 
-		   print_string "\" already in use.";
-		   print_newline ()
-		 with Not_found -> ());
+	      warn_if_used gl s;
               let nlocal = add_rhyp gl.local s a1 in
               let n = new_const () in
 	      type_strong a1 kForm; (* BUg à corriger mieux *)
@@ -1251,26 +1321,38 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
 			 ax_test = false; done_list = ndl; local = nlocal; 
 			 oldhyp = gl.oldhyp} in
               fn ng nl gl1 st1 ls)
+	| EApp(EApp(EAtom(o,[k1;k2]),a1),(EAbs(so,_,k) as a2)) when o == !let_obj ->
+	    let s = if s <> "" then 
+	      if s.[0] = '?' then 
+		free_name (String.sub s 1 (String.length s - 1)) [] 
+	      else s
+	    else free_name so [] 
+	    in
+	    let [gl1,st1], [] = do_add_rlocal s k (Def a1) Trivial gl st in
+	    cur_local := gl1.local;
+	    let o = sym_get s in
+	    let goal = EApp(a2,aobj o) in
+	    let [gl1,st1], [] = 
+	      rule_elim false tri false false true [] 0 goal gl1 st1
+	    in
+            fn ng nl gl1 st1 ls
 	| EApp(EAtom(o,[_]),(EAbs(so,a1,k) as a2) ) when o == forall_obj ->
             if inv_only or test o then 
               exit ((gl,st)::ng),nl else (
 		set o;	
 		cur_local := gl.local;
-		let s = if s <> "" then 
-		  if s.[0] = '?' then 
-		    free_name (String.sub s 1 (String.length s - 1)) [] 
-		  else s
-		else free_name so [] 
+		let s = 
+		  if s <> "" then 
+		    match s.[0] with
+		      '?' ->
+			free_name (String.sub s 1 (String.length s - 1)) [] 
+		    | '[' -> raise (Ill_rule "option mismatch")
+		    | _ -> s
+		  else free_name so [] 
 		in
 		let n = new_const () in
 		let v = UCst (n,k) in
-		if not !compiling then
-		  (try (try let _ = find_local s in () 
-			with Not_found -> let _ = sym_get s in ()); 
-		     open_hbox ();
-		     print_string "Warning: name \""; print_string s; 
-		     print_string "\" already in use."; print_newline ()
-		   with Not_found -> ());
+		warn_if_used gl s;
 		let nlocal = 
 		  if (String.get s 0) <> '#' then add_local gl.local s v
                   else gl.local in
@@ -1278,7 +1360,7 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
 		let rl = Forall_intro (s,n,k) in
 		let (r,u,m,l) as save_ulocal = get_ulocal () in 
 		let pos = get_undo_pos () in
-		(try 
+		(try
 		  let u = List.fold_left (
 		    fun u (_,(f,_,_,_,_)) -> 
 		      propagate r u (singl n) f) u gl.hyp in
@@ -1315,7 +1397,7 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
       let b, l = get_intros inv_only gl.eqns gl.local tri.from_trivial gl.concl in
       try
         if l = [] then raise Not_found;
-        try kn tpl (match l with [_] -> true | _ -> false) ng nl gl st ls l
+        try kn tpl ng nl gl st ls l
         with Ill_rule _ as e -> if b then raise Not_found else raise e
       with Not_found ->
         let f,o,k,u = match tpl with
@@ -1345,22 +1427,31 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
 	    let r = fn ng nl gl1 st1 ls in
 	    did_intro := !did_intro or sd;
 	    r
-	  with e ->
-	    did_intro := sd; raise e)
+	  with
+	    Ill_rule "Can't apply intro." as e ->
+	      did_intro := sd; 
+	      if sd then raise Not_found else raise e
+	  | e ->
+	      did_intro := sd; raise e)
         | None -> exit ((gl,st)::ng),nl
   with Not_found -> exit ((gl,st)::ng),nl 
       
-  and kn tpl mult ng nl gl st ls = function
+  and kn tpl ng nl gl st ls = function
           [] ->  exit ((gl,st)::ng),nl 
         | (s0,(f,th,aux,nb,optinf,order,_))::l' ->
+        if !trace_trivial then begin
+	  print_string ("Trying intro named: "^s0^" ");
+	  print_expr f;
+	  print_newline ();
+	end;
 	let th, f, _ = generalize_for_rules th f aux in
-        let (s',ls') = match ls with 
-          [] -> "",[]
-        | s'::ls' ->  s',ls' in
-        if (s' <> s0) & (s' <> "") then kn tpl mult ng nl gl st ls l' else
+        let (s',eopt,ls') = match ls with 
+          [] -> "",[],[]
+        | (s',e)::ls' ->  s',e,ls' in
+        if (s' <> s0) && (s' <> "") then kn tpl ng nl gl st ls l' else
         let noeq = snd (head th) != equal_reflexive_obj in
         try let ng',nl' =
-          rule_elim true tri noeq false true [] nb th gl st in
+          rule_elim true tri noeq false true [0, OptWith eopt] nb th gl st in
         (match tpl with Some (_,o,_,_) -> set o | None -> ());
         if ng' = [] & ls' <> [] then raise (Ill_rule "Can't apply intro.");
 	(match optinf with
@@ -1369,7 +1460,7 @@ let rec rule_intro did_inv tri rule_opt gl0 st0 =
         List.fold_right (fun (gl,st) (ng,nl) -> fn ng nl gl st ls')
                         ng' (ng, nl'@nl) 
         with Ill_rule _ | Fail_matching -> 
-        kn tpl mult ng nl gl st ls l' in
+        kn tpl ng nl gl st ls l' in
 
   fn [] [] gl0 st0 hyps
 
@@ -1396,9 +1487,9 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
     with Clash -> raise (Ill_rule "Not a formula or a Theorem")
   in
 
-  let rec fn in_rule noeq gl0 st0 nl0 prev goal abs opt nb e1 la = function
+  let rec fn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt nb e1 la = function
     0 -> (
-       try
+      try
 	 begin
            match opt with 
              [0, OptWith(_::_)] -> raise Exit
@@ -1436,131 +1527,215 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
                lastcmp := Some ((e1, goal)::l));
          (norm_expr prev,norm_expr goal,rwt,la,gl0,st0,nl0)
        with Fail_matching | Exit -> 
-           if not abs then 
-             fn in_rule noeq gl0 st0 nl0 prev goal abs opt nb e1 la 1 else 
+           if not abs && not (List.exists (equal_expr e1) !lock_intro) then 
+             fn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt nb e1 la 1 else 
            raise (Ill_rule "Goal doesn't match")
          | Free_match ->
            if not abs then 
-             fn in_rule noeq gl0 st0 nl0 prev goal abs opt nb e1 la 1 else 
+             fn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt nb e1 la 1 else 
            raise (Ill_rule "Non deterministic matching"))
   | n -> 
       (match (norm_expr e1) with
     EApp(EAtom (o,[k]),(EAbs _ as f)) as r when o == forall_obj ->
-      let wwith,nopt,uv =  
-        try match List.assoc nb opt 
-          with OptFl e -> type_strong e k; false,opt,e
-          | _ -> raise (Ill_rule "Invalid option for a forall") 
-        with Not_found ->
-          try match opt with
-            [0, OptWith(lopt::ls)] ->
-	      let rec fn acc = function
-                  [] -> raise Not_found
-		| NOptFl(e,k') as opt::l ->
-		    begin try 
-		      unif k' k;
-		      true, [0, OptWith (cons_nonempty (List.rev acc@l) ls)], e
-		    with
-		      Clash -> fn (opt::acc) l
-		    end
-                | opt::l -> fn (opt::acc) l
-	      in fn [] lopt
-          | _ -> raise Not_found
-        with Not_found -> false, opt, UVar(new_uvar(),k) in
-      let e = norm_expr (EApp (f,uv)) in 
-      if wwith then
+      let continuation_nowith uv =
+	let e = norm_expr (EApp (f,uv)) in
+        fn in_rule noeq numincr gl0 st0 nl0 prev goal 
+           abs opt (nb+1) e ((Fl (uv,e1,k))::la) (n - 1)
+      in
+      let continuation_with lopts uv =
+	let e = norm_expr (EApp (f,uv)) in
+	let save_ulocal = get_ulocal () in 
+	let pos = get_undo_pos () in
         try
-          fn in_rule noeq gl0 st0 nl0 prev goal 
+	  let nopt = [0, OptWith lopts] in
+          fn in_rule noeq numincr gl0 st0 nl0 prev goal 
             abs nopt (nb+1) e ((Fl (uv,e1,k))::la) (n - 1)
         with Ill_rule _ ->
-          let uv = UVar(new_uvar(),k) in
-          fn in_rule noeq gl0 st0 nl0 prev goal 
+          set_ulocal save_ulocal; 
+	  do_undo pos;
+          fn in_rule noeq numincr gl0 st0 nl0 prev goal 
             abs opt (nb+1) e ((Fl (uv,e1,k))::la) (n - 1)
-      else 
-        fn in_rule noeq gl0 st0 nl0 prev goal 
-           abs opt (nb+1) e ((Fl (uv,e1,k))::la) (n - 1)
-  | EApp(EApp(EAtom (o,k),ea),er) ->
+      in
+      begin match opt with
+        [0, OptWith(lopt::ls)] ->
+	  let rec fn acc = function
+              [] -> continuation_nowith (UVar(new_uvar(),k))
+	    | NOptFl(e,k') as opt::l ->
+		let save_ulocal = get_ulocal () in 
+		let pos = get_undo_pos () in
+		begin try 
+		  unif k' k;
+		  continuation_with (cons_nonempty (List.rev acc@l)  ls) e
+		with
+		  Clash | Ill_rule _ -> 
+		    set_ulocal save_ulocal; 
+		    do_undo pos;
+		    fn (opt::acc) l
+		end
+            | opt::l -> fn (opt::acc) l
+	  in fn [] lopt
+      | _ -> 
+	  try 
+	    match List.assoc nb opt with 
+	      OptFl e -> type_strong e k; continuation_nowith e
+	    | _ -> raise (Ill_rule "Invalid option for a forall") 
+	  with Not_found | Type_Clash _ -> 
+	    continuation_nowith (UVar(new_uvar(),k))
+      end
+  | EApp(EApp(EAtom (o,k),ea),er) -> 
      if o != arrow_obj then 
-       gn in_rule (noeq & o == !and_obj) gl0 st0 nl0 prev 
-          goal abs opt nb e1 la n else (
-     let wwith, nopt, intros, rr, ax =
-        try match List.assoc nb opt with 
-          OptFl e -> 
-	    type_strong e kForm; 
-	    let ax = 
-	      match e with EAtom(o,k) when
-		(Data_base.Object.get_value o).origin = Local_hyp ->
-      		  (try 
-		    let (e,n,b,_,_) = 
-		      (List.assoc (get_name o) gl0.hyp) in
-		    Some (hyp_to_rule n b)
-      		  with 
-		    Not_found -> 
-		      raise (Ill_rule (
-			     "Hypothesis \""^(get_name o)^"\" removed.")))
-	      | _ -> None
-	    in
-	    false, opt, None, Some (snd (smatch gl0.local e ea)), ax
-        | OptInt l -> false, opt, Some l, None, None
-        | _ -> raise (Ill_rule "Invalid option for an arrow") 
-       with
-         Not_found -> 
-	   try match opt with
-             [0, OptWith(lopt::ls)] ->
-	      let rec fn acc = function
-                  [] -> raise Not_found
-		| NOptFl(e,k) as opt::l ->
-		    begin try 
-		      unif k kForm; 
- 		      let ax = 
-			match e with EAtom(o,k) when
-			  (Data_base.Object.get_value o).origin = Local_hyp ->
-      			    (try 
-			       let (e,n,b,_,_) = 
-				 (List.assoc (get_name o) gl0.hyp) in
-			       Some (hyp_to_rule n b)
-      			     with 
-			       Not_found -> 
-				 raise (Ill_rule (
-					  "Hypothesis \""^(get_name o)^"\" removed.")))
-			| _ -> None	
-		      in
-	              true, [0,OptWith (cons_nonempty (List.rev acc@l) ls)], 
-		      None, Some (snd (smatch gl0.local e ea)), ax
-		    with
-		      Clash | Fail_matching -> fn (opt::acc) l
-		    end
-                | opt::l -> fn (opt::acc) l
-	      in fn [] lopt
-           | _ -> raise Not_found
-       with
-          Not_found -> false, opt, None, None, None
-        | Fail_matching -> 
-           raise (Ill_rule "An option for Arrow does not match")
+       gn in_rule (noeq & o == !and_obj) numincr gl0 st0 nl0 prev 
+          goal abs opt nb e1 la n else begin
+     let continuation_nowith deep_elim =
+       let save_ulocal = get_ulocal () in 
+       let pos = get_undo_pos () in
+       try
+         fn in_rule noeq numincr gl0 st0 nl0 ea goal abs 
+           opt (nb+1) er ((Ar(e1,ea,deep_elim))::la) (n - 1)
+       with e -> 
+	 do_undo pos; 
+	 set_ulocal save_ulocal; raise e
      in
-     let save_ulocal = get_ulocal () in 
-     let pos = get_undo_pos () in
-     try
-       if wwith then
+     let continuation_with lopts deep_elim =
+       let save_ulocal = get_ulocal () in 
+       let pos = get_undo_pos () in
+       let nopt = [0, OptWith(lopts)] in
+       try
          try 
-            fn in_rule noeq gl0 st0 nl0 ea goal abs 
-            nopt (nb+1) er ((Ar(e1,ea,intros, rr, ax))::la) (n - 1)
+           fn in_rule noeq numincr gl0 st0 nl0 ea goal abs 
+             nopt (nb+1) er ((Ar(e1,ea,deep_elim))::la) (n - 1)
 	 with Ill_rule _ ->
-            do_undo pos;
-            fn in_rule noeq gl0 st0 nl0 ea goal abs 
-            opt (nb+1) er ((Ar(e1,ea,None, None, None))::la) (n - 1)
-	else
-         fn in_rule noeq gl0 st0 nl0 ea goal abs 
-            opt (nb+1) er ((Ar(e1,ea,intros, rr, ax))::la) (n - 1)
-     with e -> 
-       do_undo pos; 
-       set_ulocal save_ulocal; raise e)
+           set_ulocal save_ulocal; 
+	   do_undo pos;
+           fn in_rule noeq numincr gl0 st0 nl0 ea goal abs 
+             opt (nb+1) er ((Ar(e1,ea,NoDeep))::la) (n - 1)
+       with e -> 
+	 do_undo pos; 
+	 set_ulocal save_ulocal; raise e
+     in
+     match opt with
+       [0, OptWith(lopts)] ->
+	 let rec fn ea acc lopts continuation = match lopts with
+           []::ls ->
+	     begin
+	       let save_ulocal = get_ulocal () in 
+	       let pos = get_undo_pos () in
+	       try 
+		 continuation (List.rev acc::ls) NoDeep
+	       with Ill_rule _ -> try
+		 do_undo pos; 
+		 set_ulocal save_ulocal; 
+		 ignore (decom' ea);
+		 let el = UVar(new_uvar(),kForm) in
+		 let er = UVar(new_uvar(),kForm) in
+		 let and_expr = EApp(EApp(EAtom(!and_obj,[]),el),er) in
+		 let nr = snd (smatch gl0.local and_expr ea) in
+		 fn el [] (List.rev acc::ls) 
+		   (fun opts dl -> 
+		     fn er [] opts (fun opts dr ->
+		       continuation opts 
+			 (if dl = NoDeep && dr = NoDeep then NoDeep else And_intro(nr,dl,dr))))
+	       with
+		 Clash | Fail_matching | Ill_rule _ -> try
+		 do_undo pos; 
+		 set_ulocal save_ulocal; 
+		 ignore (decom' ea);
+		 let el = UVar(new_uvar(),kForm) in
+		 let er = UVar(new_uvar(),kForm) in
+		 let and_expr = EApp(EApp(EAtom(!or_obj,[]),el),er) in
+		 let nr = snd (smatch gl0.local and_expr ea) in
+		 try 
+		   fn el [] (List.rev acc::ls) 
+		     (fun opts dl -> 
+		       if dl = NoDeep then raise Exit;
+		       continuation opts (Or_intro(nr,dl,true)))
+		 with
+		   Exit | Ill_rule _ ->
+		     fn er [] (List.rev acc::ls) 
+		     (fun opts dr -> 
+		       if dr = NoDeep then raise Exit;
+		       continuation opts (Or_intro(nr,dr,false)))
+	       with
+		 Clash | Fail_matching | Ill_rule _ | Exit -> try
+		   do_undo pos; 
+		   set_ulocal save_ulocal; 
+		   let ty = mk_Var () in
+		   let el = UVar(new_uvar(),KArrow(ty,kForm)) in
+		   let er = UVar(new_uvar(),ty) in
+		   let exists_expr = EApp(EAtom(!exists_obj,[ty]),el) in
+		   let nr = snd (smatch gl0.local exists_expr ea) in
+		   let e = norm_expr (EApp(el,er)) in
+		   fn e [] (List.rev acc::ls) (fun opts dl ->
+		     continuation opts 
+		       (if dl = NoDeep then NoDeep else Exists_intro(nr,dl,e)))
+	       with
+		   Clash | Fail_matching | Not_found -> 
+		     (raise (Ill_rule "An option for Arrow does not match"))
+	     end
+	 | (NOptFl(e,k) as opt::l)::ls ->
+	     let save_ulocal = get_ulocal () in 
+	     let pos = get_undo_pos () in
+	     begin try 
+	       unif k kForm; 
+ 	       let ax = 
+		 match e with EAtom(o,k) when
+		   (Data_base.Object.get_value o).origin = Local_hyp ->
+      		     (try 
+		       let (e,n,b,_,_) = 
+			 (List.assoc (get_name o) gl0.hyp) in
+		       Some (hyp_to_rule n b)
+      		     with 
+		       Not_found -> 
+			 raise (Ill_rule (
+				"Hypothesis \""^(get_name o)^"\" removed (2).")))
+		 | _ -> None	
+	       in
+	       let rr = snd (smatch gl0.local e ea) in
+	       continuation (cons_nonempty (List.rev acc@l) ls)
+		 (Ax(rr, ax))
+	     with
+	       Clash | Fail_matching | Ill_rule _ -> 
+		 do_undo pos; 
+		 set_ulocal save_ulocal; 
+		 fn ea (opt::acc) (l::ls) continuation
+	     end
+         | (opt::l)::ls -> 
+	     fn ea (opt::acc) (l::ls) continuation
+	 | [] ->
+	     continuation [] NoDeep
+	 in 
+	 fn ea [] lopts continuation_with
+     | _ -> 
+	 try match List.assoc nb opt with 
+	   OptFl e -> 
+	     type_strong e kForm; 
+	     let ax = 
+	       match e with EAtom(o,k) when
+		 (Data_base.Object.get_value o).origin = Local_hyp ->
+      		   (try 
+		     let (e,n,b,_,_) = 
+		       (List.assoc (get_name o) gl0.hyp) in
+		     Some (hyp_to_rule n b)
+      		   with 
+		     Not_found -> 
+		       raise (Ill_rule (
+			      "Hypothesis \""^(get_name o)^"\" removed (1).")))
+	       | _ -> None
+	     in
+	     continuation_nowith (Ax(snd (smatch gl0.local e ea), ax))
+         | OptInt l -> continuation_nowith (Intros l)
+         | _ -> raise (Ill_rule "Invalid option for an arrow") 
+	 with
+	   Not_found -> 
+	     continuation_nowith NoDeep 
+  end
 
-  | _  -> gn in_rule false gl0 st0 nl0 prev goal abs opt nb e1 la n)
+  | _  -> gn in_rule false numincr gl0 st0 nl0 prev goal abs opt nb e1 la n)
 
-  and gn in_rule noeq gl0 st0 nl0 prev goal abs opt nb e1 la n =
+  and gn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt nb e1 la n =
     let f,o,k,u = 
       try
-        decom in_rule e1 
+        decom in_rule (norm_expr e1)
       with Not_found -> raise (Ill_rule "Tactic elim failed.") 
     in
     try 
@@ -1600,7 +1775,7 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
 	    let (prev',res,_,iel,gl0,st0,nl0) = 
 	      let opt0 = if opt0 <> [] or not (isLEFT flags) then opt0 
               else make_intropt gl0.local intro_names e1 optinf in
-              fn true noeq gl0 st0 nl0 (FVar "")
+              fn true noeq numincr gl0 st0 nl0 (FVar "")
                 (UVar(new_uvar(),kForm)) true opt0 1 f [Th th] n0 in
 	    let tri = {tri with eqflvl = 1} 
 	    in 
@@ -1610,7 +1785,7 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
 		in_rule true call_trivial e1 prev' in
             let abs, nn = 
               if isTRM (flags) then true, 0 else abs, n - 1 in
-            fn in_rule noeq gl0 st0 nl0 prev goal abs !nopt (nb+1) res 
+            fn in_rule noeq numincr gl0 st0 nl0 prev goal abs !nopt (nb+1) res 
               ((Rl(flags,iel,rwt2))::la) nn
           with 
 	    e -> do_undo pos; set_ulocal save_ulocal; raise e)
@@ -1619,14 +1794,14 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
               [] -> []
             | (n',_)::_ as l when elim_name = n' -> l
             | _::l -> fn l
-          in kn in_rule noeq gl0 st0 nl0 prev 
+          in kn in_rule noeq numincr gl0 st0 nl0 prev 
                goal abs opt (nb+1) e1 la n (fn l)
       | OptNoax -> 
-          kn in_rule noeq gl0 st0 nl0 prev 
+          kn in_rule noeq numincr gl0 st0 nl0 prev 
             goal abs opt (nb+1) e1 la n l
       | _ -> raise (Ill_rule "Invalid option for a defined connective")
       with Not_found -> 
-        kn in_rule noeq gl0 st0 nl0 prev goal abs opt (nb+1) e1 la n l
+        kn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt (nb+1) e1 la n l
     with Not_found ->
       let f = match f with 
           Some f -> f
@@ -1637,11 +1812,16 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
         if (Data_base.Object.get_value o).origin = Local_hyp
         then la
         else (Df(e1,u,EAtom(o,k),subst_obj_kind k o))::la
-      in fn in_rule false gl0 st0 nl0 prev goal abs opt nb ncl nla n
+      in fn in_rule false numincr gl0 st0 nl0 prev goal abs opt nb ncl nla n
 
-  and kn in_rule noeq gl0 st0 nl0 prev goal abs opt nb e1 la n = function
+  and kn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt nb e1 la n = function
     [] -> raise (Ill_rule "Tactic elim failed.")
   | (elim_name,(f,th,aux,n0,optinf,order,_))::ls ->
+        if !trace_trivial then begin
+	  print_string ("Trying elim named: "^elim_name^" ");
+	  print_expr f;
+	  print_newline ();
+	end;
         let th, f, aux = generalize_for_rules th f aux in
 	let pos = get_undo_pos () in
         let save_ulocal = get_ulocal () in
@@ -1652,10 +1832,11 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
           if tri.from_trivial & (isNEC flags) then
             raise (Ill_rule "NEC");
           let ovar = list_uvar e1 in
+	  let size_e1 = term_size_rec e1 in
           let (prev',res,_,iel,gl0,st0,nl0) = 
             let opt0 = if isLEFT flags then make_intropt gl0.local intro_names e1 optinf 
                                        else [] in
-            fn true noeq gl0 st0 nl0 (FVar "") 
+            fn true noeq numincr gl0 st0 nl0 (FVar "") 
                (UVar(new_uvar(),kForm)) true opt0 1 f [Th th] n0 in
  	  let tri = {tri with eqflvl = 1} in
           let call_trivial = (tri, call_trivial, (gl0, st0, nl0)) in
@@ -1666,10 +1847,16 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
 			try let _ = getuvar n in true with Not_found -> false)
 	      ovar false
 	  in
-	  if did_unif then raise (Ill_rule "elim failed (may loop)");
           let abs, nn = 
             if isTRM (flags) then true, 0 else abs, n - 1 in
-          let r = fn in_rule noeq gl0 st0 nl0 prev goal abs opt 
+	  let numincr =
+	    if term_size_rec res > size_e1 then
+	      numincr + 1 
+	    else numincr
+	  in
+	  if numincr >= 2 or did_unif then
+	    raise (Ill_rule "elim failed (may loop)");
+          let r = fn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt 
                      nb res ((Rl(flags,iel,rwt2))::la) nn in
           (match !lastopt with
             None -> ()
@@ -1681,7 +1868,7 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
           set_ulocal save_ulocal;
           let opt = select 
             (function _,(OptNoax | OptAfter _) -> false | _ -> true) opt in
-          kn in_rule noeq gl0 st0 nl0 prev goal abs opt nb e1 la n ls
+          kn in_rule noeq numincr gl0 st0 nl0 prev goal abs opt nb e1 la n ls
 
   and hn toadd ng nl gl0 st0 = function
     [] -> gl0.ax_test <- false; ((gl0,st0)::ng),nl
@@ -1705,7 +1892,7 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
                       next = st0} in
         ng, (st::nl)
       with 
-        Not_found -> raise (Ill_rule ("Hypothesis \""^hyp^"\" removed.")))
+        Not_found -> raise (Ill_rule ("Hypothesis \""^hyp^"\" removed (3).")))
   | [Th e] -> 
 (*
       print_string "Theorem : ";
@@ -1715,7 +1902,7 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
       let st1 = 
         Fol {sref = gl0.gref;rule = Theo e; next = st0} in
       (ng,st1::nl)
-  | (Ar(e1,e,intros, rr, ax))::ls ->
+  | (Ar(e1,e,deep_elim))::ls ->
 (*
       print_string "Arrow : ";
       print_expr e1;
@@ -1736,20 +1923,44 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
                  done_list = if toadd then emapadd e gl0.done_list
 	           else gl0.done_list} in       
       let st1 = Fol {sref = gl0.gref; rule = Arrow_elim (r1,r2); next = st0} in
-      (match rr, ax with
-	Some rr, Some ax -> 
-	  let gl2, st2, nl = apply_rewrite true nl gl2 st1 rr in
-          let st = Fol {sref = gl2.gref;rule = ax; next = st2} in
-          hn toadd ng (st::nl) gl1 st1 ls
-      |	Some rr, None ->
-	  let gl2, st2, nl = apply_rewrite true nl gl2 st1 rr in
-          hn toadd ([gl2,st2]@ng) nl gl1 st1 ls
-      | _  -> 
-          let ng', nl' = match intros with
-            None -> [gl2, st1], []
-	  | Some l -> rule_intro (ref false) tri (Names l) gl2 st1
-	  in
-	  hn toadd (ng'@ng) (nl'@nl) gl1 st1 ls)
+      let rec jn accnr accnl gl2 st1 = function
+	  Ax(rr, ax) ->
+	    begin match ax with
+	      Some ax -> 
+		let gl2, st2, accnl = apply_rewrite true accnl gl2 st1 rr in
+		let st = Fol {sref = gl2.gref;rule = ax; next = st2} in
+		accnr, (st::accnl)
+	    |	None ->
+		let gl2, st2, accnl = apply_rewrite true accnl gl2 st1 rr in
+		(accnr@[gl2,st2]), accnl
+	    end
+	| And_intro(rr,dl,dr) ->
+	    let gl2, st1, accnl = apply_rewrite true accnl gl2 st1 rr in
+	    let [(gll,stl);(glr,str)],nl' = rule_intro (ref false) tri (Names ["n",[]]) gl2 st1 in
+	    let accnr, accnl = jn accnr (nl'@accnl) gll stl dl in
+	    jn accnr accnl glr str dr
+	| Or_intro(rr,dl,true) ->
+	    let gl2, st1, accnl = apply_rewrite true accnl gl2 st1 rr in
+	    let [(gll,stl)],nl' = rule_intro (ref false) tri (Names ["l",[]]) gl2 st1 in
+	    jn accnr (nl'@accnl) gll stl dl
+	| Or_intro(rr,dr,false) ->
+	    let gl2, st1, accnl = apply_rewrite true accnl gl2 st1 rr in
+	    let [(gll,stl)],nl' = rule_intro (ref false) tri (Names ["r",[]]) gl2 st1 in
+	    jn accnr (nl'@accnl) gll stl dr
+	| Exists_intro(rr,d,e) ->
+	    let gl2, st1, accnl = apply_rewrite true accnl gl2 st1 rr in
+	    let [gl,st],nl' = rule_intro (ref false) tri (Names ["n",[]]) gl2 st1 in
+	    ignore (smatch gl.local gl.concl e);
+	    jn accnr (nl'@accnl) gl st d 
+	| Intros(l)  -> 
+	    let l = List.map (fun s -> s,[]) l in
+            let ng', nl' = rule_intro (ref false) tri (Names l) gl2 st1 in
+	    (accnr@ng'), (nl'@accnl)
+	| NoDeep ->
+	    accnr@[gl2,st1],accnl
+      in
+      let ng', nl = jn [] nl gl2 st1 deep_elim in
+      hn toadd (ng'@ng) nl gl1 st1 ls
   | (Fl (e2,e1,k))::ls ->      
 (*
       print_string "Forall : ";
@@ -1801,10 +2012,58 @@ and rule_elim in_rule tri noeq no_elim abs opt n e1 gl0 st0 =
 
   in 
     let (_,_,rwt,la,gl0,st0,nl) = 
-      fn in_rule noeq gl0 st0 [] (FVar "") gl0.concl abs 
+      fn in_rule noeq 0 gl0 st0 [] (FVar "") gl0.concl abs 
          opt 1 (norm_expr e1) lr n in
     let (gl0,st0,nl) = apply_rewrite false nl gl0 st0 rwt in
     hn (not in_rule) [] nl gl0 st0 la
+
+
+let rec get_lefts inv_only from_trivial opt hypname gl0 = 
+  let hyp,nhyp,bt,status,dleft = 
+    try List.assoc hypname gl0.hyp
+    with Not_found -> raise (Ill_rule ("hypothesis "^hypname^" not found."))
+  in
+  let can_left o =
+    match opt with
+      Auth l -> List.memq o l
+    | _ -> true
+  in
+  let rec fn od e =
+    let e = norm_expr e in
+    try
+      let f,o,_,l = decom false e in
+      if can_left o then
+	let od = o::od in
+	let tt = try symhash_find tbl_elim o with Not_found -> [] in
+	let tt = select (function (od,(e1,e2,_,n,Elim_opt ln,order,_)) -> 
+	  if from_trivial && (inv_only != None && 
+			      !auto_left_lvl <= 1 && fst dleft) or 
+	    List.memq e2 (snd dleft) then false else
+	    let flags, ln = match ln with
+	      flags::ln -> flags, ln 
+	    | _ -> assert false
+	    in
+	    let has_cond = List.exists (fun x -> x < 0 && x <> -4) ln in
+            isLEFT flags && not (isDND flags)
+              && (inv_only = None or 
+		  (isINV flags && (!auto_left_lvl > 0 or not has_cond)))
+          | _ -> false) tt in
+	let tt = List.map (fun (s,x) -> 
+	  let s = if ((o == !exists_obj && s = "l") or
+	     (o == !and_obj && s = "s")) then "" else s
+	  in
+	  (s,od),x) tt in
+	if tt = [] then 
+	  match f with 
+	    None  -> []
+	  | Some f ->
+	      if can_open gl0.local o then 
+		let e1 = norm_sexpr f l in
+		fn od e1 else []
+	else tt
+      else []
+    with Not_found -> []
+  in hyp, nhyp, bt, status, fn [] hyp
 
 
 let rec rule_left tri hypname rule_opt inv_only gl0 st0 =
@@ -1813,79 +2072,53 @@ let rec rule_left tri hypname rule_opt inv_only gl0 st0 =
       first_order = true; auto_elim = false; eqflvl = min 1 tri.eqflvl
     } in
   if rule_opt = RNum 0 then raise (Ill_rule "left exhausted");
-  let hyp,nhyp,bt,status,dleft = 
-    try List.assoc hypname gl0.hyp
-    with Not_found -> raise (Ill_rule ("hypothesis "^hypname^" not found."))
-  in
-  let can_left o =
-    match rule_opt with
-      Auth l -> List.memq o l
-    | _ -> true
-  in
 
-  let rec get_lefts od e = 
-    let e = norm_expr e in
-    try
-      let f,o,_,l = decom false e in
-      if can_left o then
-	let od = o::od in
-	let tt = try symhash_find tbl_elim o with Not_found -> [] in
-	let tt = select (function (od,(e1,e2,_,n,Elim_opt ln,order,_)) -> 
-	  if tri.from_trivial && (inv_only != None && 
-				  !auto_left_lvl <= 1 && fst dleft) or 
-	    List.memq e2 (snd dleft) then false else
-	  let flags, ln = match ln with
-	    flags::ln -> flags, ln 
-	  | _ -> assert false
-	  in
-	  let has_cond = List.exists (fun x -> x < 0 && x <> -4) ln in
-          isLEFT flags && not (isDND flags)
-            && (inv_only = None or 
-		(isINV flags && (!auto_left_lvl > 0 or not has_cond)))
-          | _ -> false) tt in
-	let tt = List.map (fun (_,x) -> od,x) tt in
-	if tt = [] then 
-	  match f with 
-	    None  -> []
-	  | Some f ->
-	      if can_open gl0.local o then 
-		let e1 = norm_sexpr f l in
-		get_lefts od e1 else []
-	else tt
-      else []
-    with Not_found -> []
-  in
-
-  let lefts = sort_rules false gl0.local hyp (get_lefts [] hyp) in
+  let hyp, nhyp, bt, status, rules = get_lefts inv_only tri.from_trivial rule_opt hypname gl0 in
+  let lefts = sort_rules false gl0.local hyp rules in
 
   let rec fn = function
     [] -> raise (Ill_rule "No left rule apply.")
-  | (od,(e1,e20,aux,n,ln,order,_))::lefts ->
+  | ((name,od),(e1,e20,aux,n,ln,order,_))::lefts ->
       try 
 	if !trace_trivial then begin
 	  print_string "trying left rule on hyp: ";
 	  print_string hypname;
-	  print_string "on goal: ";
+	  print_string " on goal: ";
 	  print_int gl0.gref;
 	  print_newline ();
 	  print_string "rule is:";
 	  print_object e20; 
 	  print_expr e1; print_newline ();
 	end;
-
-        let e2, e1, aux = generalize_for_rules e20 e1 aux in
-        let nr, nl =	  
-          rule_elim true tri false true true [] n e2 gl0 st0
-        in
+	
         let flags, ln = match ln with
           Elim_opt (x::l) -> x,l
         | _ -> failwith "bug 8326" in
         let ln = select (fun x -> x <> -4) ln in
-        let ll, rule_opt = match rule_opt with
-          Default | Inv_only -> [], Auth od
-        | Auth _ as a -> [], a
-        | RNum n -> [], RNum (n-1)
-        | Names l -> l, RNum 0
+	let od = 
+	  if rule_opt = Default then
+	    if List.memq !exists_obj od then unionq [!and_obj] od
+	    else if List.memq !and_obj od then unionq [!exists_obj] od
+	    else od
+	  else od
+	in
+        let ll, eopt, rule_opt = match rule_opt with
+          Default | Inv_only -> [], [], Auth od
+        | Auth _ as a -> [], [], a
+        | RNum n ->  [], [], RNum (n-1)
+        | Names l ->
+	    let l, eopt = 
+	      if name = "" then  List.map fst l, []
+	      else match l with
+		[] -> [], []
+	      | (x,e)::l when x = name -> List.map fst l, e
+	      | (x,_)::l -> raise (Ill_rule "left failed")
+	    in
+	    l, eopt, RNum 0
+        in
+        let e2, e1, aux = generalize_for_rules e20 e1 aux in
+        let nr, nl =	  
+          rule_elim true tri false true true [0, OptWith eopt] n e2 gl0 st0
         in
         let rec gn accr accl ll ni nr = match nr, ni with
           ((gl1,st1)::nr),(is::ni) ->
@@ -1899,10 +2132,12 @@ let rec rule_left tri hypname rule_opt inv_only gl0 st0 =
               if isINV flags (* & tri.from_trivial *) then
 		let _, nl = !ftrivial tri [gl1, st1] in
 		gn accr (nl@accl) ll ni nr
-              else gn ((gl1,st1)::accr) accl ll ni nr
+              else gn (accr@[gl1,st1]) accl ll ni nr
             else 
               let gl1, st1,nb_hyp = 
-                if isINV flags & (isREM flags or not tri.from_trivial) then
+                if isINV flags && (isREM flags or not tri.from_trivial) &&
+		  List.mem_assoc hypname gl1.hyp
+		then
                   match rule_rm true [hypname] gl1 st1 with
                     [gl1,st1], [] -> gl1, st1, List.length gl0.hyp - 1
                   | _ -> failwith "bug 0 in rule_left"
@@ -1910,26 +2145,13 @@ let rec rule_left tri hypname rule_opt inv_only gl0 st0 =
 		  gl1, st1, List.length gl0.hyp
               in
               let ll1, ll2 = 
-                let rec get_exists_var = function
-                   EApp(EAtom(o,_),EAbs(n,_,_)) 
-                     when o == !exists_obj or o == !exists_one_obj
-                     -> ("?"^n)::get_exists_var e1
-                 | EApp(e1,_) -> get_exists_var e1
-                 | EAtom(o,_) when can_open gl1.local o -> (
-                     match get_value o with
-                       Def e -> get_exists_var e
-                     | Prg e -> get_exists_var e
-                     | _ -> [])
-                 | UVar(n,_) -> (try get_exists_var (getuvar n)
-                                with Not_found -> [])
-                 | _ -> [] in
                  let rec hn ni ln = match ni, ln with
                    0, l -> [], l
-                 | n, (x::l) -> let ll,l = hn (n-1) l in (x::ll),l
-                 | n, [] -> let ll,l = hn (n-1) [] in (""::ll),l
+                 | n, (x::l) -> let ll,l = hn (n-1) l in ((x,[])::ll),l
+                 | n, [] -> let ll,l = hn (n-1) [] in (("",[])::ll),l
                  in
                  if ll = [] then 
-                   fst (hn is (get_exists_var hyp)), [] 
+                   fst (hn is (get_exists_var true true gl1.local hyp)), [] 
                  else
                    hn is ll
                in
@@ -1939,21 +2161,21 @@ let rec rule_left tri hypname rule_opt inv_only gl0 st0 =
                     let rec fn nr nl(* : state list *) = function
                       [] -> nr, nl
                      | hn::hns ->
-                         let nnr, nnl = List.fold_left 
-                           (fun (nr,nl) (gl, st) -> 
+                         let nnr, nnl = List.fold_right 
+                           (fun (gl, st) (nr,nl) -> 
                              try 
                                let nr',nl' = 
                                  rule_left tri hn rule_opt inv_only gl st
                                in nr'@nr, nl'@nl
                              with Ill_rule _ ->
                                ((gl,st)::nr), nl) 
-                           ([],nl) nr in
+                           nr ([],nl)  in
                          fn nnr nnl hns
                      in if rule_opt = RNum 0 then
-                       gn ((gl1,st1)::accr) accl ll2 ni nr
+                       gn (accr@[gl1,st1]) accl ll2 ni nr
                      else
                        let nnr, nnl = fn [gl1,st1] [] !new_names in
-                       gn (nnr@accr) (nnl@accl) ll2 ni nr
+                       gn (accr@nnr) (nnl@accl) ll2 ni nr
                | _ -> failwith "bug 4 in rule_left")           
         | [gl1,st1], [] -> accr, accl
         | _ -> failwith "bug 1 in rule_left" in
@@ -1996,6 +2218,7 @@ let rule_auto_elim tri gl0 st0 =
        let save_ulocal = get_ulocal () in 
        let upos = get_undo_pos () in
        try 
+	 if List.exists (equal_expr e) !lock_intro then raise Exit;
          let p = ref [] in
          let ovar = list_uvar e in
          let r = rule_left tri s (RNum 1) (Some p) gl0 st0 in
@@ -2155,10 +2378,18 @@ let orelse_rule rl1 rl2 gl state =
     Ill_rule _ ->
       restore false; rl2 gl state
 
+let dispatch_rule rl rls gl state =
+  let nr,nl = rl gl state in
+  let rec fn accnr accnl nr rls = match nr, rls with
+    ((gl,st)::nr), (rl::rls') ->
+      let nnr, nnl = rl gl st in
+      fn (accnr@nnr) (accnl@nnl) nr (if rls' = [] then rls else rls')
+  | [], _ -> accnr, accnl 
+  | _, [] -> assert false
+  in fn [] nl nr rls
+
 let no_rule gl st =
   [gl,st], []
-
-let new_cmd_opt = ref None
 
 let rule_trivial, mult_trivial  = 
 
@@ -2182,7 +2413,7 @@ let rule_trivial, mult_trivial  =
         print_int tri.eqlvl;
 	if not tri.auto_elim then print_string "*";
         print_newline ();
-        print_goal false 0 0 gl;
+        print_goal false false 0 0 gl;
         print_newline ();
 (*
 	let (r,u,m,l) = get_ulocal () in
@@ -2196,7 +2427,7 @@ let rule_trivial, mult_trivial  =
             gl.ax_test <- true; 
             try_taxiom tri dcr bnr (nd::anr) nl nr 
       | (_,(e,n,b,_,_))::ls ->
-            try 
+          try 
             if !trace_trivial then begin
               print_int gl.gref;
               print_string " -- Trying axiom with ";
@@ -2212,7 +2443,8 @@ let rule_trivial, mult_trivial  =
 		(if false && tri.nlim > 0 then
                   pmatch gl.eqns gl.local false false call_trivial e gl.concl
 		else 
-		  let a,b = smatch gl.local e gl.concl in a,b,(gl,st,nl)(*c : bug parser de caml ?*))
+		  let a,b = smatch gl.local e gl.concl in 
+		  a,b,(gl,st,nl)(*c : bug parser de caml ?*))
 	      in
               dm, apply_rewrite true nl gl st rwt 
             in
@@ -2244,7 +2476,7 @@ let rule_trivial, mult_trivial  =
   and fn nr st =
 
       let rec show = function
-        To_prove (tri,gl,st0)::suit -> print_goal false 0 0 gl; show suit
+        To_prove (tri,gl,st0)::suit -> print_goal false false 0 0 gl; show suit
       | _::suit -> show suit
       | [] -> ()
       in 
@@ -2298,16 +2530,20 @@ let rule_trivial, mult_trivial  =
            with Not_found ->
 	     gl.left_test <- true;
            (* intros *)
-
-           let osize = term_size_rec gl.concl in
-           let ovar = list_uvar gl.concl in
+	     
            let use_intro = ref false in
-           let intros =
-             let b, l = get_intros (tri.nlim < 0) gl.eqns gl.local true gl.concl in
-             if b then fst (List.split l)@[""] else fst (List.split l)
-           in
-	   let did_inv = ref false in
-           try try_map (fun islast x -> 
+           try 
+	     if List.exists (equal_expr gl.concl) !lock_intro then raise Exit;
+             let osize = term_size_rec gl.concl in
+             let ovar = list_uvar gl.concl in
+             let intros =
+               let b, l = get_intros (tri.nlim < 0) 
+		   gl.eqns gl.local true gl.concl in
+               if b then fst (List.split l)@[""] else fst (List.split l)
+             in
+	     let did_inv = ref false in
+
+	     try_map (fun islast x -> 
 	     if !did_inv then raise Exit;
              let lastvar = get_uvar (), get_vvar () in 
              let nr',st' = 
@@ -2318,7 +2554,7 @@ let rule_trivial, mult_trivial  =
                  print_string x;
                  print_newline ();
                end;
-               try rule_intro did_inv tri (Names [x]) gl st0 
+               try rule_intro did_inv tri (Names [x,[]]) gl st0 
                with e -> lastcmp:= None; raise e in
              use_intro := true;
 	     let did_unif = 
@@ -2333,10 +2569,10 @@ let rule_trivial, mult_trivial  =
              let b = ref false in
              let nr' = update_goals nr' in
              let ntri = 
-               mktri tri (List.fold_left (fun n (gl',_) ->
-                 if term_size_rec gl'.concl < osize
-                 then n else n - 1) 
-               tri.nlim nr') in
+               mktri tri (if List.for_all (fun (gl',_) ->
+		 term_size_rec gl'.concl < osize) nr'
+                 then tri.nlim else tri.nlim - 1)
+	     in
              let suit = if suit <> [] then (Non_unif_mark b)::suit 
                                       else suit in
              try try_taxiom ntri None suit [] (st'@st) nr'
@@ -2352,8 +2588,28 @@ let rule_trivial, mult_trivial  =
 
            if tri.nlim <= 0 then raise (Ill_rule "Tactic trivial failed.");
            let var_set = list_uvar gl.concl in
+	   let compare_hyp (hypn1, _) (hypn2, _) =
+	     let f hypn =
+	       if List.mem hypn !lock_elim then 2
+	       else if String.length hypn >= 5 && 
+			 String.sub hypn 0 5 = "NCMD#" then 0
+	       else 1
+	     in
+	     f hypn1 - f hypn2
+	   in
+	   let hyp = List.sort compare_hyp gl.hyp in
            try_map (fun _ (hypn,(f,hypnum,_,hyp_st,dleft)) -> 
 	     if snd dleft <> [] then raise (Ill_rule "");
+	     let new_cmd_hyp = String.length hypn >= 5 && 
+			 String.sub hypn 0 5 = "NCMD#" in
+	     let tri =
+	       if List.mem hypn !lock_elim then 
+		 {tri with nlim = tri.nlim / 2}
+	       (* else if 
+		 (* List.mem_assoc hypn !new_cmd_opt or *) new_cmd_hyp then
+		 {tri with nlim = tri.nlim + 1} *)
+	       else tri
+	     in
              try
                if !use_intro then
                match fst (head f) with
@@ -2362,22 +2618,34 @@ let rule_trivial, mult_trivial  =
                | _ -> raise Not_found
                else raise Not_found
              with Not_found ->
-               let opt = match !new_cmd_opt with
-		 None -> ref []
-	       | Some tbl ->
-	           try 
-		     let w = List.assoc hypn tbl in
-		     let rec fn = function
-			 NOptFl(e,k) ->
-			   let e = bind_free false 0 [] e in
-			   type_strong e k;
-			   NOptFl(e,k)
-		       | NOptDf(s,l) ->
-			   NOptDf(s, List.map (List.map fn) l)
-		     in
-		     if w = [] then ref [] else
-		     ref [0, OptWith (List.map (List.map fn) w)]
-		   with Not_found -> ref []
+	       let save_local = !cur_local in
+	       cur_local := 
+		 List.fold_left (fun l (name, (e,_,_,_,_)) ->
+		   add_rhyp l name e) gl.local gl.oldhyp;
+               let opt = 
+	         try 
+		   let w = List.assoc hypn !new_cmd_opt in
+		   let rec fn = function
+		       NOptFl(e,k) ->
+			 let e = bind_free false 0 [] e in
+			 type_strong e k;
+			 NOptFl(e,k)
+		     | NOptDf(s,l) ->
+			 NOptDf(s, List.map (List.map fn) l)
+		   in
+		   if w = [] then ref [] else
+		   ref [0, OptWith (List.map (List.map fn) w)] 
+		 with 
+		   Not_found -> ref []
+		 | Unbound s -> ref []
+		 | e -> cur_local := save_local; raise e
+	       in
+	       cur_local := save_local;
+	       let depth, abs =
+		 try
+		   List.assoc hypn !lock_depth, true
+		 with
+		   Not_found -> 0, false
 	       in
                try while true do
                  let save_ulocal = get_ulocal () in
@@ -2393,7 +2661,7 @@ let rule_trivial, mult_trivial  =
                      print_newline ();
                    end;
                    let r = rule_elim false tri true false 
-                               false !opt 0 f gl st0 in
+                               abs !opt depth f gl st0 in
                    Set.iter (function p ->
                        if not (linear_uvar (UVar(p,mk_Var()))) then (
                          set_ulocal save_ulocal;
@@ -2415,11 +2683,9 @@ let rule_trivial, mult_trivial  =
                    let nr' = update_goals nr' in
                    let suit = if suit <> [] then (Non_unif_mark b)::suit 
                                       else suit in
-		   let factor = match !new_cmd_opt with
-		     None -> 1
-		   | Some tbl ->
-		       if (String.length hypn >= 5 && String.sub hypn 0 5 = "NCMD#") or 
-			 List.mem_assoc hypn tbl then 1 else 2
+		   let factor =
+		     if new_cmd_hyp or List.mem_assoc hypn !new_cmd_opt 
+		     then 1 else 2
 		   in
                    raise (Found (try_taxiom tri (Some 1) suit [] (st'@st) nr'))
                  with 
@@ -2429,7 +2695,7 @@ let rule_trivial, mult_trivial  =
                      if !b then add_non_unif (Some lastvar) als;
                done; failwith "bug 567 in trivial" with 
                  Found r -> r 
-               | Non_unif -> raise (Ill_rule "non unif")) gl.hyp)
+               | Non_unif -> raise (Ill_rule "non unif")) hyp)
       | [] -> st
 
   in 
@@ -2565,7 +2831,7 @@ let do_save s exported =
       redef_obj o value exported; 
       (match tname with
 	None -> ()
-      |	Some tname -> add_tex_syntax o tname Trivial exported);
+      |	Some tname -> add_tex_syntax [] o tname Trivial exported);
       not_proof_mode ()
     end else begin
       cur_proof:=To_save (value,gl,poly,gname,tname,exported);
@@ -2577,7 +2843,7 @@ let do_save s exported =
       if not !compiling then print_newline ();
       (match tname with
 	None -> ()
-      |	Some tname -> add_tex_syntax o tname Trivial exported);
+      |	Some tname -> add_tex_syntax [] o tname Trivial exported);
       not_proof_mode ()
   | All_ready_def -> 
       open_vbox 0;
@@ -2616,7 +2882,7 @@ let do_claim s tname e exported =
   let o = add_sym s kTheorem (Def v) Trivial false true Idtren None in
   (match tname with
     None -> ()
-  | Some tname -> add_tex_syntax o tname Trivial exported);
+  | Some tname -> add_tex_syntax [] o tname Trivial exported);
   ()
 
 type depend_arg =
@@ -2663,6 +2929,21 @@ let rule_absurd gl st =
       ng, nl'@nl
   | _ ->
       failwith "bug in rule_absurd"
+
+let rule_contradiction gl st =
+  let tri = 
+       {nlim = 0; eqlvl = 0;
+        from_trivial = false; first_order = false;
+	auto_elim = false; eqflvl = 0} in
+  let ab_theo = aobj !contradiction_obj in
+
+  match rule_elim false tri false 
+               false false [] 2 ab_theo gl st with
+    [gl,st], nl ->
+      let ng, nl' = rule_intro (ref false) tri (RNum 1) gl st in
+      ng, nl'@nl
+  | _ ->
+      failwith "bug in rule_absurd"
  
 let rule_apply tri s l n e gl st =
   match rule_use true tri s (UVar(new_uvar (), kForm)) gl st with
@@ -2673,67 +2954,73 @@ let rule_apply tri s l n e gl st =
       failwith "bug in rule_absurd"
   
 
-let rec try_axiom did_unif auto_lvl nl = function
-  [] -> [],nl
-| (gl,st)::nr as all ->	  
-    let nr',nl' = try_axiom did_unif auto_lvl nl nr in
-    if gl.ax_test & not did_unif then (((gl,st)::nr'),nl') else
-    let old_nomatch_set = !nomatch_set in
-    let gu = 
-      if auto_lvl < 3 or !auto_type then list_uvar gl.concl else Set.empty 
-    in
-    let rec fn = function
-      [] -> (
-	let pos = get_undo_pos () in
-	try 
-	  if not !auto_type then raise Exit;
-	  let tri = {nlim = 0; eqlvl = 0; 
-               	     from_trivial = false; first_order = true;
-		     auto_elim = true; eqflvl = 0} in
-	  nomatch_set := Set.union !nomatch_set gu;
-	  let nr'',nl'' = 
-	    rule_intro (ref false) tri Inv_only gl st 
+let rec try_axiom did_unif auto_lvl nr nl =
+    if auto_lvl <= 0 then (nr,nl) else 
+    let rec kn nl = function
+	[] -> [],nl
+      | (gl,st as c)::nr as all ->	  
+	  let nr',nl' = kn nl nr in
+	  if gl.ax_test & not did_unif then ((c::nr'),nl') else
+	  let old_nomatch_set = !nomatch_set in
+	  let gu = 
+	    if auto_lvl < 3 or !auto_type then list_uvar gl.concl 
+	    else Set.empty 
 	  in
-	  nomatch_set := old_nomatch_set;
-	  try_axiom did_unif auto_lvl (nl''@nl') (nr''@nr')
-	with Exit | Ill_rule _ ->
-	  nomatch_set := old_nomatch_set;
-	  do_undo pos;
-	  gl.ax_test <- true; (((gl,st)::nr'),nl'))
-   | (_,(e,n,b,_,_))::ls ->
-       let pos = get_undo_pos () in
-       try let (gl,st,nl'') =
-         if auto_lvl > 1 then begin
-	   if auto_lvl < 3 then begin
-	     let gh = Set.union gu (list_uvar e) in
-	     nomatch_set := Set.union !nomatch_set gh
-	   end;
-           let _,rwt = smatch gl.local e gl.concl in
-	   nomatch_set := old_nomatch_set;
-           apply_rewrite true nl' gl st rwt 
-         end else begin
-	   if equal_expr e gl.concl then (gl,st,nl')
-           else raise Fail_matching
-	 end
-       in
-       (nr',(Fol {sref = gl.gref; 
-                  rule= hyp_to_rule n b;
-                  next = st }::nl''))
-       with Fail_matching -> 
-	 nomatch_set := old_nomatch_set;
-	 do_undo pos; fn ls
-    in 
-    let hyp =
-      List.map (fun (_,(e,_,_,_,_) as cl) -> 
-		  dist gl.local gl.concl e, cl) 
-	gl.hyp 
-    in
-    let hyp = Sort.list (fun (d,_) (d',_) -> d <= d') hyp in
-    let hyp = List.map snd hyp in
-    fn hyp
+	  let rec fn = function
+	      [] -> (
+		let pos = get_undo_pos () in
+		try 
+		  if not !auto_type then raise Exit;
+		  let tri = {nlim = 0; eqlvl = 0; 
+               		     from_trivial = false; first_order = true;
+			     auto_elim = true; eqflvl = 0} in
+		  nomatch_set := Set.union !nomatch_set gu;
+		  let nr'',nl'' = 
+		    rule_intro (ref false) tri Inv_only gl st 
+		  in
+		  nomatch_set := old_nomatch_set;
+		 kn (nl''@nl') (nr''@nr')
+		with Exit | Ill_rule _ ->
+		  nomatch_set := old_nomatch_set;
+		  do_undo pos;
+		  gl.ax_test <- true; ((c::nr'),nl'))
+	    | (_,(e,n,b,_,_))::ls ->
+		let pos = get_undo_pos () in
+		try let (gl,st,nl'') =
+		  if auto_lvl > 1 then begin
+		    if auto_lvl < 3 then begin
+		      let gh = Set.union gu (list_uvar e) in
+		      nomatch_set := Set.union !nomatch_set gh
+		    end;
+		    let _,rwt = smatch gl.local e gl.concl in
+		    nomatch_set := old_nomatch_set;
+		    apply_rewrite true nl' gl st rwt 
+		  end else begin
+		    if equal_expr e gl.concl then (gl,st,nl')
+		    else raise Fail_matching
+		  end
+		in
+		(nr',(Fol {sref = gl.gref; 
+			   rule= hyp_to_rule n b;
+			   next = st }::nl''))
+		with Fail_matching -> 
+		  nomatch_set := old_nomatch_set;
+		  do_undo pos; fn ls
+	  in 
+	  let hyp =
+	    List.map (fun (_,(e,_,_,_,_) as cl) -> 
+	      dist gl.local gl.concl e, cl) 
+	      gl.hyp 
+	  in
+	  let hyp = Sort.list (fun (d,_) (d',_) -> d <= d') hyp in
+	  let hyp = List.map snd hyp in
+	  fn hyp
+    in kn nl nr
 
 
 let do_goal e name tname exported = 
+  type_form e;
+  let e = norm_expr e in
   if !cur_proof <> No_proof then raise (Ill_rule "All ready proving.");
   reset_local (); save_stack := []; reset_ref (); reset_dm ();
   set_proof_mode get_goal;
@@ -2786,7 +3073,7 @@ let do_instance auto_lvl e1 e2 =
 	A_proof ({ goal = f0;remain = nr; leaf = nl} as record) ->
 	  let ng = List.length nr in
 	  let (nr,nl) = 
-            try_axiom true auto_lvl nl nr in
+            try_axiom true auto_lvl nr nl in
 	  List.iter (function x -> var_sat (fst x)) nr;
 	  let ng' = List.length nr in
 	  if not !compiling then begin
@@ -2809,109 +3096,93 @@ let do_instance auto_lvl e1 e2 =
  
   with e -> restore false; raise e
 
-let print_answer b nr suit =
+let print_answer b new_goals nr =
 (* b : booleen, nr : liste des buts créés, suit : liste des anciens buts. 
 b:=false : affichage avec syntaxe infixe etc. pour les expressions, 
 b:= true : arbre (en not. prefixe)  des expressions *)
-  let ng' = List.length nr in
-  let total = ng' + List.length suit in
-  let fn i (gl,_) = print_goal b total i gl in
-  let gn i (gl,_) = print_goal b total (i+ng') gl in
-    if proof_general then begin
-      (match nr with 
-	   [] -> if short_answer then 
-	     (match suit with 
-		  [] -> list_bcount gn suit
-		| [_] -> print_endline "Old goal is:" ; list_bcount gn suit
-		| fg::_ -> print_endline "First old goal is:" ; gn 1 fg);
-	     ();
-	 | [_] -> print_endline "New goal is:"
-	 | _ -> print_endline "New goals are:");
-      list_count fn nr;
-      if not short_answer then 
-	begin
-	  (match suit with 
-               [] -> ()
-	     | [_] -> print_endline "Old goal is:"
-	     | _ -> print_endline "Old goals are:");
-	  list_count gn suit;
-	  print_string "End of goals.";
-	  print_newline ()
-	end ;
-    end else if print_echo 
-    then begin
-      match nr with 
-	  [] -> list_bcount gn suit;
-	| _ ->  list_bcount fn nr;
-    end else begin
-      if  not short_answer then 
-	begin
-	  (match suit with 
-	       [] -> ()
-	     | [_] -> print_endline "Old goal is:"
-	     | _ -> print_endline "Old goals are:");
-	  list_bcount gn suit;
-	end ;
-      (match nr with 
-	   [] -> if short_answer then
- 	     (match suit with 
-		  [] -> list_bcount gn suit
-		| [_] -> print_endline "Old goal is:" ; list_bcount gn suit
-		| fg::_ -> print_endline "First old goal is:" ; gn 1 fg);
-	     ();
-	 | [_] -> print_endline "New goal is:"
-	 | _ -> print_endline "New goals are:");
-      list_bcount fn nr;
-    end
+  let total = List.length nr in
+  let fn i (gl,_ as c ) = 
+    let new_goal = new_goals c in
+    if not short_answer then print_goal b new_goal total i gl 
+	else print_goal b false total i gl 
+  in
+  if proof_general then begin
+    list_count fn nr
+  end else begin
+    list_bcount fn nr;
+  end
       
-
-      
-let do_rule auto_lvl str rl = 
+    
+let do_rule auto_lvl str goal_num rl = 
   store str;
   try match !cur_proof with
-    A_proof ({goal = f0;remain = (gl,state)::suit; leaf = leaf} as record) ->
-      let uvars = List.fold_left
-	(fun x (_,(e,n,b,_,_)) -> Set.union x (list_uvar e)) 
-	  (list_uvar gl.concl) gl.hyp
-      in
-      let (nr,nl) = rl gl state in
-      let uvars' = List.fold_left
-	(fun x (_,(e,n,b,_,_)) -> Set.union x (list_uvar e)) 
-	  (list_uvar gl.concl) gl.hyp
-      in
-      let did_unif = not (Set.is_empty (Set.diff uvars uvars')) in
-      begin 
-	match !pipe_exit with None -> () | Some ch ->
-	let save = get_formatter_output_functions () in
-	set_formatter_out_channel ch; 
-        print_string "<proof>";
-        print_newline ();
-	let p = build_proof f0 nr nl (Some state) in
-	let fn p (name, (_,n,_,_,_)) = 
-	  subst_cst n p 
-	    (EApp (aobj comment_obj, EData(Data.EString ("Hypothesis "^name))))
+    A_proof ({goal = f0;remain = remain; leaf = leaf} as record) ->
+      let leaf = ref leaf in
+      let nb_new_goals = ref 0 in
+      let did_unif = ref false in
+      let treat_one_goal (gl, state) =
+	let uvars = List.fold_left
+	    (fun x (_,(e,n,b,_,_)) -> Set.union x (list_uvar e)) 
+	    (list_uvar gl.concl) gl.hyp
 	in
-	let p = List.fold_left fn p gl.hyp in
-	print_expr_sy true p;
-	print_newline ();
-        print_string "</proof>";
-        print_newline ();
-	set_formatter_output_functions (fst save) (snd save);
-      end;
-      let ng = List.length nr in
+	let (nr,nl) = rl gl state in
+	let uvars' = List.fold_left
+	    (fun x (_,(e,n,b,_,_)) -> Set.union x (list_uvar e)) 
+	    (list_uvar gl.concl) gl.hyp
+	in
+	did_unif := !did_unif or not (Set.is_empty (Set.diff uvars uvars'));
+	begin 
+	  match pipe_exit with None -> () | Some ch ->
+	    let save = get_formatter_output_functions () in
+	    set_formatter_out_channel ch; 
+            print_string "<proof>";
+            print_newline ();
+	    let p = build_proof f0 nr nl (Some state) in
+	    let fn p (name, (_,n,_,_,_)) = 
+	      subst_cst n p 
+		(EApp (aobj comment_obj, EData(Data.EString ("Hypothesis "^name))))
+	    in
+	    let p = List.fold_left fn p gl.hyp in
+	    print_expr_sy true p;
+	    print_newline ();
+            print_string "</proof>";
+            print_newline ();
+	    set_formatter_output_functions (fst save) (snd save);
+	end;
+	nb_new_goals := !nb_new_goals + List.length nr;
+	leaf := nl @ !leaf;
+	nr
+      in
+      let nr = 
+	try
+	  flat_select_map treat_one_goal goal_num remain 
+	with 
+	  Not_found ->
+	    raise (Gen_error (if remain = [] then "Proof finished" else "Bad goal number"))
+      in
+      let old = 
+	let rec fn = function
+	    (true, _)::l -> fn l
+	  | (false, (gl, st))::l -> gl.gref::(fn l)
+	  | [] -> []
+	in fn nr
+      in
+      let nr = List.map snd nr in
+      let nl = !leaf in
+      let ng = !nb_new_goals and ototal = List.length nr in
       let (nr,nl) = 
-        if auto_lvl > 0 then try_axiom did_unif auto_lvl nl nr 
+        if auto_lvl > 0 then try_axiom !did_unif auto_lvl nr nl 
         else (nr,nl) in
-      let ng' = List.length nr in
-      let total = ng' + List.length suit in
+      let total =  List.length nr in
+      let solved = ototal - total in
       if not !compiling then begin
         open_hbox ();
         print_int ng;
-        print_string (if ng > 1 then " goals " else " goal ");
-        print_string "created";
-        if ng' < ng then begin
+        print_string " new ";
+        print_string (if ng > 1 then "goals" else "goal");
+        if solved > 0 then begin
           print_string ", with ";
-          print_int (ng -ng');
+          print_int solved;
           print_string " automatically solved."
         end else begin
           print_string "."
@@ -2920,55 +3191,32 @@ let do_rule auto_lvl str rl =
         print_newline ()
       end;
       let nr = update_goals nr in
-      let suit = update_goals suit in
       List.iter (fun x -> var_sat (fst x)) nr;
-      List.iter (fun x -> var_sat (fst x)) suit;
-      cur_proof := A_proof { record with remain = nr@suit; leaf= nl@leaf };
-      if not !compiling then print_answer false nr suit ;
+      cur_proof := A_proof { record with remain = nr; leaf= nl };
+      let is_new (gl,_) = not (List.mem gl.gref old) in
+      if not !compiling then print_answer false is_new nr;
       begin
-	match !pipe_exit with None -> () 
+	match pipe_exit with None -> () 
 	| Some ch ->
 	    let save = get_formatter_output_functions () in
 	    set_formatter_out_channel ch; 
 	    print_string "<phox>";
 	    print_newline ();
-	    print_answer true nr suit ;
+	    print_answer true is_new nr;
 	    print_string "</phox>";
 	    print_newline ();
 	    set_formatter_output_functions (fst save) (snd save);
       end;
       set_local 0;
-      ng - ng'
+      solved
   | _ -> raise (Ill_rule "Not proving.")
   with e -> restore false; raise e
 
-let do_add_rlocal name kind value sy gl0 st0 =
-  let nlocal, o = add_rlocal gl0.local name kind value sy in
-  let gl1 = {gl0 with gref = new_ref (); local = nlocal}
-  and st1 = Fol {sref = gl0.gref;
-                 rule = Decl_local_def (name,o); next = st0} in
-  [gl1,st1], []
-
-let do_add_csyntax n name sy gl0 st0 =
-  let nlocal = add_local_ctex gl0.local n name sy in
-  let gl1 = {gl0 with local = nlocal} in
-  [gl1,st0], []
-
-let do_add_syntax o name sy gl0 st0 =
-  let nlocal = add_local_tex gl0.local o name sy in
-  let gl1 = {gl0 with local = nlocal} in
-  [gl1,st0], []
-
-let _ = fdo_add_syntax := 
-  fun o name sy -> 
-    let _ = do_rule 0 "tex_syntax" (do_add_syntax o name sy) in ()
-
-let do_add_close o gl0 st0 =
-  let nlocal = add_local_close gl0.local o in
-  let gl1 = {gl0 with gref = new_ref (); local = nlocal } in
-  let st1 = Fol {sref = gl0.gref; rule = No_rule; next = st0} in
-  [gl1,st1], []
 
 let _ = fdo_add_close := 
-	fun o -> let _ = do_rule 0 "close_def" (do_add_close o) in ()
+	fun n o -> let _ = do_rule 0 "close_def" n (do_add_close o) in ()
+
+let _ = fdo_add_syntax := 
+  fun n o name sy -> 
+    let _ = do_rule 0 "tex_syntax" n (do_add_syntax o name sy) in ()
 

@@ -92,6 +92,7 @@ Easy.
 \end{proof}
 *)
 intros.
+rewrite calcul.N mul.left.distributive.N mul.right.distributive.N add.associative.N.
 intro.
 save.
 

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			type.ml				*)
 (*######################################################*)
@@ -61,7 +61,9 @@ and expr =
 | FVar of string   
                    (* variable libre, disparait apres le parsing *)
 | EAtom of symbol o_object * kind list
-		   (* reference a la base de donnee *)
+		   (* reference a la base de donnee (constante ou définition) 
+		      la "kind list" contient les valeurs
+		      des types polymorphes *)
 | EApp of expr * expr
 	           (* application *)
 | EAbs of string * expr * kind   
@@ -75,7 +77,10 @@ and expr =
                    (* ceci est un lieur !, on lui donne pourtant
                       le type de l'expression *)
 | Syntax of syntax
+      (* syntax, pour des raisons étranges à besoin d'être une expression *)
 | EData of data
+      (* pour avoir des vrais entier, string etc dans les expressions *)
+
 
 and path =
   LApp
@@ -224,6 +229,23 @@ type rule_option =
   Intro_opt of int * symbol o_object option
 | Elim_opt of int list
 
+(* Type clause généralisée *)
+(* should stay here *)
+type weight = float
+
+type clause =
+    { 
+      (* first bool : true = negative literal *)
+      (* second bool : true = rigid literal *)
+      literals : (expr * bool * bool) list;
+      weight : weight;
+    }
+
+type hint =
+    Literal_hint of int
+  | Or_hint of hint * hint
+  | And_hint of hint * hint
+
 type tbl_types =
     (* Equations pour rewrite. DO NOT CHNAGE THIS ONE *)
 | Equations of eqns eqhash
@@ -236,6 +258,7 @@ type tbl_types =
 | Trivial_Hacks of (int * bool) symhash
 
 | Tex_syntax of (string * syntax * bool) symhash
+
 
 let mk_Var () = KVar (ref Unknown)
 
@@ -502,6 +525,7 @@ let sym_get s =
 let sym_add s l = base_add !the_base s l
 let sym_del s = base_remove false !the_base s
 let sym_rename o s = base_rename o s
+let sym_rename_undoable o s = rename_capsule o s
 let set_value o v = set_value !the_base o v
 let get_table s = get_table_byname !the_base s
 let get_sym o = get_value o

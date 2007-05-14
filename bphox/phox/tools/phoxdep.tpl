@@ -1,4 +1,4 @@
-# $State$ $Date$ $Revision$
+# $State: Exp $ $Date$ $Revision$
 # To scan a PhoX file and find dependencies
 
 while ($#ARGV >= 0) {

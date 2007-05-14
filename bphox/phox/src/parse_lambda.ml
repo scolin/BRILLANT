@@ -19,17 +19,21 @@ let defs = let name = "peirce_law" in
 
 let output_all () =
   let rec fn (_,t) = 
+    open_hovbox 2;
     print_string t.name;
     print_string " = ";
-    print_term t.value
+    print_term t.value;
+    close_box ()
   in
   List.iter fn (List.rev !defs)
 
 let output s =
   let t = List.assoc s !defs in
+    open_hovbox 2;
   print_string t.name;
   print_string " = ";
-  print_term t.value
+  print_term t.value;
+  close_box ()
 
 let cons_left a (l,l') = a::l, l'
 let cons_right a (l,l') = l, a::l'

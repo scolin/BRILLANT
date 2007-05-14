@@ -14,12 +14,13 @@ type idorexp = Id of string | Ex of expr
 
 type new_cmd =
     Let of (string * kind * new_cmd)
-  | Assume of (string * expr * new_cmd)
+  | Def of (string * expr * new_cmd)
+  | Assume of (bool * string * expr * new_cmd)
   | End of bool
   | Show of expr * bool
   | Cases of new_cmd list
+  | Search of string * new_cmd
   | By of idorexp * new_elim_option list list * new_cmd
-
 
 
 let rec parse_exprlist tstr = match tstr with parser
@@ -66,20 +67,42 @@ let parse_named_expr = parser
 let rec parse_newcmd accept_empty strm =
   let cmd = match strm with parser
     [< 'Ident "begin"; cmd = parse_newcmd false; 'Ident "end" >] -> cmd
-  | [< 'Ident ("assume" | "deduce"); l = parse_list parse_named_expr [];
+  | [< 'Ident ("assume" | "deduce" as str); l = parse_list parse_named_expr [];
        cmd = parse_newcmd true >] -> 
-	 List.fold_left (fun cmd (e,s) -> Assume(s, e, cmd)) cmd l
+	 List.fold_left (fun cmd (e,s) -> Assume(str = "assume", s, e, cmd)) cmd l
   | [< 'Ident "let"; 
-       l = parse_list (parse_bind (0,Coma (EVar 0), Semi (EVar 0))) []; 
+       l = 
+         (fun st ->
+	   inlet := true;
+	   try 
+	     let r = parse_list (
+	       parse_bind (0,Coma (EVar 0), Semi (EVar 0))) [] st in
+	     inlet := false;
+	     r
+	   with
+	     e -> inlet := false; raise e);
        cmd = parse_newcmd true >] ->
-      List.fold_left (fun cmd (ls,_,ass) -> 
-	List.fold_left (fun cmd s ->
-	  match ass with
-	    Noass -> Let (s,mk_Var (),cmd)
-	  | Ass t -> Let (s,t,cmd)
-	  | IAss e -> Let (s,mk_Var (),Assume("", EApp(e, FVar s), cmd))) cmd ls) cmd l
-  | [< 'Ident "by"; s = maybe_expr; w = parse_with; cmd = parse_newcmd false >] ->
+	 List.fold_left (fun cmd (ls,_,ass) -> 
+	   List.fold_left (fun cmd s ->
+	     match ass with
+	       Noass -> Let (s,mk_Var (),cmd)
+	     | Ass t -> Let (s,t,cmd)
+	     | IAss e -> 
+		 match e with 
+		   EApp(EAtom(o,_), e') when o = equal_obj ->
+		     Def (s, e', cmd)
+		 | _ -> 
+		     Let (s,mk_Var (),
+			  Assume(true,"", 
+				 EApp(e, FVar s), cmd)))
+	     cmd ls) cmd l
+  | [< 'Ident "by"; s = maybe_expr; w = parse_with; 
+       cmd = parse_newcmd false >] ->
       By(s,w,cmd)
+  | [< 'Ident "search";
+       'Ident name;
+       cmd = parse_newcmd false >] ->
+      Search(name,cmd)
   | [< 'Ident "show"; e = parse_free_expr; strm >] ->
       begin match strm with parser
 	[<  'Ident "trivial" >] -> Show (e, true)
@@ -99,70 +122,118 @@ and parse_nextcmd cmds = parser
       | l -> Cases l
 
 let interpret_newcmd cmd gl st = 
-  new_cmd_opt := Some [];
+  new_cmd_opt := [];
   let lemmas = ref [] in
   let goal = gl.concl in
+  let do_lock_intro = ref true in
+  let local_lock_intro = ref [] in
   let rec fn = function
       End b -> [[], goal, b]
-    | Show (e,b) -> [[], e, b]
+    | Show (e,b) -> 
+	do_lock_intro := false; 
+	local_lock_intro := e::!lock_intro;
+	[[], e, b]
     | Cases l -> List.flatten (List.map fn l)
     | Let (s,k,l) ->
-	List.map (fun ls,e, b -> s::ls, 
+	List.map (fun (ls,e, b) -> s::ls, 
 	  EApp(EAtom(forall_obj, [k]),EAbs(s,e,k)), b) 
+	  (fn l)
+    | Search(s,l) ->
+	let k = mk_Var () in
+	List.map (fun (ls,e, b) -> ""::ls, 
+	  EApp(EAtom(!exists_obj, [k]),EAbs(s,e,k)), b) 
+	  (fn l)	
+    | Def (s,a,l) ->
+	List.map (fun (ls,e, b) -> 
+	  let k = mk_Var () in
+	  s::ls, 
+	  EApp(EApp(EAtom(!let_obj, [k; mk_Var()]),a),EAbs(s,e,k)), b) 
 	  (fn l)
     | By(s,w,l) ->
 	begin
-	  let s = match s with
-	    Id s -> s
+	  let rec kn s = match s with
+	    Id s -> 
+	      if not (List.mem_assoc s gl.hyp) then 
+		begin 
+		  lemmas := s::!lemmas;
+		  s^"#local" 
+		end
+	      else s
 	  | Ex e ->
 	      let rec gn = function
-		  [] -> raise (Ill_rule "by failed")
+		  [] -> 
+		    begin
+		      match e with 
+			EAtom(o,_) -> kn (Id (get_name o))
+		      | FVar s -> kn (Id s)
+		      | _ -> 
+			  raise (Ill_rule "by failed, expression 
+				   is not an hypothesis")
+		    end
 		| (s,(e',_,_,_,_))::_ when equal_expr e e' -> s
 		| _::l -> gn l
 	      in gn gl.hyp
 	  in
-	  match !new_cmd_opt with
-	    None -> assert false
-	  | Some opts -> new_cmd_opt := Some ((s,w)::opts)
-	end;
-	begin
-	  match s with 
-	    Id s ->
-	      if not (List.mem_assoc s gl.hyp) then lemmas := s::!lemmas
-	  | _ -> ()
+	  new_cmd_opt := (kn s,w)::!new_cmd_opt
 	end;
 	fn l
-    | Assume(s,h,l) ->
-	List.map (fun ls,e, b -> 
+    | Assume(isass,s,h,l) ->
+	local_lock_intro := h::!lock_intro;
+	List.map (fun (ls,e, b) -> 
 	  s::ls, EApp(EApp(EAtom(arrow_obj,[]),h),e), b) (fn l)
   in
   try 
     let l = fn cmd in
     let f = List.fold_left
 	(fun e (_,g,b) -> EApp(EApp(EAtom(arrow_obj,[]),g),e)) goal l in 
+    if !do_lock_intro = true then local_lock_intro := goal::!local_lock_intro;
+(*
+    print_expr f;
+    print_newline ();
+*)
     let f = 
       try
       bind_free false 0 [] f 
       with Unbound s -> raise (Cant_bind [s])
     in
+(*
+    print_expr f;
+    print_newline ();
+*)
     let tri = {nlim = !trdepth; eqlvl = !eqdepth; 
-               	from_trivial = false; first_order = false;
+               from_trivial = false; first_order = false;
 	       auto_elim = true; eqflvl = !eqflvl}  in
     let (gl1, st1), (gl2, st2) = 
       match rule_use true tri "NCMD" f gl st with
 	[c1;c2],[] -> c1,c2
       | _ -> assert false
     in
-    print_goal false 0 0 gl1;
     let len = List.length l in
     let names = let x = ref 0 in List.map (fun _ -> incr x; ("NCMD#" ^ string_of_int !x)) l in
     let uses = List.fold_left (fun r s ->
-      compose_rule r (rule_use false tri s (aobj (sym_get s)))) no_rule !lemmas  in
-    let _, nl = compose_rule uses (compose_rule (rule_intro (ref false) tri (Names names)) 
-	(rule_trivial true [] [] tri)) gl1 st1 in
+      compose_rule r (rule_use false tri (s^"#local") (aobj (sym_get s)))) 
+	no_rule !lemmas  in
+    let local_lock_elim =
+      let l' = List.map fst gl.hyp in
+      List.filter (fun s -> not (List.mem_assoc s !new_cmd_opt)) l'
+    in
+    let lock_rule rule gl st =
+      try
+	if !do_lock_intro then lock_intro := !local_lock_intro;
+	if local_lock_elim <> [] then lock_elim := local_lock_elim;
+	let r = rule gl st in
+	lock_intro := []; lock_elim := []; r
+      with e -> 
+	lock_intro := []; lock_elim := []; raise e
+    in
+    let intro_opt = Names (List.map (fun s -> s,[]) names) in
+    let _, nl = compose_rule uses 
+	(compose_rule (rule_intro (ref false) tri intro_opt) 
+	   (lock_rule (rule_trivial true [] [] {tri with nlim = tri.nlim + 2}))) gl1 st1
+    in
     let hyp = aobj (List.assoc "NCMD" gl2.local.caps_def) in
     let gls, nl' =
-      rule_elim false tri false false false [] len hyp gl2 st2 in
+     rule_elim false tri false false false [] len hyp gl2 st2 in
     let gls = List.map
 	(function gl, st ->
 	  match rule_rm true ["NCMD"] gl st with
@@ -171,7 +242,7 @@ let interpret_newcmd cmd gl st =
       List.fold_left2 (
       fun (gls,nls) (gl, st) (names, _, try_trivial) ->
 	let gl,st as c= 
-	  match rule_intro (ref false) tri (Names names) gl st with
+	  match rule_intro (ref false) tri intro_opt gl st with
 	    [gl,st], [] -> gl, st | _ -> assert false
 	in
 	if try_trivial then
@@ -180,8 +251,10 @@ let interpret_newcmd cmd gl st =
 	  (c::gls), nls)
 	([], nl'@nl) (List.rev gls) l 
     in
-    new_cmd_opt := None;
+    new_cmd_opt := [];
     r
   with e -> 
-    new_cmd_opt := None;
+    print_string (Printexc.to_string e);
+    print_newline ();
+    new_cmd_opt := [];
     raise e

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			local.mli			*)
 (*######################################################*)
@@ -62,8 +62,9 @@ and hyp_type =
 and goal = 
   { mutable gref : int; 
     mutable hyp : hyp_type;
+    concl : expr; 
     oldhyp : hyp_type;
-    eqns : leqns; concl : expr; 
+    eqns : leqns;
     local : local_defs;
     mutable ax_test : bool; 
     mutable left_test : bool;
@@ -86,10 +87,10 @@ type nonunifs =
          (expr * expr) list Map.t
 
 type contxt = 
-      expr Map.t          (* unified variables *)
-    * Set.t Map.t    (* skolem constraints *)
-    * eqn list    (* high order unification constraints *)
-    * nonunifs list
+      expr Map.t          (* value of unified variables *)
+    * Set.t Map.t    (* skolem constraints associate to the variable number $n$ the set of numbers the variable can not use *)
+    * eqn list    (* high order unification constraints (flex-flex equations) *)
+    * nonunifs list (* list of pairs of terms that must not unify *)
 
 exception Non_unif
 
@@ -97,7 +98,6 @@ exception Non_unif
 val add_local : local_defs -> string -> expr -> local_defs
 val find_local : string -> expr
 val is_local : string -> bool
-val expr_local : expr -> string
 val cst_local : int -> string
 val real_local_add : local_defs -> string -> symbol -> local_defs * obj
 val add_local_tex : local_defs -> obj -> string -> syntax -> local_defs
@@ -136,3 +136,8 @@ val fadd_to_tbl :  (expr Map.t -> (int * int) option -> nonunifs ->
 val fcmp_expr : (expr -> expr -> int) ref
 val ulocal_defs : (Types.expr Basic.Map.t * Basic.Set.t Basic.Map.t * eqn list *
      (Types.expr * Types.expr) list Basic.Map.t list) ref
+
+val name_uvar : int -> string -> unit
+val get_uvar_name : int -> string
+val get_uvar_by_name : string -> int
+

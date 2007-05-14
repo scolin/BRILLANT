@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			basic.ml			*)
 (*######################################################*)
@@ -241,3 +241,28 @@ let stream_map f str =
 let cons_option a b = match a with
     None -> b
   | Some x -> x::b
+
+let flat_select_map gn nl l =
+  let rec fn d nl l = match nl, l with
+    n::nl, x::l when n = d -> 
+      let r = fn (d+1) nl l in
+      List.map (fun x -> (true, x)) (gn x)@r
+  | [0], x::l -> 
+      let r = fn (d+1) nl l in
+      List.map (fun x -> (true, x)) (gn x)@r
+  | nl, x::l -> 
+      (false, x)::fn (d+1) nl l 
+  | ([] | [0]), [] -> []
+  | _ -> raise Not_found
+  in
+  fn 1 nl l
+
+let exc_select_revmap f l =
+  let rec fn acc = function 
+    | [] -> acc
+    | x::l ->  
+	try
+	  fn ((f x)::acc) l
+	with _ ->
+	  fn acc l
+  in fn [] l

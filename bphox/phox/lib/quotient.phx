@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (* Definition of quotient *)
 
 (*header
@@ -30,8 +30,9 @@ def class x y = D y & R x y.
 
 proposition class.Q /\x:D Q(class x). 
 intros.
-intros.
+intro.
 trivial +refl.Q.
+intros.
 trivial.
 trivial +trans.Q.
 trivial +sym.Q trans.Q.

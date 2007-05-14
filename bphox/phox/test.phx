@@ -1,0 +1,4 @@
+goal /\A,x,y (A x y -> \/x,y A x y).
+(*  soit A, x et y supposons A x y [H]
+   prouvons \/x0 \/y0 A x0 y0  *)
+intros.

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			module.ml			*)
 (*######################################################*)
@@ -18,6 +18,7 @@ open Files
 open Data_info
 open Safe_add
 open Flags
+open Option
 
 let local_modules = ref []
 

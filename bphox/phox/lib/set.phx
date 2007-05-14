@@ -92,8 +92,6 @@ trivial = H.
 save.
 
 
-print_proof Inv_bijective.
-
 lemma Inv1 /\X,Y /\f:(injective X Y) /\y:(Direct_image f X) (f (Inv f X y) = y).
 intros. 
 prove /\y:(Direct_image f X) \/!x:X y = f x.
@@ -222,8 +220,7 @@ intros.
 intros.
 intro.
 lefts H1.
-lefts H1.
-apply H0 with complement A x0 and ?.
+apply H0 with complement A X and ?.
 trivial.
 elim G.
 left H.
@@ -292,6 +289,170 @@ intro.
 prove (X0 union singleton a) inter Y subset (X0 inter Y) union singleton a.
 trivial.
 elim Finite.subset with G.
+intro.
+elim H1.
+save.
+
+Import nat.
+
+def Cardinal A n = N n & \/f (bijective \x (N x & x < n) A f).
+
+(*
+fact Cardinal_remove /\n:N /\A /\a:A (Cardinal A (S n) -> 
+Cardinal \x (A x & x != a) n).
+intros.
+local A' = \x (A x & x != a).
+from Cardinal A' n.
+lefts H1.
+left H2.
+apply H3 with H0.
+lefts G.
+intros.
+Import bool.
+local g n = f (if n < x then n else (S n)).   
+instance ?1 g.
+prove  (\x (N x & x < n) => A') g.
+intros.
+left H7.
+elim excluded_middle with x0 < x.
+intro.
+elim H2.
+intro.
+trivial.
+trivial.
+intro.
+rewrite_hyp H10 H5.
+apply H2 with H10.
+intro.
+trivial.
+trivial.
+trivial.
+trivial.
+intro.
+elim H2.
+intro.
+trivial.
+trivial.
+intro.
+rewrite_hyp H10 H5.
+apply H2 with H10.
+intro.
+trivial.
+trivial.
+trivial.
+trivial.
+
+trivial.
+trivial.
+trivial.
+intro.
+intro.
+
+
+trivial.
+trivial.
+
+eshow intro.
+trivial =G.
+intros.
+prove x0 < S n.
+trivial.
+apply H2 with G.
+intro.
+intro.
+rewrite_hyp H10 H5.
+apply H2 with H10.
+trivial.
+trivial.
+trivial.
+intro.
+intro.
+elim H2.
+trivial.
+intro.
+rewrite_hyp H10 H5.
+apply H2 with H10.
+trivial.
+trivial.
+trivial.
+intro.
+intro.
+intros.
+elim H3 with H7;; trivial.
+intro.
+intros.
+left H5.
+apply H4 with H5.
+lefts G1.
+left H9.
+left H9.
+trivial.
+trivial.
+prove A = A' union singleton a.
+prove A a.
+elim H3.
+trivial.
+intros.
+intros.
+elim excluded_middle with x = a.
+trivial.
+trivial.
+trivial.
+intro.
+elim H1.
+save.
+*)
+
+fact Cardinal_finite /\n:N /\A (Cardinal A n -> Finite A).
+intro 2.
+elim H.
+intros.
+lefts H0.
+prove A = emptyset.
+intros;; Try trivial.
+intro.
+intros.
+lefts H2.
+lefts H3.
+local a = f y.
+local A' = \x (A x & x != a).
+prove ~A' a.
+trivial.
+prove Cardinal A' y.
+intros.
+instance ?1 f.
+prove  (\x (N x & x < y) => A') f.
+intros.
+left H5.
+apply H3 with H5.
+trivial.
+intro.
+intro.
+apply H3 with H7;; trivial.
+
+intro.
+intro.
+intros.
+elim H3 with H7;; trivial.
+intro.
+intros.
+left H5.
+apply H4 with H5.
+lefts G1.
+left H9.
+left H9.
+trivial.
+trivial.
+prove A = A' union singleton a.
+prove A a.
+elim H3.
+trivial.
+intros.
+intros.
+elim excluded_middle with x = a.
+trivial.
+trivial.
+trivial.
 intro.
 elim H1.
 save.

@@ -1,0 +1,83 @@
+Import requis.
+
+Sort reel = num.
+
+def lInfix [3] x "+" y = add_num x y.
+def opp = sub_num 0.
+def lInfix [3] x "-" y = x + opp y.
+
+claim plus_assoc /\x,y,z ((x + y) + z = x + (y + z)).
+claim plus_com   /\x,y (x + y = y + x).
+claim opp_plus /\x,y (opp (x + y) = opp x + opp y).
+claim opp_opp /\x opp (opp x) = x.
+claim plus_zero /\x x + 0 = x.
+fact zero_plus /\x 0 + x = x.
+trivial +plus_zero plus_com.
+save.
+
+new_rewrite plus_assoc plus_com opp_plus opp_opp plus_zero zero_plus.
+
+def lInfix [2] x "*" y = mul_num x y.
+def inv = div_num 1.
+def lInfix [2] x "/" y = x * inv y.
+
+Cst Infix [5] x "<" y : reel -> reel -> prop.
+def Infix [5] x ">" y = y < x.
+
+Inductive IN x = 
+  zero : IN 0
+| succ : /\x (IN x -> IN (x + 1)).
+
+
+def Infix [3] u "++" v = \x (u x + v x).
+
+Cst abs x : reel -> reel.
+
+fact plus_entier /\x,y in IN x + y in IN.
+intro 2.
+elim H.
+trivial.
+trivial.
+save.
+
+goal 1235252647 * 123436721 + 345 = ?.
+rewrite $+.
+intro.
+save th.
+
+claim div_pos /\x,y (x > 0 -> y > 0 -> x / y > 0). 
+claim deux_pos 2 > 0.
+claim max /\A /\n,m in A \/p in A (p > n & p > m). 
+
+claim less_trans /\x,y,z (x < y -> y < z -> x < z).
+claim less_plus /\x,y,z,t (x < y -> z < t -> x + z < y + t).
+claim less_abs /\x,y (abs (x + y) < abs x + abs y).
+
+
+
+lemma plus_2 /\x,y,z (x + y + z = x + z + y).
+trivial.
+save.
+
+lemma plus_2' /\x,y,z (x + y + z = z + y + x).
+trivial.
+save.
+
+new_rewrite plus_2 plus_2'.
+
+lemma plus_3 /\x,y,z,t (x + y + z + t = x + y + t + z).
+trivial.
+save.
+lemma plus_3' /\x,y,z,t (x + y + z + t = x + t + z + y).
+trivial.
+save.
+lemma plus_3'' /\x,y,z,t (x + y + z + t = t + y + z + x).
+trivial.
+save.
+new_rewrite plus_3 plus_3' plus_3''.
+
+claim plus_deux /\x (x + x = 2 * x).
+claim mul_div /\x,y (y != 0 -> y * (x / y) = x).
+claim less_diff /\x,y (x > y -> x != y). 
+
+new_rewrite plus_deux mul_div.

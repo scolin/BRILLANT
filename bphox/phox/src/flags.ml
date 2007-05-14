@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			flags.ml			*)
 (*######################################################*)
@@ -89,6 +89,12 @@ let _ = add_flag "trace_trivial" (Fbool trace_trivial)
 let trace_pmatch = ref false
 let _ = add_flag "trace_pmatch" (Fbool trace_pmatch)
 
+let trace_level = ref 1
+let _ = add_flag "trace_level" (Fint trace_level)
+
+let trace_eqres = ref false
+let _ = add_flag "trace_eqres" (Fbool trace_eqres)
+
 let trace_dist = ref false
 let _ = add_flag "trace_dist" (Fbool trace_dist)
 
@@ -169,6 +175,15 @@ let _ = add_flag "auto_left_lvl" (Fint auto_left_lvl)
 let new_distance = ref false
 let _ = add_flag "new_distance" (Fbool new_distance)
 
+let resol_verbose = ref 1
+let _ = add_flag "resol_verbose" (Fint resol_verbose)
+
+let cndats_max_length = ref 10
+let _ = add_flag "cndats_max_length" (Fint cndats_max_length)
+
+let cndats_max_weight = ref 5
+let _ = add_flag "cndats_max_weight" (Fint cndats_max_weight)
+
 let reset_flags () = 
   List.iter (function (name,(v,init)) ->  
     match init,v with
@@ -180,4 +195,28 @@ let reset_flags () =
     | (Vstring s), (Sstring (set,get)) -> set s 
     | _ -> failwith "bug in reset_flags") !flag_list
 
+type trace_save = bool * bool
 
+let decr_trace_level () =
+  let save = !trace_pmatch, !trace_trivial in
+  decr trace_level;
+  if !trace_level <= 0 then begin
+    trace_pmatch := false;
+    trace_trivial := false;
+  end;
+  if !trace_pmatch or !trace_trivial then begin
+    print_string "entering trace level: ";
+    print_int !trace_level;
+    print_newline ();
+  end;
+  save
+
+let incr_trace_level (p,t) =
+  if !trace_pmatch or !trace_trivial then begin
+    print_string "exiting trace level: ";
+    print_int !trace_level;
+    print_newline ();
+  end;
+  trace_pmatch := p;
+  trace_trivial := t;
+  incr trace_level

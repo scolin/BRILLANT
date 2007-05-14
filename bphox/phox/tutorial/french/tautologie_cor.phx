@@ -363,9 +363,9 @@ goal (B -> C) & (A -> C)  ->  (A or B -> C).
 intro 2.
 left H.
 left H0.
-elim H.
-axiom H0.
 elim H1.
+axiom H0.
+elim H.
 axiom H0.
 save th6.
 
@@ -616,10 +616,10 @@ goal /\x D x or /\x E x -> /\x (D x or E x).
 intro.
 left H.
 intro.
-intro r.
+intro l.
 elim H.
 intro.
-intro l.
+intro r.
 elim H.
 (*->*)
 save th15.

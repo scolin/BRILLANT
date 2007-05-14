@@ -1,20 +1,9 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*		      af2_basic.mlip			*)
 (*######################################################*)
 
 open Types
-
-val compiling : bool ref
-val init : bool
-val keep_proof : bool
-val proof_general : bool
-val short_answer : bool
-val dirname : string
-val input_name : string
-val base_name : string
-val root : string
-val print_echo : bool
 
 val type_form : expr -> unit
 val init_data_af2 : Base.base -> unit
@@ -58,9 +47,11 @@ val theorem_list_nil_obj : af2_obj
 val default_object : af2_obj
 val match_object : af2_obj
 val rewrite_rules : ext
+val let_obj : af2_obj ref
 val and_obj : af2_obj ref
 val or_obj : af2_obj ref
 val false_obj : af2_obj ref
+val true_obj : af2_obj ref
 val diff_obj : af2_obj ref
 val not_obj : af2_obj ref
 val and_elim_l_obj : af2_obj ref
@@ -69,6 +60,7 @@ val exists_obj : af2_obj ref
 val exists_one_obj : af2_obj ref
 val peirce_law_obj : af2_obj ref
 val absurd_obj : af2_obj ref
+val contradiction_obj : af2_obj ref
 val false_elim_obj : af2_obj ref
 (*
 val fun_none_obj : af2_obj
@@ -154,10 +146,10 @@ val isTRM : int -> bool
 val isCTD : int -> bool
 val isREM : int -> bool
 val add_elim_after_intro : af2_obj -> int -> bool -> unit
-val fdo_add_close : (af2_obj -> unit) ref
-val add_close_def : af2_obj -> bool -> unit
-val fdo_add_syntax : (af2_obj -> string -> syntax -> unit) ref
-val add_tex_syntax : af2_obj -> string -> syntax -> bool -> unit
+val fdo_add_close : (int list -> af2_obj -> unit) ref
+val add_close_def : int list -> af2_obj -> bool -> unit
+val fdo_add_syntax : (int list -> af2_obj -> string -> syntax -> unit) ref
+val add_tex_syntax : int list -> af2_obj -> string -> syntax -> bool -> unit
 exception Dont_Know_Eq
 val decompose_eq : eqpath list list -> 
   expr -> (expr * expr * int * eqpath list * int * kind) list * bool

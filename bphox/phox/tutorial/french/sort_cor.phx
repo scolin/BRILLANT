@@ -475,6 +475,7 @@ trivial.
 left H11.
 apply H2 with H5 and H9.
 lefts G $& $\/ $or.
+select 2.
 intro r.
 intro.
 instance ?3 (a::l7).
@@ -601,10 +602,7 @@ elim cdr_Insert with A and H11.
 rewrite_hyp H6 length_Insert.
 apply cdr_Insert with A and H10.
 left H6.
-axiom H9.
-axiom H14.
 axiom H10.
-axiom H13.
 elim  G with H and H2 and H3.
 select 2.
 intro.

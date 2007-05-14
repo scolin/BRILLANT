@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			pattern.ml			*)
 (*######################################################*)
@@ -2049,6 +2049,61 @@ let smatch_env loc e1 e2 env =
   clear_adone !adone;
   if !trace_pmatch then print_endline "succeed";
   (dm, rwt)
+
+let umatch loc e1 e2 = 
+  let pos = get_undo_pos () in
+  let v = type_check e1 in
+  type_strong e2 v;
+  if !trace_pmatch then begin
+    open_hvbox 0;
+    print_expr_tr e1;
+    print_string " ="; print_break 1 2;
+    print_expr_tr e2;
+    print_newline ()
+  end; 
+  push_dm ();
+  did_match := false; muvar:=get_uvar (); mvvar:=get_vvar();
+  let (r,u,m,l) = get_ulocal () in
+  let sgetrwt = !getrwt in
+  getrwt := (fun _ -> []);
+  let smatch_local = !match_local in
+  match_local := loc;
+  let conditions = ref [] in
+  let call_trivial =
+    {nlim = 0; eqlvl = !Flags.eqdepth; from_trivial = true; first_order = false;
+     auto_elim = false; eqflvl = !Flags.eqflvl},
+    (fun tri ctxt ll ng ->
+      conditions := (List.map (fun (_,_,e) -> e) ng) @ !conditions;
+      ctxt, ll),
+    (defgoal,Fin 0,[])
+  in
+  let (subst,(ctx,nonu),rwt,rem),_  = try 
+    fneq (!Flags.eqflvl, 0.0) call_trivial [] 
+      ((term_to_eqn e1 r [], term_to_eqn e2 r [],[],[],None,!eqplvl,
+        ([],[]),(None,!Flags.eqflvl,true,true))::m) r (u,l) [] []
+(*
+    fneq (!eqflvl,0.0) deftri [] ((term_to_eqn e1 r [], term_to_eqn e2 r [],[],[],
+			   None,!eqplvl,([],[]),(None,eqlvl,true,true))::m) r (u,l) [] []
+*)
+    with 
+      Fail_match _ ->
+         pop_dm ();
+	 do_undo pos;
+         getrwt := sgetrwt;
+    	 match_local := smatch_local;
+         clear_adone !adone;
+         if !trace_pmatch then print_endline "failed";
+         raise Fail_matching
+    | e -> pop_dm (); do_undo pos;clear_adone !adone; getrwt := sgetrwt; raise e
+  in 
+  let dm = !did_match in         
+  pop_dm ();
+  set_ulocal (subst,ctx,rem,nonu);   
+  getrwt := sgetrwt;
+  match_local := smatch_local;
+  clear_adone !adone;
+  if !trace_pmatch then print_endline "succeed";
+  !conditions
 
 let dist loc t1 t2 =
   let smatch_local = !match_local in

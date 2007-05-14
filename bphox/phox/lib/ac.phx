@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (* About the axiom of choice *)
 
 (*header
@@ -8,15 +8,15 @@
 *)
 
 claim AC
-  /\P (\/z P z -> P (Def P)).
+  /\Q (\/z Q z -> Q (Def Q)).
 
-def Def2_1 P = Def (\x \/y (P x y)).
-def Def2_2 P = Def (\y (P (Def2_1 P) y)).
+def Def2_1 Q = Def (\x \/y (Q x y)).
+def Def2_2 Q = Def (\y (Q (Def2_1 Q) y)).
 
 fact AC2
-  /\P (\/x,y (P x y) -> P (Def2_1 P) (Def2_2 P)).
+  /\Q (\/x,y (Q x y) -> Q (Def2_1 Q) (Def2_2 Q)).
 intros.
-prove \/y (P (Def2_1 P) y).
+prove \/y (Q (Def2_1 Q) y).
 elim AC.
 axiom H.
 elim AC. 
@@ -74,21 +74,25 @@ trivial.
 trivial.
 intros.
 left H3.
+select 2.
 intro r.
 left H4.
+select 2.
 trivial.
 trivial.
 left H4.
+select 2.
 intro l.
 trivial.
 trivial =H2 H3 H4.
 
 prove /\F (Chaine (Chaine X R) $subset F -> Chaine X R (Union F)).
 intros.
-intros.
+intro.
 lefts H3 Chaine $& $\/.
 apply H4 with H3.
 trivial.
+intro.
 trivial = H3.
 intros.
 left H4.
@@ -97,11 +101,12 @@ left H4.
 left H5.
 apply H3 with H4 and H5.
 left G2.
-prove Chaine X R x0.
+select 2.
+prove Chaine X R X0.
 trivial = H3 H4.
 elim G2 with H6.
 elim H8.
-prove Chaine X R x1.
+prove Chaine X R X1.
 trivial = H3 H5.
 elim G2 with H7.
 elim H8.
@@ -128,6 +133,7 @@ intros.
 elim H7.
 lefts H3.
 intros.
+axiom H3.
 intros.
 elim H8 with H10.
 
@@ -221,8 +227,9 @@ trivial =.
 trivial = H6.
 rewrite G3.
 elim CI_U.
-intros.
+intro.
 trivial =H4.
+intro.
 intros.
 lefts H7 $& $\/.
 apply H6 with H7.
@@ -237,7 +244,6 @@ elim H6.
 intros.
 lefts H7 $& $\/.
 intros.
-intro.
 select 2.
 intro.
 elim H6.
@@ -248,13 +254,14 @@ prove -CIS_U /\C,F (Chaine X R C -> /\C':F (CI C C' & F (Succ C')) -> ~ CIS C (U
 intros.
 intro.
 lefts H5 CIS $& $\/.
-prove Union F (f x0).
+prove Union F (f C'').
 rewrite H6. trivial =.
-prove /\C:(Union F) R C (f x0).
+prove /\C:(Union F) R C (f C'').
 intros.
 rewrite_hyp H7  H6.
 left H7.
-prove X (f x0).
+select 2.
+prove X (f C'').
 apply CI_f with H5.
 apply CI_chaine with G4.
 elim CI_chaine with H3.
@@ -266,7 +273,7 @@ elim CI_chaine with H5.
 lefts G3 Union $& $\/.
 apply H4 with H7.
 left G3.
-prove R (f x1) (f x0).
+prove R (f X0) (f C'').
 elim G4.
 unfold Union.
 intros $& $\/.
@@ -276,9 +283,9 @@ apply G0 with H8.
 elim CI_chaine with H9.
 left G5.
 elim H12.
-prove X (f x0).
+prove X (f C'').
 apply CI_chaine with H8 and H9.
-prove X (f x1).
+prove X (f X0).
 apply CI_f with H9.
 apply CI_chaine with G6.
 trivial =G7.
@@ -300,26 +307,27 @@ elim equal.proposition.
 intros.
 intros.
 lefts H9 Union $& $\/.
-prove CI C x1.
+prove CI C X0.
 trivial = H9 H5.
 apply H7 with H9.
 intros.
-intros.
 axiom G4.
 intros.
-prove x1 (f x1).
+prove X0 (f X0).
 elim CI_inc with G3.
 rewrite -r H11.
 trivial =.
-elim CI_Nf with Chaine X R x1.
+elim CI_Nf with Chaine X R X0.
 elim CI_chaine with G3.
 trivial =H10.
 trivial =.
 rewrite G3.
 elim CI_U.
-lefts H5.
-intros.
+left H5.
+left H9.
+intro.
 select 2.
+intro.
 intros.
 elim excluded_middle with CIS C x0.
 lefts H12 $& $\/ CIS.
@@ -327,6 +335,7 @@ elim CI_finc.
 left H11.
 apply H6 with H11 then H12.
 trivial =H13 G4.
+select 2.
 left H5.
 intros $& $\/.
 elim H7 with H5.
@@ -370,6 +379,7 @@ elim CI_f.
 intros.
 apply H5 with H7.
 left G3.
+select 2.
 intro r.
 elim CI_finc.
 intro l.
@@ -387,7 +397,6 @@ lefts H11 CIS $& $\/.
 elim G3.
 intros $& $\/ CIS.
 elim CI_trans with H4 and H11.
-axiom H12.
 intro r.
 elim CI_f.
 elim CI_x.
@@ -400,6 +409,7 @@ intro r.
 elim CI_U.
 intros.
 left H9.
+select 2.
 elim CI_SF with C0 and (Union F).
 elim CI_chaine with HC.
 prove ~ CIS I (Union F).
@@ -410,7 +420,6 @@ lefts H10 CIS $& $\/.
 elim G3.
 intros $& $\/ CIS.
 elim CI_trans with H8 and H10.
-axiom H11.
 intro l.
 elim CI_f.
 elim CI_x.
@@ -448,9 +457,11 @@ elim H17.
 elim G6.
 apply G6 with G4.
 left G7.
+select 2.
 intro r l.
 apply G6 with G5.
 left G7.
+select 2.
 intro r r.
 elim H11.
 elim equal.extensional.
@@ -478,12 +489,15 @@ trivial =H12 H13 H14 H15.
 trivial =H12 H13 H14 H15.
 trivial =.
 lefts G4.
+select 2.
+select 3.
 lefts H11 $& $\/.
 apply G5 with (CI I) then F0 then H11.
 intro l.
 rewrite G4.
 elim CI_U.
-intros.
+intro.
+[2] intro.
 trivial =H11.
 intros.
 left H13.
@@ -506,7 +520,8 @@ apply G5 with (CI I) then F then H11.
 intro r.
 rewrite G4.
 elim CI_U.
-intros.
+intro.
+[2] intro.
 trivial =H11.
 intros.
 left H13.
@@ -545,7 +560,6 @@ trivial =H H0 H3 H4.
 prove -CI_C0 CI I C0.
 elim CI_U.
 intros.
-intros.
 elim CI_x.
 trivial =.
 intros.
@@ -576,7 +590,7 @@ theorem Zermelo /\X \/R well.order X R.
 intros.
 
 elim excluded_middle with \/u,v (X u & X v & u != v).
-lefts H.
+left H 2.
 left H Xu Xd.
 left Xd Xv Xd.
  
@@ -634,6 +648,7 @@ trivial =Xd H2.
 lefts H0.
 elim H.
 lefts H1 $& $or $\/.
+select 2.
 trivial.
 trivial =H0 H1.
 intros.
@@ -645,7 +660,8 @@ intro.
 instance ?2 Union_2 C.
 intro.
 intros.
-lefts H.
+left H.
+left H0.
 lefts H.
 apply H0 with H.
 trivial =H G.
@@ -657,15 +673,15 @@ lefts H3 Union_2 $& $\/.
 lefts H4 Union_2 $& $\/.
 apply H with [r] then H3 and H4.
 left G.
-intros.
-instance ?3 x.
+select 2.
+intro.
+instance ?3 X0.
 intro.
 apply H with H3.
 apply H7 with b and c and H6.
 trivial =G G0 H5 H0 H1 H2.
 intros.
-instance ?4 x0.
-intro.
+instance ?4 X1.
 apply H with H4.
 apply H7 with a and b and H5.
 trivial =G G0 H6 H0 H1 H2.
@@ -673,7 +689,6 @@ trivial =G G0 H6 H0 H1 H2.
 intros.
 intro.
 lefts H1.
-left H1.
 apply H with H1.
 lefts G.
 lefts H4.
@@ -720,7 +735,6 @@ trivial =H9 H2.
 intros.
 prove R b a0.
 lefts H12.
-left H12.
 elim H with [r] then [r] then H2 and H12.
 lefts H14.
 elim excluded_middle with Domain R b.
@@ -749,7 +763,6 @@ trivial =H0.
 
 intros.
 lefts H3.
-left H3.
 elim H with [r] then [r] then H0 and H3.
 lefts H5.
 elim H6.
@@ -762,12 +775,11 @@ lefts G $& $\/.
 elim H with [r] then [r] then H0 and H4.
 lefts H6.
 intros.
-intro.
 axiom H4.
 elim H8.
 trivial =H2 H5 H6.
 
-apply Zorn with IND.
+apply Zorn with Less and IND.
 lefts G $& $\/.
 intros.
 instance ?8 M.
@@ -790,9 +802,10 @@ intros.
 prove Domain M x0 or x0 = x.
 trivial =H6.
 left G.
+select 2.
 trivial =H8 H9.
 trivial =H7 H9.
-apply H0 with G.
+apply H0 with M' and G.
 
 intros.
 trivial =H.
@@ -800,15 +813,18 @@ intros.
 intros.
 intros.
 lefts H10.
+select 2.
 intro r.
 intro.
 lefts H9.
+select 2.
 elim H5.
 trivial.
 trivial =H9 H6.
 left H10.
 intro l.
 lefts H9.
+select 2.
 elim H5.
 trivial =H9 H10 H4.
 lefts H1.
@@ -820,11 +836,11 @@ trivial =H10 H8.
 intros.
 intros.
 lefts H7.
+select 2.
 trivial =H5 H7.
 lefts H1.
 elim H8.
 trivial =H6 H7.
-axiom H7.
 
 intros.
 elim excluded_middle with x0 =x.
@@ -856,6 +872,7 @@ elim H6.
 trivial =H9.
 intros.
 lefts H12.
+select 2.
 trivial =H5 H9 H12.
 elim H10.
 trivial = H12 H11.
@@ -867,7 +884,6 @@ trivial =H8 H9 H10 H5.
 elim G0.
 trivial =H8 H7 H5.
 rewrite G0.
-intros.
 intros.
 intro r.
 intro r.

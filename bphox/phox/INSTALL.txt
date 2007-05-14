@@ -1,9 +1,9 @@
-# $State$ $Date$ $Revision$
+# $State: Exp $ $Date$ $Revision$
 
 TO INSTALL the "PhoX Logic System" proceed as follow:
 
-1) Get and install objective-caml version 3.0* (at least 3.0 but
-not 3.03-alpha) You get get it by ftp:
+1) Get and install objective-caml version 3.0* (at least 3.08) You get
+   get it by ftp:
 	
 		site = ftp.inria.fr
 		dir = pub/lang/caml-light

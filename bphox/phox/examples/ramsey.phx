@@ -16,7 +16,7 @@ fact increasing' /\f:(N => N) (increasing f ->
   /\x,y:N (x < y -> f x < f y)).
 intros.
 elim H3 with [rec].
-intros.
+intro.
 elim H0.
 prove f z < f (S z).
 elim H0.
@@ -35,9 +35,10 @@ fact ramsey1 /\f:(N => N) /\c:(N => B) (\/h:(N => N) (increasing h & constant (\
 intros.
 elim excluded_middle with \/M:N /\n:N (n > M -> c (f n)).
 lefts H1 $& $\/.
-intros.
+intro.
 instance ?1 \x S (x + M).
 intros;; trivial 6.
+
 rewrite_hyp H1 demorganl.
 local psi x = Def \x0 (N x0 & (x0 > x & ~ c (f x0))).
 prove /\x:N (N (psi x) & (psi x > x & ~ c (f (psi x)))).
@@ -47,8 +48,7 @@ elim H1.
 Local close_def psi.
 local h = def_rec.N (psi N0) (\p\r (psi r)).
 prove (N => N) h.
-(* bug trivial -> très mauvais nom de variables !!!!*)
-trivial =G.
+trivial.
 intros $& $\/.
 axiom G0.
 unfold increasing.
@@ -136,7 +136,7 @@ from phi y (psi' (? phi) x0) < phi y (psi' (? phi) (S x0)).
 prove psi' \y0 (f (phi y y0)) x0 < psi' \y0 (f (phi y y0)) (S x0).
 elim G1.
 trivial =G4 H2 H.
-trivial.
+intro.
 elim increasing' with H3.
 trivial =G4 H2.
 elim G0.
@@ -187,14 +187,8 @@ prove /\x,y:N (x < y -> /\zy:N \/zx:N phi y zy = phi x (psi' (\y (f (phi x y))) 
 intro 5.
 elim H6 with [rec].
 trivial.
-intros.
 intro 2.
-next -1.
-unfold -p 0 phi.
-rewrite def_rec.S.N.
-from phi x (? phi) = ?.
-intro.
-axiom H7.
+trivial.
 intro 2.
 prove phi (S z) zy = phi z ?.
 unfold -p 0 phi.

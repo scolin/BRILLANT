@@ -459,6 +459,7 @@ We can find \[ l \] such that \[ $$H11 \] holds.
 prove J l y or ~ J l y.
 elim excluded_middle.
 left G3.
+select 2.
 (*!math
  We distinguish two cases depending if \[ J l y \] holds or if \[ ~ J
 l y \] holds. *)
@@ -491,6 +492,7 @@ elim excluded_middle.
  we distinguish two cases depending if \[ J l m \] holds or if \[ ~ J
 l m \] holds. *)
 left G3.
+select 2.
 next 1.
 trivial = H10 H11.
 (*! math
@@ -717,6 +719,7 @@ is an extenstion of \[ l_y \] or
 vice versa.
 *)
 left lemma5.
+select 2.
 next 1.
 intro l.
 trivial = H13 H7.

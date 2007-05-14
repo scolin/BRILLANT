@@ -1,7 +1,7 @@
 (*header 99/03/18
 	title = "Lists and integers"
  	author = "Christophe Raffalli, Paul Roziere"
-	institute = "Equipe de Logique, Université Chambéry, Paris VII"
+	institute = "Equipe de Logique, Universite Chambery, Paris VII"
 *)
 
 Use nat.

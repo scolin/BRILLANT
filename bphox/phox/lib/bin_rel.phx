@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*header 1999/03/24
 
 	title = "Binary relations"
@@ -54,16 +54,11 @@ intros.
 prove /\y:D  (X y -> ~ R y a) or \/y:D (X y & R y a).
 trivial = +absurd.
 left G.
+trivial.
 lefts H4 $& $\/.
 elim -3 H6 H2.
-trivial.
 trivial =G H1.
 save.
-(*endfact *) 
+(*endfact*) 
 
-
-
-
-
-
-
+(* fin *)

@@ -137,7 +137,6 @@ apply H5 with H3.
 elim trans.Z.
 axiom H.
 elim sym.Z.
-axiom G0.
 save.
 
 
@@ -163,7 +162,6 @@ apply H5 with H3.
 elim trans.Z.
 axiom H.
 elim sym.Z.
-axiom G0.
 save.
 
 new_equation PS.Z.

@@ -56,7 +56,6 @@ claim Ferme4 Ferme emptyset.
 claim Separe /\x:Elt /\y:Elt (x!=y -> \/U,V:Ouvert (U inter V=emptyset & U x & V y)).
 
 
-
 fact uf /\U,V:Ouvert (Ouvert (U union V)).
 intros.
 local F = singleton U union singleton V.
@@ -104,10 +103,10 @@ intros.
 elim lem1.
 intros.
 
-local P y U V = Ouvert U & U y & Ouvert V & V x & U inter V = emptyset.
-local Phi y = Def2_1 (P y).
-local Psi y = Def2_2 (P y).
-prove /\y:K (P y (Phi y) (Psi y)).
+local Q y U V = Ouvert U & U y & Ouvert V & V x & U inter V = emptyset.
+local Phi y = Def2_1 (Q y).
+local Psi y = Def2_2 (Q y).
+prove /\y:K (Q y (Phi y) (Psi y)).
 intros.
 elim AC2.
 apply Separe with Elt x and Elt y and x != y.
@@ -133,7 +132,6 @@ rewrite_hyp H6 demorgan.
 intros $& $\/.
 from Topologie4.
 trivial =H6.
-axiom H1.
 prove \/j J j.
 by_absurd.
 rewrite_hyp H7 demorgan.

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			af2_basic.ml			*)
 (*######################################################*)
@@ -23,75 +23,8 @@ open Safe_add
 open Print
 open Local
 open Files
-
-let read_option () =
-  let num = ref 1 in
-  let name = ref "" in
-  let compiling = ref false and init = ref false in
-  let keep_proof = ref false in
-  let proof_general = ref false in
-  let short_answer = ref false in
-  let pipe = ref None in
-  let echo = ref false in
-  while !num < Array.length Sys.argv do
-    (match Sys.argv.(!num) with
-      "-c" -> compiling := true
-    | "-f" -> keep_proof := true
-    | "-init" -> init := true
-    | "-echo" -> echo := true
-    | ("-pipe" | "-file") as s -> 
-	num:=!num+1;
-	if !num >= Array.length Sys.argv then 
-	  failwith "open \"-pipe\" need an argument";
-        let filename = Sys.argv.(!num) in
-	(try
-          if s = "-pipe" then Unix.mkfifo filename 384; 
-          pipe := Some (open_out filename) 
-	with Sys_error _ | Unix.Unix_error _ ->
-          failwith ("can not open file: "^filename));
-    | "-pg" -> proof_general := true
-    | "-r" -> recursive := true
-    |  "-s" -> short_answer := true	  
-    | "-I" ->  
-	num:=!num+1;
-	if !num >= Array.length Sys.argv then 
-	  failwith "open \"-I\" need an argument";
-        add_path Sys.argv.(!num)
-    | s -> name := s);
-    num:=!num+1
-  done;
-  set_path ();
-  let n = String.length !name in
-  if n = 0 then begin
-    if !compiling then failwith "You must specify a file to compile.";
-    ref false, !init, !keep_proof, !proof_general, !short_answer, "", "", "", "", !echo, !pipe
-  end else if n < 5 then raise (
-      Failure ("Don't know what to do with file " ^ !name))
-  else begin
-    let suffix = String.sub !name (n - 4) 4 in
-    let prefix = String.sub !name 0 (n - 4) in
-    let basename = Filename.basename prefix in
-    let dirname = Filename.dirname prefix in
-    if !compiling or !init then begin
-      if suffix <> ".phx" then raise (
-        Failure ("Don't know what to do with file " ^ !name));
-      ref true, !init, !keep_proof, !proof_general, !short_answer, dirname, basename^".phx", "", basename, !echo, !pipe
-    end else begin
-      if suffix <> ".pho" then raise (
-        Failure ("Don't know what to do with file " ^ !name));
-      ref false, !init, !keep_proof, !proof_general ,!short_answer, "", "", basename^".pho", basename, !echo, !pipe
-    end
-  end
-
-
-let compiling, init, keep_proof, proof_general , short_answer, dirname, input_name, base_name, root, print_echo, pipe_exit' = 
-  try
-    read_option ()
-  with 
-    Failure s -> open_hbox (); print_string "Failure: ";print_string s;
-                 print_newline (); exit 2
-
-let _ = pipe_exit := pipe_exit'
+open Option
+open Data
 
 let rec lArrow = function
   [x] -> x
@@ -143,12 +76,6 @@ let init_data_af2 b =
         Cst
         (snd (syntax_of_string false 
           "Prefix[6] \"/\\\\\" \\A,(\\R,x(R x)):$-> \\ A ;"))
-        true true Kernel None in
-  let _ = add_sym ":="
-        (KArrow(mk_Var (),KArrow(mk_Var (),kUnit)))
-        Cst
-        (snd (syntax_of_string false 
-           "Infix[10] x \":=\" y ;"))
         true true Kernel None in
   let _ = add_sym "="
         (let v = mk_Var () in KArrow(v,KArrow(v,kForm)))
@@ -249,13 +176,53 @@ let init_data_af2 b =
         Cst
         Trivial true true Kernel None in
 (* basic functions *)
-(*
-  let _ = add_sym "#+"
-      	(KArrow(kInt,KArrow(kInt,kInt)))
+  let decode_int a1 = match a1 with
+    EData (EInt n) -> n
+  | _ -> raise Exit
+  in
+  let cont_stack n cont l =
+    let rl = ref [] in
+    if List.length l < n then raise Exit else
+    let rec fn n l = match n, l with
+      0, _ -> rl := l; []
+    |  n, ((a1,e1,d1)::l)  -> (cont [] e1 d1 a1)::(fn (n-1) l)
+    | _ ->  failwith "bug in cont_stack"
+    in 
+    let l0 = fn n l in !rl, l0
+  in
+  let eval_bin_int f h cont ret stack _ =
+    match cont_stack 2 cont stack with 
+      [], [a1; a2] ->
+	ret [] (EData (EInt (f (decode_int a1) (decode_int a2))))
+    | _ -> failwith "bug in eval_bin_int" in
+  let fun_add_obj = add_sym "add_num"
+      	(KArrow(kNum,KArrow(kNum,kNum)))
 	(Fun 0)
+        Trivial true true Kernel None in
+  let _ = add_fun (eval_bin_int ( Num.(+/) ) fun_add_obj) in
+  let fun_sub_obj = add_sym "sub_num"
+      	(KArrow(kNum,KArrow(kNum,kNum)))
+	(Fun 1)
+        Trivial true true Kernel None in
+  let _ = add_fun (eval_bin_int ( Num.(-/) ) fun_sub_obj) in
+  let fun_mul_obj = add_sym "mul_num"
+      	(KArrow(kNum,KArrow(kNum,kNum)))
+	(Fun 2)
+        Trivial true true Kernel None in
+  let _ = add_fun (eval_bin_int ( Num.( */) ) fun_mul_obj) in
+  let fun_div_obj = add_sym "div_num"
+      	(KArrow(kNum,KArrow(kNum,kNum)))
+	(Fun 3)
+        Trivial true true Kernel None in
+  let _ = add_fun (eval_bin_int ( Num.(//) ) fun_div_obj) in
+(* constant needed for tex generation *)
+  let _ = add_sym ":="
+        (KArrow(mk_Var (),KArrow(mk_Var (),kUnit)))
+        Cst
         (snd (syntax_of_string false 
-          "lInfix[9.95] x \"#+\" y ;"))
-	  true true Kernel None in
+           "Infix[10] x \":=\" y ;"))
+        true true Kernel None in
+(*
   let _ = add_sym "#-"
       	(KArrow(kInt,KArrow(kInt,kInt)))
 	(Fun 1)
@@ -481,6 +448,7 @@ let init_data_af2 b =
 *)
   ()
 
+
 let _ = the_base := 
   if !compiling or base_name = ""
     then begin 
@@ -489,6 +457,7 @@ let _ = the_base :=
       b
     end else 
       load_base [""] (Filename.concat dirname base_name)
+
 
 let tsym_get s =
   try sym_get s
@@ -638,8 +607,10 @@ let tbl_tex_syntax = get_Tex_syntax (get_ext_tbl tex_syntax)
 let _ = ftbl_tex_syntax := tbl_tex_syntax
 
 let and_obj = ref dummy_obj
+let let_obj = ref dummy_obj
 let or_obj = ref dummy_obj
 let false_obj = ref dummy_obj
+let true_obj = ref dummy_obj
 let diff_obj = ref dummy_obj
 let not_obj = ref dummy_obj
 let exists_obj = ref dummy_obj
@@ -648,21 +619,25 @@ let and_elim_l_obj = ref dummy_obj
 let and_elim_r_obj = ref dummy_obj
 let peirce_law_obj = ref dummy_obj
 let absurd_obj = ref dummy_obj
+let contradiction_obj = ref dummy_obj
 let false_elim_obj = ref dummy_obj
 
 let after_pervasives () =
   if not init then begin
     and_obj := tsym_get "&";
+    let_obj := tsym_get "Let";
     or_obj := tsym_get "or";
     diff_obj := tsym_get "!=";
     not_obj := tsym_get "~";
     false_obj := tsym_get "False";
+    true_obj := tsym_get "True";
     exists_obj := tsym_get "\\/";
     exists_one_obj := tsym_get "\\/";
     and_elim_l_obj := tsym_get "conjunction.left.elim";
     and_elim_r_obj := tsym_get "conjunction.right.elim";
     peirce_law_obj := tsym_get "peirce_law";
     absurd_obj := tsym_get "absurd";
+    contradiction_obj := tsym_get "contradiction";
     false_elim_obj := tsym_get "false.elim"
   end
 
@@ -778,7 +753,7 @@ let add_intro constructor total nec inv s e order exported =
     Some o -> 
       let l = match !head_pred with 
                 None -> (Intro_opt (opt land fTOT, None))
-              | Some o -> (Intro_opt (opt land fTOT, Some o)) in
+              | Some o -> (Intro_opt (opt land fTOT land fINV, Some o)) in
       add_Rules intro_ext o s e1 e pat n l order exported
   | None -> ())
 
@@ -882,30 +857,30 @@ let add_elim_after_intro o n exported =
   add_Trivial_Hacks elim_after_intro o n exported
 
 let fdo_add_close = ref (fun _ -> failwith "fdo_add_close not ready")
-let add_close_def o exported =
+let add_close_def goal_num o exported =
   begin
     if is_capsule o then begin
       if exported then failwith "Can't export local symbol"; 
-      !fdo_add_close o
+      !fdo_add_close goal_num o
     end else add_Trivial_Hacks close_def o 0 exported
   end;
   print_endline ("Symbol \""^(get_name o)^"\" added to \"close_def\" list.")
 
 let fdo_add_syntax = ref (fun _ -> failwith "fdo_add_syntax not ready")
-let add_tex_syntax o name sy exported =
+let add_tex_syntax goal_num o name sy exported =
   if is_capsule o then begin
       if exported then failwith "Can't export local symbol"; 
-      !fdo_add_syntax o name sy
+    !fdo_add_syntax goal_num o name sy
     end else add_Tex_syntax tex_syntax o name sy exported
 
 let add_basic_tex () = 
   let n,sy = (syntax_of_string true "rInfix[8] x \"\\\\rightarrow\" y ;") in
-  add_tex_syntax arrow_obj n sy false;
+  add_tex_syntax [0] arrow_obj n sy false;
   let n,sy = (syntax_of_string true 
           "Prefix[6] \"\\\\forall\" \\A,(\\R,x(R x)):$-> \\ A ;") in
-  add_tex_syntax forall_obj n sy false;
+  add_tex_syntax [0] forall_obj n sy false;
   let n,sy = (syntax_of_string true "Infix[5] x \"=\" y ;") in
-  add_tex_syntax equal_obj n sy false
+  add_tex_syntax [0] equal_obj n sy false
 
 exception Dont_Know_Eq
 
@@ -971,7 +946,7 @@ let add_rewrite opt e0 exported =
                       (Map.empty, (norm_expr t'2), (norm_expr t'1))
     in
     let o1,_ = head e1 and o2,_ = head e2 in
-    if (o1 = Alleq & opt <> 1) or (o2 = Alleq & opt <> 0) then
+    if (o1 == Alleq & opt <> 1) or (o2 == Alleq & opt <> 0) then
       raise (Gen_error "Invalid equation");
     if o1 <> Alleq & opt <> 1 then 
       add_Equations rewrite_rules o1 o2 true e1 e2 nl (Eq_theo e0) 

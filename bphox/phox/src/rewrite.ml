@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			rewrite.ml			*)
 (*######################################################*)
@@ -132,7 +132,7 @@ let analyse_one_theorem eqn unfold ld copt qq e =
       find := true;
       let rec hn acc = function
           (o2',e1',e2',nl',k',sy',eqtl as tpl)::l ->
-            if sy <> sy' or o2 <> o2' or not (equal_kind v k') 
+            if sy <> sy' or o2 != o2' or not (equal_kind v k') 
             then hn (tpl::acc) l
             else (
 	      try
@@ -150,8 +150,8 @@ let analyse_one_theorem eqn unfold ld copt qq e =
             rev_append acc [o2,e1,e2,nl,v,sy,[qq,perm,andpath,ld,nc,copt]]
       in
       try
-        let l = List.assoc o1 eqn in
-        add_assoc o1 (hn [] l) eqn
+        let l = assoc_eq o1 eqn in
+        add_assq o1 (hn [] l) eqn
       with Not_found -> 
         let perm = mk_perm 0 e1 in 
         (o1,[o2,e1,e2,nl,v,sy,[qq,perm,andpath,ld,nc,copt]])::eqn
@@ -246,7 +246,8 @@ let dep_path path p =
   in fn p
 
 let try_eq test tri gst head stack env path eqns = 
-  let t = norm_sexpr head stack in 
+  let t = norm_sexpr head stack in
+  
   let k0 = fast_type_infer env t in
   let rec hn = function
     [] -> raise Not_found
@@ -262,7 +263,7 @@ let try_eq test tri gst head stack env path eqns =
 	try
 	  let e' = norm_sexpr e stack in
 	  let f,head', k,stack = decom'' e' in
-	  if o1 = head' then begin
+	  if equal_pos_eq o1 head' then begin
 	    List.iter2 unif k k1
 	  end
 	  else match f with
@@ -295,9 +296,10 @@ let try_eq test tri gst head stack env path eqns =
 	| _ -> !cur_local
 	in
 	let rwt = dep_path path (snd (smatch_env local t t' env)) in
-	test (1 + List.length rwt);
+	test 1 (List.length rwt);
 
 	let apply_eqn copt eqnth perm andpath ld =
+
           let e, st0 = match eqnth with
 	      Eq_theo o -> (
 		match get_value o with
@@ -312,6 +314,7 @@ let try_eq test tri gst head stack env path eqns =
 		let sref = new_ref () in
 		e, {sref = sref; rule = Subgoal n; next = Fin (new_fin ())}
           in
+	  
           let rec fn las acc st0 perm andpath = function
               EApp(EAtom(o,_),(EAbs(_,_,k) as e)) when 
 		o == forall_obj ->
@@ -326,15 +329,14 @@ let try_eq test tri gst head stack env path eqns =
                              next = Fin (new_fin ())} in
 		  st0.next <- Fol st1;
 		  fn las acc st1 nperm andpath (norm_sexpr e [es]) 
-            | EApp(EApp(EAtom(o,ks),e1),e2) -> 
-		if o == arrow_obj then begin
+            | EApp(EApp(EAtom(o,ks),e1),e2) when o == arrow_obj ->
 		  let ref1 = new_ref () and ref2 = new_ref () in
 		  let st2 = {sref = ref2; rule = Arrow_elim(st0.sref, ref1); 
                              next = Fin (new_fin ())} in
 		  st0.next <- Fol st2;
 		  type_strong e1 kForm;
 		  fn ((ref1,Fol st2,e1)::las) acc st2 perm andpath e2
-		end else if o == !and_obj then begin
+            | EApp(EApp(EAtom(o,ks),e1),e2) when o == !and_obj ->
 		  let ref3 = new_ref () and ref5 = new_ref () in
 		  let b, nandpath = match andpath with
                       [] -> failwith "bug 5 in apply_eqn"
@@ -358,11 +360,10 @@ let try_eq test tri gst head stack env path eqns =
 		  fn las (Fol st1::acc) st4 perm nandpath (match b with 
 		    Left_and -> e1 | Right_and -> e2 | _ ->
 		      failwith "bug path in apply_eqn")
-		end else if o == equal_obj then
-		  (if ld then (e2,e1) else (e1,e2)), st0, acc, 
-		  las
-		else failwith "bug 3 in apply_eqn"
+            | EApp(EApp(EAtom(o,ks),e1),e2) when o == equal_obj ->
+		  (if ld then (e2,e1) else (e1,e2)), st0, acc, las
             | e ->
+
 		let nandpath = match andpath with
 		  Open_def::l -> l
 		|  _ -> failwith "bug path 2 in apply_eqn" in
@@ -386,8 +387,8 @@ let try_eq test tri gst head stack env path eqns =
 		    in 
 		    fn las acc st1 perm nandpath ne
           in
-          let (e1,e2), st, acc, las = 
-            fn [] [] st0 perm andpath e in  
+	  let (e1,e2), st, acc, las = 
+            fn [] [] st0 perm andpath (norm_expr e) in
           let gst = call_trivial copt tri gst las in
           ((rev_path rwt)@
            [Req(path, context, None, e1, e2, st, ((Fol st0)::acc), not ld)]), gst
@@ -400,7 +401,8 @@ let try_eq test tri gst head stack env path eqns =
 		r
               with Ill_rule _ -> try_eqtl eqtl
       in 
-	let r = try_eqtl eqtl in pop_store (); r
+	let r = try_eqtl eqtl in pop_store (); 
+	r
         with Clash | Exit | Fail_matching | Ill_rule _ | Fail_saturate -> 
 	  do_undo pos; restore false;  hn suit
   in 
@@ -470,7 +472,7 @@ let rewrite_one tri gst eqn unfold in_unfold under_lam e =
 	    if not (Lazy.force do_case) then raise Not_found
 	| _ -> ()
       end;
-      List.assoc head eqn with Not_found -> [] 
+      assoc_eq head eqn with Not_found -> [] 
     in
     let acc = (List.map (fun x -> (head,k,x)) eqn)@acc in
     if not in_unfold then
@@ -491,7 +493,8 @@ let rewrite_one tri gst eqn unfold in_unfold under_lam e =
   let curc = ref (-1) in
   let r = 
     try
-      let rec fn path stack env e = match e with
+      let rec fn path stack env e = 
+	match e with
         EAtom (o,k) when match get_value o with 
           Prg _ -> true | _ -> false -> (
             match get_value o with 
@@ -501,16 +504,16 @@ let rewrite_one tri gst eqn unfold in_unfold under_lam e =
           if List.memq o unfold then
             match get_value o with 
               Def e -> 
-                test_opt path 1;
+                if in_unfold then test_opt path 1 else test_opt path 0;
                 [Rdef(eat_LApp path,None,o,k,stack,false)], gst
             | _ -> failwith "bug in rewrite_one"
           else 
-            let test r = test_opt path r in
+            let test r l = test_opt path (if in_unfold then r + l else r) in
               try_eq test tri gst e stack env (eat_LApp path) 
                 (get_eqns (Lazy.lazy_from_fun 
 		   (match_complete loc unfold e stack)) [] (Oneq o) k stack)
       | UCst(n,k) as e ->
-          let test r = test_opt path r in
+          let test r l = test_opt path (if in_unfold then r + l else r) in
           try_eq test tri gst e stack env (eat_LApp path) 
                  (get_eqns (Lazy.lazy_from_val true) [] (Uneq n) [k] stack)
       | EApp(t,t') as t0 -> (
@@ -534,6 +537,13 @@ let rewrite_one tri gst eqn unfold in_unfold under_lam e =
   if in_unfold then fis_close := save_fis; 
   r
 
+let check_recurive unfold in_unfold opt =
+  if (List.exists is_recursive unfold) then
+    match in_unfold, opt with
+      (true, Ad_lib) | (false, _) ->
+	raise (Gen_error "unlimited rewrite on recursive definition")
+    | _ -> ()
+
 let rule_rewrite tri args opt in_unfold under_lam gl st = 
   let save = !left_over in
   try
@@ -542,6 +552,7 @@ let rule_rewrite tri args opt in_unfold under_lam gl st =
         Once_ipath p -> Once_path (ipath_to_path p gl.concl)
       | _ -> opt);
     let eqn, unfold = analyse_input gl args in
+    check_recurive unfold in_unfold opt;
     let one_step (gl,st,nl as gst) = 
       let r, (gl,st,nl)  = rewrite_one tri gst eqn unfold in_unfold under_lam gl.concl in
       let (gl,st,nl) as res = apply_rewrite true nl gl st r in
@@ -560,8 +571,7 @@ let rule_rewrite tri args opt in_unfold under_lam gl st =
     end;
     let r = ([gl,st] @ !left_over),nl in
     left_over := save; r
-  with 
-  | e -> 
+  with e -> 
     left_over := save;
     raise (Gen_error "rewrite failed")
 
@@ -604,6 +614,7 @@ let rule_rewrite_hyp tri args hypname opt in_unfold under_lam gl st =
       | _ -> opt);
     let e, n0, b0, _, _ = List.assoc hypname gl.hyp in 
     let eqn, unfold = analyse_input gl args in
+    check_recurive unfold in_unfold opt;
     let gl,st = match rule_rm true [hypname] gl st with 
       [c],[] -> c | _ -> failwith "bug 1 in rewrite_hyp"
     in 
@@ -631,7 +642,7 @@ let rule_rewrite_hyp tri args hypname opt in_unfold under_lam gl st =
          next = st1}::nl) in
     let r = ([gl2,st2] @ !left_over),nl in
     left_over := save; r
-  with e -> 
+  with e ->
     left_over := save;
     raise (Gen_error "rewrite failed")
 

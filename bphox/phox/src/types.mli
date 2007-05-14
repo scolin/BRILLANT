@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			type.mli			*)
 (*######################################################*)
@@ -166,6 +166,23 @@ type rule_option =
   Intro_opt of int * symbol o_object option
 | Elim_opt of int list
 
+(* Type clause généralisée *)
+(* should stay here *)
+type weight = float
+
+type clause =
+    { 
+      (* first bool : true = negative literal *)
+      (* second bool : true = rigid literal *)
+      literals : (expr * bool * bool) list;
+      weight : weight;
+    }
+
+type hint =
+    Literal_hint of int
+  | Or_hint of hint * hint
+  | And_hint of hint * hint
+
 type tbl_types =
     (* Equations pour rewrite. DO NOT CHNAGE THIS ONE *)
 | Equations of eqns eqhash
@@ -178,6 +195,7 @@ type tbl_types =
 | Trivial_Hacks of (int * bool) symhash
 
 | Tex_syntax of (string * syntax * bool) symhash
+
 exception Error
 exception Gen_error of string
 
@@ -264,6 +282,7 @@ val sym_get : string -> af2_obj
 val sym_add : string -> symbol -> bool -> af2_obj
 val sym_del : af2_obj -> unit
 val sym_rename : af2_obj -> string -> unit
+val sym_rename_undoable : af2_obj -> string -> unit -> unit
 val set_value : af2_obj -> symbol -> unit
 val get_syntax : af2_obj -> syntax
 val get_name : af2_obj -> string

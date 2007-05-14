@@ -323,7 +323,7 @@ module TermHilbert3 =
 	  | _ -> c'::(upper l l0')
      
     let (@@) x l =
-      List.map (fun l -> List.map (fun p, y -> p, x *. y) l) l
+      List.map (fun l -> List.map (fun (p, y) -> p, x *. y) l) l
 
     let levenshtein_dist a b =
       let l1 = List.length a and l2 = List.length b in

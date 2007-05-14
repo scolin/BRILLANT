@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			lexer.ml			*)
 (*######################################################*)
@@ -19,6 +19,7 @@ type token =
   | Str of string
   | Char of char
   | Uid of int
+  | Unid of string
   | Kid of string
   | Eof
   | Joker of string
@@ -39,6 +40,7 @@ let string_of_token = function
 | Str s ->  "\"" ^ (String.escaped s) ^ "\""
 | Char c ->  "`" ^  (Char.escaped c) ^ "`"
 | Uid n ->  "?" ^ string_of_int n
+| Unid n ->  "?" ^ n
 | Kid s ->  "'" ^ s
 | Eof -> "end of file"
 | Tex _ -> "a tex comment"
@@ -97,7 +99,9 @@ let rec next_token s =
       neg_number s
   | [< ' ('('); s >] ->
       maybe_comment s
-  | [< ' (')'); s >] ->
+  | [< ' ('\171'); s >] ->
+      Lpar
+  | [< ' (')'|'\187'); s >] ->
       Rpar
   | [< ' ('.'); _ = maybe_white; s >] -> 
       Dot
@@ -123,6 +127,8 @@ let rec next_token s =
   and uvar = parser
     [< ' ('0'..'9' as c); s >] ->
       store c; uvar' s
+  | [< ' ('A'..'Z' | 'a'..'z' as c); s>] ->
+      store c; Unid(ident s)
   | [<  >] ->
       Uid (new_uvar ())
 

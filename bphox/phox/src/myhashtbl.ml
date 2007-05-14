@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (* Hash tables *)
 
 (* We do dynamic hashing, and we double the size of the table when

@@ -1,4 +1,4 @@
-(* $State$ $Date$ $Revision$ *)
+(* $State: Exp $ $Date$ $Revision$ *)
 (*######################################################*)
 (*			data_base.ml			*)
 (*######################################################*)
@@ -88,7 +88,8 @@ module type Base = sig
 
   val capsule_object : string -> symbol -> int -> obj
   val is_capsule : obj -> bool
-
+  val rename_capsule : obj -> string -> unit -> unit
+ 
   val dummy_base : unit -> base
 
   val load_base : string list -> string -> base
@@ -154,6 +155,13 @@ module Base (Data:Data) = struct
 
   let is_capsule o =
     o.generation < 0
+
+  let rename_capsule o name =
+    if not (is_capsule o) then raise (Base_failure "illegal renaming");
+    let oname = o.name in 
+    let undo () = o.name <- oname in
+    o.name <- name;
+    undo
 
   let dummy_base () = {
     objs = Myhashtbl.create 1;

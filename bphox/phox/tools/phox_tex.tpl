@@ -1,4 +1,4 @@
-# $State$ $Date$ $Revision: 0.16
+# $State: Exp $ $Date$ $Revision: 0.16
 
 # extrait les informations utiles d'un fichier PhoX, noms des axiomes,
 # théorèmes, règles d'introduction ..., voir la déclaration de la variable
@@ -345,7 +345,6 @@ etc()
     if (mot == "cst" || mot == "pred") {arity = $2; $2 = ""};
     
     TO_WRITE = tronque(lit_commande());
-
     if (mot == "Cst") {
 	i = match(TO_WRITE,/:[a-zA-Z \n\t](.*)/);
 	sort = substr(TO_WRITE, i+1);
@@ -372,12 +371,14 @@ etc()
       TO_WRITE = "List of theorems: " TO_WRITE;
     } else {
       if (mot == "def" || mot == "Sort") {sub(/[ \n\t]=[ \n\t]/," := ", TO_WRITE)};
+
       if (mot == "Cst" && sy == 0) {
 	sub(/:[a-zA-Z \n\t](.*)/,"", TO_WRITE);
       };
 
       extras = TO_WRITE;
       if (mot == "def") {sub(/[ \n\t]*:=[ \n\t]* .*/,"", extras)};
+
       extras = "\\SaveVerb{Verb}\\{ " extras " \\} ";
 
       if (mot != "Sort") TO_WRITE = "\\[" TO_WRITE " \\]";
