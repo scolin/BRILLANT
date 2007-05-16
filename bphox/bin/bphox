@@ -16,6 +16,14 @@ PHX=$(XML:.xml=.phx)
 PHO=$(PHX:.phx=.pho)
 PHI=$(PHO:.pho=.phi)
 
+# no validation for now.
+XSLTPROC=xsltproc -novalid
+
+# while testing, this is a reasonnable value ;)
+XSLDIR=..
+# should be something like 
+#XSLDIR=$(prefix)/share/brillant/xslt/...
+
 help: header
 	@printf "Usage: \n"
 	@printf "Options: \n"
@@ -103,7 +111,7 @@ show: result
 .SUFFIXES: .xml .phx .pho 
 
 .xml.phx:
-	@xsltproc -novalid $(XSLDIR)/bgop2phox.xsl $< > $@
+	$(XSLTPROC)  $(XSLDIR)/bgop2phox.xsl $< > $@
 
 .phx.pho:
 #	@chronos --time $(time) "phox -c $<" >> /dev/null
