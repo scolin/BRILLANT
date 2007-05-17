@@ -11,6 +11,8 @@ imps=$(wildcard *.imp)
 # BXML files 
 xmls=$(wildcard *.xml)
 
+phxs=$(wildcard *.phx)
+
 
 # System commands
 MKDIR=@mkdir -p
@@ -75,6 +77,8 @@ xmlcheck: $(xmls:.xml=.rxp)
 
 bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
 
+phox:  $(phxs:.phx=.pho) ## Conversion XSLT po/xml->phx
+
 typing: typing-do ## Typing with btyper
 
 typing-do: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
@@ -124,7 +128,7 @@ gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 clean:
 #	-rm *.log
 
-.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx
+.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho
 
 .xml.txt: $<
 	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
@@ -137,7 +141,11 @@ clean:
 
 .xml.phx: $<
 	@echo $<
-	-@xsltproc --debug --novalid $(XSLDIR)/bgop2phox.xsl $< > $@
+	-@xsltproc --novalid $(XSLDIR)/bgop2phox.xsl $< > $@
+
+.phx.pho: $<
+	@echo $<
+	-@phox -c $< > $@
 #
 .mch.gop: $<
 	@echo $<

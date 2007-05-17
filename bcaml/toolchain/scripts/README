@@ -24,6 +24,8 @@ Boulinette (a "moulinette" for B)
 
 - 'boulinette bphox' should apply the bgop2phox XSLT'based translation. 
 
+- 'boulinette phox' should apply the phox prover on each phx (cf previous item) 
+
 (enhanced) usage
 ----------------
 
