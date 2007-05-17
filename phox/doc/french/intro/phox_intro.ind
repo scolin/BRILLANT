@@ -1,0 +1,33 @@
+\begin{theindex}
+
+  \item \verb~Cst~, \hyperpage{6}
+  \item \verb~Import~, \hyperpage{7}
+  \item \verb~Sort~, \hyperpage{6}
+  \item \verb~apply~, \hyperpage{12}
+  \item \verb~auto~, \hyperpage{14}
+  \item \verb~axiom~, \hyperpage{11}
+  \item \verb~by_absurd~, \hyperpage{13}
+  \item \verb~claim~, \hyperpage{7}
+  \item \verb~corollary~, \hyperpage{8}
+  \item \verb~elim~, \hyperpage{12}
+  \item \verb~fact~, \hyperpage{8}
+  \item \verb~from~, \hyperpage{15}
+  \item \verb~instance~, \hyperpage{14}
+  \item \verb~intros~, \hyperpage{12}
+  \item \verb~intro~, \hyperpage{12}
+  \item \verb~lefts~, \hyperpage{13}
+  \item \verb~left~, \hyperpage{13}
+  \item \verb~lemma~, \hyperpage{8}
+  \item \verb~print~, \hyperpage{6}
+  \item \verb~proposition~, \hyperpage{8}
+  \item \verb~prove~, \hyperpage{13}
+  \item \verb~rewrite_hyp~, \hyperpage{15}
+  \item \verb~rewrite~, \hyperpage{15}
+  \item \verb~select~, \hyperpage{15}
+  \item \verb~theorem~, \hyperpage{8}
+  \item \verb~trivial~, \hyperpage{14}
+  \item \verb~unfold_hyp~, \hyperpage{14}
+  \item \verb~unfold~, \hyperpage{14}
+  \item \verb~use~, \hyperpage{13}
+
+\end{theindex}

@@ -1,0 +1,15 @@
+(* $State: Exp $ $Date$ $Revision$ *)
+
+tex
+	title = "examples of \LaTeX\ formulas"
+	author = ""
+	institute = ""
+	documents = ex1 
+.
+
+Import nat.
+
+(*! ex1
+{\textwidth = 10cm \[[ $$lesseq.rec2.N \]] }
+*) 
+

@@ -1,0 +1,79 @@
+% $State: Exp $ $Date$ $Revision$
+
+\documentclass[twoside,11pt,a4paper]{book}
+\usepackage{fullpage}
+\usepackage{epsfig}
+\usepackage{phox_report}
+\usepackage{fancyvrb}
+\usepackage{makeidx}	
+%\usepackage{hevea}
+\usepackage{html}
+\usepackage{color}
+
+\pagestyle{headings}
+\hfuzz=11pt
+        
+\title{The \AFD\ Proof checker Documentation \\
+                {\footnotesize Version 0.85}}
+\date{\today}
+\author{Christophe Raffalli \\
+        LAMA, Universit\'e de Savoie\\
+        Paul Rozi\`ere\\
+        Equipe PPS, Universit\'e Paris VII
+}
+
+
+\newcommand{\idx}[1]{\index{\tt #1}}
+\newcommand{\tdx}[1]{\index{\sl #1}}
+\def\LaTeX{LaTeX}
+
+\makeindex
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\input{intro.tex}
+
+\input{interface.tex}
+
+\input{basic.math.tex}
+
+\input{afterbasic.tex}
+
+\input{examples.tex}
+
+\input{parser.tex}
+
+\input{natural.tex}
+
+\input{module.tex}
+
+\input{inductive.tex}
+
+\input{tex.tex}
+
+\input{install.tex}
+\appendix
+
+\chapter{Commands.}\label{cmd}
+
+In this index we describe all the \AFD\ commands. The index is divided in two
+sections: the top-level commands (always accepted) and the proof commands
+(accepted only when doing a proof).
+
+\input{cmd_top.tex}
+
+\input{cmd_proof.tex}
+
+\input{flag.tex}
+
+\addtocontents{toc}{\contentsline {chapter}{\numberline {C}Index.}{\thepage}}
+\input{doc.ind}
+
+\addtocontents{toc}{\contentsline {chapter}{\numberline {D}Bibliography.}{\thepage}}
+\bibliography{biblio}
+\bibliographystyle{plain}
+
+\end{document}
