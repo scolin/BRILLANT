@@ -1,24 +1,24 @@
 #!/usr/bin/make -f
 
-PROJECT=brillant
-USER=gmariano
-MODULE=bcaml
-
 TAG=$(shell date -I)
 
 # !!!!ATTENTION aux options de rsync !!!!
 OPTS=
-#OPTS+=--delete 
-# archive verbose recursive update
-OPTS+=-avvr
-OPTS+=--rsh="ssh"
-OPTS+=--exclude-from="rsync.exclude"
-#OPTS+=--delete-excluded
-OPTS+=--links
-OPTS+=--delete
-OPTS+=--delete-excluded
+OPTS+=-avvr				# archive verbose recursive update
+OPTS+=--rsh="ssh"			# acces ssh
+OPTS+=--exclude-from="rsync.exclude"	# propre
+OPTS+=--links				# bof
+OPTS+=--delete				# !!!
+#
+OPTS+=--delete-excluded 		# !! 
 
-CVSHOST=cvs.gna.org
+CVSHOST=svn.gna.org
+
+PROJECT=brillant	# Mettre dans local.gna
+USER=gmariano		#
+MODULE=bcaml		#
+
+-include local.gna
 
 help:
 	@grep \#\# ./Makefile
@@ -35,7 +35,9 @@ down: ## site Gna! -> local
 	rsync -avru $(USER)@download.gna.org:/upload/$(PROJECT)/$(MODULE)/ ./$(MODULE)/
 
 snap:
-	cd snapcvs ; wget http://$(CVSHOST)/daily/$(PROJECT).tar.gz ; mv $(PROJECT).tar.gz $(TAG)-$(PROJECT).tar.gz
+	mkdir -p snapshot
+#	cd snap ; wget http://$(CVSHOST)/daily/$(PROJECT).tar.gz ; mv $(PROJECT).tar.gz $(TAG)-$(PROJECT).tar.gz
+	cd snapshot; wget http://$(CVSHOST)/daily/$(PROJECT)-snapshot.tar.gz
 
 
 
