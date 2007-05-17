@@ -14,11 +14,15 @@ Boulinette (a "moulinette" for B)
 (basic) usage
 -------------
 
-- boulinette is intended to be called *from the specification directory* !
+*from the specification directory* !
 
 - 'boulinette parsing' should apply the parser on every *.mch, *.ref, *.imp in the current (specification) directory
 
 - 'boulinette gop' should apply the gop on every *.mch, *.ref, *.imp in the current (specification) directory
+
+*from a bgop directory* (i.e a directory containing XML PO files)
+
+- 'boulinette bphox' should apply the bgop2phox XSLT'based translation. 
 
 (enhanced) usage
 ----------------
