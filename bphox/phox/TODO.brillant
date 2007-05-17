@@ -1,2 +1,0 @@
-- Comprendre pourquoi lib/list_nat.phx ne se transforme pas en .tex (via tools/phox_tex.awk) s'il y a des accents dans le header, contrairement aux autres fichiers.phx (sûrement une mauvaise expression régulière)
-- Trouver un hack un peu moins laid pour src/.depend, dans certains cas le clean/veryclean le régénère avant de l'enlever

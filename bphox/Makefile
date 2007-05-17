@@ -38,3 +38,8 @@ archive: clean 			## Create Gunzipped Tar archives
 package: 			## Create Debian packages
 	dpkg-buildpackage -rfakeroot
 	fakeroot debian/rules clean
+
+PUBDIR=../upload/
+
+publish:
+	mv ../brillant-bphox_* $(PUBDIR)/packages
