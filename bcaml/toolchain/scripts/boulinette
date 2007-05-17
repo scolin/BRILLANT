@@ -22,7 +22,7 @@ XSLDIR=/usr/share/brillant/bcaml/bxml/xsl
 # 
 xsldir=/usr/share/brillant/bcaml/bxml/xsl
 
-BOULINETTE=boulinette
+BOULINETTE=/usr/local/bin/boulinette
 
 BPARSER=-@bparser_nc
 BGOP=-@bgop_nc
@@ -44,8 +44,9 @@ gopdir=../bgop
 #
 -include $(HOME)/.boulinette.conf
 
+
 help:
-	@grep \#\# ./boulinette
+	@grep \#\# $(BOULINETTE)
 
 all: dirs parsing latex txt typing gop clean
 
@@ -72,7 +73,7 @@ check: ## XML checking with rxp
 
 xmlcheck: $(xmls:.xml=.rxp)
 
- 
+bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
 
 typing: typing-do ## Typing with btyper
 
@@ -123,7 +124,7 @@ gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 clean:
 #	-rm *.log
 
-.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp
+.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx
 
 .xml.txt: $<
 	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
@@ -133,6 +134,10 @@ clean:
 
 .xml.rxp: $<
 	-@rxp  -V $< 2> $@
+
+.xml.phx: $<
+	@echo $<
+	-@xsltproc --debug --novalid $(XSLDIR)/bgop2phox.xsl $< > $@
 #
 .mch.gop: $<
 	@echo $<
