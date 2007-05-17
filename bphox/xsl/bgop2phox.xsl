@@ -15,7 +15,7 @@ flag auto_lvl 2.
 flag auto_type true.
 theorem op 
 </xsl:text>
- <xsl:apply-templates select="child::idList" mode="variables"/>
+ <xsl:apply-templates select="child::IdList" mode="variables"/>
  <xsl:apply-templates select="child::Predicate" mode="top"/>
  <xsl:text>.
 Try intros ;; auto.
@@ -23,10 +23,10 @@ save.
  </xsl:text>
 </xsl:template>
 
-<xsl:template match="idList" mode="variables">
+<xsl:template match="IdList" mode="variables">
  <xsl:if test="count(child::node())>0">
    <xsl:text>/\</xsl:text>
-   <xsl:for-each select="child::id" mode="variables">
+   <xsl:for-each select="child::Id" mode="variables">
      <xsl:value-of select="." />
      <xsl:if test="position()!=last()">
        <xsl:text>,</xsl:text>
@@ -35,7 +35,7 @@ save.
  </xsl:if>
 </xsl:template>
 
-<xsl:template match="id" mode="variables">
+<xsl:template match="Id" mode="variables">
   <xsl:value-of select="self::node()" />
 </xsl:template>
 
@@ -139,7 +139,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 
 <xsl:template match="Exists">
   <xsl:text>\/</xsl:text>
-  <xsl:apply-templates select="idList"/>
+  <xsl:apply-templates select="IdList"/>
   <xsl:text> (</xsl:text>
   <xsl:apply-templates select="child::node()[position()=2]"/>
   <xsl:text>)</xsl:text>
@@ -147,7 +147,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 
 <xsl:template match="ForAll">
   <xsl:text>/\</xsl:text>
-  <xsl:apply-templates select="idList"/>
+  <xsl:apply-templates select="IdList"/>
   <xsl:text> (</xsl:text>
   <xsl:apply-templates select="child::node()[position()=2]"/>
   <xsl:text>)</xsl:text>
@@ -1097,12 +1097,12 @@ struct(
 </xsl:template>
 -->
 
-<xsl:template match="id">
+<xsl:template match="Id">
   <xsl:value-of select="self::node()" />
 </xsl:template>
 
-<xsl:template match="idList">
-  <xsl:for-each select="child::id">
+<xsl:template match="IdList">
+  <xsl:for-each select="child::Id">
     <xsl:value-of select="." />
     <xsl:if test="position()!=last()">
       <xsl:text>,</xsl:text>
