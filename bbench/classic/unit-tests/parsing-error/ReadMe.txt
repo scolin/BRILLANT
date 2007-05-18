@@ -9,7 +9,10 @@
  Composant permettant de tester les aspects nommage des elements d'un
  modele B.
 
-2. Clause :
+2. Clause:
+
+3. Link :
+
 
 
 // End of File 
