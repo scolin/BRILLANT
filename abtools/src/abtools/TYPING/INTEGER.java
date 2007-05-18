@@ -52,4 +52,9 @@ public class INTEGER extends ABType
 	return new INTEGER();
     }
 
+    public ABType clone ()
+    {
+       return new INTEGER();
+    }
+
 } // End Of File INTEGER.java

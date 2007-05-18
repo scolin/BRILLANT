@@ -123,9 +123,9 @@ header
 	import antlr.DumpASTVisitor;
 
 // Our Packages
-    import abtools.DEBUGGING.*;
-    import abtools.ANTLR_TOOLS.*; 
-    import abtools.TYPING.*;
+    	import abtools.DEBUGGING.*;
+    	import abtools.ANTLR_TOOLS.*; 
+    	import abtools.TYPING.*;
 }
 
 // Define a Tree Walker
@@ -134,8 +134,8 @@ header
 class BTyping extends TreeParser;
 options
 {
-	    importVocab 	= BPrime;					// The language is imported and not exported
-        buildAST 	    = false;				// We write, we don't build tree
+	importVocab 	= BPrime;					// The language is imported and not exported
+        buildAST 	= false;					// We write, we don't build tree
         ASTLabelType 	= "MyNode";
  
         // Copied following options from java grammar.
@@ -162,29 +162,29 @@ options
 	private boolean param_module;
 
 	public 	MyNode 	param_machine;
-	public 	MyNode 	variable;			    // Liste des variables, une fois l'invariant type, on peut
-	public 	MyNode 	abstract_variable;		// re-evaluer la liste des variables pour verifier qu'elles 
-	public 	MyNode 	visible_variable;		// sont toutes typees.
+	public 	MyNode 	variable;			    	// Liste des variables, une fois l'invariant type, on peut
+	public 	MyNode 	abstract_variable;			// re-evaluer la liste des variables pour verifier qu'elles 
+	public 	MyNode 	visible_variable;			// sont toutes typees.
 	public 	MyNode 	hidden_variable;
 	public 	MyNode 	concrete_variable;
 	public 	MyNode 	local_variable;
 	public 	MyNode 	param_variable;
 	public 	MyNode 	param_out;
 	public 	MyNode 	param_in;
-	public 	MyNode 	constant;			    // Liste des constantes, une fois les properties analysees
-	public 	MyNode 	abstract_constant;		// re-evaluer la liste des constantes pour verifier qu'elles 
-	public 	MyNode 	visible_constant;		// sont toutes typees.
+	public 	MyNode 	constant;			    	// Liste des constantes, une fois les properties analysees
+	public 	MyNode 	abstract_constant;			// re-evaluer la liste des constantes pour verifier qu'elles 
+	public 	MyNode 	visible_constant;			// sont toutes typees.
 	public 	MyNode 	hidden_constant;
 	public 	MyNode 	concrete_constant;
 
 	private boolean param_machine_valide		= false;
-    private boolean set_valide                  = false;
-	private boolean variable_valide			    = false;
+    	private boolean set_valide                  	= false;
+	private boolean variable_valide			= false;
 	private boolean concrete_variable_valide	= false;
 	private boolean local_variable_valide		= false;
-	private	boolean	constant_valide			    = false;
+	private	boolean	constant_valide			= false;
 
-    private boolean machine   = false;
+    	private boolean machine   = false;
 
 	private boolean typant    = false;
 
@@ -194,12 +194,13 @@ options
 
 // Error Messages
 // ==============
+
 	public ErrorMessage errors = new ErrorMessage();
 
 	public void setErrors (ErrorMessage err)
 	{
 		errors = err;
-        symbolTable.setErrors(err);
+        	symbolTable.setErrors(err);
 	}
 
 	public String getErrors ()
@@ -243,22 +244,22 @@ options
 
 
 // source for names to unnamed scopes
-    protected int unnamedScopeCounter = 0;
+    	protected int unnamedScopeCounter = 0;
 
-    public String getAScopeName() 
-    {
-        return "" + (unnamedScopeCounter++);
-    }
+    	public String getAScopeName() 
+    	{
+        	return "" + (unnamedScopeCounter++);
+    	}
 
-    public void pushScope(String scopeName) 
-    {
-        symbolTable.pushScope(scopeName);
-    }
+    	public void pushScope(String scopeName) 
+    	{
+        	symbolTable.pushScope(scopeName);
+    	}
 
-    public void popScope() 
-	{
-        symbolTable.popScope();
-    }
+    	public void popScope() 
+    	{
+        	symbolTable.popScope();
+    	}
 
 // For printing the Symbol Table ... 
 	public String ListVariable ()
@@ -349,7 +350,8 @@ options
 				// Pour verifier la compatibilite on genere le pred =(t1,t2) 
 				// et on le reduit
 
-                System.out.println("adTypeToId "+current.toString() +"T1 "+current.getBType().toString()+ " T2 :" +type.toString());
+System.out.println("adTypeToId "+current.toString() +" T1 "+current.getBType().toString()+ " T2 :" +type.toString());
+
 				ABType tmp  = new EQUAL(current.getBType(), type);
 
 				// 
@@ -386,19 +388,19 @@ options
 		// Si il existe
 		if (ve == false)
 		{
-            debug.println("CLASS Typing, OP searchId, on a trouve l'id" + name);
+debug.println("CLASS Typing, OP searchId, on a trouve l'id" + name);
 
 			// Recherche si il existe dans la table des symboles
  			MyNode current = symbolTable.lookupNameInCurrentScope(name.getText());
 
 System.out.println("SearchId : A pour type :"+current.getBType().toString());
 
-            debug.println("CLASS Typing, OP searchId, son type est  =" +current.toString());
+debug.println("CLASS Typing, OP searchId, son type est  =" +current.toString());
 
 			// Si il existe et qu'il n'est pas type on le complete
 			if (current.getBType().toString().compareTo((new ABType()).toString())== 0)
 			{
-                debug.println("CLASS Typing, OP searchId, on lui donne le type  =" +type.toString());
+debug.println("CLASS Typing, OP searchId, on lui donne le type  =" +type.toString());
 
 				// ensemble non value, on surcharge le type 
 				// et ce qu'il y a dans la table des symboles
@@ -500,7 +502,7 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
 						aml = currentProject.lookupName(lam.getAM().getName()+".ref");
 						if (aml != null)
 						{
-                            MySymbolTable sm =aml.getSymbolTable();
+                            				MySymbolTable sm =aml.getSymbolTable();
 
 // July 2003
 // BJL
@@ -623,12 +625,12 @@ System.out.println("Begin TypedDeclaratedVariable");
 				// Verification du typage de toutes les variables
 				type.typingVerification(errors);
 			}
-            catch(Exception e)
-       		{
-                String StrTmp = errors.Internal   ( module, "PB in TypedDeclaratedVariable, exception:"+e );
-    			System.out.println(StrTmp);				// Impression a l'ecran de l'erreur
-                type = new Typing_ERROR(StrTmp);		// On a un PB,on construit le type adequat
-            }
+            		catch(Exception e)
+       			{
+                		String StrTmp = errors.Internal   ( module, "PB in TypedDeclaratedVariable, exception:"+e );
+    				System.out.println(StrTmp);				// Impression a l'ecran de l'erreur
+                		type = new Typing_ERROR(StrTmp);		// On a un PB,on construit le type adequat
+            		}
 		}
 		else
 		{
@@ -647,6 +649,7 @@ System.out.println("End TypedDeclaratedVariable");
 	public void RA1 (MyNode node)
 	{
 // All variable are accessible ....
+
 	}
 
 
@@ -674,10 +677,10 @@ System.out.println("End TypedDeclaratedVariable");
 		{
 			System.out.println(errors.IsNeeding("PROPERTIES"));
 		}
-        if (set_valide == true)
-        {
+	        if (set_valide == true)
+	        {
 			System.out.println(errors.IsNeeding("PROPERTIES"));
-        }
+	        }
 
 	}
 
@@ -796,7 +799,7 @@ implementation  :
         (
                 refines 
         |      	link
-        |	    sets
+        |	sets
         |      	values
         |      	constants
         |      	properties
@@ -2257,7 +2260,7 @@ nameRenamedDecorated returns [String currentName]
 {
 	// Etant donne qu'on parle de la valeur precedente d'un ID il faut qu'il soit deja definit
 
-	ABType tmp = searchId(name,new ABType());		// On recupere le type 
+	ABType tmp = searchId(name,new ABType());	// On recupere le type 
 	tmp.setLineNumber(#t1.getLineNum());		// On reaffecte le numero de ligne
 	#name.setBType(tmp);				// et on le re-affecte
 	#t1.setBType(tmp);				// et on le re-affecte
@@ -2466,7 +2469,7 @@ simple_affect
 {
 	RA1(#lf1);
 }
-					tmp=lp1:predicate
+					tmp = lp1:predicate
 {
 
 // A VERIFIER
@@ -2496,6 +2499,9 @@ simple_affect
 }
 				)
 			|	#(si:INSET
+{
+	System.out.println("debut => INSET");
+}
 					lf3:list_func_call
 {
 	RA1(#lf3);
@@ -2503,25 +2509,39 @@ simple_affect
 }
 					type = predicate
 {
-    tmp1   	= TypedDeclaratedVariable(local_variable);
-	local_variable 	= null ;
 
-	if (typeControle(new EQUAL(tmp1, type)))
+// BJL : April 2007 
+// In x,y :( P), P is a predicate and is type is BOOL
+// x and y must be defined and typed.
+// PB : normally X and Y must be dedefined in P. How verified this ????
+ 
+
+    	tmp1   		= TypedDeclaratedVariable(local_variable);
+	local_variable 	= null ;
+	tmp 		= new BOOL();
+	
+	if (typeControle(new EQUAL(type, tmp)))
 	{
 		type = new BOOL();
 		type.setLineNumber(#si.getLineNum());		// On reaffecte le numero de ligne
-        #si.setBType(type);
-    }
-    else
-    {
+        	#si.setBType(type);
+   	 }
+    	else
+    	{
 
 // BJL
 // Introduire une incompatibilite de type 
 
-    }
+   	}
+}
+{
+	System.out.println("Fin => INSET");
 }
 				)
 			|	#(sa4:B_BECOME_ELEM
+{
+	System.out.println("debut => BECOME");
+}
 				 	lf4:list_func_call
 {
 	RA1(#lf4);
@@ -2529,22 +2549,25 @@ simple_affect
 }
 					type = predicate
 {
-	tmp1	    = TypedDeclaratedVariable(local_variable);
+
+	tmp1	    	= TypedDeclaratedVariable(local_variable);
 	local_variable 	= null ;
 
 	if (typeControle(new EQUAL(tmp1, type)))
 	{
 		type = new BOOL();
 		type.setLineNumber(#sa4.getLineNum());		// On reaffecte le numero de ligne
-        #sa4.setBType(type);
-    }
-    else
-    {
+        	#sa4.setBType(type);
+    	}
+    	else
+    	{
 
 // BJL
 // Introduire une incompatibilite de type 
 
-    }
+    	}
+
+System.out.println("fin => BECOME");
 }
 				)
 			|	a_func_call
@@ -2619,8 +2642,21 @@ predicate 	returns [ABType theType]
 |	#(o1:B_DOM 
         newType1 = predicate
 { 
-// A FAIRE
- 	theType = compatibilityReduceType (#o1, new SET(), newType1);
+
+// BJL - April 2007
+// B_DOM prend le premier membre d'un produit
+
+ 	if (newType1.getType().compareTo("PROD")==0)
+ 	{
+ 		theType = newType1.getMember();
+ 	}
+ 	else
+ 	{
+ 		String msg = errors.TypeIncompatible( "dom(f) where f is not a function ",
+ 		                                      newType1.toString(),
+ 		                                      "(line"+newType1.getLineNumber() + ")");
+		theType    = new Typing_ERROR(msg);
+ 	}
 
 	theType.setLineNumber(#o1.getLineNum());				// On reaffecte le numero de ligne
 	#o1.setBType(theType);	
@@ -2854,6 +2890,9 @@ System.out.println("fin GE");
 { 
 
 System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType().toString());
+System.out.println(" " + p191.getBType().toString().compareTo(newType.toString()));
+System.out.println("INSET : t1="+p191.getBType().toString()+" nt="+newType.toString());
+
 
 	// ATTENTION:
 	//		soit ID    : xx
@@ -2862,6 +2901,7 @@ System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType
 	// Introduire un algorithme qui si newType est un ID verifie qu'il est ou non dans la table
 	// et ensuite ajoute ou non un type
 	// si il y avait un type on doit etre compatible .... sinon erreur ...
+
 
 	if (p191.getBType().toString().compareTo(newType.toString())== 0)
 	{
@@ -3776,18 +3816,18 @@ id_bis    :
         name:B_IDENTIFIER
 {
 	ABType tmp = new ABType();
-    tmp      = searchId(#name,tmp);
+    	tmp      = searchId(#name,tmp);
 
 	if (tmp.IsDefined() != true)
 	{
 
 		String StrTmp = errors.IdNotDefined(#name.getText()+"(line "+name.getLineNum()+")");
 		System.err.println(StrTmp);				// Impression a l'ecran de l'erreur
-        tmp = new Typing_ERROR(StrTmp);		    // On a un PB,on construit le type adequat
+        	tmp = new Typing_ERROR(StrTmp);		    		// On a un PB,on construit le type adequat
 
 	}
 
-	tmp.setLineNumber(#name.getLineNum());			// On reaffecte le numero de ligne
+	tmp.setLineNumber(#name.getLineNum());				// On reaffecte le numero de ligne
 	#name.setBType(tmp);
 
 }

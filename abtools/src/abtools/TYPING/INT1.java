@@ -25,4 +25,9 @@ public class INT1 extends INT
 	setType("INT1");
     }
 
+    public ABType clone ()
+    {
+       return new INT1();
+    }
+
 } // End Of File INT1.java

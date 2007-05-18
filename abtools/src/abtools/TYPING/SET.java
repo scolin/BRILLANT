@@ -44,4 +44,9 @@ public class SET extends UNARY
         return(tmp1); 
     }                 
 
+    public ABType clone ()
+    {
+       return new SET(membre1.clone());
+    }
+
 } // End Of File SET.java

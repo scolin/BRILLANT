@@ -53,12 +53,12 @@ public class EQUAL extends INFIXE
 	 **      1. la normalisation,
 	 **      2. la reduction
 	 **/
-			System.out.println("t1 = "+membre1.toString());
-			System.out.println("t2 = "+membre2.toString());
+			System.out.println("t1 = "+member1.toString());
+			System.out.println("t2 = "+member2.toString());
 
 	// 1. la normalisation
-	ABType tmp1 = membre1.normalize();
-	ABType tmp2 = membre2.normalize();
+	ABType tmp1 = member1.normalize();
+	ABType tmp2 = member2.normalize();
 
 			System.out.println("t1 n = "+tmp1.toString());
 			System.out.println("t2 n = "+tmp2.toString());
@@ -101,10 +101,10 @@ public class EQUAL extends INFIXE
 		    //Add analysis for POW(x) = POW(y) we analyse x = y.
 		if (c1.isInstance(new POW()) && c2.isInstance(new POW()))
 		{
-		    		    System.out.println("M1:"+tmp1.getMembre().toString());
-		    		    System.out.println("M2:"+tmp2.getMembre().toString());
+		    		    System.out.println("M1:"+tmp1.getMember().toString());
+		    		    System.out.println("M2:"+tmp2.getMember().toString());
 
-		    ABType tmp3 = new EQUAL(tmp1.getMembre(),tmp2.getMembre());
+		    ABType tmp3 = new EQUAL(tmp1.getMember(),tmp2.getMember());
 
 		    //		    System.out.println("R1:"+tmp3.toString());
 		    //		    ABType tmp4 = tmp3.reduce(err);

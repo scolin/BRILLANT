@@ -54,5 +54,9 @@ public class NATURAL extends INTEGER
 	return new INTEGER();
     }
 
+   public ABType clone()
+   {
+       return new NATURAL();
+   }
 
 } // End of File NATURAL.java

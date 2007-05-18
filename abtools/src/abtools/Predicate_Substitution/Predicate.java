@@ -42,7 +42,7 @@ class Predicate
 	try
 	{
 	    BLexer  lexer  = new BLexer(new BufferedInputStream(new FileInputStream(args[0])));
-		lexer.setTokenObjectClass("MyToken");
+	    lexer.setTokenObjectClass("MyToken");
 
 	    BParser parser = new BParser(lexer);
 	    parser.setASTNodeType(MyNode.class.getName());
@@ -51,7 +51,7 @@ class Predicate
 
 	    try 
 	    {
-			parser.predicate();
+		parser.predicate();
 		//parser.substitution_mch();
 	    } 
 	    catch (ANTLRException ex) 

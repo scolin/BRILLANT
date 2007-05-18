@@ -80,7 +80,7 @@ public class MyNode extends CommonAST
 
 // Usefull information for ABTools
     protected ABType    Btype = new ABType();
-    protected boolean InImp = false;
+    protected boolean   InImp = false;
 
     static String tokenVocabulary;  
 
@@ -149,13 +149,13 @@ public class MyNode extends CommonAST
     public  ABType getBType()
     { 
 	debugging.println("CLASS MyNode, OP getBType");
-	return Btype;
+	return Btype.clone();
     }
 
     public void setBType(ABType type_) 
     { 
 	debugging.println("CLASS MyNode, OP setBType");
-	Btype = type_; 
+	Btype = type_.clone();
     }
 
     /**

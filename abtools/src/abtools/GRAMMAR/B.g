@@ -7,7 +7,7 @@
 //	Descripton	:	Another B Parser written in ANTLR 2.7.0 and more
 //
 //	
-//	Copyright 1999-2005 Boulanger Jean-Louis
+//	Copyright 1999-2007 Boulanger Jean-Louis
 //
 
 // Releases
@@ -171,7 +171,7 @@ header
 
 // Our Packages
 	import abtools.DEBUGGING.*;
-    import abtools.ANTLR_TOOLS.*;
+        import abtools.ANTLR_TOOLS.*;
 }
 
 

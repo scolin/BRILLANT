@@ -252,8 +252,8 @@ BXML.java BXMLTokenTypes.java : POWalker.g BXML.g
 # Typage 
 BTyping.java BTypingTokenTypes.java : BTokenTypes.java BTyping.g
 	@echo "Generation du Typeur pour le langage B"
-	$(ANTLR) BTyping.g 2> BTyping.g.err
-#	$(ANTLR) -trace Typing.g 2> Typing.g.err
+#	$(ANTLR) BTyping.g 2> BTyping.g.err
+	$(ANTLR) -trace BTyping.g 2> BTyping.g.err
 
 # Generation du GOP
 # -----------------

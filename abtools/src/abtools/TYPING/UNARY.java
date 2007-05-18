@@ -58,4 +58,9 @@ public class UNARY extends ABType
 	return membre1;
     }
 
+    public ABType clone ()
+    {
+       return new UNARY(membre1.clone());
+    }
+
 }   // End of File UNARY.java

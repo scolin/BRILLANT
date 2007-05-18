@@ -25,5 +25,10 @@ public class STRING extends ABType
 	setType("STRING");
     }
 
+    public ABType clone ()
+    {
+       return new STRING();
+    }
+
 
 } // End Of File STRING.java

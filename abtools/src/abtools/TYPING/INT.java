@@ -35,6 +35,10 @@ public class INT extends INTEGER
 	return  new POW(new INTEGER());
     }
 
+    public ABType clone ()
+    {
+       return new INT();
+    }
 
     /** 
      * Fonction de Reduction
@@ -42,7 +46,7 @@ public class INT extends INTEGER
 
     public ABType reduce (ErrorMessage err)
     {
-	return this;
+	return this.clone();
     }
 
 

@@ -18,6 +18,11 @@ import  abtools.DEBUGGING.*;
                  
 public class NATURAL1 extends NATURAL
 {
+    public ABType clone ()
+    {
+       return new NATURAL1();
+    }
+
     /** Fonction de creation de base
      */
     public NATURAL1()  

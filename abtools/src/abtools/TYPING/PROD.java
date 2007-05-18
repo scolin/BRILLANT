@@ -13,6 +13,8 @@
 //	Modify the reduce operation	
 // April 2004
 //      Packaging and restructuring
+// April 2007
+//      Bug correction in REDUCE function
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -20,7 +22,7 @@
 //
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
 
 package abtools.TYPING;
@@ -49,21 +51,24 @@ public class PROD extends INFIXE
     public ABType reduce(ErrorMessage err)
     {
 	//BJL December 2001
-	Class c1 = membre1.getClass();
-	Class c2 = membre2.getClass();
+	Class c1 = member1.getClass();
+	Class c2 = member2.getClass();
  
 	// la regle de reduction est
 	// P(T) * P(R) = P(T*R)
 
         if (c1.isInstance(new POW()) & c2.isInstance(new POW()) )
         {
-		return (new POW( new PROD( membre1.getMembre(),membre2.getMembre()) ));
+		return (new POW( new PROD( member1.getMember(),member2.getMember()) ));
         }
         else
         {
-        	String msg = err.TypeIncompatible(membre1.toString()+"(line"+membre1.getLineNumber()+")",
-        	                                  membre2.toString()+"(line"+membre2.getLineNumber()+")");
-        	return (new Typing_ERROR(msg));
+// BJL April 2007
+// si T * R avec T et R different ca n'implique pas une ERREUR .. pas de réduction possibl
+//		String msg = err.TypeIncompatible(membre1.toString()+"(line"+membre1.getLineNumber()+")",
+//		                                  membre2.toString()+"(line"+membre2.getLineNumber()+")");
+//        	return (new Typing_ERROR(msg));
+		return (this);
         }            
     }
 
@@ -71,36 +76,41 @@ public class PROD extends INFIXE
     // BJL August 2001
     public ABType inverse (ErrorMessage err)
     {
-	return new PROD(membre2.inverse(err), membre1.inverse(err));
+	return new PROD(member2.inverse(err), member1.inverse(err));
     }
 
 
+    public ABType clone ()
+    {
+       return new PROD(member1.clone(), member2.clone());
+    }
+
     public void typingVerification(ErrorMessage err)
     {
-	Class c1 = membre1.getClass();
-	Class c2 = membre2.getClass();
+	Class c1 = member1.getClass();
+	Class c2 = member2.getClass();
 
 
 	if (c1.isInstance(new PROD()))
 	{
-	    membre1.typingVerification(err);
+	    member1.typingVerification(err);
 	}
 	else if (c1.isInstance(new ABType()))
 	{
-	    if (!(membre1.IsDefined() == true))
+	    if (!(member1.IsDefined() == true))
             {
-		System.out.println(err.IdNotDefined(membre1.toString()));
+		System.out.println(err.IdNotDefined(member1.toString()));
             }
 	}
 
 	if (c2.isInstance(new PROD()))
 	{
-	    membre2.typingVerification(err);
+	    member2.typingVerification(err);
 	}
 	else if (c2.isInstance(new ABType()))
 	{
-	    if (!(membre2.IsDefined() == true))
-		System.out.println(err.IdNotDefined(membre2.toString()));
+	    if (!(member2.IsDefined() == true))
+		System.out.println(err.IdNotDefined(member2.toString()));
 	}
     }
 

@@ -3,7 +3,7 @@
 // Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : DEBUG.java
-// Description    :
+// Description    : Management of debug and debug information (to screen, to file, ...)
 //
  
 //

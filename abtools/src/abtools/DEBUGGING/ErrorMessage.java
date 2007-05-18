@@ -5,7 +5,7 @@
 // File           : ErrorMessage.java
 // Description    : Cette classe a pour fonction de gerer et de generer 
 //                  les messages d'erreurs dit "Classique"
-//
+// Copyright      2000-2007
 
 
 // July   2000  v 0.1
@@ -47,6 +47,8 @@ public class ErrorMessage
     static int      NB_MAX_ERRORS = 2000 ; 
     static int      currentError         ;
 
+	static String	my_empty = ""		 ;
+	
     // enable or not
     static boolean  enable = true;
 
@@ -58,8 +60,8 @@ public class ErrorMessage
 
     public ErrorMessage()  
     {
-          currentMessageError = new String[NB_MAX_ERRORS];
-	  currentError        = 0;
+		currentMessageError = new String[NB_MAX_ERRORS];
+		currentError        = 0;
     }
 
 
@@ -68,12 +70,12 @@ public class ErrorMessage
 
     public void Enabling()
     {
-	enable = true;
+		enable = true;
     }
 
     public void Disabling()
     {
-	enable = false;
+		enable = false;
     }
 
     // Add error or warning
@@ -81,13 +83,13 @@ public class ErrorMessage
 
     public String Add (String msg)
     {
-	if (enable)
-	{
-	    currentMessageError[currentError] = msg ;
-	    return currentMessageError[currentError++];
-	}
-	else
-	    return "";
+		if (enable)
+		{
+			currentMessageError[currentError] = msg ;
+			return currentMessageError[currentError++];
+		}
+		else
+			return my_empty;
     }
 
     // WARNING
@@ -123,6 +125,11 @@ public class ErrorMessage
     public String FileNotFound (String id)
     {
 	return Add("Project ERROR : The B file <" + id +"> is not found");
+    }
+
+    public String FileEmpty (String id)
+    {
+	return Add("Project ERROR : The B file <" + id +"> is empty");
     }
 
     // APPLICATION WARNING
@@ -195,15 +202,15 @@ public class ErrorMessage
 
     public String toString() 
     {
-	StringBuffer buff = new StringBuffer(300);
-	int          j    = currentError - 1;
+		StringBuffer buff = new StringBuffer(300);
+		int          j    = currentError - 1;
 
-	while(j >= 0) 
-	{
-	    buff.append(currentMessageError[j--]+"\n");
-	}
+		while(j >= 0) 
+		{
+			buff.append(currentMessageError[j--]+"\n");
+		}
 
-	return buff.toString();
+		return buff.toString();
     }
 
 } // End of file ErrorMessage.java

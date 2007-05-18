@@ -35,4 +35,9 @@ public class CONSTANT extends UNARY
 	setType("CONSTANT");
     }
 
+    public ABType clone ()
+    {
+       return new CONSTANT(membre1.clone());
+    }
+
 }   // End of File CONSTANT.java

@@ -37,6 +37,10 @@ public class NAT extends NATURAL
 	return new POW(new INTEGER());
     }
 
+    public ABType clone ()
+    {
+       return new NAT();
+    }
 
     /** 
      * Fonction de Reduction

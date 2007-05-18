@@ -18,6 +18,11 @@ import  abtools.DEBUGGING.*;
                  
 public class NAT1 extends NAT
 {
+    public ABType clone ()
+    {
+       return new NAT1();
+    }
+
     /** Fonction de creation de base
      */
     public NAT1()  

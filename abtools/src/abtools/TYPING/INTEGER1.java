@@ -37,6 +37,11 @@ public class INTEGER1 extends INTEGER
 	return new INTEGER();
     }
 
+    public ABType clone ()
+    {
+       return new INTEGER1();
+    }
+
     /** 
      * Fonction de Reduction
      **/

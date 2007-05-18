@@ -5,17 +5,18 @@
 //	
 
 // RELEASES
-//	December 2000	Creation	v 0.1
-//      July     2004   Stabilized      v 0.2
+//	December 2000	Creation	  v 0.1
+//      July     2004   Stabilized        v 0.2
+//      March    2007   Little correction v 0.3
 
 
 Ce repertoire contient l'ensemble des sources permettant de realiser 
 le debuggage au sein de l'environnement ABTools.
 
 	ErrorMessage.java :
-         Gestion des messages d'erreurs et génération du fichier
+         Gestion des messages d'erreurs et generation du fichier
 
 	DEBUG.java :
-         Active/desactive le mode "débugging"
+         Active/desactive le mode "debugging"
 
 // End of file README.txt

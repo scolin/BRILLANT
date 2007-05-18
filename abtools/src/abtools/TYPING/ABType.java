@@ -156,9 +156,13 @@ public class ABType
 	return this;
     }
 
-    public ABType getMembre ()
+    public ABType getMember ()
     {
 	return this;
     }
 
+    public ABType clone()
+    {
+	return new ABType();
+    }
 } /* End of class ABType.java */

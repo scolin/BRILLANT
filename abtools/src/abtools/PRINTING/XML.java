@@ -1,4 +1,4 @@
-ea// 
+// 
 // 	Author		:	Boulanger Jean-Louis	
 //	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	XML.java

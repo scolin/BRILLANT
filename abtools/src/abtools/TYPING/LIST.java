@@ -40,8 +40,8 @@ public class LIST extends INFIXE
     public ABType reduce(ErrorMessage err)
     {
 	// Le cas echeant on tente la reduction
-	ABType tmp1 = membre1.reduce(err);
-	ABType tmp2 = membre2.reduce(err);
+	ABType tmp1 = member1.reduce(err);
+	ABType tmp2 = member2.reduce(err);
 
 	// Le compare fonctionne mieux que le simple == entre deux chaines
 	// surprenant mais c'est comme ca
@@ -50,14 +50,14 @@ public class LIST extends INFIXE
 	// tous les autres.
 
 	if      ( tmp1.toString().compareTo(joker.toString())==0 )
-		return(membre2);
+		return(member2);
 	else if ( tmp2.toString().compareTo(joker.toString())==0 ) 
-		return(membre1);
+		return(member1);
 	else if ( tmp1.toString().compareTo(tmp2.toString() )==0 )
-		return(membre2);
+		return(member2);
 	else
 	{
-		String msg = err.TypeIncompatible(tmp1.toString(), membre2.toString());
+		String msg = err.TypeIncompatible(tmp1.toString(), member2.toString());
 		return (new Typing_ERROR(msg));
 	}
 

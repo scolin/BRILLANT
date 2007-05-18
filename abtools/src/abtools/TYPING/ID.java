@@ -32,5 +32,10 @@ public class ID extends ABType
     {
         return new POW (this);
     }
+
+    public ABType clone ()
+    {
+       return new ID();
+    }
                     
 }   // End of File ID.java

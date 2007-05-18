@@ -32,5 +32,10 @@ public class BOOL extends ABType
     {
         return new POW (this);
     }
+
+    public ABType clone ()
+    {
+	return new BOOL();
+    }
                     
 }   // End of File BOOL.java

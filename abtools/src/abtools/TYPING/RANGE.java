@@ -38,7 +38,12 @@ public class RANGE extends INFIXE
  
     public ABType reduce (ErrorMessage err)
     {
-        return (new LIST(this.membre1,this.membre2)).reduce(err) ;
+        return (new LIST(this.member1,this.member2)).reduce(err) ;
     } 
+
+    public ABType clone ()
+    {
+       return new RANGE( member1.clone(), member2.clone());
+    }
 
 } // End Of File RANGE.java
