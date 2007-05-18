@@ -11,7 +11,8 @@ imps=$(wildcard *.imp)
 # BXML files 
 xmls=$(wildcard *.xml)
 
-phxs=$(wildcard *.phx)
+POGLOB=*
+phxs=$(wildcard $(POGLOB).phx)
 
 
 # System commands
