@@ -1,0 +1,18 @@
+MACHINE
+	t2
+
+VARIABLES
+	tt
+
+INVARIANT
+	tt : BOOL
+
+INITIALISATION
+	tt := FALSE
+
+OPERATIONS
+
+TT = 
+	tt := FALSE
+
+END
