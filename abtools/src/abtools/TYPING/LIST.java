@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : LIST.java
 // Description    : 
@@ -11,6 +11,8 @@
 //       Creation
 // April 2004
 //       Packaging and restructuring
+// May 2007
+//       add cloning
 
 package abtools.TYPING;
 
@@ -25,13 +27,13 @@ public class LIST extends INFIXE
      */
     public LIST()  
     {
-	setType(",");
+		setType(",");
     }
 
     public LIST(ABType t1,ABType t2)  
     {
-	super(t1,t2);
-	setType(",");
+		super(t1,t2);
+		setType(",");
     }
 
     /** Fonction de Reduction
@@ -40,8 +42,8 @@ public class LIST extends INFIXE
     public ABType reduce(ErrorMessage err)
     {
 	// Le cas echeant on tente la reduction
-	ABType tmp1 = member1.reduce(err);
-	ABType tmp2 = member2.reduce(err);
+		ABType tmp1 = (member1.clone()).reduce(err);
+		ABType tmp2 = (member2.clone()).reduce(err);
 
 	// Le compare fonctionne mieux que le simple == entre deux chaines
 	// surprenant mais c'est comme ca
@@ -49,18 +51,18 @@ public class LIST extends INFIXE
 	// Plusieurs cas, car il y a la notion de joker, qui est un type compatible avec
 	// tous les autres.
 
-	if      ( tmp1.toString().compareTo(joker.toString())==0 )
-		return(member2);
-	else if ( tmp2.toString().compareTo(joker.toString())==0 ) 
-		return(member1);
-	else if ( tmp1.toString().compareTo(tmp2.toString() )==0 )
-		return(member2);
-	else
-	{
-		String msg = err.TypeIncompatible(tmp1.toString(), member2.toString());
-		return (new Typing_ERROR(msg));
+		if      ( tmp1.toString().compareTo(joker.toString())==0 )
+			return(member2);
+		else if ( tmp2.toString().compareTo(joker.toString())==0 ) 
+			return(member1);
+		else if ( tmp1.toString().compareTo(tmp2.toString() )==0 )
+			return(member2);
+		else
+		{
+			String msg = err.TypeIncompatible(tmp1.toString(), member2.toString());
+			return (new Typing_ERROR(msg));
+		}
 	}
 
-    }
-
+	
 } // End Of File LIST.java

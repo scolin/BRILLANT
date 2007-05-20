@@ -112,12 +112,12 @@ class TreeWalker extends ExpressionTreeWalker;
 options
 {
 	importVocab 	= BPrime;
-    buildAST 	    = false;
-    ASTLabelType 	= "MyNode";
+    	buildAST 	= false;
+    	ASTLabelType 	= "MyNode";
  
         // Copied following options from java grammar.
-    codeGenMakeSwitchThreshold = 3;
-    codeGenBitsetTestThreshold = 4;
+    	codeGenMakeSwitchThreshold = 3;
+    	codeGenBitsetTestThreshold = 4;
 
 	k = 1;
 }

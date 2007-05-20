@@ -27,7 +27,7 @@ public class NATURAL1 extends NATURAL
      */
     public NATURAL1()  
     {
-	setType("NATURAL1");
+		setType("NATURAL1");
     }
 
 

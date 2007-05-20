@@ -5,12 +5,15 @@
 // 	File		:	ExpressionTreeWalker.g
 //	Descripton	:	Tree Walker for Another's B Parser written in ANTLR
 //	
-//	Copyright 2004-2005 Boulanger Jean-Louis
+//	Copyright 2004-2007 Boulanger Jean-Louis
 //
 
 // Releases
 //  November  2004  v 1.0
 //      - Creation
+//  May 2007 
+//      - pretty printing
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -37,9 +40,9 @@ header
 	import antlr.DumpASTVisitor;
 
 // our packages
-    import abtools.DEBUGGING.*;
-    import abtools.ANTLR_TOOLS.*;
-    import abtools.PRINTING.*;
+    	import abtools.DEBUGGING.*;
+    	import abtools.ANTLR_TOOLS.*;
+    	import abtools.PRINTING.*;
 }
 
 // Define a Tree Walker
@@ -49,12 +52,12 @@ class ExpressionTreeWalker extends TreeParser;
 options
 {
 	importVocab 	= BPrime;
-    buildAST 	    = false;
-    ASTLabelType 	= "MyNode";
+    	buildAST 	= false;
+    	ASTLabelType 	= "MyNode";
  
         // Copied following options from java grammar.
-    codeGenMakeSwitchThreshold = 3;
-    codeGenBitsetTestThreshold = 4;
+    	codeGenMakeSwitchThreshold = 3;
+    	codeGenBitsetTestThreshold = 4;
 
 	k = 1;
 }
@@ -97,7 +100,7 @@ options
 
 	public		int ADA			= 10;
 	public		int C			= 11;
-    public      int JAVA        = 12;
+    	public      	int JAVA        	= 12;
 
 	protected	int currenttarget	= ASCII;
 
@@ -127,10 +130,10 @@ options
 		if (target == ASCII) 
 			out = new OutASCII();
 		else if (target == XML)
-            out = new OUT();
-        else if (target == TEX)
-            out = new OutTEX();
-        else
+            		out = new OUT();
+        	else if (target == TEX)
+            		out = new OutTEX();
+        	else
 		{
 			errors.Internal		(	module,
                                     "la cible " + target + " n'existe pas (fct:selectTarget)"
@@ -161,8 +164,8 @@ options
 	
 	protected	StringBuffer myBuffer;
 
-    public String toString()
-    {
+    	public String toString()
+    	{
 		return myBuffer.toString();
 	}
  
@@ -198,47 +201,47 @@ options
 
 	void printToStringln(String st)
 	{
-	 debug.println(st);
+	 	debug.println(st);
 
-	 if (st.compareTo("")!=0)
-	 {
-         myBuffer.append(st+"\n");
-         myBuffer.append(index.toString());
-	 }
-	 else
-	 {
-		myBuffer.append("\n");
- 		myBuffer.append(index.toString());
-	 }
+	 	if (st.compareTo("")!=0)
+	 	{
+         		myBuffer.append(st+"\n");
+         		myBuffer.append(index.toString());
+	 	}
+	 	else
+	 	{
+			myBuffer.append("\n");
+ 			myBuffer.append(index.toString());
+	 	}
 	}
 
 	void printToString(MyNode node)
 	{
-	 debug.print(node.toString());
+	 	debug.print(node.toString());
 
-	 if (node==null)
-	 {
-	     errors.Internal(module, " Treewalker PB it's a null node");
-	 }
-	 else 
-	 {
-	     myBuffer.append(node.getText());
-	 }
+	 	if (node==null)
+	 	{
+	     		errors.Internal(module, " Treewalker PB it's a null node");
+	 	}
+	 	else 
+	 	{
+	     		myBuffer.append(node.getText());
+	 	}
 	}
 
 	void printToStringln(MyNode node)
 	{
-	 debug.println(node.toString());
+	 	debug.println(node.toString());
 
-	 if (node==null)
-	 {
-	     errors.Internal(module, " Treewalker PB it's a null node");
-	 }
-	 else 
-	 {
-         myBuffer.append(node.getText()+"\n");
-	     myBuffer.append(index.toString());
-	 }
+	 	if (node==null)
+	 	{
+	     		errors.Internal(module, " Treewalker PB it's a null node");
+	 	}
+	 	else 
+	 	{
+         		myBuffer.append(node.getText()+"\n");
+	     		myBuffer.append(index.toString());
+		}
  	}
 
 }
@@ -383,7 +386,7 @@ list_identifier	:
     ;
 
 listPredicate	:
-            #(tt:B_COMMA
+            #(tt:ELEM_SET
 		 		listPredicate
 {
 	printToString(out.Separator(tt.getText()));
@@ -903,7 +906,7 @@ cvalue_set	:		#(t1:B_SUCH
 }
 			 		predicate
 				)
-			|	#(t2:B_COMMA
+			|	#(t2:ELEM_SET
 			 		cvalue_set
 {
 	printToString(out.Separator(t2.getText()));

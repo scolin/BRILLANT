@@ -23,6 +23,10 @@
 //  August   2005
 //      - Correct Identifer rules by introduction of protected rules
 //        called DIGIT and ALPHA 
+//  May 2007
+//      - Pretty printing
+//      - Modification de la prise en compte des ensembles d'elements
+
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -45,7 +49,7 @@ header
 
 // Our Packages
 	import abtools.DEBUGGING.*;
-    import abtools.ANTLR_TOOLS.*;
+    	import abtools.ANTLR_TOOLS.*;
 }
 
 /**
@@ -58,16 +62,16 @@ header
 class ExpressionParser extends Parser;
 options 
 {
-    exportVocab			        =	ExpressionLexer;// Call its vocabulary "predicate" 
-    k				            =	2;		        // k tokens lookahead
+    exportVocab			=	ExpressionLexer;	// Call its vocabulary "predicate" 
+    k				=	2;		        // k tokens lookahead
 
-    codeGenMakeSwitchThreshold 	= 	2;  		    // Some optimizations
+    codeGenMakeSwitchThreshold 	= 	2;  		    	// Some optimizations
     codeGenBitsetTestThreshold 	= 	3;
 
-    //defaultErrorHandler = false;                  // Don't generate parser error handlers
+    //defaultErrorHandler = false;                  		// Don't generate parser error handlers
 
-    buildAST 			        = 	true;
-    ASTLabelType 		 	    = 	"MyNode";
+    buildAST 			= 	true;
+    ASTLabelType 		= 	"MyNode";
 } 
 
 
@@ -111,7 +115,7 @@ analyse_expression :
     |	 /* Empty source files are *not* allowed.  */
         {
             System.err.println ( "Warning : Empty expression !" );
-            errors.WSyntaxic   ( module, "The file is empty" );
+            errors.WSyntaxic   ( module, "Expression is empty" );
         }
     ;
 
@@ -120,7 +124,7 @@ analyse_predicate :
     |	 /* Empty source files are *not* allowed.  */
         {
             System.err.println ( "Warning : Empty predicate !" );
-            errors.WSyntaxic   ( module, "The file is empty" );
+            errors.WSyntaxic   ( module, "Predicat is empty" );
         }
     ;
 
@@ -185,18 +189,21 @@ listRecord	:
  *
  * On change le : en SELECTOR pour retirer les conflits dans les treewalker
  **/
-a_record	:		
+a_record	:	
                 (B_IDENTIFIER B_INSET^) => B_IDENTIFIER a:B_INSET^ {#a.setType(B_SELECTOR);} cfunctional_set
-			|	cfunctional_set
-			|	is_struct
-		;
+	|	cfunctional_set
+	|	is_struct
+;
 
 
 listPredicate	:
         predicate 
         ( 
-            B_COMMA^ 
-            predicate 
+{
+System.out.println("ListPredicate");
+}
+            b:B_COMMA^  {#b.setType(ELEM_SET);} 
+            predicate
         )*
 ;
 
@@ -267,108 +274,118 @@ new_predicate	:
 
 // PREDICATE => No typing
 predicate	:
-		        clogical_1 		
-				( 	B_IMPLIES^
-					clogical_1
-				)*
-    ;
+	clogical_1 	
+	( 	B_IMPLIES^
+		clogical_1
+	)*
+;
 
 clogical_1	:
-		        clogical_2 
-				( 
-					(	"or"^  
-					| 	B_AND^ 
-					)
-			 		clogical_2
-				)*
-    ;
+	clogical_2 
+	( 
+		(	"or"^  
+		| 	B_AND^ 
+		)
+		clogical_2
+	)*
+;
 
 // On inhibe juste le typing
 clogical_2	:
-		        csubset_description
-			 	( 
-					( 	
-                            B_EQUIV^ 
-				    	|	B_EQUAL^  
-					) 
-					csubset_description
-				)*
-    ;
+	csubset_description
+	( 
+		( 	
+                	B_EQUIV^ 
+		|	B_EQUAL^  
+		) 
+		csubset_description
+	)*
+;
 
 csubset_description:
-		        cextended_pair
-				(
-					( 
-						B_SUBSET^
-					|	B_NOTSUBSET^
-					|	B_STRICTSUBSET^
-					|	B_NOTSTRICTSBSET^
-					)
-					carithmetic_3
-				)*
-    ;
+// May 2007
+// BJL : probleme entre x,y : X et x,y
+	(cextended_pair 
+	 ( 
+				B_SUBSET^
+				|	B_NOTSUBSET^
+				|	B_STRICTSUBSET^
+				|	B_NOTSTRICTSBSET^
+				)) =>
+		( cextended_pair
+			(
+				( 
+					B_SUBSET^
+				|	B_NOTSUBSET^
+				|	B_STRICTSUBSET^
+				|	B_NOTSTRICTSBSET^
+				)
+				carithmetic_3
+			)
+		)
+	|	carithmetic_3
+;
 
 cextended_pair	:
-		        carithmetic_3	
-				( 
-					a:B_COMMA^ 
+		carithmetic_3	
+		( 
+			a:B_COMMA^ 
 {
 	#a.setType(LIST_VAR);
 }
-					carithmetic_3 
-				)*
+			carithmetic_3 
+		)*
 ;
 
 carithmetic_3	:
                 csequence_description
-				(
-					(
-						B_LESS^
-					|	B_GREATER^
-					|	B_NOTEQUAL^
-					|	B_LESSTHANEQUAL^
-					|	B_GREATERTHANEQUAL^
-					) 
-					csequence_description
-				)*
+		(
+			(
+				B_LESS^
+			|	B_GREATER^
+			|	B_NOTEQUAL^
+			|	B_LESSTHANEQUAL^
+			|	B_GREATERTHANEQUAL^
+			) 
+			csequence_description
+		)*
 ;
 
 csequence_description:
                 cset_description 
-				(
-					(	B_CONCATSEQ^
-					|	B_PREAPPSEQ^
-					|	B_APPSEQ^
-					|	B_PREFIXSEQ^
-					|	B_SUFFIXSEQ^
-					) 
-					cset_description
-				)*
+		(
+			(	B_CONCATSEQ^
+			|	B_PREAPPSEQ^
+			|	B_APPSEQ^
+			|	B_PREFIXSEQ^
+			|	B_SUFFIXSEQ^
+			) 
+			cset_description
+		)*
 ;
-
 
 //	Afin de traiter le cas particulier de bool(xx:INT) qui 
 //	n'est pas permis pour f(x+1)
 //	On a une expression dans bool(E) car il peut y avoir l'appartenance
 cset_description :
                 "bool"^ B_LPAREN! expression B_RPAREN!
-			|	cfunctional_set
+	|	cfunctional_set
 ;
 
 cfunctional_set	:
                 cfunctional_const_set 
-				(
-					(	B_RELATION^
-					|	B_PARTIAL^
-					|	B_TOTAL^
-					|	B_PARTIAL_INJECT^
-					|	B_TOTAL_INJECT^
-					|	B_PARTIAL_SURJECT^
-					|	B_TOTAL_SURJECT^
-					|	B_BIJECTION^
-					)
-		   			cfunctional_const_set
-				)*
+		(
+			(	B_RELATION^
+			|	B_PARTIAL^
+			|	B_TOTAL^
+			|	B_PARTIAL_INJECT^
+			|	B_TOTAL_INJECT^
+			|	B_PARTIAL_SURJECT^
+			|	B_TOTAL_SURJECT^
+			|	B_BIJECTION^
+			)
+			cfunctional_const_set
+		)*
 ;
 
 cfunctional_const_set:
@@ -409,33 +426,38 @@ carithmetic_1	:
 ;
 
 carithmetic_2	:
-                cbases 	( (B_ADD^ | B_MINUS^) 			cbases)*
+                cbases 		( (B_ADD^ | B_MINUS^) 		cbases)*
 ;
 
 // Dans la regle suivante on remplace <t,u> par [t,u]
 cbases		:
-                B_SEQEMPTY
-			|	B_BRACKOPEN^ 	listPredicate B_BRACKCLOSE!
-			|	c:B_LESS^       {#c.setType(B_BRACKOPEN);}	listPredicate B_GREATER!
-			|	basic_sets
-			|	cbasic_value (B_RANGE^ carithmetic_0)?		// Il y avait predicate
-			|	B_EMPTYSET
-			|	B_CURLYOPEN^ cvalue_set B_CURLYCLOSE!
-			|	quantification
-			|	q_lambda
+                	B_SEQEMPTY
+		|	B_BRACKOPEN^ 					listPredicate B_BRACKCLOSE!
+		|	c:B_LESS^       {#c.setType(B_BRACKOPEN);}	listPredicate B_GREATER!
+		|	basic_sets
+		|	cbasic_value 	(B_RANGE^ carithmetic_0)?		// Il y avait predicate
+		|	B_EMPTYSET
+		|	B_CURLYOPEN^ 	cvalue_set 		B_CURLYCLOSE!
+		|	quantification
+		|	q_lambda
 ;
 
 // Dans un ensemble il peut y avoir 
 cvalue_set	:
-                (alist_var B_SUCH) 	=> alist_var 	 B_SUCH^  expression
-            |	    			       predicate 	(B_COMMA^ predicate)*
+                	(alist_var B_SUCH) 	=> 	alist_var 	 B_SUCH^  expression
+// BJL - May 2007 retrait suite a probleme, passage a listpredicate 
+//       |	    			       		predicate 	(B_COMMA^ predicate)*
+	|						listPredicate
+{
+System.out.println("Predicate - CURLYOPEN - list de predicat");
+}
 ;
 
 // Dans la egle on renomme +aa en unary_add aa idem avec -
 cbasic_value	:
-                a:B_ADD^   {#a.setType(UNARY_ADD);} 	cunary_basic_value_inverted
+                		a:B_ADD^   {#a.setType(UNARY_ADD);} 	cunary_basic_value_inverted
 			|	b:B_MINUS^ {#b.setType(UNARY_MINUS);} 	cunary_basic_value_inverted
-			|						                    cunary_basic_value_inverted
+			|			                    	cunary_basic_value_inverted
 			|	B_ASTRING
 			|	is_record
 			|	"TRUE"^ 
@@ -466,43 +488,44 @@ predInvertedParamInvertedQuoted:
 ;
 
 predInvertedParamInverted:	
-        predInvertedParam (B_TILDE^)?
+ 			       	predInvertedParam (B_TILDE^)?
 		;
 
-predInvertedParam:		
-        predParentInverted (B_LPAREN^ list_New_Predicate B_RPAREN!)*
+predInvertedParam:
+				predParentInverted (B_LPAREN^ list_New_Predicate B_RPAREN!)*
 		;
 
 // For all functor who are reserved word in B grammar.
 // in some case I can write ran(f) or ran f
-predParentInverted:	
-                    r:"ran"^  {#r.setType(B_RAN);}  	pred_parent (B_TILDE^)? 
-				|   n:"not"^  {#n.setType(B_NOT);}  	pred_parent (B_TILDE^)?
-				|   d:"dom"^  {#d.setType(B_DOM);}  	pred_parent (B_TILDE^)?
-                |   e:"min"^  {#e.setType(B_MIN);}  	pred_parent (B_TILDE^)?
-                |   f:"max"^  {#f.setType(B_MAX);}  	pred_parent (B_TILDE^)?
-                |   g:"card"^ {#g.setType(B_CARD);}  	pred_parent (B_TILDE^)?
-                |   				                pred_parent (B_TILDE^)?
-						 
+predParentInverted:
+	(	
+                    r:"ran"^  {#r.setType(B_RAN);}  	 
+		|   n:"not"^  {#n.setType(B_NOT);}  	
+		|   d:"dom"^  {#d.setType(B_DOM);} 
+                |   e:"min"^  {#e.setType(B_MIN);}  
+                |   f:"max"^  {#f.setType(B_MAX);}
+                |   g:"card"^ {#g.setType(B_CARD);} 	 
+        )?
+        pred_parent (B_TILDE^)?
 ;
 
 pred_parent	:
                 c:B_LPAREN^ {#c.setType(PARENT);}
                     pred_func_composition
-				B_RPAREN!
-			|	nameRenamedDecorated 
+		B_RPAREN!
+	|	nameRenamedDecorated 
 ;
 
 pred_func_composition:
                 predicate 
-				( 
-					(	B_SEMICOLON^ 
-					| 	B_PARALLEL^
+			( 
+				(	B_SEMICOLON^ 
+				| 	B_PARALLEL^
 // Il y avait ca juste pour les predicats si pb il faudra verifier pour expression
-//					|	B_COMMA^
-					) 
-					predicate
-				)* 
+//				|	B_COMMA^
+				) 
+				predicate
+			)* 
 ;
 
 //
@@ -513,97 +536,112 @@ expression
     options {defaultErrorHandler = true;} 			// let ANTLR handle errors
 :
                 logical_1 		(B_IMPLIES^		logical_1)*
-		;
+;
 
 logical_1	:
                 logical_2 		(("or"^ | B_AND^) 	logical_2)*
-		;
+;
 
-logical_2	:		subset_description
-				( 
-                  ( 	B_EQUIV^ 
-				    |	B_EQUAL^  
-				    |	B_INSET^	// Il faut pouvoir prendre en compte f(xx) : T
-				  )   
-				  subset_description
-				)*
-		;
+logical_2	:
+	subset_description
+	( 
+                ( 	B_EQUIV^ 
+		|	B_EQUAL^  
+		)   
+		subset_description
+	)*
+;
 
 subset_description:
-                extended_pair
+// May 2007
+// BJL : probleme entre x,y : X et x,y
+		(extended_pair
 				(
 					( 	B_SUBSET^
 					|	B_NOTSUBSET^
 					|	B_STRICTSUBSET^
 					|	B_NOTSTRICTSBSET^
+					|	B_INSET^	// Il faut pouvoir prendre en compte f(xx) : T
 					)
 					arithmetic_3
-				)*
-		;
+				)
+		) =>
+		( extended_pair
+			(
+				( 	B_SUBSET^
+				|	B_NOTSUBSET^
+				|	B_STRICTSUBSET^
+				|	B_NOTSTRICTSBSET^
+				|	B_INSET^	// Il faut pouvoir prendre en compte f(xx) : T
+				)
+				arithmetic_3
+			)
+		)
+	|	arithmetic_3
+;
 
 extended_pair	:
                 arithmetic_3
-				( 
-					a:B_COMMA^ 
+		( 
+			a:B_COMMA^ 
 {
 	#a.setType(LIST_VAR);
 }	
-					arithmetic_3
-				)*
-		;
+			arithmetic_3
+		)*
+;
 
 
 
 arithmetic_3	:
                 sequence_description
-				( 
-					(	B_NOTINSET^
-					|	B_LESS^
-					|	B_GREATER^
-					|	B_NOTEQUAL^
-					|	B_LESSTHANEQUAL^
-					|	B_GREATERTHANEQUAL^
-					)
-					sequence_description
-				)*
-		;
+			( 
+				(	B_NOTINSET^
+				|	B_LESS^
+				|	B_GREATER^
+				|	B_NOTEQUAL^
+				|	B_LESSTHANEQUAL^
+				|	B_GREATERTHANEQUAL^
+				)
+				sequence_description
+			)*
+;
 
 sequence_description:
                 set_description 
-				(
-					(	B_CONCATSEQ^
-					|	B_PREAPPSEQ^
-					|	B_APPSEQ^
-					|	B_PREFIXSEQ^
-					|	B_SUFFIXSEQ^
-					)
-				 	set_description
-				)*
-		;
+			(
+				(	B_CONCATSEQ^
+				|	B_PREAPPSEQ^
+				|	B_APPSEQ^
+				|	B_PREFIXSEQ^
+				|	B_SUFFIXSEQ^
+				)
+			 	set_description
+			)*
+;
 
 set_description :
                 "bool"^ B_LPAREN! expression B_RPAREN!
 							//	Afin de traiter le cas particulier de bool(xx:INT) qui 
 							//	n'est pas permis pour f(x+1)
-			|
-				functional_set
-		;
+	|	functional_set
+;
 
 functional_set	:
                 functional_const_set 
-				( 
-					(
-						B_RELATION^
-					|	B_PARTIAL^
-					|	B_TOTAL^
-					|	B_PARTIAL_INJECT^
-					|	B_TOTAL_INJECT^
-					|	B_PARTIAL_SURJECT^
-					|	B_TOTAL_SURJECT^
-					|	B_BIJECTION^
-					)
-					functional_const_set
-				)*
+			( 
+				(
+					B_RELATION^
+				|	B_PARTIAL^
+				|	B_TOTAL^
+				|	B_PARTIAL_INJECT^
+				|	B_TOTAL_INJECT^
+				|	B_PARTIAL_SURJECT^
+				|	B_TOTAL_SURJECT^
+				|	B_BIJECTION^
+				)
+				functional_const_set
+			)*
 ;
 
 functional_const_set:
@@ -654,7 +692,7 @@ arithmetic_1	:
     arithmetic_2 	
     ( 
         (
-            B_DIV^   
+            B_DIV^
         |   "mod"^
         )
         arithmetic_2
@@ -673,7 +711,7 @@ arithmetic_2:
 ;
 
 bases		:
-                basic_sets
+		                basic_sets
 			|	basic_value 				(B_RANGE^ 	arithmetic_0)?
 			|	B_SEQEMPTY
 			|	B_BRACKOPEN^ 				listPredicate 	B_BRACKCLOSE!
@@ -687,23 +725,29 @@ bases		:
 // Dans un ensemble il peut y avoir 
 // Decembre 2000, un seul B_SUCH
 value_set	:
-            (alist_var B_SUCH) 	=> alist_var 	(B_SUCH^  expression)
-    |	            			   predicate 	(B_COMMA^ predicate)*
-		;
+            (alist_var B_SUCH) 	=> 	alist_var 	(B_SUCH^  expression)
+// May 2007 - BJL 
+//    |	            		 	predicate 	(B_COMMA^ predicate)*
+	|				listPredicate
+{
+System.out.println("CURLYOPEN - list de predicat");
+}
+	;
 
 basic_value	:
-                a:B_ADD^   {#a.setType(UNARY_ADD);} 	unary_basic_value_inverted
+		                a:B_ADD^   {#a.setType(UNARY_ADD);} 	unary_basic_value_inverted
 			|	b:B_MINUS^ {#b.setType(UNARY_MINUS);} 	unary_basic_value_inverted
 			|						unary_basic_value_inverted
 			|	B_ASTRING
 			|	is_record
 			|	"TRUE"^ 
 			|	"FALSE"^
-		;
+;
 
 // On a eu un cas ff~(..)~[ .. ]~
-unary_basic_value_inverted:	unary_basic_value (B_TILDE^)?
-			;
+unary_basic_value_inverted:
+	unary_basic_value (B_TILDE^)?
+;
 
 unary_basic_value:
     expInvertedParamInvertedQuoted 
@@ -740,13 +784,15 @@ expInvertedParam:
 ;
 
 expParentInverted	:
-                    r:"ran"^  {#r.setType(B_RAN);} 	expression_parent (B_TILDE^)?
-				| 	n:"not"^  {#n.setType(B_NOT);} 	expression_parent (B_TILDE^)?
-				|	d:"dom"^  {#d.setType(B_DOM);} 	expression_parent (B_TILDE^)?
-                |   e:"min"^  {#e.setType(B_MIN);}  expression_parent (B_TILDE^)?
-                |   f:"max"^  {#f.setType(B_MAX);}  expression_parent (B_TILDE^)?
-                |   g:"card"^ {#g.setType(B_CARD);} expression_parent (B_TILDE^)?
-				|					                expression_parent (B_TILDE^)?
+	(
+                    r:"ran"^  {#r.setType(B_RAN);}
+		|   n:"not"^  {#n.setType(B_NOT);}
+		|   d:"dom"^  {#d.setType(B_DOM);}
+                |   e:"min"^  {#e.setType(B_MIN);} 
+                |   f:"max"^  {#f.setType(B_MAX);} 
+                |   g:"card"^ {#g.setType(B_CARD);} 
+	)?
+	expression_parent (B_TILDE^)?
 ;
 
 expression_parent:
@@ -856,8 +902,9 @@ dummy 		:
     |	UNARY_MINUS
 
     |	APPLY_TO
-    |	B_SELECTOR
+    |	B_SELECTOR	// le quote permettant de choisir un element d'une strucure
     |	LIST_VAR
+    |   ELEM_SET	// Ensemble des elemnts d'un ensemble
     |	PARENT
 
 // Basic Functor        
@@ -867,6 +914,7 @@ dummy 		:
     |   B_MIN
     |   B_MAX
     |   B_CARD
+    |   B_MOD
 ;
 
 // My Expression lexer

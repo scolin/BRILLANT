@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : NATURAL.java
 // Description    : 
@@ -14,6 +14,8 @@
 // April 2004
 //       Add Package structuration
 //       Correct bug inheritance
+// May 2007 
+//       Add cloning
 
 package abtools.TYPING;
 
@@ -25,7 +27,7 @@ public class NATURAL extends INTEGER
      */
     public NATURAL()  
     {
-	setType("NATURAL");
+		setType("NATURAL");
     }
 
 
@@ -51,7 +53,7 @@ public class NATURAL extends INTEGER
 
     public ABType reduce (ErrorMessage err)
     {
-	return new INTEGER();
+		return new INTEGER();
     }
 
    public ABType clone()

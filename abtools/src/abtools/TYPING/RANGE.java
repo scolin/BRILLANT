@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : RANGE.java
 // Description    : 
@@ -11,6 +11,8 @@
 //       Creation
 // April 2004
 //       Packaging and Restructuring
+// May 2007
+//       Add cloning 
 
 package abtools.TYPING;
 
@@ -24,13 +26,13 @@ public class RANGE extends INFIXE
      */
     public RANGE()  
     {
-	setType("RANGE");
+		setType("RANGE");
     }
 
     public RANGE( ABType t1,ABType t2)  
     {
-	super(t1,t2);
-	setType("RANGE");
+		super(t1,t2);
+		setType("RANGE");
     }
 
     /** Fonction de Reduction

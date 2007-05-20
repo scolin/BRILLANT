@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : STRUCT.java
 // Description    : 
@@ -11,6 +11,8 @@
 //       Creation
 // April 2004
 //       Restructuring and Packaging
+// May 2007
+//       Add cloning
 
 package abtools.TYPING;
 
@@ -23,14 +25,19 @@ public class STRUCT extends UNARY
      */
     public STRUCT()  
     {
-	super();
-	setType("STRUCT");
+		super();
+		setType("STRUCT");
     }
 
     public STRUCT( ABType t1)  
     {
-	super(t1);
-	setType("STRUCT");
+		super(t1);
+		setType("STRUCT");
     }
 
+	public ABType clone ()
+	{
+		return new STRUCT(membre1.clone());
+	}
+	
 } // End Of File STRUCT.java

@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : INFIXE.java
 // Description    : 
@@ -13,6 +13,8 @@
 //       Add Member operations
 // April 2004     v 0.2
 //       Packaging and restructuring
+// May 2007
+//       Add cloning
 
 package abtools.TYPING;
 
@@ -27,36 +29,35 @@ public class INFIXE extends ABType
      */
     public INFIXE()  
     {
-	member1 = new ABType();
-	member2 = new ABType();
+		member1 = new ABType();
+		member2 = new ABType();
     }
 
     public INFIXE( ABType t1,ABType t2)  
     {
-	member1 = t1;
-	member2 = t2;
+		member1 = t1;
+		member2 = t2;
     }
 
     public ABType getMember ()
     {
-	return member1.clone();
+		return member1.clone();
     }
 
 
     public ABType getMember2 ()
     {
-	return member2.clone();
+		return member2.clone();
     }
 
     public void putMember (ABType t1)
     {
-	member1 = t1;
+		member1 = t1;
     }
-
 
     public void putMember2 (ABType t2)
     {
-	member2 = t2;
+		member2 = t2;
     }
 
     /** Les informations utiles sont transformees en chaine de caractere
@@ -71,18 +72,21 @@ public class INFIXE extends ABType
     */
     public ABType normalize ()
     {
-
-	member1 = member1.normalize();
-	member2 = member2.normalize();
-	return this;
+		member1 = member1.normalize();
+		member2 = member2.normalize();
+		return this;
     }
 
     public ABType reduce (ErrorMessage err)
     {
-
-	member1 = member1.reduce(err);
-	member2 = member2.reduce(err);
-	return this;
+		member1 = (member1.clone()).reduce(err);
+		member2 = (member2.clone()).reduce(err);
+		return this;
     }
 
+    public ABType clone ()
+	{
+		return new INFIXE (member1.clone(), member2.clone());
+	}
+	
 }   // End of File INFIXE.java

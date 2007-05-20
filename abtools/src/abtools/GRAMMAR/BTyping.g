@@ -97,7 +97,13 @@
 //              - pretty printing 
 //              - analysis for BUG number 20
 //              - add a message error link to INVARIANT Clause
-//
+// May          2007
+//              - Pretty print
+//              - correct BUG for typing {1,2}
+
+
+
+
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
 //
@@ -300,7 +306,7 @@ options
 			System.out.println(errors.IdMultipleDefined(name.getText()+"(line "+name.getLineNum()+")")); 
 		else
 		{
-			name.setBType(type.reduce(errors));
+			name.setBType((type.clone()).reduce(errors));
 			symbolTable.add(name.getText(),(MyNode)name);
 		}
 	}
@@ -318,7 +324,7 @@ options
 			System.out.println(errors.IdMultipleDefined(name.getText()+"(line "+name.getLineNum()+")")); 
 		else
 		{
-			name.setBType(type.reduce(errors));
+			name.setBType((type.clone()).reduce(errors));
 			symbolTable.add(name.getText(),(MyNode)name);
 		}
 	}
@@ -342,7 +348,7 @@ options
 				// ensemble non value, on surcharge le type 
 				// et ce qu'il y a dans la table des symboles
 
-	 			name.setBType(type);
+	 			name.setBType(type.clone());
 	 			symbolTable.add(name.getText(),(MyNode)name);
 			}
 			else	// Si il existe dans la table et qu'il est type
@@ -352,7 +358,7 @@ options
 
 System.out.println("adTypeToId "+current.toString() +" T1 "+current.getBType().toString()+ " T2 :" +type.toString());
 
-				ABType tmp  = new EQUAL(current.getBType(), type);
+				ABType tmp  = new EQUAL((current.getBType()).clone(), type.clone());
 
 				// 
 				if (!(typeControle(tmp)))
@@ -371,7 +377,7 @@ System.out.println("adTypeToId "+current.toString() +" T1 "+current.getBType().t
 		}
 		else
 		{
- 			name.setBType(type);
+ 			name.setBType(type.clone());
 			symbolTable.add(name.getText(),(MyNode)name);
 		}
 	}
@@ -404,7 +410,7 @@ debug.println("CLASS Typing, OP searchId, on lui donne le type  =" +type.toStrin
 
 				// ensemble non value, on surcharge le type 
 				// et ce qu'il y a dans la table des symboles
-	 			name.setBType(type);
+	 			name.setBType(type.clone());
 	 			symbolTable.add(name.getText(),(MyNode)name);
 
 				// le type est celui d'entree
@@ -428,7 +434,7 @@ System.out.println("SearchId : A pour type :"+tmp.toString());
 System.out.println("Projet existe");
 
 			boolean trouve  = false;
-			ABType    current = new ABType();
+			ABType  current = new ABType();
 
 			ListAM lam = currentProject.lookupName(filename).getLinked();
 			if (lam != null)
@@ -557,7 +563,7 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
 		// Normalement il faut verifier le type de retour afin de verifier
 		// que tout c'est bien passe ...
 
-		ABType tmp = new EQUAL(name.getBType(), type);
+		ABType tmp = new EQUAL(name.getBType(), type.clone());
 
 		if (typeControle(tmp))
 			name.setBType(type);
@@ -570,7 +576,7 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
  **/
 	protected void transfertType(MyNode source, MyNode target)
 	{
-		ABType tmp = source.getBType();
+		ABType tmp = (source.getBType()).clone();
 		tmp.setLineNumber(target.getLineNum());				// On reaffecte le numero de ligne
 
 		#target.setBType(tmp);
@@ -584,7 +590,7 @@ System.out.println("on a trouve la machine : " + currentname+".mch");
 	{
 		ABType type;
 
-  		ABType tmpType = new EQUAL (tmp1,tmp2);
+  		ABType tmpType = new EQUAL (tmp1.clone(),tmp2.clone());
 
 System.out.println("compatibility "+target.toString() +" t2:"+tmpType.toString());
 
@@ -619,7 +625,7 @@ System.out.println("Begin TypedDeclaratedVariable");
 			try 
 			{
 				list_var_bis(list);
-				type 	= list.getBType();
+				type 	= (list.getBType()).clone();
 				list 	= null;
 
 				// Verification du typage de toutes les variables
@@ -1183,7 +1189,7 @@ sets		:
 // cela permet de rendre uniforme la notation B
 
 sets_declaration:
-                #(B_SEMICOLON  sets_declaration   sets_declaration)
+                		#(B_SEMICOLON  sets_declaration   sets_declaration)
 		| 		#(B_COMMA      sets_declaration   sets_declaration)
 		|		set_declaration	
 		;
@@ -2176,7 +2182,7 @@ func_param returns [ABType type]
 
 list_New_Predicate returns [ABType type]
 {
-		type = new ABType();
+		type 	= new ABType();
 	ABType 	tmp1 	= new ABType();
 	ABType 	tmp2 	= new ABType();
 }
@@ -2626,21 +2632,30 @@ predicate 	returns [ABType theType]
 }
     )
 |    #(o0:B_RAN 
-					newType1 = predicate
+		newType1 = predicate
 { 
 
- 	theType = compatibilityReduceType (#o0, new PROD(new SET(), new SET()), newType1);
+// BJL - May 2007
+// B_RAN prend le second membre d'un produit
 
-// A FAIRE
-//  verifier que c'est un produit
-//  Recuperer la partie droite
+ 	if (newType1.getType().compareTo("PROD")==0)
+ 	{
+ 		theType = newType1.getMember();
+ 	}
+ 	else
+ 	{
+ 		String msg = errors.TypeIncompatible( "ran(f) where f is not a function ",
+ 		                                      newType1.toString(),
+ 		                                      "(line"+newType1.getLineNumber() + ")");
+		theType    = new Typing_ERROR(msg);
+ 	}
 
 	theType.setLineNumber(#o0.getLineNum());				// On reaffecte le numero de ligne
 	#o0.setBType(theType);	
 }
     )
 |	#(o1:B_DOM 
-        newType1 = predicate
+        	newType1 = predicate
 { 
 
 // BJL - April 2007
@@ -2648,7 +2663,7 @@ predicate 	returns [ABType theType]
 
  	if (newType1.getType().compareTo("PROD")==0)
  	{
- 		theType = newType1.getMember();
+ 		theType = newType1.getMember2();
  	}
  	else
  	{
@@ -2892,6 +2907,7 @@ System.out.println("fin GE");
 System.out.println("INSET : t1="+p191.getBType().toString()+" t2="+p192.getBType().toString());
 System.out.println(" " + p191.getBType().toString().compareTo(newType.toString()));
 System.out.println("INSET : t1="+p191.getBType().toString()+" nt="+newType.toString());
+System.out.println("INSET : t2="+p192.getBType().toString()+" nt="+newType1.toString());
 
 
 	// ATTENTION:
@@ -3248,7 +3264,7 @@ theType = newType;
 
 cset_description returns [ABType theType]
 {
-	theType 	= new ABType();
+	theType 		= new ABType();
 	ABType newType  	= new ABType();
 	ABType newType1 	= new ABType();
 }
@@ -3297,8 +3313,9 @@ cset_description returns [ABType theType]
 				)
 			|
 				#(t7:B_CURLYOPEN
-					newType = cvalue_set
+					newType = q12:cvalue_set
 {
+System.out.println("CURLYOPEN : t1="+q12.getBType().toString()+" nt="+newType.toString());
 
  //	theType = new SET(newType.reduce(errors));  
 	theType = newType.reduce(errors);
@@ -3322,7 +3339,7 @@ cset_description returns [ABType theType]
 // Dans un ensemble il peut y avoir 
 cvalue_set returns [ABType type]
 {
-		    type 	= new ABType();
+		type 	= new ABType();
 	ABType 	tmp1	= new ABType();
 	ABType 	tmp2	= new ABType();
 }
@@ -3357,10 +3374,11 @@ cvalue_set returns [ABType type]
 
 }	
 				)
-			|	#(t2:B_COMMA 	
+			|	#(t2:ELEM_SET 	
 					tmp1 = cvalue_set
-					tmp2 = predicate
+					tmp2 = cvalue_set
 {
+System.out.println("ELEM_SET : t1="+tmp1.toString()+" t2="+tmp2.toString());
 
 	type = new LIST(tmp1, tmp2);
 	type.setLineNumber(#t2.getLineNum());				// On reaffecte le numero de ligne

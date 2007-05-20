@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : STRING.java
 // Description    : 
@@ -11,6 +11,8 @@
 //       Creation
 // April 2004
 //       Packaging and Restructuring
+// May 2007
+//       Add cloning
 
 package abtools.TYPING;
 
@@ -22,7 +24,7 @@ public class STRING extends ABType
      */
     public STRING()  
     {
-	setType("STRING");
+		setType("STRING");
     }
 
     public ABType clone ()

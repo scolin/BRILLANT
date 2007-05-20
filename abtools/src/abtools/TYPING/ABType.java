@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : ABType.java
 // Description    : This class introduced the basic behaviors for B TYPE.
@@ -8,16 +8,13 @@
 
 //
 // RELASES
-//
 // March    2000     v 0.0       Creation
-//
 // July     2000     v 0.1       Add Line Number information for error message
-//
 // December 2000     v 0.2	 Add the IsDefined function
-//
 // August   2001     v 0.3       Add the inverse method
-//
 // April    2004     v 0.4       Packaging and restructuring
+// May      2007                 Add Cloning
+//
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -25,7 +22,7 @@
 //
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
 
 
@@ -40,12 +37,12 @@ public class ABType
 
     public void setLineNumber (int num)
     {
-	lineNumber = num;
+		lineNumber = num;
     }
 
     public int getLineNumber ()
     {
-	return lineNumber;
+		return lineNumber;
     }
 
     // Activate or Desactivate Debug information 
@@ -53,17 +50,17 @@ public class ABType
 
     public void Disable_Debugging ()
     {
-	debugging = false;
+		debugging = false;
     }
     
     public void Enable_Debugging ()
     {
-	debugging = true;
+		debugging = true;
     }
     
     public boolean Debug_Grammar ()
     {
-	return debugging;
+		return debugging;
     }
 
 
@@ -74,31 +71,31 @@ public class ABType
      */
     public boolean IsDefined()
     {
-	return  !(textType == "Not Defined");
+		return  !(textType == "Not Defined");
     }
 
     /** Fonction de creation de base
      */
     public ABType()  
     {
-	textType = "Not Defined";
+		textType = "Not Defined";
     }
 
     public void setType (String tt)
     {
-	textType = tt;
+		textType = tt;
     }
 
     public String getType ()
     {
-	return textType;
+		return textType;
     }
 
     /** Possibilite de creer un nouvel ensemble
      */
     public ABType(String new_set)
     {
-	textType = new_set;
+		textType = new_set;
     }
 
     /**
@@ -106,8 +103,8 @@ public class ABType
      **/
     public ABType(String new_set, int num)
     {
-	textType   = new_set;
-	lineNumber = num;
+		textType   = new_set;
+		lineNumber = num;
     }
 
     /** 
@@ -115,12 +112,12 @@ public class ABType
      **/
     public String toString ()
     {
-	return textType;
+		return textType;
     }
 
     public void typingVerification(ErrorMessage err)
     {
-	if (this.IsDefined() == false)
+		if (this.IsDefined() == false)
            System.out.println(err.IdNotDefined(this.toString()));
 
     }
@@ -133,7 +130,7 @@ public class ABType
 
     public ABType normalize ()
     {
-	return this;
+		return this;
     }
 
 
@@ -143,7 +140,7 @@ public class ABType
 
     public ABType reduce (ErrorMessage err)
     {
-	return this;
+		return this;
     }
 
     
@@ -153,16 +150,22 @@ public class ABType
 
     public ABType inverse (ErrorMessage err)
     {
-	return this;
+		return this;
     }
 
     public ABType getMember ()
     {
-	return this;
+		return this;
+    }
+	
+    public ABType getMember2 ()
+    {
+		return this;
     }
 
     public ABType clone()
     {
-	return new ABType();
+		return new ABType();
     }
+
 } /* End of class ABType.java */

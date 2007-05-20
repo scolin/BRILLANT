@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : POW.java
 // Description    : 
@@ -11,6 +11,8 @@
 //       Creation
 // April 2004
 //       Packaging and restructuring
+// May 2007
+//       Add cloning
 
 package abtools.TYPING;
 
@@ -23,14 +25,14 @@ public class POW extends UNARY
      */
     public POW()  
     {
-	super();
-	setType("POW");
+		super();
+		setType("POW");
     }
 
     public POW( ABType t1)  
     {
-	super(t1);
-	setType("POW");
+		super(t1);
+		setType("POW");
     }
 
 } // End Of File POW.java

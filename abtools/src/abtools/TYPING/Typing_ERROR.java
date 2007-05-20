@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : Typing_ERROR.java
 // Description    : A Bad type is introduced and generate an error.
@@ -13,7 +13,8 @@
 //       Packaging and Restructuring
 // July  2004
 //       Finalizing
-
+// May 2007
+//       Add cloning
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
@@ -38,13 +39,13 @@ public class Typing_ERROR extends ABType
 
     public Typing_ERROR()  
     {
-	super("Typing ERROR");
+		super("Typing ERROR");
     }
 
     public Typing_ERROR(String error)  
     {
-	super("Typing ERROR");
-	Message = error;
+		super("Typing ERROR");
+		Message = error;
     }
 
     /** 
@@ -54,7 +55,12 @@ public class Typing_ERROR extends ABType
 
     public String toString ()
     {
-	return getType() + "("+Message+")";
+		return getType() + "("+Message+")";
     }
 
+	public ABType clone()
+	{
+		return this;
+	}
+	
 } /* End of class Typing_ERROR */

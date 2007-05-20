@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : UNARY.java
 // Description    : 
@@ -11,6 +11,8 @@
 //       Creation
 // April 2004
 //       Packaging and Restructuring
+// May 2007
+//       Add cloning
 
 package abtools.TYPING;
 
@@ -25,13 +27,13 @@ public class UNARY extends ABType
      */
     public UNARY()  
     {
-	super("UNARY");
-	membre1 = new ABType();
+		super("UNARY");
+		membre1 = new ABType();
     }
 
     public UNARY( ABType t1)  
     {
-	membre1 = t1;
+		membre1 = t1;
     }
 
     /** Les informations utiles sont transformees en chaine de caractere
@@ -46,16 +48,15 @@ public class UNARY extends ABType
     */
     public ABType normalize ()
     {
-
-	membre1 = membre1.normalize();
-	return this;
+		membre1 = membre1.normalize();
+		return this;
     }
 
     /** Va cherche le membre
      */
     public ABType getMembre ()
     {
-	return membre1;
+		return membre1;
     }
 
     public ABType clone ()

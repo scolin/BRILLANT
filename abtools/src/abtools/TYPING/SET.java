@@ -1,6 +1,6 @@
 //
 // Author         : Boulanger Jean-Louis
-// Email          : jl.boulanger@wanadoo.fr
+// Email          : jean.louis.boulanger@wanadoo.fr
 //
 // File           : SET.java
 // Description    : 
@@ -11,6 +11,8 @@
 //       Creation
 // April 2004
 //       Restructuring and Packaging
+// May   2007
+//       Add Cloning ....
 
 package abtools.TYPING;
               
@@ -39,7 +41,7 @@ public class SET extends UNARY
     public ABType reduce(ErrorMessage err)
     {
         // Le cas echeant on tente la reduction
-        ABType tmp1 = (new POW(membre1)).reduce(err);
+        ABType tmp1 = (new POW(membre1.clone())).reduce(err);
 
         return(tmp1); 
     }                 

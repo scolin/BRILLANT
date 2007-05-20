@@ -7,7 +7,7 @@
 RELEASES
 	January 2003	:	Creation
 	July	2003	:	Mise a jour
-
+	May     2007    :       add Bug
 
 1.Introduce file buffering:
 new JavaLexer( new BufferedInputStream(new FileInputStream( f)) )
@@ -91,4 +91,5 @@ or do I have to do it on an individual node basis?  What about the 'String[]
 names' argument?  What do I actually use to pass in for it?  In other words is
 there something in the Lexer or Parser that I can just pass in here?
 
+F . Correct BUG
 // End of file Todo.txt
