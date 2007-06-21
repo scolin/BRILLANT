@@ -1,4 +1,8 @@
+2007-06-21  Georges Mariano  <mariano@alix.inrets.fr>
 
+	* Avoir un 'make install' (racine bcaml) complètement opérationnel.
+
+	
 - bgsl: crÃ©er un outil de manipulation de gsl, ajouter trm,prd,...
 
 - btyper: rÃ©intÃ©grer au blast actuel
