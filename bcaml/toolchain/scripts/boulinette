@@ -3,15 +3,18 @@
 # In the current directory
 
 # MACHINE components
-mchs=$(wildcard *.mch)
+MCHGLOB=*
+mchs=$(wildcard $(MCHGLOB).mch)
 # REFINEMENT components
-refs=$(wildcard *.ref)
+REFGLOB=*
+refs=$(wildcard $(REFGLOB).ref)
 # IMPLEMENTATION components
-imps=$(wildcard *.imp)
+IMPGLOB=*
+imps=$(wildcard $(IMPGLOB).imp)
 # BXML files 
 xmls=$(wildcard *.xml)
 
-POGLOB=*
+POGLOB=*  # selection des PO par globulation
 phxs=$(wildcard $(POGLOB).phx)
 
 
@@ -76,14 +79,15 @@ check: ## XML checking with rxp
 
 xmlcheck: $(xmls:.xml=.rxp)
 
+preuve: bphox phox
+
 bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
 
-phox:  $(phxs:.phx=.pho) ## Conversion XSLT po/xml->phx
+phox:  $(phxs:.phx=.phi) ## Conversion XSLT po/xml->phx
 
 typing: typing-do ## Typing with btyper
 
 typing-do: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
-
 
 
 latex: latex-clean latex-do latex-post ## LaTeX 
@@ -107,14 +111,15 @@ txt-clean:  # removing previously generated txt-files
 	$(RM) $(txtdir)/$@
 
 txt-do: 
-	$(BOULINETTE) -s -C $(xmldir) txt-clean
-	$(BOULINETTE) -s -C $(xmldir) txt-run	
-	$(BOULINETTE) -s -C $(xmldir) txt-post
+	-@$(BOULINETTE) -s -C $(xmldir) txt-clean
+	-@$(BOULINETTE) -s -C $(xmldir) txt-run	
+	-@$(BOULINETTE) -s -C $(xmldir) txt-post
 
 txt-run: $(xmls:.xml=.txt)
 
 txt-post:
-	$(MKDIR)  $(txtdir) ; $(MV) *.txt $(txtdir)
+	$(MKDIR)  $(txtdir)
+	@$(MV) *.txt $(txtdir)
 
 
 # Proof obligation generation
@@ -129,7 +134,7 @@ gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 clean:
 #	-rm *.log
 
-.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho
+.SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho .phi
 
 .xml.txt: $<
 	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
@@ -141,31 +146,38 @@ clean:
 	-@rxp  -V $< 2> $@
 
 .xml.phx: $<
-	@echo $<
-	-@xsltproc --novalid $(XSLDIR)/bgop2phox.xsl $< > $@
+#	@echo $<
+	-@xsltproc --novalid $(XSLDIR)/bgop2phox.xsl $< > $@ 2>/dev/null
 
-.phx.pho: $<
+PHOXTIMEOUT=10
+
+.phx.phi: $<
 	@echo $<
-	-@phox -c $< > $@
+	-@phox -c $<  & sleep $(PHOXTIMEOUT) ; kill $!  # > $@
 #
 .mch.gop: $<
 	@echo $<
-	-$(BGOP) --dest $(gopdir)  $<
+	-$(BGOP) --dest $(gopdir)  $< 2>$@
 
 .ref.gop: $<
-	-$(BGOP) --dest $(gopdir)  $<
+	@echo $<
+	-$(BGOP) --dest $(gopdir)  $<  2>$@
 
 .imp.gop: $<
-	-$(BGOP) --dest $(gopdir)  $<
+	@echo $<
+	-$(BGOP) --dest $(gopdir)  $<  2>$@
 
 .mch.mtc: $<
-	-btyper $< > $@
+	@echo $<
+	@btyper $< > $@ 2>$@.log
 
 .ref.rtc: $<
-	-btyper $< > $@
+	@echo $<
+	@btyper $< > $@ 2>$@.log
 
 .imp.itc: $<
-	-btyper $< > $@
+	@echo $<
+	@btyper $< > $@  2>$@.log
 #
 .mch.xml: $<
 	@echo $<
