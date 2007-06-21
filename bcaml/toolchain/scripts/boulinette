@@ -81,6 +81,9 @@ xmlcheck: $(xmls:.xml=.rxp)
 
 preuve: bphox phox
 
+notproved:
+	@ls -1 *.pho *.phx | awk -F '.' '{print $$1}' | uniq -c  | grep ' 1 '| awk '{print $$2".phx"}'
+
 bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
 
 phox:  $(phxs:.phx=.phi) ## Conversion XSLT po/xml->phx
@@ -136,7 +139,7 @@ clean:
 
 .SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho .phi
 
-.xml.txt: $<
+.xml.txt:
 	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.tex: $<
@@ -153,17 +156,19 @@ PHOXTIMEOUT=10
 
 .phx.phi: $<
 	@echo $<
-	-@phox -c $<  & sleep $(PHOXTIMEOUT) ; kill $!  # > $@
-#
-.mch.gop: $<
+	-timeout  $(PHOXTIMEOUT) phox -c $<
+#	-phox -c $<  & sleep $(PHOXTIMEOUT) ; kill  $$!
+
+# %.gop == log of bgop run
+%.gop: %.mch
 	@echo $<
 	-$(BGOP) --dest $(gopdir)  $< 2>$@
 
-.ref.gop: $<
+%.gop: %.ref
 	@echo $<
 	-$(BGOP) --dest $(gopdir)  $<  2>$@
 
-.imp.gop: $<
+%.gop: %.imp
 	@echo $<
 	-$(BGOP) --dest $(gopdir)  $<  2>$@
 
