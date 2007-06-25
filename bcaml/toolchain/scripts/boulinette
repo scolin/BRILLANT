@@ -64,8 +64,8 @@ dirs: ##
 	-chmod a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
 
 
-
-parsing: parsing-do parsing-post ## Parsing 
+## Parsing 
+parsing: parsing-do parsing-post
 
 parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
 	$(MKDIR) $(xmldir) ; 
@@ -79,10 +79,32 @@ check: ## XML checking with rxp
 
 xmlcheck: $(xmls:.xml=.rxp)
 
-preuve: bphox phox
+preuve: bphox phox 
+
+prove: preuve
+
+DIRS=$(shell find . -type d)
+
+lapreuve:
+	@for i in $(DIRS); \
+	do \
+	boulinette -s -C $$i phox  ; \
+	boulinette -s -C $$i bphox  ; \
+	done
+
+stats:
+	@echo -n $(TAG) >> STATS
+	@echo -n "  phx " `find . -name *.phx | wc -l` >> STATS
+	@echo -n "  pho " `find . -name *.pho | wc -l` >> STATS
+	@echo " " >> STATS
+	@uniq STATS > STATS.1 ; mv STATS.1 STATS
+	cat STATS
 
 notproved:
 	@ls -1 *.pho *.phx | awk -F '.' '{print $$1}' | uniq -c  | grep ' 1 '| awk '{print $$2".phx"}'
+
+unprove: ## Remove all proofs (*.pho)
+	rm -rf *.pho *.phi
 
 bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
 
@@ -121,18 +143,21 @@ txt-do:
 txt-run: $(xmls:.xml=.txt)
 
 txt-post:
-	$(MKDIR)  $(txtdir)
-	@$(MV) *.txt $(txtdir)
+	@$(MKDIR)  $(txtdir)
+#	@$(MV) *.txt $(txtdir)
 
 
 # Proof obligation generation
 
-gop: gop-pre gop-do
+gop: gop-pre gop-do gop-post
 
 gop-pre:
 	$(MKDIR)  $(gopdir)
 
 gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
+
+gop-post:
+	@touch $(gopdir)/.bgop$(TAG)
 
 clean:
 #	-rm *.log
@@ -140,7 +165,8 @@ clean:
 .SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho .phi
 
 .xml.txt:
-	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
+	xsltproc --novalid $(XSLDIR)/bxml2txt.xsl $< > $@ 
+#	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.tex: $<
 	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
@@ -152,7 +178,7 @@ clean:
 #	@echo $<
 	-@xsltproc --novalid $(XSLDIR)/bgop2phox.xsl $< > $@ 2>/dev/null
 
-PHOXTIMEOUT=10
+PHOXTIMEOUT=5
 
 .phx.phi: $<
 	@echo $<
