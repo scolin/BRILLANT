@@ -101,7 +101,7 @@ stats:
 	cat STATS
 
 notproved:
-	@ls -1 *.pho *.phx | awk -F '.' '{print $$1}' | uniq -c  | grep ' 1 '| awk '{print $$2".phx"}'
+	 @find . -name "*.ph[ox]" | sort | awk -F "." '{print $$2}' | uniq -c | grep ' 1 ' | awk '{print $$2".phx"}'
 
 unprove: ## Remove all proofs (*.pho)
 	rm -rf *.pho *.phi
