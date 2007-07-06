@@ -2500,7 +2500,7 @@ url = {},
                   based on the action-system formalism which provides
                   a framework for developing state-based parallel
                   reactive systems. More specifically, we use the
-                  so-called CSP approach to action systems in which
+                  so-called {CSP} approach to action systems in which
                   interaction between subsystems is by synchronised
                   message passing and there is no sharing of data. We
                   show that the abstract machines of {B} may be
@@ -2523,17 +2523,17 @@ url = {},
                   {http://www.dsse.ecs.soton.ac.uk/techreports/99-2.html},
   month =	 {feb},
   abstract =	 {This paper describes the tool {CSP2B} which provides
-                  a means of combining CSP-like descriptions with
+                  a means of combining {CSP}-like descriptions with
                   standard {B} specifications. The notation of CSP
                   provides a convenient way of describing the order in
                   which the operations of a {B} machine may occur. The
-                  function of the tool is to convert CSP-like
+                  function of the tool is to convert {CSP}-like
                   specifications into standard machine-readable B
                   specifications which means that they may be animated
                   and appropriate proof obligations may be
                   generated. Use of {CSP2B} means that abstract
                   specifications and refinements may be specified
-                  purely using CSP or using a combination of CSP and
+                  purely using {CSP} or using a combination of {CSP} and
                   B. The translation is justified in terms of an
                   operational semantics. }
 }
@@ -4676,11 +4676,11 @@ keywords = {UML, OCL, UML2B, Patterns},
   abstract =	 {The B-Method is a state-based formal method that
                   describes system behaviour in terms of {\bf
                   MACHINES} whose state changes under {\bf
-                  OPERATIONS}. The process algebra CSP is an
+                  OPERATIONS}. The process algebra {CSP} is an
                   event-based formalism that enables descriptions of
                   patterns of system behaviour. This paper is
                   concerned with the combination of these
-                  complementary views, in which CSP is used to
+                  complementary views, in which {CSP} is used to
                   describe the control executive for a {B} Abstract
                   System. We discuss consistency between the two views
                   and how it can be formally established. A typical
@@ -5530,7 +5530,7 @@ keywords = {UML, OCL, UML2B, Patterns},
                   information systems. The properties are expressed
                   using the E3 notation, where input event ordering
                   properties are defined using a process algebra
-                  similar to CSP and output events are specified by
+                  similar to {CSP} and output events are specified by
                   recursive functions on the input traces associated
                   to the process expression. By proving that the E3
                   specification is refined by the {B} specification,
@@ -5760,7 +5760,7 @@ keywords = {UML, OCL, UML2B, Patterns},
   keywords =	 {CSP, Composing Specifications, Combining Formalisms,
                   Concurrency},
   abstract =	 {This paper develops a case study using the process
-                  algebra CSP to enable controlled interaction between
+                  algebra {CSP} to enable controlled interaction between
                   {B} machines. This illustrates how {B} machines are
                   essential components within a combined communicating
                   system. The development steps used to build the case
@@ -5979,7 +5979,7 @@ keywords = {UML, OCL, UML2B, Patterns},
                   C.},
   title =	 {Tools for system validation with {B} abstract
                   machines},
-  keywords =	 {UML, B, Tools, Abstract Machines, Project-RODIN},
+  keywords =	 {UML, B, Tools, Abstract Machines, RODIN},
   booktitle =	 {Proceedings of ASM 2005: 12th International Workshop
                   on Abstract State Machines},
   year =	 2005,
@@ -5995,7 +5995,7 @@ keywords = {UML, OCL, UML2B, Patterns},
                   to detect various errors in {B} specifications. We
                   also overview a recent extension of {ProB} that
                   supports checking of specifications written in a
-                  combination of CSP and B. Finally we describe the
+                  combination of {CSP} and B. Finally we describe the
                   UML-B profile and associated U2B tool that allows
                   {UML} and {B} to be combined and is intended to make
                   modelling with {B} more appealing to software
@@ -6227,6 +6227,7 @@ keywords = {UML, OCL, UML2B, Patterns},
                   Laurent Voisin},
   title =	 {Event-B Language},
   note =	 {RODIN Project Deliverable D7},
+  keywords = {RODIN, tools, language, grammar, type-checking},
   month =	 may,
   year =	 2005,
   url =		 {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
@@ -6311,10 +6312,10 @@ keywords = {UML, OCL, UML2B, Patterns},
                   conditions with which to augment Brsquos existing
                   refinement proof obligations for forward and
                   backward refinement in order to capture within the B
-                  Method a variety of CSP process refinement
+                  Method a variety of {CSP} process refinement
                   relations, including most significantly that of
                   failures-divergences which provides the standard
-                  denotational semantics of CSP processes.}
+                  denotational semantics of {CSP} processes.}
 }
 
 @inproceedings{ZB05-Attiogbe,
@@ -6998,11 +6999,11 @@ booktitle = {IFM'2005},
   keywords =	 {Component based verification, B-Method, CSP,
                   decomposition},
   abstract =	 {{CSP||B} is an approach to combining the process
-                  algebra CSP with the formal development method B,
+                  algebra {CSP} with the formal development method B,
                   enabling the formal description of systems involving
                   both event-oriented and state-oriented aspects of
                   behaviour. The approach provides architectures which
-                  enable the application of CSP verification tools and
+                  enable the application of {CSP} verification tools and
                   {B} verification tools to the appropriate parts of the
                   overall description. Previous work has considered
                   how large descriptions can be verified using coarse
@@ -7013,7 +7014,7 @@ booktitle = {IFM'2005},
                   absence of particular divergent behaviour
                   separately. The theory underpinning chunks is
                   applicable not only to CSP||B specification but to
-                  CSP specifications. This makes it an attractive
+                  {CSP} specifications. This makes it an attractive
                   technique to decomposing large systems for analysing
                   with FDR.}
 }
@@ -7220,6 +7221,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
   booktitle = {B},
   year      = {2007},
   pages     = {49-63},
+keywords ={Event-B},
   ee        = {http://dx.doi.org/10.1007/11955757_7},
   crossref  = {B07}
 }
@@ -7227,7 +7229,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
 @inproceedings{B07-Yang,
   author    = {Letu Yang and
                Michael Poppleton},
-  title     = {Automatic Translation from Combined {\it } and CSP Specification
+  title     = {Automatic Translation from Combined {\it } and {CSP} Specification
                to Java Programs.},
   booktitle = {B},
   year      = {2007},
@@ -7338,8 +7340,8 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
   author    = {Fr{\'e}d{\'e}ric Gervais and
                Marc Frappier and
                R{\'e}gine Laleau},
-  title     = {Refinement of eb$^{\mbox{3}}$ Process Patterns into {B} Specifications.},
-  booktitle = {B},
+  title     = {Refinement of {EB3} Process Patterns into {B} Specifications.},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {201-215},
   ee        = {http://dx.doi.org/10.1007/11955757_17},
@@ -7350,7 +7352,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
   author    = {Nicolas Stouls and
                Marie-Laure Potet},
   title     = {Security Policy Enforcement Through Refinement Process.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {216-231},
   ee        = {http://dx.doi.org/10.1007/11955757_18},
@@ -7362,7 +7364,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
                Dominique Cansell and
                Dominique M{\'e}ry},
   title     = {Integration of Security Policy into System Modeling.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {232-247},
   ee        = {http://dx.doi.org/10.1007/11955757_19},
@@ -7372,7 +7374,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
 @inproceedings{B07-Oliver,
   author    = {Ian Oliver},
   title     = {Experiences in Using {B} and {UML} in Industrial Development.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {248-251},
   ee        = {http://dx.doi.org/10.1007/11955757_20},
@@ -7383,7 +7385,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
   author    = {Didier Essam{\'e} and
                Daniel Doll{\'e}},
   title     = {B in Large-Scale Projects: The Canarsie Line {CBTC} Experience.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {252-254},
   ee        = {http://dx.doi.org/10.1007/11955757_21},
@@ -7393,7 +7395,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
 @inproceedings{B07-Clabaut,
   author    = {Mathieu Clabaut},
   title     = {A Tool for Firewall Administration.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {255-256},
   ee        = {http://dx.doi.org/10.1007/11955757_22},
@@ -7406,7 +7408,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
                Sophie Gabriele and
                Lilian Burdy},
   title     = {The B-Method for the Construction of Microkernel-Based Systems.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {257-259},
   ee        = {http://dx.doi.org/10.1007/11955757_23},
@@ -7417,7 +7419,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
   author    = {Neil Evans and
                Wilson Ifill},
   title     = {Hardware Verification and Beyond: Using {B} at AWE.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {260-261},
   ee        = {http://dx.doi.org/10.1007/11955757_24},
@@ -7428,7 +7430,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
   author    = {Jens Bendisposto and
                Michael Leuschel},
   title     = {A Generic Flash-Based Animation Engine for ProB.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {266-269},
   ee        = {http://dx.doi.org/10.1007/11955757_26},
@@ -7438,8 +7440,8 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
 @inproceedings{B07-Bendisposto,
   author    = {Jens Bendisposto and
                Michael Leuschel},
-  title     = {BE$^{\mbox{4}}$: The {B} Extensible Eclipse Editing Environment.},
-  booktitle = {B},
+  title     = {{BE4}: The {B} Extensible Eclipse Editing Environment.},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {270-273},
   ee        = {http://dx.doi.org/10.1007/11955757_27},
@@ -7449,7 +7451,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
 @inproceedings{B07-Servat,
   author    = {Thierry Servat},
   title     = {BRAMA: A New Graphic Animation Tool for {B} Models.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {274-276},
   ee        = {http://dx.doi.org/10.1007/11955757_28},
@@ -7459,9 +7461,9 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
 @inproceedings{B07-JaffuelL,
   author    = {Eddie Jaffuel and
                Bruno Legeard},
-  title     = {LEIRIOS Test Generator: Automated Test Generation from B
+  title     = {{LEIRIOS} Test Generator: Automated Test Generation from {B}
                Models.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {277-280},
   ee        = {http://dx.doi.org/10.1007/11955757_29},
@@ -7471,7 +7473,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
 @inproceedings{B07-Haddad,
   author    = {Amal Haddad},
   title     = {Meca: A Tool for Access Control Models.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {281-284},
   ee        = {http://dx.doi.org/10.1007/11955757_30},
@@ -7483,7 +7485,7 @@ David Chemouil works in the On-Board Software Office at the French Space Agency 
                Fr{\'e}d{\'e}ric Dadeau and
                Julien Groslambert},
   title     = {JML2B: Checking JML Specifications with {B} Machines.},
-  booktitle = {B},
+  booktitle = {The 7th International B Conference},
   year      = {2007},
   pages     = {285-288},
   ee        = {http://dx.doi.org/10.1007/11955757_31},
@@ -7548,5 +7550,17 @@ url = {http://tel.archives-ouvertes.fr/tel-00121006},
 url = {http://jfla.inria.fr/2004/actes/PS/10-rocheteau.ps},
 keywords = {Bmethod; interactive prover ; PhoX ; BPhoX ; BRILLANT},
   publisher =	 {INRIA}
+}
+
+@InProceedings{FDL06-Oliver,
+  author = 	 {Ian Oliver},
+  title = 	 {A Demonstration of Specifying and Synthesising Hardware using B and Bluespec},
+  booktitle =	 {Forumon Specification and Design Languages},
+  year =	 2006,
+keywords = {BHDL, Bluespec, Hardware},
+url = {http://rodin.cs.ncl.ac.uk/Publications/},
+  address =	 {Darmstadt},
+  month =	 sep,
+  organization = {European Electronic Chips \& Systems design Initiative}
 }
 
