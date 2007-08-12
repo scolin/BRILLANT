@@ -10,6 +10,9 @@
 
 // September 2004  v 0.1
 //   - Creation
+// August 2007
+//   - Pretty printing
+//	 - completion
 
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -33,28 +36,28 @@ public class CG_JAVA extends CodeGenerator
 
     public CG_JAVA()
     {
-	this.setExt("java");
+		this.setExt("java");
     }
 
     public void BeginGen ( String module)
     {
-	current = module;
-	open();
+		current = module;
+		open();
 
-	if (debug.Debug()== true)
-	{
-	}
-	else
-	{
-	}
+		if (debug.Debug()== true)
+		{
+		}
+		else
+		{
+		}
 
-	writeln("//");
-	writeln("// Class " + current + " generated from " + current + ".imp");
-	writeln("//");
-	writeln("");
+		writeln("//");
+		writeln("// Class " + current + " generated from " + current + ".imp");
+		writeln("//");
+		writeln("");
 
-	writeln("public class "+current);
-	writeln("{\n");
+		writeln("public class "+current);
+		writeln("{\n");
     }
 
  // Generate DecVar
@@ -96,30 +99,30 @@ public class CG_JAVA extends CodeGenerator
 // Operation treatment
     public void Constructor()
     {
-	write("\n /** \n * Constructeur \n **/\n\n");
-	write("public "+current+"()\n");
+		write("\n /** \n * Constructeur \n **/\n\n");
+		write("public "+current+"()\n");
     }
 
     public void Constructor(String name)
     {
-	write("\n /** \n * Operation \n **/\n\n");
-	write("public void "+name+"\n");
+		write("\n /** \n * Operation \n **/\n\n");
+		write("public void "+name+"\n");
     }
 
     public void BeginOp()
     {
-	write("{\n");
+		write("{ \n");
     }
 
     public void EndOp()
     {
-	write("}\n\n");
+		write("} \n\n");
     }
 
 // Comment
     public void Comment (String msg)
     {
-	write("// "+msg+"\n");
+		write("// "+msg+"\n");
     }
 
     /**
@@ -128,30 +131,43 @@ public class CG_JAVA extends CodeGenerator
 // Sequential
     public void Sequential ()
     {
-	write ("; \n");
+		write ("; \n");
     }
 
  // Affectation
     public void Affectation (String var, String exp)
     {
-	write(var + " = " + exp +"; \n"); 
+		write(var + " = " + exp +"; \n"); 
     }
 
+ // Condition : trasalte a B predicate to a JAVA Predicate
+	public String Condition (String condition)
+	{
+	}
+ 
  // Generate IF structure without else
     public void IF (String condition, String b_then)
     {
+		write("\n IF"+ Condition(condition)+" \n");
+		write(     b_then+ "\n");
+		write("\n ENDIF \n");
     }
 
 // Generate IF structure with else
     public void IF (String condition, String b_then, String b_else)
     {
+		write("\n IF"+ Condition(condition)+" \n");
+		write(     b_then+ "\n");
+		write(    "else \n");
+		write(     b_else+"\n");
+		write("\n ENDIF \n");
     }
 
     // Finalize the generation process
     public void EndGen()
     {
-	writeln("} // End Of class "+current);
-	close();
+		writeln("} // End Of class "+current);
+		close();
     }
 
 }
