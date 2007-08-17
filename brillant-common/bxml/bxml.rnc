@@ -66,7 +66,7 @@ relation =
 # With { U+007B left curly bracket
 # With } U+007D right curly bracket
 set_manipulation =
- | "Maplet" | "|->" | "↦" # U+21A6
+   "Maplet" | "|->" | "↦" # U+21A6
  | "EmptySet" | "{}" | "∅" # U+2205
  | "Intersection" | "/\" | "∩" # U+2229
  | "Union" | "\/" | "∪" # U+222A
