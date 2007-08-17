@@ -3,3 +3,6 @@ automatically generated from it. This is because the Relax-NG Compact
 syntax is more readable (obviously).
 
 At the moment nothing has been "set in stone", so don't rely on it.
+
+REQUIREMENT(S) : trang, multi-format XML schema converter based on RELAX NG
+		http://www.thaiopensource.com/relaxng/trang.html
