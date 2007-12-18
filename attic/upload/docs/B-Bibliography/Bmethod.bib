@@ -4056,10 +4056,10 @@ keywords = {UML, OCL, UML2B, Patterns},
 }
 
 @InProceedings{Neilson94,
-  title =	 { {T}he {B}-{T}echnologies: a system for computer
+  title =	 {{T}he {B}-{T}echnologies: a system for computer
                   aided programming },
-  author =	 { {N}eilson, {D}.{S}. and {S}orensen,
-                  {I}.{H}. p.18-35 },
+  author =	 {{N}eilson, {D}.{S}. and {S}orensen, {I}.{H}.},
+pages = 18-35,
   year =	 { 1994 },
   booktitle =	 { {P}roceedings 6th {N}ordic {W}orkshop on
                   {P}rogramming {T}heory },
@@ -5592,7 +5592,7 @@ url = {http://www.ecs.soton.ac.uk/~mrp/mrp_pubs/Retrench.Control.Evol.ZIP},
                   and B},
   pages =	 {216 - 239},
   year =	 2003,
-  keywords =	 {Probabilistic B},
+  keywords =	 {Probabilistic B, pAMN},
   abstract =	 {The {B} Method does not currently handle
                   probability. We add it in a limited form,
                   concentrating on "almost-certain" properties which
@@ -5625,9 +5625,9 @@ url = {http://www.ecs.soton.ac.uk/~mrp/mrp_pubs/Retrench.Control.Evol.ZIP},
   crossref =	 {ZB03},
   pages =	 {240 - 259},
   year =	 2003,
-  keywords =	 { Probability, program correctness, generalised
+  keywords =	 {Probability, program correctness, generalised
                   substitutions, weakest preconditions, the {B} Method
-                  (B), probabilistic algorithms, {Probabilistic B}.},
+                  (B), probabilistic algorithms, {Probabilistic B}, pAMN},
   abstract =	 { Abrial's Generalised Substitution Language [4] can
                   be modified to operate on arithmetic expressions,
                   rather than Boolean predicates, which allows it to
@@ -6261,7 +6261,7 @@ url = {http://www.ecs.soton.ac.uk/~mrp/mrp_pubs/Retrench.Control.Evol.ZIP},
                   are used to establish that a particular design of
                   sensors delivers the required level of reliability.},
   keywords =	 {Probabilistic B; refinement; formal methods;
-                  probabilistic predicate transformers},
+                  probabilistic predicate transformers ; pAMN },
   volume =	 137,
   number =	 2,
   pages =	 {183-204}
@@ -6417,7 +6417,7 @@ url = {http://www.ecs.soton.ac.uk/~mrp/mrp_pubs/Retrench.Control.Evol.ZIP},
                   guide us towards the issues that truly are
                   important. Rabin's randomized mutual-exclusion
                   algorithm is used as a motivating case study. },
-  keywords =	 {Event B, Probabilistic B}
+  keywords =	 {Event B, Probabilistic B, pAMN}
 }
 
 @inproceedings{ZB05-Zeyda,
@@ -6605,7 +6605,7 @@ url = {http://www.ecs.soton.ac.uk/~mrp/mrp_pubs/Retrench.Control.Evol.ZIP},
                   the randomised Min-Cut algorithm. },
   keywords =	 {Probability, program correctness, generalised
                   substitutions, weakest preconditions, {B} method,
-                  randomised algorithms, Refinement.}
+                  randomised algorithms, Refinement, pAMN}
 }
 
 @inproceedings{ZB05-Bouquet,
@@ -7036,13 +7036,23 @@ booktitle = {IFM'2005},
 
 
 @InProceedings{IFM04-Lano,
-  author = 	 {K. Lano and  D. Clark and K. Androutsopoulos},
-  title = 	 {{UML} to {B}: Formal Verification of Object-Oriented Models},
+  author =	 {K. Lano and D. Clark and K. Androutsopoulos},
+  title =	 {{UML} to {B}: Formal Verification of Object-Oriented
+                  Models},
   crossref =	 {IFM04},
   booktitle =	 {IFM'2004},
   pages =	 {187-206},
-keywords ={UML, B, UML-RSDS, Graphical Specifications,UML2B},
-  abstract = 	 {The integration of {UML} and formal methods such as {B} and SMV provides a bridge between graphical specification techniques usable by mainstream software engineers, and precise analysis and verification techniques, essential for the development of high integrity and critical systems. In this paper we define a translation from {UML} class diagrams into B, which is used to verify the consistency of {UML} models and to verify that expected properties of these models hold.}
+  keywords =	 {UML, B, UML-RSDS, Graphical Specifications,UML2B},
+  abstract =	 {The integration of {UML} and formal methods such as
+                  {B} and SMV provides a bridge between graphical
+                  specification techniques usable by mainstream
+                  software engineers, and precise analysis and
+                  verification techniques, essential for the
+                  development of high integrity and critical
+                  systems. In this paper we define a translation from
+                  {UML} class diagrams into B, which is used to verify
+                  the consistency of {UML} models and to verify that
+                  expected properties of these models hold.}
 }
 
 @Proceedings{IFM04,
@@ -7144,7 +7154,8 @@ keywords ={UML, B, UML-RSDS, Graphical Specifications,UML2B},
   series =	 {Lecture Notes in Computer Science},
   volume =	 4355,
   year =	 2006,
-  isbn =	 {3-540-68760-2},
+ISSN = {0302-9743},
+  isbn =	 {978-3-540-68760-3},
   bibsource =	 {DBLP, http://dblp.uni-trier.de}
 }
 
@@ -7194,16 +7205,35 @@ keywords = {testing, tool, test generation, smartcard},
 }
 
 @inproceedings{B07-Chemouil,
-  author    = {David Chemouil},
-  title     = {The Design of Spacecraft On-Board Software.},
-  booktitle = {B},
-  year      = {2007},
-  pages     = {3},
-  ee        = {http://dx.doi.org/10.1007/11955757_3},
-abstract = {This presentation deals with the way Space Systems and particularly Spacecraft On-Board Software are designed. I will try to show how the design of Space Systems is undergoing a shift from a seasoned-expert craft to a methodology based upon modelling. First, I will introduce Space Systems by presenting their applications and architecture. Then I will detail the design of such systems, insisting on systems and software aspects. Finally, I will describe some directions currently followed by CNES regarding modelling technologies. Among them, I will bring the notion of pre-proven business-specific refinement patterns to the forefront, as a possible (partial) solution to the reluctance to proof-based development methods in industry.
-David Chemouil works in the On-Board Software Office at the French Space Agency (CNES) in Toulouse. His activities include monitoring the development of On-Board Software contracted by CNES and carrying out R\&D on Embedded Software Engineering. David Chemouil holds a PhD in Computer Science from Université Paul Sabatier, Toulouse (2004).
-},
-  crossref  = {B07}
+  author =	 {David Chemouil},
+  title =	 {The Design of Spacecraft On-Board Software.},
+  booktitle =	 {B},
+  year =	 {2007},
+  pages =	 {3},
+  ee =		 {http://dx.doi.org/10.1007/11955757_3},
+  abstract =	 {This presentation deals with the way Space Systems
+                  and particularly Spacecraft On-Board Software are
+                  designed. I will try to show how the design of Space
+                  Systems is undergoing a shift from a seasoned-expert
+                  craft to a methodology based upon modelling. First,
+                  I will introduce Space Systems by presenting their
+                  applications and architecture. Then I will detail
+                  the design of such systems, insisting on systems and
+                  software aspects. Finally, I will describe some
+                  directions currently followed by CNES regarding
+                  modelling technologies. Among them, I will bring the
+                  notion of pre-proven business-specific refinement
+                  patterns to the forefront, as a possible (partial)
+                  solution to the reluctance to proof-based
+                  development methods in industry. David Chemouil
+                  works in the On-Board Software Office at the French
+                  Space Agency (CNES) in Toulouse. His activities
+                  include monitoring the development of On-Board
+                  Software contracted by CNES and carrying out R\&D on
+                  Embedded Software Engineering. David Chemouil holds
+                  a PhD in Computer Science from Université Paul
+                  Sabatier, Toulouse (2004). },
+  crossref =	 {B07}
 }
 
 @inproceedings{B07-Boulme,
@@ -7464,15 +7494,28 @@ keywords ={Event-B},
 }
 
 @inproceedings{B07-Bendisposto,
-  author    = {Jens Bendisposto and
-               Michael Leuschel},
-  title     = {{BE4}: The {B} Extensible Eclipse Editing Environment.},
-  booktitle = {The 7th International {B} Conference},
- keywords ={Tools},
-  year      = {2007},
-  pages     = {270-273},
-  ee        = {http://dx.doi.org/10.1007/11955757_27},
-  crossref  = {B07}
+  author =	 {Jens Bendisposto and Michael Leuschel},
+  title =	 {{BE4}: The {B} Extensible Eclipse Editing
+                  Environment.},
+  booktitle =	 {The 7th International {B} Conference},
+  keywords =	 {Tools, ProB, BE4},
+  abstract =	 {The open-source {Eclipse} platform has become hugely
+                  popular as an integrated development environment for
+                  Java, and a considerable number of plug-ins have
+                  been developed for other programming languages
+                  (e.g., C++,PHP, Eiffel, Python, Fortran, etc.). In
+                  this paper we present a new plug-in for Eclipse,
+                  supporting the {B-method} and {B}'s abstract machine
+                  notation ({AMN}). In addition to providing editing
+                  and syntax highlighting, the plug-in displays syntax
+                  and structural errors in the {B} source code, as
+                  well as suggesting fixes for those errors.},
+  url =
+                  {http://www.stups.uni-duesseldorf.de/publications/be4.pdf},
+  year =	 {2007},
+  pages =	 {270-273},
+  ee =		 {http://dx.doi.org/10.1007/11955757_27},
+  crossref =	 {B07}
 }
 
 @inproceedings{B07-Servat,
@@ -7536,17 +7579,40 @@ month = oct,
 
 
 @PhdThesis{Thuan-PhD,
-  author =   {N. Thuan},
-  title =    {{Utilisation de {B} pour la vérification de spécifications {UML} et le développement formel orienté objet}},
-  school =   {LORIA -Universit\'e Nancy2},
-url = {http://tel.archives-ouvertes.fr/tel-00080852/en/},
-keywords = {UML2B},
-annote = {The coupling of object-oriented approaches with the {B} method makes improvement the activities of software specification and development. The {B} method provides notations for the specification and powerful tools, allowing to specify and verify models. The object-oriented approaches provide interesting mechanisms for the structuring and the development of large systems. The contribution of this thesis deals with the activities of coupling between these two formalisms by using the {B} provers to validate and verify {UML} specifications.
-
-By extending the derivation of {UML} to {B} of preceding works realised in the Dedale research group, we propose an approach of the derivation to {B} of the {UML} meta-models, the static diagrams and the dynamic diagrams. The aim of this proposition is to check semantics and coherence between different diagrams of {UML} specification.
-
-Our thesis brings also a contribution to the development of objects oriented specifications using B. The first proposition concerns the taking into account some types of association between classes during the derivation to B. The second relates the validation of object-oriented specifications described by {UML2.0} sequence diagrams.},
-  year =     {2006}
+  author =	 {N. Thuan},
+  title =	 {{Utilisation de {B} pour la vérification de
+                  spécifications {UML} et le développement formel
+                  orienté objet}},
+  school =	 {LORIA -Universit\'e Nancy2},
+  url =		 {http://tel.archives-ouvertes.fr/tel-00080852/en/},
+  keywords =	 {UML2B},
+  annote =	 {The coupling of object-oriented approaches with the
+                  {B} method makes improvement the activities of
+                  software specification and development. The {B}
+                  method provides notations for the specification and
+                  powerful tools, allowing to specify and verify
+                  models. The object-oriented approaches provide
+                  interesting mechanisms for the structuring and the
+                  development of large systems. The contribution of
+                  this thesis deals with the activities of coupling
+                  between these two formalisms by using the {B}
+                  provers to validate and verify {UML}
+                  specifications. By extending the derivation of {UML}
+                  to {B} of preceding works realised in the Dedale
+                  research group, we propose an approach of the
+                  derivation to {B} of the {UML} meta-models, the
+                  static diagrams and the dynamic diagrams. The aim of
+                  this proposition is to check semantics and coherence
+                  between different diagrams of {UML}
+                  specification. Our thesis brings also a contribution
+                  to the development of objects oriented
+                  specifications using B. The first proposition
+                  concerns the taking into account some types of
+                  association between classes during the derivation to
+                  {B}. The second relates the validation of
+                  object-oriented specifications described by {UML2.0}
+                  sequence diagrams.},
+  year =	 {2006}
 }
 
 @article{Sorensen2001,
@@ -7641,51 +7707,184 @@ url = {http://www.isima.fr/mosim06/actes/articles/7-systemes%20multiagents/125.p
 
 
 @InProceedings{CPA07-Ifill,
-  author = 	 {Wilson IFILL and Steve SCHNEIDER},
-  title = 	 {A Step Towards Refining and Translating {B} Control Annotations to {Handel-C}},
+  author =	 {Wilson IFILL and Steve SCHNEIDER},
+  title =	 {A Step Towards Refining and Translating {B} Control
+                  Annotations to {Handel-C}},
   crossref =	 {CPA07},
   booktitle =	 {Communication Process Architecture 2007},
-keywords = {Handel-C, codesign, CSP, ProB},
-abstract = {Research augmenting {B} machines presented at B2007 has demonstrated how fragments of control flow expressed as annotations can be added to associated machine operations, and shown to be consistent. This enables designers understanding about local relationships between successive operations to be captured at the point the operations are written, and used later when the controller is developed. This paper introduces several new annotations and I/O into the framework to take advantage of hardware s parallelism and to facilitate refinement and translation. To support the new annotations additional {CSP} control operations are added to the control language that now includes: recursion, prefixing, external choice, if-then-else, and sequencing. We informally sketch out a translation to  {Handel-C} for prototyping.
-}
+  keywords =	 {Handel-C, codesign, CSP, ProB},
+  abstract =	 {Research augmenting {B} machines presented at B2007
+                  has demonstrated how fragments of control flow
+                  expressed as annotations can be added to associated
+                  machine operations, and shown to be consistent. This
+                  enables designers understanding about local
+                  relationships between successive operations to be
+                  captured at the point the operations are written,
+                  and used later when the controller is
+                  developed. This paper introduces several new
+                  annotations and I/O into the framework to take
+                  advantage of hardware s parallelism and to
+                  facilitate refinement and translation. To support
+                  the new annotations additional {CSP} control
+                  operations are added to the control language that
+                  now includes: recursion, prefixing, external choice,
+                  if-then-else, and sequencing. We informally sketch
+                  out a translation to {Handel-C} for prototyping. }
 }
 
 @InProceedings{CPA07-McEwan,
-  author = 	 {Alistair A. McEWAN and Steve SCHNEIDER},
-  title = 	 {Modeling and Analysis of the {AMBA} Bus Using {CSP} and {B}},
+  author =	 {Alistair A. McEWAN and Steve SCHNEIDER},
+  title =	 {Modeling and Analysis of the {AMBA} Bus Using {CSP}
+                  and {B}},
   crossref =	 {CPA07},
   booktitle =	 {Communication Process Architecture 2007},
-keywords = {CSP, codesign, AMBA, ProB},
-abstract = {In this paper, we present a formal model and analysis of the AMBA Advanced High-performance Bus (AHB) on-chip bus. The model is given in CSPkB an integration of the process algebra {CSP} and the state-based formalism B. We describe the theory behind the integration of {CSP} and B. We demonstrate how the model is developed from the informal ARM specification of the bus. Analysis is performed using the model-checker ProB. The contribution of this paper may be summarised as follows: presentation of work in progress towards a formal model of the AMBA AHB protocol such that it may be used for inclusion in, and analysis of, co-design systems incorporating the bus, an evaluation of the integration of {CSP} and {B} in the production of such a model, and a demonstration and evaluation of the ProB tool in performing this analysis. The work in this paper was carried out under the Future Technologies for Systems Design Project at the University of Surrey, sponsored by AWE.}
+  keywords =	 {CSP, codesign, AMBA, ProB},
+  abstract =	 {In this paper, we present a formal model and
+                  analysis of the AMBA Advanced High-performance Bus
+                  (AHB) on-chip bus. The model is given in CSPkB an
+                  integration of the process algebra {CSP} and the
+                  state-based formalism B. We describe the theory
+                  behind the integration of {CSP} and B. We
+                  demonstrate how the model is developed from the
+                  informal ARM specification of the bus. Analysis is
+                  performed using the model-checker ProB. The
+                  contribution of this paper may be summarised as
+                  follows: presentation of work in progress towards a
+                  formal model of the AMBA AHB protocol such that it
+                  may be used for inclusion in, and analysis of,
+                  co-design systems incorporating the bus, an
+                  evaluation of the integration of {CSP} and {B} in
+                  the production of such a model, and a demonstration
+                  and evaluation of the ProB tool in performing this
+                  analysis. The work in this paper was carried out
+                  under the Future Technologies for Systems Design
+                  Project at the University of Surrey, sponsored by
+                  AWE.}
 }
 
 
 @InProceedings{CPA07-Grant,
-  author = 	 {Neil GRANT and Neil EVANS},
-  title = 	 {Towards the Formal Verification of a Java Processor in Event-B},
+  author =	 {Neil GRANT and Neil EVANS},
+  title =	 {Towards the Formal Verification of a Java Processor
+                  in Event-B},
   crossref =	 {CPA07},
   booktitle =	 {Communication Process Architecture 2007},
-keywords = {Java, codesign, Event-B, Hardware},
-abstract = {Formal verification is becoming more and more important in the production of high integrity microprocessors. The general purpose formal method called {Event-B} is the latest incarnation of the {B} Method: it is a proof-based approach with a formal notation and refinement technique for modelling and verifying systems. Refinement enables implementation-level features to be proven correct with respect to an abstract specification of the system. In this paper we demonstrate an initial attempt to model and verify Sandia National Laboratories Score processor using {Event-B}. The processor is an (almost complete) implementation of a {Java Virtual Machine} in hardware. Thus, refinement-based verification of the Score processor begins with a formal speci- fication of Java bytecode. Traditionally, {B} has been directed at the formal development of software systems. The use of {B} in hardware verification could provide a means of developing combined software/hardware systems, i.e. codesign
-}}
+  keywords =	 {Java, codesign, Event-B, Hardware},
+  abstract =	 {Formal verification is becoming more and more
+                  important in the production of high integrity
+                  microprocessors. The general purpose formal method
+                  called {Event-B} is the latest incarnation of the
+                  {B} Method: it is a proof-based approach with a
+                  formal notation and refinement technique for
+                  modelling and verifying systems. Refinement enables
+                  implementation-level features to be proven correct
+                  with respect to an abstract specification of the
+                  system. In this paper we demonstrate an initial
+                  attempt to model and verify Sandia National
+                  Laboratories Score processor using {Event-B}. The
+                  processor is an (almost complete) implementation of
+                  a {Java Virtual Machine} in hardware. Thus,
+                  refinement-based verification of the Score processor
+                  begins with a formal speci- fication of Java
+                  bytecode. Traditionally, {B} has been directed at
+                  the formal development of software systems. The use
+                  of {B} in hardware verification could provide a
+                  means of developing combined software/hardware
+                  systems, i.e. codesign }
+}
 
 
 
 
 @InProceedings{CPA07-Yang,
-  author = 	 {Letu YANG and Michael R. POPPLETON},
-  title = 	 {{JCSProB}: Implementing Integrated Formal Specifications in Concurrent Java},
+  author =	 {Letu YANG and Michael R. POPPLETON},
+  title =	 {{JCSProB}: Implementing Integrated Formal
+                  Specifications in Concurrent Java},
   crossref =	 {CPA07},
- urml = {http://eprints.ecs.soton.ac.uk/14300/},
+  urml =	 {http://eprints.ecs.soton.ac.uk/14300/},
   booktitle =	 {Communication Process Architecture 2007},
-keywords = {Java, ProB, tools, model checking, CSP},
-abstract = {The {ProB} model checker provides tool support for an integrated formal specification approach, combining the classical state-based B language with the eventbased process algebra CSP. In this paper, we present a developing strategy for implementing such a combined {Prob} specification as a concurrent Java program. A Java implementation of the combined B and CSP model has been developed using a similar approach to {JCSP}. A set of translation rules relates the formal model to its Java implementation, and we also provide a translation tool {JCSProB} to automatically generate a Java program from a {Prob} specification. To demonstrate and exercise the tool, several {B/CSP} models, varying both in syntactic structure and behavioural/concurrency properties, are translated by the tool. The models manifest the presence and absence of various safety, deadlock, and bounded fairness properties; the generated Java code is shown to faithfully reproduce them. Run-time safety and bounded fairness checking is also demonstrated. The Java programs are discussed to demonstrate our implementation of the abstract {B/CSP} concurrencymodel in Java. In conclusion we consider the effectiveness and generality of the implementation strategy.}
+  keywords =	 {Java, ProB, tools, model checking, CSP},
+  abstract =	 {The {ProB} model checker provides tool support for
+                  an integrated formal specification approach,
+                  combining the classical state-based B language with
+                  the eventbased process algebra CSP. In this paper,
+                  we present a developing strategy for implementing
+                  such a combined {Prob} specification as a concurrent
+                  Java program. A Java implementation of the combined
+                  B and CSP model has been developed using a similar
+                  approach to {JCSP}. A set of translation rules
+                  relates the formal model to its Java implementation,
+                  and we also provide a translation tool {JCSProB} to
+                  automatically generate a Java program from a {Prob}
+                  specification. To demonstrate and exercise the tool,
+                  several {B/CSP} models, varying both in syntactic
+                  structure and behavioural/concurrency properties,
+                  are translated by the tool. The models manifest the
+                  presence and absence of various safety, deadlock,
+                  and bounded fairness properties; the generated Java
+                  code is shown to faithfully reproduce them. Run-time
+                  safety and bounded fairness checking is also
+                  demonstrated. The Java programs are discussed to
+                  demonstrate our implementation of the abstract
+                  {B/CSP} concurrencymodel in Java. In conclusion we
+                  consider the effectiveness and generality of the
+                  implementation strategy.}
 }
 
-@Proceedings{CPA2007,
+@Proceedings{CPA07,
   title = 	 {Communication Process Architecture 2007},
   year = 	 2007,
   address =	 {Guildford, Surrey, U.K},
   month =	 jul,
   organization = {Department of Computing at University of Surrey}
 }
+
+
+@Book{UMLB,
+  editor =	 {Jean P. Mermet},
+  title = 	 {{UML-B} Specification for Proven Embedded Systems Design},
+  publisher = 	 {Kluwer Academic Publishers},
+  year = 	 2004,
+  series =	 {ChDL}
+}
+
+
+@InBook{UMLB-Kronlof,
+  author =	 {Klaus Kronlof and Ian Oliver},
+  editor =	 {Jean P. Mermet},
+  title = 	 {{UML-B} Specification for Proven Embedded Systems Design},
+  chapter = 	 {{Formally Unified System Specification Environment with UML, B and SystemC.}},
+  publisher = 	 {Kluwer Academic Publishers},
+  year = 	 2004,
+keywords = {B, UML2B, SystemC, model-checking, hardware, BHDL, PUSSEE},
+  pages =	 {21-36}
+}
+
+
+
+@InBook{UMLB-Voros,
+  author =	 {Nikolaos S. Voros and Colin Snook and Stefan Hallerstede and Thierry Lecomte},
+  editor =	 {Jean P. Mermet},
+  title = 	 {{UML-B} Specification for Proven Embedded Systems Design},
+  chapter = 	 {{Embedded System Design Using the PUSSEE Method}},
+  publisher = 	 {Kluwer Academic Publishers},
+  year = 	 2004,
+keywords = {B, UML2B, SystemC, model-checking, hardware, BHDL, PUSSEE},
+  pages =	 {37-51}
+}
+
+
+
+@article{Gomes2007,
+ author = {Bruno Emerson Gurgel Gomes and Anamaria Martins Moreira and David D\'{e}harbe},
+ title = {Developing Java Card Applications with {B}},
+ journal = ENTCS,
+ volume = {184},
+ year = {2007},
+ issn = {1571-0661},
+ pages = {81--96},
+ doi = {http://dx.doi.org/10.1016/j.entcs.2007.03.016},
+ publisher = {Elsevier Science Publishers B. V.},
+ address = {Amsterdam, The Netherlands, The Netherlands},
+ keywords = {Javacard, Smartcard}
+ }
