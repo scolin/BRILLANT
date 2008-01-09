@@ -16,12 +16,12 @@ all:: byte-code native-code
 install:: all
 	mkdir -p $(bindir)
 	$(INSTALL) $(RESULT)$(BCSUFFIX) $(bindir)
-	$(INSTALL) $(RESULT)$(NCSUFFIX) $(bindir)
+	$(INSTALL) $(RESULT)$(NCSUFFIX) $(bindir)/$(RESULT)
 
 ##
 uninstall::
 	-rm -f $(bindir)/$(RESULT)$(BCSUFFIX)
-	-rm -f $(bindir)/$(RESULT)$(NCSUFFIX)
+	-rm -f $(bindir)/$(RESULT)$(NCSUFFIX)/$(RESULT)
 	-rmdir $(bindir)
 
 include $(MAKEPATH)/common.template
