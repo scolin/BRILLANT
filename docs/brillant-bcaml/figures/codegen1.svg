@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://web.resource.org/cc/"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.0"
+   width="315.35431"
+   height="146.53999"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.44.1"
+   sodipodi:docname="codegen1.svg"
+   sodipodi:docbase="/home/scolin/work/CVS/SoSym06/figures">
+  <metadata
+     id="metadata48">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <sodipodi:namedview
+     inkscape:window-height="583"
+     inkscape:window-width="1005"
+     inkscape:pageshadow="2"
+     inkscape:pageopacity="0.0"
+     guidetolerance="10.0"
+     gridtolerance="10.0"
+     objecttolerance="10.0"
+     borderopacity="1.0"
+     bordercolor="#666666"
+     pagecolor="#ffffff"
+     id="base"
+     inkscape:zoom="2.5795006"
+     inkscape:cx="157.67715"
+     inkscape:cy="73.269997"
+     inkscape:window-x="127"
+     inkscape:window-y="127"
+     inkscape:current-layer="svg2" />
+  <defs
+     id="defs4">
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker3025"
+       style="overflow:visible;">
+      <path
+         id="path3011"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1.0pt;marker-start:none;"
+         transform="scale(0.4) rotate(180) translate(10,0)" />
+    </marker>
+    <marker
+       refX="0"
+       refY="0"
+       orient="auto"
+       style="overflow:visible"
+       id="Arrow1Mend">
+      <path
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z "
+         transform="matrix(-0.4,0,0,-0.4,-4,0)"
+         style="fill-rule:evenodd;stroke:black;stroke-width:1pt;marker-start:none"
+         id="path3045" />
+    </marker>
+    <linearGradient
+       id="linearGradient2778">
+      <stop
+         style="stop-color:white;stop-opacity:1"
+         offset="0"
+         id="stop2780" />
+      <stop
+         style="stop-color:#ff8080;stop-opacity:1"
+         offset="1"
+         id="stop2782" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient2770">
+      <stop
+         style="stop-color:yellow;stop-opacity:1"
+         offset="0"
+         id="stop2772" />
+      <stop
+         style="stop-color:#9f6221;stop-opacity:1"
+         offset="1"
+         id="stop2774" />
+    </linearGradient>
+    <linearGradient
+       x1="57.5"
+       y1="16.665344"
+       x2="90.5"
+       y2="42.665344"
+       id="linearGradient2776"
+       xlink:href="#linearGradient2770"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       cx="187.5"
+       cy="39.665344"
+       r="48"
+       fx="187.5"
+       fy="39.665344"
+       id="radialGradient2784"
+       xlink:href="#linearGradient2778"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,0.270833,0,28.92265)" />
+    <radialGradient
+       cx="187.5"
+       cy="39.665344"
+       r="48"
+       fx="187.5"
+       fy="39.665344"
+       id="radialGradient3061"
+       xlink:href="#linearGradient2778"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,0.270833,0,28.92265)" />
+    <linearGradient
+       x1="57.5"
+       y1="16.665344"
+       x2="90.5"
+       y2="42.665344"
+       id="linearGradient3063"
+       xlink:href="#linearGradient2770"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       x1="57.5"
+       y1="16.665344"
+       x2="90.5"
+       y2="42.665344"
+       id="linearGradient3101"
+       xlink:href="#linearGradient2770"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       cx="187.5"
+       cy="39.665344"
+       r="48"
+       fx="187.5"
+       fy="39.665344"
+       id="radialGradient3103"
+       xlink:href="#linearGradient2778"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,0.270833,0,28.92265)" />
+  </defs>
+  <g
+     id="g2834"
+     transform="translate(-6.16281,-10.89763)">
+    <rect
+       id="rect1872"
+       style="opacity:1;color:black;fill:url(#linearGradient3101);fill-opacity:1;fill-rule:nonzero;stroke:black;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible"
+       y="17.165344"
+       x="25"
+       ry="0"
+       rx="0"
+       height="25"
+       width="65" />
+    <text
+       sodipodi:linespacing="100%"
+       xml:space="preserve"
+       id="text2762"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       y="32.354797"
+       x="57.825195"><tspan
+         id="tspan2764"
+         y="32.354797"
+         x="57.825195">B spec.</tspan></text>
+  </g>
+  <g
+     id="g2839"
+     transform="translate(3.84249,-10.39763)">
+    <path
+       id="path1874"
+       style="opacity:1;color:black;fill:url(#radialGradient3103);fill-opacity:1;fill-rule:nonzero;stroke:black;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible"
+       transform="translate(-24.5,-10.5)"
+       d="M 235,39.665344 C 235,46.568903 213.73353,52.165344 187.5,52.165344 C 161.26647,52.165344 140,46.568903 140,39.665344 C 140,32.761785 161.26647,27.165344 187.5,27.165344 C 213.73353,27.165344 235,32.761785 235,39.665344 L 235,39.665344 z " />
+    <text
+       sodipodi:linespacing="100%"
+       xml:space="preserve"
+       id="text2766"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       y="31.843079"
+       x="162.86816"><tspan
+         id="tspan2768"
+         y="31.843079"
+         x="162.86816">Parser + BTyper</tspan></text>
+  </g>
+  <g
+     id="g2844"
+     transform="translate(4,-10.14172)">
+    <use
+       xlink:href="#path1874"
+       height="177.16534"
+       width="354.33069"
+       y="0"
+       x="0"
+       id="use2806"
+       transform="translate(0,35)" />
+    <text
+       sodipodi:linespacing="100%"
+       xml:space="preserve"
+       id="text2814"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       y="67.036438"
+       x="163.02344"><tspan
+         id="tspan2816"
+         y="67.036438"
+         x="163.02344">Flattening tool</tspan></text>
+  </g>
+  <g
+     id="g2849"
+     transform="translate(0,-25.88581)">
+    <use
+       xlink:href="#rect1872"
+       height="177.16534"
+       width="354.33069"
+       y="0"
+       x="0"
+       id="use2804"
+       transform="translate(109.5,85.5)" />
+    <text
+       sodipodi:linespacing="100%"
+       xml:space="preserve"
+       id="text2818"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       y="118.04816"
+       x="167.32812"><tspan
+         id="tspan2820"
+         y="118.04816"
+         x="167.32812">Flat B spec.</tspan></text>
+  </g>
+  <g
+     id="g2854"
+     transform="translate(8.39009,-29.62991)">
+    <use
+       xlink:href="#rect1872"
+       height="177.16534"
+       width="354.33069"
+       y="0"
+       x="0"
+       id="use2810"
+       transform="matrix(1.264547,0,0,1,-29.4415,124.5)" />
+    <text
+       sodipodi:linespacing="100%"
+       xml:space="preserve"
+       id="text2822"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       y="157.03644"
+       x="43.214287"><tspan
+         id="tspan2824"
+         y="157.03644"
+         x="43.214287">XSL Stylesheet</tspan></text>
+  </g>
+  <g
+     id="g2859"
+     transform="translate(4,-29.62991)">
+    <use
+       xlink:href="#path1874"
+       height="177.16534"
+       width="354.33069"
+       y="0"
+       x="0"
+       id="use2808"
+       transform="translate(0,125)" />
+    <text
+       sodipodi:linespacing="100%"
+       xml:space="preserve"
+       id="text2826"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       y="156.94562"
+       x="162.92383"><tspan
+         id="tspan2828"
+         y="156.94562"
+         x="162.92383">XSLT processor</tspan></text>
+  </g>
+  <g
+     id="g2864"
+     transform="translate(-0.32285,-29.62991)">
+    <use
+       xlink:href="#rect1872"
+       height="177.16534"
+       width="354.33069"
+       y="0"
+       x="0"
+       id="use2812"
+       transform="translate(215.5,124.5)" />
+    <text
+       sodipodi:linespacing="100%"
+       xml:space="preserve"
+       id="text2830"
+       style="font-size:12px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       y="158.24933"
+       x="273.07031"><tspan
+         id="tspan2832"
+         y="158.24933"
+         x="273.07031">Flat code</tspan></text>
+  </g>
+  <path
+     style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker3025)"
+     d="M 93.32008,124.53543 L 119,124.53543"
+     id="path1940"
+     inkscape:connector-type="polyline"
+     inkscape:connection-start="#g2854"
+     inkscape:connection-end="#g2859" />
+  <path
+     style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker3025)"
+     d="M 84.33719,18.767714 L 118.84249,18.767714"
+     id="path1942"
+     inkscape:connector-type="polyline"
+     inkscape:connection-start="#g2834"
+     inkscape:connection-end="#g2839" />
+  <path
+     style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker3025)"
+     d="M 166.90057,31.767714 L 166.94192,41.023624"
+     id="path1944"
+     inkscape:connector-type="polyline"
+     inkscape:connection-start="#g2839"
+     inkscape:connection-end="#g2844" />
+  <path
+     style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker3025)"
+     d="M 167,67.023624 L 167,76.279534"
+     id="path1946"
+     inkscape:connector-type="polyline"
+     inkscape:connection-start="#g2844"
+     inkscape:connection-end="#g2849" />
+  <path
+     style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker3025)"
+     d="M 167,102.27953 L 167,111.53543"
+     id="path1948"
+     inkscape:connector-type="polyline"
+     inkscape:connection-start="#g2849"
+     inkscape:connection-end="#g2859" />
+  <path
+     style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker3025)"
+     d="M 215,124.53543 L 239.67715,124.53543"
+     id="path1950"
+     inkscape:connector-type="polyline"
+     inkscape:connection-start="#g2859"
+     inkscape:connection-end="#g2864" />
+</svg>

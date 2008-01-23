@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://web.resource.org/cc/"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="442.91336"
+   height="230.31496"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.44.1"
+   version="1.0"
+   sodipodi:docbase="/home/petit/Recherche/Redac/SoSym06/SoSym_V3/SoSym06/figures"
+   sodipodi:docname="utilisationHLL-uk.svg">
+  <defs
+     id="defs4">
+    <marker
+       inkscape:stockid="Arrow1Mend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Mend"
+       style="overflow:visible">
+      <path
+         id="path3257"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z "
+         style="fill-rule:evenodd;stroke:black;stroke-width:1pt;marker-start:none"
+         transform="matrix(-0.4,0,0,-0.4,-4,0)" />
+    </marker>
+    <linearGradient
+       id="linearGradient2957">
+      <stop
+         style="stop-color:white;stop-opacity:1;"
+         offset="0"
+         id="stop2959" />
+      <stop
+         style="stop-color:#ff8080;stop-opacity:1;"
+         offset="1"
+         id="stop2961" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient2933">
+      <stop
+         style="stop-color:yellow;stop-opacity:1;"
+         offset="0"
+         id="stop2935" />
+      <stop
+         style="stop-color:#977d38;stop-opacity:1;"
+         offset="1"
+         id="stop2937" />
+    </linearGradient>
+    <linearGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient2933"
+       id="linearGradient3460"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.371069,0,0,0.367088,79.94155,309.1557)"
+       x1="200.92859"
+       y1="506.02307"
+       x2="280.92859"
+       y2="586.02307" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient2957"
+       id="radialGradient3462"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(1,0,0,0.512196,0,265.4112)"
+       cx="400"
+       cy="544.09448"
+       fx="400"
+       fy="544.09448"
+       r="79.071632" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1.979899"
+     inkscape:cx="238.23738"
+     inkscape:cy="106.15905"
+     inkscape:document-units="px"
+     inkscape:current-layer="g3273"
+     width="125mm"
+     height="65mm"
+     showgrid="true"
+     inkscape:object-points="true"
+     inkscape:object-bbox="true"
+     inkscape:object-nodes="true"
+     inkscape:grid-points="true"
+     inkscape:guide-points="true"
+     inkscape:window-width="1259"
+     inkscape:window-height="749"
+     inkscape:window-x="56"
+     inkscape:window-y="119"
+     objecttolerance="3.5"
+     gridtolerance="3.5"
+     guidetolerance="3.5"
+     units="mm" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-9.499999,-273.5945)">
+    <rect
+       style="color:black;fill:#ccc;fill-opacity:1;fill-rule:nonzero;stroke:black;stroke-width:1.00000012;stroke-linecap:butt;stroke-linejoin:round;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible"
+       id="rect3341"
+       width="429.49997"
+       height="61.969559"
+       x="16.206711"
+       y="401.03232" />
+    <rect
+       y="343.55786"
+       x="16.206678"
+       height="59.500008"
+       width="429.49997"
+       id="rect3339"
+       style="color:black;fill:#ddd;fill-opacity:1;fill-rule:nonzero;stroke:black;stroke-width:1.00000036;stroke-linecap:butt;stroke-linejoin:round;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible" />
+    <rect
+       style="color:black;fill:#eee;fill-opacity:1;fill-rule:nonzero;stroke:black;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible"
+       id="rect3319"
+       width="429.49997"
+       height="65"
+       x="16.206678"
+       y="279.00198" />
+    <g
+       id="g3067"
+       transform="translate(6.706732,-25.59248)">
+      <rect
+         ry="5.9593506"
+         rx="5.9593487"
+         y="495.09445"
+         x="124.99995"
+         height="29.000002"
+         width="58.999977"
+         id="rect2026"
+         style="opacity:1;color:black;fill:url(#linearGradient3460);fill-opacity:1;fill-rule:nonzero;stroke:black;stroke-width:1;stroke-linecap:butt;stroke-linejoin:round;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible" />
+      <text
+         sodipodi:linespacing="100%"
+         id="text2965"
+         y="514.35913"
+         x="154.57855"
+         style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+         xml:space="preserve"><tspan
+           y="514.35913"
+           x="154.57855"
+           id="tspan2967"
+           sodipodi:role="line">Module</tspan></text>
+    </g>
+    <g
+       id="g3072"
+       transform="translate(71.20646,-25.09248)">
+      <path
+         transform="matrix(0.375455,0,0,0.3625,79.81819,311.8602)"
+         d="M 478.57143 544.09448 A 78.571426 40 0 1 1  321.42857,544.09448 A 78.571426 40 0 1 1  478.57143 544.09448 z"
+         sodipodi:ry="40"
+         sodipodi:rx="78.571426"
+         sodipodi:cy="544.09448"
+         sodipodi:cx="400"
+         id="path2028"
+         style="opacity:1;color:black;fill:url(#radialGradient3462);fill-opacity:1;fill-rule:nonzero;stroke:black;stroke-width:2.71061039;stroke-linecap:butt;stroke-linejoin:round;marker:none;marker-start:none;marker-mid:none;marker-end:none;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;visibility:visible;display:inline;overflow:visible"
+         sodipodi:type="arc" />
+      <text
+         sodipodi:linespacing="100%"
+         id="text2969"
+         y="513.63348"
+         x="229.84979"
+         style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+         xml:space="preserve"><tspan
+           y="513.63348"
+           x="229.84979"
+           id="tspan2971"
+           sodipodi:role="line">Functor</tspan></text>
+    </g>
+    <g
+       id="g3273"
+       transform="translate(6.206679,4.907495)">
+      <g
+         id="g3052">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#rect2026"
+           id="use2973"
+           transform="translate(-84.49992,-85.49997)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="69.928238"
+           y="428.85913"
+           id="text2989"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan2991"
+             x="69.928238"
+             y="428.85913">Amod</tspan></text>
+      </g>
+      <g
+         transform="translate(5.662114e-2,0)"
+         id="g3057">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#rect2026"
+           id="use2975"
+           transform="translate(30.50005,-85.49997)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="185.01024"
+           y="428.7395"
+           id="text2993"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan2995"
+             x="185.01024"
+             y="428.7395">Aenv</tspan></text>
+      </g>
+      <g
+         transform="translate(7.13926e-6,3.005561e-6)"
+         id="g3062">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#rect2026"
+           id="use2977"
+           transform="matrix(1.416666,0,0,1,93.62515,-85.49997)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="312.57175"
+           y="427.44409"
+           id="text2997"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan2999"
+             x="312.57175"
+             y="427.44409">AmodTyping</tspan></text>
+      </g>
+      <g
+         transform="translate(-12.58334,3.059379e-2)"
+         id="g3025">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#path2028"
+           id="use2983"
+           transform="matrix(1.419803,0,0,1,-243.9716,-145)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="82.552597"
+           y="367.44406"
+           id="text3001"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan3003"
+             x="82.552597"
+             y="367.44406">Mod_Syntax</tspan></text>
+      </g>
+      <g
+         transform="translate(5.056576,3.059379e-2)"
+         id="g3030">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#path2028"
+           id="use2985"
+           transform="translate(-50.00016,-145)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="179.92142"
+           y="368.63351"
+           id="text3005"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan3007"
+             x="179.92142"
+             y="368.63351">Env</tspan></text>
+      </g>
+      <g
+         transform="translate(-8.341749e-2,3.059379e-2)"
+         id="g3035">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#path2028"
+           id="use2987"
+           transform="matrix(1.419804,0,0,1,-13.97181,-145)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="312.59363"
+           y="367.44406"
+           id="text3009"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan3011"
+             x="312.59363"
+             y="367.44406">Mod_Typing</tspan></text>
+      </g>
+      <g
+         transform="translate(-2.50009,-9.922038)"
+         id="g3046">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#rect2026"
+           id="use2981"
+           transform="matrix(1.5,0,0,1.166668,83.25015,-282.9329)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="315.07867"
+           y="307.94424"
+           id="text3013"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan3015"
+             x="315.07867"
+             y="307.94424">Core language</tspan><tspan
+             sodipodi:role="line"
+             x="315.07867"
+             y="321.94424"
+             id="tspan3017">type check</tspan></text>
+      </g>
+      <g
+         transform="translate(-22.50003,-9.922038)"
+         id="g3040">
+        <use
+           x="0"
+           y="0"
+           xlink:href="#rect2026"
+           id="use2979"
+           transform="matrix(1.750001,0,0,1.166668,-177.875,-282.9329)"
+           width="1052.3622"
+           height="744.09448" />
+        <text
+           xml:space="preserve"
+           style="font-size:14px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+           x="92.212929"
+           y="307.94424"
+           id="text3019"
+           sodipodi:linespacing="100%"><tspan
+             sodipodi:role="line"
+             id="tspan3021"
+             x="92.212929"
+             y="307.94424">Core language</tspan><tspan
+             sodipodi:role="line"
+             x="92.212929"
+             y="321.94424"
+             id="tspan3023">abstract grammar</tspan></text>
+      </g>
+      <path
+         id="path3077"
+         d="M 70,319.09448 L 70,349.09448"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1" />
+      <path
+         id="path3079"
+         d="M 70,379.09448 L 70,409.09448"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1" />
+      <path
+         id="path3081"
+         d="M 100,424.09448 L 130,424.09448 L 130,364.09448 L 155,364.09448"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1" />
+      <path
+         id="path3083"
+         d="M 70,439.09448 L 70,449.09448 L 245,449.09448 L 245,364.09448 L 270,364.09448"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1" />
+      <path
+         id="path3085"
+         d="M 185,379.09448 L 185,409.09448"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1" />
+      <path
+         id="path3087"
+         d="M 215,424.09448 L 245,424.3812"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+      <path
+         id="path3089"
+         d="M 310,319.09448 L 310,349.09448"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1" />
+      <path
+         id="path3091"
+         d="M 310,379.09448 L 310,409.09448"
+         style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-size:10px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       x="417.14905"
+       y="328.86526"
+       id="text3321"
+       sodipodi:linespacing="100%"><tspan
+         sodipodi:role="line"
+         id="tspan3323"
+         x="417.14905"
+         y="328.86526">User-defined</tspan><tspan
+         sodipodi:role="line"
+         x="417.14905"
+         y="338.86526"
+         id="tspan3325">modules</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:10px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       x="427.86407"
+       y="388.87411"
+       id="text3327"
+       sodipodi:linespacing="100%"><tspan
+         sodipodi:role="line"
+         id="tspan3329"
+         x="427.86407"
+         y="388.87411">HLL</tspan><tspan
+         sodipodi:role="line"
+         x="427.86407"
+         y="398.87411"
+         id="tspan3331">system</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:10px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       x="403.55042"
+       y="449.00198"
+       id="text3333"
+       sodipodi:linespacing="100%"><tspan
+         sodipodi:role="line"
+         id="tspan3335"
+         x="403.55042"
+         y="449.00198">Modules produced</tspan><tspan
+         sodipodi:role="line"
+         x="403.55042"
+         y="459.00198"
+         id="tspan3337">by the HLL system</tspan></text>
+    <path
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1"
+       d="M 190,476.65946 L 275,476.65946"
+       id="path3367" />
+    <path
+       style="fill:none;fill-opacity:0.75;fill-rule:evenodd;stroke:black;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Mend);stroke-opacity:1"
+       d="M 276.20668,494.00197 L 191.20668,494.00197"
+       id="path3369" />
+    <text
+       xml:space="preserve"
+       style="font-size:10px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       id="text3371"
+       sodipodi:linespacing="100%"
+       transform="translate(-1.813625,-3.092505)"><textPath
+         xlink:href="#path3367"
+         startOffset="50%"
+         id="textPath3375"><tspan
+   id="tspan3373">is required by</tspan></textPath></text>
+    <text
+       xml:space="preserve"
+       style="font-size:10px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;text-align:center;line-height:100%;writing-mode:lr-tb;text-anchor:middle;fill:black;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Times New Roman"
+       id="text3378"
+       sodipodi:linespacing="100%"
+       transform="matrix(-1,0,0,-1,463.5876,985.9012)"><textPath
+         xlink:href="#path3369"
+         startOffset="50%"
+         id="textPath3382"><tspan
+   id="tspan3380">produces</tspan></textPath></text>
+  </g>
+</svg>
