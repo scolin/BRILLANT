@@ -2,15 +2,48 @@
 Soumission SoSym'2006
 =====================
 
-sosym06.tex	:	Fichier maitre
-
-sosym.tex	:	Fichier "jumeau" mais sans formatage revue
-			(mise au point)
-
-
-
 Makefile	:	script make pour compilation
 			utilise Makefile.source (ESTAS/perso)
 
 Makefile.source	:	copie locale (pour "info") d'un 
 			Makefile.source 	
+
+sosym06.tex	:	Fichier maitre
+
+sosym.tex	:	Fichier "jumeau" mais sans formatage revue
+			(mise au point)
+#SC: Bouuuh, pas utiliser le fichier jumeau. Utiliser sosym06, pour
+avoir le formatage directement
+
+Fichiers esclaves (texte) :
+
+body.tex
+intro.tex
+kernel-bcaml.tex
+kernel-flattening-bhll.tex
+kernel-gop.tex
+bphox.tex
+code_generation.tex
+Requirements-UML.tex
+UML-2-B.tex
+Barrier.tex
+OCL-formalisation.tex
+conclusion-perspectives.tex
+
+
+Fichiers esclaves (figures) :
+
+figures/shema_pn.eps
+figures/pn_automata.eps
+figures/hll.eps
+figures/po-timeOut_1_showRlight.tex
+figures/po-phox-timeout1.tex
+figures/codegen1-pst.tex
+figures/codegen2-pst.tex
+figures/stack.mch.tex
+figures/stack_1.imp.tex
+figures/stack.ads.tex
+figures/stack.adb.tex
+figures/classdiag1.eps
+figures/statediag0.eps
+figures/classdiag0.eps

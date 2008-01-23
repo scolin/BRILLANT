@@ -1,0 +1,14 @@
+MACHINE LCC System 
+CONSTANTS Activated
+PROPERTIES Activated : STATE & Activated={YellowLightOn,ClosingB,OpeningB,ClosedB}
+INVARIANT
+...
+  !obj.(obj : lcc & bState(lcc_barrier(obj))=Closed => Red.lState(redLight(obj))=On) 
+& !obj.(obj : lcc & bState(lcc_barrier(obj))=Closing => Red.lState(yellowLight(obj))=On) 
+& !obj.(obj : lcc & Yellow.lState(yellowLight(obj))=Off & Red.lState(redLight(obj))=Off 
+        => bState(lcc_barrier(obj))=Opened) 
+& !obj.(obj : lcc & objdom(lcc_train) => state(obj) : Activated) 
+& !obj.(obj : lcc & state(obj)=Activated & bStatus(lcc_sensor(obj))=Opened => mode(obj)=Unsafe) 
+& !obj.(obj : lcc & bStatus(lcc_sensor(obj))=Opened & bState(lcc_barrier(obj))=Closed => mode(obj)=Unsafe)
+...
+END

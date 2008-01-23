@@ -1,0 +1,18 @@
+MACHINE LCC_System
+...
+OPERATIONS
+...
+timeOut_1(obj) ==
+  PRE
+    obj : lcc 
+  & state(obj) = YellowLightOn 
+  & bStatus(lcc_sensor(obj)) = Opened 
+  & bState(lcc_barrier(obj)) = Opened 
+  & Red.lState(redLight(obj)) = Off 
+  & Yellow.lState(yellowLight(obj)) = On
+  THEN
+     state(obj) := ClosingB
+  || closeBarrier(lcc_barrier(obj))
+  || Yellow.switchOff(yellowLight(obj))
+  || Red.switchOn(redLight(obj))
+  END;

@@ -1,0 +1,14 @@
+IMPLEMENTATION stack_1(stack_size)
+REFINES stack
+INITIALISATION
+  the_stack := (1..stack_size) * {0};
+  stack_top := 0
+OPERATIONS
+
+push(addval) ==
+  BEGIN
+    stack_top := stack_top + 1;
+    the_stack(stack_top) := addval
+  END;
+...
+END

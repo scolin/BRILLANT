@@ -1,110 +1,106 @@
-% \newcommand{\bkw}[1]{\small{}\texttt{#1}\normalsize}
-% \newcommand{\bimports}{\bkw{IMPORTS}}
-% \newcommand{\brefines}{\bkw{REFINES}}
-% \newcommand{\bincludes}{\bkw{INCLUDES}}
-% \newcommand{\buses}{\bkw{USES}}
-% \newcommand{\bsees}{\bkw{SEES}}
+% -*- coding: iso-8859-1 -*-
 
 
-\subsection{Abstract syntax tree manipulation}
+
+\subsection{B modularity related AST     processing}%}Complex processing of B models}
+
 \label{sec:kernel-astmanipulation}
+%\VP{Suggestion de titre: \textcolor{red}{B modularity related AST     processing}}
 
+Two examples of the complex AST manipulations available in the \BRILLANT
+ platform are presented in the following sub-sections: 
+
+\begin{description}
+\item[Flattening,] which can be seen as a way of expanding the abstract
+  mathematical code of a machine into a concrete code through its
+  refinements and included machines;
+\item[Modularisation,] which involves using a well-grounded modular system that produces a 
+  modular language from a flat language and a description of the
+  desired modularity.
+\end{description}
 
 
 \subsubsection{The flattening algorithm}
 \label{sec:depliage}
+\paragraph{ }
 
-\paragraph{Overview }
+%\VP{Je ne comprends pas ce qui est supprimé ici} \retrait{retrait de
+%  l'algo de dépliage}{\paragraph{Overview }}
 
-Flattening \B specifications consists of eliminating the refinement and the
-composition links. The flattening algorithm uses one set of \B components to
-build a single \B component equivalent to the original set of \B components.
-All the information for the different specifications are then grouped in one
-formal text.
+\B specifications are flattened by eliminating the refinement and
+composition links.  The flattening algorithm aims
+to build a single \B component, starting with a  set of \B components (a B "model") 
+and grouping all the (selected) information extracted from the various
+specifications grouped into  one formal text.  
 
-This notion of flattening exists implicitly in the BBook \cite{BBook}. Potet
-and Rouzaud used the term "flattening" in their work \cite{B98-Potet-nocross},
-but it was S. Behnia \cite[PhD dissertation, in~french]{Behnia-Phd} who
-specified the algorithm entirely, and it is this specification that we used in
-our tool. The principle of the algorithm is to connect the specification from
-the leaves (where only the \bimports\ and \brefines\ links are taken into
-account) to the root machine of the project.
+The resulting component is the "equivalent" of the initial model from the point 
+of view of automatic code generation.
 
-
-
-\paragraph{The enrichment mechanism}
-
-Our flattening tool uses an enrichment mechanism that combines two
-specifications in one specification. This enrichment mechanism is described
-briefly below. (More details can be found in Petit \cite{petit2001})
-
-\emph{Refinement:} In \brefines\ links, flattening consists of combining some
-clauses (\bsets, \bconstants\, \bproperties) and using the more concrete parts
-of the specifications for other clauses.
-
-For example, let us consider an abstract machine M and its refinement R. Let
-$VarM$ (respectively $VarR$) be the variables of the machine (the refinement)
-and $InvM$ ($InvR$), the invariants of this machine (this refinement). The
-variables of the flattened component are the variables of the refinement, but
-these variables are renamed if the same variable name exists in the more
-abstract component. In this case, a gluing invariant is added, and the new
-variable name is propagated. Let $VarR\_1$ be this new variable clause, and
-$InvR\_1$, the invariant in which the variables are renamed.  Thus, the
-invariant of the flattened component is \fbox{$\exists VarM.(InvM \wedge
-  InvR\_1)$}.  Every specification property follows the same schema, in which
-the abstract variables are existentially quantified because they disappear in
-the flattened component.
-
-\emph{Importation:} In the \bimports\ links (as in the \bincludes\ links),
-flattening consists of merging some clauses (\bsets, \bconstants\,
-\bproperties, \binvariant, \binitialisation), instantiating the parameters in
-the imported machine, and then expanding the operation of the machine called
-in the implementation phase.
+This notion of flattening exists implicitly in the \Bbook \cite{BBook}.  
+Though Potet and Rouzaud used the term "flattening" in their work
+\cite{B98-Potet-nocross}, it was Behnia \cite{Behnia-Phd} who
+specified the algorithm entirely, and it's her specification that we
+used in our tool. The principle of the algorithm is to connect the
+specification from the leaves (where only the \bimports\ and
+\brefines\ links are taken into account) to the root machine of the
+project.
 
 
 
-%\paragraph{The algorithm}
+\retrait{trop complexe pour des non initiés à B}{
+  \begin{Buser}
+    \paragraph{The enrichment mechanism}
 
-%To describe the algorithm, we need some notations:
-%$N_1 \sqsubseteq N_2$ means $N_1$ is refined by $N_2$. 
-%$N[T_1,...,T_n]$ means that $N$ imports the subtree root machine from
-%$T_1,...,T_N$
+    Our flattening tool uses an enrichment mechanism that combines two
+    specifications in one. This enrichment mechanism is described
+    briefly
+    below. (More details can be found in Petit \cite{petit2001}.)\\
+    \emph{Refinement}: In \brefines\ links, flattening consists of
+    combining some clauses (\bsets, \bconstants\, \bproperties) and
+    using the more concrete parts of the specifications for other
+    clauses.  For example, let us consider an abstract machine M and
+    its refinement R.  Let $VarM$ (respectively $VarR$) be the
+    variables of the machine (the refinement) and $InvM$ ($InvR$), the
+    invariants of this machine (this refinement).  The variables of
+    the flattened component are the variables of the refinement, but
+    these variables are renamed if the same variable name exists in
+    the more abstract component. In the case of renaming, a gluing
+    invariant is added, and the new variable name is propagated.
+    Let$VarR\_1$ be this new variable clause, and $InvR\_1$, the
+    invariant in which the variables are renamed.  Thus, the invariant
+    of the flattened component is \fbox{$\exists VarM.(InvM \wedge
+      InvR\_1)$}.  Every specification property follows the same
+    schema, in which the abstract variables are existentially
+    quantified because they disappear in the flattened component.
 
-%The enrichment mechanisms are designed by: $enrich_{imp}$ for the \bimports\  link,
-%$enrich_{inc}$ for the \bincludes\  link and by $enrich_{ref}$ for the \brefines\ link.
 
 
-%The flattening of a components set (denoted by $\Phi(T)$ if $T$ is
-%the components set) is obtained as follow:
-%\textit{
-%  \begin{itemize}
-%  \item if $T = N_1\sqsubseteq ...\sqsubseteq N_n[T_1,...,T_m]$, 
-%    \\then $\Phi(T) = enrich_{ref}(\Phi(N_1\sqsubseteq ...\sqsubseteq N_{n-1}),\Phi(N_n[T_1,...,T_m]))$
-%  \item if $T = N_1\sqsubseteq ...\sqsubseteq N_n$, 
-%    \\then  $\Phi(T) = enrich_{ref}(\Phi(N_1\sqsubseteq ...\sqsubseteq  N_{n-1}),\phi(N_n))$
-%  \item if $T = N[T_1,...,T_m]$, 
-%    \\then $\Phi(T) = enrich_{imp}(\Phi(N),\Phi(T_1),...,\Phi(T_m))$
-%  \item if $T = N$ ($N$ a single component), then $\Phi(T) = enrich_{inc}(N)$
-%  \end{itemize}
-%}
+    \emph{Import}: In the \bimports\ links (as in the \bincludes\
+    links), flattening consists of merging some clauses (\bsets,
+    \bconstants\, \bproperties, \binvariant, \binitialisation),
+    instantiating the parameters in the imported machine, and then
+    expanding the operation of the machine that is called in the
+    implementation phase.
+  \end{Buser}
+}
 
-\emph{Implementation:}
-The flattening tool was the first tool implemented after designing the BCaml
-kernel (section~\ref{sec:from-b-spec-to-xml}). One of the aims of this
-implementation was to ``evaluate'' the kernel's usability and to add to the
-platform those tools/libraries that would be useful for manipulating B
-specifications.
-
-First, the specification dependency graph had to be made manipulatable, since
-it is necessary to navigate through the specifications in order to build the
-successive flattened components. Therefore, we developed a library called
-BGraph that implements the dependency graph type and the functions needed to
-manipulate that graph.
-
-Second, it was necessary to verify all the conditions that allow a set of B
-components to be flattened. The total implementation of the flattening tool
-(condition verification + algorithm implementation) requires about 3000 lines
-of OCaml code.
+\begin{toolbuilder}
+  \emph{Implementation}: The flattening tool was the first tool
+  implemented after the \bcaml kernel was designed
+  (section~\ref{sec:from-b-spec-to-xml}). 
+  This implementation was intented to "evaluate" the kernel's usability and to add
+  those tools/libraries that would be useful for
+  manipulating \B specifications to the platform.
+  In order to implement the tool, two things had
+  to be done. First, the specification dependency graph had to be
+  equipped to
+  navigate through the specifications in order to build the successive
+  flattened components.  
+  To accomplish this, we developed a library called
+  BGraph, which implements the dependency graph type and the functions
+  needed to manipulate that graph.  Second, all the conditions that
+  allow a set of \B components to be flattened had to be verified.
+\end{toolbuilder}
 
 
 
@@ -114,63 +110,135 @@ of OCaml code.
 \paragraph{Overview}
 
 The Harper-Lillibridge-Leroy module system (HLL) presented in Leroy
-\cite{leroy-modular-modules-jfp} formalises the Standard~ML-like modules.
-The HLL system provides a means for adding a module language to a module-less
-core language. This system also permits a formal semantic to be given to an
-existing module language, as was the case for the ML modules.  Moreover, this
-powerful semantic is able to implement the module language with relative
-simplicity.
+\cite{Leroy-modular-modules-jfp} formalizes the Standard~ML-like
+modules. The HLL system provides a means for adding a module language
+to a module-less core language. This system also permits a formal
+semantic to be given to an existing module language, as is the case
+for the ML modules.  Moreover, this powerful semantic is able to
+implement the module language with relative simplicity.
 
-Once the HLL module system has been instantiated, it is possible to define
-structures (i.e. list of values, types or (sub-)modules) and functors
-(functions from modules to modules) in the obtained modular language.
+Once the HLL module system has been instantiated, it is possible to
+define structures (i.e., list of values, types, modules or sub-modules)
+and functors (module-to-module functions) in the obtained modular
+language. A more complete description of our work on B-HLL can be
+found in our article published in 2004 \cite{petit-fdl04}.
 
 
 \paragraph{Instantiation}
 
-A more complete description of our work on B-HLL can be found in one of our
-previous articles \cite{petit-fdl04}. Our efforts to instantiate the HLL
-module system were divided into two parts. Figure \ref{fig:hll}
-sumarizes the use of the HLL system. The first part involved defining
-the abstract language of the B-base language under study, based on the
-abstract syntax defined during the development of the BCaml Kernel. From this
-abstract syntax, we removed the part dedicated to the modularity language and
-then we developed a mapping function from the BCaml kernel abstract syntax to
-our new abstract syntax.
+Figure \ref{fig:hll} sums up our use of the HLL system.  
+As shown in the middle level in figure, the HLL
+module system includes three functors. 
+These functors are given modules defining the abstract
+grammar and the type-checking rules (upper level of the figure) and
+ in turn produce several modules (lower level of the figure)
+that deal with the modularity of the language.
+
+Our efforts to instantiate the HLL module system were divided into 
+two parts, which are shown on the upper level of Figure \ref{fig:hll}.
+The first part
+involved defining the abstract language of the \B core language under
+study, based on the abstract syntax defined during the development of
+the \bcaml kernel.  From this abstract syntax, we removed the part of
+the syntax dedicated to the modularity language, and then we developed
+a mapping function from the \bcaml kernel abstract syntax to our new
+abstract syntax.
 
 \begin{figure}[htb]
-  \centering
-  \psshadowbox[shadowsize=1mm]{   
-          \epsfig{file=figures/hll.eps, width=0.9\columnwidth}
-    }
-    \caption{Using the HLL module system}
-    \label{fig:hll}
+  \centering \epsfig{file=figures/utilisationHLL-uk.eps,
+    width=0.9\columnwidth}
+  \caption{Using the HLL module system}
+  \label{fig:hll}
 \end{figure}
 
 
+\begin{toolbuilder}
+  The second part of the instantiation involved defining the type
+  checker.  The types and the type-checking algorithm we used were
+  adapted from the work of Bodeveix and Filali
+  \cite{ZB02-Bodeveix}.  We added some type-checking rules to express
+  the visibility rules described in the B-Book \cite{BBook}, and we
+  also defined type-checking rules that take into account \B language
+  particularities, such as the semi-hiding principle and the
+  prohibition of calling a given operation in the component where that
+  operation is defined. (More details about this can be found in
+  \cite{petit-fdl04,PetitPhd}).
+\end{toolbuilder}
+% SC: description des rôles des trois modules produits VP: Utilisation
+% d'une liste
 
-The second part of the instantiation involved defining the type checker. The
-types and the type-checking algorithm we used were adapted from the work of
-J.P. Bodeveix and M. Filali \cite{ZB02-Bodeveix} . We added some type-checking
-rules to express the visibility rules described in the B-Book \cite{BBook},
-and we also defined type checking rules that take into account B language
-particularities, such as the semi-hiding principle and the prohibition of
-calling a given operation in the component where that operation is defined.
+% \replace{VP}{
+%   % \ajout{
+%   The modules produced by the HLL system are the module for modularity
+%   functions (\texttt{Amod}, what kinds of modules are available), the
+%   module for environment handling (\texttt{Aenv}, how can information
+%   be retrieved from referenced modules) and the module for modular
+%   typechecking (\texttt{AmodTyping}, how to infer types in a modular
+%   context). Hence we can see that we can obtain almost automatically
+%   functionality for handling modularity thanks to the HLL system
+%   without knowing much the internals of it. }%}
+% {
+ The modules produced by the HLL system are:
+  \begin{description}
+  \item[Amod:] the module for modularity functions, indicating what kinds of
+    modules are available;
+  \item[Aenv:] the module for environment handling, indicating how information can
+   be retrieved from referenced modules;
+  \item[AModTyping:] the module for modular typechecking, indicating how types 
+    can be inferred in a modular context.
+  \end{description}
 
-To translate the visibility rules, we had to divide the classes of things that
-can be defined in a B specification into several sub-classes. For example, the
-substitution constructions were divided into B0 substitution and non-B0
-substitution. This sub-division allowed us to express certain rules, such as
-"an abstract variable can not be used in a B0 substitution, but can be used in
-the other substitutions".
 
-The B\_to\_BHLL tool that translates the specification from the kernel's
-abstract syntax into our B-HLL syntax also generates four interfaces for each
-B component. Each of these interfaces is used to simulate the four composition
-links under study: \bincludes, \bimports, \bsees \ and \buses. By generating
-these interfaces, we can translate the visibility rules that make up the B
-module language.
+  By using the HLL system, it is possible to build a modular language for B almost 
+automatically, without knowing much about the internals of the HLL system. 
 
+%}
+
+
+\retrait{n'apporte pas grand chose en plus}{
+  \begin{Buser}
+  
+    To translate the visibility rules, we had to divide the classes of
+    things that can be defined in a \B specification into several
+    sub-classes. For example, the substitution constructions were
+    divided into B0 substitution and non-B0 substitution. This
+    sub-division allowed us to express certain rules, such as "an
+    abstract variable can not be used in a B0 substitution, but can be
+    used in the other substitutions".
+  \end{Buser}
+
+  The B\_to\_BHLL tool that translates the specification from the
+  kernel's abstract syntax into our B-HLL syntax also generates four
+  interfaces for each \B component. Each of these interfaces is used
+  to simulate the four composition links under study: \bincludes,
+  \bimports, \bsees \ and \buses.  Generating these interfaces allows
+  us to translate the visibility rules that make up the \B module
+  language.  }
+
+
+
+% \VP{J'ajoute le paragraphe suivant, à vous de valider et d'enrichir
+%   (titre??)}
+\subsubsection{ Code generation feedback }
+\label{sec:Bmod}
+\paragraph{ }
+
+
+Although implementing the flattening algorithm validated the already 
+developed bricks and constituted our first complete code production
+ chain, using a published formally-defined system like the HLL module
+ system as the core of the code generation process had an unexpected
+ benefit in that it clarified the notion of  modularity in the B language.
+ Though the B developers do not need to know the details of how modularity
+ is implemented, they do need to know that the generation tool complies
+ with all the visibility rules specified in the B-Book. 
+This tool allows structured code to be generated in components
+ equipped with contracts (see section \ref{sec:from-b-spec-to-code}). 
+
+
+
+
+% \VP{Il faudrait dire une heureuse conséquence du flattening}
 
 
 %%% Local Variables:

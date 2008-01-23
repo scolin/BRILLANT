@@ -1,0 +1,18 @@
+timeOut_2(obj) ==
+  PRE
+    obj : lcc 
+  & state(obj) = ClosingB 
+  & bState(lcc_barrier(obj)) = Closed 
+  & Red.lState(redLight(obj)) = On 
+  & Yellow.lState(yellowLight(obj)) = Off
+  THEN
+    SELECT bStatus(lcc sensor(obj))=Closed
+    THEN state(obj):=ClosedB
+      || mode(obj):=Safe
+    WHEN bStatus(lcc_sensor(obj))=Opened 
+    THEN state(obj):=Failure
+    ELSE skip 
+    END
+  END;
+...
+END

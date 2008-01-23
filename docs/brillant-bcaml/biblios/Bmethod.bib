@@ -1,11 +1,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Copyrigth 1999-2005 -- INRETS-ESTAS -- B.at.INRETS 
+% Copyrigth 1999-2005 -- INRETS-ESTAS -- B.at.INRETS
 %
 % Mariano Georges  and All -- georges.mariano.at.inrets.fr
 %
 % http://www3.inrets.fr/ESTAS/B.at.INRETS/B-Bibliography
 %
-% $Id: Bmethod.bib,v 1.51 2006/03/01 15:02:47 gmariano Exp $
+% $Id: Bmethod.bib,v 1.61 2007/03/13 15:19:45 gmariano Exp $
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 % ChangeLogs are at the end
@@ -14,7 +14,9 @@
 @String{FACIT = {Formal Approaches to Computing and Information Technology}}
 @String{LNCS = {Lecture Notes in Computer Science (Springer-Verlag)}}
 @String{TSI = {Technique et Science Informatique}}
+@String{ENTCS = {Electronique Notes in Theoretical Computer Science}}
 
+@Comment{B07-* keys == B 2007 / 2007 January / Besançon}
 @Comment{ZB05-* keys == ZB 2005 / 2005 April / Guildford}
 @Comment{ZB03-* keys == ZB 2003 / 2003 June / Turku}
 @Comment{ZB02-* keys == ZB 2002 / 2002 January / Grenoble}
@@ -34,6 +36,7 @@
 @Comment{"AFADL2000-* keys == AFADL2000 / (LSR-IMAG) 2000 / Grenoble"}
 @Comment{"AFADL03-* keys == AFADL2003 / (IRISA) 2003 / Rennes"}
 @Comment{"AFADL04-* keys == AFADL04 / (IRISA) 2004 / Besançon"}
+@Comment{"AFADL06-* keys == AFADL06 / (CEDRIC-CNAM) 2006 / Paris"}
 
 @INPROCEEDINGS{AFADL04-Barradas,
   AUTHOR =	 {Hector and Ruiz-Barradas and Didier, Bert},
@@ -41,15 +44,15 @@
                   {B} événementiel},
   BOOKTITLE =	 {AFADL'2004},
   CROSSREF =	 {AFADL2004},
+  keywords =	 {Event-B},
   PAGES =	 {299-316},
   YEAR =	 2004
 }
 
-@INPROCEEDINGS{AFADL04-Fekih,
-  AUTHOR =	 {Houda Fekih and Leila Jemni and Stephan Merz},
-  TITLE =	 {Transformation des spécifications {B} en des
-                  diagrammes {UML}},
-keywords = {UML},
+@INPROCEEDINGS{AFADL04-Couchot,
+  AUTHOR =	 {J.-F. Couchot and A. Giorgetti},
+  TITLE =	 {Analyse d'atteignabilité déductive},
+  keywords =	 {B, Model-checking},
   BOOKTITLE =	 {AFADL'2004},
   CROSSREF =	 {AFADL2004},
   PAGES =	 {131-148},
@@ -62,7 +65,7 @@ keywords = {UML},
                   spécification {B} : appliation aux bases de données},
   BOOKTITLE =	 {AFADL'2004},
   CROSSREF =	 {AFADL2004},
-  keywords ={code generation},
+  keywords =	 {code generation},
   PAGES =	 {77-94},
   YEAR =	 2004
 }
@@ -72,7 +75,7 @@ keywords = {UML},
                   and Jean-Pierre Jacquot},
   TITLE =	 {Opérations de construction de spécifications
                   multi-vues {UML} en {B}},
-keywords = {UML},
+  keywords =	 {UML, B2UML},
   BOOKTITLE =	 {AFADL'2004},
   CROSSREF =	 {AFADL2004},
   PAGES =	 {115-130},
@@ -90,20 +93,19 @@ keywords = {UML},
 }
 
 @INPROCEEDINGS{AFADL04-Truong,
-  AUTHOR =	 {Ninh Thuan and Truong and Souquières and Jeanine},
-  TITLE =	 {Validation des proriétés de construction d'un
+  AUTHOR =	 {Ninh Thuan and Truong and Souquières Jeanine},
+  TITLE =	 {Validation des propriétés de construction d'un
                   scénario {UML/OCL} à partir de sa dérivation {B}},
   BOOKTITLE =	 {AFADL'2004},
   CROSSREF =	 {AFADL2004},
-keywords = {UML},
+  keywords =	 {UML, UML2B},
   PAGES =	 {99-114},
   YEAR =	 2004
 }
 
 @InProceedings{AFADL2000-Bodeveix,
   author =	 {J.-P. Bodeveix and Mamoun Filali and C.A. Munoz},
-  title =	 {Formalisation de la méthode {B} en {COQ} et
-                  {PVS}},
+  title =	 {Formalisation de la méthode {B} en {COQ} et {PVS}},
   booktitle =	 {AFADL'2000},
   crossref =	 {AFADL2000},
   local =	 "yes",
@@ -115,10 +117,9 @@ keywords = {UML},
 
 @InProceedings{AFADL2000-Bon,
   author =	 {Philippe Bon and Miloudi El Koursi and Pascal Yim},
-  title =	 {Du cahier des charges aux spécifications
-                  formelles - Une méthode basée sur la
-                  modélisation par les réseaux de {P}etri de
-                  haut niveau},
+  title =	 {Du cahier des charges aux spécifications formelles -
+                  Une méthode basée sur la modélisation par les
+                  réseaux de {P}etri de haut niveau},
   booktitle =	 {AFADL'2000},
   crossref =	 {AFADL2000},
   local =	 "yes",
@@ -142,8 +143,8 @@ keywords = {UML},
 }
 
 @InProceedings{AFADL2000-Marcano,
-  author =	 {{Marcano}, Rafael and Eric Meyer and {Levy} Nicole and
-                  Jeannine Souquières},
+  author =	 {{Marcano}, Rafael and Eric Meyer and {Levy} Nicole
+                  and Jeanine Souquières},
   title =	 {Utilisation de patterns dans la construction de
                   spécifications {UML} et {B}},
   booktitle =	 {AFADL'2000},
@@ -158,15 +159,15 @@ keywords = {UML},
 
 @InProceedings{AFADL2000-Motre,
   author =	 {Stéphanie Motré},
-  title =	 {Modélisation et implémentation formelle de
-                  la politique de sécurité dynamique de la
-                  {JavaCard}},
+  title =	 {Modélisation et implémentation formelle de la
+                  politique de sécurité dynamique de la {JavaCard}},
   booktitle =	 {AFADL'2000},
   crossref =	 {AFADL2000},
   local =	 "yes",
   url =
                   {http://www-lsr.imag.fr/afadl2000/Programme/ProgrammeAFADL2000.html},
   pages =	 {158-172},
+keywords = {javacard, smartcard},
   year =	 2000
 }
 
@@ -174,8 +175,7 @@ keywords = {UML},
   author =	 {H. Mountassir and Francoise Bellegarde and Jacques
                   Julliand and P.-A. Masson},
   title =	 {Coopération entre preuve et model-checking pour
-                  vérifier modulairement des propriétés
-                  {LTL}},
+                  vérifier modulairement des propriétés {LTL}},
   booktitle =	 {AFADL'2000},
   crossref =	 {AFADL2000},
   local =	 "yes",
@@ -186,12 +186,11 @@ keywords = {UML},
 }
 
 @InProceedings{AFADL2000-Py,
-  author =	 {Laurent Py and Bruno Legeard and Bruno
-                  Tatibouët},
+  author =	 {Laurent Py and Bruno Legeard and Bruno Tatibouët},
   title =	 {Évaluation de spécifications formelles en
                   programmation logique avec contraintes ensemblistes
-                  -- application à l'animation de
-                  spécifications formelles {B}},
+                  -- application à l'animation de spécifications
+                  formelles {B}},
   booktitle =	 {AFADL'2000},
   crossref =	 {AFADL2000},
   local =	 "yes",
@@ -215,24 +214,10 @@ keywords = {UML},
   publisher =	 {LSR/IMAG}
 }
 
-
-
-@Proceedings{AFADL2001,
-  title =	 {Approches Formelles dans l'Assistance au
-                  Développement de Logiciels},
-  year =	 2001,
-  address =	 {ADER/LORIA Nancy -- France},
-  month =	 jun,
-  organization = {AFADL2001, ADER/LORIA},
-  local =	 "yes",
-  url =		 {http://www.loria.fr/conferences/afadl/},
-  publisher =	 {ADER/LORIA}
-}
-
 @InProceedings{AFADL2001-Bert,
   author =	 {Didier Bert},
-  title =	 {Preuve de propriétés d'équité en {B}
-                  : Preuve de l'algorithme d'arbitrage du bus SCSI-3},
+  title =	 {Preuve de propriétés d'équité en {B} : Preuve de
+                  l'algorithme d'arbitrage du bus SCSI-3},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
   pages =	 {221-241},
@@ -244,8 +229,8 @@ keywords = {UML},
 
 @InProceedings{AFADL2001-Boite,
   author =	 {Olivier Boite},
-  title =	 {Prouveur spécialisé pour le langage
-                  d'ensemble d'entiers et de booléens {LEEB}},
+  title =	 {Prouveur spécialisé pour le langage d'ensemble
+                  d'entiers et de booléens {LEEB}},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
   pages =	 {157-171},
@@ -257,8 +242,8 @@ keywords = {UML},
 
 @InProceedings{AFADL2001-Cansell,
   author =	 {Dominique Cansell and Jacques Jaray},
-  title =	 {Utilisation de {B} pour l'aide à la
-                  spécification d'un système de diagnostic},
+  title =	 {Utilisation de {B} pour l'aide à la spécification
+                  d'un système de diagnostic},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
   pages =	 {67-81},
@@ -281,8 +266,8 @@ keywords = {UML},
 @InProceedings{AFADL2001-Charlet,
   author =	 {Francoise Bellegarde and C. Charlet and
                   O. Kouchnarenko},
-  title =	 {Raffiner pour vérifier une classe de
-                  systèmes paramétrés},
+  title =	 {Raffiner pour vérifier une classe de systèmes
+                  paramétrés},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
   pages =	 {189-204},
@@ -296,9 +281,8 @@ keywords = {UML},
 @InProceedings{AFADL2001-Chouali,
   author =	 {Francoise Bellegarde and S. Chouali and Jacques
                   Julliand and O. Kouchnarenko},
-  title =	 {Comment limiter la spécification de
-                  l'équité dans les systèmes
-                  d'événements {B}},
+  title =	 {Comment limiter la spécification de l'équité dans
+                  les systèmes d'événements {B}},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
   pages =	 {205-219},
@@ -310,26 +294,25 @@ keywords = {UML},
 
 @InProceedings{AFADL2001-Ledang,
   author =	 {Hung Ledang},
-  title =	 {Des cas d'utilisation à une spécification
-                  {B}},
+  title =	 {Des cas d'utilisation à une spécification {B}},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
   pages =	 {131-140},
-  keywords =	 {UML, Cas d'utilisation},
+  keywords =	 {UML, UML2B, Cas d'utilisation},
   year =	 2001,
   month =	 jun
 }
 
 @InProceedings{AFADL2001-Ledoux,
-  author =	 {Franc Ledoux and Jean-Marc Mota and Agnès
-                  Arnould and Catherine Dubois and Pascale Le Gall and
-                  Yves Bertrand},
+  author =	 {Franc Ledoux and Jean-Marc Mota and Agnès Arnould
+                  and Catherine Dubois and Pascale Le Gall and Yves
+                  Bertrand},
   title =	 {Spécification formelle du chanfreinage},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
   pages =	 {157-171},
-  keywords =	 {CASL, Spécifications algébriques,
-                  modélisation géométrique},
+  keywords =	 {CASL, Spécifications algébriques, modélisation
+                  géométrique},
   url =
                   {http://www.loria.fr/conferences/afadl/Papiers/ledoux.ps},
   year =	 2001,
@@ -338,13 +321,12 @@ keywords = {UML},
 
 @InProceedings{AFADL2001-Legeard,
   author =	 {Bruno Legeard and Fabien Perreux},
-  title =	 {Génération de séquences de test à
-                  partir d'une spécification {B} en {PLC}
-                  ensembliste},
+  title =	 {Génération de séquences de test à partir d'une
+                  spécification {B} en {PLC} ensembliste},
   booktitle =	 {AFADL'2001},
   crossref =	 {AFADL2001},
-  keywords =	 {Génération de tests, Programmation Logique
-                  à Contraintes},
+  keywords =	 {Génération de tests, Programmation Logique à
+                  Contraintes},
   pages =	 {113-130},
   year =	 2001,
   month =	 jun
@@ -361,28 +343,28 @@ keywords = {UML},
   month =	 jun,
   url =
                   {http://www.loria.fr/conferences/afadl/Papiers/marcano.ps},
-  keywords =	 "OCL, UML, B"
+  keywords =	 "OCL, UML, B, UML2B"
 }
 
-@Proceedings{AFADL2003,
+@Proceedings{AFADL2001,
   title =	 {Approches Formelles dans l'Assistance au
                   Développement de Logiciels},
-  year =	 2003,
-  address =	 {IRISA Rennes -- France},
-  month =	 jan,
-  organization = {AFADL2003, IRISA},
+  year =	 2001,
+  address =	 {ADER/LORIA Nancy -- France},
+  month =	 jun,
+  organization = {AFADL2001, ADER/LORIA},
   local =	 "yes",
-  url =		 {},
-  publisher =	 {IRISA}
+  url =		 {http://www.loria.fr/conferences/afadl/},
+  publisher =	 {ADER/LORIA}
 }
 
 @InProceedings{AFADL2003-Badeau,
-  author =	 {Frédéric Badeau and Didier Bert and Sylvain
-                  Boulmé and Marie-Laure Potet and Nicoals Stouls
-                  and Laurent Voisin},
+  author =	 {Frédéric Badeau and Didier Bert and Sylvain Boulmé
+                  and Marie-Laure Potet and Nicolas Stouls and Laurent
+                  Voisin},
   title =	 {Traduction de {B} vers des langages de
                   programmation: points de vue du projet {BOM}},
-keywords = {code generation},
+  keywords =	 {code generation},
   crossref =	 {AFADL2003},
   booktitle =	 {AFADL'2003},
   pages =	 {87--102},
@@ -403,8 +385,7 @@ keywords = {code generation},
 
 @InProceedings{AFADL2003-Bodeveix,
   author =	 {Jean-Paul Bodeveix and Mamoun Filali},
-  title =	 {Machines virtuelles pour le {B}
-                  événementiel},
+  title =	 {Machines virtuelles pour le {B} événementiel},
   keywords =	 {B événementiel},
   crossref =	 {AFADL2003},
   booktitle =	 {AFADL'2003},
@@ -414,11 +395,11 @@ keywords = {code generation},
 
 @InProceedings{AFADL2003-Bouquet,
   author =	 {Fabrice Bouquet and Bruno Legeard},
-  title =	 {Réification de scripts exécutables en
-                  génération de tests à partir de
-                  spécifications formelles: application aux
-                  mécanismes de transaction de la {JavaCard}},
-  keywords =	 {{JavaCard} },
+  title =	 {Réification de scripts exécutables en génération de
+                  tests à partir de spécifications formelles:
+                  application aux mécanismes de transaction de la
+                  {JavaCard}},
+  keywords =	 {{JavaCard}, smartcard },
   crossref =	 {AFADL2003},
   booktitle =	 {AFADL'2003},
   pages =	 {141--156},
@@ -426,8 +407,8 @@ keywords = {code generation},
 }
 
 @InProceedings{AFADL2003-Hammad,
-  author =	 {A. Hammad and Jacques Julliand and H. Mountassir and
-                  D. Okalas Ossami},
+  author =	 {Ahmed Hammad and Jacques Julliand and Hassan
+                  Mountassir and D. Okalas Ossami},
   title =	 {Expression en {B} et raffinement des sytèmes
                   réactifs temps réel},
   keywords =	 {Temps réel, systèmes réactifs},
@@ -438,11 +419,11 @@ keywords = {code generation},
 }
 
 @InProceedings{AFADL2003-Ledang,
-  author =	 {Hung Ledang and Jeanine Souquières and
-                  Sébastien Charles},
+  author =	 {Hung Ledang and Jeanine Souquières and Sébastien
+                  Charles},
   title =	 {Argo/{UML} {B}: un outil de transformation
                   systématique de spécification {UML} en {B}},
-keywords = {UML},
+  keywords =	 {UML, UML2B, tool},
   crossref =	 {AFADL2003},
   booktitle =	 {AFADL'2003},
   pages =	 {3--18},
@@ -453,13 +434,24 @@ keywords = {UML},
 @InProceedings{AFADL2003-Petit,
   author =	 {Dorian Petit and Georges Mariano and Vincent
                   Poirriez},
-  title =	 {Génération de composants à partir de
-                  spécifications {B}},
+  title =	 {Génération de composants à partir de spécifications
+                  {B}},
   keywords =	 {automatic code generation, tool, components},
   crossref =	 {AFADL2003},
   booktitle =	 {AFADL'2003},
   pages =	 {103--120},
   year =	 2003
+}
+
+@Proceedings{AFADL2003,
+  title =	 {Approches Formelles dans l'Assistance au
+                  Développement de Logiciels},
+  year =	 2003,
+  address =	 {IRISA Rennes -- France},
+  month =	 jan,
+  organization = {AFADL2003, IRISA},
+  local =	 "yes",
+  publisher =	 {IRISA}
 }
 
 @PROCEEDINGS{AFADL2004,
@@ -468,28 +460,17 @@ keywords = {UML},
   YEAR =	 2004,
   ADDRESS =	 {LIFC, 16, route de Gray, F-25030 Besançon -- France},
   MONTH =	 JUN,
-  ORGANIZATION = {AFADL2004, Laboratoire d'Informatique de Franche-Comté},
+  ORGANIZATION = {AFADL2004, Laboratoire d'Informatique de
+                  Franche-Comté},
   URL =		 {http://lifc.univ-fcomte.fr/afadl2004/},
   PUBLISHER =	 {Jacques Julliand -- LIFC}
 }
 
-@Proceedings{AFADL98,
-  title =	 {Approches Formelles dans l'Assistance au
-                  Développement de Logiciels},
-  year =	 1998,
-  address =	 {Téléport2 - Avenue 1 - BP109 - 86960
-                  FUTUROSCOPE Cedex},
-  month =	 oct,
-  organization = {AFADL1998, LISI/ENSMA},
-  publisher =	 {LISI/ENSMA}
-}
-
 @InProceedings{AFADL98-Julliand,
   author =	 {Jacques Julliand and Françoise Bellegarde},
-  title =	 {Extension de spécifications {B} par de la
-                  logique temporelle linéaire pour décrire des
-                  propriétés dynamiques de systèmes
-                  réactifs},
+  title =	 {Extension de spécifications {B} par de la logique
+                  temporelle linéaire pour décrire des propriétés
+                  dynamiques de systèmes réactifs},
   booktitle =	 {AFADL'98},
   pages =	 {125-136},
   crossref =	 {AFADL98}
@@ -518,7 +499,7 @@ keywords = {UML},
                   errors of the protocol.},
   url =		 {http://www.gemplus.fr/smart/rd/publications/},
   keywords =	 {Formal Method, Protocol, Event Based Model, Smart
-                  Cards},
+                  Cards, javacard},
   crossref =	 {AFADL98},
   pages =	 {79-90}
 }
@@ -535,12 +516,22 @@ keywords = {UML},
 @InProceedings{AFADL98-Ledru2,
   author =	 {Yves Ledru and Catherine Oriat and Marie-Laure
                   Potet},
-  title =	 {Le raffinement vu comme primitive de
-                  spécification - une comparaison de {VDM}, {B},
-                  {Specware}},
+  title =	 {Le raffinement vu comme primitive de spécification -
+                  une comparaison de {VDM}, {B}, {Specware}},
   booktitle =	 {AFADL'98},
   pages =	 {63-76},
   crossref =	 {AFADL98}
+}
+
+@Proceedings{AFADL98,
+  title =	 {Approches Formelles dans l'Assistance au
+                  Développement de Logiciels},
+  year =	 1998,
+  address =	 {Téléport2 - Avenue 1 - BP109 - 86960 FUTUROSCOPE
+                  Cedex},
+  month =	 oct,
+  organization = {AFADL1998, LISI/ENSMA},
+  publisher =	 {LISI/ENSMA}
 }
 
 @incollection{AFM-DeMe,
@@ -549,7 +540,7 @@ keywords = {UML},
                   Systems in Railway Signalling",
   crossref =	 "AFM95",
   booktitle =	 "Applications of Formal Methods",
-keywords = "railway signalling",
+  keywords =	 "railway signalling",
   pages =	 "227-252",
   year =	 1995
 }
@@ -597,7 +588,7 @@ keywords = "railway signalling",
                   systems. The method is supported over the entire
                   spectrum of activities from specification to
                   implementation by a set of computer-aided tools. (3
-                  Refs)" ,
+                  Refs)",
   keywords =	 "formal specification; program verification; software
                   maintenance;B-method; formal software development
                   process; maintainable software; verifiably correct;
@@ -616,7 +607,7 @@ keywords = "railway signalling",
   year =	 2001,
   address =	 {Berlin, Allemagne},
   month =	 mar,
-  keywords =	 {Model-checking, Refinement}
+  keywords =	 {Model-checking, Refinement, LTL logic}
 }
 
 @article{Abri84a,
@@ -639,11 +630,11 @@ keywords = "railway signalling",
   title =	 "The mathematical construction of a program",
   author =	 "Abrial, Jean-Raymond",
   journal =	 "Science of Computer Programming",
-  volume =	 "4",
-  number =	 "1",
+  volume =	 4,
+  number =	 1,
   page =	 "45-86",
   month =	 apr,
-  year =	 "1984",
+  year =	 1984,
   abstract =	 " This paper is an exercise in program construction
                   using mathematics as a tool. The program which the
                   author undertook the construction of is a general
@@ -670,7 +661,7 @@ keywords = "railway signalling",
   page =	 "86-7",
   Editor =	 "Bloomfield R.; Marshall L.; Jones R.",
   Publisher =	 "Springer-Verlag, Berlin, West Germany",
-  year =	 "1988",
+  year =	 1988,
   month =	 "11-16 Sept.",
   abstract =	 " Summary form only given. {B} is an interactive
                   program whose function is to assist people in doing
@@ -756,7 +747,7 @@ keywords = "railway signalling",
   Editor =	 "Morris, J.M.; Shaw, R.C.",
   Publisher =	 "Springer-Verlag, Berlin, Germany",
   year =	 1991,
-  month =	 "January",
+  month =	 jan,
   abstract =	 " The author develops in detail a classical little
                   example of refinement from initial specification
                   down to final code. He insists on a few
@@ -781,10 +772,10 @@ keywords = "railway signalling",
                   Technology)",
   volume =	 "A-12",
   pages =	 "103-12",
-  year =	 "1992",
+  year =	 1992,
   booktitle =	 "Algorithms, Software, Architecture. Information
                   Processing 92. IFIP 12th World Computer Congress",
-  month =	 "7-11 Sept.",
+  month =	 sep,
   abstract =	 "Some general principles are presented that one could
                   follow in order to build large software systems with
                   reduced probability of failure.The following topics
@@ -803,11 +794,11 @@ keywords = "railway signalling",
   editor =	 "R. Bloomfield; L. Marshall; R. Jones",
   booktitle =	 "Proceedings of the 2nd {VDM}-Europe Symposium",
   month =	 sep,
-  series =	 "LNCS",
-  volume =	 "328",
+  series =	 LNCS,
+  volume =	 328,
   publisher =	 "Springer",
   address =	 "Berlin",
-  year =	 "1988",
+  year =	 1988,
 }
 
 @InProceedings{Abrial98,
@@ -826,10 +817,10 @@ keywords = "railway signalling",
 @Article{Abrial:1998:B,
   author =	 "J.-R Abrial",
   title =	 "On {B}",
-  journal =	 "Lecture Notes in Computer Science",
-  volume =	 "1393",
+  journal =	 LNCS,
+  volume =	 1393,
   pages =	 "1--??",
-  year =	 "1998",
+  year =	 1998,
   coden =	 "LNCSD9",
   ISSN =	 "0302-9743",
   bibdate =	 "Sat Oct 10 14:40:24 MDT 1998",
@@ -839,12 +830,13 @@ keywords = "railway signalling",
 @InProceedings{Aertryck97a,
   author =	 "Lionel Van Aertryck and Marc Benveniste and Daniel
                   Le Metayer",
-  title =	 "{CASTING} : une m'ethode formelle de
-                  génération de cas de tests",
+  title =	 "{CASTING} : une m'ethode formelle de génération de
+                  cas de tests",
   pages =	 "99-112",
   booktitle =	 "AFADL : Approches formelles dans l'assistance au
                   développement de logiciel",
   year =	 1997,
+keywords = {testing, tool},
   address =	 "Toulouse, France",
   month =	 may
 }
@@ -864,8 +856,8 @@ keywords = "railway signalling",
 
 @PhdThesis{Aertryck98,
   author =	 "Lionel Van Aertryck",
-  title =	 "Une méthode et un outil pour l'aide à la
-                  génération de jeux de tests de logiciels.",
+  title =	 "Une méthode et un outil pour l'aide à la génération
+                  de jeux de tests de logiciels.",
   school =	 "Université de Rennes I",
   type =	 "Thèse de Doctorat",
   year =	 1998,
@@ -879,7 +871,7 @@ keywords = "railway signalling",
   author =	 {Aït-Ameur Y. and Baron M. and Kamel N.},
   title =	 {Utilisation de techniques formelles dans la
                   modélisation d'Interfaces Homme-Machine. Une
-                  expérience comparative entre B et Promela/SPIN.},
+                  expérience comparative entre {B} et Promela/SPIN.},
   booktitle =	 {In Proceedings of 6th International Symposium on
                   Programming and Systems, Algérie },
   pages =	 {57-66},
@@ -891,13 +883,13 @@ keywords = "railway signalling",
                   conception, la vérification et la validation d'IHM
                   au travers de l'utilisation de deux techniques dans
                   un développement incrémental. La première technique
-                  est fondée sur le raffinement et la preuve avec B et
-                  la seconde est fondée sur la vérification sur modèle
-                  avec Promela/SPIN. Différentes propriétés telles que
-                  la robustesse, l'atteignabilité, l'insistance sont
-                  vérifiées grâce à l'utilisation de ces
-                  techniques. Nous discutons également les avantages
-                  et inconvénients de ces deux techniques.},
+                  est fondée sur le raffinement et la preuve avec {B}
+                  et la seconde est fondée sur la vérification sur
+                  modèle avec Promela/SPIN. Différentes propriétés
+                  telles que la robustesse, l'atteignabilité,
+                  l'insistance sont vérifiées grâce à l'utilisation de
+                  ces techniques. Nous discutons également les
+                  avantages et inconvénients de ces deux techniques.},
   keywords =	 {IHM, méthode B, robustesse, atteignabilité,
                   vérification}
 }
@@ -913,12 +905,12 @@ keywords = "railway signalling",
   month =	 {June 23 - 26 },
   organization = {SERP 2003},
   publisher =	 {CSREA Press, 2003},
-  keywords =	 {HCI, B method, design, verification, validation},
+  keywords =	 {HCI, {B} method, design, verification, validation},
   abstract =	 {Our work focuses on the use of formal techniques in
                   order to increase the quality of HCI software and of
                   all the processes resulting from the development,
                   verification, design and validation activities. This
-                  paper shows how the B formal technique can be used
+                  paper shows how the {B} formal technique can be used
                   for user tasks modelling and validation. A trace
                   based semantics is used to describe either the HCI
                   or the user tasks. Each task is modelled by a
@@ -930,17 +922,16 @@ keywords = "railway signalling",
 @Misc{Alnet96,
   key =		 {Alnet96},
   author =	 {Stéphane Alnet},
-  title =	 {Test de programme à partir de spécifications
-                  {B}},
+  title =	 {Test de programme à partir de spécifications {B}},
   howpublished = {Rapport de DEA},
   year =	 1996,
   month =	 sep,
   abstract =	 {Nous étudions le test <<bo{\^\i}te-noire>> de
-                  programme écrits à partir de la méthode
-                  {B}. Nous proposons de plus une sémantique pour
-                  de tels programmes, sémantique observationnelle
-                  basée sur des traces.},
-  keywords =	 "test, méthode {B}"
+                  programme écrits à partir de la méthode {B}. Nous
+                  proposons de plus une sémantique pour de tels
+                  programmes, sémantique observationnelle basée sur
+                  des traces.},
+  keywords =	 "testing, méthode {B}"
 }
 
 @InProceedings{Ameur98a,
@@ -949,7 +940,6 @@ keywords = "railway signalling",
                   specification design of interactive systems},
   booktitle =	 {IFIP Working Conference on Engineering for
                   Human-Computer Interaction (EHCI'98)},
-  pages =	 {},
   year =	 1998,
   address =	 {Heraklion (Crete), Greece},
   month =	 sep,
@@ -971,9 +961,8 @@ keywords = "railway signalling",
 
 @InProceedings{Attiogbe97,
   author =	 "Christian Attiogbé",
-  title =	 "Réutilisation de composantes formelles par
-                  filtrage sémantique: Cas des machines abstraites
-                  de {B}",
+  title =	 "Réutilisation de composantes formelles par filtrage
+                  sémantique: Cas des machines abstraites de {B}",
   number =	 46,
   series =	 "Génie Logiciel",
   pages =	 "95--99",
@@ -989,7 +978,7 @@ keywords = "railway signalling",
   title =	 {{Duration calculus}: A real-time semantic for {B}},
   booktitle =	 {First International Colloquium on Theoretical
                   Aspects of Computing},
-  year =	 {2004},
+  year =	 2004,
   month =	 {september},
   organization = {{UNU-IIST}},
   note =	 {Guiyang, China}
@@ -1007,21 +996,21 @@ keywords = "railway signalling",
 
 @InProceedings{B96-Behm,
   author =	 {Patrick Behm},
-  title =	 {Développement formel des logiciels
-                  sécuritaires de {METEOR}},
+  title =	 {Développement formel des logiciels sécuritaires de
+                  {METEOR}},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
   crossref =	 {B96-Habrias},
-keywords = {railway},
+  keywords =	 {railway},
   institution =	 {MATRA Transport International, Montrouge, France},
   pages =	 {3-10}
 }
 
 @InProceedings{B96-Bert,
-  author =	 {D. Bert and M.-L. Potet and Y. Rouzaud},
+  author =	 {Didier Bert and Marie-Laure Potet and Yves Rouzaud},
   title =	 {A Study on Components and Assembly Primitives in
                   {B}},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
-keywords = {modularity},
+  keywords =	 {modularity},
   crossref =	 {B96-Habrias},
   institution =	 {{IMAG-LSR}, Grenoble, F},
   pages =	 {47-62},
@@ -1039,7 +1028,7 @@ keywords = {modularity},
 }
 
 @InProceedings{B96-Butler,
-  author =	 {{Butler} Michael J. and M. Walden},
+  author =	 {{Butler}, Michael J. and M. Walden},
   title =	 {Distributed System Development in {B}},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
   crossref =	 {B96-Habrias},
@@ -1099,9 +1088,9 @@ keywords = {modularity},
 
 @InProceedings{B96-Facon,
   author =	 {P. Facon and R. Laleau and H.P. Nguyen},
-  title =	 {Dérivation de spécifications formelles {B}
-                  à partir de spécifications semi-formelles de
-                  systèmes d'information},
+  title =	 {Dérivation de spécifications formelles {B} à partir
+                  de spécifications semi-formelles de systèmes
+                  d'information},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
   crossref =	 {B96-Habrias},
   institution =	 {CEDRIC-IIE, {CNAM}, F},
@@ -1127,15 +1116,15 @@ keywords = {modularity},
   editor =	 {Henri Habrias},
   series =	 {Putting into Practice methods and tools for
                   information system design},
-  organization = {B1996, {IRIN} Institut de recherche en informatique de
-                  Nantes},
+  organization = {B1996, {IRIN} Institut de recherche en informatique
+                  de Nantes},
   address =	 {3 rue du Maréchal Joffre, BP 34103, 44041 Nantes
                   Cedex 1},
   month =	 nov
 }
 
 @InProceedings{B96-Lano,
-  author =	 {{Lano}, Kevin  and J. Bicarregui and A. Sanchez},
+  author =	 {{Lano}, Kevin and J. Bicarregui and A. Sanchez},
   title =	 {Using {B} to design and Verify Controllers for
                   Chemical Processing},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
@@ -1146,8 +1135,8 @@ keywords = {modularity},
 
 @InProceedings{B96-Lopez,
   author =	 {N. Lopez},
-  title =	 {La construction de la spécification formelle
-                  d'un système complexe},
+  title =	 {La construction de la spécification formelle d'un
+                  système complexe},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
   crossref =	 {B96-Habrias},
   institution =	 {{{CNAM}}, Paris, F},
@@ -1160,7 +1149,7 @@ keywords = {modularity},
                   de {B} et {TLA+}},
   booktitle =	 {Proceedings of 1st Conference on the {B} method},
   crossref =	 {B96-Habrias},
-keywords = {TLA},
+  keywords =	 {TLA},
   institution =	 {Univ. de Nancy, CRIN, Institut Univ. de France, F},
   pages =	 {169-191}
 }
@@ -1189,15 +1178,14 @@ keywords = {TLA},
   pages =	 {133-154}
 }
 
-
-
 @InProceedings{B98-Abrial,
   author =	 "{Abrial}, Jean-Raymond and {Mussat}, Louis",
   title =	 "Introducing Dynamic Constraints in {B}.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "83--128",
-  url = "http://www.atelierb.societe.com/ressources/articles/IDCiB.pdf",
+  url =
+                  "http://www.atelierb.societe.com/ressources/articles/IDCiB.pdf",
   abstract =	 {In {B}, the expression of dynamic constraints in
                   notoriously missing. In this paper, we make various
                   proposals for introducing them. They all express, in
@@ -1222,7 +1210,7 @@ keywords = {TLA},
   title =	 "Retrenchment: An Engineering Variation on
                   Refinement.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "129--147",
   url =
                   {http://www.cs.man.ac.uk/~banach/some.pubs/Retrench.Eng.Var.Ref.ps.gz},
@@ -1245,7 +1233,7 @@ keywords = {TLA},
   author =	 "P. Behm and L. Burdy and J.-M. Meynadier",
   title =	 "Well Defined B.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "29--45",
   abstract =	 {B is a language with a three valued semantics: terms
                   like min({}) can be ill defined, consequently
@@ -1268,7 +1256,7 @@ keywords = {TLA},
   author =	 "Pierre Chartier ",
   title =	 "Formalisation of {B} in {I}sabelle/{HOL}.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "66--82",
   abstract =	 {We describe a semantic embedding of the basic
                   concepts of the {B} language in the higher-order
@@ -1298,7 +1286,7 @@ keywords = {TLA},
   title =	 "Two Strategies to Data-refine an Equivalence to a
                   Forest.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "261--272",
   address =	 "Turku Centre for Computer Science (TUCS), Åbo
                   Akademi University, Finland.",
@@ -1313,13 +1301,13 @@ keywords = {TLA},
 }
 
 @InProceedings{B98-Julliand,
-  author =	 "Jacques Julliand and B. Legeard and T. Machicoane
-                  and B. Parreaux and B. Tatibouet",
+  author =	 "Jacques Julliand and Bruno Legeard and T. Machicoane
+                  and B. Parreaux and Bruno Tatibouët",
   title =	 "Specification of an Integrated Circuit
                   Card. Protocol Application using the {B} method and
                   Linear Temporal Logic.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "273--292",
   abstract =	 {In this paper we propose a construction method of
                   multiformalism specifications based on {B} and
@@ -1336,14 +1324,14 @@ keywords = {TLA},
                   cooperation to assist in the verification step
                   (e.g. a prover, a model-checker and an animator)},
   keyword =	 "communication protocol ; model-checking ; SPIN ;
-                  Atelier B ; linear temporal logic ; smartcards"
+                  Atelier {B} ; linear temporal logic ; smartcards"
 }
 
 @InProceedings{B98-Malioukov,
   author =	 "A. Malioukov ",
   title =	 "An Object-Based Approach to the {B} Formal Method.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "162-181",
   abstract =	 {In this paper, we describe an approach to the design
                   of distributed systems that integrate
@@ -1366,7 +1354,7 @@ keywords = {TLA},
   author =	 "B. Matthews and B. Ritchie and J. Bicarregui ",
   title =	 "Synthesising structure from flat specifications.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   url =		 "http://theory.doc.ic.ac.uk:80/~jcb1/vdmbpapers.html",
   pages =	 "148--161",
   abstract =	 {Within the design process, a high-level
@@ -1390,7 +1378,7 @@ keywords = {TLA},
   title =	 "Process control engineering: contribution to a
                   formal structuring framework with the {B} method.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "198--209",
   abstract =	 {This paper explores the use of the {B} method as a
                   formal framework for structuring and verifying the
@@ -1415,7 +1403,7 @@ keywords = {TLA},
   author =	 "Marie-Laure Potet and Yann Rouzaud",
   title =	 "Composition and Refinement in the {B} method.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "46--65",
   abstract =	 {In this paper, we propose a framework to study
                   refinement of abstract machines in the {B}
@@ -1433,7 +1421,7 @@ keywords = {TLA},
   author =	 "E. Sekerinski",
   title =	 "Graphical Design of Reactive Systems.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "182--197",
   abstract =	 {Reactive systems can be designed graphically using
                   statecharts. This paper presents a scheme for the
@@ -1455,7 +1443,7 @@ keywords = {TLA},
   title =	 "Abstract State Machines: Designing Distributed
                   Systems with State Machines and {B}.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "226-242",
   abstract =	 {We outline a theory of communicating state
                   machines. The state of our machines can be factored
@@ -1478,7 +1466,7 @@ keywords = {TLA},
   title =	 "Designing a {B} model for safety-critical software
                   systems.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "210--225",
   abstract =	 {The observations described in this paper are based
                   on the experience we gained in applying the {B}
@@ -1505,7 +1493,7 @@ keywords = {TLA},
                   Schneider",
   title =	 "Test Case Preparation using a Prototype.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "293--311",
   abstract =	 {This paper reports on the preparation of test cases
                   using a prototype within the context of a formal
@@ -1523,7 +1511,7 @@ keywords = {TLA},
   title =	 "Layering Distributed Algorithms within the
                   {B}-method.",
   booktitle =	 {B'98 : The 2nd International {B} Conference},
-  crossref =	 "B98",
+  crossref =	 {B98},
   pages =	 "243--260",
   address =	 "Turku Centre for Computer Science (TUCS), Åbo
                   Akademi University, Finland. ",
@@ -1556,10 +1544,10 @@ keywords = {TLA},
   editor =	 {Didier Bert},
   key =		 {B98},
   series =	 LNCS,
-  volume =	 "1393",
+  volume =	 1393,
   year =	 1998,
-  organization = {B1998, {LIRRM} Laboratoire d'Informatique, de Robotique et
-                  de Micro-électronique de Montpellier},
+  organization = {B1998, {LIRRM} Laboratoire d'Informatique, de
+                  Robotique et de Micro-électronique de Montpellier},
   publisher =	 "Springer Verlag",
   address =	 "Montpellier",
   month =	 apr,
@@ -1601,7 +1589,7 @@ keywords = {TLA},
   author =	 "Pierre Bieber and N. Boulahia-Cuppens and Lehmann,
                   T. and van Wickeren, E.",
   title =	 "Abstract Machines for Communication Security",
-  BOOKtitle =	 "Proceedingsof IEEE Workshop on Foundations of
+  booktitle =	 "Proceedingsof IEEE Workshop on Foundations of
                   Computer Security VI",
   abstract =	 "We use an existing formal software developement
                   method called {B} in order to build and verify
@@ -1622,7 +1610,7 @@ keywords = {TLA},
   author =	 "Abrial, Jean-Raymond",
   title =	 "The {B}~Book - Assigning Programs to Meanings",
   publisher =	 "Cambridge University Press",
-  isbn =	 "0521496195",
+  isbn =	 0521496195,
   year =	 1996,
   month =	 aug
 }
@@ -1671,8 +1659,8 @@ keywords = {TLA},
 }
 
 @InProceedings{BUGM99-Butler,
-  author =	 {{Butler} Michael J.},
-  title =	 {An overview of the csp2B Tool},
+  author =	 {{Butler}, Michael J.},
+  title =	 {An overview of the {CSP2B} Tool},
   booktitle =	 {FM'99 -- {B} Users Group Meeting -- Applying {B} in
                   an industrial context : Tools, Lessons and
                   Techniques},
@@ -1681,7 +1669,7 @@ keywords = {TLA},
 }
 
 @InProceedings{BUGM99-Lano,
-  author =	 {{Lano}, Kevin  and Juan Bicarregui and A. Sanchez},
+  author =	 {{Lano}, Kevin and Juan Bicarregui and A. Sanchez},
   title =	 {Invariant-based Synthesis and Composition of Control
                   Algorithms using {B}},
   booktitle =	 {FM'99 -- {B} Users Group Meeting -- Applying {B} in
@@ -1722,7 +1710,7 @@ keywords = {TLA},
   booktitle =	 {FM'99 -- {B} Users Group Meeting -- Applying {B} in
                   an industrial context : Tools, Lessons and
                   Techniques},
-keywords = {time requirements},
+  keywords =	 {time requirements},
   crossref =	 {BUGM99},
   pages =	 {49--68}
 }
@@ -1801,7 +1789,7 @@ keywords = {time requirements},
                   système interactif. La seconde, fondée sur la
                   définition d'outils, (SUIDT), permet de concevoir de
                   manière interactive le dialogue entre un noyau
-                  fonctionnel développé formellement en B et une
+                  fonctionnel développé formellement en {B} et une
                   présentation graphique de l'interface, tout en
                   garantissant le respect des propriétés exprimées à
                   la fois dans le noyau fonctionnel et au niveau des
@@ -1832,39 +1820,37 @@ keywords = {time requirements},
   author =	 "Patrick Behm",
   title =	 "Application d'une méthode formelle aux logiciels
                   sécuritaires ferroviaires",
-  booktitle =	 "Atelier Logiciel Temps Réel, 6ème
-                  Journées Internationales du Génie Logiciel",
-  abstract =	 "La méthode {B} est utilisé à {M}atra
-                  {T}ransport pour la formalisation des logiciels
-                  sécuritaires des automatismes de {\em METEOR},
-                  la future ligne parisienne de métro sans
-                  conducteur. Nous présentons plus
-                  particulièrement la formalisation du {\em Pilote
-                  Automatique Embarqué} et nous tâchons de
-                  dégager de cette expérience des
-                  éléments de réponse au problème de
-                  l'application des méthodes formelles aux
-                  développements industriels",
-  keywords =	 "Méthode {B}; METEOR; Méthode
-                  Formelle;Logiciels Sécuritaires; railway",
+  booktitle =	 "Atelier Logiciel Temps Réel, 6ème Journées
+                  Internationales du Génie Logiciel",
+  abstract =	 "La méthode {B} est utilisé à {M}atra {T}ransport
+                  pour la formalisation des logiciels sécuritaires des
+                  automatismes de {\em METEOR}, la future ligne
+                  parisienne de métro sans conducteur. Nous présentons
+                  plus particulièrement la formalisation du {\em
+                  Pilote Automatique Embarqué} et nous tâchons de
+                  dégager de cette expérience des éléments de réponse
+                  au problème de l'application des méthodes formelles
+                  aux développements industriels",
+  keywords =	 "Méthode {B}; METEOR; Méthode Formelle;Logiciels
+                  Sécuritaires; railway",
   year =	 1993
 }
 
 @InBook{Behm97,
   author =	 "Patrick Behm and Pierre Desforges and Fernando
                   Mejia",
-  title =	 "Application de la méthode $B$ dans l'industrie
+  title =	 "Application de la méthode {B} dans l'industrie
                   ferroviaire",
   chapter =	 "III",
-keywords = "railway",
+  keywords =	 "railway",
   pages =	 "59--88",
   crossref =	 "arago20"
 }
 
 @PhdThesis{Behnia-Phd,
   author =	 {Salimeh Behnia},
-  title =	 {Test de modèles formels en {B} : cadre
-                  théorique et critères de couvertures},
+  title =	 {Test de modèles formels en {B} : cadre théorique et
+                  critères de couvertures},
   school =	 {Institut National Polytechnique de Toulouse},
   year =	 2000,
   type =	 {Thèse de Doctorat},
@@ -1882,13 +1868,13 @@ keywords = "railway",
 
 @InProceedings{Bert-2002,
   author =	 {Didier Bert},
-  title =	 {Event System Specification in B and Representation
+  title =	 {Event System Specification in {B} and Representation
                   as Finite Labelled Transition Systems},
   booktitle =	 {IFIP WG1.3, L'Alpe d'Huez (France)},
   year =	 2002,
   month =	 {5th-9th January},
-  abstract =	 { The talk first introduces the B specification
-                  method. B belongs to model-oriented specification
+  abstract =	 { The talk first introduces the {B} specification
+                  method. {B} belongs to model-oriented specification
                   methods. Data specification relies upon Set Theory,
                   static and invariant properties are written in
                   First-Order Logic and actions (operations) are
@@ -1918,22 +1904,22 @@ keywords = "railway",
                   allow introduction of new events which are not
                   present (or not perceptible) at a more abstract
                   level. So, it is admitted that Event-B is more
-                  powerful than classical B from a user point of
+                  powerful than classical {B} from a user point of
                   view. For a presentation of Event-B. The second part
                   of the talk is devoted to the presentation of the
                   construction of finite labelled transition systems
-                  (LTS) from B abstract systems. This work is done in
-                  our team to investigate the benefits of a (sometimes
-                  partial) representation of the behaviour of B event
-                  systems. We choose to decompose the state of an
-                  abstract system in several disjunctive
+                  (LTS) from {B} abstract systems. This work is done
+                  in our team to investigate the benefits of a
+                  (sometimes partial) representation of the behaviour
+                  of {B} event systems. We choose to decompose the
+                  state of an abstract system in several disjunctive
                   predicates. These predicates provide the basis for
                   defining a set of states which are the nodes of the
                   LTS, while the events are the transitions. We
                   illustrate the method by developing the SCSI-2
                   (Small Computer Systems Interface) input-output
                   system. We intend to carry out a connection between
-                  the B environment (Atelier B) and the
+                  the {B} environment (Atelier B) and the
                   Caesar/Aldebaran Development Package (CADP) which is
                   able to deal with finite LTS.}
 }
@@ -1941,14 +1927,14 @@ keywords = "railway",
 @InProceedings{Bert2003,
   author =	 {Didier Bert and Sylvain Boulmé and Marie-Laure Potet
                   and Antoine Requet and Laurent Voisin},
-  title =	 {Adaptable translator of B specifications to embedded
-                  C programs},
+  title =	 {Adaptable translator of {B} specifications to
+                  embedded C programs},
   booktitle =	 {FME 2003},
   pages =	 {94-113},
   year =	 2003,
-  editor =	 {In K. Araki and  S. Gnesi and D. Mandrioli Eds.},
+  editor =	 {In K. Araki and S. Gnesi and D. Mandrioli Eds.},
   volume =	 2805,
-  keywords = {code generation},
+  keywords =	 {code generation},
   organization = {Formal Methods Europe},
   publisher =	 { Springer-Verlag}
 }
@@ -1971,12 +1957,12 @@ keywords = "railway",
                   of the {VDM} and {B} notations",
   author =	 "Juan Bicarregui and Brian Ritchie",
   journal =	 "IEEE Transaction On Software Engineering",
-  volume =	 "21",
-  number =	 "2",
+  volume =	 21,
+  number =	 2,
   pages =	 "79-89",
   month =	 "February",
   crossref =	 "BiRi93",
-  year =	 "1995",
+  year =	 1995,
   abstract =	 "{VDM} and {B} are two ``model-oriented'' fromal
                   methods. Each gives a notation for the specification
                   of systems as state machines in terms of a set of
@@ -1998,7 +1984,7 @@ keywords = "railway",
   title =	 { {F}ormal methods in practice: a comparison of two
                   support systems for proof },
   author =	 { {B}icarregui, {J}.{C}. and {M}atthews, {B}.{M}. },
-  year =	 1995 ,
+  year =	 1995,
   isbn =	 { 3 540 60609 2},
   booktitle =	 { {SOFSEM} `95: {T}heory and {P}ractice of
                   {I}nformatics. 22nd {S}eminar on {C}urrent {T}rends
@@ -2038,7 +2024,7 @@ keywords = "railway",
 }
 
 @InProceedings{Bicarregui98,
-  author =	 "{Lano}, Kevin  and J.C. Bicarregui and P. Kan",
+  author =	 "{Lano}, Kevin and J.C. Bicarregui and P. Kan",
   title =	 "Experiences of Using Formal Methods for Chemical
                   Process Control Specification",
   book =	 "INCOM'98",
@@ -2094,7 +2080,7 @@ keywords = "railway",
 }
 
 @PhdThesis{Bon-Phd,
-  author =	 {Philippe Bon},
+  author =	 {Philippe Bon },
   title =	 {Du cahier des charges aux sp{\'e}cifications
                   formelles : une m{\'e}thode bas{\'e}e sur les
                   r{\'e}seaux de Petri de haut niveau},
@@ -2108,7 +2094,7 @@ keywords = "railway",
   author =	 "Gheorghe Bosilca",
   title =	 "D{\'e}veloppement et Preuve formelle de programmes",
   publisher =	 "M{\'e}moire de DEA. Universit{\'e} d'Orsay Paris XI",
-  year =	 "1992",
+  year =	 1992,
   abstract =	 "En reprenant l'exp{\'e}rience d'autres disciplines
                   scientifiques, la communaut{\'e} informatique a
                   d{\'e}velopp{\'e} son propre mod{\`e}le pour
@@ -2240,7 +2226,7 @@ keywords = "railway",
 }
 
 @Article{Butler02,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {A System-based Approach to the Formal Development of
                   Embedded Controllers for a Railway},
   journal =	 {Design Automation for Embedded Systems},
@@ -2250,7 +2236,7 @@ keywords = "railway",
   month =	 jul,
   note =	 {ISSN 0929-5585},
   url =		 {http://eprints.ecs.soton.ac.uk/6233/},
-  keywords = {railway}
+  keywords =	 {railway}
 }
 
 @InProceedings{CADE15,
@@ -2280,11 +2266,11 @@ keywords = "railway",
                   Implementation Technology for Computational Logic
                   Systems},
   PAGES =	 {35-46},
-  YEAR =	 {2002},
+  YEAR =	 2002,
   EDITOR =	 {Manuel Carro and Claudio Vaucheret and Kung-Kiu Lau},
   NUMBER =	 {CLIP4/02.0},
   MONTH =	 {September},
- keyword = {code generation},
+  keyword =	 {code generation},
   URL =		 {Pub/CBD2002/},
   URLPS =	 {Pub/CBD2002/cbd.ps},
   SLIDES =	 {Pub/CBD2002/slides.pdf},
@@ -2299,12 +2285,12 @@ keywords = "railway",
                   reuse such a component). One of the difficulties
                   with the design by contract approach is to find the
                   contracts. In some formal approach -we will use the
-                  $B$ method in this paper- the software properties
+                  {B} method in this paper- the software properties
                   (the contracts) are expressed in the
                   specifications. We present in this paper a tool we
-                  have developped to generate code from $B$
+                  have developped to generate code from {B}
                   specifications. We will see how we can link the
-                  notion of component and the $B$ specifications. }
+                  notion of component and the {B} specifications. }
 }
 
 @InProceedings{CCL97-Cirstea,
@@ -2327,8 +2313,8 @@ keywords = "railway",
   title =	 "Error-free Software Development for critical Systems
                   using the {B}-Methodology",
   journal =	 "IEEE",
-keywords = "railway critical systems",
-  year =	 "1992",
+  keywords =	 "railway critical systems",
+  year =	 1992,
   pages =	 "274-281",
   abstract =	 "The paper describes the process of software
                   developpement for critical systems using the
@@ -2345,6 +2331,7 @@ keywords = "railway critical systems",
   journal =	 {International Journal on Software Tools for
                   Technology Transfer (STTT)},
   year =	 2004,
+  keywords =	 {testing},
   volume =	 6,
   number =	 2,
   pages =	 {143-157},
@@ -2352,8 +2339,8 @@ keywords = "railway critical systems",
   annote =	 {This paper proposes an approach to evaluating B
                   formal specifications using constraint logic
                   programming with sets (CLPS). This approach is used
-                  to animate and generate test sequences from B formal
-                  specifications. The solver, called CLPS-B, is
+                  to animate and generate test sequences from {B}
+                  formal specifications. The solver, called CLPS-B, is
                   described in terms of constraint domains,
                   consistency verification, and constraint
                   propagation. It is more powerful than most
@@ -2381,7 +2368,7 @@ keywords = "railway critical systems",
   pages =	 "141-145",
   Editor =	 "Frey, H.H.",
   Publisher =	 "Pergamon, Oxford, UK",
-  year =	 "1992",
+  year =	 1992,
   month =	 "29-30 October",
   abstract =	 "The implementation of a vital coded processor is
                   discussed. Constraints of safety critical software
@@ -2419,8 +2406,8 @@ keywords = "railway critical systems",
                   Industrial Applications: The Subway Speed Control
                   Mechanism",
   page =	 "207-221",
-keywords ="railway subway",
-  year =	 "1991",
+  keywords =	 "railway subway",
+  year =	 1991,
   organization = "FORTE91"
 }
 
@@ -2429,11 +2416,11 @@ keywords ="railway subway",
   title =	 "Formal Development of Software in Railways Safety
                   Critical Systems",
   pages =	 "213-219",
-  year =	 "1994",
+  year =	 1994,
   booktitle =	 "Railway Operations",
   editor =	 "T.K.S. Murthy,B. and Mellitt,C.A. and Brebbia,G. and
                   Sciutto,S.",
-  volume =	 "2",
+  volume =	 2,
   publisher =	 "Computational Mechanics Publications",
   organization = "COMPRAIL94",
   abstract =	 "Software is increasingly involved in the new
@@ -2451,15 +2438,15 @@ keywords ="railway subway",
   title =	 "Formal Methods in the Railways Signalling Industry",
   booktitle =	 "FME'94 : Industrial Benefits of Formal Methods",
   series =	 LNCS,
-  volume =	 "873",
+  volume =	 873,
   editor =	 "Springer Verlag",
   year =	 1994,
-keywords = "railway",
+  keywords =	 "railway",
   pages =	 "26-34"
 }
 
 @TechReport{DSSE-TR-96-6,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {An Approach to the Design of Distributed Systems
                   with {B} AMN},
   institution =	 {Declarative Systems \& Software Engineering Group,
@@ -2486,7 +2473,7 @@ keywords = "railway",
 }
 
 @TechReport{DSSE-TR-99-2,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {{CSP2B}: A Practical Approach To Combining {CSP} and
                   {B}},
   institution =	 {Declarative Systems \& Software Engineering Group,
@@ -2496,8 +2483,8 @@ keywords = "railway",
   url =
                   {http://www.dsse.ecs.soton.ac.uk/techreports/99-2.html},
   month =	 {feb},
-  abstract =	 {This paper describes the tool {CSP2B} which provides a
-                  means of combining CSP-like descriptions with
+  abstract =	 {This paper describes the tool {CSP2B} which provides
+                  a means of combining CSP-like descriptions with
                   standard {B} specifications. The notation of CSP
                   provides a convenient way of describing the order in
                   which the operations of a {B} machine may occur. The
@@ -2520,7 +2507,7 @@ keywords = "railway",
                   Science},
   number =	 {CSR-93-9},
   month =	 {August},
-  year =	 {1993},
+  year =	 1993,
   abstract =	 { In this paper we compare the formal specification
                   languages Z and Abstract Machine Notation (AMN); the
                   later of which is due to Abrail. The strategy
@@ -2540,7 +2527,7 @@ keywords = "railway",
                   Science},
   number =	 {CSR-93-3},
   month =	 may,
-  year =	 {1992},
+  year =	 1992,
   abstract =	 { This specification illustrates many aspects of Z -
                   the interleaving of mathematical text with informal
                   prose, and the facilities to parameterise
@@ -2640,6 +2627,7 @@ volume = 1,
 		  alert air traffic control function; complex
 		  information systems;  highly structured data handling } 
  }
+
 @TechReport{ESTAS-RT1999-25,
   author =	 {Georges Mariano and Jean-Louis Boulanger},
   title =	 {Mod{\'e}lisation formelle de circuits num{\'e}riques
@@ -2665,7 +2653,7 @@ volume = 1,
   publisher =	 {Springer Verlag},
   year =	 2002,
   number =	 {ISBN: 1-85233-353-7 },
-  series =	 {FACIT}
+  series =	 FACIT
 }
 
 @InProceedings{FEM98-Waeselynck,
@@ -2686,6 +2674,7 @@ volume = 1,
   booktitle =	 {Proceedings of FM'99: World Congress on Formal
                   Methods},
   crossref =	 {FM99-I},
+  keywords =	 {testing},
   pages =	 {509--529}
 }
 
@@ -2715,7 +2704,7 @@ volume = 1,
 }
 
 @InProceedings{FM99-Butler,
-  author =	 {{Butler} Michael J.},
+  author =	 {{Butler}, Michael J.},
   title =	 {{CSP2B} : A Practical Approach to Combining {CSP}
                   and {B}},
   booktitle =	 {Proceedings of FM'99: World Congress on Formal
@@ -2766,7 +2755,7 @@ volume = 1,
   booktitle =	 {Proceedings of FM'99: World Congress on Formal
                   Methods},
   pages =	 {369--387},
-keywords = {railway},
+  keywords =	 {railway},
   crossref =	 {FM99-I}
 }
 
@@ -2780,7 +2769,7 @@ keywords = {railway},
 }
 
 @InProceedings{FM99-Meyer,
-  author =	 {Eric Meyer and Jeannine Souqui{\`e}res},
+  author =	 {Eric Meyer and Jeanine Souqui{\`e}res},
   title =	 {Systematic Approach to Transform {OMT} Diagrams to a
                   {B} Specification},
   booktitle =	 {FM'99 -- Formal Methods},
@@ -2833,7 +2822,7 @@ keywords = {railway},
 }
 
 @InProceedings{FME03-Butler,
-  author =	 {Michael Leuschel and {Butler} Michael J.},
+  author =	 {Michael Leuschel and {Butler}, Michael J.},
   title =	 {{ProB}: A Model Checker for {B}},
   booktitle =	 {Proceedings of Formal Methods Europe 2003},
   pages =	 {855-874},
@@ -2842,18 +2831,18 @@ keywords = {railway},
   address =	 {Pisa, Ital},
   keywords =	 {Tool Support, Model Checking, Animation,Logic
                   Programming, Constraints, proB},
-  abstract =	 {We present ProB, an animation and model checking
-                  tool for the {B} method. ProB's animation facilities
-                  allow users to gain confidence in their
+  abstract =	 {We present {ProB}, an animation and model checking
+                  tool for the {B} method. {ProB}'s animation
+                  facilities allow users to gain confidence in their
                   specifications, and unlike the animator provided by
                   the B-Toolkit, the user does not have to guess the
                   right values for the operation arguments or choice
-                  variables. ProB contains a model checker and a
+                  variables. {ProB} contains a model checker and a
                   constraint-based checker, both of which can be used
-                  to detect various errors in B specifications. We
-                  present our first experiences in using ProB on
-                  several case studies, highlighting that ProB enables
-                  users to uncover errors that are not easily
+                  to detect various errors in {B} specifications. We
+                  present our first experiences in using {ProB} on
+                  several case studies, highlighting that {ProB}
+                  enables users to uncover errors that are not easily
                   discovered by existing tools.}
 }
 
@@ -2907,6 +2896,34 @@ keywords = {railway},
                   functionality. }
 }
 
+@InProceedings{FORMS04-Marcano,
+  author =	 {Rafael Marcano and Georges Mariano and Philippe Bon
+                  },
+  title =	 {{UML}-based design and formal analysis of railway
+                  traffic control systems},
+  pages =	 {173-182},
+  keywords =	 {B, UML, UML2B},
+  crossref =	 {FORMS04}
+}
+
+@InProceedings{FORMS04-Boulanger,
+  author =	 {Jean-Louis Boulanger and Philippe Bon },
+  title =	 {{BRAIL} Requirement analysis},
+  keywords =	 {B, UML, UML2B},
+  crossref =	 {FORMS04},
+  pages =	 {221-229}
+}
+
+@Proceedings{FORMS04,
+  title =	 {Formal Methods and Automation and Safety in Railway
+                  and Automotive Systems},
+  year =	 2004,
+  booktitle =	 {FORMS'2004 / FORMAT'2004},
+  editor =	 {Schnieder E. and Tarnai G.},
+  address =	 {Braunschweig, Germany},
+  month =	 dec
+}
+
 @INPROCEEDINGS{FORMS2003-Petit,
   AUTHOR =	 {Dorian Petit and Georges Mariano and Vincent
                   Poirriez and Jean-Louis Boulanger},
@@ -2915,14 +2932,14 @@ keywords = {railway},
   BOOKTITLE =	 {Symposium on {F}ormal {M}ethods for {R}ailway
                   {O}peration and {C}ontrol {S}ystems},
   YEAR =	 2003,
-  keywords = {code generation, modularity},
+  keywords =	 {code generation, modularity},
   EDITOR =	 {G. Tarnai and E. Schnieder},
   SERIES =	 {IEEE},
   ABSTRACT =	 {In this paper, we present a new approach to
                   generating different codes from specifications
-                  developped with the B method. This code generator is
-                  based on the flattening algorithm and the use of a
-                  rewriting tool (an XSLT processor, for
+                  developped with the {B} method. This code generator
+                  is based on the flattening algorithm and the use of
+                  a rewriting tool (an XSLT processor, for
                   example). Currently, the commercial code generation
                   processors are black box tools, and it is very
                   difficult to modify them. We will show that our
@@ -2938,11 +2955,11 @@ keywords = {railway},
 @InProceedings{Faivre99,
   author =	 {Alain Faivre and Paul Benoit},
   title =	 {Safety Critical Software of Meteor Developed with
-                  the B Formal Method and the Vital Coded Processor},
+                  the {B} Formal Method and the Vital Coded Processor},
   booktitle =	 {WCRR'99},
   year =	 1999,
   month =	 {October 19-23},
-  keywords = {railway},
+  keywords =	 {railway},
   organization = {World Congress on Railway Research, Tokyo, Japan}
 }
 
@@ -2957,7 +2974,7 @@ keywords = {railway},
   pages =	 "351-66",
   Editor =	 "Woodcock, J.C.P.; Larsen, P.G.",
   Publisher =	 "Springer-Verlag, Berlin, Germany",
-  year =	 "1993",
+  year =	 1993,
   month =	 apr,
   abstract =	 "Achieving wide acceptance of formal methods in
                   software development requires a smooth integration
@@ -2996,7 +3013,7 @@ keywords = {railway},
   title =	 {Sp{\'e}cification formelle : exemple issu du projet
                   {FR{\'E}GATE}.},
   institution =	 {CNET},
-  year =	 {1995},
+  year =	 1995,
   abstract =	 "Postscript available at:
                   http://estas1.inrets.fr:8001/ESTAS/BUG/Publis"
 }
@@ -3007,14 +3024,13 @@ keywords = {railway},
   title =	 {Application of the {B} Formal Method to the Proof of
                   a Type Verification Algorithm},
   booktitle =	 {HASE 2000},
-  keywords =	 "Formal methods ; {B} ; FA{\c C}ADE ; smartcards" ,
+  keywords =	 "Formal methods ; {B} ; FA{\c C}ADE ; smartcards",
   year =	 2000,
   address =	 {Albuquerque (NM)},
   source =	 {GEMPLUS},
   month =	 nov,
-  keywords = {smartcard, javacard},
-  url =
-                  {http://www.gemplus.com/smart/rd/publications/},
+  keywords =	 {smartcard, javacard},
+  url =		 {http://www.gemplus.com/smart/rd/publications/},
   abstract =	 { Smart cards are credit-card sized devices embedding
                   a microprocessor. They are typically used to provide
                   security to an information system. Open cards are
@@ -3051,9 +3067,10 @@ keywords = {railway},
   author =	 "Howard Haughton and {Lano}, Kevin ",
   title =	 "Testing and Safety Analysis of {B} {AMN}
                   Specifications",
+  keywords =	 {testing},
   booktitle =	 "Refinement Workshop",
   month =	 "January",
-  year =	 "1994"
+  year =	 1994
 }
 
 @Book{Habrias2001,
@@ -3079,10 +3096,10 @@ keywords = {railway},
   author =	 "Hoare, J. P.",
   title =	 "Application of the {B}-Method to {CICS}",
   publisher =	 "Prentice Hall International",
-  year =	 "1995",
+  year =	 1995,
   booktitle =	 "Applications of Formal Methods",
   Editor =	 "Bowen, J. P. and Hinchey, M.",
-  chapter =	 "6",
+  chapter =	 6,
   keywords =	 "CICS, {Z}, {B}"
 }
 
@@ -3095,7 +3112,7 @@ keywords = {railway},
                   {S}ymposium of {F}ormal {M}ethods
                   {E}urope. {P}roceedings },
   pages =	 {p.74-84},
-  year =	 {1996},
+  year =	 1996,
   isbn =	 { 3 540 60973 3 },
   abstract =	 { {T}his paper reports on the experiences of {IBM}
                   {H}ursley in using the {Z} notation and the
@@ -3133,7 +3150,7 @@ keywords = {railway},
   YEAR =	 2003,
   NOTE =	 {Special topic session of the Seventh Conference on
                   Integrated Design and Process Technology.},
- keywords = {code generation, modularity},
+  keywords =	 {code generation, modularity},
   ABSTRACT =	 {The aim of this paper is to merge two approaches of
                   software development. The first one is the component
                   approach. Developping software components is now a
@@ -3145,17 +3162,17 @@ keywords = {railway},
                   complicated to reuse such a component). One of the
                   difficulties with the design by contract approach is
                   to find the contracts. In some formal approach -we
-                  will use the B method in this paper- the software
+                  will use the {B} method in this paper- the software
                   properties (the contracts) are expressed in the
                   specifications. We present in this paper an approach
                   to generate code in the spirit of the component
-                  approach from B specifications.}
+                  approach from {B} specifications.}
 }
 
 @InProceedings{IFM2000-Bert,
   author =	 {Didier Bert and F. Cave},
   title =	 {Construction of Finite Labelled Transition Systems
-                  from B Abstract Systems},
+                  from {B} Abstract Systems},
   booktitle =	 {Proc. of the Second International Conference
                   Integrated Formal Methods, IFM'2000},
   pages =	 {235-254},
@@ -3231,23 +3248,23 @@ keywords = {railway},
   SLIDES =	 {Pub/JFLA2002/slides.pdf},
   ABSTRACT =	 {Nous nous proposons ici de réutiliser un calcul des
                   modules à la SML et de l'appliquer au calcul des
-                  modules du langage support de la méthode $B$. En
-                  cherchant à exprimer la modularité de $B$ dans un
+                  modules du langage support de la méthode {B}. En
+                  cherchant à exprimer la modularité de {B} dans un
                   calcul des modules <<à la Harper-Lillibridge-Leroy>>
                   nous cherchons à obtenir une modélisation claire de
                   celle-ci et \textsl{simultanément} un
                   outillage. Cette étude étant expérimentale, nous
-                  nous limiterons à une partie du langage $B$ : les
+                  nous limiterons à une partie du langage {B} : les
                   composant dits «d'implémentation».}
 }
 
 @InProceedings{LH94a,
-  author =	 "{Lano}, Kevin  and H. Haughton",
+  author =	 "{Lano}, Kevin and H. Haughton",
   title =	 "Improving the Process of System Specification and
                   Development in {B} {AMN}",
   booktitle =	 "Refinement Workshop",
   month =	 "January",
-  year =	 "1994"
+  year =	 1994
 }
 
 @InProceedings{LM02000-Marcano,
@@ -3260,7 +3277,7 @@ keywords = {railway},
   month =	 jan,
   url =		 {http://www.prism.uvsq.fr/~nlevy/www/LMO2000.ps},
   publisher =	 {Herm{\`e}s Science Publications},
-  keywords =	 {UML, patterns, distributed architectures}
+  keywords =	 {UML, UML2B, patterns, distributed architectures}
 }
 
 @InCollection{LS90,
@@ -3272,7 +3289,7 @@ keywords = {railway},
   volume =	 "15-4",
   pages =	 "55-8",
   month =	 sep,
-  year =	 "1990",
+  year =	 1990,
   booktitle =	 "International Workshop on Formal Methods in Software
                   Development",
   abstract =	 "The paper focuses on the use of {VDM}. {Meta-IV},
@@ -3298,12 +3315,12 @@ keywords = {railway},
   booktitle =	 "{VDM}91. Formal Software Development Methods. 4th
                   International Symposium of {VDM} Europe
                   Proceedings.",
-  Volume =	 "1",
+  Volume =	 1,
   pages =	 "695-6",
   Editor =	 "Prehn, S.; Toetenel, W.J.",
   Publisher =	 "Springer-Verlag, Berlin, Germany",
   month =	 "21-25 Oct.",
-  year =	 "1991",
+  year =	 1991,
   abstract =	 " {B}-Tool provides the platform for solving the
                   problem of specification and correct construction of
                   software systems. It is a flexible inference engine
@@ -3329,7 +3346,7 @@ keywords = {railway},
   pages =	 "6-33",
   Editor =	 "Morris, J.M.; Shaw, R.C.",
   Publisher =	 "Springer-Verlag, Berlin, Germany",
-  year =	 "1991",
+  year =	 1991,
   month =	 "9-11 Jan.",
   abstract =	 " {B} is a formal method for the incremental
                   development of specifications are their
@@ -3356,7 +3373,7 @@ keywords = {railway},
 }
 
 @TechReport{LaFi96,
-  author =	 "{Lano}, Kevin  and J. Fiadeiro and Jeremy Dick",
+  author =	 "{Lano}, Kevin and J. Fiadeiro and Jeremy Dick",
   title =	 "Extending {B AMN} with concurrency",
   institution =	 "Dept. of Computing, Imperial College",
   url =
@@ -3367,20 +3384,20 @@ keywords = {railway},
 @book{LaHa96,
   title =	 {Specification in {B}: An Introduction Using the {B}
                   Toolkit},
-  author =	 {{Lano}, Kevin  and Howard Haughton},
+  author =	 {{Lano}, Kevin and Howard Haughton},
   publisher =	 {Imperial College Press, London},
   pages =	 248,
-  isbn =	 {1860940188},
+  isbn =	 1860940188,
   year =	 1996
 }
 
-
 @InProceedings{Lafontaine90,
-  author =       {Lafontaine Christine and Ledru Yves and Schobbens
+  author =	 {Lafontaine Christine and Ledru Yves and Schobbens
                   Pierre-Yves},
   title =	 {An experiment in formal software development : using
                   the {B} theorem prover on a {VDM} case study},
-  booktitle =	 {ICSE'90 : Proceeding of th 12th international conference in Software engineering},
+  booktitle =	 {ICSE'90 : Proceeding of th 12th international
+                  conference in Software engineering},
   pages =	 {34-42},
   year =	 1990,
   editor =	 {IEEE Computer Society Press},
@@ -3404,7 +3421,7 @@ keywords = {railway},
   author =	 {Philippe Facon and R{\'e}gine Laleau and Hong Phuong
                   Nguyen},
   editor =	 {Marc Frappier and Henri Habrias},
-  title =	 {From OMT Diagrams to {B} Specifications},
+  title =	 {From {OMT} Diagrams to {B} Specifications},
   chapter =	 {Software Specification Methods : an Overview Using a
                   Case Study},
   publisher =	 {Springer, FACIT series},
@@ -3497,7 +3514,7 @@ keywords = {railway},
   url =		 "http://www.gemplus.fr/smart/rd/publications/",
   address =	 {Louvain-la-Neuve, (be)},
   month =	 sep,
-  keywords = {smartcard, javacard},
+  keywords =	 {smartcard, javacard},
   abstract =	 "The new Gemplus smart card is based on the Java
                   technology, embedding a virtual machine. The
                   security policy uses mechanisms that are based on
@@ -3586,10 +3603,10 @@ keywords = {railway},
                   International Conference on Information Engineering
                   - ICIE 91 ",
   pages =	 "332-40",
-  volume =	 "1",
+  volume =	 1,
   Editor =	 "Subramanian, K.R.; Seumahu, E.S.",
   Publisher =	 "Elsevier, Amsterdam, Netherlands",
-  year =	 "1991",
+  year =	 1991,
   month =	 "December",
   abstract =	 " The {B} Technology is a software development
                   technology based on formal mathematical notions of
@@ -3624,13 +3641,14 @@ keywords = {railway},
 }
 
 @inproceedings{Levy02a,
-  Author =	 {{Levy}, Nicole and {Marcano}, Rafael. and Souqui{\`e}res, J.},
-  Title =	 {From requirements to Formal Specification using UML
-                  and {B}},
+  Author =	 {{Levy}, Nicole and {Marcano}, Rafael and
+                  Souqui{\`e}res, Jeanine},
+  Title =	 {From requirements to Formal Specification using
+                  {UML} and {B}},
   BookTitle =	 {2nd International Conference in Computer Systems and
                   Technologies CompSysTech2002},
   Address =	 {Sofia, Bulgaria},
-  keywords =	 {{UML} },
+  keywords =	 {{UML}, UML2B },
   URL =
                   {http://www.prism.uvsq.fr/recherche/themes/sial/arlog/publications/CST2002.pdf},
   Month =	 {June},
@@ -3638,29 +3656,29 @@ keywords = {railway},
 }
 
 @inproceedings{Marcano00c,
-  Author =	 {{Marcano}, Rafael.},
+  Author =	 {{Marcano}, Rafael},
   Title =	 {Formalizing Patterns Applicability: An approach
                   based on {UML} and {B}},
   BookTitle =	 {Automated Software Engineering (ASE'2000) Doctoral
                   Symposium},
   Address =	 {Grenoble, France},
   Publisher =	 {Technical report number PI-1353, IRISA},
-  keywords =	 {{UML} },
+  keywords =	 {{UML}, UML2B },
   URL =
                   {http://www.prism.uvsq.fr/recherche/themes/sial/arlog/publications/ASE'2000.pdf},
   Month =	 {September},
-  Year =	 {2000}
+  Year =	 2000
 }
 
 @inproceedings{Marcano02a,
-  Author =	 {{Marcano}, Rafael. and {Levy}, Nicole},
+  Author =	 {{Marcano}, Rafael and {Levy}, Nicole},
   Title =	 {Using {B} formal specifications for analysis and
                   verification of {UML/OCL} models},
   BookTitle =	 {Workshop on consistency problems in UML-based
                   software development. 5th International Conference
                   on the Unified Modeling Language},
   Address =	 {Dresden, Germany},
-  keywords =	 {{UML}, {OCL} },
+  keywords =	 {{UML}, {OCL}, UML2B },
   URL =
                   {http://www.prism.uvsq.fr/recherche/themes/sial/arlog/publications/UML2002a.pdf},
   Month =	 {September},
@@ -3668,18 +3686,18 @@ keywords = {railway},
 }
 
 @inproceedings{Marcano02b,
-  Author =	 {{Marcano}, Rafael. and {Levy}, Nicole},
-  Title =	 {Transformation rules of OCL constraints into B
+  Author =	 {{Marcano}, Rafael and {Levy}, Nicole},
+  Title =	 {Transformation rules of {OCL} constraints into {B}
                   formal expressions},
   BookTitle =	 {CSDUML'2002, Workshop on critical systems
                   development with UML. 5th International Conference
                   on the Unified Modeling Language},
-  keywords =	 {{UML}, {OCL} },
+  keywords =	 {{UML}, {OCL}, UML2B },
   Address =	 {Dresden, Germany},
   URL =
                   {http://www.prism.uvsq.fr/recherche/themes/sial/arlog/publications/CSDUML'2002.pdf},
   Month =	 {September},
-  Year =	 {2002}
+  Year =	 2002
 }
 
 @PhdThesis{Mariano-Phd,
@@ -3691,8 +3709,8 @@ keywords = {railway},
                   Hainaut-Cambr{\'e}sis",
   year =	 1997,
   type =	 "Th{\`e}se de Doctorat",
-  pages =	 "160",
-url = "http://www3.inrets.fr/estas/mariano/MaThese",
+  pages =	 160,
+  url =		 "http://www3.inrets.fr/estas/mariano/MaThese",
   month =	 "Dec"
 }
 
@@ -3714,7 +3732,7 @@ url = "http://www3.inrets.fr/estas/mariano/MaThese",
   author =	 { Pierre-Alain Masson},
   title =	 {Vérification par model-checking modulaire de
                   propriétés dynamiques PLTL exprimées dans le cadre
-                  de spécifications B événementielles.},
+                  de spécifications {B} événementielles.},
   school =	 {UFR des Sciences et Techniques de Besançon,
                   Université de Franche-Comté},
   year =	 2001,
@@ -3797,9 +3815,9 @@ url = "http://www3.inrets.fr/estas/mariano/MaThese",
   pages =	 "16-21",
   title =	 "Verification of Proofs for the {B} Formal
                   Development Process",
-  volume =	 "28",
-  year =	 "1993",
-  numero =	 "11",
+  volume =	 28,
+  year =	 1993,
+  numero =	 11,
   abstract =	 " Formal methods are more frequently used in the
                   realization of industrial safety-critical
                   systems. From the specification through a refinement
@@ -3819,7 +3837,7 @@ url = "http://www3.inrets.fr/estas/mariano/MaThese",
 
 @InBook{Mejia97,
   author =	 "Fernando Mejia",
-  title =	 "La m{\'e}thode $B$",
+  title =	 "La m{\'e}thode {B}",
   chapter =	 "A-1",
   pages =	 "231--246",
   crossref =	 "arago20"
@@ -3837,7 +3855,7 @@ url = "http://www3.inrets.fr/estas/mariano/MaThese",
   author =	 {Eric Meyer},
   title =	 {D{\'e}veloppement formel par objets : utilisation
                   conjointe de {B} et {UML}},
-keywords = {UML},
+  keywords =	 {UML},
   school =	 {Universit{\'e} de Nancy},
   type =	 {Th{\`e}se de Doctorat},
   year =	 2001
@@ -3855,8 +3873,7 @@ keywords = {UML},
   keywords =	 {Smart cards, CC certification process, B-Method,
                   UML, SDL},
   local =	 "yes",
-  url =
-                  {http://www.gemplus.fr/smart/rd/publications/},
+  url =		 {http://www.gemplus.fr/smart/rd/publications/},
   abstract =	 {A smart card is an embedded system that is generally
                   used to supply security to an information
                   system. Traditionally the application and the OS
@@ -3904,8 +3921,7 @@ keywords = {UML},
   address =	 {Geneva (Switzerland)},
   month =	 {jul},
   source =	 {GEMPLUS},
-  url =
-                  {http://www.gemplus.fr/smart/rd/publications/},
+  url =		 {http://www.gemplus.fr/smart/rd/publications/},
   local =	 "yes",
   abstract =	 "An authentication procedure can be used in various
                   occasions. Nowadays, you have to show your personal
@@ -3964,7 +3980,7 @@ keywords = {UML},
   pages =	 "105-28",
   Editor =	 "Nicholls, J.E.",
   Publisher =	 "Springer-Verlag, Berlin, Germany",
-  year =	 "1991",
+  year =	 1991,
   month =	 "17-18 Dec ",
   abstract =	 "Many operations on schemas are purely systematic
                   processes; for example, decoration, expansion,
@@ -4073,7 +4089,7 @@ keywords = {UML},
                   s\^urs à partir de sp\'ecifications formelles B},
   school =	 {Universit\'e de Valenciennes et du
                   Hainaut-Cambr\'esis},
-keywords = {automatic code generation, modularity, HLL},
+  keywords =	 {automatic code generation, modularity, HLL},
   year =	 2003,
   type =	 {Th{\`e}se de Doctorat},
   month =	 dec
@@ -4087,8 +4103,8 @@ keywords = {automatic code generation, modularity, HLL},
   number =	 377,
   month =	 dec,
   local =	 "yes",
-  keywords =	 {Hardware, Asynchronous circuits, {B} Method, action systems,
-                  data refinement},
+  keywords =	 {Hardware, Asynchronous circuits, {B} Method, action
+                  systems, data refinement},
   url =
                   {http://www.tucs.abo.fi/publications/techreports/TR377.html},
   abstract =	 {Action systems offer a component-based approach to
@@ -4122,7 +4138,7 @@ keywords = {automatic code generation, modularity, HLL},
                   {H}aughton, {H}. },
   booktitle =	 "FME'94 : Industrial Benefits of Formal Methods",
   series =	 LNCS,
-  volume =	 "873",
+  volume =	 873,
   isbn =	 { 3 540 58555 9 },
   editor =	 "Springer Verlag",
   year =	 1994,
@@ -4149,8 +4165,7 @@ keywords = {automatic code generation, modularity, HLL},
                   B-Method, byte code semantics},
   local =	 "yes",
   source =	 {GEMPLUS},
-  url =
-                  {http://www.gemplus.fr/smart/rd/publications/},
+  url =		 {http://www.gemplus.fr/smart/rd/publications/},
   abstract =	 "Java Cards are a new generation of smart cards that
                   use the Java programming language. As smart cards
                   are usually used to supply security to a system,
@@ -4283,8 +4298,7 @@ keywords = {automatic code generation, modularity, HLL},
                   verification at each stage. The book assumes no
                   prior knowledge and is written in a tutorial style,
                   containing numerous illustrative examples, exercises
-                  and self-tests with
-                  answers.
+                  and self-tests with answers.
                   http://www.palgrave.com/science/computing/schneider/
                   },
   url =
@@ -4313,21 +4327,22 @@ keywords = {automatic code generation, modularity, HLL},
                   stages of refinement. B-Action systems (Butler and
                   Waldén, 1998, Waldén and Sere, 1998) are
                   specifications of distributed systems written in the
-                  B Method (Abrial, 1996) using a style based on
+                  {B} Method (Abrial, 1996) using a style based on
                   stepwise refinement of event based models. The tool
                   enabled each stage of refinement to be specified in
-                  a clear visual ({UML} based) form prior to conversion
-                  to B for verification. The U2B translator converts
-                  Rational Rose (Rational 2000) {UML} Class diagrams and
-                  attached state charts, into the B notation.},
+                  a clear visual ({UML} based) form prior to
+                  conversion to {B} for verification. The U2B
+                  translator converts Rational Rose (Rational 2000)
+                  {UML} Class diagrams and attached state charts, into
+                  the {B} notation.},
   keywords =	 { UML, B method, B-UML, Rational Rose, U2B, Action
                   system}
 }
 
 @InProceedings{Snook-2003,
   author =	 {{Snook}, Colin and {Sandström}, Kim},
-  title =	 {Using {UML-B} and {U2B} for formal refinement of digital
-                  components},
+  title =	 {Using {UML-B} and {U2B} for formal refinement of
+                  digital components},
   booktitle =	 {In Proceedings of Forum on specification \& design
                   languages, Frankfurt},
   year =	 2003,
@@ -4346,22 +4361,21 @@ keywords = {automatic code generation, modularity, HLL},
                   abstraction hungry, viscous and require insight,
                   experience and look-ahead. Hence we specialise the
                   {UML} to alleviate these problems by providing a
-                  semi-graphical form of the formal notation B based
+                  semi-graphical form of the formal notation {B} based
                   on existing visual modelling tools. With a small
-                  case study, we show the use of B-{UML} using an event
-                  style of modelling to refine a macro level function
-                  into a cascade of single bit cells. We attempt to
-                  prove the refinement with the assistance of
-                  available proof tools but find that the problem is
-                  deceptively difficult},
+                  case study, we show the use of B-{UML} using an
+                  event style of modelling to refine a macro level
+                  function into a cascade of single bit cells. We
+                  attempt to prove the refinement with the assistance
+                  of available proof tools but find that the problem
+                  is deceptively difficult},
   keywords =	 {UML, B method, B-UML, Hardware, RTL level}
-
 }
 
 @InProceedings{Sorensen94,
   title =	 { {D}emonstration of the {B}-{T}oolkit },
   author =	 { {S}orensen, {I}.{H}. },
-  year =	 {1994},
+  year =	 1994,
   booktitle =	 { {P}roceedings 6th {N}ordic {W}orkshop on
                   {P}rogramming {T}heory },
   abstract =	 { {T}he {B}-{T}oolkit is a suite of integrated
@@ -4400,11 +4414,11 @@ keywords = {automatic code generation, modularity, HLL},
                   {B}-methodology",
   author =	 "Storey, A.",
   journal =	 "Software Testing, Verification and Reliability",
-  volume =	 "2",
-  number =	 "4",
+  volume =	 2,
+  number =	 4,
   pages =	 "187-202",
   month =	 "December",
-  year =	 "1992",
+  year =	 1992,
   abstract =	 "The {B}-Method is a complete formal development
                   process for mathematically transforming software
                   systems from specification through to code. This
@@ -4434,7 +4448,7 @@ keywords = {automatic code generation, modularity, HLL},
   author =	 "Bill Stoddart",
   booktitle =	 "euroForth '94 Conference Proccedings",
   month =	 Nov,
-  year =	 "1994",
+  year =	 1994,
   address =	 "MPE Ltd, 133 Hill Lane, Southampton SO1 5AF, UK",
   organization = "Forth Interest Group",
   abstract =	 "This is a work in progress paper on producing a
@@ -4456,7 +4470,7 @@ keywords = {automatic code generation, modularity, HLL},
   month =	 nov
 }
 
-@Article{TSI-Boite,
+@Article{TSI21-Boite,
   author =	 {Olivier Boite},
   title =	 {Automatiser les preuves d'un sous-langage de la
                   méthode {B}},
@@ -4486,11 +4500,11 @@ keywords = {automatic code generation, modularity, HLL},
                   Strategies",
   month =	 sep,
   pages =	 "319-325",
-  year =	 "1996"
+  year =	 1996
 }
 
 @TechReport{TUCS-TR-53,
-  author =	 {{Butler} Michael J. and M. Walden},
+  author =	 {{Butler}, Michael J. and M. Walden},
   title =	 {Distributed System Development in {B}},
   institution =	 {Turku Centre for Computer Science, Finland},
   year =	 1996,
@@ -4516,10 +4530,11 @@ keywords = {automatic code generation, modularity, HLL},
 }
 
 @InProceedings{Tatibouet2001,
-  author =	 {Bruno Tatibo{\"u}et and J.C. Voisinet},
-  title =	 {jBTools and {B2UML}: a platform and a tool to provide
-                  a {UML} Class Diagram since {\`a} {B} specification},
-keywords = {UML},
+  author =	 {Bruno Tatibouët and J.C. Voisinet},
+  title =	 {jBTools and {B2UML}: a platform and a tool to
+                  provide a {UML} Class Diagram since {\`a} {B}
+                  specification},
+  keywords =	 {UML, B2UML},
   booktitle =	 {ICSSEA'2001 -- 14th Int. Conf. on Software Systems
                   Engineering and Their Applications},
   year =	 2001,
@@ -4531,10 +4546,10 @@ keywords = {UML},
 @InProceedings{Tatibouet2003,
   author =	 {Bruno Tatibouët and Antoine Requet and
                   Jean-Christophe Voisinet and Ahmed Hammad},
-  title =	 {Java Card code generation from B specifications},
+  title =	 {Java Card code generation from {B} specifications},
   booktitle =	 {ICFEM},
   pages =	 {306-318},
-  keywords = {smartcard, javacard},
+  keywords =	 {smartcard, javacard},
   year =	 2003,
   editor =	 {In J.S. Dong and J. Woodcock, Eds.},
   volume =	 2885,
@@ -4588,7 +4603,7 @@ keywords = {UML},
   year =	 1999,
   type =	 {Technical Report},
   number =	 {CSD-TR-99-06},
-keywords = {time requirements},
+  keywords =	 {time requirements},
   address =	 {Egham, Surrey TW20 0EX, England},
   url =		 {http://www.cs.rhbnc.ac.uk/~helent},
   month =	 jun
@@ -4630,7 +4645,7 @@ keywords = {time requirements},
                   Symposium. Proceedings",
   Editor =	 "Bloomfield, R. and Marshall, L. and Jones, R.",
   Publisher =	 "Springer-Verlag, Berlin, West Germany",
-  year =	 "1988",
+  year =	 1988,
   month =	 "11-16 Sept",
   abstract =	 " The following topics were dealt with: Vienna
                   Development Method; specification languages; formal
@@ -4685,9 +4700,8 @@ keywords = {time requirements},
   author =	 {H{\'e}l{\`e}ne Wa{\"e}selynck and Jean-Louis
                   Boulanger},
   organization = "Toulouse",
-  volume =	 "",
   pages =	 "p.205-28",
-  year =	 "1995",
+  year =	 1995,
   booktitle =	 "Proceedings of 6th International Symposium on
                   software Reliability Engineering (ISSRE'95)",
   month =	 "October 24-27",
@@ -4728,6 +4742,7 @@ keywords = {time requirements},
   author =	 "H{\'e}l{\`e}ne Waeselynck and Salimeh Behnia",
   title =	 "Towards a framework for testing {B} models",
   institution =	 "LAAS (TSF) -- INRETS (ESTAS)",
+  keywords =	 {testing},
   year =	 1997,
   pages =	 22,
   number =	 97225
@@ -4769,20 +4784,20 @@ keywords = {time requirements},
                   de définir une solution générique, les propriétés
                   communes aux modèles d'information de gestion de
                   réseaux ont été isolées. Un ensemble de règles de
-                  traduction vers le formalisme B couvrant les
+                  traduction vers le formalisme {B} couvrant les
                   structures de données et les modèles statique et
                   dynamique est proposé. Des variantes sont avancées
                   et analysées lorsque aucune règle n'est pleinement
                   satisfaisante. Ces règles ont été appliquées avec
-                  succès à un modèle GDMO. La spécification B obtenue
-                  permet de prouver la cohérence interne du modèle et
-                  d'amorcer le processus de raffinement. En outre, un
-                  traducteur automatique depuis un modèle GDMO vers
-                  une spécification B a été développé. Il offre une
-                  large couverture du langage et permet de saisir des
-                  propriétés formelles via une interface graphique. Il
-                  contribue à un enrichissement du modèle
-                  d'information.},
+                  succès à un modèle GDMO. La spécification {B}
+                  obtenue permet de prouver la cohérence interne du
+                  modèle et d'amorcer le processus de raffinement. En
+                  outre, un traducteur automatique depuis un modèle
+                  GDMO vers une spécification {B} a été développé. Il
+                  offre une large couverture du langage et permet de
+                  saisir des propriétés formelles via une interface
+                  graphique. Il contribue à un enrichissement du
+                  modèle d'information.},
   keywords =	 {administration de réseaux, formalisation, méthode B,
                   GDMO, modélisation, fiabilité, qualité de service,
                   méthode orientée objet, langage formel}
@@ -4812,7 +4827,7 @@ keywords = {time requirements},
                   diagrams to {VDM} to {B} to {C}},
   booktitle =	 {Proc. {Z} Twenty Years on - What is its Future},
   editor =	 {Henri HABRIAS},
-  isbn =	 {2906082198},
+  isbn =	 2906082198,
   year =	 1995,
   organization = {IRIN-IUT de Nantes},
   month =	 {October},
@@ -4839,7 +4854,7 @@ keywords = {time requirements},
   title =	 {Le cas "legislation vieillesse" },
   booktitle =	 {Proc. {Z} Twenty Years on - What is its Future},
   editor =	 {Henri HABRIAS},
-  isbn =	 {2906082198},
+  isbn =	 2906082198,
   year =	 1995,
   organization = {IRIN-IUT de Nantes},
   month =	 {October},
@@ -4871,7 +4886,7 @@ keywords = {time requirements},
                   {PVS} and the {AMN-PROOF} Tool },
   booktitle =	 {Proc. {Z} Twenty Years on - What is its Future},
   editor =	 {Henri HABRIAS},
-  isbn =	 {2906082198},
+  isbn =	 2906082198,
   year =	 1995,
   organization = {IRIN-IUT de Nantes},
   month =	 {October},
@@ -4892,7 +4907,6 @@ keywords = {time requirements},
                   refinement validity; {HOL} theorem provers; {PVS}
                   facilities }
 }
-
 
 @InProceedings{ZB00-Banach,
   author =	 {R. Banach and M. Poppleton},
@@ -4920,7 +4934,7 @@ keywords = {time requirements},
 @InProceedings{ZB00-Bontron,
   author =	 {Pierre Bontron and Marie\-Laure Potet},
   title =	 {Automatic Construction of Validated {B} components
-                  from Structured Developments },
+                  from Structured Developments},
   booktitle =	 {ZB'2000 -- International Conference of {B} and {Z}
                   Users},
   crossref =	 {ZB00},
@@ -4929,7 +4943,7 @@ keywords = {time requirements},
 }
 
 @InProceedings{ZB00-Butler,
-  author =	 {{Butler} Michael J. and Mairead Meagher},
+  author =	 {{Butler}, Michael J. and Mairead Meagher},
   title =	 {Performing Algorithmic Refinement before Data
                   Refinement in {B}},
   booktitle =	 {ZB'2000 -- International Conference of {B} and {Z}
@@ -4956,8 +4970,8 @@ keywords = {time requirements},
 @InProceedings{ZB00-Dimitrakos,
   author =	 {Theo Dimitrakos and Juan Bicarregui and Brian
                   Matthews and Tom Maibaum and Ken Robinson},
-  title =	 {Compositional structuring in the B Method: A Logical
-                  Viewpoint of the Static Context},
+  title =	 {Compositional structuring in the {B} Method: A
+                  Logical Viewpoint of the Static Context},
   booktitle =	 {ZB'2000 -- International Conference of {B} and {Z}
                   Users},
   crossref =	 {ZB00},
@@ -4986,7 +5000,7 @@ keywords = {time requirements},
   pages =	 {363--374},
   source =	 {GEMPLUS},
   year =	 2000,
-  keywords = {smartcard, javacard},
+  keywords =	 {smartcard, javacard},
   abstract =	 "The need of formal methods in the smart card domain
                   has three origins: mastering the complexity of the
                   new operating systems (fault avoidance), certifying
@@ -5069,8 +5083,6 @@ keywords = {time requirements},
   isbn =	 {3-540-67944-8},
   editors =	 {DCS-York}
 }
-
-
 
 @InProceedings{ZB02-Abrial,
   author =	 {{Abrial}, Jean-Raymond and {Mussat}, Louis},
@@ -5162,7 +5174,6 @@ keywords = {time requirements},
                   {Z} and {B}},
   crossref =	 {ZB02},
   keywords =	 {Lustre},
-  pages =	 {},
   year =	 2002
 }
 
@@ -5192,7 +5203,7 @@ keywords = {time requirements},
   author =	 {R{\'e}gine Laleau and Fiona Polack},
   title =	 {Coming and Going from {UML} to {B} : A Proposal to
                   support Traceability in Rigorous IS Development},
-keywords = {UML},
+  keywords =	 {UML},
   booktitle =	 {ZB'2002 -- Formal Specification and Development in
                   {Z} and {B}},
   crossref =	 {ZB02},
@@ -5208,12 +5219,12 @@ keywords = {UML},
                   {Z} and {B}},
   crossref =	 {ZB02},
   pages =	 {309-329},
-  keywords =	 {Test generation},
+  keywords =	 {Test generation, testing},
   year =	 2002
 }
 
 @InProceedings{ZB02-Mikhailov,
-  author =	 {Leonid Mikhailov and {Butler} Michael J.},
+  author =	 {Leonid Mikhailov and {Michael J.} Butler},
   title =	 {An Approach to Combining {B} and {Alloy}},
   booktitle =	 {ZB'2002 -- Formal Specification and Development in
                   {Z} and {B}},
@@ -5310,7 +5321,7 @@ keywords = {UML},
   author =	 {{Abrial}, Jean-Raymond and Dominique Cansell and
                   Dominique Méry},
   title =	 {Formal Derivation of Spanning Trees Algorithms},
-  keywords =	 {Spanning Tree, B event},
+  keywords =	 {Spanning Tree, {B} event},
   crossref =	 {ZB03},
   booktitle =	 {ZB'2003 -- Formal Specification and Development in
                   {Z} and {B}},
@@ -5414,7 +5425,7 @@ keywords = {UML},
                   and {B}},
   pages =	 {178 - 196},
   year =	 2003,
-  abstract =	 {The B Method exploits a direct first-order wp
+  abstract =	 {The {B} Method exploits a direct first-order wp
                   predicate-transformer formulation of downward
                   simulation to generate its proof obligations for a
                   refinement, so B's notion of refinement is
@@ -5426,14 +5437,14 @@ keywords = {UML},
                   predicate-transformer formulations proposed hitherto
                   have been higher-order ones quantified over all
                   postconditions, which cannot be conveniently
-                  exploited by the B Method. Here, we propose a new
+                  exploited by the {B} Method. Here, we propose a new
                   first-order predicate-transformer formulation of
-                  upward simulation suitable to be adopted by B for
+                  upward simulation suitable to be adopted by {B} for
                   backward refinement.}
 }
 
 @InProceedings{ZB03-Ferreira,
-  author =	 {Carla Ferreira and {Butler} Michael J.},
+  author =	 {Carla Ferreira and {Butler}, Michael J.},
   title =	 {Using {B} Refinement to Analyse Compensating
                   Business Processes},
   keywords =	 {Refinement, Business process, StAC},
@@ -5464,15 +5475,15 @@ keywords = {UML},
   pages =	 {421 - 436},
   year =	 2003,
   abstract =	 {This paper presents an approach to prove event
-                  ordering properties for B specifications of
+                  ordering properties for {B} specifications of
                   information systems. The properties are expressed
                   using the E3 notation, where input event ordering
                   properties are defined using a process algebra
                   similar to CSP and output events are specified by
                   recursive functions on the input traces associated
                   to the process expression. By proving that the E3
-                  specification is refined by the B specification,
-                  using the B theory of refinement, we ensure that
+                  specification is refined by the {B} specification,
+                  using the {B} theory of refinement, we ensure that
                   both specifications accept and refuse exactly the
                   same event traces. The proof relies on an extended
                   labeled transition system, generated using the
@@ -5492,7 +5503,7 @@ keywords = {UML},
   crossref =	 {ZB03},
   pages =	 {101-102},
   year =	 2003,
-keywords = {Hardware, Event-B},
+  keywords =	 {Hardware, Event-B},
   abstract =	 {We present the design of a parallel synchronous
                   hardware component from a purely functional
                   description of its behaviour. Starting from an
@@ -5507,16 +5518,16 @@ keywords = {Hardware, Event-B},
                   performance a high degree of parallelism is
                   needed. At the same time, space requirements demand
                   the use of as few components as possible. In this
-                  study we show how the B method may be used to design
-                  systems that meet these requirements. We use a
-                  variant of the B method called {Event-B}. {Event-B}
-                  has been conceived particularly for the modelling of
-                  abstract systems. Such systems are closed in the
-                  sense that they do not interact with some kind of
-                  environment. The environment is part of the
-                  specification. {Event-B} has been used to construct
-                  proved circuits. We follow a similar approach in
-                  this study. }
+                  study we show how the {B} method may be used to
+                  design systems that meet these requirements. We use
+                  a variant of the {B} method called
+                  {Event-B}. {Event-B} has been conceived particularly
+                  for the modelling of abstract systems. Such systems
+                  are closed in the sense that they do not interact
+                  with some kind of environment. The environment is
+                  part of the specification. {Event-B} has been used
+                  to construct proved circuits. We follow a similar
+                  approach in this study. }
 }
 
 @InProceedings{ZB03-MacIver,
@@ -5528,8 +5539,8 @@ keywords = {Hardware, Event-B},
                   and B},
   pages =	 {216 - 239},
   year =	 2003,
-keywords = {Probabilistic B},
-  abstract =	 {The B Method does not currently handle
+  keywords =	 {Probabilistic B},
+  abstract =	 {The {B} Method does not currently handle
                   probability. We add it in a limited form,
                   concentrating on "almost-certain" properties which
                   hold with probability one; and we address briefly
@@ -5544,11 +5555,11 @@ keywords = {Probabilistic B},
                   variant rule -- so that in many cases it is possible
                   to prove "probability-one" correctness of programs
                   containing the new operator, which was not possible
-                  in B before, while remaining almost entirely within
-                  the original Boolean logic. Applications include
-                  probabilistic algorithms such as the IEEE 1394 Root
-                  Contention Protocol ("FireWire") in which a
-                  probabilistic "symmetry-breaking" strategy forms a
+                  in {B} before, while remaining almost entirely
+                  within the original Boolean logic. Applications
+                  include probabilistic algorithms such as the IEEE
+                  1394 Root Contention Protocol ("FireWire") in which
+                  a probabilistic "symmetry-breaking" strategy forms a
                   key component of the design.}
 }
 
@@ -5559,10 +5570,10 @@ keywords = {Probabilistic B},
   booktitle =	 {ZB'2003 -- Formal Specification and Development in
                   {Z} and {B}},
   crossref =	 {ZB03},
-  pages =	 {240 - 259} ,
+  pages =	 {240 - 259},
   year =	 2003,
   keywords =	 { Probability, program correctness, generalised
-                  substitutions, weakest preconditions, the B Method
+                  substitutions, weakest preconditions, the {B} Method
                   (B), probabilistic algorithms, {Probabilistic B}.},
   abstract =	 { Abrial's Generalised Substitution Language [4] can
                   be modified to operate on arithmetic expressions,
@@ -5581,12 +5592,12 @@ keywords = {Probabilistic B},
                   they affect our general understanding "in the large"
                   of probabilistic machines and their
                   behaviour. Overall, we aim to initiate the
-                  development of probabilistic B (pB), complete with a
-                  suitable probabilistic AMN. We discuss the practical
-                  extension of the B-Toolkit [5] to support pB, and we
-                  give examples to show how pAMN can be used to
-                  express and reason about probabilistic properties of
-                  a system. }
+                  development of probabilistic {B} (pB), complete with
+                  a suitable probabilistic AMN. We discuss the
+                  practical extension of the B-Toolkit [5] to support
+                  pB, and we give examples to show how pAMN can be
+                  used to express and reason about probabilistic
+                  properties of a system. }
 }
 
 @InProceedings{ZB03-Poerschke,
@@ -5649,13 +5660,13 @@ keywords = {Probabilistic B},
                   unpredictable. However, all failures have a similar
                   characteristic: a functional component does not
                   respect its nominal specification. In our diagnosis
-                  method, event B models formalize the nominal
-                  functional specification and a B model interpreter
+                  method, event {B} models formalize the nominal
+                  functional specification and a {B} model interpreter
                   (BI) checks which component does not match its
                   specification. To diagnose a car with this method we
                   need: Correct and complete description of every
-                  vehicle component (vehicle B model) A rigourous link
-                  between the concrete car and the B models
+                  vehicle component (vehicle {B} model) A rigourous
+                  link between the concrete car and the {B} models
                   (dictionaries) A method to compare the components
                   behaviour with their specification (record analysis)
                   }
@@ -5668,7 +5679,7 @@ keywords = {Probabilistic B},
   booktitle =	 {ZB 2003: Formal Specification and Development in Z
                   and B},
   pages =	 {197 - 215},
-  abstract =	 { The B concept of generalised substitutions is
+  abstract =	 { The {B} concept of generalised substitutions is
                   applied to expressions as well as predicates to
                   obtain "expression transformers", which formalise
                   the idea of speculative computation and form part of
@@ -5699,7 +5710,7 @@ keywords = {Probabilistic B},
                   Concurrency},
   abstract =	 {This paper develops a case study using the process
                   algebra CSP to enable controlled interaction between
-                  B machines. This illustrates how B machines are
+                  {B} machines. This illustrates how {B} machines are
                   essential components within a combined communicating
                   system. The development steps used to build the case
                   study are new: they are applications of theoretical
@@ -5709,7 +5720,7 @@ keywords = {Probabilistic B},
                   refinement of a more abstract specification
                   described in CSP. This allows safety and liveness
                   properties to be established for combinations of
-                  communicating B machines. }
+                  communicating {B} machines. }
 }
 
 @Book{arago20,
@@ -5721,8 +5732,9 @@ keywords = {Probabilistic B},
 }
 
 @InProceedings{Bicarregui99,
-  author =	 {Juan C. Bicarregui and Th. Dimitrakos and {Lano}, Kevin  and
-                  T. Maibaum and B.M Matthews and B. Ritchie },
+  author =	 {Juan C. Bicarregui and Th. Dimitrakos and {Lano},
+                  Kevin and T. Maibaum and B.M Matthews and
+                  B. Ritchie},
   title =	 {The {VDM+B} Project : Objectives and Progress},
   booktitle =	 {FM'99 VDM workshop at FM'99 World Congress On Formal
                   Methods In The Development Of Computing Systems},
@@ -5747,7 +5759,7 @@ keywords = {Probabilistic B},
   title =	 {Event {B} reference manual},
   keywords =	 {{Event-B}},
   month =	 {June},
-  year =	 {2001},
+  year =	 2001,
   url =
                   {{http://www.atelierb.societe.com/ressources/evt2b/eventb_reference_manual.pdf}},
 }
@@ -5766,7 +5778,7 @@ keywords = {Probabilistic B},
                   verification of both safety and usability
                   requirements for safety-critical interactive
                   systems. This technique uses the model-oriented
-                  formal method B and makes use of an hybrid version
+                  formal method {B} and makes use of an hybrid version
                   of the MVC and PAC software architecture models. Our
                   claim is that this technique -that uses proofs
                   obligations- can ensure both usability and safety
@@ -5826,16 +5838,16 @@ keywords = {Probabilistic B},
 @Article{reactive-B,
   author =	 {{Lano}, Kevin},
   title =	 {Specifying reactive systems in {B AMN}},
-  journal =	 {LNCS},
-  series =	 {LNCS},
-  year =	 {1997},
-  volume =	 {1212},
+  journal =	 LNCS,
+  series =	 LNCS,
+  year =	 1997,
+  volume =	 1212,
   pages =	 {242-275},
 }
 
 @InProceedings{Sekerinski2001,
   author =	 {E. Sekerinski and R. Zurob},
-  title =	 {iState: A Statechart Translator},
+  title =	 {{iState}: A Statechart Translator},
   booktitle =	 {{UML} 2001 - The Unified Modeling Language, Toronto,
                   Canada},
   pages =	 {376 - 390},
@@ -5848,7 +5860,7 @@ keywords = {Probabilistic B},
 
 @InProceedings{Sekerinski2002,
   author =	 {E. Sekerinski and R. Zurob.},
-  title =	 {Translating Statecharts to B},
+  title =	 {Translating Statecharts to {B}},
   booktitle =	 {Proceedings of Integrated Formal Methods, Turku,
                   Finland},
   year =	 2002,
@@ -5857,8 +5869,8 @@ keywords = {Probabilistic B},
   publisher =	 {Lecture Notes in Computer Science, Springer-Verlag},
   abstract =	 {We present algorithms for the translation of
                   statecharts to the Abstract Machine Notation of the
-                  B method. These algorithms have been implemented in
-                  iState, a tool for translating statecharts to
+                  {B} method. These algorithms have been implemented
+                  in iState, a tool for translating statecharts to
                   various programming languages. The translation
                   proceeds in several phases. We give a model of
                   statecharts, a model of the code in AMN, as well as
@@ -5875,7 +5887,7 @@ keywords = {Probabilistic B},
                   comparison },
   author =	 { {D}iller, {A}. and {D}ocherty, {R}.},
   pages =	 {p.250-63},
-  year =	 1994 ,
+  year =	 1994,
   isbn =	 { 3 540 19884 9 },
   booktitle =	 { {P}roceedings of 8th {Z} {U}ser {M}eeting -
                   {ZUM}'94 },
@@ -5896,39 +5908,47 @@ keywords = {Probabilistic B},
 }
 
 @InProceedings{BRILLANT05a,
-  author = 	 {{Colin}, Samuel and {Petit}, Dorian and {Rocheteau}, J\'er\^ome and {Marcano}, Rafa\"el and {Mariano}, Georges and {Poirriez}, Vincent},
-  title = 	 {{BRILLANT} : An Open Source and {XML}-based platform for Rigourous Software Development},
+  author =	 {{Colin}, Samuel and {Petit}, Dorian and {Rocheteau},
+                  J\'er\^ome and {Marcano}, Rafa\"el and {Mariano},
+                  Georges and {Poirriez}, Vincent},
+  title =	 {{BRILLANT} : An Open Source and {XML}-based platform
+                  for Rigourous Software Development},
   booktitle =	 {SEFM (Software Engineering and Formal Methods)},
-  year =	 {2005},
+  year =	 2005,
   month =	 {september},
   organization = {AGKI (Artificial Intelligence Research Koblenz)},
   address =	 {Koblenz, Germany},
-  publisher =    {IEEE Computer Society Press},
-  note =         {selectivity : {40/120}}
+  publisher =	 {IEEE Computer Society Press},
+  annote =	 {selectivity : {40/120}}
 }
 
 @InProceedings{ASM05-Butler,
-  author = 	 {{Butler}, J. Michael and {Leuschel} M. and {Snook} C.},
-  title = 	 {Tools for system validation with {B} abstract machines},
-keywords = {UML, B, Tools, Abstract Machines, Project-RODIN},
-  booktitle =	 {Proceedings of ASM 2005: 12th International Workshop on Abstract State Machines},
+  author =	 {{Butler}, J. Michael and {Leuschel} M. and {Snook}
+                  C.},
+  title =	 {Tools for system validation with {B} abstract
+                  machines},
+  keywords =	 {UML, B, Tools, Abstract Machines, Project-RODIN},
+  booktitle =	 {Proceedings of ASM 2005: 12th International Workshop
+                  on Abstract State Machines},
   year =	 2005,
-url = {http://eprints.ecs.soton.ac.uk/10490/},
+  url =		 {http://eprints.ecs.soton.ac.uk/10490/},
   address =	 {Paris},
-abstract ={In this paper we give an overview of some tools that we have
-developed to support the application of the B Method. ProB is an
-animation and model checking tool for the B method. ProB's
-animation facilities allow users to gain confidence in their
-specifications. ProB contains a temporal and a state-based model
-checker, both of which can be used to detect various errors in B
-specifications. We also overview a recent extension of ProB that
-supports checking of specifications written in a combination of
-CSP and B. Finally we describe the UML-B profile and associated
-U2B tool that allows {UML} and B to be combined and is intended to
-make modelling with B more appealing to software engineers. 
+  abstract =	 {In this paper we give an overview of some tools that
+                  we have developed to support the application of the
+                  {B} Method. {ProB} is an animation and model
+                  checking tool for the {B} method. {ProB}'s animation
+                  facilities allow users to gain confidence in their
+                  specifications. {ProB} contains a temporal and a
+                  state-based model checker, both of which can be used
+                  to detect various errors in B specifications. We
+                  also overview a recent extension of {ProB} that
+                  supports checking of specifications written in a
+                  combination of CSP and B. Finally we describe the
+                  UML-B profile and associated U2B tool that allows
+                  {UML} and {B} to be combined and is intended to make
+                  modelling with {B} more appealing to software
+                  engineers. }
 }
-}
-
 
 @InProceedings{EDCC4,
   author =	 {Jean-Louis Boulanger and Ammar Aljer and Georges
@@ -5946,39 +5966,39 @@ make modelling with B more appealing to software engineers.
   urlps =	 {documents/2002/edcc4.ps},
   urlpdf =	 {documents/2002/edcc4.pdf},
   abstract =	 {In this paper, we presented a part of our work to
-                  create $B$ libraries which correspond to some VHDL
+                  create {B} libraries which correspond to some VHDL
                   packages, as the STD\_LOGIC\_1164 package. This
                   project enables us to take advantage of the power of
-                  the $B$ method to develop a secure circuit. We write
+                  the {B} method to develop a secure circuit. We write
                   the specification of a desired circuit, then little
                   by little we refine our specifications to reach to
                   the implementation of this circuit which depends on
-                  the desired libraries. The $B$ method due to J.R
+                  the desired libraries. The {B} method due to J.R
                   Abrial is a formal method for the incremental
                   development of specifications and their refinements
                   down to an implementation. It is a model-based
                   approach similar to Z and VDM. The software design
-                  in $B$ starts from mathematical
+                  in {B} starts from mathematical
                   specifications. Little by little, through many
                   refinement steps , the designer tries to obtain a
                   complete and executable specification. This process
                   must be monotonic, that is any refinement has to be
                   proven coherent according to the previous steps of
-                  refinement. The $B$ tool can automatically decide
+                  refinement. The {B} tool can automatically decide
                   which induced proofs are necessary to verify this
                   correctness. Then these proofs are produced either
                   automatically for the simple ones or in cooperation
                   with the designer for the comlex ones. The abstract
-                  machine is the basic element of a $B$
+                  machine is the basic element of a {B}
                   development. It encapsulates some state data and
-                  offers some operations. In the $B$ development, the
+                  offers some operations. In the {B} development, the
                   proofs accompany the construction of software. Each
                   time an abstract machine is defined or modified,
                   there are proof obligations related to its
                   mathematical consistency; if the machine is a
                   refinement or an implementation, there are also
                   proofs of its correctness with respect to the
-                  previous steps of the development chain. The $B$
+                  previous steps of the development chain. The {B}
                   tool allow to generate automatically the proof
                   obligations for each abstract machine. Generally
                   speaking, the proof obligations will be all the more
@@ -5996,29 +6016,29 @@ make modelling with B more appealing to software engineers.
                   Standard VHDL Language Reference Manual). This
                   presentation is devoted to showing the cross
                   fertilisation between the circuit design methodology
-                  and the $B$ method concepts. In fisrt work , the
+                  and the {B} method concepts. In fisrt work , the
                   famous standard VHDL package, the STD\_LOGIC\_1164,
-                  is transposed in the form of a $B$ library as an
-                  example to be used as a set of $B$ elementary
+                  is transposed in the form of a {B} library as an
+                  example to be used as a set of {B} elementary
                   components.In the same way, other VHDL packages can
-                  be translated as $B$ circuit components in order to
+                  be translated as {B} circuit components in order to
                   give to the designer a high-level view. Using this
                   approach, one can develop a circuit of which each
                   part of the specification is proven to be correct. A
-                  $B$ circuit may be easily improved and it may be
+                  {B} circuit may be easily improved and it may be
                   integrated with the other elements in the
                   environment to satisfy safety conditions. We intend
-                  to create several libraries in $B$ equivalent to the
+                  to create several libraries in {B} equivalent to the
                   VHDL libraries, in order to facilitate the circuit
-                  design in $B$. Also this facilitates the
-                  transformation operation from $B$ to VHDL. We try to
+                  design in {B}. Also this facilitates the
+                  transformation operation from {B} to VHDL. We try to
                   find a common rule which may be used to automise the
                   translation. Also we may solve this problem by
-                  creating a physical library in $B$ that contains the
+                  creating a physical library in {B} that contains the
                   characteristics of the basic electronic elements or
                   by retranslating the results of a circuit
-                  development from $B$ to VHDL. Semi-automatic
-                  translation of similar VHDL specification to $B$
+                  development from {B} to VHDL. Semi-automatic
+                  translation of similar VHDL specification to {B}
                   abstract machine is another way of work. In a first
                   step, where we define the properties of the new
                   compoents. The second step, is graphical, it
@@ -6026,66 +6046,70 @@ make modelling with B more appealing to software engineers.
                   basic components. }
 }
 
-
 @InProceedings{Mariano2002,
-  author = 	 {Georges Mariano and Jean-Louis Boulanger and  Ammar Aljer},
-  title = 	 {Formalization of Digital Circuits Using the {B} Method},
-  booktitle = 	 {CompRail VIII, Eighth International Conference on Computer Aided Design, 
-                  Manufacture and Operation in the Railway and Other Advanced Mass Transit Systems, Lemnos, Greece },
-  keywords =	 {B method, formal development, software verification, safety-critical applications, VHDL, BHDL, Hardware},
-  year = 	 2002,
+  author =	 {Georges Mariano and Jean-Louis Boulanger and Ammar
+                  Aljer},
+  title =	 {Formalization of Digital Circuits Using the {B}
+                  Method},
+  booktitle =	 {CompRail VIII, Eighth International Conference on
+                  Computer Aided Design, Manufacture and Operation in
+                  the Railway and Other Advanced Mass Transit Systems,
+                  Lemnos, Greece },
+  keywords =	 {B method, formal development, software verification,
+                  safety-critical applications, VHDL, BHDL, Hardware},
+  year =	 2002,
   month =	 {12 - 14 June},
-  url       =    {http://www.wessex.ac.uk/conferences/2002/cr02/}
+  url =		 {http://www.wessex.ac.uk/conferences/2002/cr02/}
 }
 
 @InProceedings{AFIS02,
-  author = 	 {Jean-Louis Boulanger and Georges Mariano},
-  title = 	 {Formalization of Digital Circuits Using the {B} Method},
-  booktitle = 	 {AFIS, 
-                  EUSEC 3rd European Systems Engineering Conference Systems Engineering: a focus of European expertise,
-                  session 10 Modelling \& Tool, 
-                  Toulouse (France).},
+  author =	 {Jean-Louis Boulanger and Georges Mariano},
+  title =	 {Formalization of Digital Circuits Using the {B}
+                  Method},
+  booktitle =	 {AFIS, EUSEC 3rd European Systems Engineering
+                  Conference Systems Engineering: a focus of European
+                  expertise, session 10 Modelling \& Tool, Toulouse
+                  (France).},
   pages =	 {pp 281-290},
-  year = 	 2002,
-  month = 	 {May 21st-24th},
-  url       =    {http://www.afis.fr},
-keywords = {Hardware, BHDL}
+  year =	 2002,
+  month =	 {May 21st-24th},
+  url =		 {http://www.afis.fr},
+  keywords =	 {Hardware, BHDL}
 }
-
-
 
 @TechReport{INRETS01-717,
-  author = 	 {Jean-Louis Boulanger and  Ammar Aljer and  Georges Mariano and Sophie Tison and Philippe Devienne},
-  title = 	 {Formalization of Digital Circuits Using the {B} Method},
-  institution =  {INRETS-ESTAS},
-  year = 	 2001,
-  type = 	 {RT},
-  number = 	 {01-717},
-  month = 	 {Juillet},
-keywords = {Hardware, BHDL}
+  author =	 {Jean-Louis Boulanger and Ammar Aljer and Georges
+                  Mariano and Sophie Tison and Philippe Devienne},
+  title =	 {Formalization of Digital Circuits Using the {B}
+                  Method},
+  institution =	 {INRETS-ESTAS},
+  year =	 2001,
+  type =	 {RT},
+  number =	 {01-717},
+  month =	 {Juillet},
+  keywords =	 {Hardware, BHDL}
 }
-
 
 @TechReport{INRETS9925,
-  author = 	 {Jean-Louis Boulanger and Mariano Georges},
-  title = 	 {Modélisation Formelle de circuits numériques par la méthode B},
-  institution =  {INRETS-ESTAS},
-  year = 	 1999,
+  author =	 {Jean-Louis Boulanger and Mariano Georges},
+  title =	 {Modélisation Formelle de circuits numériques par la
+                  méthode B},
+  institution =	 {INRETS-ESTAS},
+  year =	 1999,
   number =	 {TR-99-25},
-  month = 	 {Octobre},
-  urlps     =    {documents/1999/1999-25-RT.ps},
-  urlpdf    =    {documents/1999/1999-25-RT.pdf},
-  url       =    {http://www3.inrets.fr/B@INRETS/BHDL/rapport/},
-keywords = {Hardware, BHDL}
+  month =	 {Octobre},
+  urlps =	 {documents/1999/1999-25-RT.ps},
+  urlpdf =	 {documents/1999/1999-25-RT.pdf},
+  url =		 {http://www3.inrets.fr/B@INRETS/BHDL/rapport/},
+  keywords =	 {Hardware, BHDL}
 }
-
 
 @InProceedings{ICSSEA01,
   author =	 {Jean-Louis Boulanger and Georges Mariano and Ammar
                   Aljer},
   title =	 {Conception sûre de circuit basée sur la notion de
                   propriété },
-  keywords = {Hardware, BHDL},
+  keywords =	 {Hardware, BHDL},
   booktitle =	 {14èmes Journées Internationales GÉNIE LOGICIEL \&
                   INGÉNIERIE DE SYSTÈMES et leurs
                   APPLICATIONS. SESSION 8 : MÉTHODES FORMELLES},
@@ -6141,21 +6165,19 @@ keywords = {Hardware, BHDL}
                   failsafe signais. Under a failure in the system,
                   such a signal must be either on the correct or on
                   the safe state (e.g. red colour in traffic contra!
-                  lights).} ,
+                  lights).},
   urlps =	 {documents/2001/resume_icssea01.ps},
   urlpdf =	 {documents/2001/resume_icssea01.pdf}
 }
 
-
-
-
 @Unpublished{RODIN-BEvt,
-  author = 	 {Christophe Metayer and {Abrial}, Jean-Raymond and Laurent Voisin},
-  title = 	 {Event-B Language},
-  note = 	 {RODIN Project Deliverable D7},
+  author =	 {Christophe Metayer and {Abrial}, Jean-Raymond and
+                  Laurent Voisin},
+  title =	 {Event-B Language},
+  note =	 {RODIN Project Deliverable D7},
   month =	 may,
   year =	 2005,
-url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
+  url =		 {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
 }
 
 @Article{Schneider05,
@@ -6169,7 +6191,7 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   allowing probabilistic behaviour to be modelled, the
                   relationship between expected values of the machine
                   state can be expressed and verified. This paper
-                  explores the application of probabilistic B to a
+                  explores the application of probabilistic {B} to a
                   simple case study: tracking the volume of liquid
                   held in a tank by measuring the flow of liquid into
                   it. The flow can change as time progresses, and
@@ -6178,8 +6200,8 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   non-deterministic and probabilistic behaviour
                   respectively. At the specification level, the
                   analysis is concerned with the expectation clause in
-                  the probabilistic B machine and its consistency with
-                  machine operations. At the refinement level,
+                  the probabilistic {B} machine and its consistency
+                  with machine operations. At the refinement level,
                   refinement and equivalence laws on probabilistic GSL
                   are used to establish that a particular design of
                   sensors delivers the required level of reliability.},
@@ -6191,22 +6213,6 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
 }
 
 
-@proceedings{ZB05,
-  editor    = {{Treharne}, Helen and
-               Steve King and
-               Martin C. Henson and
-               Steve Schneider},
-  title     = {ZB 2005: Formal Specification and Development in Z and B,
-               4th International Conference of B and Z Users, Guildford,
-               UK, April 13-15, 2005, Proceedings},
-  booktitle = {ZB05},
-  publisher = {Springer},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {3455},
-  year      = {2005},
-  isbn      = {3-540-25559-1},
-  bibsource = {DBLP, http://dblp.uni-trier.de}
-}
 
 @inproceedings{ZB05-Leuschel,
   author =	 {Michael Leuschel and Edd Turner},
@@ -6216,11 +6222,11 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
   pages =	 {6-23},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
-  abstract =	 {ProB is an animator and model checker for the B
+  abstract =	 {{ProB} is an animator and model checker for the B
                   method. It also allows to visualise the state space
-                  of a B machine in graphical way. This is often very
-                  useful and allows users to quickly spot whether the
-                  machine behaves as expected. However, for larger
+                  of a {B} machine in graphical way. This is often
+                  very useful and allows users to quickly spot whether
+                  the machine behaves as expected. However, for larger
                   state spaces the visualisation quickly becomes
                   difficult to grasp by users (and the computation of
                   the graph layout takes considerable time). In this
@@ -6231,9 +6237,9 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   much larger state spaces and gives the user
                   immediate feedback about the overall behaviour of a
                   machine. The algorithms have been implemented within
-                  the ProB toolset and we highlight their potential on
-                  several examples. We also conduct a thorough
-                  experimentation of the algorithm on 47 B machines
+                  the {ProB} toolset and we highlight their potential
+                  on several examples. We also conduct a thorough
+                  experimentation of the algorithm on 47 {B} machines
                   and analyse the results.},
   keywords =	 {Formal Methods, B-Method, Tool Support, Model
                   Checking, Animation, Visualisation, Logic
@@ -6264,7 +6270,7 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
   title =	 {A Stepwise Development of the {Peterson}'s Mutual
                   Exclusion Algorithm Using {B Abstract Systems}.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {124-141},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
@@ -6273,16 +6279,15 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   {Event B}. We use a bottom-up approach where we
                   introduce the parallel composition of subsystems
                   which are separately specified. First, we specify
-                  subsystems as B abstract systems; then we compose
+                  subsystems as {B} abstract systems; then we compose
                   the subsystems to get a first abstract solution for
                   the mutual exclusion. This solution is improved to
-                  obtain the Peterson's algorithm. This is
-                  achieved by refinement and composition of the former
-                  abstract subsystems. Therefore the result is
-                  formally proved on the basis of correctness (safety)
-                  properties added to the invariant. Atelier B (a B
-                  prover) is used to check completely the
-                  development.},
+                  obtain the Peterson's algorithm. This is achieved by
+                  refinement and composition of the former abstract
+                  subsystems. Therefore the result is formally proved
+                  on the basis of correctness (safety) properties
+                  added to the invariant. Atelier B (a B prover) is
+                  used to check completely the development.},
   keywords =	 {Event B, Parallel Composition, Refinement, Mutual
                   Exclusion.}
 }
@@ -6292,7 +6297,7 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
   title =	 {An Extension of {Event B} for Developing Grid
                   Systems.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {142-161},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
   abstract =	 {Computational grids have become widespread in
@@ -6321,16 +6326,16 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
 @inproceedings{ZB05-Morgan,
   author =	 {Carroll Morgan and Thai Son Hoang and Jean-Raymond
                   Abrial},
-  title =	 {The Challenge of Probabilistic {Event B} -
-                  Extended Abstract.},
+  title =	 {The Challenge of Probabilistic {Event B} - Extended
+                  Abstract.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {162-171},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
   abstract =	 {Among the many opportunities offered by
                   computational semantics for probability, the
                   challenge of probabilistic {Event B} (pEB) is one of
-                  the most attractive. The B method itself is now
+                  the most attractive. The {B} method itself is now
                   almost 20 years old, and has been much improved and
                   adapted over that time by the many projects to which
                   it has been applied, and by its philosophy -- right
@@ -6338,17 +6343,17 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   effective and amenable to tool support.; more
                   recently, {Event B} has extended it and altered its
                   style of use. The probabilistic-program semantics we
-                  appeal to is even older (in Kozen's original
-                  form), but has only recently been ldquorevivedrdquo
-                  in the context of B-style abstraction and
-                  refinement. The especial attraction of putting the
-                  two together is the likely interplay between the
-                  probabilistic theory, on the one hand, and the
-                  decades of practical experience that have by now
-                  been built-in to the B approach, on the other. In
-                  particular, there are areas where a full theoretical
-                  treatment of probability, concurrency, abstraction
-                  and refinement -- all at once -- seems prohibitively
+                  appeal to is even older (in Kozen's original form),
+                  but has only recently been ldquorevivedrdquo in the
+                  context of B-style abstraction and refinement. The
+                  especial attraction of putting the two together is
+                  the likely interplay between the probabilistic
+                  theory, on the one hand, and the decades of
+                  practical experience that have by now been built-in
+                  to the B approach, on the other. In particular,
+                  there are areas where a full theoretical treatment
+                  of probability, concurrency, abstraction and
+                  refinement -- all at once -- seems prohibitively
                   complex; and yet in practice either the complexities
                   seldom occur, or the exigencies of Brsquos having
                   been so-often applied to real, non-toy problems has
@@ -6364,7 +6369,7 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
   author =	 {Frank Zeyda and Bill Stoddart and Steve Dunne},
   title =	 {A Prospective-Value Semantics for the {GSL}.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {187-202},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
@@ -6388,18 +6393,18 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   while-loop construct.},
   keywords =	 {Generalised substitution, bunch theory,
                   prospective-value semantics, expression
-                  transformers, {WP} calculus, B Method}
+                  transformers, {WP} calculus, {B} Method}
 }
 
 @inproceedings{ZB05-Banach,
   author =	 {Richard Banach and Simon Fraser},
   title =	 {Retrenchment and the {B-Toolkit}.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {203-221},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
- keywords =	 {Retrenchment},
+  keywords =	 {Retrenchment},
   abstract =	 {An experiment to incorporate retrenchment into the
                   B-Toolkit is described. The syntax of a retrenchment
                   construct is given, as is the proof obligation which
@@ -6418,7 +6423,7 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   Dominique M{\'e}ry},
   title =	 {Refinement and Reachability in {Event B}},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {222-241},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
@@ -6441,38 +6446,34 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
   keywords =	 {Event B, Stuttering, Refinement, Reachability}
 }
 
-
 @inproceedings{ZB05-Zimmermann,
   author =	 {Yann Zimmermann and Diana Toma},
   title =	 {Component Reuse in {B} Using {ACL2}.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {279-298},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
   abstract =	 {We present a new methodology that permits to reuse
                   an existing hardware component that has not been
-                  developed within the B framework while maintaining a
+                  developed within the {B} framework while maintaining a
                   correct design flow. It consists of writing a
-                  specification of the component in B and proving that
-                  the VHDL description of the component implements the
-                  specification using the ACL2 system. This paper
-                  focuses on the translation of the B specification
-                  into ACL2.},
+                  specification of the component in {B} and proving
+                  that the VHDL description of the component
+                  implements the specification using the ACL2
+                  system. This paper focuses on the translation of the
+                  {B} specification into ACL2.},
   keywords =	 {ACL2, BHDL, Hardware, VHDL}
 }
-
-
-
 
 @inproceedings{ZB05-Bert,
   author =	 {Didier Bert and Marie-Laure Potet and Nicolas
                   Stouls},
-  title =	 {{GeneSyst}: A Tool to Reason About Behavioral Aspects
-                  of {B Event} Specifications. Application to Security
-                  Properties.},
+  title =	 {{GeneSyst}: A Tool to Reason About Behavioral
+                  Aspects of {B Event} Specifications. Application to
+                  Security Properties.},
   booktitle =	 {ZB},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {299-318},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
@@ -6483,48 +6484,42 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   decomposition of abstract states in concrete
                   hierarchical states. The resulting symbolic
                   transition system represents all the behaviors of
-                  the initial B event system. So, it can be used to
+                  the initial {B} event system. So, it can be used to
                   reason about them. We illustrate the use of GeneSyst
                   to check security properties on a model of
                   electronic purse. This work was done in the GECCOO
-                  project of program "ACI : Sécurité
-                  Informatique" supported by the French Ministry
-                  of Research and New Technologies. It is also
-                  suported by CNRS and ST-Microelectronics by the way
-                  of a doctoral grant.},
+                  project of program "ACI : Sécurité Informatique"
+                  supported by the French Ministry of Research and New
+                  Technologies. It is also suported by CNRS and
+                  ST-Microelectronics by the way of a doctoral grant.},
   keywords =	 {Object-Z}
 }
-
 
 @inproceedings{ZB05-Badeau,
   author =	 {Fr{\'e}d{\'e}ric Badeau and Arnaud Amelot},
   title =	 {Using {B} as a High Level Programming Language in an
                   Industrial Project: Roissy {VAL}.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {334-354},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
-  abstract =	 {In this article we would like to go back on B used
+  abstract =	 {In this article we would like to go back on {B} used
                   to design software, by presenting the industrial
                   process established through years by Siemens
                   Transportation Systems on a real project: the VAL
                   shuttle for Roissy Charles de Gaulle airport. In
                   this project, the logical core of an equipment
                   located along the tracks and driving the shuttles is
-                  designed with B. By confronting this B software
+                  designed with B. By confronting this {B} software
                   development, with the historical context, we show
-                  that B can be used as a high-level programming
+                  that {B} can be used as a high-level programming
                   language offering the feature of proving
                   properties. We show how this process is used to
                   build, by construction, a large size software with
                   very few design errors ever since its first release,
-                  and for a predefined cost. },
-  keywords =	 {}
+                  and for a predefined cost. }
 }
-
-
-
 
 @inproceedings{ZB05-Hoang,
   author =	 {Thai Son Hoang and Zhendong Jin and Ken Robinson and
@@ -6532,7 +6527,7 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
   title =	 {Development via Refinement in {Probabilistic B} -
                   Foundation and Case Study.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {355-373},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
@@ -6547,13 +6542,15 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   a probabilistic specification substitution; and we
                   must determine the rules and techniques for its
                   rigorous refinement into probabilistic
-                  code. Implementation in B frequently contains
+                  code. Implementation in {B} frequently contains
                   loops. We generalise the standard proof obligation
                   rules for loops giving a set of rules for reasoning
                   about the correctness of probabilistic loops. We
                   present a small case-study that uses those rules,
                   the randomised Min-Cut algorithm. },
-  keywords =	 {Probability, program correctness, generalised substitutions, weakest preconditions, B method, randomised algorithms, Refinement.}
+  keywords =	 {Probability, program correctness, generalised
+                  substitutions, weakest preconditions, {B} method,
+                  randomised algorithms, Refinement.}
 }
 
 @inproceedings{ZB05-Bouquet,
@@ -6561,33 +6558,32 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   Julien Groslambert},
   title =	 {Checking {JML} Specifications with {B} Machines.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {434-453},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
   abstract =	 {This paper presents a solution to the lack of
                   tool-support for the JML models verification. We
                   propose an approach for expressing JML
-                  specifications within the B abstract machines
-                  notation. The B machines generated from the JML can
-                  then be checked to ensure their correctness. Thus,
-                  we deduce the correctness of the original JML
-                  specification, ensured by rewriting rules which give
-                  the semantical equivalence of the two models. More
-                  generally, this translation can be applied to
-                  object-oriented specification languages using
-                  before-after predicates.},
+                  specifications within the {B} abstract machines
+                  notation. The {B} machines generated from the JML
+                  can then be checked to ensure their
+                  correctness. Thus, we deduce the correctness of the
+                  original JML specification, ensured by rewriting
+                  rules which give the semantical equivalence of the
+                  two models. More generally, this translation can be
+                  applied to object-oriented specification languages
+                  using before-after predicates.},
   keywords =	 {Java Modeling Language, JML, object-oriented, B
                   method, specifications, abstract machines.}
 }
-
 
 @inproceedings{ZB05-Rezazadeh,
   author =	 {Abdolbaghi Rezazadeh and Michael Butler},
   title =	 {Some Guidelines for Formal Development of Web-Based
                   Applications in {B}-Method.},
   booktitle =	 {ZB05},
-  year =	 {2005},
+  year =	 2005,
   pages =	 {472-492},
   crossref =	 {ZB05},
   bibsource =	 {DBLP, http://dblp.uni-trier.de},
@@ -6611,135 +6607,841 @@ url = {http://rodin.cs.ncl.ac.uk/deliverables/D7.pdf}
                   systems and formal representation of communication
                   links between different components of a web-based
                   system are the main issues that we have examined.},
-  keywords =	 {}
 }
 
 @InProceedings{Aljer2003,
-  author = 	 {Ammar Aljer and Philippe Devienne and Sophie Tison and Jean-Louis Boulanger and Georges Mariano},
-  title = 	 {{BHDL} : Circuits design in {B}},
-  booktitle =	 {ACSD'03Proceeeding of the Third International Conference Application of Concurrency to System Design},
+  author =	 {Ammar Aljer and Philippe Devienne and Sophie Tison
+                  and Jean-Louis Boulanger and Georges Mariano},
+  title =	 {{BHDL} : Circuits design in {B}},
+  booktitle =	 {ACSD'03Proceeeding of the Third International
+                  Conference Application of Concurrency to System
+                  Design},
   year =	 2003,
-abstract = {The main goal of this project is to provide a method of correct design of digital circuit. It combines the advantages of VHDL, the well-known language of circuit design, with the power of B method that guarantees the correct design (w.r.t. a formal specification). This allows avoiding the design test since it is "correct by proven construction". Furthermore, this project provides a tool, called BHDL, with a graphical interface for creating, editing, viewing and proving modular hardware architectures.
-},
-keywords = {Hardware, BHDL},
+  editor =	 {IEEE Computer Society Press},
+  month =	 jun
+}
+
+@proceedings{ZB05,
+  editor =	 {{Treharne}, Helen and Steve King and Martin
+                  C. Henson and Steve Schneider},
+  title =	 {ZB'2005: Formal Specification and Development in Z
+                  and B, 4th International Conference of {B} and Z
+                  Users, Guildford, UK, April 13-15, 2005,
+                  Proceedings},
+  booktitle =	 {ZB05},
+  publisher =	 {Springer},
+  series =	 {Lecture Notes in Computer Science},
+  volume =	 3455,
+  year =	 2005,
+  isbn =	 {3-540-25559-1},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de}
+}
+
+@InProceedings{Aljer2003b,
+  author =	 {Ammar Aljer and Philippe Devienne and Sophie Tison
+                  and Jean-Louis Boulanger and Georges Mariano},
+  title =	 {{BHDL} : Circuits design in {B}},
+  booktitle =	 {ACSD'03Proceeeding of the Third International
+                  Conference Application of Concurrency to System
+                  Design},
+  year =	 2003,
+  abstract =	 {The main goal of this project is to provide a method
+                  of correct design of digital circuit. It combines
+                  the advantages of VHDL, the well-known language of
+                  circuit design, with the power of {B} method that
+                  guarantees the correct design (w.r.t. a formal
+                  specification). This allows avoiding the design test
+                  since it is "correct by proven
+                  construction". Furthermore, this project provides a
+                  tool, called BHDL, with a graphical interface for
+                  creating, editing, viewing and proving modular
+                  hardware architectures. },
+  keywords =	 {Hardware, BHDL},
   editor =	 {IEEE Computer Society Press},
   month =	 jun
 }
 
 @Unpublished{AbrialDSM,
-  author = 	 {Jean-Raymond Abrial},
-  title = 	 {Discrete System Models},
-  note = 	 {Internal Notes / summer school},
-url = {http://se.inf.ethz.ch/laser/2004/papers/abrial/discrete_system_models.pdf},
+  author =	 {Jean-Raymond Abrial},
+  title =	 {Discrete System Models},
+  note =	 {Internal Notes / summer school},
+  url =
+                  {http://se.inf.ethz.ch/laser/2004/papers/abrial/discrete_system_models.pdf},
   month =	 feb,
   year =	 2002
 }
 
-
 @Article{J3ea05-boulanger,
-  author = 	 {Jean-louis Boulanger},
-  title = 	 {Conception sûr de circuit numérique},
-  journal = 	 {J3ea -  Journal sur l'enseignement des sciences et technologies de l'information et des systèmes},
-  year = 	 2005,
+  author =	 {Jean-louis Boulanger},
+  title =	 {Conception sûr de circuit numérique},
+  journal =	 {J3ea - Journal sur l'enseignement des sciences et
+                  technologies de l'information et des systèmes},
+  year =	 2005,
   volume =	 {Volume 4},
   number =	 {Hors série Num 4 - Diagnostic en EEA},
   month =	 {Novembre},
-  abstract  =    {Initialement cette étude constituait un simple exercice de style
-  ayant pour objectif d'évaluer la modélisation de circuits numériques
-  simples à l'aide de la méthode $B$. Cette expérimentation était
-  essentiellement motivée par la perception d'une analogie forte entre
-  le domaine cible et les principes de la méthode $B$. Les circuits
-  numériques sont de plus en plus complexes tant du point de vue de
-  l'intégration que du point de vue des fonctions traitées.
-  Actuellement, la principale activité de validation des circuits
-  numériques consiste à réaliser une campagne de test. Il ne nous
-  semble pas évident de faire front à cette complexité uniquement au
-  travers d'activités de test. Le but de cet article est de présenter
-  une approche méthodologique basée sur le couplage d'une conception
-  $VHDL$ et sur une vérification par preuve formelle basée sur la
-  méthode $B$.},
-  editor    =    {EDP sciences}
+  abstract =	 {Initialement cette étude constituait un simple
+                  exercice de style ayant pour objectif d'évaluer la
+                  modélisation de circuits numériques simples à l'aide
+                  de la méthode {B}. Cette expérimentation était
+                  essentiellement motivée par la perception d'une
+                  analogie forte entre le domaine cible et les
+                  principes de la méthode {B}. Les circuits numériques
+                  sont de plus en plus complexes tant du point de vue
+                  de l'intégration que du point de vue des fonctions
+                  traitées. Actuellement, la principale activité de
+                  validation des circuits numériques consiste à
+                  réaliser une campagne de test. Il ne nous semble pas
+                  évident de faire front à cette complexité uniquement
+                  au travers d'activités de test. Le but de cet
+                  article est de présenter une approche méthodologique
+                  basée sur le couplage d'une conception $VHDL$ et sur
+                  une vérification par preuve formelle basée sur la
+                  méthode {B}.},
+  editor =	 {EDP sciences}
 }
 
 @Article{TSI22-Dolle,
-  author = 	 {D. Dollé and D. Essamé and J. Falampin},
-  title = 	 {{B} dans le transport ferroviaire. L'expérience de Siemens},
-  journal = 	 {TSI},
-  year = 	 2003,
+  author =	 {D. Dollé and D. Essamé and J. Falampin},
+  title =	 {{B} dans le transport ferroviaire. L'expérience de
+                  Siemens},
+  journal =	 TSI,
+  year =	 2003,
   volume =	 22,
   number =	 1,
   pages =	 {11-32}
 }
 
-
 @Article{TSI22-Burdy,
-  author = 	 {L. Burdy and L. Casset and A. Requet},
-  title = 	 {Développement formel d'un vérifieur embarqué de byte-code Java},
-  journal = 	 {TSI},
-  keywords = {smartcard, javacard},
-  year = 	 2003,
+  author =	 {Lilian Burdy and Ludovic Casset and Antoine Requet},
+  title =	 {Développement formel d'un vérifieur embarqué de
+                  byte-code Java},
+  journal =	 TSI,
+  keywords =	 {smartcard, javacard},
+  year =	 2003,
   volume =	 22,
   number =	 1,
   pages =	 {33-60}
 }
 
 @Article{TSI22-Potet,
-  author = 	 {Marie-Laure Potet},
-  title = 	 {Spécificiation et développements structurés dans la méthode {B} - Principes et validation},
-  journal = 	 {TSI},
-  year = 	 2003,
+  author =	 {Marie-Laure Potet},
+  title =	 {Spécificiation et développements structurés dans la
+                  méthode {B} - Principes et validation},
+  journal =	 TSI,
+  year =	 2003,
   volume =	 22,
   number =	 1,
   pages =	 {61-88}
 }
 
-
 @Article{TSI22-Abrial,
-  author = 	 {Jean-Raymond Abrial},
-  title = 	 {{B} : passé, présent, futur},
-  journal = 	 {TSI},
-  year = 	 2003,
+  author =	 {Jean-Raymond Abrial},
+  title =	 {{B} : passé, présent, futur},
+  journal =	 TSI,
+  year =	 2003,
   volume =	 22,
   number =	 1,
   pages =	 {89-118}
 }
 
-
-
 @PhdThesis{Lanet2004,
-  author = 	 {Jean-Louis Lanet},
-  title = 	 {Produire des logiciels sûrs},
-  school = 	 {Université de Méditerranée},
-  year = 	 2004,
-url = {http://www.gemplus.fr/smart/rd/publications/},
-keywords = {Javacard, Smartcard},
+  author =	 {Jean-Louis Lanet},
+  title =	 {Produire des logiciels sûrs},
+  school =	 {Université de Méditerranée},
+  year =	 2004,
+  url =		 {http://www.gemplus.fr/smart/rd/publications/},
+  keywords =	 {javacard, smartcard},
   type =	 {Thèse d'habilitation},
   month =	 mar
 }
 
-@InProceedings{ACSD03-Boulanger,
-  author =       {Jean-Louis Boulanger},
-  title =        {ABTools : Another B Tool},
-  booktitle =    {ACSD, Third International Conference on Application of Concurrency to System Design},
-  keywords    =  {ABTOOLS, ANTLR, {B} method, JAVA, Tools},
-  pages =        {231 - 232},
-  year =         {2003},
-  editor =       {Johan Lilius, Felice Balarin , Ricardo J. Machado},
-  address =      {Guimaraes, Portugal},
-  month =        {18-20 June},
-  organization = {IEEE},
-  note =         {ABTools provides an open environnement based on ANTLR and
-                  JAVA and provides somes facilities for design and test an
-                  extension for the B language},
-  url  =         {http://get.dsi.uminho.pt/acsd03/},
-  urlps        = {documents/2003/acsd03-abtools.ps},
-  urlpdf        = {documents/2003/acsd03-abtools.pdf}
-}
-@InProceedings{ABTOOL05,
-  author = 	 {Jean-Louis Boulanger},
-  title = 	 {ABTools : A free tool for the B method},
-  booktitle =	 {WMSCI 2005,},
+@Proceedings{ICFEM2005,
+  title =	 {Formal Methods and Software Engineering: 7th
+                  International Conference on Formal Engineering
+                  Methods, ICFEM 2005},
   year =	 2005,
-  address =	 { Orlando, Florida, USA},
-  month =	 {July 10-13}
+  editor =	 {Kung-Kiu Lau and Richard Banach},
+  number =	 3785,
+  series =	 LNCS,
+  address =	 {Manchester,UK},
+  month =	 nov,
+  note =	 {ISBN: 3-540-29797-9}
+}
+
+@InProceedings{ICFEM2005-Idani,
+  author =	 {Akram Idani and Yves Ledru and Didier Bert},
+  title =	 {Derivation of {UML} Class Diagrams as Static Views
+                  of Formal {B} Developments},
+  abstract =	 {Although formal methods provide excellent techniques
+                  for the precise description of systems,
+                  understanding these descriptions is often restricted
+                  to experts. This paper investigates a practical
+                  solution to assist the understanding of a formal
+                  specification, written in B, by providing a
+                  complementary view of the specification as {UML}
+                  class diagram. Our technique improves the state of
+                  the art by taking into account operations in the
+                  construction of the diagram, through the use of
+                  concept formation techniques. A documentation tool
+                  automates the approach. It has been applied to
+                  several specifications built independently of the
+                  tool.},
+  keywords =	 {Method integration, B, UML, B2UML, Formal concept
+                  analysis.},
+  crossref =	 {ICFEM2005},
+  pages =	 {37-51}
+}
+
+@InProceedings{AFADL06-Idani,
+  author =	 {Akram Idani and Didier Bert and Yves Ledru},
+  title =	 {Analyse formelle de concepts pour la génération de
+                  diagrammes de classes {UML} à partir de
+                  spécifications {B}},
+  crossref =	 "AFADL06"
+}
+
+@Proceedings{AFADL06,
+  title =	 {AFADL'06},
+  year =	 2006,
+  url =		 {http://cedric.cnam.fr/AFADL06/},
+  address =	 {Paris},
+  month =	 mar,
+  keywords =	 {B2UML},
+  organization = {CEDRIC-CNAM}
+}
+
+@InBook{Laleau2006,
+  author =	 {Régine Laleau and Amel Mammar},
+  editor =	 {Marc Frappier and Henri Habrias},
+  title =	 {Software Specification Methods : an Overview Using a
+                  Case Study},
+  chapter =	 {From {UML} Diagrams to {B} Specifications},
+  publisher =	 {ISTE London},
+  keywords =	 {UML2B},
+  year =	 2006
+}
+
+@InProceedings{IFM05-Bostrom,
+  author =	 {Pontus Bostrom and Marina Waldén },
+  title =	 {Development of Fault Tolerant Grid Applications
+                  Using Distributed B},
+  pages =	 {167-186},
+  keywords =	 {Event-B, Grid computing, Fault tolerance, Domain
+                  specific languages, Language extensions, Stepwise
+                  development},
+  abstract =	 {Computational grids have become popular for
+                  constructing large scale distributed systems. Grid
+                  applications typically run in a very heterogeneous
+                  environment and fault tolerance is therefore very
+                  important for their correctness. Since the
+                  construction of correct distributed systems is
+                  difficult with traditional development methods we
+                  propose the use of formal methods. We use Event {B} as
+                  our formal framework, which we extend with new
+                  constructs such as remote procedures and
+                  notifications for reasoning about grid systems. The
+                  extended language, called Distributed B, ensures
+                  that the application can handle both node and
+                  network failures. Furthermore, the new constructs in
+                  Distributed {B} enable straightforward implementation
+                  of the specifications, as well as automatic
+                  generation of the needed proof obligations. },
+  crossref =	 {IFM05}
+}
+
+@InProceedings{IFM05-Okalas,
+  author =	 {Dieu Donné Okalas Ossami and Jean-Pierre Jacquot and
+                  Jeanine Souquières },
+  title =	 {Consistency in {UML} and {B} multi-view specifications },
+  pages =	 {386 - 405)},
+  abstract =	 {We present the notion of consistency relation in UML
+                  and {B} multi-view specifications. It is defined as a
+                  semantic relation between both views. It provides us
+                  with a sound basis to define the notion of
+                  development operator. An operator models a
+                  development step; it separates the design decisions
+                  from their expression in the specification
+                  formalisms. Operator correctness is defined as a
+                  property which guarantees that the application of an
+                  operator on a consistent specification state yields
+                  a consistent new state. An operator can be proven
+                  once and for all to be correct. A classical
+                  case-study, the Generalized Railroad Crossing (GRC),
+                  demonstrates how the different notions can be put in
+                  practice to provide specifiers with a realistic
+                  development model. },
+  keywords =	 {consistency, verification, operator, multi-view,
+                  UML, B},
+  crossref =	 {IFM05}
+}
+
+@InProceedings{IFM05-Bodeveix,
+  author =	 {Jean-Paul Bodeveix and Mamoun Filali and Julia
+                  Lawall and Gilles Muller },
+  title =	 {Formal methods meet Domain Specific Languages },
+  pages =	 {187 - 206},
+  crossref =	 {IFM05},
+  abstact =	 {In this paper, we relate an experiment whose aim is
+                  to study how to combine two existing approaches for
+                  ensuring software correctness: Domain Specific
+                  Languages (DSLs) and formal methods. As examples, we
+                  consider the Bossa DSL and the {B} formal
+                  method. Bossa is dedicated to the development of
+                  process schedulers and has been used in the context
+                  of Linux and Chorus. {B} is a refinement based formal
+                  method which has especially been used in the domain
+                  of railway systems. In this paper, we use {B} to
+                  express the correctness of a Bossa
+                  specification. Furthermore, we show how {B} can be
+                  used as an alternative to the existing Bossa tools
+                  for the production of certified schedulers. },
+  keywords =	 {DSL, scheduling, formal methods, refinements,
+                  decision procedure. }
+}
+
+@InProceedings{IFM05-Gervais,
+  author =	 {Frédéric Gervais and Marc Frappier and Régine
+                  Laleau},
+  title =	 {Synthesizing {B} Specifications from {EB3} Attribute
+                  Definitions },
+  pages =	 {207 - 226},
+  crossref =	 {IFM05},
+  keywords =	 {Information systems, data integrity constraints,
+                  attributes, B, $EB^3$, recursive functions, pattern
+                  matching. },
+  abstract =	 {$EB^3$ is a trace-based formal language created for
+                  the specification of information systems
+                  (IS). Attributes, linked to entities and
+                  associations of an IS, are computed in $EB^3$ by
+                  recursive functions on the valid traces of the
+                  system. On the other hand, {B} is a state-based formal
+                  language also well adapted for the specification of
+                  IS. In this paper, we deal with the synthesis of B
+                  specifications that correspond to $EB^3$ attribute
+                  definitions, in order to specify and verify safety
+                  properties like data integrity constraints. Each
+                  action in the $EB^3$ specification is translated into
+                  a {B} operation. The substitutions are obtained by an
+                  analysis of the CAML-like patterns used in the
+                  recursive functions that define the attributes in
+                  $EB^3$. Our technique is illustrated by an example
+                  of a simple library management system. }
+}
+
+@InProceedings{IFM05,
+  author =	 {Steve Schneider and , Helen Treharne and Neil Evans},
+  title =	 {Chunks: Component Verification in {CSP||B}},
+  pages =	 {89-108},
+  keywords =	 {Component based verification, B-Method, CSP,
+                  decomposition},
+  abstract =	 {{CSP||B} is an approach to combining the process
+                  algebra CSP with the formal development method B,
+                  enabling the formal description of systems involving
+                  both event-oriented and state-oriented aspects of
+                  behaviour. The approach provides architectures which
+                  enable the application of CSP verification tools and
+                  {B} verification tools to the appropriate parts of the
+                  overall description. Previous work has considered
+                  how large descriptions can be verified using coarse
+                  grained component parts. This paper presents a
+                  generalisation of that work so that CSP||B
+                  descriptions can be decomposed into finer grained
+                  components, chunks, which focus on demonstrating the
+                  absence of particular divergent behaviour
+                  separately. The theory underpinning chunks is
+                  applicable not only to CSP||B specification but to
+                  CSP specifications. This makes it an attractive
+                  technique to decomposing large systems for analysing
+                  with FDR.}
+}
+
+@Proceedings{IMF05,
+  title =	 {Fifth International Conference on Integrated Formal
+                  Methods },
+  year =	 2005,
+  number =	 3771,
+  series =	 LNCS,
+  address =	 {Eindhoven, The Netherlands},
+  month =	 nov,
+  publisher =	 {Springer Berlin / Heidelberg}
+}
+
+@InProceedings{SAC06-Fekih,
+  author =	 {Houda Fekih and Leila Jemni Ben Ayed and Stephan
+                  Merz},
+  title =	 {Transformation of {B} Specifications into {UML}
+                  Class Diagrams and State Machines},
+  keywords =	 {B2UML,UML,refinement,class diagram,state machine},
+  booktitle =	 {21st Annual ACM Symposium on Applied Computing - SAC
+                  2006},
+  pages =	 {1840-1844},
+  year =	 2006,
+  volume =	 2,
+  address =	 {Dijon, France},
+  month =	 apr
+}
+
+@inproceedings{VoisinetTJ05,
+  author =	 {Jean-Christophe Voisinet and Bruno Tatibouët and
+                  Isabelle Jacques},
+  title =	 {Generation of {OCL} Constraints from {B} Abstract
+                  Machines.},
+  booktitle =	 {Software Engineering Research and Practice},
+  year =	 2005,
+  pages =	 {260-266},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de},
+  keywords =	 {OCL, UML, B2UML}
+}
+
+@InProceedings{ENTCS-Idani,
+  author =	 {Akram Idani and Yves Ledru},
+  title =	 {Object Oriented Concepts Identification from Formal
+                  {B} Specifications},
+  keywords =	 {B, UML, B2UML},
+  booktitle =	 ENTCS,
+  pages =	 {159-174},
+  year =	 2005,
+  volume =	 133,
+  publisher =	 {Elsevier},
+  note =	 {sciencedirect.com}
+}
+
+@PhdThesis{HDR-Potet,
+  author =	 {Marie-Laure Potet},
+  title =	 {Spécifications et développements formels : Etude des
+                  aspects compositionnels dans la méthode B},
+  school =	 {LSR-IMAG},
+  year =	 2002,
+  keywords =	 {développement formel de logiciels, modularité,
+                  méthode B, vérification compositionnelle},
+  url =		 {http://tel.ccsd.cnrs.fr/tel-00004580/en/},
+  abstract =	 {À ce jour, les méthodes formelles ont montré
+                  qu'elles étaient applicables avec succès au
+                  développement de logiciels industriels. Pour
+                  maîtriser la complexité croissante de ces
+                  applications, la mise en oeuvre des paradigmes
+                  d'abstraction et de composition est
+                  incontournable. La méthode {B} permet d'assister le
+                  processus de développement des spécifications au
+                  code et offre une notion de modularité qui permet de
+                  composer à la fois les spécifications et les
+                  développements. La compositionnalité des preuves est
+                  assurée par des restrictions imposées par le
+                  langage, qui limitent les formes d'architectures
+                  autorisées. A la suite de nos précédents travaux, le
+                  manuscrit présenté ici explicite les principes de
+                  composition des spécifications et des
+                  développements, énonce les théorèmes sous-jacents à
+                  la composition des preuves et complète et valide les
+                  restrictions imposées par la méthode B. Bien que
+                  dédiés à la méthode B, les résultats présentés sont
+                  plus généraux : ils peuvent s'appliquer à d'autres
+                  approches formelles basées sur la notion d'état,
+                  comme les approches objet.  },
+  type =	 {Thèse d'habilitation}
+}
+
+@Proceedings{B07,
+  editor =	 {Jacques Julliand and Olga Kouchnarenko},
+  title =	 {B 2007: Formal Specification and Development in B,
+                  7th International Conference of {B} Users,
+                  Besan\c{c}on, France, January 17-19, 2007,
+                  Proceedings},
+  booktitle =	 {B},
+  publisher =	 {Springer},
+  series =	 {Lecture Notes in Computer Science},
+  volume =	 4355,
+  year =	 2006,
+  isbn =	 {3-540-68760-2},
+  bibsource =	 {DBLP, http://dblp.uni-trier.de}
+}
+
+@inproceedings{B07-Jaffuel,
+  author =	 {Eddie Jaffuel},
+  title =	 {Using {B} Machines for Model-Based Testing of
+                  Smartcard Software.},
+  booktitle =	 {B},
+  year =	 2007,
+  pages =	 2,
+  ee =		 {http://dx.doi.org/10.1007/11955757_2},
+  crossref =	 {B07},
+keywords = {testing, tool, test generation, smartcard},
+  abstract =	 {Automated test generation from {B} abstract machines
+                  is commonly used in the smart card industry since
+                  2003. Several domains are concerned such as mobile
+                  communication applications (e.g. SIM cards) [1],
+                  identity applications (e.g. health cards or identity
+                  cards) and banking applications. The model-based
+                  testing tool LTG (LEIRIOS Test Generator) [2] makes
+                  it possible to generate executable test scripts from
+                  a {B} formal model of the functional
+                  requirements. Therefore, the design of the test
+                  cases and the development of the test scripts are
+                  based on a modeling and automated test generation
+                  approach.  The model-based testing process is
+                  structured in 3 main steps: Model. The first step
+                  consists in developing a behavior model using the B
+                  abstract machine notation. The model represents the
+                  expected behavior of the smart card application
+                  under test.  Configure test generation. The
+                  configuration of the test generation with LTG is
+                  based on model coverage criteria. Three families of
+                  criteria give a precise control over the test
+                  generation: decision coverage, operation effect
+                  coverage and data coverage.  Adapt. The generated
+                  test cases are then translated in executable test
+                  scripts using an adaptor customized for the test
+                  execution environment and the project.  This talk
+                  show how {B} abstract machines are developed in the
+                  context of model-based testing of smart card
+                  applications, how model coverage criteria makes it
+                  possible to generate accurate test cases and how
+                  those test cases are adapted into executable test
+                  scripts for a targeted test execution environment.
+                  }
+}
+
+@inproceedings{B07-Chemouil,
+  author    = {David Chemouil},
+  title     = {The Design of Spacecraft On-Board Software.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {3},
+  ee        = {http://dx.doi.org/10.1007/11955757_3},
+abstract = {This presentation deals with the way Space Systems and particularly Spacecraft On-Board Software are designed. I will try to show how the design of Space Systems is undergoing a shift from a seasoned-expert craft to a methodology based upon modelling. First, I will introduce Space Systems by presenting their applications and architecture. Then I will detail the design of such systems, insisting on systems and software aspects. Finally, I will describe some directions currently followed by CNES regarding modelling technologies. Among them, I will bring the notion of pre-proven business-specific refinement patterns to the forefront, as a possible (partial) solution to the reluctance to proof-based development methods in industry.
+David Chemouil works in the On-Board Software Office at the French Space Agency (CNES) in Toulouse. His activities include monitoring the development of On-Board Software contracted by CNES and carrying out R\&D on Embedded Software Engineering. David Chemouil holds a PhD in Computer Science from Université Paul Sabatier, Toulouse (2004).
+},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Boulme,
+  author    = {Sylvain Boulm{\'e} and
+               Marie-Laure Potet},
+  title     = {Interpreting Invariant Composition in the {B} Method Using
+               the Spec\# Ownership Relation: A Way to Explain and Relax
+               {B} Restrictions.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {4-18},
+  ee        = {http://dx.doi.org/10.1007/11955757_4},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Dunne,
+  author    = {Steve Dunne},
+  title     = {Chorus Angelorum.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {19-33},
+  ee        = {http://dx.doi.org/10.1007/11955757_5},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Ifill,
+  author    = {Wilson Ifill and
+               Steve A. Schneider and
+               Helen Treharne},
+  title     = {Augmenting {B} with Control Annotations.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {34-48},
+  ee        = {http://dx.doi.org/10.1007/11955757_6},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Hallerstede,
+  author    = {Stefan Hallerstede},
+  title     = {Justifications for the Event-B Modelling Notation.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {49-63},
+  ee        = {http://dx.doi.org/10.1007/11955757_7},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Yang,
+  author    = {Letu Yang and
+               Michael Poppleton},
+  title     = {Automatic Translation from Combined {\it } and CSP Specification
+               to Java Programs.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {64-78},
+  ee        = {http://dx.doi.org/10.1007/11955757_8},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Leuschel,
+  author    = {Michael Leuschel and
+               Michael Butler and
+               Corinna Spermann and
+               Edd Turner},
+  title     = {Symmetry Reduction for {B} by Permutation Flooding.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {79-93},
+  ee        = {http://dx.doi.org/10.1007/11955757_9},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Bouquet,
+  author    = {Fabrice Bouquet and
+               Jean-Francois Couchot and
+               Fr{\'e}d{\'e}ric Dadeau and
+               Alain Giorgetti},
+  title     = {Instantiation of Parameterized Data Structures for Model-Based
+               Testing.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {94-108},
+  ee        = {http://dx.doi.org/10.1007/11955757_10},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Groslambert,
+  author    = {Julien Groslambert},
+  title     = {Verification of LTL on {B} Event Systems.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {109-124},
+  ee        = {http://dx.doi.org/10.1007/11955757_11},
+  crossref  = {B07}
+}
+@inproceedings{B07-Chan,
+  author    = {Edward Chan and
+               Ken Robinson and
+               Brett Welch},
+  title     = {Patterns for B: Bridging Formal and Informal Development.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {125-139},
+  ee        = {http://dx.doi.org/10.1007/11955757_12},
+  crossref  = {B07}
+}
+
+
+@inproceedings{B07-Cansell,
+  author    = {Dominique Cansell and
+               Dominique M{\'e}ry and
+               Joris Rehm},
+  title     = {Time Constraint Patterns for Event {B} Development.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {140-154},
+  ee        = {http://dx.doi.org/10.1007/11955757_13},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Stoddart,
+  author    = {Bill Stoddart and
+               Dominique Cansell and
+               Frank Zeyda},
+  title     = {Modelling and Proof Analysis of Interrupt Driven Scheduling.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {155-170},
+  ee        = {http://dx.doi.org/10.1007/11955757_14},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Snook,
+  author    = {Colin Snook and
+               Marina Wald{\'e}n},
+  title     = {Refinement of Statemachines Using Event {B} Semantics.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {171-185},
+  ee        = {http://dx.doi.org/10.1007/11955757_15},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Bostrom,
+  author    = {Pontus Bostr{\"o}m and
+               Mats Neovius and
+               Ian Oliver and
+               Marina Wald{\'e}n},
+  title     = {Formal Transformation of Platform Independent Models into
+               Platform Specific Models.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {186-200},
+  ee        = {http://dx.doi.org/10.1007/11955757_16},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Gervais,
+  author    = {Fr{\'e}d{\'e}ric Gervais and
+               Marc Frappier and
+               R{\'e}gine Laleau},
+  title     = {Refinement of eb$^{\mbox{3}}$ Process Patterns into {B} Specifications.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {201-215},
+  ee        = {http://dx.doi.org/10.1007/11955757_17},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Stouls,
+  author    = {Nicolas Stouls and
+               Marie-Laure Potet},
+  title     = {Security Policy Enforcement Through Refinement Process.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {216-231},
+  ee        = {http://dx.doi.org/10.1007/11955757_18},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Benaissa,
+  author    = {Nazim Bena\"{\i}ssa and
+               Dominique Cansell and
+               Dominique M{\'e}ry},
+  title     = {Integration of Security Policy into System Modeling.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {232-247},
+  ee        = {http://dx.doi.org/10.1007/11955757_19},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Oliver,
+  author    = {Ian Oliver},
+  title     = {Experiences in Using {B} and {UML} in Industrial Development.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {248-251},
+  ee        = {http://dx.doi.org/10.1007/11955757_20},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Essame,
+  author    = {Didier Essam{\'e} and
+               Daniel Doll{\'e}},
+  title     = {B in Large-Scale Projects: The Canarsie Line {CBTC} Experience.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {252-254},
+  ee        = {http://dx.doi.org/10.1007/11955757_21},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Clabaut,
+  author    = {Mathieu Clabaut},
+  title     = {A Tool for Firewall Administration.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {255-256},
+  ee        = {http://dx.doi.org/10.1007/11955757_22},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Hoffmann,
+  author    = {Sarah Hoffmann and
+               Germain Haugou and
+               Sophie Gabriele and
+               Lilian Burdy},
+  title     = {The B-Method for the Construction of Microkernel-Based Systems.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {257-259},
+  ee        = {http://dx.doi.org/10.1007/11955757_23},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Evans,
+  author    = {Neil Evans and
+               Wilson Ifill},
+  title     = {Hardware Verification and Beyond: Using {B} at AWE.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {260-261},
+  ee        = {http://dx.doi.org/10.1007/11955757_24},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Bendisposto-b,
+  author    = {Jens Bendisposto and
+               Michael Leuschel},
+  title     = {A Generic Flash-Based Animation Engine for ProB.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {266-269},
+  ee        = {http://dx.doi.org/10.1007/11955757_26},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Bendisposto,
+  author    = {Jens Bendisposto and
+               Michael Leuschel},
+  title     = {BE$^{\mbox{4}}$: The {B} Extensible Eclipse Editing Environment.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {270-273},
+  ee        = {http://dx.doi.org/10.1007/11955757_27},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Servat,
+  author    = {Thierry Servat},
+  title     = {BRAMA: A New Graphic Animation Tool for {B} Models.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {274-276},
+  ee        = {http://dx.doi.org/10.1007/11955757_28},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-JaffuelL,
+  author    = {Eddie Jaffuel and
+               Bruno Legeard},
+  title     = {LEIRIOS Test Generator: Automated Test Generation from B
+               Models.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {277-280},
+  ee        = {http://dx.doi.org/10.1007/11955757_29},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Haddad,
+  author    = {Amal Haddad},
+  title     = {Meca: A Tool for Access Control Models.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {281-284},
+  ee        = {http://dx.doi.org/10.1007/11955757_30},
+  crossref  = {B07}
+}
+
+@inproceedings{B07-Bouquet-b,
+  author    = {Fabrice Bouquet and
+               Fr{\'e}d{\'e}ric Dadeau and
+               Julien Groslambert},
+  title     = {JML2B: Checking JML Specifications with {B} Machines.},
+  booktitle = {B},
+  year      = {2007},
+  pages     = {285-288},
+  ee        = {http://dx.doi.org/10.1007/11955757_31},
+  crossref  = {B07}
+}
+
+
+
+@PhdThesis{Okalas-PhD,
+  author =   {Dieudonné OKALAS-OSSAMI},
+  title =    {{Construction Simultanée de Spécifications Multi-Vues UML et B}},
+  school =   {LORIA -Université Nancy2},
+keywords = {UML2B, B2UML},
+month = oct,
+  year =     {2006}
+}
+
+
+@PhdThesis{Thuan-PhD,
+  author =   {N. Thuan},
+  title =    {{Utilisation de B pour la vérification de spécifications UML et le développement formel orienté objet}},
+  school =   {LORIA -Universit\'e Nancy2},
+keywords = {UML2B},
+  year =     {2006}
 }

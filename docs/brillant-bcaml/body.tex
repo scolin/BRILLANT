@@ -1,27 +1,114 @@
+% -*- coding: iso-8859-1 -*-
 
-%\vspace*{-1em}
 \section{Introduction}
 \label{sec:introduction}
 
 \input{intro}
 
 
+
+\section{Overview of the BRILLANT platform}
+\label{sec:overview}
+
+% The overall organization of BRILLANT is presented in figure
+% \ref{fig:brillant}.  We chose to illustrate BRILLANT by showing the
+% tools that the platform contains and the different connection between
+% these tools and the data that are manipulated (B specifications, Proof
+% Obligations, ...).  The central part of this picture is devoted to the
+% BCaml platform which is described in this paper. The left part of the
+% figure is dedicated to the ABTools project
+
+
+Figure \ref{fig:brillant}  shows the BRILLANT platform's current organization.
+ This platform is the result of several years of academic research and development 
+by a few Masters degree and PhD students. 
+The original impetus for the research was the lack of open tools allowing 
+to manipulate and experiment with the B method. 
+Thus, our first project was to implement a parser for the B language 
+(described in section \ref{sec:kernel-bcaml-input-output}). 
+We immediately realized that academia, or at least a part of it, was just waiting
+for such an open tool since soon after its first release, two studies 
+\cite{ZB02-Bodeveix,ZB00-Laleau} implemented our tool. 
+Encouraged by this interest, we decided to continue by addressing the generation 
+code process. 
+Our first task was to find a way to take the modularity of the B language into
+account, which we accomplished in two directions by defining the 
+flattening(see section \ref{sec:depliage}) and BHLL (section section \ref{sec:bhll}) components. 
+
+
+Since the B method is, at its center, proof related, a proof obligations generator
+(the component POG described in \ref{sec:bcaml-pog}) was also needed. 
+At this point in time, the only meta-language used in our platform development 
+was Objective Caml \cite{ocaml309}. 
+However, it was obvious to us that a cooperative development platform could not
+remain language dependent, which led us to define and use an XML description
+for B in order to facilitate connections with the tools developped by others. 
+This has already been done for connections with the proof assistant Phox 
+(see section \ref{sec:from-b-proof-to-correctness}), and the XML description for
+ABTools \cite{ACSD03-Boulanger,ABTOOL05} (on the left of figure \ref{fig:brillant}) 
+created by the lab, Heudyasic, is under development in order to provide 
+a double chain to certify code. 
+
+
+Some internal components were also developed to perform several B translations 
+(from or to Tex, html, ocaml, eiffel, \ldots). 
+Although we were initially interested in generating code from B specifications, 
+other researchers were working on how to pass from semi-formal UML specifications
+ to formal B specifications. 
+With these researchers, we were able to develop a plug-in designed to connect their
+ tool to the BRILLANT B abstract syntax tree (see section \ref{sec:from-umlocl-models-to-b}).  
+BRILLANT now provides a skeleton for a full development chain, from B specifications,
+ even from %VP in UML, to code. 
+UML ones, to code. 
+Some extensions can be simply plugged in and explored. 
+In the rest of this article, we will highlight some features of the different 
+platform components and try to share some of the lessons learned while developing 
+BRILLANT. 
+The next section introduces the case study that will be used as an example 
+throughout the article. 
+
+
+%\VP{Je mets la figure  sur une page, je m'autorise à l'élargir}
+\begin{figure}[tbp]
+%\begin{picture}(\linewidth,\textheight)
+\setlength{\unitlength}{0.1\textheight}
+\begin{picture}(7,10)
+%  \centering
+%  \includegraphics[height=0.99\linewidth,angle=90]{figures/brillant.eps}
+\put(-0.1,1){\includegraphics[height=1.1\linewidth,angle=90]{figures/brillant.eps}}
+\end{picture}
+  \caption{The overall organization of \BRILLANT}
+  \label{fig:brillant}
+\end{figure}
+
+
+
+\section{Case study}
+\label{sec:casestudy}
+
+\input{case_study}
+
+
 \section{The BCaml Kernel}
 \label{sec:from-b-spec-to-xml}
 
-In this Section, we describe the three component parts of BCaml: a parser
-(with an XML output library to connect BCaml with the outside world),
-libraries to handle the modularity of \B projects and a proof obligation
-generator.
+In this section, we describe the three component parts of \bcaml: a
+parser (with an XML output library to connect \bcaml with the outside
+world), libraries to handle the modularity of \B projects, and a proof
+obligation generator.
 
 \input{kernel-bcaml}
 \input{kernel-flattening-bhll}
 \input{kernel-gop}
 
-Now that we have presented the BCaml core, we can present the different
-plugins/plugouts revolving around it, starting with a translator from UML/OCL
-specifications to \B.
-
+% \begin{Retrait}{ pas à sa place}
+%   \replace{VP}{
+% Now that the \bcaml core has been presented, the various
+% plugins/plugouts revolving around it can be introduced, starting with
+% a translator that transforms UML/OCL specifications into \B
+% specifications.
+% }{}
+% \end{Retrait}
 %\vspace*{-1em}
 \section{From B proof obligations to correctness}
 \label{sec:from-b-proof-to-correctness}
@@ -40,7 +127,21 @@ specifications to \B.
 \section{From UML/OCL models to B specifications}
 \label{sec:from-umlocl-models-to-b}
 
-\newcommand{\Figure}[1]{figures/#1}
+This section introduces an UML plug-in for BCaml that helps to verify the 
+consistency of an UML model by translating it into a B specification and 
+using the verification tools validate the B specification, 
+which in turn ensures the consistency of the UML model. 
+Sections \ref{sec:from-reqs-to-uml},\ref{sec:uml-based-modelling}
+  and \ref{sec:adding-ocl-constraints} presents the steps involved
+ in specifying a UML model and the associated safety constraints. 
+The different steps are illustrated using the example of the railway 
+level-crossing example presented in section \ref{sec:casestudy}. 
+Sections \ref{sec:formalisation-classes-state-diagrams}, 
+\ref{sec:form-ocl-constraints}, and \ref{sec:verification-entire-model}, 
+respectively, describe how to translate UML diagrams into B, how to enrich
+ the obtained B specification with the UML model's OCL constraints, 
+and how to prove the consistency of the UML model by verifying the 
+enriched B specification. 
 
 %\input{uml_b_zb05.tex}
 \input{Requirements-UML}
@@ -48,6 +149,8 @@ specifications to \B.
 \input{UML-2-B}
 
 \input{OCL-formalisation}
+
+\input{verification-entire-model}
 
 
 %\vspace*{-1em}
@@ -57,11 +160,70 @@ specifications to \B.
 \input{conclusion-perspectives}
 
 
-%\nocite{BUGM99,AFADL2003}
-\bibliographystyle{plain}
+% % For one-column wide figures use
+% \begin{figure}
+% % Use the relevant command for your figure-insertion program
+% % to insert the figure file.
+% % For example, with the option graphics use
+% \resizebox{0.75\textwidth}{!}{%
+%   \includegraphics{example.eps}
+% }
+% % If not, use
+% %\vspace{5cm}       % Give the correct figure height in cm
+% \caption{Please write your figure caption here}
+% \label{fig:1}       % Give a unique label
+% \end{figure}
+% %
+% % For two-column wide figures use
+% \begin{figure*}
+% % Use the relevant command for your figure-insertion program
+% % to insert the figure file. See example above.
+% % If not, use
+% \vspace*{5cm}       % Give the correct figure height in cm
+% \caption{Please write your figure caption here}
+% \label{fig:2}       % Give a unique label
+% \end{figure*}
+% %
+% % For tables use
+% \begin{table}
+% \caption{Please write your table caption here}
+% \label{tab:1}       % Give a unique label
+% % For LaTeX tables use
+% \begin{tabular}{lll}
+% \hline\noalign{\smallskip}
+% first & second & third  \\
+% \noalign{\smallskip}\hline\noalign{\smallskip}
+% number & number & number \\
+% number & number & number \\
+% \noalign{\smallskip}\hline
+% \end{tabular}
+% % Or use
+% \vspace*{5cm}  % with the correct table height
+% \end{table}
 
-\bibliography{biblios/Bmethod,biblios/marcano.bib,biblios/rocheteau,biblios/modules,biblios/dorian,biblios/w3c,biblios/urls.bib,biblios/misc.bib}
+
+%
+% BibTeX users please use
+ \bibliographystyle{plain}
+% \bibliography{}
+ \bibliography{biblios/Bmethod,biblios/marcano,biblios/rocheteau,biblios/modules,biblios/dorian,biblios/w3c,biblios/urls,biblios/misc}
 %\nocite{B98,FM99-I}
+
+
+% %
+% % Non-BibTeX users please use
+% \begin{thebibliography}{}
+% %
+% % and use \bibitem to create references.
+% %
+% \bibitem{RefJ}
+% % Format for Journal Reference
+% Author, Journal \textbf{Volume,} (year) page numbers.
+% % Format for books
+% \bibitem{RefB}
+% Author, \textit{Book title} (Publisher, place year) page numbers
+% % etc
+% \end{thebibliography}
 
 
 %%% Local Variables: 

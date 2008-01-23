@@ -140,6 +140,7 @@ latex-all:  			# La totale LaTeX
 	-$(MAKE) bibtex
 	-$(MAKE) index
 	$(MAKE) $(TEXMODE)
+	$(MAKE) $(TEXMODE)
 
 deblatex:
 	@dpkg-depcheck  -o $(FILE)-latex.lst make latex
@@ -153,7 +154,7 @@ pdflatex:						# Compilation PDFLateX
 
 latex:							# Compilation LaTeX
 	$(LATEX) $(FILE)
-	@echo $(DATE) >>  .latex-done			# Compilation reussie!
+	@echo "$(DATE)" >>  .latex-done			# Compilation reussie!
 	-@find $(TEXDIR) -name "*.bbl" -size 0 | $(XARGS) rm
 
 prosper: 				# Compilation Prosper
@@ -163,7 +164,7 @@ prosper: 				# Compilation Prosper
 	-cp $(FILE).pdf $(FILE)-prosper.pdf
 
 bibtex:							# Compilation bibTeX
-	$(BIBTEX) -min-crossrefs=1 -terse $(FILE)
+	$(BIBTEX) -min-crossrefs=2 -terse $(FILE)
 
 
 index:							# Compilation makeindex

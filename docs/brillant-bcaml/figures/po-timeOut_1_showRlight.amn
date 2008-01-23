@@ -1,0 +1,22 @@
+  (LCC :  POW1 (INTEGER)
+  & STATE :  POW1 (INTEGER)
+  & STATE = {Deactivated,ShowingYlight,ShowingRlight,
+             ClosingB,OpeningB,ClosedB,Failure} 
+  & ... 
+  & Yellow.lState(yellowLight(obj)) = On) 
+=> 
+  [  state(obj) := ShowingRlight
+  || Yellow.switchOff(yellowLight(obj))
+  || Red.switchOn(redLight(obj)) 
+  ]
+   ( lcc <: LCC
+   & lcc_barrier : lcc --> barrier
+   & ...
+   & !obj. 
+      ( obj : lcc
+        & bStatus(lcc_sensor(obj)) = Opened
+        & bState(lcc_barrier(obj)) = Closed 
+      =>
+          mode(obj) = Unsafe
+      ) 
+   )

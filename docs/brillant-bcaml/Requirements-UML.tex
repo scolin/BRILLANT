@@ -1,140 +1,123 @@
-
-%% A deplacer/factoriser %%
-\newenvironment{ocl}{%
-\smallskip{}
-%\hrule
-\sffamily\small
-%\marginpar{\fbox{\texttt{ocl}}}
-}{%
-\smallskip{}
-%\hrule\smallskip{}
-}
-
-% typographie d'elements informatiques (variable, etats, ...)
-
-\newcommand{\code}[1]{%
-\fbox{\texttt{\small #1}}
-}
-
-\newcommand{\requirement}[1]{%
-\textbf{Req.}%
-\textsl{#1}
-}
-\subsection{From Requirements to UML models}
-
-The "elicitation problem", i.e. the creation of a first valid
-description of the required system properties, is a decisive activity
-in order to ensure the correctness of the future system. The
-consistency of the system relies on the developer's ability to capture
-its key safety properties. Therefore, the knowledge of the related
-domain plays an important role in the requirements elicitation
-activity. Our approach of requirement analysis is based on
-\cite{Levy02a} where both static and dynamic properties are taken into
-account by different UML diagrams.
-
-The comprehension of the static properties is obtained by describing
-involved entities and their invariant. Here, the Object Constraint
-Language (OCL) is used to express all the properties that cannot be
-expressed using only diagrammatic notation, i.e. hypothesis and facts
-on subsystems, classes, attributes and associations. Safety conditions
-are also described at this step using OCL.  The comprehension of the
-dynamic behaviour of the future system is obtained by the description
-of the manner the actors will interact with it. Two steps are
-required: first, UML sequence diagrams will be defined in order to
-describe both usual and failure scenarios. Second, the complete
-expected behaviour of the system will be described as a set of OCL pre
-and post-conditions on operations. Putting together all the
-operations, UML state diagrams will be defined to describe the global
-interaction of a system with each actor of its environment.
-
-\subsection{Railway Level Crossing system}
-
-A complete description of the traffic control system considered here
-is given in \cite{Jansen00}. This description includes also domain
-knowledge as a basis for formal specification. The problem is the
-specification of a radio-based Railway Level Crossing (RLC)
-application that has been developed for the German Railways
-\cite{FFB96}. It is distributed over three subsystems: a train-borne
-control system (on-board system), a level crossing control system and
-an operations centre.  The level crossing is situated at a
-single-track railway line and a road crossing at the same level. The
-intersection area of the road and the railway line is called danger
-zone, since trains and road traffic must not enter it at the same
-time. Note that this is the main safety constraint that will be taken
-into account during the description of the system.
-
-\subsection{UML-based modelling}
-
-The whole system is composed of three subsystems which communicate
-each other. Our study begins by adopting a centric approach regarding
-the Level Crossing Control subsystem (called LCC). From this point of
-view, the Trainborne Control system (TC) and the Operation Centre (OC)
-are actors cooperating and making use of the LCC.
-
-At this stage, the main entities of interest to be modelled regarding
-possible failure conditions of the LCC system have to be identified. A
-main cause of failures is the malfunctioning of sensors or actuators.
-Defects may occur in the main physical structures, but also control
-systems themselves may fail. In the case study only a limited number
-of failures are regarded: failures of yellow or red traffic light (to
-be regarded separately), the barriers, the vehicle sensor and the
-delay or loss of telegrams on the radio network. Consequently, we
-consider the following objects interacting with the LCC system, as
-shown in Fig.\ref{classdiag1}: the lights, the barriers, the vehicle
-sensors, the trainborne control system and the operations centre. We
-consider here only one-side railway line of the level crossing in
-order to make more readable the specification of the system.
+% -*- coding: iso-8859-1 -*-
 
 
-%\textit{}
+\subsection{From requirements to UML models}
+\label{sec:from-reqs-to-uml}
+
+
+The "elicitation problem" (i.e., the creation of a valid initial
+description of the required system properties) is essential to ensure
+the correctness of the future system. The consistency of the system
+depends on the developer's ability to understand and incorporate key
+safety properties.  Therefore, knowledge of the context in which the
+system operates plays an important role in eliciting system
+requirements. Our approach to requirement analysis is based on the
+approach taken by Marcano \textit{et al.} \cite{FORMS04-Marcano}, in
+which both the static and dynamic properties of the system are taken
+into account through various UML diagrams.
+
+Describing the entities involved and their invariants facilitates
+comprehension of the static properties.  Describing the way that
+system actors will interact with each other and the system leads to a
+full comprehension of the dynamic properties of the future system. The
+Object Constraint Language (OCL) is used to express all the properties
+that cannot be expressed through diagrammatic notation alone (i.e.,
+hypotheses and facts related to subsystems, classes, attributes and
+associations).  OCL is also used to describe the system safety
+conditions.  Thus, system modeling can be divided into two steps:
+\begin{itemize}
+\item First, UML sequence diagrams must be defined in order to
+  describe both correct operating scenarios and failure scenarios
+\item Second, the expected behaviour of the system must be described
+  completely as a set of OCL pre- and post-operational conditions
+\end{itemize}
+UML state diagrams will be defined for the combined operations of the
+entire system in order to describe the overall interaction of the
+system with each actor in its environment.
+
+
+% \retrait{Déplacement dans case study}{
+% \subsection{A Railway Level-Crossing system}
+
+
+% The traffic control system considered in this paper has been described
+% in detail by Jansen and Schnieder \cite{Jansen00}. They include
+% knowledge about the railway domain as a basis for the formal
+% specifications. The problem is to specify a radio-based Railway
+% Level-Crossing (RLC) application developed for the German Railways
+% \cite{FFB96}.  This application is distributed over three sub-systems:
+% a train-borne control system (on-board system), a level-crossing
+% control system, and an operations center system.  The level crossing
+% is situated on a single-track railway line at a point where the line
+% crosses a road on the same level. The intersection of the road and the
+% railway line is considered the danger zone, since train traffic and
+% road traffic must not enter it at the same time.  Note that this is
+% the main safety constraint that must be taken into account when
+% describing the system.
+
+% }
+
+\subsection{UML-based-modelling}
+\label{sec:uml-based-modelling}
+
+
+In the railway example described in section \ref{sec:casestudy}, 
+the central system is the level-crossing control (LCC) system, 
+the two others-a train-borne control (TC) system and an operations 
+center (OC) system-being cooperating actors that make use of the LCC. 
+To create a UML model, first, it is necessary to identify the main entities
+ that must be
+modelled to determine possible LCC system failure conditions. A
+primary cause of such failure conditions could be malfunctioning
+sensors or actuators. Defects leading to failures may be detected in
+the main physical structures or in the control systems themselves. In
+this case study, only a limited number of failures are considered:
+failures of the yellow or red traffic lights (which are considered
+separately), the barriers, and the vehicle sensor, and the delay or loss
+of messages sent through the radio network.  For any of these failures, the
+following objects that interact with the LCC system
+(Fig.\ref{classdiag1}) are examined: the lights, the barriers, the
+vehicle sensors, the train-borne control system, and the operations
+center.
+
+
 \begin{figure}[htbp]
-  \centerline{%
-    \fbox{\includegraphics[width=.9\columnwidth]{\Figure{classdiag1.eps}}}}
+  \centerline{    \fbox{\includegraphics[width=.97\columnwidth]{\Figure{classdiag1.eps}}}}
   \caption{RLC system : Class diagram}
   \label{classdiag1}
 \end{figure}
 
+\retrait{Déplacement dans case study}{
+
 The traffic lights and barriers at the level crossing are controlled
-by the LCC system. The LCC system has to be activated when a train is
-approaching the level crossing. In the activated mode a sequence of
-actions are performed by the LCC at a specific timing in order to
-safely close the crossing and to ensure the danger zone to be free of
-road traffic. First, the traffic lights are switched on to show the
-yellow light, then after 3 seconds they are switched to red. After
-some further 9 seconds the barriers are started to be lowered. The LCC
-system signals the safe state of the level crossing if the barriers
-have completely been lowered within a maximum time of 6 seconds,
-allowing the train to pass the level crossing 
-\begin{comment}
-%(Fig.\ref{scenario1}).
-
-%\textit{}
-\begin{figure}[htbp]
-  \centerline{%
-\fbox{\includegraphics[width=.9\columnwidth]{\Figure{scenario1.eps}}}}
-  \caption{Sequence diagram - scenario of train approaching}
-  \label{scenario1}
-\end{figure}
-\end{comment}\GM{Suppression de la figure diag de seq. peu lisible}
+by the LCC system.  This system must be activated when a train
+approaches the level crossing.  In the activated mode, the LCC
+performs a sequence of timed actions in order to safely close the
+crossing and to ensure that the danger zone is free of road traffic.
+First, the yellow traffic lights are switched on, and after 3 seconds,
+they are switched to red. After another 9 seconds, the barriers begin
+to lower. If the barriers have been completely lowered within a
+maximum time of 6 seconds, the LCC system signals the safe state of
+the level crossing, thus allowing the train to pass through the
+intersection.
 
 
-The level crossing may be opened again for road traffic when the train
-has completely passed the crossing area and the LLC system switches
-back to the deactivated mode. The detection of a train approaching at
-the level crossing is based on continuous self-localisation of the
-train and radio-based communication between the train and the LCC
-system. Triggering the vehicle sensor at the rear of the level
-crossing will allow the barriers to be opened again and the traffic
-lights to be switched off. In the activated mode the LCC system may be
-in one of the following substates (Fig.\ref{statediag0}): showing the
-yellow light; closing the barrier; retaining the barrier closed; or
-opening the barrier. Note that time expirations occurring after the
-activation of the LCC are denoted by the events 
-\code{timeOut\_1 }
-(3 seconds later) and 
-\code{timeOut\_2 }
+The level crossing is opened to road traffic again once the train has
+passed completely through the crossing area, and the LLC system
+switches back into the deactivated mode.
+
+
+Trains approaching the level crossing are detected via a process of
+continuous self-localisation on the part of the train and radio-based
+communication between the train and the LCC system.  The vehicle
+sensor situated on the far side of the crossing triggers the
+re-opening of the barriers and tells the the traffic lights to switch
+off.  During the activated mode, the LCC system can be in one of the
+following substates (Fig.\ref{statediag0}): yellow light showing;
+barrier closing; barrier closed; or barrier opening.  Note that the
+time expirations occurring after the LCC is activated are denoted by
+the events \code{timeOut\_1} (3 seconds later) and \code{timeOut\_2}
 (9 seconds later).
-
 
 \textit{}
 \begin{figure}[htbp]
@@ -144,116 +127,106 @@ activation of the LCC are denoted by the events
   \label{statediag0}
 \end{figure}
 
-\GM{suppression du scenario train crossing}
-\begin{comment}
-\paragraph{Train crossing}
-When a train is approaching the level crossing, it sets a braking
-curve for speed supervision making the train stop at the potential
-danger point in failure situation. The LCC system acknowledges receipt
-of the activation order to the train. After receipt of the
-acknowledgement the TC system waits an appropriate time for the level
-crossing to be closed and then sends a status request to the LCC
-system. If the level crossing is in its safe state it will be reported
-to the train. This will allow the train to cancel the braking curve
-and safely pass over the level crossing. 
-%This scenario is illustrated in the sequence diagram of Fig.\ref{scenario0}.
 
-%\textit{}
-\begin{figure}[htbp]
-  \centerline{%
-    \fbox{\includegraphics[width=.9\columnwidth]{\Figure{scenario0.eps}}}}
-  \caption{Sequence diagram - scenario of train crossing}
-  \label{scenario0}
-\end{figure}
-  
-\end{comment}
 
-% The sequence diagrams include OCL constraints which are used to define
-% pre-conditions on operations. These include also time properties, but
-% their formalisation in B is omitted in this work, since some
-% extensions to the B language are required and may be available in auxiliary 
-% work like \cite{Citations Samuel}
+}
+
 
 \subsection{Adding OCL constraints}
+\label{sec:adding-ocl-constraints}
 
+
+%SC: paragraphe difficile à comprendre, quand même, sans exemple
 Using a standard formal language for constraint specification is an
-important step towards formalising complex models, particularly in the
-context of safety critical systems. The purpose of OCL 
-%(Object Constraint Language) 
-is to allow constraints on the objects of a
-system to be formally specified, preserving the comprehensibility and
-readability of the UML models. It facilitates to express the
-properties and invariants on the objects and the pre/post-conditions
-on the operations. OCL provides a navigation mechanism allowing
+important step towards formalizing complex models, particularly in the
+context of critical safety systems. The purpose of OCL is to allow the
+constraints related to system objects to be formally specified,
+preserving the comprehensibility and readability of the UML models.
+OCL facilitates the statement of the properties and the invariants of
+the objects, as well as that of the pre/post-conditions for the
+operations. OCL also provides a navigation mechanism that allows
 attributes, operations and associations to be referenced in the
-context of a class or an object (a class variable). It includes query
-operators permitting to select and/or modify a set of elements. Each
-OCL expression has a specific type and belongs to a specific context.
-The context of an OCL expression determines its scope. Only the
-visible elements in the context of the expression can be referenced by
-means of navigation expressions.
+context of a class or an object (a class variable), and query
+operators that permit a set of elements to be selected and/or
+modified. Each OCL expression has a specific type and belongs to a
+specific context. The context of an OCL expression determines its
+scope. Only the visible elements in the context of the expression can
+be referenced by means of navigation expressions.
 
-Safety properties are included in the invariant of the system, in
-order to ensure their preservation from the abstract specification
-through the implementation. As the main property of the LCC system is
-to preserve road traffic and trains to enter the danger zone at the
-same time, on a high level of abstraction of the control specification
-it is sufficient to model the crossing area and its barrier, as well
-as the train which may cross the level crossing at any time. Thus, the
-following OCL invariants are specified on these classes as shown in
-Fig.\ref{classdiag0}:
+Safety properties are included in the system invariants in order to
+propagate them from the abstract specification phase to the
+implementation phase. The main property of the LCC system is to
+prevent both road and rail traffic from entering the danger zone at
+the same time; to do so, the control specifications for the crossing
+area and its barrier, as well as any trains that may pass through the
+level crossing at any time, must be modelled at a high level of
+abstraction.  For these reasons, the following OCL invariants are
+specified for these classes, as shown in Fig.\ref{classdiag0}:
+ 
 \begin{enumerate}
-\item \requirement{If there is a train crossing the danger zone then the barrier is closed}
+\item \requirement{If there is a train crossing the danger zone then the
+ barrier is closed}
   \begin{ocl}
 context CrossingArea inv: \\
     not(self.train->isEmpty()) implies self.barrier.state=Closed     
   \end{ocl}
 
-\item \requirement{If the barrier of the crossing area is opened then no train is approaching the danger zone}
+\item \requirement{If the barrier of the crossing area is open, then no
+ train is approaching the danger zone}
   \begin{ocl}
     context Barrier inv:\\
     self.state=Opened implies self.guards.train->isEmpty()
   \end{ocl}
 
-\item \requirement{The barrier of the crossing area is closed when it is being crossed by a train}
+\item \requirement{If the barrier of the crossing area is closed, then a train is 
+crossing the intersection}
   \begin{ocl}
     context PhysicalTrain inv:\\
     self.crosses.barrier=Closed     
   \end{ocl}
-
 \end{enumerate}
+
+
 
 \textit{}
 \begin{figure}[htbp]
   \centerline{%
 \fbox{\includegraphics[width=.9\columnwidth]{\Figure{classdiag0.eps}}}}
-  \caption{Constraints on the danger zone}
+  \caption{Constraints related to the danger zone}
   \label{classdiag0}
 \end{figure}
 
-These constraints have to hold true for a more detailed design when
+
+These constraints must hold true for a more detailed design once
 decisions have been made about the actual type of hardware to be used
-in an implementation. In the case study, the notion of ``train passing
-the crossing area'' is used in connection with the activation of the
-railway level crossing. Accordingly, the front of a train has to be
-detected somehow for accomplishing this task. It is the same for the
-rear end of a train. We assume that the train can be detected in a
-direct way by introducing abstract vehicle sensors. The detection of
-the barrier state is also performed by introducing a barrier sensor.
-Therefore the previous OCL invariants can be refined by the following
-constraints on the LCC system class of the Fig.\ref{classdiag1}:
+in an implementation. In this case study, the notion of "train passing
+through the intersection" is connected to the activation of the
+railway level crossing.  In order to accomplish this task, the front
+and the rear of the train must somehow be detected.  We assume that
+the train can be detected directly through use of abstract vehicle
+sensors.  The barrier state is detected by introducing a barrier
+sensor.  In light of these assumptions, the previous OCL invariants
+can be refined by adding the following LCC system constraints for the
+class shown in Fig.\ref{classdiag1}:
+ 
+
 \begin{enumerate}
-\item \requirement{The red light is switched on whenever the barrier is closed and the yellow light is switched on when the barrier is closing. If both the yellow and the red lights are switched off then the barrier is opened}
+\item \requirement{The red light is switched on whenever the barrier
+    is closed, and the yellow light is switched on when the barrier is
+    closing. If both the yellow and the red lights are switched off,
+    then the barrier is open.}
 
   \begin{ocl}
     context LCC\_System inv:\\
-    self.theBarrier.state=Closed implies self.redLight.state=On\\ 
-and self.theBarrier.state=Closing implies self.yellowLight.state=On\\
-and self.yellowLight.state=Off and self.redLight.state=Off\\
-implies self.theBarrier.state=Opened
+    self.theBarrier.state=Closed implies self.redLight.state=On\\
+    and self.theBarrier.state=Closing implies self.yellowLight.state=On\\
+    and self.yellowLight.state=Off and self.redLight.state=Off\\
+    implies self.theBarrier.state=Opened
   \end{ocl}
 
-\item \requirement{While there is still a train at the danger zone the level crossing is in the activated state. The activated state is composed by four substates (WaitingAck, Closing, Closed, Opening)}
+\item \requirement{If a train is in the danger zone, the level
+    crossing is in an activated state composed of four substates
+    (WaitingAck, Closing, Closed, Opening).}
 
   \begin{ocl}
     context LCC\_System inv:\\
@@ -263,15 +236,22 @@ implies self.theBarrier.state=Opened
   \end{ocl}
 
 
-\item \requirement{When the LCC system is in the activated state and the barrier is opened then the level crossing is in unsafe mode}
-  \begin{ocl}
+\item \requirement{ If the LCC system is in the activated state while
+    the barrier is open, then the level crossing is in an unsafe mode.}
+
+ \begin{ocl}
     context LCC\_System inv:\\
     self.state=Activated and self.bSensor.state=Opened implies
     self.mode=Unsafe    
   \end{ocl}
 
 
-\item \requirement{If the registered state of the barrier is closed whereas triggering the sensor indicates that it is opened, then the level crossing is in unsafe mode. This is the case when the barrier is in the closing state (the lcc remains unsafe until the barrier has been completly closed) }
+\item \requirement{If the registered state of the barrier is closed
+    and the trigger sensor indicates that it is open, then the level
+    crossing is in an unsafe mode. This is the case when the barrier
+    is in the closing state; the LCC remains unsafe until the barrier
+    is completely closed. }
+
   \begin{ocl}
     context LCC\_System inv:\\
     self.bSensor.state=Opened and self.theBarrier.state=Closed)
@@ -280,15 +260,24 @@ implies self.theBarrier.state=Opened
 
 \end{enumerate}
 
-The operations of the LCC class are specified with OCL pre and
-post-conditions. OCL is additionally used in sequence diagrams to
-complete preconditions and invariants on operations
-(Fig.\ref{scenario1}). Although state diagrams are used to derive a
-first specification of each operation, i.e. describing a state
-transition, OCL constraints are needed to add supplementary
-information which can not be retrieved from state diagrams.
 
-Let us consider the closing of the barrier raised by the event \code{timeOut\_1}. The precondition of the operation \code{closeBarrier} has to verify that the yellow light is switched on before sending the closing order to the barrier. It also has to verify than the barrier is not yet closed. The postcondition ensures that the state of the yellow light is off, the state of the red light is on and the state of the barrier is closed. The operation is specified as follows:
+The operations of the LCC class are specified with OCL pre- and
+post-conditions.  OCL is also used in sequence diagrams to complete
+the preconditions and invariants related to operations.  Although
+state diagrams are used to derive the initial specification of each
+operation (i.e., the description of a state transition), OCL
+constraints are needed to add supplementary information that can not
+be retrieved from the state diagrams.
+
+Consider the closing of the barrier raised by the event
+\code{timeOut\_1}.  The precondition of the operation
+\code{closeBarrier} ensures that the yellow light is switched on
+before sending the closeBarrier order, in addition to ensuring that
+the barrier has not yet been closed.  The postcondition ensures that
+the state of the yellow light is off, the state of the red light is
+on, and the state of the barrier is closed. The operation is specified
+as follows:
+
 
 \begin{ocl}
   context LCC\_System::closeBarrier\\
@@ -297,21 +286,8 @@ Let us consider the closing of the barrier raised by the event \code{timeOut\_1}
   self.theBarrier.state=Closed 
 \end{ocl}
 
-\begin{comment}
-The precondition of the operation \code{openBarrier} which is activated by the trainDetectionRear event verifies that the barrier is closed and the LCC system is in its safe mode. The postcondition ensures the barrier is in the opened state:
-
-\begin{ocl}
-  context LCC\_System::openBarrier\\
-  pre: self.theBarrier.state=Closed and self.mode=Safe\\
-  post: self.theBarrier.state=Opened   
-\end{ocl}
-\end{comment}
-
-In the following, we describe first the translation of UML class and
-state diagrams into B. Then, we propose transformation rules
-translating OCL constraints into B expressions.
 
 %%% Local Variables: 
 %%% mode: latex
-%%% TeX-master: "sosym06"
+%%% TeX-master: "body"
 %%% End: 

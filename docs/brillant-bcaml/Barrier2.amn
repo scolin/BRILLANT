@@ -1,0 +1,29 @@
+res <-- getBState(obj) ==
+  PRE
+    obj : barrier
+  THEN
+    res := bState(obj)
+  END;
+
+obj <-- createBarrier ==
+  PRE
+    barrier /= BARRIER
+  THEN
+    ANY new
+    WHERE new : BARRIER - barrier
+    THEN
+       barrier := barrier \/ {new} 
+    || bState := bState \/ {new |-> Opened} 
+    || obj := new 
+    END
+  END;
+
+supBarrier(obj) ==
+  PRE
+    obj <: barrier
+  THEN
+     barrier := barrier - obj 
+  || bState := obj <<| bState
+  END
+   
+END

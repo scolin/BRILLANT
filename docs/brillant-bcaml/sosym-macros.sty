@@ -1,4 +1,6 @@
-\usepackage{verbatim}
+
+
+%\usepackage{verbatim}
 
 % Macros pour sosym(06).tex
 
@@ -23,8 +25,83 @@
 
 % Remarque de GM
 
-\newcommand{\GM}[1]{%\fbox{#1}\marginpar[\textbf{GM}]{\textbf{GM}}%
+\newcommand{\GM}[1]{%\fbox{#1}
+\marginpar[\textbf{GM}]{}%
 %\index{Remarques!GM}
+#1
 }
 
- 
+\RequirePackage{xcolor}
+% Remarque de VP
+
+\newcommand{\VP}[1]{%\fbox{#1}
+\marginpar[\textbf{VP}]{}%
+%\index{Remarques!GM}
+\colorbox{yellow}{\textcolor{blue}{#1}}%
+}
+
+
+
+%Marche pas si des trucs se retrouvent en haut d'une page ?
+
+% Of interest to tool builders, or to those interested in architecture
+%DP on inhibe
+\newenvironment{toolbuilder}{}{}
+% \newenvironment{toolbuilder}
+% {\colorlet{savedcolor}{.}
+% \color{blue}}
+% {\color{savedcolor}}
+
+% f interest to B users
+%DP on inhibe
+\newenvironment{Buser}{}{}
+%  \newenvironment{Buser}
+%  {\colorlet{savedcolor}{.}
+%  \color{green}}
+%  {\color{savedcolor}}
+
+% Very technical implementation detail
+%DP on inhibe
+\newenvironment{implementation}{}{}
+%  \newenvironment{implementation}
+%  {\colorlet{savedcolor}{.}
+%  \color{red}}
+%  {\color{savedcolor}}
+
+%\usepackage[pagewise]{lineno}
+%\linenumbers
+
+% \newcommand{\retrait}[2]{** \marginpar{Retrait car #1}}
+% \newcommand{\ajout}[1]{** \marginpar{Ajout} #1}
+
+\newcommand{\retrait}[2]{\relax}
+\newcommand{\ajout}[1]{#1}
+
+% Forme 'env' plus faciles à "délimiter"
+
+% Forme env de retrait
+% \newenvironment{Retrait}[1]{%
+% \marginpar{Retrait car #1}
+% \hrulefill
+% }{%
+% \hrulefill
+% }
+\newenvironment{Retrait}[1]{%
+}{%
+}
+
+
+% Forme env de retrait
+\newenvironment{Ajout}[1]{%
+\marginpar{Ajout car #1}}{%
+}
+
+%Substitution
+\RequirePackage{ulem}
+\renewcommand{\emph}{\normalem}
+\newcommand{\replace}[3]{%\fbox{#1}
+\marginpar[\textbf{#1} subst.]{}%
+\colorlet{savedcolor}{.}
+{\color{red}$\blacktriangleleft$\sout{#2 }$\blacktriangleright$ \color{black}{$\blacktriangleleft$ #3 $\blacktriangleright$}}%
+\color{savedcolor}
+}

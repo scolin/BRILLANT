@@ -1,0 +1,44 @@
+% -*- coding: iso-8859-1 -*-
+%SC: UML tool, or from XMI ? Interesting for toolbuilder
+
+\subsection{Verification of the entire model}
+\label{sec:verification-entire-model}
+
+In order to automate the formalization process, we implemented a
+prototype tool that derives \B specifications from UML/OCL models.
+The strength of this tool is that it does not depend on any UML
+  modelling tool. Instead, it does the translation using XMI files
+  (i.e., files in an XML format describing a UML architecture) as
+  input. As a result, this tool can still be used even if UML modelling tools
+  change their Application Programming Interface.
+
+Once the whole \B formal specification has been generated from the
+UML/OCL model, it has to be type-checked and then verified through a
+proof process.  A dedicated tool is then used to automatically
+generate and prove the proof obligations (POs). The POs guarantee that
+the \B machine's operations conform to its invariant. Each operation
+raises proof obligations related to its pre-condition and substitution
+parts.  The non-proven POs are used to detect inconsistencies between
+the invariant and the preconditions, as well as to detect the
+incompleteness of a post-condition.
+
+If a proof obligation cannot be proven using the theorem prover, then
+the developer must review the related OCL invariant or operation and
+make the necessary modifications to allow the obligation to be proved.
+Our approach is a one-way approach: it allows UML/OCL to be translated
+into \B, but not the other way round.  When the type-checker or the
+prover finds an error in the specification, the user must first
+understand the \B specification and then search in the UML/OCL model
+to find the error. Please note that it is quite simple for the
+developer to find the UML element associated to a \B expression
+because the names are roughly the same and each OCL expression is
+translated into a simple \B expression. Thus, in order to facilitate
+the task, we have made it possible to create and maintain concrete
+links between the UML/OCL models and \B specifications throughout the
+development process.
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "body"
+%%% End: 

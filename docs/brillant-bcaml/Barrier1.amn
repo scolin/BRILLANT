@@ -1,0 +1,34 @@
+MACHINE Barrier
+USES BarrierSensor
+SETS BARRIER
+VARIABLES barrier, bState
+INVARIANT
+  barrier <: BARRIER 
+& bState : barrier --> bSTATE
+INITIALISATION
+  barrier,bState := {},{} 
+OPERATIONS
+
+openBarrier(obj) ==
+  PRE
+    obj : barrier 
+  & bState(obj) = Closed
+  THEN
+    bState(obj) := Opened
+  END;
+
+closeBarrier(obj) ==
+  PRE
+    obj : barrier 
+  & bState(obj) = Opened
+  THEN
+    bState(obj) := Closed
+  END;
+
+setBState(obj, newBState) ==
+  PRE
+    obj : barrier 
+  & newBState : bSTATE
+  THEN
+    bState := bState <+ {obj |-> newBState}
+  END;

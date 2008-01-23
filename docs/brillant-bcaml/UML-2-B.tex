@@ -1,209 +1,129 @@
-\newcommand{\Oclass}[1]{%
-\textsl{#1}
-}
+% -*- coding: iso-8859-1 -*-
 
-\begin{comment}
-  \section{From UML models to B specifications}
-
-The basis of our approach is the transformation of the UML model into
-a B formal specification. This section presents a systematic
-transformation of the UML class diagrams into a B specification. A
-major asset of combining UML and B is to give semantics to object
-models and to enable the use of automated verification and validation
-tools. We use B in order to specify precisely the structure and the
-behaviour of the entities composing a system and to prove rigorously
-that these satisfy the desired structural and behavioural properties.
-These promise increased reliability of software systems, and the
-potential of automating the software development process.
-  
-\end{comment}
+\subsection{Formalization of classes and state diagrams}
+\label{sec:formalisation-classes-state-diagrams}
 
 
-\subsection{Formalisation of class and state diagrams}
+%SC: OCL->B has been formally specified ? Interesting for toolbuilder
+%and Buser
 
-The initial B specification (called abstract specification) is
-obtained from the UML diagrams and used to check inconsistencies. To
-do so, an abstract machine is associated to each class. Subsequently,
-the B notation is used to detail each component with the behaviour of
-class operations and the global invariants. At this point the
-developer must take some important decisions concerning unspecified
-properties. She/he introduces these properties in the UML diagrams
-using OCL constraints. Then, UML diagrams are translated into B. The
-resulting B specification is used to check consistency of the whole
-UML diagrams and the OCL constraints.
+Our main goal is to extract an initial \B specification (called the
+``abstract'' specification) from the UML diagrams and to use it to
+check for inconsistencies. To do so, an abstract machine is associated
+to each class.  Subsequently, the \B method is used to provide details
+about each component with regard to the behavior of class operations
+and the global invariants. At this point, the system developer must
+make several important decisions concerning unspecified properties and
+then introduce these properties into the UML diagrams using OCL
+constraints. The UML diagrams are then translated into \B, and the
+resulting \B specification is used to check the consistency of all the
+UML diagrams and OCL constraints. 
 
-\GM{suppression topo "architecture du dev"}
-\begin{comment}
+Consequently, the \B specification is not a good illustration of 
+code generation because the overall process was designed with
+consistency checking in mind rather than code generation.
+However, the existence of a tool allows us to explore in what 
+measure code generation is feasible, and
+  what adaptations to the process need to be made in order to be able
+  to generate code from UML specifications.
 
-\subsubsection{Assembling the whole B specification}
 
-Several solutions have been proposed in order to translate
-association, inheritance and aggregation. These can be distributed
-among the different abstract machines. We adopt a different solution
-for associations taking into account the whole class diagram of a
-system. In our approach, the specification is composed by a two levels
-hierarchy of abstract machines regarding the B inclusion.  At the
-first level, the root abstract machine represents the system itself.
-This machine specifies the whole structure of the system and it
-introduces all the associations between classes. Some global
-properties and constraints formalizing inheritance and aggregation are
-also added. At the second level of the specification, we introduce an
-abstract machine representing each class. Each machine is linked to
-the root machine by the \textsc{includes} link. Fig.\ref{structure}
-shows the structure of the B specification of the railway level
-crossing system (Fig.\ref{classdiag1}).
 
-%\textit{}
-\begin{figure}[htbp]
-  \centerline{%
-\fbox{\includegraphics[width=.9\columnwidth]{\Figure{structure.eps}}}}
-  \caption{Structure of the B specification}
-  \label{structure}
-\end{figure}
+\subsubsection{Classes} 
+\paragraph{ }
 
-This very simple approach makes it easier to define and modify the
-whole specification. Since the resulting B specification contains less
-B machines and its hierarchical structure is less complex, there is no
-problem of knowing where to attach a new class in a hierarchy. Also
-proof obligations (OPs) concerning internal properties of a class are
-generated independently from its relationships.
-\end{comment}
+Consider the class \Oclass{Barrier} and its first \B specification,
+presented in Fig. \ref{class}.  Since a class includes both the static
+and dynamic properties of a set of objects, it seems natural to model
+it using one abstract machine. The resulting abstract machine Barrier
+describes the deferred set {\small BARRIER} of all the possible
+instances of the class \Oclass{Barrier}.  The set of existing
+instances is modelled using a variable barrier constrained to be a
+subset of {\small BARRIER}.
 
-\subsubsection{Classes.} 
+Each attribute (i.e., \textit{bState}) is represented by a variable
+(i.e., bState) defined in the {\small INVARIANT} clause as a total
+function between the set barrier and its associated type (i.e.,
+bSTATE).  Each operation of the machine has at least one parameter obj
+representing the object on which the operation is called. It may have
+a list of typed arguments args, which will be completed in the later
+translation of the state diagrams and OCL constraints.
 
-Let us consider the class \Oclass{Barrier} and its first B specification, presented in Fig.\ref{class}. Since a class includes both static and behavioural properties of a set of objects, it seems natural to model it by one abstract machine. The resulting abstract machine Barrier describes the deferred set {\small BARRIER} of all the possible instances of the class \Oclass{Barrier}. The set of the existing instances is modelled by a variable barrier constrained to be a subset of {\small BARRIER}. 
-
-Each attribute, i.e. \textit{bState}, is represented by a variable, i.e. bState, defined in the {\small INVARIANT} clause as a total function between the set barrier and its associated type, i.e. bSTATE. 
-
-Each operation of the machine has at least one parameter obj representing the object on which the operation is called. It may have a list of typed arguments args which will be completed in the further translation of state diagrams and OCL constraints.   
 
 \begin{figure}
-  \centering
-  \begin{AMNinput}{2}
-    {\scriptsize\input{Barrier}}
-  \end{AMNinput}
-  \label{class}  
+  \hfill
+  \begin{minipage}{0.45\linewidth}
+    \lstinputlisting[language=Bmethod,basicstyle={\scriptsize \sffamily},frame=single,framesep=1ex]{Barrier1.amn}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.45\linewidth}
+    \lstinputlisting[language=Bmethod,basicstyle={\scriptsize \sffamily},frame=single,framesep=1ex]{Barrier2.amn}
+  \end{minipage}
+  \hfill
   \caption{Formalization of classes (machine Barrier)}
+  \label{class}
 \end{figure}
 
 
-\GM{Suppression formalisation des assocciations, en dehors du corpus états/classes/...}
 
-\begin{comment}
-\subsubsection{Associations.} 
-
-Since associations between classes represent couples of instances, they are expressed in B as binary relations between the existing instances of classes. Associations can be expressed more precisely according to the values of the role multiplicities. This is done by constraining the binary relation (\ensuremath{\leftrightarrow}) as a function (\ensuremath{\rightarrow}), partial function (\ensuremath{\pfun}), injection (\ensuremath{\inj}) or bijection (\ensuremath{\bij}) with additional properties on its domain or range. Therefore, the association between the LCC class and the Barrier class \Oclass{lcc\_barrier} is formalized by a variable lcc\_barrier. Since the class diagram of Fig.\ref{classdiag1} establishes that only one barrier is associated to a LCC system, a typing predicate defining it as a function between the set of level crossings (variable lcc) and the set of barriers (variable barrier) is added to the invariant of the LCC\_System machine: lcc\_barrier \ensuremath{\subseteq} lcc \ensuremath{\rightarrow} barrier. Fig. \ref{association} shows the translation of associations. 
-    
+\subsubsection{Formalization of state diagrams}
+\paragraph{ }
 
 
-\begin{figure}
-  \centering
-  \begin{AMNinput}{2}
-    {\scriptsize\input{LCC_System}}
-  \end{AMNinput}
-  \caption{Formalisation of associations (machine LCC\_system)}
-  \label{association}
-\end{figure}
+State diagrams are used to introduce the behavioral (i.e., dynamic)
+properties of the system into the \B specification.  The set of all
+possible states of a class is formalized using an abstract set that is
+defined in the corresponding \B machine. An abstract variable is used
+to reference the current state of the class objects.  This variable is
+defined as a total function, whose domain is the set of instances and
+whose range is the set of possible states. Each transition between two
+states is formalized by a \B operation, whose name is that of the
+incoming event. Whereas the precondition of the operation is deduced
+from the transition guard, the postcondition describes the transition
+to the new state. Let us consider the state diagram of the
+\code{LCC\_System} class shown in figure \ref{statediag0}: the
+transition from the \code{showingYlight} state to the \code{closingB}
+state activated by the event \code{timeOut\_1} is formalized as shown
+in Fig.\ref{transition0}.  Note that we have included some information
+obtained from the OCL definition of the operation closeBarrier, since
+this operation is activated by the event \code{timeOut\_1}. (The OCL
+translation is described below.)
+
+When the same event can activate two different transitions depending
+on the guard condition, then both transitions are formalized by the
+same operation of the \B machine.  The non-deterministic construction
+\textsc{select} is used to describe each transition, as illustrated in
+Fig.\ref{transition0} for the formalization of the event
+\code{timeOut\_2}. 
+The time constraints (not shown in the example, see reference \cite{Marcano04}
+for details) are handled in the precondition by checking the value of
+a clock variable defined in a abstract clock machine. The progression of time is
+added to the body of the operations, by calling the relevant operation
+of the clock machine with a value of time progress. This value can be
+made indeterministic by using the ``unbounded choice'' construct of
+\B.
 
 
-When an association is given by a class, then an independent machine
-specifying it is created. Aggregations are formalized in the same way
-as associations, however these are added directly to the machine
-representing the composed class instead to the system machine.
-Although inheritance is taken into account by our approach, it is not
-relevant in the level crossing case study. Inheritance between two
-classes Class$_{k}$ and SubClass$_{ki}$ is formalized in the System
-machine by adding a predicate to the invariant, which constraints the
-variable subclass$_{ki}$ to be a subset of the variable class$_{k}$:
-subclass$_{ki}$ \ensuremath{\subseteq} class$_{k}$. The semantics of
-this invariant is that each object of \Oclass{SubClass}$_{k}$ is also
-an object of \Oclass{Class}$_{k}$. In the invariant of the System
-machine it is required that intersection between all subclasses
-instances is an empty set, and their union is the superclass set.
-  
-\end{comment}
-
-\subsubsection{Formalisation of state diagrams}
-
-State diagrams are used to introduce behavioural properties in the B
-specification. The set of all possible states of a class is formalised
-by an abstract set which is defined in the corresponding B machine. An
-abstract variable is used to reference the current state of the class
-objects. It is defined as a total function, whose domain is the set of
-instances and whose range is the set of possible states. Each
-transition between two states is formalised by a B operation whose
-name is the one of the incoming event. Whereas the precondition of
-the operation is deduced from the guard of the transition, the
-postcondition describes the transition to the new state. Let us
-consider the state diagram of the 
-\code{LCC\_System }
-class
-(Fig.\ref{statediag0}). The transition from the 
-\code{showingYlight }
-state to
-the 
-\code{closingB }
-state activated by the event 
-\code{timeOut\_1}
-is formalized as
-shown in Fig.\ref{transition0}. Note that we have included here some
-information obtained from the OCL definition of the operation
-closeBarrier, since this operation is activated by the event
-\code{timeOut\_1} (we describe the translation of OCL below).
-
-When the same event may activate two different transitions depending
-on a guard condition then both transitions are formalized by the same
-operation of the B machine. The \textsc{select} non-deterministic construction is used to
-describe each transition, as illustrated on Fig.\ref{transition0} for
-the formalisation of the event \code{timeOut\_2}.
-
-\setlength{\columnseprule}{0.25pt}
 \begin{figure}[ht]
-  \begin{multicols}{2}
-    \begin{scriptsize}
-      \tab \textsc{machine} LCC\_System \dots \\
-      \tab \textsc{operations} \dots \\
-      \tab timeOut\_1(obj) =\\
-      \tab \textsc{pre}\\
-      \tab \tab obj \ensuremath{\in} lcc \ensuremath{\wedge} \\
-      \tab \tab state(obj)=YellowLightOn \ensuremath{\wedge} \\
-      \tab \tab bStatus(lcc\_sensor(obj))=Opened \ensuremath{\wedge} \\
-      \tab \tab bState(lcc\_barrier(obj))=Opened \ensuremath{\wedge} \\
-      \tab \tab Red.lState(redLight(obj))=Off \ensuremath{\wedge} \\
-      \tab \tab Yellow.lState(yellowLight(obj))=On\\
-      \tab \textsc{then}\\
-      \tab \tab state(obj):=ClosingB {\textbar}{\textbar} \\
-      \tab \tab closeBarrier(lcc\_barrier(obj)) {\textbar}{\textbar} \\
-      \tab \tab Yellow.switchOff(yellowLight(obj)) {\textbar}{\textbar} \\
-      \tab \tab Red.switchOn(redLight(obj)) \\
-      \tab \textsc{end ;}\\
-      \tab timeOut\_2(obj) =\\
-      \tab \textsc{pre}\\
-      \tab \tab obj \ensuremath{\in} lcc \ensuremath{\wedge} \\
-      \tab \tab state(obj)=ClosingB \ensuremath{\wedge} \\
-      \tab \tab bState(lcc\_barrier(obj))=Closed \ensuremath{\wedge} \\
-      \tab \tab Red.lState(redLight(obj))=On \ensuremath{\wedge} \\
-      \tab \tab Yellow.lState(yellowLight(obj))=Off\\
-      \tab \textsc{then}\\
-      \tab \tab \textsc{select} bStatus(lcc\_sensor(obj))=Closed \textsc{then}\\
-      \tab \tab \tab state(obj):=ClosedB {\textbar}{\textbar} \\
-      \tab \tab \tab mode(obj):=Safe \\
-      \tab \tab \textsc{when} bStatus(lcc\_sensor(obj))=Opened \textsc{then}\\
-      \tab \tab \tab state(obj):=Failure \\
-      \tab \tab \textsc{else} skip \textsc{end}\\
-      \tab \textsc{end ;}\\
-    \end{scriptsize}
-  \end{multicols}
-  \caption{Formalisation of state diagrams}
+  \hfill
+  \begin{minipage}{0.45\linewidth}
+    \lstinputlisting[language=Bmethod,basicstyle={\scriptsize \sffamily},frame=single,framesep=1ex]{LCC_System1.amn}
+  \end{minipage}
+  \hfill
+  \begin{minipage}{0.45\linewidth}
+    \lstinputlisting[language=Bmethod,basicstyle={\scriptsize \sffamily},frame=single,framesep=1ex]{LCC_System2.amn}
+  \end{minipage}
+  \hfill
+  \caption{Formalization of state diagrams}
   \label{transition0}
 \end{figure}
 
-Once class and state diagrams are translated and integrated into the
-initial specification, OCL constraints are used to complete the
-invariants and operations of the B machines.
+Once the classes and state diagrams have been translated and
+integrated into the initial specification, OCL constraints are used to
+complete the \B machine invariants and operations.
 
 
 %%% Local Variables: 
 %%% mode: latex
-%%% TeX-master: "sosym06"
+%%% TeX-master: "body"
 %%% End: 
