@@ -1,0 +1,43 @@
+%$Id: bphox-lower-chain-pst.tex,v 1.1 2004/09/27 12:41:33 methodeb Exp $
+
+\psmatrix[colsep=1cm,rowsep=0.8cm] 
+\BXMLfile{A1}{.bxml}
+&
+\Outil{A0}{Bgop}
+&
+\XMLfichier{A}{po.xml}
+ &
+\Outil{B}{xsltproc}
+ & 
+\PHXfichier{C}{po.phx}
+ &
+\Outil{D}{phox}
+ &
+ \rnode{E}{\psshadowbox{$\top/?/\bot$}} 
+ \\
+&
+&
+ & 
+ \XSLstyle{F}{bgop2phox.xsl}
+    & 
+    & 
+\PHXfichier{G}{Blib.phx}
+\endpsmatrix
+
+%% Les liaisons sont à part
+
+\psset{arrows=->,nodesep=5pt} 
+\ncline{->}{A1}{A0} 
+\ncline{->}{A0}{A} 
+\ncline{->}{A}{B} 
+\ncline{->}{B}{C}
+\ncline{->}{C}{D} 
+\ncline{->}{D}{E} 
+\ncline{->}{F}{B}
+\ncline{->}{G}{D} 
+
+
+%%% Local Variables: 
+%%% mode: plain-tex
+%%% TeX-master: t
+%%% End: 

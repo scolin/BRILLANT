@@ -1,0 +1,93 @@
+
+
+The code generation process is summarised in Figures
+\ref{fig:flatcodegenerationprocess} and
+\ref{fig:componentcodegenerationprocess}.  The first figure illustrates the
+generation process for producing flat code, and the second figure illustrates
+the process for producing component-oriented code (more details on our
+approach to generate code can be found in \cite{petit2003forms} and in
+\cite{petit2003sdps}).
+
+\begin{figure}[t]
+  \begin{center}
+      {\scriptsize
+        \input{figures/codegen1-pst}}
+  \end{center}
+  \caption{The code generation process to obtain flat code}
+  \label{fig:flatcodegenerationprocess}
+\end{figure}
+
+\begin{figure}[t]
+  \begin{center}
+    {\scriptsize
+    \input{figures/codegen2-pst}}
+  \end{center}
+  \caption{The code generation process to obtain component oriented code}
+  \label{fig:componentcodegenerationprocess}
+\end{figure}
+
+
+To generate flat code, the specifications have to be parsed and annotated with
+types, and then flattened. From the flat \B specification, the code can be
+generated simply by using a \xslt processor and the appropriate style-sheet.
+To generate component-oriented code, the specifications must be parsed, and
+then translated into B-HLL specifications, which are then annotated with
+types. Then, the part of the flattening algorithm dedicated to eliminating
+refinement links is run. A style sheet is applied to the B-HLL components thus
+obtained in order to generate the code.
+
+
+Figure~\ref{fig:stackb} presents a \B specification of a bounded stack. The
+code presented in figure \ref{fig:stack-ada} is generated from this
+specification. The package specifications use the generic Ada construction to
+translate the parameters that specify the size of the stack. Our approach to
+code generation allows us putting the properties that are expressed in the
+specifications into the code. (Please note that the code generation step did
+not use the example introduced in section~\ref{sec:from-umlocl-models-to-b},
+because there is currently no refinement or implementation for this example).
+
+\begin{figure}[t]
+\centering
+\scriptsize{
+  \begin{tabular}{ll}
+    \begin{minipage}{0.50\columnwidth}
+      \input{figures/stack.mch.tex}
+    \end{minipage} &
+    \begin{minipage}{0.48\columnwidth}
+      \input{figures/stack_1.imp.tex} 
+    \end{minipage}
+  \end{tabular}
+}\normalsize{}
+  \caption{A B specification of a bounded stack}
+  \label{fig:stackb}
+\end{figure}
+
+
+\begin{figure}[t]
+  \begin{tabular}{@{}c@{}}   
+    \begin{minipage}{0.99\columnwidth}
+      \footnotesize{\input{figures/stack.ads.tex}}\normalsize{}
+    \end{minipage}
+    \\ \hline
+    \begin{minipage}{0.99\columnwidth}
+      \footnotesize{\input{figures/stack.adb.tex}}\normalsize{}
+    \end{minipage}
+  \end{tabular}
+  \caption{The bounded stack Ada package specification and body}
+  \label{fig:stack-ada}
+\end{figure}
+
+
+% \begin{figure}[htb]
+%   \centering
+%   \footnotesize{\input{figures/stack.adb.tex}  }\normalsize{}
+%   \caption{The bounded stack Ada package body}
+%   \label{fig:stackadb}
+% \end{figure}
+
+
+%%% Local Variables:
+%%% mode: latex
+%%% TeX-master: "body"
+%%% End:
+

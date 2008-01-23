@@ -1,0 +1,30 @@
+\usepackage{verbatim}
+
+% Macros pour sosym(06).tex
+
+
+%  Environnement pour l'insertion  AMN
+% Paramétrage du nombre de colonne
+
+%\begin{AMNinput}{3}
+%  \input{codeB} 
+%\end{AMNinput}
+
+\newenvironment{AMNinput}[1]{
+  \begin{multicols}{#1}
+    \setlength{\multicolsep}{1pt}
+    \setlength{\columnseprule}{0.25pt}
+%    \catcode`\_=11
+}{
+\end{multicols}
+%\catcode`\_=8%
+}
+
+
+% Remarque de GM
+
+\newcommand{\GM}[1]{%\fbox{#1}\marginpar[\textbf{GM}]{\textbf{GM}}%
+%\index{Remarques!GM}
+}
+
+ 

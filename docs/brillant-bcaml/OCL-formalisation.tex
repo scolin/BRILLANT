@@ -1,0 +1,132 @@
+%
+\section*{Formalisation of OCL constraints}
+
+In this section we explain the translation of OCL expressions into B
+expressions. The object constraint language has been defined so far in
+a semi-formal way by textual descriptions, by a grammar specifying its
+concrete syntax and by examples illustrating the semantics of the
+expressions. This presentation style allows the concepts of OCL to be
+illustrated, but it remains insufficient to give a precise semantics.
+The semi-formal nature of the OCL definition restricts its appropriate
+utilization in safety critical applications, leading users to
+ambiguous interpretations of the UML models. This difficulty is
+increased by the lack of tools supporting the analysis and proof of
+the OCL expressions as well of the whole UML models. Recent work
+proposing a precise semantics for OCL has been carried out by
+\cite{Richters98b}. Some work related to tools for checking UML design
+is presented in \cite{Richters00} and \cite{Jackson00}. The first one
+proposes an approach for validation of UML models based on simulation.
+The second one proposes an analyzer for object models using Alloy,
+which is based on Z. We have carried previous work on formalizing OCL
+with B based on translation rules between the abstract syntaxes of
+both languages \cite{Marcano02b}.
+
+We take into account two types of OCL constraints. The first type of
+constraint specifies an invariant of a class. The second type of
+constraint specifies a precondition and/or a postcondition of an
+operation. In the first case, the translation of the OCL constraint
+consists in a conjunction of a new predicate with the invariant of the
+related B machine, whereas in the second case, it consists in a
+completion of an operation of the machine. We illustrate the
+formalisation of the OCL invariant of the LCC system in
+Fig.\ref{invariant}.
+
+\setlength{\columnseprule}{0.25pt}
+\begin{figure}[ht]
+  \begin{multicols}{2}
+    \begin{scriptsize}
+      \tab \textsc{machine} LCC\_System \dots \\
+      \tab \textsc{constants} Activated\\
+      \tab \textsc{preperties} Activated$\subseteq$STATE $\land$ Activated=\\
+      \tab \tab \{YellowLightOn,ClosingB,OpeningB,ClosedB\}
+      \tab \textsc{invariant} \dots \\
+      \tab $\forall$ obj.(obj\ensuremath{\in}lcc \ensuremath{\wedge} bState(lcc\_barrier(obj))=Closed\\
+      \tab \tab $\implies$ Red.lState(redLight(obj))=On) \ensuremath{\wedge} \\
+      \tab $\forall$ obj.(obj\ensuremath{\in}lcc \ensuremath{\wedge} bState(lcc\_barrier(obj))=Closing \\
+      \tab \tab $\implies$ Red.lState(yellowLight(obj))=On) \ensuremath{\wedge} \\
+      \tab $\forall$ obj.(obj\ensuremath{\in}lcc \ensuremath{\wedge} Yellow.lState(yellowLight(obj))=Off\ensuremath{\wedge}\\
+      \tab \tab Red.lState(redLight(obj))=Off\\
+      \tab \tab $\implies$ bState(lcc\_barrier(obj))=Opened) \ensuremath{\wedge} \\
+      \tab $\forall$ obj.(obj\ensuremath{\in}lcc \ensuremath{\wedge} obj\ensuremath{\in}dom(lcc\_train)\\
+      \tab \tab $\implies$ state(obj)\ensuremath{\in}Activated) \ensuremath{\wedge} \\
+      \tab $\forall$ obj.(obj\ensuremath{\in}lcc \ensuremath{\wedge} state(obj)=Activated \ensuremath{\wedge}\\
+      \tab \tab bStatus(lcc\_sensor(obj))=Opened \\
+      \tab \tab $\implies$ mode(obj)=Unsafe) \ensuremath{\wedge} \\
+      \tab $\forall$ obj.(obj\ensuremath{\in}lcc \ensuremath{\wedge} bStatus(lcc\_sensor(obj))=Opened\ensuremath{\wedge}\\
+      \tab \tab bState(lcc\_barrier(obj))=Closed\\
+      \tab \tab $\implies$ mode(obj)=Unsafe)
+  \end{scriptsize}
+  \end{multicols}
+  \caption{Formalisation of OCL invariants}
+  \label{invariant}
+\end{figure}
+
+OCL pre and postconditions are used to \GM{enrich} complete the operations of B
+machines. In Fig.\ref{transition0}, the precondition of the operation
+\code{timeOut\_1 }
+constraints not only the LCC system to be in the
+\code{yellowLight} state (which is generated from the state diagram) but also
+the red light to be switched on and the barrier to be closed, this is
+the translation of the OCL predicate {\sffamily\small
+  self.yellowLight.state=On and self.theBarrier.state=Opened}. 
+
+The
+postcondition of the operation initially includes only the
+substitution \code{state(obj) := ClosingB} setting the new state of the lcc
+instance (obj). It is completed by the translation in B of the OCL
+postcondition 
+
+{\sffamily\small self.yellowLight.state=Off and
+  self.redLight.state=On and self.theBarrier.state=Closed} 
+
+which
+generates the following parallel substitutions: 
+
+\code{closeBarrier
+(lcc\_barrier(obj)) 
+|| Yellow.switchOff (yellowLight(obj)) 
+|| Red.switchOn (redLight(obj))
+}
+
+
+\section*{Verification of the whole model}
+
+In order to automate the formalization process we have implemented a
+prototype tool performing the derivation of UML/OCL models in B
+specifications. Once the whole B formal specification is generated
+from the UML/OCL model it has to be type-checked first and then
+verified through a proof process. 
+
+\begin{comment}
+  The result of performing type check
+on the B specification is the  detection of syntax and type errors on
+UML/OCL models. %The Atelier-B theorem prover 
+\end{comment}
+
+A dedicated tool is then used to automatically
+generate and proof the proof obligations (OPs). The OPs guarantee the
+conformance of the operations of a B machine to its invariant. Each
+operation raises proof obligations related to its precondition and
+substitution parts. The non proven OPs are used to detect
+inconsistencies between invariant and preconditions as well as
+incompleteness of a poscondition.
+
+If a proof obligation cannot be proven using the theorem prover 
+%of Atelier-B 
+then the developer is required to review the related OCL
+invariant or operation and to make the necessary modifications. The
+approach presented here is a one-way approach as we can translate from
+UML/OCL to B but not the other way round. When the type checker or the
+prover %of Atelier-B 
+finds an error in the specification, the user must
+be able to understand the B specification and then has to search in
+the UML/OCL model where is the error. Let us note that it is quite
+simple for the developer to find the UML element associated to a B
+expression. However, in order to facilitate this task, it could be
+possible to create and maintain concrete links between UML/OCL and B
+specifications elements during all the development process, because
+the names are roughly the same and each OCL expression is translated
+into a simple B expression.
+
+
+

@@ -1,0 +1,14 @@
+2006-03-03  Georges Mariano  <mariano@alix>
+
+	* body.tex (section{From UML/OCL models to B specifications}): 
+	étendre cette partie en reprenant (une synthèse) de ce qui a été
+	accepté pour FORMS'2004.
+	
+
+2006-03-05	VP
+	* Dorian: intégrer /étendre BHLL
+	* Vincent: reprendre l'intro, prévenir Lisa 
+2006-03-09	VP
+	* Lisa est prévenue
+	* Proposition de titre:
+	BRILLANT: new lightings and extensions facilitated for the B method. 

@@ -1,0 +1,181 @@
+
+
+\subsection{Generating proof obligations}
+\label{sec:bcaml-pog}
+
+In this section, we first describe the method used to implement the actual
+calculus for the weakest precondition. Then we show how it can be used to
+generate a \B project's proof obligations. We then present the different
+options available for exporting these proof obligations to other formats and
+other tools.
+
+
+\subsubsection{Generalised substitution Language (GSL)}
+\label{sec:GSL}
+
+In order to generate proof obligations for B machines, we must be able to
+calculate the weakest preconditions of the substitutions. We chose to use the
+approach defined in the B-Book \cite{BBook} by reducing B substitutions to
+their smallest syntactic and semantic set (i.e. generalised substitutions). In
+the following paragraphs, we will use GSL to designate both the syntactic set
+and the substitutions that occupy it. We define the \emph{GSL} in \bcaml\ as
+an abstract data type, as is described in the B-Book \cite[B.3]{BBook}, with
+some notable exceptions:
+
+\begin{mitemize}
+\mitem The assignment is defined as a multiple substitution; it serves as a
+  basic construct once the parallel substitutions have been reduced.
+
+\mitem The repetition substitution $\mbox{" }\widehat{}\mbox{ "}$ does not
+  appear; we chose instead to use the \emph{while substitution}, since it does
+  not exist in the loop proof rules \cite[E.7]{BBook}.
+
+\mitem The instantiation of a substitution variable\\
+  ([variable:=expression]substitution) is reduced before transforming the
+  substitution.
+\end{mitemize}
+
+With the help of the abstract data type, proof obligations can be generated
+according to the rules described in the B-Book \cite[appendix E]{BBook}. The
+corresponding BCaml code was written with readability in mind, making it
+easily matched to the rule it is derived from.
+
+
+\subsubsection{Proof Obligation Generation}
+\label{sec:POG}
+
+The main steps for generating proof obligations from a project can be divided
+into precise steps which are described in more detail below:
+
+% \begin{figure}[t]
+%   \begin{center}
+%     \input{figures/gop-pst}
+%   \end{center}
+%   \caption{From B machines to proof obligations}
+%   \label{fig:po-generation}
+% \end{figure}
+
+\paragraph{Parsing}
+First, the machine and all the machines it depends on are parsed.  This
+parsing phase is followed by a scoping phase in which all unique identifiers
+that represent the same variable name, machine name or operation name are made
+equal. In fact, prior to the parsing phase, each identifier is associated with
+a unique stamp; however, when the parsing is finished, all the identifiers
+have different stamps. The scoping phase acts to make the stamps for those
+identifiers representing the same variable, machine or operation name equal
+with respect to visibility.
+
+
+\paragraph{Generation of formulas}
+This step is based on the B-Book \cite[appendix F]{BBook} , resulting in proof
+obligations with the following shape:\\
+$[Instanciation]Hypothesis \Rightarrow [substitution]Goal$.\\
+This generation method allows more handling flexibility later on, for instance
+during debugging, or when showing students how proof obligations are
+generated, or when the proof tool applies the substitution to the goal.
+Bodeveix \cite{AFADL2000-Bodeveix}shows for instance how substitutions can be
+defined in Coq and PVS. Figure~\ref{fig:po-timeOut_1_showRlight} shows an
+example of such an uncalculated proof obligation, derived from the B project
+presented in section~\ref{sec:from-umlocl-models-to-b}.
+
+
+\begin{figure}[ht]
+  \begin{center}
+    \input{figures/po-timeOut_1_showRlight}
+  \end{center}
+  \caption{Uncalculated proof obligation for the \textbf{timeOut\_1\_showRlight} operation}
+  \label{fig:po-timeOut_1_showRlight}
+\end{figure}
+
+\paragraph{Optimisations}
+Several additional optimisations, or treatments, can be applied to the generated
+formulas. For example, formulas can be calculated, resulting in predicates
+that contain no substitutions.  It is also possible to split the goal, by
+splitting the formula into as many formulas as there are members of the
+conjunction in the goal:\\
+  $ (H \Rightarrow G_1 \wedge \dots \wedge G_n)  
+  \leadsto 
+  (H \Rightarrow G_1), \dots, (H \Rightarrow G_n)  
+  $\\
+Other possible, but not implemented, optimisations, include removing formulas
+when the goal is trivially true or appears in the hypotheses, or
+changing the shape of the formula to adapt it to a precise theorem
+prover. Certainly, it is sometimes easier to apply such transformations to the
+abstract syntax tree than to XML files using stylesheets.
+
+
+\paragraph{Final files and trace information}
+
+Once the formulas have been generated, some trace information is embedded into
+the resulting file. Trace information can be found in the absolute name of the
+file, which reflects the kind of proof obligation it is, and the machine from
+which it is generated. The XML information in the file contains not only the
+predicate itself, but also a root tag named (for obvious reasons)
+\texttt{ProofObligation}.  In addition, the file contains a tag containing all
+the free variables of the formula because some theorem provers requires all
+variables be bound. This tag helps the stylesheet generate a file for such a
+theorem prover more easily.
+
+
+% \begin{figure}[ht]
+%   \begin{center}
+% \begin{verbatim}
+% <?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+% <ProofObligation>
+%   <Predicate>
+%     <Implies>
+%       <PredParen>
+%         <And>
+%           <And>
+%             <And>
+%               <In>
+%                 <id>LCC</id>
+%                 <PowOne>
+%                   <Expr>
+%                     <SetPredefined>
+%                       <INT/>
+%                     </SetPredefined>
+%                   </Expr>
+%                 </PowOne>
+%               </In>
+% \end{verbatim}
+%   \end{center}
+%   \caption{XML excerpt of \texttt{Op-timeOut\_1\_showRlight-00003.xml}}
+%   \label{fig:xml-po-timeout1}
+% \end{figure}
+
+
+\subsubsection{Exporting to other tools}
+\label{sec:exporting-to-other-tools}
+
+Once the proof obligations in the XML format are available, the XSL style
+sheets allow them to be exported to other tools. For instance, the proof
+obligations can be transformed into \LaTeX{} files
+(figure~\ref{fig:po-timeOut_1_showRlight} is an example of the results
+obtained), into text files, into HTML files which improve the readability of
+the formulas, or into BPhox files which allow the proof obligations to be
+verified.
+
+Figure \ref{fig:po-phox-timeout1} in section \ref{sec:bphox-xsl} presents an
+example of an XSL stylesheet application for the proof obligation shown in
+figure~\ref{fig:po-timeOut_1_showRlight}.  First, the header of the file is
+inserted, which provokes the loading of the appropriate PhoX library and
+finetunes the power of the prover (the \texttt{flag} commands). Then, the free
+variables of the formula (the identifiers after the \verb+/\+ quantifier) are
+quantified. The formula itself is inserted in the BPhoX syntax, by replacing
+the conjunctions of the hypotheses by implications, in order to facilitate the
+work of PhoX.  Finally, the command that is given to the prover is added to
+start the proof (\texttt{Try intros ;; auto.}). In the next step, the theorem
+prover is fed the generated proof obligations file (see
+section~\ref{sec:from-b-proof-to-correctness}).
+
+All of these steps (including the replacing of the conjunctions in the
+hypotheses with implications) are done by the XSL stylesheet, demonstrating
+the \emph{ad hoc} quality of this technology designed for simple treatments
+involving recursivity.
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "body"
+%%% End: 

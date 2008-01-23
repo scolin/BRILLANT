@@ -1,0 +1,16 @@
+
+Soumission SoSym'2006
+=====================
+
+sosym06.tex	:	Fichier maitre
+
+sosym.tex	:	Fichier "jumeau" mais sans formatage revue
+			(mise au point)
+
+
+
+Makefile	:	script make pour compilation
+			utilise Makefile.source (ESTAS/perso)
+
+Makefile.source	:	copie locale (pour "info") d'un 
+			Makefile.source 	

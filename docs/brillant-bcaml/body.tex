@@ -1,0 +1,70 @@
+
+%\vspace*{-1em}
+\section{Introduction}
+\label{sec:introduction}
+
+\input{intro}
+
+
+\section{The BCaml Kernel}
+\label{sec:from-b-spec-to-xml}
+
+In this Section, we describe the three component parts of BCaml: a parser
+(with an XML output library to connect BCaml with the outside world),
+libraries to handle the modularity of \B projects and a proof obligation
+generator.
+
+\input{kernel-bcaml}
+\input{kernel-flattening-bhll}
+\input{kernel-gop}
+
+Now that we have presented the BCaml core, we can present the different
+plugins/plugouts revolving around it, starting with a translator from UML/OCL
+specifications to \B.
+
+%\vspace*{-1em}
+\section{From B proof obligations to correctness}
+\label{sec:from-b-proof-to-correctness}
+
+\input{bphox}
+
+
+
+\section{From B specifications to code}
+\label{sec:from-b-spec-to-code}
+
+\input{code_generation}
+
+%\vspace*{-1em}
+% GM
+\section{From UML/OCL models to B specifications}
+\label{sec:from-umlocl-models-to-b}
+
+\newcommand{\Figure}[1]{figures/#1}
+
+%\input{uml_b_zb05.tex}
+\input{Requirements-UML}
+
+\input{UML-2-B}
+
+\input{OCL-formalisation}
+
+
+%\vspace*{-1em}
+\section{Discussion, conclusion and perspectives}
+\label{sec:conclusions}
+
+\input{conclusion-perspectives}
+
+
+%\nocite{BUGM99,AFADL2003}
+\bibliographystyle{plain}
+
+\bibliography{biblios/Bmethod,biblios/marcano.bib,biblios/rocheteau,biblios/modules,biblios/dorian,biblios/w3c,biblios/urls.bib,biblios/misc.bib}
+%\nocite{B98,FM99-I}
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "sosym06"
+%%% End: 

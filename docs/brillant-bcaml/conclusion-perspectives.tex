@@ -1,0 +1,141 @@
+
+\subsection{Comparison with other works}
+\label{sec:comparison}
+
+Several other formal methods also benefit from the same kind of tools,
+developed with a similar design: using open-source high-level languages and
+formats, or both. Many of them can be found at \cite{FMlibrary}, along with
+links to the formal methods they implement. In addition, freely available (but
+not open-source) tools exist for the \B method as well: B4Free\cite{B4Free}
+(distributed by Clearsy) and ProB \cite{ProB}. The latter is an animator and
+model-checker programmed in Prolog, and uses the XML files produced by the
+jBTools \cite{jBTools} as an input.
+
+We can also compare \BRILLANT with projects of similar nature, ambitions
+and/or design: \Rodin \cite{RodinBSharp} (for B\#), \Overture \cite{Overture}
+(for VDM++) and the Community\GM{et pas Comprehensive} Z Tools~\cite{CZT} (\CZT). These and the
+\BRILLANT project share several common points: they use an XML-based
+interchange format, and are driven by research needs (\BRILLANT, \CZT),
+industrial interests (\Rodin) or both (\Overture). Moreover, all these
+projects have a similar architecture, where the core tools (parsing,
+typechecking, testing/validating, \ldots{} %plugins/plugouts) are
+plugins or plugouts) are
+clearly separated. The difference lies mainly in the underlying implementation
+and its facilities: on the one hand, \Rodin and \Overture are based on the
+Eclipse IDE \cite{Eclipse} and thus provide a very consistent development
+environment. Writing mandatory parts of such a framework (parsing, compiling,
+graphical interface, test suites,\ldots) is therefore made, if not easier, at
+least more scalable and reusable. On the other hand, \CZT and \BRILLANT are
+rather viewed as a more or less loosely connected set of tools: the \CZT are
+developed with Java (edition of Z specifications is even supported by jEdit),
+and most tools of \BRILLANT are developed in OCaml.  We can therefore tighten
+the comparison between \CZT and \BRILLANT:
+
+\begin{mitemize}
+\mitem The most proponent tool of \BRILLANT, BCaml, uses an immutable type
+  (using the terminology of the \CZT documentation \cite{CZT}), thus avoiding
+  the problems described for the development of \CZT \GM{c'est à dire ?}
+
+\mitem The future addition of B-HLL to BCaml required the unicity of
+  identifiers. The chosen approach for BCaml was to make a scoping phase
+  follow the parsing phase in order to associate each identifier with a unique
+  identity. Later on, the treatments involving fresh variables is made easier
+  thanks not only to that unicity, but also to the recursive nature of syntax
+  trees, which then allows the retrieving of all free variables. Indeed,
+  several libraries providing functions for high-level data structures (lists,
+  sets, hash tables,\ldots) exist
+
+\mitem As in \CZT, the tools of BCaml can use the abstract syntax tree directly
+  instead of the XML exchange files in order to speed up processing.
+\end{mitemize}
+
+We can also note that the same kind of problems are described in the
+publications describing \Overture \cite{Overture}, although the problem here
+was more linked to the chosen compiler generator than to the compilation
+technique. As a conclusion for this quick comparison, we can also note several
+points:
+
+\begin{mitemize}
+
+\mitem Our choice of a programming language (OCaml) proved to be worthy:
+  indeed, the most part of the development was (and still is) made by intern
+  students (thus not full-time engineers) and PhD students
+
+\mitem Following the implemented formalism \emph{by-the-book} made the
+  integration of extensions (such as the B-HLL module system) easier
+
+\mitem \BRILLANT has the anteriority, although the idea of the \CZT seem to be
+  contemporary
+
+\mitem The fact that, at the time of writing, the \Rodin project is still at
+  the development stage should encourage the developers to look at the other
+  projects (presented here, for instance) to benefit from their experience
+\end{mitemize}
+
+%\vspace*{-1em}
+\subsection{Conclusion}
+\label{sec:conclusion}
+
+\BRILLANT is advantageous in that it can be used to test and/or validate
+\B-related experiments, and in fact, we have been the first users of many of
+the prototypes presently available for the platform (bparser, bgop, btyper,
+bphox,\ldots).
+
+The \BRILLANT platform design has two principal orientations: the use of open
+and standardised formats and the open availability of the source codes for the
+tools (OCaml and/or Java so far). We have been working to finetune the
+platform to help it meet the needs of other theoretical research projects,
+including but not limited to extensions of the \B language, improvements in the
+current tools, couplings with other provers (such as Coq, Harvey) and other
+validation formalisms (e.g.  model-checking).
+
+The information presented in this article would appear to demonstrate that we
+have reached our goal: open and standardised formats (XML) have been used
+throughout the whole platform, and this platform has become the testbed for
+several other fundamental research projects (UML/OCL/\B coupling in
+section~\ref{sec:from-umlocl-models-to-b}, proof in
+section~\ref{sec:from-b-proof-to-correctness}, code generation in
+section~\ref{sec:from-b-spec-to-code}). As an example, all the source code
+examples (\B machines, logical formulas, XML, \phox) either come from the
+\BRILLANT platform, or derive from its use. For instance, the \B machines here
+are \LaTeX{} files using the style of \BRILLANT for \B machines, the \LaTeX{}
+files being obtained by the application of an XSL stylesheet to XML abstract
+machines, themselves obtained from the parsing of ASCII \B machines.
+
+%\vspace*{-1em}
+\subsection{Perspectives}
+\label{sec:perspectives}
+
+The next evolutions of \BRILLANT will be based on integrating technologies
+that endorse the use of open formats. The following evolutions are planned:
+the use of XML schemas \cite{xsd} instead of DTDs for the validation of XML
+files; increased traceability between UML models, \B machines, proof
+obligations and other derived models (generated code, test cases,\ldots)
+thanks to the flexibility of XML; the representation of \B models as projects
+databases using XPath and XML-Query \cite{W3C}; a distributed platform
+architecture using XML-RPC \cite{xmlrpc}, that will allow the parser and
+prover to be represented as servers to which \B projects can be sent for
+parsing or validation.  
+ It is also planned to finalize the integration of the ABTOOLS~\cite{ABTOOL05,ACSD03-Boulanger}
+ with the \Bcaml  core. These are now part of the \BRILLANT effort but were initially 
+independantly developped. ABTOOLS provides an open environnement based on ANTLR and JAVA and some facilities for design and test an extension for the B language.
+Lastly, an ergonomic interaction mode for the
+different platform tools will be defined, by proposing a graphic interface
+suitable for the underlying platform technologies. This interaction will,
+consequently, rely heavily on XML technologies.
+
+Several other projects, these more related to the fundamental research
+currently under way, also offer interesting perspectives for the future, such
+as UML/OCL/\B coupling \cite{Marcano02a}, temporal extensions for B
+\cite{B-DC}, and safe software components generation \cite{petit2003sdps}.
+Much work remains to be done, and the platform developers are happy to provide
+their assistance to those who would like to try to use the tools within the
+context of their own research. All the necessary resources for building
+\BRILLANT tools are available on a web site dedicated to collaborative free
+software development \cite{BRILLANT}.
+
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "body"
+%%% End: 
