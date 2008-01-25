@@ -1,3 +1,9 @@
+2008-01-25  Georges MARIANO  <mariano@pnix>
+
+	* Suggestion: ajouter une "annexe" (facultative) mettant en vis à vis
+	les (requirements) expressions OCL et leur traduction B.
+	(Procéder par mémorisation de boites LaTeX (?))
+
 2006-03-03  Georges Mariano  <mariano@alix>
 
 	* body.tex (section{From UML/OCL models to B specifications}): 
