@@ -143,8 +143,8 @@ latex-all:  			# La totale LaTeX
 	$(MAKE) $(TEXMODE)
 
 deblatex:
-	@dpkg-depcheck  -o $(FILE)-latex.lst make latex
-	@tail +2 $(FILE)-latex.lst | xargs dpkg -l | tail +6 | sort > $(FILE)-latex-$(TAG).lst
+	@dpkg-depcheck -b  -o $(FILE)-latex.lst make latex
+	@tail -n +2 $(FILE)-latex.lst | xargs dpkg -l | tail -n +6 | sort > $(FILE)-latex-$(TAG).lst
 
 latex-lock:
 	$(LOCK) $(LATEXSRC) Makefile*
