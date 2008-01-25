@@ -105,8 +105,8 @@ Page 2, line 19: non-critical development =?= non-safety critical development =?
                  development of non-safety critical software
 Page 3, line 8: ...safe software development system =?= development system for 
                 safety critical software =?= secure computer code
-Page 3, line 40: section section => section
-Page 3, line 48: developped => developed
+
+
 Page 3, last line: certify code ?=>? certified code =?= safe computer code
 			  or is the certification process intended here?
 Page 3, last sentence: a bit too difficult, crippled sentence.
@@ -120,32 +120,32 @@ Page 7, line 7: the kernel of the BCaml platform
 Page 7, line 18: coming from => originating from
 Page 7, last line: instanciated ?=>? instantiated (also elsewhere in this paper)
 Page 9, line 18: (section 4) self reference?
-Page 9, line 19: intented => intended
+
 Page 12, line 15: 2 times 'directly'
 Page 12, lines 37, 38: Optimization(s), optimisation(s); see also elsewhere.
-			Elsewhere: behaviour <=> behavior
+
 			Elsewhere: standardiz(s)ations
 			Elsewhere: minimiz(s)ations
 			Elsewhere: Modulariz(s)ation
-			Elsewhere: rigorous, rigourous
-Page 12, line 48: were not implemented => were however not implemented
-Page 12, last line-2: precise(??) theorem prover ?=>? particular theorem prover
-Page 13, line 34: recursivity => recursion
+
+
+
+
 Page 14, line 15: re used => are used.
 Page 16, Fig. 7: The notions used inside the blocks and oval are not _precisely_ the same
 		as those in Fig. 1 (eg spec => specification, flat => flattened)
-Page 16, line last -2: beforehand => before, 
-Page 23, line 28: indeterministic ?=>? non-deterministic
+
+
 Page 24, line 11: The OCL has thus far been defined semi-formally...
 		Is a reference to this definition available?
-Page 25, line 7: consitute => constitute
+
 Page 27, line 22: unicity => uniqueness
 Page 27, lines 47,48: All the above problems (plural) have ...., although the problem (singular?).
 Page 28, line 4,5: process for developing for(??) formal methods??
 Page 29, unnumbered, unreferenced table
 Page 29, please right-align the numbers in this table
-Page 31, line 6: costraint => constraint
-Page 32, line 38: Mendelsohn Mendelsohn => N. Mendelsohn
+
+
 
 
 
