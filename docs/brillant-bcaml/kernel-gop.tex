@@ -104,13 +104,13 @@ of visibility.
 \end{implementation}
 
 
-\begin{wrapfigure}{l}{0pt}
+%\begin{wrapfigure}{l}{0pt}
   \begin{minipage}{0.5\linewidth}
     \lstinputlisting[language=Bmethod,basicstyle={\scriptsize \sffamily},frame=single,framesep=1ex]{figures/po-timeOut_1_showRlight.amn}
   \end{minipage}
   \caption{Uncalculated proof obligation for the \textbf{timeOut\_1\_showRlight} operation}
   \label{fig:po-timeOut_1_showRlight}
-\end{wrapfigure}
+%\end{wrapfigure}
 
 \paragraph{Generation of formulas}
 
@@ -142,10 +142,10 @@ $$
   (H \Rightarrow G_1), \dots, (H \Rightarrow G_n)  
 $$
 
-Other possible optimizations that were not implemented include
+Other possible optimizations that were however not implemented include
 removing formulas when the goal is trivially true or appears in the
 hypotheses, or changing the form of the formula to adapt it to a
-precise theorem prover. Certainly, it is sometimes easier to apply
+particular theorem prover. Certainly, it is sometimes easier to apply
 such transformations to the abstract syntax tree than to XML files
 using stylesheets. We did not implement these optimisations because we
 do not believe that semantic interpretation is the province of 
@@ -214,7 +214,7 @@ section~\ref{sec:from-b-proof-to-correctness}).  All of these steps
 (including replacing the conjunctions in the hypotheses with
 implications) are done via the XSL stylesheet, demonstrating the
 \emph{ad hoc} suitability of this technology designed for simple
-treatments involving recursivity.
+treatments involving recursion.
 % \GM{iteration on tree-like structures   ?}.
 
 More complex transformations might be doable with stylesheets,
