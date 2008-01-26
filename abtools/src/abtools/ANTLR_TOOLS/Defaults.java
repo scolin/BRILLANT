@@ -30,7 +30,7 @@ package abtools.ANTLR_TOOLS;
 public interface Defaults 
 {
     public static final String author     = "Boulanger Jean-Louis";
-    public static final String version    = "0.3.3";
-    public static final String year       = "1999-2004";
+    public static final String version    = "0.3.4";
+    public static final String year       = "1999-2007";
     public static final String properties = "abtools.properties";
 }

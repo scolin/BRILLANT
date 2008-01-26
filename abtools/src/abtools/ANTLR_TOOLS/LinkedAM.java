@@ -3,7 +3,7 @@
 //                 jean.louis.boulanger@wanadoo.fr
 //
 // File            LinkedAM.java
-// Description     
+// Description     A collection of Abstract Machine.
 //
  
  

@@ -2,7 +2,7 @@
 // Author          Boulanger Jean-Louis
 //                 jean.louis.boulanger@wanadoo.fr
 //
-// File            MyNode.java
+// File            PO.java
 // Description     A particular class which extends the CommonAST
 //
 

@@ -143,6 +143,7 @@ public class CG_JAVA extends CodeGenerator
  // Condition : trasalte a B predicate to a JAVA Predicate
 	public String Condition (String condition)
 	{
+		return("false");
 	}
  
  // Generate IF structure without else

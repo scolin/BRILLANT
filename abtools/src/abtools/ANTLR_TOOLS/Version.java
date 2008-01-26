@@ -24,7 +24,7 @@
  * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  * 
  */
-
+package abtools.ANTLR_TOOLS;
 public interface Version 
 {
     public static final String version         = "0";

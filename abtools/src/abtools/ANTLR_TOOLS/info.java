@@ -135,8 +135,8 @@ public class info implements Defaults
 				 "-tex |"               +
 				 "-xml |"               +
 				 "-codeGenerator "      +
-	                        "] "                    + 
-				"<directory or file name>");
+				 "] "                   + 
+				 "<directory or file name>");
     }
 
 } // End of class info
