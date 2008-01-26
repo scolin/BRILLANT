@@ -1,13 +1,13 @@
 ##
 ##
-## Boulanger Jean-Louis (jl.boulanger@wanadoo.fr)
+## Boulanger Jean-Louis (jean.louis.boulanger@wanadoo.fr)
 
 ## WE GIVE NO WARRANTY, EXPRESSED OR
 ## IMPLIED, FOR THE SOFTWARE, FILES AND/OR DOCUMENTATION PROVIDED,
 ## INCLUDING, WITHOUT LIMITATION, WARRANTY OF MERCHANTABILITY
 ## AND WARRANTY OF FITNESS FOR A PARTICULAR PURPOSE.
 
-## (c) Copyright 2000, BOULANGER Jean-Louis,
+## (c) Copyright 2007, BOULANGER Jean-Louis,
 ## FRANCE.
 ## All Rights Reserved.
 

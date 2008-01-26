@@ -1,7 +1,7 @@
 //
 //	File		: INSTALL.txt
 //	Author		: Boulanger Jean-Louis
-//	Email		: jl.boulanger@wanadoo.fr
+//	Email		: jean.louis.boulanger@wanadoo.fr
 //
 
 // RELEASES

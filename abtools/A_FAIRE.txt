@@ -6,6 +6,10 @@
 
 ABTOOLS:
 
+
+000. décrire le fait qu'on est sur GNA ...
+
+
 00. passage a ANTLR 3.0
 
 0. Introduire la notion de paquetage.

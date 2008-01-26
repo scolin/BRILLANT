@@ -1,8 +1,8 @@
 // 	Author		:	Boulanger Jean-Louis	
-//	Email		:	jl.boulanger@wanadoo.fr
+//	Email		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	Extended_B.txt
 //	Date		:	Creation 17/03/2000
-//	Version		:	0.1	
+//	Version		:	0.2	
 //	
 //	Copyright 2000 Boulanger Jean-Louis
 //

@@ -1,5 +1,5 @@
 //	AUTHOR		:	JL BOULANGER
-//	EMAIL		:	jl.Boulanger@wanadoo.fr
+//	EMAIL		:	jean.louis.Boulanger@wanadoo.fr
 //	
 //	FILE		:	Manual.txt
 //	DESCRIPTION	:	Little Textual Manual for "Another B Tools"
