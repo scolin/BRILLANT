@@ -51,8 +51,8 @@ class Predicate
 
 	    try 
 	    {
-		parser.predicate();
-		//parser.substitution_mch();
+			parser.predicate();
+			//parser.substitution_mch();
 	    } 
 	    catch (ANTLRException ex) 
 	    {

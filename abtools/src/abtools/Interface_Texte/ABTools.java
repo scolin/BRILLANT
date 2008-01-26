@@ -102,7 +102,7 @@
 //         Add XML printer for PO
 
 /**
- * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
  **/
 
 package abtools.Interface_Texte;
