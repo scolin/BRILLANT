@@ -3,6 +3,8 @@
 include version
 include config
 
+all: world
+
 world:
 	cd tools; $(MAKE) all
 	cd src; $(MAKE) $(PHOXVERS)
