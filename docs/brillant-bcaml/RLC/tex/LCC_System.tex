@@ -1,0 +1,129 @@
+
+\begin{AMN}%
+ \BMACHINE 
+	LCC_System
+\SETS
+      LCC ; STATE = \{Deactivated, ShowingYlight, ShowingRlight, ClosingB, OpeningB, ClosedB, Failure\} ; MODE = \{Safe, Unsafe\}
+\INCLUDES
+      Barrier, BarrierSensor, Red.Light, TrainborneCS, Yellow.Light
+\CONSTANTS
+      Activated
+\PROPERTIES
+      Activated <: STATE \Band Activated = \{ShowingYlight, ShowingRlight, ClosingB, OpeningB, ClosedB\}
+\VARIABLES
+      lcc, lcc_barrier, lcc_sensor, state, redLight, yellowLight, lcc_train, mode
+\INVARIANT
+      lcc <: LCC \Band lcc_barrier : lcc \Btfun barrier \Band lcc_sensor : lcc \Btfun bSensor \Band state : lcc \Btfun STATE \Band redLight : lcc \Btfun Red.light \Band yellowLight : lcc \Btfun Yellow.light \Band lcc_train : lcc \Bpfun train \Band mode : lcc \Btfun MODE \Band  \Bforall obj . ( obj : lcc \Band bState(lcc_barrier(obj)) = Closed \Bimplies Red.lState(redLight(obj)) = On) \Band  \Bforall obj . ( obj : lcc \Band bState(lcc_barrier(obj)) = Closing \Bimplies Red.lState(yellowLight(obj)) = On) \Band  \Bforall obj . ( obj : lcc \Band Yellow.lState(yellowLight(obj)) = Off \Band Red.lState(redLight(obj)) = Off \Bimplies bState(lcc_barrier(obj)) = Opened) \Band  \Bforall obj . ( obj : lcc \Band state(obj) : Activated \Band bStatus(lcc_sensor(obj)) = Opened \Bimplies mode(obj) = Unsafe) \Band  \Bforall obj . ( obj : lcc \Band bStatus(lcc_sensor(obj)) = Opened \Band bState(lcc_barrier(obj)) = Closed \Bimplies mode(obj) = Unsafe)
+\INITIALISATION
+      lcc, lcc_barrier, lcc_sensor, state, redLight, yellowLight, lcc_train, mode :=  \{\} ,  \{\} ,  \{\} ,  \{\} ,  \{\} ,  \{\} ,  \{\} ,  \{\} 
+\OPERATIONS
+      trainDetectionEntry_startClosingSequence(obj, valTrain) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band valTrain : train \Band state(obj) = Deactivated \Band obj /:  dom(lcc_train) \Band valTrain /:  ran(lcc_train) \Band bStatus(lcc_sensor(obj)) = Opened \Band bState(lcc_barrier(obj)) = Opened \Band Red.lState(redLight(obj)) = Off \Band Yellow.lState(yellowLight(obj)) = Off
+    \BTHEN
+  state(obj) := ShowingYlight \Bpara lcc_train(obj) := valTrain \Bpara Yellow.switchOnyellowLight(obj) \Bpara mode(obj) := Unsafe
+    \BEND %% of THEN
+   \Bopersep 
+    timeOut_1_showRlight(obj) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band state(obj) = ShowingYlight \Band bStatus(lcc_sensor(obj)) = Opened \Band bState(lcc_barrier(obj)) = Opened \Band Red.lState(redLight(obj)) = Off \Band Yellow.lState(yellowLight(obj)) = On
+    \BTHEN
+  state(obj) := ShowingRlight \Bpara Yellow.switchOffyellowLight(obj) \Bpara Red.switchOnredLight(obj)
+    \BEND %% of THEN
+   \Bopersep 
+    timeOut_2_closeBarrier(obj) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band state(obj) = ShowingRlight \Band Red.lState(redLight(obj)) = On \Band Yellow.lState(yellowLight(obj)) = Off
+    \BTHEN
+  state(obj) := ClosingB \Bpara closeBarrierlcc_barrier(obj)
+    \BEND %% of THEN
+   \Bopersep 
+    timeOut_3_setMode(obj) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band state(obj) = ClosingB \Band bState(lcc_barrier(obj)) = Closed \Band Red.lState(redLight(obj)) = On \Band Yellow.lState(yellowLight(obj)) = Off
+    \BTHEN
+  
+    \BSELECT
+        bStatus(lcc_sensor(obj)) = Closed
+    \BTHEN
+  state(obj) := ClosedB \Bpara mode(obj) := Safe
+    \BWHEN
+        bStatus(lcc_sensor(obj)) = Opened
+    \BTHEN
+  state(obj) := Failure
+    \BELSE
+         \Bskip 
+    \BEND %% of SELECT
+        
+    \BEND %% of THEN
+   \Bopersep 
+    trainDetectionRear_openBarrier(obj, valTrain) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band valTrain : train \Band (obj \BMap valTrain) : lcc_train \Band state(obj) = ClosedB \Band mode(obj) = Safe \Band bState(lcc_barrier(obj)) = Closed
+    \BTHEN
+  state(obj) := OpeningB \Bpara openBarrierlcc_barrier(obj) \Bpara lcc_train := lcc_train - \{(obj \BMap valTrain)\}
+    \BEND %% of THEN
+   \Bopersep 
+    deactivate(obj) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band state(obj) = OpeningB \Band bStatus(lcc_sensor(obj)) = Opened \Band bState(lcc_barrier(obj)) = Opened
+    \BTHEN
+  state(obj) := Deactivated \Bpara Red.switchOffredLight(obj)
+    \BEND %% of THEN
+   \Bopersep 
+    failure(obj) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band state(obj) = Deactivated
+    \BTHEN
+  state(obj) := Failure
+    \BEND %% of THEN
+   \Bopersep 
+    repair(obj) 
+    \Boperdef 
+    \BPRE
+  obj : lcc \Band state(obj) = Failure
+    \BTHEN
+  state(obj) := Deactivated
+    \BEND %% of THEN
+   \Bopersep 
+    obj \Breturn createLcc(valBarrier, valSensor, valRlight, valYlight) 
+    \Boperdef 
+    \BPRE
+  lcc \Bneq LCC \Band valBarrier : barrier \Band valSensor : bSensor \Band valRlight : Red.light \Band valYlight : Yellow.light \Band bState(valBarrier) = Opened \Band Red.lState(valRlight) = Off \Band Yellow.lState(valYlight) = Off
+    \BTHEN
+   \BANY 
+  new
+    \BWHERE
+  new : LCC - lcc
+    \BTHEN
+  lcc := lcc \Union \{new\} \Bpara lcc_barrier := lcc_barrier \Union \{(new \BMap valBarrier)\} \Bpara lcc_sensor := lcc_sensor \Union \{(new \BMap valSensor)\} \Bpara state := state \Union \{(new \BMap Deactivated)\} \Bpara redLight := redLight \Union \{(new \BMap valRlight)\} \Bpara yellowLight := yellowLight \Union \{(new \BMap valYlight)\} \Bpara mode := mode \Union \{(new \BMap Safe)\} \Bpara obj := new 
+    \BEND %% of ANY
+  
+    \BEND %% of THEN
+   \Bopersep 
+    supLcc(obj) 
+    \Boperdef 
+    \BPRE
+  obj <: lcc
+    \BTHEN
+  lcc := lcc - obj \Bpara lcc_barrier := obj \BDomSubs lcc_barrier \Bpara lcc_sensor := obj \BDomSubs lcc_sensor \Bpara state := obj \BDomSubs state \Bpara redLight := obj \BDomSubs redLight \Bpara yellowLight := obj \BDomSubs yellowLight
+    \BEND %% of THEN
+   \Bopersep 
+    newLccBarrier(valLcc, valBarrier) 
+    \Boperdef 
+    \BPRE
+  valLcc : lcc \Band valBarrier : barrier
+    \BTHEN
+  lcc_barrier := lcc_barrier<+\{valLcc \BMap valBarrier\}
+    \BEND %% of THEN
+   
+  \BENDC %% of component 
+
+\end{AMN}%

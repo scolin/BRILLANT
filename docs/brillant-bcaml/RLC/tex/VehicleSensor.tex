@@ -1,0 +1,41 @@
+
+\begin{AMN}%
+ \BMACHINE 
+	VehicleSensor
+\SETS
+      vSENSOR
+\VARIABLES
+      vSensor
+\INVARIANT
+      vSensor <: vSENSOR
+\INITIALISATION
+      vSensor :=  \{\} 
+\OPERATIONS
+      getVStatus 
+    \Boperdef  \Bskip  \Bopersep 
+    obj \Breturn createBSensor 
+    \Boperdef 
+    \BPRE
+  vSensor \Bneq vSENSOR
+    \BTHEN
+   \BANY 
+  new
+    \BWHERE
+  new : vSENSOR - vSensor
+    \BTHEN
+  vSensor := vSensor \Union \{new\} \Bpara obj := new 
+    \BEND %% of ANY
+  
+    \BEND %% of THEN
+   \Bopersep 
+    supvSensor(obj) 
+    \Boperdef 
+    \BPRE
+  obj <: vSensor
+    \BTHEN
+  vSensor := vSensor - obj
+    \BEND %% of THEN
+   
+  \BENDC %% of component 
+
+\end{AMN}%

@@ -1,0 +1,39 @@
+
+\begin{AMN}%
+ \BMACHINE 
+	CrossingArea
+\SETS
+      CROSSINGAREA ; ZONE
+\VARIABLES
+      crossingArea, criticalZone
+\INVARIANT
+      crossingArea <: CROSSINGAREA \Band ( card(crossingArea) = 0 or  card(crossingArea) = 1) \Band criticalZone : crossingArea \Btfun ZONE
+\INITIALISATION
+      crossingArea, criticalZone :=  \{\} ,  \{\} 
+\OPERATIONS
+      obj \Breturn createCrossingArea(valCriticalZone) 
+    \Boperdef 
+    \BPRE
+   \Bnot (CROSSINGAREA - crossingArea =  \{\} ) \Band  card(crossingArea) = 0 \Band valCriticalZone : ZONE
+    \BTHEN
+   \BANY 
+  new
+    \BWHERE
+  new : CROSSINGAREA - crossingArea
+    \BTHEN
+  crossingArea := crossingArea \Union \{new\} \Bpara criticalZone(new) := valCriticalZone \Bpara obj := new 
+    \BEND %% of ANY
+  
+    \BEND %% of THEN
+   \Bopersep 
+    rmvCrossingArea(obj) 
+    \Boperdef 
+    \BPRE
+  obj <: crossingArea \Band  card(crossingArea - obj) = 0
+    \BTHEN
+  crossingArea := crossingArea - obj \Bpara criticalZone := obj \BDomSubs criticalZone
+    \BEND %% of THEN
+   
+  \BENDC %% of component 
+
+\end{AMN}%

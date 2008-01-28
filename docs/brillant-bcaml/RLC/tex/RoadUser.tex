@@ -1,0 +1,40 @@
+
+\begin{AMN}%
+ \BMACHINE 
+	RoadUser
+\USES
+      LCUser
+\VARIABLES
+      roadUser, rType
+\INVARIANT
+      roadUser <: lcUser \Band rType : roadUser \Btfun \BINTEGER 
+\INITIALISATION
+      roadUser, rType :=  \{\} ,  \{\} 
+\OPERATIONS
+      setRType(ph, newRType) 
+    \Boperdef 
+    \BPRE
+  ph : roadUser \Band newRType : \BINTEGER 
+    \BTHEN
+  rType := rType<+\{ph \BMap newRType\}
+    \BEND %% of THEN
+   \Bopersep 
+    addRoadUser(new, valRType) 
+    \Boperdef 
+    \BPRE
+  new : LCUSER - lcUser \Band  \Bnot (LCUSER - lcUser =  \{\} ) \Band valRType : \BINTEGER 
+    \BTHEN
+  roadUser := roadUser \Union \{new\} \Bpara rType(new) := valRType
+    \BEND %% of THEN
+   \Bopersep 
+    supRoadUser(obj) 
+    \Boperdef 
+    \BPRE
+  obj <: roadUser
+    \BTHEN
+  roadUser := roadUser - obj \Bpara rType := obj \BDomSubs rType
+    \BEND %% of THEN
+   
+  \BENDC %% of component 
+
+\end{AMN}%

@@ -1,0 +1,41 @@
+
+\begin{AMN}%
+ \BMACHINE 
+	BarrierSensor
+\SETS
+      bSENSOR ; bSTATE = \{Opened, Closed, Opening, Closing, SensorFailure\}
+\VARIABLES
+      bSensor, bStatus
+\INVARIANT
+      bSensor <: bSENSOR \Band bStatus : bSensor \Btfun bSTATE
+\INITIALISATION
+      bSensor, bStatus :=  \{\} ,  \{\} 
+\OPERATIONS
+      getBStatus 
+    \Boperdef  \Bskip  \Bopersep 
+    obj \Breturn createBSensor 
+    \Boperdef 
+    \BPRE
+  bSensor \Bneq bSENSOR
+    \BTHEN
+   \BANY 
+  new
+    \BWHERE
+  new : bSENSOR - bSensor
+    \BTHEN
+  bSensor := bSensor \Union \{new\} \Bpara bStatus := bStatus \Union \{new \BMap Opened\} \Bpara obj := new 
+    \BEND %% of ANY
+  
+    \BEND %% of THEN
+   \Bopersep 
+    supBSensor(obj) 
+    \Boperdef 
+    \BPRE
+  obj <: bSensor
+    \BTHEN
+  bSensor := bSensor - obj \Bpara bStatus := obj \BDomSubs bStatus
+    \BEND %% of THEN
+   
+  \BENDC %% of component 
+
+\end{AMN}%
