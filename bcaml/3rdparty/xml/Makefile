@@ -26,6 +26,7 @@ all: ncl bcl
 
 ############################################################################
 
+install: # void target (GM)
 
 #OCAMLMAKEFILE=OCamlMakefile
 include OCamlMakefile
