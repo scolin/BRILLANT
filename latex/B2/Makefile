@@ -22,12 +22,14 @@ help:
 single: 		## Compilation LaTeX uniquement
 	$(LATEX) $(DOCUMENT)
 
+dvi: single
+
 full:			## La totale (latex bibtex latex^3)
 	$(LATEX) $(DOCUMENT)
-ps:			## Dvips
+ps: dvi			## Dvips
 	dvips -o $(DOCUMENT).ps $(DOCUMENT).dvi
 
-pdf:			## Du PS au PDF
+pdf: ps			## Du PS au PDF
 	ps2pdf $(DOCUMENT).ps $(DOCUMENT).pdf
 
 pdflatex:		## Compilation pdflatex

@@ -1,17 +1,20 @@
 - Pourquoi ne pas réutiliser les définitions proposées par bsymb.sty
 dans Rodin ?
+
 Le fichier bsymb.sty est sous licence LPPL1.3, incompatible avec la
 gpl. Il n'aurait donc pas été possible de redistribuer bsymb.sty ici
 avec B2. Nous avons donc repris les définitions de symboles de B1.sty,
 en nettoyant un peu.
 
 - C'est quoi ces définitions en double avec "or" ou "not" ?  
+
 J'ai essayé de pointer les cas d'utilisation de ces séquences de
 caractères dans des prédicats. Parce que sinon, si je faisais une
 seule règle, les noms d'opérations seraient modifiés aussi (par
 exemple, ororor deviendrait \/\/\/ -- pas très lisible, hmmm ?)
 
 - Les ajouts aux séquences sont des flèches avec crochets !
+
 Certes. Mais sans crochet, on fait mal la différence entre un ajout à
 séquence et une définition de fonction totale. J'ai changé le
 standard, vous pouvez rechanger si vous voulez. Cependant,
