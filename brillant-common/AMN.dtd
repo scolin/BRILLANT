@@ -74,7 +74,7 @@
 					|	SubstAny
 					|	SubstLet
 					|	SubstVar
-					|	SubstSeq
+					|	SubstSequence
 					|	SubstWhile
 					|	SubstOperCall
 					|	SubstParallel
@@ -185,6 +185,8 @@
 					|	Number	
                                         |       MAXINT
                                         |       MININT
+					|       TRUE
+					|       FALSE
                                         |       Maplet
                                         |       SeqEnum
                                         |       SeqEmpty
@@ -652,7 +654,7 @@
 <!ELEMENT SubstVar                 (IdList, (%substitution;))>
 
 <!--	6.15                                        		-->
-<!ELEMENT SubstSeq            ((%substitution;))*>
+<!ELEMENT SubstSequence            ((%substitution;))*>
 
 <!--	6.16                                        		-->
 <!ELEMENT SubstOperCall            (IdList?, Expr, ExprList)>
