@@ -21,8 +21,12 @@ FILES+= Bnum_def
 FILES+= Bnum_thm
 FILES+= Blib
 
+PHOX=phox
+
+all: build Blib.pho
+
 build: $(FILES:=.phi)
-	phox -c Blib.phx
+#	$(PHOX) -c Blib.phx
 
 install: $(FILES:=.phi) $(FILES:=.pho)
 	mkdir -p $(LIBDIR)
@@ -35,7 +39,7 @@ clean:
 .SUFFIXES : .phx .phi .pho
 
 .phx.phi:
-	phox -c $< 
+	$(PHOX) -c $< 
 
 .phx.pho:
-	phox -c $<
+	$(PHOX) -c $<
