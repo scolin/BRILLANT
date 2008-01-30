@@ -1,5 +1,9 @@
 #!/usr/bin/make -f
 
+TOPPATH=../..
+
+include $(TOPPATH)/bcaml/make/Makefile.conf
+
 file = bxml
 from = rnc
 to = 
@@ -12,6 +16,8 @@ ALL = $(DTD) $(XSD) $(RNG) $(RNC)
 
 all: $(filter-out $(file).$(from),$(ALL))
 
+install:
+	$(INSTALL_DATA) AMN.dtd $(datadir)
 help: 
 	@echo "launching 'make build' converts $(file:=.$(from)) to $(file:=.$(to))"
 	@echo "launching 'make clean' deletes files $(file:=.$(from)~) and $(file:=.$(to))"
