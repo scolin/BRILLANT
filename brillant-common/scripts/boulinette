@@ -71,20 +71,33 @@ dirs: ##
 	-chmod a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
 
 
+## Target template
+
+target: target-pre  target-run target-post
+
+target-pre:
+	@echo "Preparing for target"
+target-run:
+	@echo "Running for target"
+target-post:
+	@echo "Cleaning for target"
+
 ## Parsing 
 parsing: parsing-do parsing-post
 
 parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
-	$(MKDIR) $(xmldir) ; 
-	@$(MV) *.xml $(xmldir)
+
 
 parsing-post: check
-
+	find $(xmldir) -size 0 | xargs rm
 
 check: ## XML checking with rxp
+	$(MKDIR) $(xmldir) ; 
+	@$(MV) *.xml $(xmldir)
 	-$(BOULINETTE) -C $(xmldir) xmlcheck
 
 xmlcheck: $(xmls:.xml=.rxp)
+
 
 preuve: preuve-clean bphox phox 
 
@@ -183,7 +196,7 @@ clean:
 	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.rxp: $<
-	-@rxp  -V $< 2> $@
+	-@rxp  -V $< 1&2> $@
 
 .xml.phx: $<
 #	@echo $<
@@ -225,7 +238,7 @@ PHOX=timeout  $(PHOXTIMEOUT) phox -c
 #
 .mch.xml: $<
 	@echo $<
-	-$(BPARSER) $< > $@
+	-$(BPARSER) $<  > $@
 
 .ref.xml: $<
 	@echo $<
