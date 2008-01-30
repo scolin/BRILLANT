@@ -1,17 +1,17 @@
 % -*- coding: iso-8859-1 -*-
 
-\section{Introduction}
+\section{Introduction}\cutname{introduction.html}
 \label{sec:introduction}
 
 \input{intro}
 
 
 
-\section{Overview of the BRILLANT platform}
+\section{Overview of the BRILLANT platform}\cutname{overview.html}
 \label{sec:overview}
 
 % The overall organization of BRILLANT is presented in figure
-% \ref{fig:brillant}.  We chose to illustrate BRILLANT by showing the
+%~\ref{fig:brillant}.  We chose to illustrate BRILLANT by showing the
 % tools that the platform contains and the different connection between
 % these tools and the data that are manipulated (B specifications, Proof
 % Obligations, ...).  The central part of this picture is devoted to the
@@ -19,13 +19,13 @@
 % figure is dedicated to the ABTools project
 
 
-Figure \ref{fig:brillant}  shows the BRILLANT platform's current organization.
+Figure~\ref{fig:brillant}  shows the BRILLANT platform's current organization.
  This platform is the result of several years of academic research and development 
 by a few Masters degree and PhD students. 
 The original impetus for the research was the lack of open tools allowing 
 to manipulate and experiment with the B method. 
 Thus, our first project was to implement a parser for the B language 
-(described in section \ref{sec:kernel-bcaml-input-output}). 
+(described in section~\ref{sec:kernel-bcaml-input-output}). 
 We immediately realized that academia, or at least a part of it, was just waiting
 for such an open tool since soon after its first release, two studies 
 \cite{ZB02-Bodeveix,ZB00-Laleau} implemented our tool. 
@@ -33,19 +33,19 @@ Encouraged by this interest, we decided to continue by addressing the generation
 code process. 
 Our first task was to find a way to take the modularity of the B language into
 account, which we accomplished in two directions by defining the 
-flattening(see section \ref{sec:depliage}) and BHLL (section \ref{sec:bhll}) components. 
+flattening(see section~\ref{sec:depliage}) and BHLL (section~\ref{sec:bhll}) components. 
 
 
 Since the B method is, at its center, proof related, a proof obligations generator
-(the component POG described in \ref{sec:bcaml-pog}) was also needed. 
+(the component POG described in~\ref{sec:bcaml-pog}) was also needed. 
 At this point in time, the only meta-language used in our platform development 
 was Objective Caml \cite{ocaml309}. 
 However, it was obvious to us that a cooperative development platform could not
 remain language dependent, which led us to define and use an XML description
 for B in order to facilitate connections with the tools developed by others. 
 This has already been done for connections with the proof assistant Phox 
-(see section \ref{sec:from-b-proof-to-correctness}), and the XML description for
-ABTools \cite{ACSD03-Boulanger,ABTOOL05} (on the left of figure \ref{fig:brillant}) 
+(see section~\ref{sec:from-b-proof-to-correctness}), and the XML description for
+ABTools \cite{ACSD03-Boulanger,ABTOOL05} (on the left of figure~\ref{fig:brillant}) 
 created by the lab, Heudyasic, is under development in order to provide 
 a double chain to certify code. 
 
@@ -56,7 +56,7 @@ Although we were initially interested in generating code from B specifications,
 other researchers were working on how to pass from semi-formal UML specifications
  to formal B specifications. 
 With these researchers, we were able to develop a plug-in designed to connect their
- tool to the BRILLANT B abstract syntax tree (see section \ref{sec:from-umlocl-models-to-b}).  
+ tool to the BRILLANT B abstract syntax tree (see section~\ref{sec:from-umlocl-models-to-b}).  
 BRILLANT now provides a skeleton for a full development chain, from B specifications,
  even from %VP in UML, to code. 
 UML ones, to code. 
@@ -83,18 +83,18 @@ throughout the article.
 
 
 
-\section{Case study}
+\section{Case study}\cutname{case-study.html}
 \label{sec:casestudy}
 
 \input{case_study}
 
 
-\section{The BCaml Kernel}
+\section{The BCaml Kernel}\cutname{bcaml-kernel.html}
 \label{sec:from-b-spec-to-xml}
 
-In this section, we describe the three component parts of \bcaml: a
+In this section, we describe the three main component parts of \bcaml: a
 parser (with an XML output library to connect \bcaml with the outside
-world), libraries to handle the modularity of \B projects, and a proof
+XML world), libraries to handle the modularity of \B projects, and a proof
 obligation generator.
 
 \input{kernel-bcaml}
@@ -110,34 +110,34 @@ obligation generator.
 % }{}
 % \end{Retrait}
 %\vspace*{-1em}
-\section{From B proof obligations to correctness}
+\section{From B proof obligations to correctness}\cutname{correctness.html}
 \label{sec:from-b-proof-to-correctness}
 
 \input{bphox}
 
 
 
-\section{From B specifications to code}
+\section{From B specifications to code}\cutname{code-generation.html}
 \label{sec:from-b-spec-to-code}
 
 \input{code_generation}
 
 %\vspace*{-1em}
 % GM
-\section{From UML/OCL models to B specifications}
+\section{From UML/OCL models to B specifications}\cutname{UML-to-B.html}
 \label{sec:from-umlocl-models-to-b}
 
 This section introduces an UML plug-in for BCaml that helps to verify the 
 consistency of an UML model by translating it into a B specification and 
 using the verification tools validate the B specification, 
 which in turn ensures the consistency of the UML model. 
-Sections \ref{sec:from-reqs-to-uml},\ref{sec:uml-based-modelling}
-  and \ref{sec:adding-ocl-constraints} presents the steps involved
+Sections~\ref{sec:from-reqs-to-uml},\ref{sec:uml-based-modelling}
+  and~\ref{sec:adding-ocl-constraints} presents the steps involved
  in specifying a UML model and the associated safety constraints. 
 The different steps are illustrated using the example of the railway 
-level-crossing example presented in section \ref{sec:casestudy}. 
-Sections \ref{sec:formalisation-classes-state-diagrams}, 
-\ref{sec:form-ocl-constraints}, and \ref{sec:verification-entire-model}, 
+level-crossing example presented in section~\ref{sec:casestudy}. 
+Sections~\ref{sec:formalisation-classes-state-diagrams}, 
+\ref{sec:form-ocl-constraints}, and~\ref{sec:verification-entire-model}, 
 respectively, describe how to translate UML diagrams into B, how to enrich
  the obtained B specification with the UML model's OCL constraints, 
 and how to prove the consistency of the UML model by verifying the 
@@ -158,7 +158,7 @@ enriched B specification.
 
 
 %\vspace*{-1em}
-\section{Discussion, conclusion and perspectives}
+\section{Discussion, conclusion and perspectives}\cutname{conclusion.html}
 \label{sec:conclusions}
 
 \input{conclusion-perspectives}
