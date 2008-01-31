@@ -1,0 +1,823 @@
+.
+./Szymanski
+Initialization-00001.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Typing Error: Can not use expression $interval of type
+  num -> num -> num -> prop with type
+
+  num -> num -> num
+File "./Initialization-00001.phx", line 15, characters 0:
+aborted !
+Op-l1Tol2-00003.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l1Tol2-00003.phx", line 15, characters 0:
+aborted !
+Op-l2Tol3-00004.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l2Tol3-00004.phx", line 15, characters 0:
+aborted !
+Op-l3Tol4-00005.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l3Tol4-00005.phx", line 15, characters 0:
+aborted !
+Op-l3Tol5-00006.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l3Tol5-00006.phx", line 15, characters 0:
+aborted !
+Op-l4Tol5-00007.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l4Tol5-00007.phx", line 15, characters 0:
+aborted !
+Op-l5Tol6-00008.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l5Tol6-00008.phx", line 15, characters 0:
+aborted !
+Op-l6Tol7-00009.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l6Tol7-00009.phx", line 15, characters 0:
+aborted !
+Op-l7Tolo-00010.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-l7Tolo-00010.phx", line 15, characters 0:
+aborted !
+Op-loTol1-00002.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-loTol1-00002.phx", line 15, characters 0:
+aborted !
+./MESI
+Initialization-00001.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Typing Error: Can not use expression Failure: nth
+File "./Initialization-00001.phx", line 14, characters 0:
+aborted !
+Op-SendRead-00003.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-SendRead-00003.phx", line 15, characters 0:
+aborted !
+Op-SendWriteInvalidate-00002.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-SendWriteInvalidate-00002.phx", line 15, characters 0:
+aborted !
+Op-write-00004.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-write-00004.phx", line 15, characters 0:
+aborted !
+./pidset
+Initialization-00001.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Typing Error: Can not use expression Failure: nth
+File "./Initialization-00001.phx", line 14, characters 0:
+aborted !
+Op-activate-00004.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-activate-00004.phx", line 14, characters 0:
+aborted !
+Op-getReady-00005.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-getReady-00005.phx", line 14, characters 0:
+aborted !
+Op-sleep-00002.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-sleep-00002.phx", line 14, characters 0:
+aborted !
+Op-sleepWhileReady-00003.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-sleepWhileReady-00003.phx", line 14, characters 0:
+aborted !
+./MuxSem
+Initialization-00001.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Typing Error: Can not use expression Failure: nth
+File "./Initialization-00001.phx", line 16, characters 0:
+aborted !
+Op-sb-00002.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-sb-00002.phx", line 17, characters 0:
+aborted !
+Op-sc-00003.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-sc-00003.phx", line 17, characters 0:
+aborted !
+Op-sd-00004.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-sd-00004.phx", line 17, characters 0:
+aborted !
+Op-se-00005.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-se-00005.phx", line 17, characters 0:
+aborted !
+./ClientServerCC
+Initialization-00001.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Typing Error: Can not use expression Failure: nth
+File "./Initialization-00001.phx", line 18, characters 0:
+aborted !
+Op-grante-00009.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-grante-00009.phx", line 21, characters 0:
+aborted !
+Op-grants-00010.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-grants-00010.phx", line 21, characters 0:
+aborted !
+Op-inv-00006.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-inv-00006.phx", line 21, characters 0:
+aborted !
+Op-inve-00005.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-inve-00005.phx", line 21, characters 0:
+aborted !
+Op-invs-00004.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Unbound identifier: "ran.restriction"
+File "./Op-invs-00004.phx", line 23, characters 0:
+aborted !
+Op-nonexE-00007.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Op-nonexS-00008.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Op-reqe-00002.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-reqe-00002.phx", line 21, characters 0:
+aborted !
+Op-reqs-00003.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-reqs-00003.phx", line 21, characters 0:
+aborted !
+Op-sharedreqe-00011.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-sharedreqe-00011.phx", line 21, characters 0:
+aborted !
+./simpleDijkstra
+Initialization-00001.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Typing Error: Can not use expression Failure: nth
+File "./Initialization-00001.phx", line 14, characters 0:
+aborted !
+Op-activate-00005.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-activate-00005.phx", line 15, characters 0:
+aborted !
+Op-ask-00003.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-ask-00003.phx", line 15, characters 0:
+aborted !
+Op-sleep-00002.phx
+Loading prop
+*** adding constants: Def 
+*** adding axioms: equal.extensional peirce_law equal.proposition Def.axiom 
+Loading Blib
+*** adding constants: prod $, $gets $rev nil $:: MININT MAXINT $zero $pred
+  $succ 
+*** adding axioms: int001 int002 int003 int004 nat001 nat002 recint000
+  recint004 opp007 opp008 opp009 opp010 opp011 opp012 opp013 opp014 opp015
+  inf001 sup001 min001 card001 card002 card003 card004 max001 div000 leq004
+  leq005 leq006 leq007 leq008 leq009 nil_not_cons.List cons.injective.List
+  rev.cons insert.cons rev.nil insert.nil prod001 prod005 prod006 prod007
+  prod008 prod009 prod010 prod011 minus002 fun001 fun002 fun003 fun004 fun005
+  fun006 fun007 fun008 fun009 fun010 fun011 fun012 fun013 fun014 fun015 fun016
+  fun017 fun018 fun019 fun020 fun021 fun022 fun023 fun024 rel001 rel005 rel006
+  rel007 
+auto_lvl = 2
+auto_type = true
+Syntax Error: Waiting for ), but got <+.
+File "./Op-sleep-00002.phx", line 15, characters 0:
+aborted !

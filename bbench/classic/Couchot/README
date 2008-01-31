@@ -1,0 +1,28 @@
+
+
+http://lifc.univ-fcomte.fr/~couchot/specs/
+
+Reachability problems defined with array substitutions
+
+J.-F. Couchot, A. Giorgetti, N. Kosmatov
+LIFC, U. de Franche-Comté, Besançon (France) 
+
+3427 2008-01-31 09:50 spec/ClientServerCC.mch
+1266 2008-01-31 09:50 spec/Dijkstra.mch
+ 758 2008-01-31 09:50 spec/MESI.mch
+ 907 2008-01-31 09:49 spec/MuxSem.mch
+ 833 2008-01-31 09:49 spec/pidset.mch
+ 775 2008-01-31 09:49 spec/simpleDijkstra.mch
+2043 2008-01-31 09:49 spec/Szymanski.mch
+
+Notes :
+
+* BCaml parser : ok!
+
+* BCaml gop : 40 po 
+
+* BPhox :
+- 6 typing error
+- 31 syntax error
+- 2 timeout (20s)
+- 1 proved (yesss !)
