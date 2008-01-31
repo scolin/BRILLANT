@@ -1,7 +1,0 @@
-IMPLEMENTATION    SectionSetsI
-
-REFINES           SectionSets
-
-PROPERTIES	  maxsection = 1000
-
-END
