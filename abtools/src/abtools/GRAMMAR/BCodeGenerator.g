@@ -5,11 +5,11 @@
 //	Date		:	Creation 27/03/2003
 //	Descripton	:	Code Generator for Another B Parser written in ANTLR
 //	
-//	Copyright 2000-2005 Boulanger Jean-Louis
+//	Copyright 2000-2008 Boulanger Jean-Louis
 //
 
 // Releases
-//	March 	  2003	  v 0.1    Creation
+//  March     2003    v 0.1    Creation
 //  June      2003    v 0.2    First student version
 //  July      2003    v 0.2.1  First professor version
 //                              - Pretty printing
@@ -51,10 +51,10 @@ header
 	import antlr.DumpASTVisitor;
 
 // Our Packages
-    import abtools.ANTLR_TOOLS.*;
-    import abtools.DEBUGGING.*;
-    import abtools.PRINTING.*;
-    import abtools.CODEG.*;
+    	import abtools.ANTLR_TOOLS.*;
+    	import abtools.DEBUGGING.*;
+    	import abtools.PRINTING.*;
+    	import abtools.CODEG.*;
 }
 
 // Define a Tree Walker
@@ -64,12 +64,12 @@ class BCodeGenerator extends TreeParser;
 options
 {
 	importVocab 	= B;
-    buildAST 	    = false;
-    ASTLabelType 	= "MyNode";
+    	buildAST 	= false;
+    	ASTLabelType 	= "MyNode";
  
 // Copied following options from java grammar.
-    codeGenMakeSwitchThreshold = 3;
-    codeGenBitsetTestThreshold = 4;
+    	codeGenMakeSwitchThreshold = 3;
+    	codeGenBitsetTestThreshold = 4;
 
 	k = 1;
 }
@@ -78,7 +78,7 @@ options
 
 {
 // Module description
-    String module = "BCodeGenerator";
+    	String module = "BCodeGenerator";
 
 // Tabulation Management
 	private static INDEX index = new INDEX();
@@ -106,12 +106,12 @@ options
 
 
 // Manage the code Generator
-	public		int ADA			= 10;
-    public      int JAVA        = 11;
+	public		int ADA		= 10;
+    	public      	int JAVA        = 11;
 
-    public      int currenttarget = 0;
+    	public      	int currenttarget = 0;
 
-    private static CodeGenerator cg;
+    	private static CodeGenerator cg;
 
  	public void setCodeGenerator ( CodeGenerator newcg)
  	{
@@ -129,12 +129,12 @@ options
 		if (target == JAVA) 
 			cg = new CG_JAVA();
 		else if (target == ADA)
-            cg = new CG_ADA();
-        else
+            		cg = new CG_ADA();
+        	else
 		{
 			errors.Internal		(	module,
-                                    "la cible " + target + " n'existe pas (fct:selectTarget)"
-                                );
+                                    			"la cible " + target + " n'existe pas (fct:selectTarget)"
+                                		);
 		}
 	}
 
@@ -193,7 +193,6 @@ machine
 {
     System.err.println(errors.NotImplementation (tmp)); 
 }
-        
     )
 ;
 
@@ -205,8 +204,7 @@ refinement
          tmp =pparamName
 {
     System.err.println(errors.NotImplementation (tmp)); 
-}           
-      
+}
     )
 ;
 

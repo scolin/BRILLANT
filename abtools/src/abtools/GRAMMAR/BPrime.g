@@ -4,7 +4,7 @@
 //	Date		:	Creation 01/01/2001
 //	Descripton	:	Another B Parser written in ANTLR
 //	
-//	Copyright 2001-2005 Boulanger Jean-Louis
+//	Copyright 2001-2008 Boulanger Jean-Louis
 //
 
 //	0.1	1/01/2001	Creation de cette version pour BPRIME
@@ -176,8 +176,9 @@ listTypedIdentifier:
 // An extension due to B'
 protected
 typedIdentifier :
-        nameRenamed (B_INSET^ cbases)?
+        nameRenamed (B_INSET^ basic_sets)?
     ;
+
 
 // Extension B', on autorise soit le caractere ; ou le caractere , 
 // cela permet de rendre uniforme la notation B

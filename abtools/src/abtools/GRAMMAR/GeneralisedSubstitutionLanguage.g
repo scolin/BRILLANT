@@ -7,7 +7,7 @@
 //	Descripton	:	A GSL
 //
 //	
-//	Copyright 2003-2005 Boulanger Jean-Louis
+//	Copyright 2003-2007 Boulanger Jean-Louis
 //
 
 // Releases

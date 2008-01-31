@@ -5,7 +5,7 @@
 //	Descripton	:	A GSL tools written in ANTLR
 //
 //	
-//	Copyright 2001-2005 Boulanger Jean-Louis
+//	Copyright 2001-2007 Boulanger Jean-Louis
 //
 
 // Releases
@@ -51,8 +51,8 @@ header
 	import antlr.DumpASTVisitor;
 
 // Our Packages
-    import abtools.DEBUGGING.*;
-    import abtools.ANTLR_TOOLS.*;
+	import abtools.DEBUGGING.*;
+	import abtools.ANTLR_TOOLS.*;
 }
 
 /**
@@ -64,12 +64,12 @@ class GSL extends TreeParser;
 options
 {
 	importVocab 	= PO_GSL;
-    buildAST 	    = true;
-    ASTLabelType 	= "MyNode";
+	buildAST 	= true;
+	ASTLabelType 	= "MyNode";
  
     // Copied following options from java grammar.
-    codeGenMakeSwitchThreshold = 3;
-    codeGenBitsetTestThreshold = 4;
+    	codeGenMakeSwitchThreshold = 3;
+    	codeGenBitsetTestThreshold = 4;
 
 	k = 1;
 }
@@ -78,7 +78,7 @@ options
 
 {
 // Package information
-    protected String module = "GSL.g";
+    	protected String module = "GSL.g";
 
 // Somes variables
 	boolean	aaffecter = false	;
@@ -105,9 +105,6 @@ options
 	{
 		debug = newdebug;
 	}
-
-
-
 }
 
 // Grammar become HERE
@@ -122,45 +119,45 @@ traitement 	:
     | apo
 ;
 
-apo:
+apo	:
     #(APO structure)
 ;
 
-structure:
+structure	:
 !
     #(B_IMPLIES pr:predicate gg:goal
 {
 	#structure = #(B_IMPLIES ,#pr ,#gg);
 }
     )
-	;
+;
 
 goal
 {
-	MyNode res       = null     ;
-	       aaffecter = false	;
+	MyNode res	= null     ;
+	aaffecter 	= false	;
 }		:
-!			#(SUBST_TO 
+!	#(SUBST_TO 
 {
 	System.out.println("GSL-goal : on debute ");
 }
-        pr:predicate 
+        	pr:predicate 
 {
 	System.out.println("GSL-goal :pr = " + #pr.toStringList());
 }
-        res=gsl[#pr]
+        	res=gsl[#pr]
 { 
 	#goal = (MyNode) astFactory.dupTree(#res);
 	System.out.println("GSL-goal : on finit avec " + #res.toStringList());
 }
-			)
+	)
     |
         #(t:BTRUE
 {
     #goal = #t;
 }
         )
-	;
+;
 
 gsl [MyNode pr]  returns [MyNode result]
 {
@@ -168,66 +165,78 @@ gsl [MyNode pr]  returns [MyNode result]
 	#result = new MyNode();
 }
 		:
-			#(GSL_SUCH	p1:predicate 			res=gsl[pr]
+	#(GSL_SUCH	
+		p1:predicate
+		res= gsl[pr]
 {
 	#result  = #(#[B_AND,"&"],     #p1, #res);
 	System.out.println("gsl1 -- on a :" + #result.toStringList());	
 }
-)
-		|
-			#(GSL_FOR_SUCH	ll:listTypedIdentifier        	res=gsl[pr]
+	)
+	|
+	#(GSL_FOR_SUCH	
+		ll:listTypedIdentifier
+		res=gsl[pr]
 {
 	#result  = #(#[B_FORALL,"!"],  #ll, #res);
 	System.out.println("gsl2 -- on a :" + #result.toStringList());
 }
-			)
-		|
-			#(GSL_GUARD	p2:predicate 			res=gsl[pr]
+	)
+	|
+	#(GSL_GUARD	
+		p2:predicate
+		res=gsl[pr]
 {
 	#result  = #(#[B_IMPLIES,"=>"],#p2, #res);
 	System.out.println("gsl3 -- on a :" + #result.toStringList());
 }
-			)
-		|
-			#("skip"
+	)
+	|
+	#("skip"
 {
 	#result	= (MyNode) astFactory.dupTree(#pr);
 	System.out.println("gsl4 -- on a :" + #result.toStringList());
 }
-			)
-		|
-			#(B_SIMPLESUBST	lf:afc	p5:predicate
+	)
+	|
+	#(B_SIMPLESUBST	
+		lf:afc	
+		p5:predicate
 {
-            aaffecter   = true;
+	aaffecter   = true;
 	System.out.println("debut gsl ':=' -- on a :" + #pr.toStringList());
-            #name        = (MyNode) astFactory.dupTree(#lf); 
-            #transfert   = (MyNode) astFactory.dupTree(#p5); 
-            MyNode tmp  = predicate_normalize(#pr);
-            #result      = (MyNode) astFactory.dupTree(#tmp);
+	#name        = (MyNode) astFactory.dupTree(#lf); 
+        #transfert   = (MyNode) astFactory.dupTree(#p5); 
+        MyNode tmp  = predicate_normalize(#pr);
+        #result      = (MyNode) astFactory.dupTree(#tmp);
 
-            aaffecter   = false;
+        aaffecter   = false;
 	System.out.println("fin gsl ':=' -- on a :" + #tmp.toStringList());
 }
-			)
-		|
-			#(SEQUENTIAL	r1=gsl[pr]	res=gsl[r1]
+	)
+	|
+	#(SEQUENTIAL	
+		r1=gsl[pr]	
+		res=gsl[r1]
 {
 	#result = (MyNode) astFactory.dupTree(pr);
 	System.out.println("gsl ';' -- on a :" + #result.toStringList());
 }
-			)
-		|
-			#(PARALLEL	    r1=gsl[pr]	r2=gsl[pr]
+	)
+	|
+	#(PARALLEL	    
+		r1=gsl[pr]
+		r2=gsl[pr]
 {
 	#result = #(#[B_AND,"&"],     #r1, #r2);
 	System.out.println("gsl '||' -- on a :" + #result.toStringList());
 }
-			)
+	)
 ;
 
-afc 		: 	
-            #(FUNC_CALL_PARAM	afc 	listPredicate	)
-    |		#(t1:B_QUOTEIDENT	afc	    afc             )
+afc 	: 	
+        #(FUNC_CALL_PARAM	afc 	listPredicate	)
+    |	#(t1:B_QUOTEIDENT	afc	    afc             )
     |                        	nameRenamed
 ;
 
@@ -250,40 +259,40 @@ predicate	:
 			|	#(t52:B_RAN	             predicate              )
 			|	#(t53:B_DOM	             predicate              )
 			|	#(t54:B_AND	             predicate	predicate	)	
-            |   #(t2:"or"                predicate 	predicate   )
+            		|   	#(t2:"or"                    predicate 	predicate   )
 			|	#(t3:B_IMPLIES		     predicate	predicate	)
 			|	#(t4:B_EQUIV		     predicate 	predicate	)
-			|	#(t5:B_MULT		         predicate	predicate	)
+			|	#(t5:B_MULT		     predicate	predicate	)
 			|	#(t6:B_POWER		     predicate	predicate	)
-			|	#(t7:B_DIV               predicate	predicate	)
-			|	#(t8:"mod"	 		     predicate 	predicate	)
-			|	#(t9:UNARY_ADD 	         predicate       		)
+			|	#(t7:B_DIV                   predicate	predicate	)
+			|	#(t8:"mod"	 	     predicate 	predicate	)
+			|	#(t9:UNARY_ADD 	             predicate       		)
 			|	#(t10:UNARY_MINUS 	     predicate    			)
 			| 	#(t11:B_ADD 		     predicate	predicate	)
 			|	#(t12:B_MINUS 		     predicate	predicate	)
-			|	#(t13:B_EQUAL	         predicate	predicate	)
-			|	#(t14:B_LESS	         predicate	predicate	)
+			|	#(t13:B_EQUAL	             predicate	predicate	)
+			|	#(t14:B_LESS	             predicate	predicate	)
 			|	#(t15:B_GREATER	 	     predicate	predicate	)
 			|	#(t16:B_NOTEQUAL	     predicate	predicate	)
-			|	#(t17:B_LESSTHANEQUAL	 predicate	predicate	)
-			|	#(t18:B_GREATERTHANEQUAL predicate	predicate	)
-			|	#(t19:B_INSET			 predicate	predicate	)
-			|	#(t20:B_NOTINSET		 predicate 	predicate	)
+			|	#(t17:B_LESSTHANEQUAL	     predicate	predicate	)
+			|	#(t18:B_GREATERTHANEQUAL     predicate	predicate	)
+			|	#(t19:B_INSET		     predicate	predicate	)
+			|	#(t20:B_NOTINSET	     predicate 	predicate	)
 			|	#(t21:B_SUBSET		     predicate 	predicate	)
-			|	#(t22:B_NOTSUBSET		 predicate	predicate	)
-			|	#(t23:B_STRICTSUBSET	 predicate	predicate	)
-			|	#(t24:B_NOTSTRICTSBSET	 predicate	predicate   )
-			|	#(t25:B_CONCATSEQ		 predicate	predicate   )
-			|	#(t26:B_PREAPPSEQ		 predicate 	predicate   )
-			|	#(t27:B_APPSEQ			 predicate	predicate   )
-			|	#(t28:B_PREFIXSEQ		 predicate	predicate   )
-			|	#(t29:B_SUFFIXSEQ		 predicate	predicate   )
-			|	#(t30:B_RELATION		 predicate	predicate   )
+			|	#(t22:B_NOTSUBSET	     predicate	predicate	)
+			|	#(t23:B_STRICTSUBSET	     predicate	predicate	)
+			|	#(t24:B_NOTSTRICTSBSET	     predicate	predicate   )
+			|	#(t25:B_CONCATSEQ	     predicate	predicate   )
+			|	#(t26:B_PREAPPSEQ	     predicate 	predicate   )
+			|	#(t27:B_APPSEQ		     predicate	predicate   )
+			|	#(t28:B_PREFIXSEQ	     predicate	predicate   )
+			|	#(t29:B_SUFFIXSEQ	     predicate	predicate   )
+			|	#(t30:B_RELATION	     predicate	predicate   )
 			|	#(t31:B_PARTIAL			 predicate 	predicate   )
 			|	#(t32:B_TOTAL			 predicate 	predicate   )
-			|	#(t33:B_PARTIAL_INJECT	 predicate 	predicate   )
-			|	#(t34:B_TOTAL_INJECT	 predicate 	predicate   )
-			|	#(t35:B_PARTIAL_SURJECT	 predicate 	predicate   )
+			|	#(t33:B_PARTIAL_INJECT	     predicate 	predicate   )
+			|	#(t34:B_TOTAL_INJECT	     predicate 	predicate   )
+			|	#(t35:B_PARTIAL_SURJECT	     predicate 	predicate   )
 			|	#(t36:B_TOTAL_SURJECT	 predicate 	predicate   )
 			|	#(t37:B_BIJECTION 		 predicate 	predicate   )
 			|	#(t38:B_DOMAINRESTRICT	 predicate 	predicate   )

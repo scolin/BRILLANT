@@ -39,6 +39,9 @@
 #	November	2004    Introduce PO						V 0.14
 #                               separate Treewalker in Two part
 #       February        2006    Introduce somes little correction                       V 0.15
+#	September	2007	Introduce deletion of .smap file                        V 0.16
+#                               Introduce link between predicat and Expression 
+#	January		2008	Correct somes errors in dependance                      V 0.17
 
 # ABTools is free software; you can redistribute it and/or modify it
 # under the terms of the GNU Lesser General Public License as published
@@ -78,7 +81,8 @@ JARNAME         = GRAMMAR.jar
 ################### Do not change anything below this line ###################
 
 
-javafiles =  		\
+javafiles =  	PredicatTokenTypes.java			PredicatLexerTokenTypes.java\
+		PredicatLexer.java			PredicatParser.java 		\
 		ExpressionTokenTypes.java		ExpressionLexerTokenTypes.java					\
 		ExpressionLexer.java			ExpressionParser.java	\
 		BTokenTypes.java			BLexerTokenTypes.java						\
@@ -102,9 +106,10 @@ javafiles =  		\
 		GeneralisedSubstitutionLanguageTokenTypes.java 	GeneralisedSubstitutionLanguageLexer.java	\
 		GeneralisedSubstitutionLanguageParser.java							
 
-classfiles =  		\
-		ExpressionTokenTypes.class		ExpressionLexerTokenTypes.class					\
-		ExpressionLexer.class			ExpressionParser.class	\
+classfiles =  	PredicatTokenTypes.class		PredicatLexerTokenTypes.class				\
+		PredicatLexer.class			PredicatParser.class 					\
+		ExpressionTokenTypes.class		ExpressionLexerTokenTypes.class				\
+		ExpressionLexer.class			ExpressionParser.class					\
 		BTokenTypes.class			BLexerTokenTypes.class	 				\
 		BLexer.class                    	BParser.class						\
 		ExpressionTreeWalkerTokenTypes.class	ExpressionTreeWalker.class    				\
@@ -133,6 +138,7 @@ all_clean:
 	$(RM)	*.java
 	$(RM)	*.err
 	$(RM)	*.txt
+	$(RM)	*.smap
 
 html : 
 	$(JAVA) antlr.Tool -html B.g 
@@ -150,18 +156,22 @@ html :
 
 # Sans DEBUG
 # ----------
-ExpressionLexer.java ExpressionLexerTokenTypes.java ExpressionTokenTypes.java ExpressionParser.java: Expression.g
-	@echo "Generation du langage des Expressions"
-	$(ANTLR) Expression.g 2> Expression.g.err
+PredicatLexerTokenTypes.java PredicatTokenTypes.java PredicatLexer.java PredicatParser.java: Predicat.g
+	@echo "Generation du langage des Predicats"
+	$(ANTLR) Predicat.g 2> Predicat.g.err
 
-GeneralisedSubstitutionLanguageLexer.java GeneralisedSubstitutionLanguageTokenTypes.java GeneralisedSubstitutionLanguageParser.java: Expression.g GeneralisedSubstitutionLanguage.g
-	@echo "Generation du langage des substitutions généralisées"
+ExpressionLexer.java ExpressionTokenTypes.java ExpressionLexerTokenTypes.java ExpressionParser.java: Predicat.g Expression.g
+	@echo "Generation du langage des Expressions"
+	$(ANTLR) -glib "Predicat.g" Expression.g 2> Expression.g.err
+
+GeneralisedSubstitutionLanguageLexer.java GeneralisedSubstitutionLanguageTokenTypes.java GeneralisedSubstitutionLanguageParser.java: Predicate.g Expression.g GeneralisedSubstitutionLanguage.g
+	@echo "Generation du langage des substitutions generalisees"
 	$(ANTLR) -glib "Expression.g" GeneralisedSubstitutionLanguage.g  2> GeneralisedSubstitutionLanguage.g.err
 
-BTokenTypes.java BLexer.java BLexerTokenTypes.java BParser.java: B.g Expression.g
+BTokenTypes.java BLexer.java BLexerTokenTypes.java BParser.java: Predicat.g Expression.g B.g
 	@echo "Generation du langage B"
-	$(ANTLR) -glib "Expression.g" B.g 2> B.g.err
-#	$(ANTLR) -traceParser -glib "Expression.g" B.g 2> B.g.err
+	$(ANTLR) -glib "expandedExpression.g" B.g 2> B.g.err
+#	$(ANTLR) -traceParser -glib "expandedExpression.g" B.g 2> B.g.err
 
 
 # Les TRACES et le DEBUG
@@ -187,7 +197,7 @@ typingTrace : B.g
 
 # Generation du BPRIME
 # --------------------
-BPrimeLexer.java BPrimeParser.java BPrimeTokenTypes.java : B.g BPrime.g
+BPrimeLexer.java BPrimeParser.java BPrimeTokenTypes.java : Predicat.g Expression.g B.g BPrime.g
 	@echo "Generation du langage BPrime"
 	$(ANTLR) -glib "expandedB.g" BPrime.g 2> BPrime.g.err
 
@@ -245,7 +255,7 @@ EventTreeWalker.java EventTreeWalkerTokenTypes.java : TreeWalker.g EventTreeWalk
 
 # Imprimeur 
 BXML.java BXMLTokenTypes.java : POWalker.g BXML.g
-	@echo "Génération du générateur de XML pour les machines B"
+	@echo "GŽnŽration du gŽnŽrateur de XML pour les machines B"
 #	$(ANTLR) -glib "POWalker.g" BXML.g 2> BXML.g.err
 	$(ANTLR) -trace -glib "POWalker.g" BXML.g 2> BXML.g.err
 
@@ -259,11 +269,11 @@ BTyping.java BTypingTokenTypes.java : BTokenTypes.java BTyping.g
 # -----------------
 generic.java POTokenTypes.java : B.g generic.g
 	@echo "Generation du GOP pour le langage B"
-	$(ANTLR) -glib "Expression.g" generic.g 2> generic.g.err
+	$(ANTLR) -glib "expandedExpression.g" generic.g 2> generic.g.err
 
 # Transformateur
 PO_GSLTokenTypes.java Substitution.java : BTokenTypes.java  POTokenTypes.java Substitution.g
-	$(ANTLR) -glib "Expression.g"  Substitution.g 2> Substitution.g.err
+	$(ANTLR) -glib "expandedExpression.g"  Substitution.g 2> Substitution.g.err
 
 GSLTokenTypes.java GSL.java : PO_GSLTokenTypes.java GSL.g
 	$(ANTLR) GSL.g 2> GSL.g.err

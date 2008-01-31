@@ -1,24 +1,26 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis
-//  Email       :   jean.louis.boulanger@wanadoo.fr
+//      Email           :   	jean.louis.boulanger@wanadoo.fr
 // 	File		:	generic.g
 //	Descripton	:	A PO Generator written in ANTLR
 //
 //	
-//	Copyright 2001-2005 Boulanger Jean-Louis
+//	Copyright 2001-2007 Boulanger Jean-Louis
 //
 
 // Releases
-//	July 07 2001		v 0.1 	
-//		- Creation
-//	May	  2002		    v 0.1.1
-//		- Modify for use JAVA 2 (1.4) and ANTLR 2.7.2a
+//  July 07 2001	v 0.1 	
+//	- Creation
+//  May	  2002		v 0.1.1
+//	- Modify for use JAVA 2 (1.4) and ANTLR 2.7.2a
 //  July  2004          v 1.1
 //      - Packaging 
 //  October 2004        v 1.2
 //      - Pretty Printing
-//      - finalizing PO
+//      - Finalizing PO
+//  September 2007
+//      - Pretty Printing
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -50,9 +52,9 @@ class generic extends Parser;
 options 
 {
 	buildAST        = true;
-    importVocab     = B;
-	exportVocab	    = PO;
-    ASTLabelType    = "MyNode";
+    	importVocab     = B;
+	exportVocab	= PO;
+    	ASTLabelType    = "MyNode";
 }
 
 {
@@ -108,7 +110,7 @@ options
 // define A 
 // define B
 		A = null ;
-        B = null ;
+        	B = null ;
 
 // Valeur par defaut
 		MyNode tmp =  #([BTRUE,"BTRUE"]);
@@ -117,8 +119,8 @@ options
 
 		if (C != null & P != null)
 			tmp	= #([B_AND,"&"], astFactory.dupTree(#C), astFactory.dupTree(#P) );
-        else if (C != null)
-            tmp = (MyNode) astFactory.dupTree(#C) ;
+        	else if (C != null)
+            		tmp = (MyNode) astFactory.dupTree(#C) ;
 		else if (P != null)
 			tmp	= (MyNode) astFactory.dupTree(#P);
 
@@ -130,35 +132,35 @@ options
 		ASTFactory astFactory = new ASTFactory();
 		astFactory.setASTNodeType(MyNode.class.getName());
 
-        if (ast == null)
-            System.err.println(errors.Internal(module,"in OP setPreiousGOP: AST is null"));
-        else
-        {
+        	if (ast == null)
+            		System.err.println(errors.Internal(module,"in OP setPreviousGOP: AST is null"));
+        	else
+        	{
 // Memorized
-            previous_gop 	= ast;
+            		previous_gop 	= ast;
 
 // Prepared the INVARIANT
-            I       = (MyNode) ast.getI();
-            if (I != null)
-                I.setComment("INVARIANT");
+            		I= (MyNode) ast.getI();
+            		if (I != null)
+                		I.setComment("INVARIANT");
 
 // Prepared the C
-            C		= (MyNode) ast.getC();
-            if (C != null)
-                C.setComment("CONSTRAINTS");
+            		C= (MyNode) ast.getC();
+            		if (C != null)
+                		C.setComment("CONSTRAINTS");
 
 // Prepared the P
-            P		= (MyNode) ast.getP();
-            if (P!= null)
-                P.setComment("CONSTRAINTS");
+            		P= (MyNode) ast.getP();
+            		if (P!= null)
+                		P.setComment("CONSTRAINTS");
 
 // Prepared the INIT
-            INIT		= (MyNode) ast.getINIT();
-            if (INIT != null)
-                INIT.setComment("INITIALISATION");
+            		INIT= (MyNode) ast.getINIT();
+            		if (INIT != null)
+                		INIT.setComment("INITIALISATION");
 
-            generateContext();
-        }
+            		generateContext();
+        	}
 	}
 
 
@@ -209,7 +211,7 @@ System.out.println("Debut du processus de generation des POs");
 
 		generateContext();
 		poINITmch();
-        poOPmch();
+        	poOPmch();
 
 System.out.println("Fin du processus de generation des POs");
 	}
@@ -231,7 +233,7 @@ rule :
 
 // Somes imaginaries tokens for manipulate PO
 dummy	:
-        PO
+        	PO
 	|	APO
 	|	BTRUE
 ;

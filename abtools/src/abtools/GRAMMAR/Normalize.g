@@ -5,9 +5,9 @@
 // 	File		:	Normalize.g
 //	Date		:	Creation 03/09/2001
 //	Descripton	:	A pre-processor based on Tree Walker for Another B Tools written
-//	 			    with ANTLR
+//	 			with ANTLR
 //	
-//	Copyright 2001-2005 Boulanger Jean-Louis
+//	Copyright 2001-2007 Boulanger Jean-Louis
 //
 
 // Releases
@@ -68,12 +68,12 @@ header
 	import java.io.*;
 
 	import antlr.debug.misc.*;
-    import antlr.DumpASTVisitor;
-    import antlr.ASTFactory;
+	import antlr.DumpASTVisitor;
+	import antlr.ASTFactory;
 
 // Our Packages
-    import abtools.DEBUGGING.*;
-    import abtools.ANTLR_TOOLS.*; 
+	import abtools.DEBUGGING.*;
+	import abtools.ANTLR_TOOLS.*; 
 }
 
 // Define a Tree Walker
@@ -82,17 +82,15 @@ header
 class Normalize extends TreeParser;
 options
 {
-        importVocab 	= BSystem;			    // The language is
-                                                // imported and not
-                                                // exported
-        buildAST 	    = true;					// We write, we built a tree
+        importVocab 	= BSystem;	// The language is imported and not exported
+        buildAST 	= true;		// We write, we built a tree
         ASTLabelType 	= "MyNode";
  
         // Copied following options from java grammar.
         codeGenMakeSwitchThreshold = 3;
         codeGenBitsetTestThreshold = 4;
 
-        k = 1;							        // On a besoin d'un seul token 
+        k = 1;				// On a besoin d'un seul token 
 }
 
 // Indtroduce some behaviours....
@@ -115,7 +113,7 @@ options
 	boolean abstract_m 		= 	true;
 
 // Instance d'un GSL
-    GSL uu = new GSL();
+	GSL uu = new GSL();
 
 
 //
@@ -169,7 +167,7 @@ options
 		return listdefinition;
 	}
 
-}
+} // fin des fonctions communes
 
 // Grammar become HERE
 // -------------------
@@ -183,10 +181,10 @@ composant	:
 {    
    uu.setASTNodeType(MyNode.class.getName());
 }
-		#("MACHINE"		    {abstract_m = true ;}	paramName clauses )
+	#("MACHINE"		{abstract_m = true ;}	paramName clauses )
     |   #("REFINEMENT" 		{abstract_m = true ;}	paramName clauses )
     |   #("IMPLEMENTATION"	{abstract_m = false;}	paramName clauses )
-    |   #("SYSTEM"		    {abstract_m = true ;}	paramName clauses )
+    |   #("SYSTEM"		{abstract_m = true ;}	paramName clauses )
 ;
 
 clauses		:
@@ -197,20 +195,20 @@ clauses		:
 
 clause	:
         #("CONSTRAINTS"		    predicate			)
-    |	#("EXTENDS"		        listInstanciation	)
-    |	#("USES"	  	        listNames			)
+    |	#("EXTENDS"		    listInstanciation	)
+    |	#("USES"	  	    listNames			)
     |	#("INCLUDES"		    listInstanciation	)
-    |	#("SEES"		        listNames			)
-    |	#("IMPORTS"		        listInstanciation	)
+    |	#("SEES"		    listNames			)
+    |	#("IMPORTS"		    listInstanciation	)
     |	#("PROMOTES"	  	    listNames			)
     |	#("REFINES"  		    B_IDENTIFIER		)
     |	#("CONSTANTS"		    listTypedIdentifier	)
-    |	#("CONCRETE_CONSTANTS"	listTypedIdentifier	)
-    |	#("VISIBLE_CONSTANTS"	listTypedIdentifier	)
-    |	#("ABSTRACT_CONSTANTS"	listTypedIdentifier	)
-    |	#("HIDDEN_CONSTANTS"	listTypedIdentifier	)
-    |	#("SETS"	  	        sets_declaration	)
-    |	#("VALUES"		        list_valuation		)
+    |	#("CONCRETE_CONSTANTS"	    listTypedIdentifier	)
+    |	#("VISIBLE_CONSTANTS"	    listTypedIdentifier	)
+    |	#("ABSTRACT_CONSTANTS"	    listTypedIdentifier	)
+    |	#("HIDDEN_CONSTANTS"	    listTypedIdentifier	)
+    |	#("SETS"	  	    sets_declaration	)
+    |	#("VALUES"		    list_valuation		)
     |	#("PROPERTIES"		    predicate			)
     |	#("VARIABLES" 		    listTypedIdentifier )
     |	#("ABSTRACT_VARIABLES" 	listTypedIdentifier )
@@ -238,17 +236,14 @@ clause	:
 predicate_with_prime :	"tutu"
 ;
 
-
-
-      
 /**
  * This rule is used for defined all Name with or without parameters
  **/
 
 paramName	:		
                 #(bb:B_LPAREN	
-					n1:B_IDENTIFIER
-					l1:listTypedIdentifier
+			n1:B_IDENTIFIER
+			l1:listTypedIdentifier
 {
     String ss = #n1.getText();
     System.out.println("paramName =" + ss);
@@ -260,8 +255,8 @@ paramName	:
 	def_name 	= (MyNode) astFactory.dupTree(#n1);
 	def_param	= (MyNode) astFactory.dupTree(#l1);
 }
-				)
-			|		n2:B_IDENTIFIER
+		)
+		|	n2:B_IDENTIFIER
 {
 	#n2.memorizeOpname(#n2.getText());
 
@@ -283,7 +278,7 @@ listTypedIdentifier:
 
 typedIdentifier		:
         #(B_INSET	nameRenamed	predicate	)	
-    |	            nameRenamed
+    |	            	nameRenamed
     ;
 
 listNames	:
@@ -293,12 +288,12 @@ listNames	:
 
 listInstanciation:
         #(B_COMMA 	listInstanciation	listInstanciation)
-    |	            paramRenameValuation
+    |	            	paramRenameValuation
     ;
 
 paramRenameValuation 	:
         #(B_LPAREN	paramRenameValuation	list_New_Predicate	)
-    |	            nameRenamed
+    |	            	nameRenamed
     ;
 
 // Extension B', on autorise soit le caractere ; ou le caractere , 
@@ -312,12 +307,12 @@ sets_declaration:
 
 set_declaration :
 		#(B_EQUAL  	B_IDENTIFIER	valuation_set	)
-    |	            B_IDENTIFIER
+    |	            		B_IDENTIFIER
     ;
 
 is_record 	:
         #("rec"  		listrecord	)
-    |	#("struct"  	listrecord	)
+    |	#("struct"  		listrecord	)
     ;
 
 valuation_set	:

@@ -1,12 +1,12 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis	
-//  Email       :   jean.louis.boulanger@wanadoo.fr
+//  	Email       	:   	jean.louis.boulanger@wanadoo.fr
 // 	File		:	BModel.g
 //	Descripton	:	This file is part of Another B Parser written in ANTLR 2.7.4
 //                  we implemented the B event describe in "Discrete System Models"
 //	
-//	Copyright 2004-2005 Boulanger Jean-Louis
+//	Copyright 2004-2008 Boulanger Jean-Louis
 //
 
 // Releases

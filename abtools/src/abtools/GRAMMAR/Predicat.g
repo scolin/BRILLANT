@@ -1,30 +1,16 @@
-
 // 
 // 	Author		:	Boulanger Jean-Louis
-//	Email		:	jl.boulanger@wanadoo.fr
+//	Email		:	jean.louis.boulanger@wanadoo.fr
 // 	File		:	Predicat.g
-//	Date		:	Creation 3/09/2001
+//	Date		:	Creation 17/09/2007
 //	Descripton	:	Another B Parser written in ANTLR
 //
 //	
-//	Copyright 2001-2005 Boulanger Jean-Louis
+//	Copyright 2007-2008 Boulanger Jean-Louis
 //
 
 // Releases
-//	September 3 2001	v 0.1 	Creation
-//
-//	May	  2002		v 0.1.1
-//		- Modify for use JAVA 2 (1.4) and ANTLR 2.7.2a
-//
-//	August	  2002		v 0.1.2
-//		- Modify some commentary and prepare the integration in abtools
-//  April     2004      v 0.2
-//      - Restructuring and Packaging
-//  August    2005      v 0.3
-//      - pretty printing
-//      - introduce DIGIT and ALPHA rules
-//
-
+//	September 17 2007	v 0.1 	Creation
 
 //
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -34,6 +20,9 @@
 header 
 {
     package abtools.GRAMMAR;
+    
+    import abtools.DEBUGGING.*;
+    import abtools.ANTLR_TOOLS.*;
 }
 
 // Import the necessary classes 
@@ -41,12 +30,12 @@ header
 
 {
 	import java.io.*;
-
 	import antlr.debug.misc.*;
 	import antlr.DumpASTVisitor;
 
 // Our Packages
-    import abtools.DEBUGGING.*;
+	//import abtools.DEBUGGING.*;
+	//import abtools.ANTLR_TOOLS.MyToken;
 
 //	import MyNode;
 //	import ASTterme;
@@ -62,7 +51,7 @@ header
 class PredicatParser extends Parser;
 options 
 {
-    	exportVocab			=	Predicat;	// Call its vocabulary "predicate" 
+    	exportVocab			=	PredicatLexer;	// Call its vocabulary "predicate" 
     	k				=	1 ;		// k tokens lookahead
 
     	codeGenMakeSwitchThreshold 	= 	2;  		// Some optimizations
@@ -77,7 +66,7 @@ options
 
 // Indtroduce some behaviours....
 {
-	string module = "predicate.g";
+	String module = "predicat.g";
 
 // Error Management
 	ErrorMessage errors = new ErrorMessage();
@@ -100,48 +89,57 @@ options
 		debug = newdebug;
 	}
 
-
-// Switch de lecture des machine abstraites liees
-	protected boolean LoadLinked = false;
-
-	public ListAM listAM = new ListAM();
-
-	public ListAM getListAM()
-	{
-		return listAM;
-	}
-
-
-	public void add_AM (MyNode t1, String type)
-	{
-		if ( type.compareTo("PROMOTES") != 0 )
-		{
-			listAM.Add_AM(new LinkedAM(#t1.getText(), type)); 
-		}
-	}
-
-
-// July 2001
-// We prepare the PO generation by memorization of principals terms
-
-	public ASTterme previous_gop = new ASTterme(debug);
-
-	public ASTterme getPreviousGOP()
-	{
-		return previous_gop;
-	}
 }
 
-// Grammar begin  HERE
-// -------------------
+// main Rule ...
 
-/**
- *	La regle de base permettant de realiser le parsing
- **/	
+analyse_predicate :
+	predicate
+|	 /* Empty source files are *not* allowed.  */
+{
+	System.err.println ( "Warning : Empty predicat !" );
+	errors.WSyntaxic   ( module, "The file is empty" );
+}
+;
+
+listPredicate	:
+        predicate 
+        ( 
+{
+System.out.println("ListPredicate");
+}
+            b:B_COMMA^  {#b.setType(ELEM_SET);} 
+            predicate
+        )*
+;
+
+// a REVOIR
+expression :
+	predicate
+;
+	
+// A (possibly-qualified) B identifier.  
+// We start with the first B_IDENTIFIER 
+// and expand its name by adding dots and following B_IDENTIFIER
 
 
 
-// Expressions OR Predicate
+nameRenamed	:
+	B_IDENTIFIER 
+	(
+		B_POINT^ 
+		B_IDENTIFIER
+	)*
+;
+
+nameRenamedDecorated:
+	nameRenamed 
+	(
+		B_CPRED^
+	)?
+;
+
+// Predicate
 //
 // Note that most of these expressions follow the pattern
 //   thisLevelExpression : nextHigherPrecedenceExpression (OPERATOR nextHigherPrecedenceExpression)*
@@ -179,267 +177,470 @@ options
 // is usually very straightfoward
 
 
-analyse_predicate :		predicate
-			|	 /* Empty source files are *not* allowed.  */
-                                {
-                                        System.err.println ( "Warning : Empty predicate !" );
-                                        errors.WSyntaxic   ( module, "The file is empty" );
-                                }
-		;
 
 
 // PREDICATE => No typing
-predicate	:		clogical_1 		
-				( 	B_IMPLIES^
-					clogical_1
-				)*
-		;
+predicate	:
+	plogical_1 		
+	( 	B_IMPLIES^
+		plogical_1
+	)*
+;
 
 protected
-clogical_1	:		clogical_2 
-				( 
-					(	"or"^  
-					| 	B_AND^ 
-					)
-			 		clogical_2
-				)*
-		;
+plogical_1	:
+	plogical_2 
+	( 
+		(	"or"^  
+		| 	B_AND^ 
+		)
+		plogical_2
+	)*
+;
 
 // On inhibe juste le typing
 protected
-clogical_2	:		csubset_description
-			 	( 
-					( 	B_EQUIV^ 
-				    	|	B_EQUAL^  
-					) 
-					csubset_description
-				)*
-		;
+plogical_2	:
+	psubset_description
+	( 
+		( 	B_EQUIV^ 
+		|	B_EQUAL^  
+		) 
+		psubset_description
+	)*
+;
 
 protected
-csubset_description:		cextended_pair
-				(
-					( 
-						B_SUBSET^
-					|	B_NOTSUBSET^
-					|	B_STRICTSUBSET^
-					|	B_NOTSTRICTSBSET^
-					)
-					carithmetic_3
-				)*
-		;
+psubset_description:
+	pextended_pair
+	(
+		( 
+			B_SUBSET^
+		|	B_NOTSUBSET^
+		|	B_STRICTSUBSET^
+		|	B_NOTSTRICTSBSET^
+		)
+		parithmetic_3
+	)*
+;
 
 protected
-cextended_pair	:		carithmetic_3	
-				( 
-					a:B_COMMA^ 
+pextended_pair	:
+	parithmetic_3	
+	( 
+		a:B_COMMA^ 
 {
 	#a.setType(LIST_VAR);
 }
-					carithmetic_3 
-				)*
-		;
+		parithmetic_3 
+	)*
+;
 
 protected
-carithmetic_3	:		csequence_description
-				(
-					(
-						B_LESS^
-					|	B_GREATER^
-					|	B_NOTEQUAL^
-					|	B_LESSTHANEQUAL^
-					|	B_GREATERTHANEQUAL^
-					) 
-					csequence_description
-				)*
-		;
+parithmetic_3	:
+	psequence_description
+	(
+		(
+			B_LESS^
+		|	B_GREATER^
+		|	B_NOTEQUAL^
+		|	B_LESSTHANEQUAL^
+		|	B_GREATERTHANEQUAL^
+		) 
+		psequence_description
+	)*
+;
 
 protected
-csequence_description:		cset_description 
-				(
-					(	B_CONCATSEQ^
-					|	B_PREAPPSEQ^
-					|	B_APPSEQ^
-					|	B_PREFIXSEQ^
-					|	B_SUFFIXSEQ^
-					) 
-					cset_description
-				)*
-		;
+psequence_description:
+	pset_description 
+	(
+		(	B_CONCATSEQ^
+		|	B_PREAPPSEQ^
+		|	B_APPSEQ^
+		|	B_PREFIXSEQ^
+		|	B_SUFFIXSEQ^
+		) 
+		pset_description
+	)*
+;
 
 
 //	Afin de traiter le cas particulier de bool(xx:INT) qui 
 //	n'est pas permis pour f(x+1)
 //	On a une expression dans bool(E) car il peut y avoir l'appartenance
 protected
-cset_description :		"bool"^ B_LPAREN! expression B_RPAREN!
-			|	cfunctional_set
+pset_description :
+	"bool"^ B_LPAREN! expression B_RPAREN!
+|	pfunctional_set
 		;
 
 protected
-cfunctional_set	:		cfunctional_const_set 
-				(
-					(	B_RELATION^
-					|	B_PARTIAL^
-					|	B_TOTAL^
-					|	B_PARTIAL_INJECT^
-					|	B_TOTAL_INJECT^
-					|	B_PARTIAL_SURJECT^
-					|	B_TOTAL_SURJECT^
-					|	B_BIJECTION^
-					)
-		   			cfunctional_const_set
-				)*
+pfunctional_set	:
+	pfunctional_const_set 
+	(
+		(	B_RELATION^
+		|	B_PARTIAL^
+		|	B_TOTAL^
+		|	B_PARTIAL_INJECT^
+		|	B_TOTAL_INJECT^
+		|	B_PARTIAL_SURJECT^
+		|	B_TOTAL_SURJECT^
+		|	B_BIJECTION^
+		)
+		pfunctional_const_set
+	)*
 		;
 
 protected
-cfunctional_const_set:		cset_constructors     
-				(
-					(	B_DOMAINRESTRICT^
-					|	B_RANGERESTRICT^
-					|	B_DOMAINSUBSTRACT^
-					|	B_RANGESUBSTRACT^
-					|	B_OVERRIDEFORWARD^
-					|	B_OVERRIDEBACKWARD^
-					|	B_RELPROD^
-					) 
-					cset_constructors
-				)*
-		;
+pfunctional_const_set:
+	pset_constructors     
+	(
+		(	B_DOMAINRESTRICT^
+		|	B_RANGERESTRICT^
+		|	B_DOMAINSUBSTRACT^
+		|	B_RANGESUBSTRACT^
+		|	B_OVERRIDEFORWARD^
+		|	B_OVERRIDEBACKWARD^
+		|	B_RELPROD^
+	) 
+	pset_constructors
+)*
+;
 
 protected
-cset_constructors:		cpaire 
-				(
-					(	B_UNION^
-					|	B_INTER^
-					)
-					cpaire
-				)*
-		;
+pset_constructors:
+	ppaire 
+	(
+		(	B_UNION^
+		|	B_INTER^
+		)
+	ppaire
+)*
+;
 
 protected
-cpaire		:		carithmetic_0	( B_MAPLET^ carithmetic_0)*
-		;
+ppaire		:
+	parithmetic_0
+	( 
+		B_MAPLET^ parithmetic_0
+	)*
+;
 
 protected
-carithmetic_0	:		carithmetic_1 	( ( B_POWER^ |B_MULT^)		carithmetic_1)*	
-		;
+parithmetic_0	:
+	parithmetic_1 	
+	( 
+		( 	B_POWER^ 
+		|	B_MULT^
+		)
+		parithmetic_1
+	)*	
+;
 
 protected
-carithmetic_1	:		carithmetic_2 	( (B_DIV^ | "mod"^) 		carithmetic_2)*
-		;
+parithmetic_1	:
+	parithmetic_2 
+	( 
+		(	B_DIV^ 
+		| 	"mod"^
+		)
+		parithmetic_2
+	)*
+;
 
 protected
-carithmetic_2	:		cbases 	( (B_ADD^ | B_MINUS^) 			cbases)*
-		;
+parithmetic_2	:
+	pbases 	
+	( 
+		(	B_ADD^ 
+		| 	B_MINUS^
+		)
+		pbases
+	)*
+;
 
 // Dans la regle suivante on remplace <t,u> par [t,u]
 protected
-cbases		:		B_SEQEMPTY
-			|	B_BRACKOPEN^ 	listPredicate B_BRACKCLOSE!
-			|	c:B_LESS^       {#c.setType(B_BRACKOPEN);}	listPredicate B_GREATER!
-			|	basic_sets
-			|	cbasic_value (B_RANGE^ carithmetic_0)?		// Il y avait predicate
-			|	B_EMPTYSET
-			|	B_CURLYOPEN^ cvalue_set B_CURLYCLOSE!
-			|	quantification
-			|	q_lambda
-		;
+pbases		:
+	B_SEQEMPTY
+|	B_BRACKOPEN^ 	listPredicate B_BRACKCLOSE!
+|	c:B_LESS^       {#c.setType(B_BRACKOPEN);}	listPredicate B_GREATER!
+|	basic_sets
+|	pbasic_value (B_RANGE^ parithmetic_0)?		// Il y avait predicate
+|	B_EMPTYSET
+|	B_CURLYOPEN^ pvalue_set B_CURLYCLOSE!
+|	quantification
+|	q_lambda
+;
 
 // Dans un ensemble il peut y avoir 
 protected
-cvalue_set	:		(list_var B_SUCH) 	=> list_var 	 B_SUCH^  expression
-			|				   predicate 	(B_COMMA^ predicate)*
-		;
+pvalue_set	:
+	(alist_var B_SUCH) 	=> alist_var 	 B_SUCH^  expression
+|				   predicate 	(B_COMMA^ predicate)*
+;
 
 // Dans la egle on renomme +aa en unary_add aa idem avec -
 protected
-cbasic_value	:		a:B_ADD^   {#a.setType(UNARY_ADD);} 	cunary_basic_value_inverted
-			|	b:B_MINUS^ {#b.setType(UNARY_MINUS);} 	cunary_basic_value_inverted
-			|						cunary_basic_value_inverted
-			|	B_ASTRING
-			|	is_rec
-			|	"TRUE"^ 
-			|	"FALSE"^
-		;
+pbasic_value	:
+	a:B_ADD^   {#a.setType(UNARY_ADD);} 	punary_basic_value_inverted
+|	b:B_MINUS^ {#b.setType(UNARY_MINUS);} 	punary_basic_value_inverted
+|						punary_basic_value_inverted
+|	B_ASTRING
+|	is_rec
+|	"TRUE"^ 
+|	"FALSE"^
+;
+
+is_rec:
+        "rec"^
+            B_LPAREN! 
+                listRecord 
+            B_RPAREN!
+;
+
 
 // On a eu un cas ff~(..)~[ .. ]~
 protected
-cunary_basic_value_inverted:	cunary_basic_value (B_TILDE^)?
-		;
+punary_basic_value_inverted:	
+	punary_basic_value 
+	(	B_TILDE^
+	)?
+;
 
 protected
-cunary_basic_value:		predInvertedParamInvertedQuoted 
-				(	c:B_BRACKOPEN^ {#c.setType(APPLY_TO);}  
-						predicate 
-					B_BRACKCLOSE!
-				)?
-			|	B_NUMBER
-		;
+punary_basic_value:
+	predInvertedParamInvertedQuoted 
+	(	c:B_BRACKOPEN^ 
+{
+	#c.setType(APPLY_TO);
+}  
+		predicate 
+		B_BRACKCLOSE!
+	)?
+|	B_NUMBER
+;
 
 // Attention on en fait peut etre beaucoup
 //		( ....)' (.....)
 protected
 predInvertedParamInvertedQuoted:
-				predInvertedParamInverted 
-				(
-					B_QUOTEIDENT^ predInvertedParamInverted
-				)*
-		;
+	predInvertedParamInverted 
+	(
+		B_QUOTEIDENT^ 
+		predInvertedParamInverted
+	)*
+;
 
 protected
-predInvertedParamInverted:	predInvertedParam (B_TILDE^)?
-		;
+predInvertedParamInverted:
+	predInvertedParam (B_TILDE^)?
+;
 
 protected
-predInvertedParam:		predParentInverted (B_LPAREN^ list_New_Predicate B_RPAREN!)*
-		;
+predInvertedParam:
+	predParentInverted 
+	(	B_LPAREN^ 
+		list_New_Predicate 
+		B_RPAREN!
+	)*
+;
 
 protected
-predParentInverted:		pred_parent (B_TILDE^)?
-		;
+predParentInverted:
+	pred_parent (B_TILDE^)?
+;
 
 protected
-pred_parent	:		c:B_LPAREN^ {#c.setType(PARENT);}
-				pred_func_composition
-				B_RPAREN!
-			|	nameRenamedDecorated 
-		;
+pred_parent	:
+	c:B_LPAREN^ 
+{#c.setType(PARENT);}
+	pred_func_composition
+	B_RPAREN!
+|	nameRenamedDecorated 
+;
 
 protected
-pred_func_composition:		predicate 
-				( 
-					(	B_SEMICOLON^ 
-					| 	B_PARALLEL^
+pred_func_composition:
+	predicate 
+	( 
+		(	B_SEMICOLON^ 
+		| 	B_PARALLEL^
 // Il y avait ca juste pour les predicats si pb il faudra verifier pour expression
-//					|	B_COMMA^
-					) 
-					predicate
-				)* 
-		;
+//		|	B_COMMA^
+		) 
+		predicate
+	)* 
+;
+// Il faut absorber toutes les parentheses
+quantification	:		
+	(B_FORALL^ | B_EXISTS^)
+		(
+			(B_LPAREN B_LPAREN B_IDENTIFIER B_COMMA) =>
+				(B_LPAREN! q_quantification B_RPAREN!)
+		|	(B_LPAREN B_IDENTIFIER B_COMMA) =>
+				(q_quantification)
+		|	(B_LPAREN B_IDENTIFIER B_POINT) =>
+				(B_LPAREN! q_quantification B_RPAREN!)
+		|	(B_LPAREN B_LPAREN B_IDENTIFIER B_RPAREN) =>
+				(B_LPAREN! q_quantification B_RPAREN!)	
+		|	(B_LPAREN B_IDENTIFIER B_RPAREN) =>
+				(q_quantification)	
+		|	(B_IDENTIFIER) =>
+				(q_quantification)
+		)
+;
+
+q_quantification:
+        alist_var 
+        B_POINT!
+        B_LPAREN! 
+            expression 
+        B_RPAREN!
+;
+
+// Attention il peut y avoir des parentheses
+// Mais on les gardes pas
+
+// Il y a de nombreux cas posant des pb d'ambiguite
+//
+q_lambda	:	
+        (	B_LAMBDA^
+        |	"PI"^
+        |	"SIGMA"^
+        |	"UNION"^
+        |	"INTER"^
+        )	
+        (
+        	(B_LPAREN B_LPAREN B_IDENTIFIER B_COMMA)  =>	(B_LPAREN! q_operande B_RPAREN!)
+        |	(B_LPAREN B_IDENTIFIER B_COMMA)           =>	(q_operande)
+        |	(B_LPAREN B_IDENTIFIER B_POINT)           =>	(B_LPAREN! q_operande B_RPAREN!)
+        |	(B_LPAREN B_LPAREN B_IDENTIFIER B_RPAREN) =>	(B_LPAREN! q_operande B_RPAREN!)	
+        |	(B_LPAREN B_IDENTIFIER B_RPAREN)          =>	(q_operande)	
+        |	(B_IDENTIFIER)                            =>	(q_operande)
+        )
+;
+
+
+// ATTENTION
+// A verifier plus tard si on a predicate ou expression
+q_operande	:
+        alist_var
+        B_POINT!
+        B_LPAREN!
+            expression
+        B_SUCH^
+            expression
+        B_RPAREN!
+;
+
+// Some usefull list of specific objects
+
+/**
+ * Is_rec 	is applicable for no typing predicate
+ * Is_record    is applicable for    typing predicate (expression)
+ **/
+
+is_struct	: 
+        "struct"^ 
+            B_LPAREN! 
+                listRecord 
+            B_RPAREN!
+;
+
+is_record	:
+        is_rec
+    |	is_struct
+;
+
+listRecord	:
+        a_record 
+        (   
+            B_COMMA^ 
+            a_record
+        )*
+;
+
+list_identifier	:
+        B_IDENTIFIER  
+        ( 
+            B_COMMA^ 
+            B_IDENTIFIER 
+        )*
+;
+alist_var:
+	(B_LPAREN) =>	B_LPAREN^   	list_identifier B_RPAREN!
+|					list_identifier 
+;
+
+list_New_Predicate:
+        new_predicate
+        (
+            B_COMMA^ 
+            new_predicate
+        )*
+;
+
+new_predicate	:
+        expression
+        (
+            (	B_SEMICOLON^
+            |	B_PARALLEL^
+            ) 
+            predicate
+        )* 
+;
+
+
+/**
+ *
+ * Attention a ne pas mettre n'importe quoi ....
+ *	- ne pas oublie que ca peut etre un autre record (01/2001)
+ *
+ * On change le : en SELECTOR pour retirer les conflits dans les treewalker
+ **/
+
+a_record	:	
+	(B_IDENTIFIER B_INSET^) => B_IDENTIFIER a:B_INSET^ {#a.setType(B_SELECTOR);} pfunctional_set
+|	pfunctional_set
+|	is_struct
+;
+
+
 
 
 protected
-basic_sets	:		"INT"
-			|	"INT1"
-			|	"INTEGER"
-			|	"INTEGER1"
-			|	"BOOL"
-			|	"NAT"
-			|	"NAT1"
-			|	"NATURAL"
-			|	"NATURAL1"
-		;
+basic_sets:
+	"INT"
+|	"INT1"
+|	"INTEGER"
+|	"INTEGER1"
+|	"BOOL"
+|	"NAT"
+|	"NAT1"
+|	"NATURAL"
+|	"NATURAL1"
+;
 
 // Somes imaginaries tokens for conflict
-dummy 		:
-				UNARY_ADD
-			|	UNARY_MINUS
-		;
+dummy :
+	UNARY_ADD
+|	UNARY_MINUS
+|	ELEM_SET
+|	LIST_VAR
+|	APPLY_TO
+|	PARENT
+|	B_SELECTOR
+;
 
 
 // My Predicate lexer
 //--------------------
+
+/**
+ * @author <a href="mailto:jl.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
+ **/
 
 class PredicatLexer extends Lexer;
 options 

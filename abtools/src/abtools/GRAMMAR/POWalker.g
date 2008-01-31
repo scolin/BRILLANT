@@ -5,7 +5,7 @@
 // 	File		:	POWalker.g
 //	Descripton	:	PO Tree Walker for Another's B Parser written in ANTLR
 //	
-//	Copyright 2000-2005 Boulanger Jean-Louis
+//	Copyright 2000-2007 Boulanger Jean-Louis
 //
 
 // Releases
@@ -51,8 +51,8 @@ class POWalker extends TreeParser;
 options
 {
 	importVocab 	= PO_GSL;
-    buildAST 	    = false;
-    ASTLabelType 	= "MyNode";
+    	buildAST 	= false;
+    	ASTLabelType 	= "MyNode";
  
         // Copied following options from java grammar.
     codeGenMakeSwitchThreshold = 3;
@@ -108,7 +108,7 @@ options
 	void initializeString()
 	{
 		myBuffer = new StringBuffer();
-        printToString("<?xml version=\"1.0\" encoding=\"ISO-8859-1\" ?>\n");
+        	printToString("<?xml version=\"1.0\" encoding=\"ISO-8859-1\" ?>\n");
 	}
 
 	void finalizeString()
@@ -154,18 +154,18 @@ analyze_APO:
 ;
 
 a_record	:	
-    #(B_SELECTOR 
-        B_IDENTIFIER
-        predicate
-    )
+	#(B_SELECTOR 
+		B_IDENTIFIER
+		predicate
+    	)
 |	predicate			
 ;
 
 listrecord	:
-    #(B_COMMA 
-        listrecord
-        a_record
-    )
+	#(B_COMMA 
+		listrecord
+        	a_record
+    	)
 |	a_record
 ;
 
@@ -892,15 +892,15 @@ basic_sets	:
 }
 
 (
-    "INT"			    {printToString("<INT>");}
+    "INT"			    	{printToString("<INT>");}
 |	"INTEGER"			{printToString("<INTEGER>");}
 |	"BOOL"   			{printToString("<BOOL>");}
 |	"NAT"    			{printToString("<NAT>");}
-|	"NAT1"	    		{printToString("<NAT1>");}
+|	"NAT1"	    			{printToString("<NAT1>");}
 |	"NATURAL"			{printToString("<NATURAL>");}
 |	"NATURAL1"			{printToString("<NATURAL1>");}
 |	"STRING"			{printToString("<STRING>");}
-|	B_EMPTYSET          {printToString("<SetEmpty>");}
+|	B_EMPTYSET         		{printToString("<SetEmpty>");}
 )
 {
    printToString("</SetPredefined>");
@@ -984,11 +984,10 @@ list_var:
 }
 
 (
-    #(B_LPAREN
-        list_identifier
+	#(B_LPAREN
+        	list_identifier
 	)   
-|
-    list_identifier 
+	|	list_identifier 
 )
 
 {

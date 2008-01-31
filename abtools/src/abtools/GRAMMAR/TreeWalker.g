@@ -5,7 +5,7 @@
 // 	File		:	TreeWalker.g
 //	Descripton	:	Tree Walker for Another's B Parser written in ANTLR
 //	
-//	Copyright 2000-2005 Boulanger Jean-Louis
+//	Copyright 2000-2007 Boulanger Jean-Louis
 //
 
 // Releases

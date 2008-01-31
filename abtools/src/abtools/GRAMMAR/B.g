@@ -1,13 +1,13 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis
-//  Email       :   jean.louis.boulanger@wanadoo.fr
+//  	Email       	:   	jean.louis.boulanger@wanadoo.fr
 // 	File		:	B.g
 //	Date		:	Creation 11/10/1999
 //	Descripton	:	Another B Parser written in ANTLR 2.7.0 and more
 //
 //	
-//	Copyright 1999-2007 Boulanger Jean-Louis
+//	Copyright 1999-2008 Boulanger Jean-Louis
 //
 
 // Releases
@@ -702,7 +702,7 @@ invariant	:
 
 cvariables	:
         (
-            "HIDDEN_VARIABLES"^
+            	"HIDDEN_VARIABLES"^
         |	"CONCRETE_VARIABLES"^
         )
         listIdentifier
@@ -802,7 +802,7 @@ formalText_mch	:
 
 definitions_ref_bis:
 		"DEFINITIONS"! 
-            list_def_ref
+            	list_def_ref
 ;
 
 definitions_ref	:
@@ -952,11 +952,11 @@ formalText_imp	:
 
 assertions	:
         "ASSERTIONS"^ 
-            list_assertions
+        list_assertions
 ;
 
 list_assertions	:
-		expression 
+	expression 
         (
             B_SEMICOLON^ 
             expression
@@ -965,15 +965,15 @@ list_assertions	:
 
 initialisation_mch:
         "INITIALISATION"^ 
-            t1:substitution_mch
+        t1:substitution_mch
 {
 	previous_gop.putINIT(#t1);	// We memorize the node Invariant for GOP
 }
     ;
 
 initialisation_ref:
-		"INITIALISATION"^ 
-            t1:parallele_ref
+	"INITIALISATION"^ 
+        t1:parallele_ref
 {
 	previous_gop.putINIT(#t1);	// We memorize the node Invariant for GOP
 }
@@ -1016,7 +1016,7 @@ operations_ref	:
     ;
 
 listOperationRef:
-		operationRef 
+	operationRef 
         (
             B_SEMICOLON^ 
             operationRef
@@ -1024,7 +1024,7 @@ listOperationRef:
     ;
 
 operationRef	:
-		operationHeader 
+	operationHeader 
         c:B_EQUAL^ 
 // declarations are ambiguous with "a=b"
 {
@@ -1689,8 +1689,8 @@ var_ref		:
         "END"!
 		;
 
-var_imp		:
-		"VAR"^
+var_imp	:
+	"VAR"^
             listIdentifier
         "IN"!
             sequential

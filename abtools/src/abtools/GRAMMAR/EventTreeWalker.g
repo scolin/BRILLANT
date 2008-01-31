@@ -6,7 +6,7 @@
 //	Descripton	:	Tree Walker for Another's B Parser written in ANTLR
 //				    for B Event
 //	
-//	Copyright 2000-2004 Boulanger Jean-Louis
+//	Copyright 2000-2008 Boulanger Jean-Louis
 //
 
 // Releases

@@ -6,7 +6,7 @@
 
 //	Descripton	:	Tree Walker that generate BXML written in ANTLR
 //	
-//	Copyright 2000-2005 Boulanger Jean-Louis
+//	Copyright 2000-2008 Boulanger Jean-Louis
 //
 
 // Releases
@@ -32,6 +32,10 @@
 //
 //  August   2005       v1.2
 //      - Pretty printing
+//
+//  January 2008 v1.3
+//      - pretty printing
+//      - finalization of XML generation
 
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
@@ -57,9 +61,9 @@ header
 	import antlr.debug.misc.*;
 	import antlr.DumpASTVisitor;
 
-    import abtools.ANTLR_TOOLS.*;
-    import abtools.PRINTING.*;
-    import abtools.DEBUGGING.*;
+	import abtools.ANTLR_TOOLS.*;
+	import abtools.PRINTING.*;
+	import abtools.DEBUGGING.*;
 }
 
 // Define a Tree Walker
@@ -69,12 +73,12 @@ class BXML extends POWalker;
 options
 {
 	importVocab 	= BSystem;
-    buildAST 	    = false;
-    ASTLabelType 	= "MyNode";
+	buildAST 	= false;
+	ASTLabelType 	= "MyNode";
  
     // Copied following options from java grammar.
-    codeGenMakeSwitchThreshold = 3;
-    codeGenBitsetTestThreshold = 4;
+	codeGenMakeSwitchThreshold = 3;
+	codeGenBitsetTestThreshold = 4;
     
 	k = 1;
 }
@@ -83,7 +87,7 @@ options
 
 {
 // module
-    private String module ="BXML.g";
+	private String module ="BXML.g";
 
 // Error Management
 	ErrorMessage errors = new ErrorMessage();
@@ -110,8 +114,8 @@ options
 	
 	public	StringBuffer myBuffer;
 
-    public String toString()
-    {
+    	public String toString()
+    	{
 		return myBuffer.toString();
 	}
  
@@ -123,25 +127,25 @@ options
 	void finalizeString()
 	{
 
-        System.out.println(myBuffer.toString());
+        	System.out.println(myBuffer.toString());
 		// au cas ou ....
 	}
 
 	void printToString(String st)
 	{
-        debug.print(st);
-        myBuffer.append(st);
+        	debug.print(st);
+        	myBuffer.append(st);
  	}
 
 	void printToStringln(String st)
 	{
-        debug.println(st);
-        myBuffer.append(st+"\n");
+        	debug.println(st);
+        	myBuffer.append(st+"\n");
 	}
 
 	void printToString(MyNode node)
 	{
-	 debug.print(node.toString());
+		debug.print(node.toString());
 
 	 if (node==null)
 	 {
@@ -155,15 +159,15 @@ options
 
 	void printToStringln(MyNode node)
 	{
-	 debug.println(node.toString());
+	 	debug.println(node.toString());
 
 	 if (node==null)
 	 {
-	     errors.Internal(module, " Treewalker PB it's a null node");
+	     	errors.Internal(module, " Treewalker PB it's a null node");
 	 }
 	 else 
 	 {
-         myBuffer.append(node.getText()+"\n");
+         	myBuffer.append(node.getText()+"\n");
 	 }
  	}
 
@@ -180,14 +184,14 @@ composant 	:
 	initializeString();
 	printToStringln("<AMN>");
 }
-        (
-            machine
-        |	refinement
-        |	implementation
-        )
+(
+	machine
+|	refinement
+|	implementation
+)
 {
 	printToStringln("</AMN>");
-	initializeString();
+	finalizeString();
 }
 ;
 
@@ -199,11 +203,9 @@ composant 	:
 machine:
     #("MACHINE"
 {
-	
 	printToStringln("<MACHINE>");
-
 }
-        entete_composant
+        head_component
         clauses
 {
 	printToString("</MACHINE>");
@@ -217,7 +219,7 @@ refinement      :
 	
 	printToStringln("<REFINEMENT>");
 }
-        entete_composant
+	head_component
         clauses
 {
 	printToString("</REFINEMENT>");
@@ -228,10 +230,9 @@ refinement      :
 implementation  :	
     #("IMPLEMENTATION"                   
 {
-	
 	printToStringln("<IMPLEMENTATION>");
 }
-        entete_composant
+        head_component
         clauses
 {
 	printToString("</IMPLEMENTATION>");
@@ -239,7 +240,7 @@ implementation  :
     )
 ;
 
-entete_composant :
+head_component :
 {
 	printToString("<HEAD>");
 }
@@ -254,48 +255,69 @@ entete_composant :
  **/
 
 paramName	:
-    #(B_LPAREN 
-        paramName
 {
-	printToString("<Parameters>");
+	printToString("<paramName>");
 } 
+(
+    #(B_LPAREN 
+{
+	printToString("<B_LPAREN>");
+} 
+        paramName
         listTypedIdentifier
 {
-	printToString("</Parameters>");
+	printToString("</B_LPARENT>");
 }
     )			
-|   name1:an_id
+|   an_id
+)
 {
-	printToString("<NAME>");
-	printToString(name1);
-	printToString("</NAME>");
-}
+	printToString("</paramName>");
+} 
 ;
 
 clauses		: 
+{
+	printToString("<clauses>");
+} 
         (   
             clause
         )*
+{
+	printToString("</clauses>");
+} 
 ;
 
 clause		:
-                constraints
-        |	    refines 
-        |      	link
-        |	    sets
-        |      	values
-        |      	constants
-        |      	properties
-        |      	variables
-        |      	invariant
-        |      	assertions
-        |      	definitions
-        |      	initialisation
-        |      	operations  
+{
+	printToString("<clause>");
+}
+( 
+	constraints
+|	refines 
+|      	link
+|	sets
+|      	values
+|      	constants
+|      	properties
+|      	variables
+|      	invariant
+|      	assertions
+|      	definitions
+|      	initialisation
+|      	operations  
+)
+{
+	printToString("<clause>");
+} 
 ;
 
 
-listTypedIdentifier: 	
+listTypedIdentifier:
+{
+	printToString("<listTypedIdentifier>");
+}
+(
     #(B_COMMA
 {
 	printToString("<ListIdent>");
@@ -307,17 +329,35 @@ listTypedIdentifier:
 }	
     )	
 |	typedIdentifier
+)
+{
+	printToString("</listTypedIdentifier>");
+}
 ;
 
 /**
  * a voir avec GM
  **/
 typedIdentifier	:
+{
+	printToString("<typedIdentifier>");
+}
+(
     #(B_INSET
+{
+	printToString("<B_INSET>");
+}
         nameRenamed
         predicate 
+{
+	printToString("</B_INSET>");
+}
     )	
 |	nameRenamed
+)
+{
+	printToString("</typedIdentifier>");
+}
 ;
 
 constraints	:	
@@ -332,8 +372,8 @@ constraints	:
     )
 ;
 
-link		:		
-    uses 
+link	:		
+    	uses 
 |	includes
 |	sees
 |	extendeds
@@ -391,24 +431,49 @@ sees:
 
 // BJL
 // A verifier l'impression des listes
-listNames	:	
-    #(B_COMMA 
-        listNames
+listNames	:
 {
-	printToString(",");
+	printToString("<listNames>");
+}
+(
+    #(B_COMMA 
+{
+	printToString("<B_COMMA>");
 } 
+        listNames
         nameRenamed
+{
+	printToString("</B_COMMA>");
+} 
 )
 |	nameRenamed
+)
+{
+	printToString("</listNames>");
+}
 ;
 
-listInstanciation:	
+listInstanciation:
+{
+	printToString("<listInstanciation>");
+}
+(
     #(B_COMMA 
+{
+	printToString("<B_COMMA>");
+} 
         listInstanciation
         paramRenameValuation
+{
+	printToString("</B_COMMA>");
+} 
     )
 |
     paramRenameValuation
+)
+{
+	printToString("<listInstanciation>");
+}
 ;
 
 paramRenameValuation :
@@ -416,8 +481,14 @@ paramRenameValuation :
 	printToStringln("<Declaration>");
 }
     #(B_LPAREN 
+{
+	printToString("<B_PARENT>");
+} 
             paramRenameValuation
             list_New_Predicate
+{
+	printToString("</B_PARENT>");
+} 
      )
 |	nameRenamed
 {
@@ -452,12 +523,12 @@ promotes	:
 refines		:	
     #("REFINES"				
 {
-	printToStringln("<Refine>");
+	printToStringln("<Refines>");
 }
         name:an_id
 {
 	printToStringln(name);
-	printToStringln("</Refine>");
+	printToStringln("</Refines>");
 }
     )
 ;
@@ -528,206 +599,295 @@ sets :
 
 sets_declaration:
 {
-	printToStringln("<Declaration>");
+	printToStringln("<sets_declaration>");
 }
 	(
-			#(B_SEMICOLON  
+			#(B_SEMICOLON
+{
+	printToStringln("<B_SEMICOLON>");
+}  
 				sets_declaration
 				sets_declaration
+{
+	printToStringln("</B_SEMICOLON>");
+} 
 			)	
 			|
 			#(B_COMMA
+{
+	printToStringln("<B_COMMA>");
+} 
 				sets_declaration 
 				sets_declaration
+{
+	printToStringln("</B_COMMA>");
+} 
 			)
 			|	set_declaration	
 	)
 {
-	printToStringln("</Declaration>");
+	printToStringln("</sets_declaration>");
 }
 		;
 
-set_declaration :	
-    #(B_EQUAL 
-        set:an_id
+set_declaration :
 {
-	printToString(set);
-	printToString("=");
-}
+	printToStringln("<set_declaration>");
+} 
+(	
+    #(B_EQUAL 
+{
+	printToStringln("<B_EQUAL>");
+} 
+        an_id
         valuation_set
+{
+	printToStringln("</B_EQUAL>");
+} 
     )
 |	
-    name:an_id
+    	an_id
+)
 {
-	printToString(name);
-}
+	printToStringln("<set_declaration>");
+} 
 ;
 
 // (01/2001)
 is_record	:
-    #(t1:"rec"
+    #("rec"
 {
-	printToString(t1.getText());
-	printToString("(");
+	printToStringln("<rec>");
 }
         listrecord
 {
-	printToString(")");
-}
+	printToStringln("</rec>");
+} 
     )
 |
-    #(t01:"struct"
+    #("struct"
 {
-	printToString(t01.getText());
-	printToString("(");
+	printToStringln("<struct>");
 }
         listrecord
 {
-	printToString(")");
+	printToString("</struc>");
 }
     )
 ;
 
-valuation_set	:	
-    #(B_CURLYOPEN
+valuation_set	:
 {
-	printToString("{");
+	printToString("<valuation_set>");
+}
+(
+    	#(B_CURLYOPEN
+{
+	printToString("<B_CURLYOPEN>");
 }
         list_couple
 {
-	printToString("}");
+	printToString("</B_CURLYOPEN>");
 }
 )
-|   is_record
-|	#(t2:B_MULT 
-        valuation_set
+|   	is_record
+|	#(B_MULT 
 {
-	printToString(t2.getText());
+	printToString("<B_MULT>");
 }
         valuation_set
+        valuation_set
+{
+	printToString("</B_MULT>");
+}
 )
-|   #(t3:B_ADD 
-        valuation_set
+|   	#(B_ADD 
 {
-	printToString(t3.getText());
+	printToString("<B_ADD>");
 }
         valuation_set
+        valuation_set
+{
+	printToString("</B_ADD>");
+}
     )
-|	#(t4:B_MINUS 
-        valuation_set
+|	#(B_MINUS 
 {
-	printToString(t4.getText());
+	printToString("<B_MINUS>");
 }
         valuation_set
+        valuation_set
+{
+	printToString("</B_MINUS>");
+}
     )
-|	t5:an_id
-{
-	printToString(t5);
-}
+|	an_id
 |	basic_sets
+)
+{
+	printToString("</valuation_set>");
+}
 ;
 
-listrecord	:	
-    #(tt:B_COMMA 
-        listrecord
+listrecord	:
 {
-	printToString("\n"+",");
+	printToString("<listrecord>");
 }
+(	
+    #(B_COMMA 
+{
+	printToString("<B_COMMA>");
+} 
+        listrecord
         a_record
+{
+	printToString("</B_COMMA>");
+} 
     )
 |	a_record
+)
+{
+	printToString("</listrecord>");
+}
 ;
 
-list_couple	: 	
-    #(tt:B_COMMA 
-        list_couple
+list_couple	: 
 {
-	printToString(tt.getText());
+	printToString("<list_couple>");
 }
+(
+    #(B_COMMA 
+{
+	printToString("<B_COMMA>");
+} 
+        list_couple
         couple 
+{
+	printToString("</B_COMMA>");
+} 
     )
 |	couple
+)
+{
+	printToString("</list_couple>");
+}
 ;
 
-couple		:	
-    #(t1:B_MAPLET 
-        a_set_value
+couple		:
 {
-	printToString(t1.getText());
+	printToString("<couple>");
 }
-        a_set_value
-    )
-|   #(t2:B_LPAREN
+( 	
+    #(B_MAPLET
 {
-	printToString(t2.getText());
+	printToString("<B_MAPLET>");
+} 
+        a_set_value
+        a_set_value
+{
+	printToString("</B_MAPLET>");
+} 
+    )
+|   #(B_LPAREN
+{
+	printToString("<B_LPARENT>");
 }
         parent_couple
 {
-	printToString(")");
+	printToString("</B_LPARENT>");
 }
     )
 |	a_set_value
+)
+{
+	printToString("</couple>");
+} 
 ;
 
-parent_couple	:	
-    #(t1:B_MAPLET 
+parent_couple	:
+{
+	printToString("<parent_couple>");
+} 
+(	
+    #(B_MAPLET 
+{
+	printToString("<B_MAPLET>");
+} 
+        a_set_value
         a_set_value
 {
-	printToString(t1.getText());
-}
-        a_set_value
+	printToString("</B_MAPLET>");
+} 
     )
 |
-    #(t2:B_COMMA  
-        a_set_value
+    #(B_COMMA  
 {
-	printToString(t2.getText());
+	printToString("<B_COMMA>");
 }
         a_set_value
+        a_set_value
+{
+	printToString("</B_COMMA>");
+}
     )
 |	a_set_value
+)
+{
+	printToString("</parent_couple>");
+} 
 ;
 
 a_set_value	:
+{
+	printToString("<a_set_value>");
+}
+( 
     name:an_id
 {
 	printToString(name);
 }
-|   #(mi:B_MINUS 	
-            val1:B_NUMBER
+|   #(B_MINUS
 {
-	printToString(mi.getText());
-	printToString(val1);
+	printToString("<B_MINUS>");
+}
+        B_NUMBER
+{
+	printToString("</B_MINUS>");
 }
     )
-|	val:B_NUMBER
+|	B_NUMBER
+|	"TRUE"
+|	"FALSE"
+)
 {
-	printToString(val);
-}
-|	tr:"TRUE"
-{
-	printToString(tr.getText());
-}
-|	fa:"FALSE"
-{
-	printToString(fa.getText());
-}
+	printToString("</a_set_value>");
+} 
 ;
 
-a_record	:	
+a_record	:
+{
+	printToString("<a_record>");
+}
+(
     #(B_SELECTOR 
-        name:an_id
 {
-	printToString(name);
-	printToString(":");
+	printToString("<B_SELECTOR>");
 }
+        an_id
         predicate
+{
+	printToString("</B_SELECTOR>");
+}
     )
-|	predicate			
+|	predicate
+)
+{
+	printToString("</a_record>");
+}			
 ;
 
-values		:	
-    #(tt:"VALUES"
+values		:
+    #("VALUES"
 {
 	printToStringln("<Values>");
 }
@@ -738,25 +898,36 @@ values		:
     )
 ;
 
-list_valuation	:	
-    #(tt:B_SEMICOLON 
-        list_valuation 
+list_valuation	:
 {
-	printToString(tt.getText());
+	printToStringln("<list_valuation>");
+}	
+    #(B_SEMICOLON 
+{
+	printToStringln("<B_SEMICOLON>");
 }
+        list_valuation 
         set_valuation
+{
+	printToStringln("</B_SEMICOLON>");
+}
     )
 |	set_valuation
+{
+	printToStringln("</list_valuation>");
+}
 ;
 
 set_valuation	:
-    #(tt:B_EQUAL 
-        name:an_id
+    #(B_EQUAL 
 {
-	printToString(name);
-	printToString(tt.getText());
+	printToStringln("<B_EQUAL>");
 }
+        an_id
         new_set_or_constant_valuation
+{
+	printToStringln("</B_EQUAL>");
+}
     )
 ;
 
@@ -770,36 +941,40 @@ new_set_or_constant_valuation:
 ;
 
 set_interval_value:	
-    #(tt:B_EQUAL 
-        a:an_id
+    #(B_EQUAL 
 {
-	printToString(a);
-	printToString(tt.getText());
+	printToStringln("<B_EQUAL>");
 }
+        an_id
         interval_declaration
+{
+	printToStringln("</B_EQUAL>");
+}
     )
 ;
 
 interval_declaration:	
-    #(tt:B_RANGE 
-        predicate
+    #(B_RANGE 
 {
-	printToString(tt.getText());
+	printToStringln("<B_RANGE>");
 }
         predicate
+        predicate
+{
+	printToStringln("</B_RANGE>");
+}
     )
 ;
 
 set_rename_value:
-	#(tt:B_EQUAL 
-        name1:an_id
+	#(B_EQUAL 
 {
-	printToStringln(name1);
-	printToString(tt.getText());
+	printToStringln("<B_EQUAL>");
 }
-        name2:an_id
+        an_id
+        an_id
 {
-	printToStringln(name2);
+	printToStringln("</B_EQUAL>");
 }
     )
 ;
@@ -891,13 +1066,15 @@ definitions	:
 ;
 
 list_def	:	
-    #(tt:LIST_DEF
-        list_def
+    #(LIST_DEF
 {
-	printToStringln("");
-	printToString(tt.getText());
-} 
+	printToStringln("<LIST_DEF>");
+}
+        list_def
         definition
+{
+	printToStringln("</LIST_DEF>");
+}
     )
 |	definition
 ;
@@ -930,9 +1107,29 @@ definition	:
     ;
 
 formalText	:
+{
+	printToString("<EXP_DEF>");
+}
     #(EXP_DEF   predicate)
-|	#(SUBST_DEF instruction)
-|	operation
+{
+	printToString("</EXP_DEF>");
+}
+|
+{
+	printToString("<SUBST_DEF>");
+}
+	#(SUBST_DEF instruction)
+{
+	printToString("</SUBST_DEF>");
+}
+|
+{
+	printToString("<OP_DEF>");
+}
+	operation
+{
+	printToString("</OP_DEF>");
+}
     ;
 
 assertions	:	
@@ -948,12 +1145,15 @@ assertions	:
 ;
 
 list_assertions	:	
-    #(tt:B_SEMICOLON  
-        list_assertions
+    #(B_SEMICOLON
 {
-	printToString(tt.getText());
+	printToString("<B_SEMICOLON>");
 }
         list_assertions
+        list_assertions
+{
+	printToString("</B_SEMICOLON>");
+}
 )
 |	predicate
 ;
@@ -985,12 +1185,15 @@ System.out.println(myBuffer.toString());
 ;
 
 listOperation	:	
-    #(tt:B_SEMICOLON 
-        listOperation
+    #(B_SEMICOLON
 {
-	printToString(tt.getText());
+	printToString("<B_SEMICOLON>");
 }
+        listOperation
         operation
+{
+	printToString("</B_SEMICOLON>");
+}
     )
 |	operation
 ;
@@ -1013,7 +1216,7 @@ operationHeader	:
 	printToStringln("<Header>");
 }
 	(
-			#(tt:B_OUT
+			#(B_OUT
 {
 	printToStringln("<Results>");
 }
@@ -1305,22 +1508,30 @@ variant_or_no:
 ;
 
 list_equal	: 	
-    #(tt:B_AND 	
+    #(B_AND
+{
+    printToStringln("<B_AND>");
+}
         list_equal 
         an_equal
+{
+    printToStringln("<B_AND>");
+}
     )
 |	an_equal	
 ;
 
 an_equal:
-    #(tt:B_EQUAL 	
-        n1:an_id
 {
-	printToString(n1);
-	printToString("=");
+    printToStringln("<B_EQUAL>");
 }
+    #(B_EQUAL 	
+        an_id
         predicate
     )
+{
+    printToStringln("</B_EQUAL>");
+}
 ;
 
 // afin de prendre en compte 
@@ -1330,20 +1541,44 @@ an_equal:
 //	soit f (x)~
 
 func_call	: 	
-    #(t1:B_TILDE
-        func_call 			{printToString("~");}
-    )
-|   #(t2:APPLY_TO
-        func_call 			{printToString("[");} 
-        list_New_Predicate 		{printToString("]");}
-    )
-|   #(t3:B_LPAREN
-        func_call 			{printToString("(");}
-        list_New_Predicate		{printToString(")");}
-    )
-|   #(t4:B_QUOTEIDENT
-        func_call 			{printToString("'");}
+    #(B_TILDE
+{
+    printToStringln("<B_TILDE>");
+}
         func_call
+{
+    printToStringln("</B_TILDE>");
+}      
+    )
+|   #(APPLY_TO
+{
+    printToStringln("<APPLY_TO>");
+}
+        func_call
+        list_New_Predicate
+{
+    printToStringln("</APPLY_TO>");
+}
+    )
+|   #(B_LPAREN
+{
+    printToStringln("<B_LPAREN>");
+}
+        func_call
+        list_New_Predicate
+{
+    printToStringln("</B_LPAREN>");
+}
+    )
+|   #(B_QUOTEIDENT
+{
+    printToStringln("<B_QUOTEIDENT>");
+}
+        func_call
+        func_call
+{
+    printToStringln("<B_QUOTEIDENT>");
+}  
     )
 |   nameRenamed 
 ;
@@ -1362,24 +1597,39 @@ a_func_call	:
 
 afc	:
     #(FUNC_CALL_PARAM
-        afc 				{printToString("(");}
-        listPredicate 			{printToString(")");}
+{
+    printToStringln("<FUNC_CALL_PARAM>");
+}
+        afc
+        listPredicate
+{
+    printToStringln("</FUNC_CALL_PARAM>");
+}
      )
 |
     #(t1:B_QUOTEIDENT
-        afc 				{printToString(t1.getText());}
+{
+    printToStringln("<B_QUOTEIDENT>");
+}
         afc
+        afc
+{
+    printToStringln("</B_QUOTEIDENT>");
+}
     )
 |	nameRenamed
 ;
 
 list_func_call	:
     #(tt:B_COMMA
-        list_func_call
 {
-	printToString(tt.getText());
+    printToStringln("<B_COMMA>");
 }
+        list_func_call
         a_func_call
+{
+    printToStringln("</B_COMMA>");
+}
     )
 |	a_func_call
 ;
@@ -1393,43 +1643,52 @@ list_func_call	:
 //	soit 	P.R
 
 simple_affect	:	
-        #(t1:B_SIMPLESUBST 	
-				list_func_call
+#(B_SIMPLESUBST
 {
-	printToString(t1.getText());
+    printToStringln("<B_SIMPLESUBST>");
 }
-				predicate
-			)
-			|
-			#(t2:B_OUT	 	
-				list_func_call
+	list_func_call
+	predicate
 {
-	printToString(t2.getText());
-}
-				func_call
-			)
-			|
-			#(t3:INSET
-				list_func_call
-{
-	printToString(":(");
-}
-				predicate
-{
-	printToString(")");
+    printToStringln("</B_SIMPLESUBST>");
 }
 			)
-			|
-			#(t4:B_BECOME_ELEM
-			 	list_func_call
+|
+#(B_OUT
 {
-	printToString(t4.getText());
+    printToStringln("<B_OUT>");
 }
-				predicate
-			)
-			|
-			a_func_call
-		;
+	list_func_call
+	func_call
+{
+    printToStringln("</B_OUT>");
+}
+)
+|
+#(INSET
+{
+    printToStringln("<INSET>");
+}
+	list_func_call
+	predicate
+{
+    printToStringln("</INSET>");
+}
+)
+|
+#(B_BECOME_ELEM
+{
+    printToStringln("<B_BECOME_ELEM>");
+}
+	list_func_call
+	predicate
+{
+    printToStringln("</B_BECOME_ELEM>");
+}
+)
+|
+	a_func_call
+;
 
 
 an_id 	:
@@ -1440,9 +1699,7 @@ an_id 	:
 {
 	printToString("</Identifier>");
 }
-	;
-
-
+;
 
 // END Of FILE BXML.g
 

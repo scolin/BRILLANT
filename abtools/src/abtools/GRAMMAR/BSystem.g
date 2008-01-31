@@ -1,11 +1,11 @@
 
 // 
-// 	Author		:	Boulanger Jean-Louis	(jl.boulanger@wanadoo.fr)
+// 	Author		:	Boulanger Jean-Louis	(jean.louis.boulanger@wanadoo.fr)
 // 	File		:	BSystem.g
 //	Date		:	Creation 18/09/2001
 //	Descripton	:	Another B Parser written in ANTLR
 //	
-//	Copyright 2001-2005 Boulanger Jean-Louis
+//	Copyright 2001-2008 Boulanger Jean-Louis
 //
 
 // Releases

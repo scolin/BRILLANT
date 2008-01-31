@@ -1,12 +1,12 @@
 
 // 
 // 	Author		:	Boulanger Jean-Louis
-//  Email       :   jean.louis.boulanger@wanadoo.fr
+//  	Email       	:   	jean.louis.boulanger@wanadoo.fr
 // 	File		:	Substitution.g
 //	Descripton	:	A Substitution tools written in ANTLR 2.7.0 and more
 //
 //	
-//	Copyright 2001-2005 Boulanger Jean-Louis
+//	Copyright 2001-2008 Boulanger Jean-Louis
 //
 
 // Releases
@@ -948,7 +948,7 @@ a_record:
 
 // Somes imaginaries tokens for manipulate PO
 dummy:
-    GSL_SUCH
+    	GSL_SUCH
 |	GSL_FOR_SUCH
 |	GSL_GUARD
 |	GSL_BOUNDED
