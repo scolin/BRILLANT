@@ -1,0 +1,5 @@
+IMPLEMENTATION    TimeI
+
+REFINES           Time
+
+END
