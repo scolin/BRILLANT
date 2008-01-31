@@ -1,0 +1,41 @@
+
+
+Experience with the use of the B-Method in a large student project: 
+A Centralised Railway Control System.
+http://www-lsr.imag.fr/B98/education.html
+Michael Huynh, Alan Au and Puneet Jaiswal (1997) 
+
+Ken Robinson, University of New South Wales (Australia).
+
+  4847 2008-01-30 16:57 AllDefs.mch
+  2264 2008-01-30 16:57 ControlDefs0.mch
+  1106 2008-01-30 16:57 ControlDefs1.mch
+  2372 2008-01-30 16:57 ControlDefs2.mch
+    67 2008-01-30 16:57 ControlDefsI.imp
+   280 2008-01-30 16:57 ControlDefs.mch
+  1096 2008-01-30 16:57 Control_mathI.imp
+   695 2008-01-30 16:57 Control_math.mch
+ 11501 2008-01-30 16:57 ControlSystemAPII.imp
+  9364 2008-01-30 16:57 ControlSystemAPI.mch
+ 20598 2008-01-30 16:57 ControlSystemI.imp
+ 13183 2008-01-30 16:57 ControlSystem.mch
+ 23610 2008-01-30 16:57 RailNetI.imp
+  8654 2008-01-30 16:57 RailNet.mch
+   158 2008-01-30 16:57 RailSetsI.imp
+   381 2008-01-30 16:57 RailSets.mch
+    62 2008-01-30 16:57 ResponsesI.imp
+   781 2008-01-30 16:57 Responses.mch
+  2442 2008-01-30 18:18 Schedule.mch
+  2952 2008-01-30 17:21 Section.mch
+    99 2008-01-30 16:57 SectionSetsI.imp
+   146 2008-01-30 16:57 SectionSets.mch
+    67 2008-01-30 16:57 SystemDataI.imp
+   285 2008-01-30 16:57 SystemData.mch
+    53 2008-01-30 16:57 TimeI.imp
+   165 2008-01-30 16:57 Time.mch
+  1724 2008-01-30 16:57 TrainCalculationsI.imp
+   917 2008-01-30 16:57 TrainCalculations.mch
+  7759 2008-01-30 16:57 TrainComputerAPII.imp
+  6401 2008-01-30 16:57 TrainComputerAPI.mch
+  8043 2008-01-30 16:57 TrainComputerI.imp
+  7077 2008-01-30 16:57 TrainComputer.mch

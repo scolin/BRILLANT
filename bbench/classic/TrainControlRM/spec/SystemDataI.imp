@@ -1,0 +1,6 @@
+IMPLEMENTATION    SystemDataI
+
+REFINES           SystemData
+	
+
+END

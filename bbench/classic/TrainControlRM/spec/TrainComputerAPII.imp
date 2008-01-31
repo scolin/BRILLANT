@@ -1,0 +1,303 @@
+IMPLEMENTATION    TrainComputerAPII
+
+REFINES           TrainComputerAPI
+
+SEES              SystemData, Time, SectionSets, RailSets, 
+		  ControlDefs, Bool_TYPE, Responses,
+		  Section_fnc_ctx, Track_fnc_ctx, Crossover_fnc_ctx, Station_fnc_ctx,
+		  Nextsections_set_ctx, Tracksects_seq_ctx, Trackoffs_seq_ctx
+
+IMPORTS           TrainComputer(max_train_acc, stand_train_acc)
+
+PROMOTES	  return_speed, return_offset, return_track, 
+		  return_acc, return_acc_sgn, return_control_mode
+
+OPERATIONS
+
+  response , sect <-- start_sectionR(grad , leng , spd) = 
+      VAR ok IN
+	ok <-- more_sections_query;
+	IF ok = TRUE THEN
+	    sect <-- start_section(grad, leng, spd);
+	    response := OK
+	ELSE
+	    sect <-- any_section; response := NoMoreSectionTokens
+	END
+      END;
+
+  response , sect <-- next_sectionR(p_sect , grad , leng , spd) = 
+      VAR oka, okb IN
+	sect <-- any_section;
+	oka <-- section_exists_query(p_sect);
+	okb <-- more_sections_query;
+        IF oka = FALSE THEN
+	   response := NoSuchPreviousSection
+	ELSIF okb = FALSE THEN
+	   response := NoMoreSectionTokens
+	ELSE
+	   sect <-- next_section(p_sect, grad, leng, spd);
+	   response := OK
+	END
+      END;
+	   
+  response , sect <-- merge_sectionR(p_sect1 , p_sect2 , grad , leng , spd) = 
+      VAR oka, okb, okc IN
+	sect <-- any_section;
+	oka <-- section_exists_query(p_sect1);
+	okb <-- section_exists_query(p_sect2);
+	okc <-- more_sections_query;
+	IF oka = FALSE THEN
+	   response := NoSuchPreviousSection1
+	ELSIF okb = FALSE THEN
+	   response := NoSuchPreviousSection2
+	ELSIF okc = FALSE THEN
+	   response := NoMoreSectionTokens
+	ELSE
+	   sect <-- merge_section(p_sect1, p_sect2,  grad, leng, spd);
+	   response := OK
+	END
+      END;
+
+  response , grad <-- section_gradientR(sect) = 
+      VAR ok IN
+	ok <-- section_exists_query(sect);
+	IF ok = TRUE THEN
+	   grad <-- section_gradient(sect);
+	   response := OK 
+	ELSE
+	   grad := 1;  response := NoSuchSection
+	END
+      END; 
+
+  response , leng <-- section_lengthR(sect) = 
+      VAR ok IN
+	ok <-- section_exists_query(sect);
+	IF ok = TRUE THEN
+	   leng <-- section_length(sect);
+	   response := OK
+	ELSE
+	   leng := 1;  response := NoSuchSection
+	END
+      END;
+
+  response , spd <-- section_speedlimitR(sect) = 
+      VAR ok IN
+	ok <-- section_exists_query(sect);
+	IF ok = TRUE THEN
+	   spd <-- section_speedlimit(sect);
+	   response := OK
+	ELSE
+	   spd := 1; response := NoSuchSection
+	END
+      END;
+
+  response , trck <-- new_trackR(dir) = 
+      VAR ok IN
+	ok <-- more_tracks_query;
+	IF ok = TRUE THEN
+	   trck <-- new_track(dir);
+	   response := OK
+	ELSE
+	   trck <-- any_track; response := NoMoreTrackTokens
+	END
+      END;  
+
+  response <-- extend_trackR(trk , sect) = 
+      VAR oka, okb, okc, okd IN
+	response := NoSuchTrack;
+	oka <-- track_exists_query(trk);
+	okb <-- section_exists_query(sect);
+	okc <-- track_section_query(trk, sect);
+	okd <-- extend_track_query(sect, trk);
+	IF oka = FALSE THEN
+	    response := NoSuchTrack
+	ELSIF okb = FALSE THEN
+	    response := NoSuchSection
+	ELSIF okc = TRUE THEN
+	    response := TrackAlreadyLaidSection
+	ELSIF okd = FALSE THEN
+	    response := SectionsNotConnected
+	ELSE
+	    extend_track(trk, sect);
+	    response := OK
+	END
+      END;
+
+  response , stat <-- new_stationR(trk , off) = 
+      VAR oka, okb, okc IN
+	stat <-- any_station; 
+	oka <-- track_exists_query(trk);
+	okb <-- valid_offset_query(trk, off);
+	okc <-- more_stations_query;
+	IF oka = FALSE THEN
+	    response := NoSuchTrack
+	ELSIF okb = FALSE THEN
+	    response := InvalidOffset
+	ELSIF okc = FALSE THEN
+	    response := NoMoreStationTokens
+	ELSE
+	    stat <-- new_station(trk, off);
+	    response := OK
+	END
+      END;
+	    
+  response , cross <-- add_crossoverR(trk , off , end) = 
+      VAR oka, okb, okc, okd, oke, okf IN
+	cross <-- any_crossover; 
+	oka <-- track_exists_query(trk);
+	okb <-- track_exists_query(end);
+	okc <-- valid_offset_query(trk, off + 1);
+	okd <-- more_crossovers_query;
+	oke <-- same_dir_query(trk, end);
+	IF oka = FALSE THEN
+	    response := NoSuchTrack
+	ELSIF okb = FALSE THEN
+	    response := NoSuchEnd
+	ELSIF okc = FALSE THEN
+	    response := InvalidOffset
+	ELSIF okd = FALSE THEN
+	    response := NoMoreCrossTokens
+	ELSIF trk = end THEN
+	    response := CrossToSameTrack
+	ELSIF oke = FALSE THEN
+	    response := DifferentDir
+	ELSE
+	    /* this precondition depends on above preconditions! Or else 
+	       segmentation fault. */
+	    okf <-- add_crossover_query(trk, off, end);
+	    IF okf = FALSE THEN
+	        response := ImpossibleCross
+	    ELSE
+	        cross <-- add_crossover(trk, off, end);
+	        response := OK
+	    END
+        END
+      END; 
+
+  response <-- connect_crossR(cross) = 
+      VAR oka, okb IN
+	oka <-- cross_exists_query(cross);
+	okb <-- connect_cross_query(cross);
+	IF oka = FALSE THEN
+	    response := NoSuchCross
+	ELSIF okb = FALSE THEN
+	    response := UnsafeToConnect
+	ELSE
+	    connect_cross(cross);
+	    response := OK
+	END
+      END;
+
+  response <-- disconnect_crossR(cross) = 
+      VAR ok IN
+	ok <-- cross_exists_query(cross);
+	IF ok = TRUE THEN
+	    disconnect_cross(cross);
+	    response := OK
+	ELSE
+	    response := NoSuchCross
+	END
+      END; 
+
+  response , sect , off <-- track_queryR(trk , ii) = 
+      VAR oka, okb IN
+	sect <-- any_section; off := 1; 
+	oka <-- track_exists_query(trk);
+	okb <-- tracksiz_query(trk, ii);
+	IF oka = FALSE THEN
+	    response := NoSuchTrack
+	ELSIF okb = FALSE THEN
+	    response := SequenceOutOfBounds
+	ELSE
+	    sect, off <-- track_query(trk, ii);
+	    response := OK
+	END
+      END;
+
+  response, new_trk, new_off <-- new_train_positionR(trk, off, dist) = 
+      VAR oka, okb, okc IN
+	new_trk <-- any_track; new_off := 1;
+	oka <-- track_exists_query(trk);
+	okb <-- valid_offset_query(trk, off);
+	okc <-- tracksiz_query(trk, 1);
+	IF oka = FALSE THEN
+	    response := NoSuchTrack
+	ELSIF okb = FALSE THEN
+	    response := InvalidOffset
+	ELSIF okc = FALSE THEN
+	    response := EmptyTrack
+	ELSE
+	    new_trk, new_off <-- new_train_position(trk, off, dist);
+	    response := OK
+	END
+      END; 
+
+  response , send_trk , m_acc , s_acc <-- request_initR(trk) = 
+      VAR oka, okb, okc IN
+	send_trk <-- any_track; m_acc := 1; s_acc := 1;
+	oka <-- track_exists_query(trk);
+	okb <-- tracksiz_query(trk, 1);
+	okc <-- control_mode_query(begin);
+	IF oka = FALSE THEN
+	    response := NoSuchTrack
+	ELSIF okb = FALSE THEN
+	    response := EmptyTrack
+	ELSIF okc = FALSE THEN
+	    response := NotBeginMode
+	ELSE
+	    send_trk, m_acc, s_acc <-- request_init(trk);
+	    response := OK
+	END
+      END;
+	     
+  response <-- init_trainR(idd) = 
+      VAR ok IN
+	ok <-- control_mode_query(init_pending);
+	IF ok = TRUE THEN
+	   init_train(idd);
+	   response := OK
+	ELSE
+	   response := NotInitMode
+	END
+      END; 
+
+  response <-- state_updateR(tme) = 
+      VAR oka, okb IN
+	oka <-- control_mode_query(deacc_override);
+	okb <-- control_mode_query(manual);
+	IF oka = TRUE or okb = TRUE THEN
+	    state_update(tme);	
+	    response := OK
+	ELSE
+	    response := NotTrainMode
+	END
+      END;	
+
+  response <-- receive_instructionR(mode , spd) = 
+      VAR oka, okb IN
+	oka <-- control_mode_query(deacc_override);
+	okb <-- control_mode_query(manual);
+	IF oka = FALSE & okb = FALSE THEN
+	    response := NotTrainMode
+	ELSIF mode /= deacc_override & mode /= manual THEN
+	    response := ParamNotTrainMode
+	ELSE
+	    receive_instruction(mode, spd);
+	    response := OK
+	END
+      END;
+
+  response , new_acc , new_sgn <-- computer_change_accR(acc , sgn) = 
+      BEGIN
+	new_acc := 1; new_sgn := zero;
+	IF acc > max_train_acc THEN
+	    response := OverMaxAcc
+	ELSIF (sgn = zero & acc /= 0) or (sgn /= zero & acc = 0) THEN
+	    response := SgnAccErr
+	ELSE
+	    new_acc, new_sgn <-- computer_change_acc(acc, sgn);
+	    response := OK
+	END
+      END 
+
+END

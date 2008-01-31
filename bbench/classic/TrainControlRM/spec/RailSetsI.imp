@@ -1,0 +1,9 @@
+IMPLEMENTATION    RailSetsI
+
+REFINES           RailSets
+
+PROPERTIES	  maxtrack = 1000 &
+		  maxstation = 1000 &
+		  maxcross = 1000 &
+		  maxtrain = 1000
+END

@@ -1,0 +1,78 @@
+IMPLEMENTATION    
+	TrainCalculationsI
+
+REFINES  
+	TrainCalculations
+
+IMPORTS           
+	calc_Nvar(10000000)
+
+OPERATIONS
+
+	val <-- calc_plus_times(aa,bb,cc) = 
+	BEGIN
+                calc_STO_NVAR(cc);
+                calc_MUL_NVAR(bb);
+                calc_ADD_NVAR(aa);
+		val <-- calc_VAL_NVAR
+        END;
+
+
+	val <-- calc_minus_times(aa,bb,cc) = 
+	VAR temp_term IN
+                calc_STO_NVAR(cc);
+                calc_MUL_NVAR(bb);
+                temp_term <-- calc_VAL_NVAR;
+                calc_STO_NVAR(aa);
+                calc_SUB_NVAR(temp_term);
+		val <-- calc_VAL_NVAR
+        END;
+
+
+	val <-- calc_time(vv,uu,aa) = 
+	BEGIN 
+		calc_STO_NVAR(vv);
+		calc_SUB_NVAR(uu);
+		calc_DIV_NVAR(aa);
+		val <-- calc_VAL_NVAR
+	END;
+
+	val <-- calc_dist(spd,ttx,tt) = 
+	BEGIN
+		calc_STO_NVAR(ttx);
+	    	calc_SUB_NVAR(tt);
+		calc_MUL_NVAR(spd);
+		val <-- calc_VAL_NVAR
+	END;
+
+	val <-- calc_accelerating_dist(acc,spd,tme) = 
+	VAR temp_term IN
+                calc_STO_NVAR(spd);
+                calc_MUL_NVAR(tme);
+                temp_term <-- calc_VAL_NVAR;
+                calc_STO_NVAR(acc);
+                calc_MUL_NVAR(tme);  
+                calc_MUL_NVAR(tme);
+                calc_DIV_NVAR(2);
+                calc_ADD_NVAR(temp_term);
+                val <-- calc_VAL_NVAR
+        END;
+
+	val <-- calc_deaccelerating_dist(acc,spd,tme) = 
+	VAR temp_term IN
+                calc_STO_NVAR(acc);
+                calc_MUL_NVAR(tme);
+                calc_MUL_NVAR(tme);
+                calc_DIV_NVAR(2);
+                temp_term <-- calc_VAL_NVAR;
+                calc_STO_NVAR(spd);
+                calc_MUL_NVAR(tme);
+                calc_SUB_NVAR(temp_term);
+                val <-- calc_VAL_NVAR
+        END
+END
+
+
+
+
+

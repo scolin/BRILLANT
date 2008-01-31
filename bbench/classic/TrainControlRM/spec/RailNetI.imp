@@ -1,0 +1,753 @@
+IMPLEMENTATION    
+	RailNetI
+
+REFINES           
+	RailNet
+SEES
+	Bool_TYPE, SystemData, SectionSets, RailSets, ControlDefs, Bool_TYPE_Ops,
+	
+	/* added by Hong Chen: 3/12/01 */
+	
+	Nextsections_set_ctx, Section_fnc_ctx, Track_fnc_ctx,
+	Tracksects_seq_ctx, Trackoffs_seq_ctx, Crossover_fnc_ctx,
+	Station_fnc_ctx  
+
+IMPORTS           
+	Nextsections_set_obj(Section_FNCOBJ, maxsection, maxsection * maxsection), 
+	Section_fnc_obj(NAT \/ Nextsections_SETOBJ, 4, maxsection),
+	Track_fnc_obj(Tracksects_SEQOBJ \/ Trackoffs_SEQOBJ \/ DIRECTION, 3, maxtrack),
+	Tracksects_seq_obj(Section_FNCOBJ,maxtrack,maxtrack * maxsection),
+	Trackoffs_seq_obj(OFFSET,maxtrack, maxtrack * maxsection),
+	Crossover_fnc_obj(OFFSET \/ Track_FNCOBJ \/ CSTATUS, 4, maxcross),
+	Station_fnc_obj(Track_FNCOBJ \/ OFFSET,2,maxstation),
+	Calcrn_Nvar(maxnum)
+	/* RailNet_file_io */
+
+CONSTANTS
+	next_idx, gradient_idx, length_idx, speedlimit_idx,
+	tracksections_idx, trackoffsets_idx, direction_idx,
+	crossfromtrk_idx, crossfromoff_idx, crosstotrk_idx, xstatus_idx, 
+	stationtrack_idx, stationoffset_idx 
+
+PROPERTIES
+	SECTION = Section_FNCOBJ &   
+	TRACK = Track_FNCOBJ &
+	STATION = Station_FNCOBJ & 
+	CROSSOVER = Crossover_FNCOBJ &
+	next_idx = 1 &
+	gradient_idx = 2 &
+	length_idx = 3 &
+	speedlimit_idx = 4 &
+	tracksections_idx =1 &
+	trackoffsets_idx = 2 &
+	direction_idx = 3 &
+	crossfromtrk_idx = 1 &
+	crossfromoff_idx = 2 &
+	crosstotrk_idx = 3 &
+	xstatus_idx = 4 & 	 
+	stationtrack_idx = 1 & 
+	stationoffset_idx = 2
+
+
+DEFINITIONS 
+	celem1 == prj1(track, NAT);
+	celem2 == prj2(track, NAT);
+	OFFSET == NAT;
+	maxnum == 10000000 
+	
+INVARIANT         
+	section = Section_fnctok &
+	track = Track_fnctok &
+	station = Station_fnctok &
+	crossover = Crossover_fnctok & 
+
+	!(sect). (sect : section =>
+		next_idx : dom(Section_fncstruct(sect)) &
+		next(sect) = Nextsections_setstruct(Section_fncstruct(sect)(next_idx)) &
+		gradient_idx : dom(Section_fncstruct(sect)) &
+		gradient(sect) = Section_fncstruct(sect)(gradient_idx) &
+		length_idx : dom(Section_fncstruct(sect)) &
+		length(sect) = Section_fncstruct(sect)(length_idx) &
+		speedlimit_idx : dom(Section_fncstruct(sect)) &
+		speedlimit_idx = Section_fncstruct(sect)(speedlimit_idx))
+
+	& 
+
+	!(trk).(trk : track =>
+		tracksections_idx : dom(Track_fncstruct(trk)) &
+		track_sections(trk) = Tracksects_seqstruct(Track_fncstruct(trk)(tracksections_idx)) &
+		trackoffsets_idx : dom(Track_fncstruct(trk)) &
+		track_offsets(trk) = Trackoffs_seqstruct(Track_fncstruct(trk)(trackoffsets_idx)) &
+ 		direction_idx : dom(Track_fncstruct(trk)) &
+		track_dir(trk) = Track_fncstruct(trk)(direction_idx))
+	&	
+	!(crs).(crs: crossover => 	
+		crossfromtrk_idx : dom(Crossover_fncstruct(crs)) &
+		crossfromoff_idx : dom(Crossover_fncstruct(crs)) &
+		celem1(cross_from(crs)) = Crossover_fncstruct(crs)(crossfromtrk_idx) &
+		celem2(cross_from(crs)) = Crossover_fncstruct(crs)(crossfromoff_idx) &
+		crosstotrk_idx : dom(Crossover_fncstruct(crs)) &
+		cross_to(crs) = Crossover_fncstruct(crs)(crosstotrk_idx) &
+		xstatus_idx : dom(Crossover_fncstruct(crs)) &
+		Crossover_fncstruct(crs)(xstatus_idx) = c_on <=> (crs : dom(cross_on)))
+	&
+		!(stat).( stat : station =>
+                stationtrack_idx : dom(Station_fncstruct(stat)) &
+                station_track(stat) = Station_fncstruct(stat)(stationtrack_idx) &
+		stationoffset_idx : dom(Station_fncstruct(stat)) & 
+                station_offset(stat) = Station_fncstruct(stat)(stationoffset_idx))
+			
+OPERATIONS
+
+  	save_railnet =
+	BEGIN
+		/* RailNet_open_write_file; */
+		Nextsections_SAV_SET_OBJ;
+		Section_SAV_FNC_OBJ;
+		Track_SAV_FNC_OBJ;
+		Tracksects_SAV_SEQ_OBJ;	
+		Trackoffs_SAV_SEQ_OBJ;
+		Crossover_SAV_FNC_OBJ;
+		Station_SAV_FNC_OBJ /* ; 
+		RailNet_close_file */
+	END	
+	;
+
+  	restore_railnet =
+	BEGIN
+		/* RailNet_open_read_file; */
+		Nextsections_RST_SET_OBJ;
+		Section_RST_FNC_OBJ;
+		Track_RST_FNC_OBJ;
+		Tracksects_RST_SEQ_OBJ;	
+		Trackoffs_RST_SEQ_OBJ;
+		Crossover_RST_FNC_OBJ;
+		Station_RST_FNC_OBJ /* ; 
+		RailNet_close_file */
+	END
+	;
+
+	sect <-- start_section(grad,leng,spd) =
+	VAR oka, okb, nextsects IN 
+		oka, sect <-- Section_CRE_FNC_OBJ;
+		okb, nextsects <-- Nextsections_CRE_SET_OBJ;
+		Section_STO_FNC_OBJ(sect,next_idx,nextsects);
+		Section_STO_FNC_OBJ(sect,gradient_idx,grad); 
+		Section_STO_FNC_OBJ(sect,length_idx,leng);
+		Section_STO_FNC_OBJ(sect,speedlimit_idx, spd)
+	END; 
+
+  	sect <-- next_section(p_sect,grad,leng,spd) = 
+	VAR oka, okb, okc, nextsects, psectnext IN
+		oka, sect <-- Section_CRE_FNC_OBJ;
+		okb, nextsects <-- Nextsections_CRE_SET_OBJ;
+		psectnext <-- Section_VAL_FNC_OBJ(p_sect, next_idx); 
+		okc <-- Nextsections_ENT_SET_OBJ(psectnext, sect);
+		Section_STO_FNC_OBJ(sect,next_idx,nextsects);
+		Section_STO_FNC_OBJ(sect,gradient_idx,grad); 
+		Section_STO_FNC_OBJ(sect,length_idx,leng);
+		Section_STO_FNC_OBJ(sect,speedlimit_idx, spd)
+	END; 
+	
+ 	sect <-- merge_section(p_sect1,p_sect2,grad,leng,spd) = 
+	VAR oka, okb, okc, okd, nextsects, psect1next, psect2next IN 
+		oka, sect <-- Section_CRE_FNC_OBJ;
+		okb, nextsects <-- Nextsections_CRE_SET_OBJ;
+		psect1next <-- Section_VAL_FNC_OBJ(p_sect1, next_idx);
+		psect2next <-- Section_VAL_FNC_OBJ(p_sect2, next_idx); 
+		okc <-- Nextsections_ENT_SET_OBJ(psect1next, sect);
+		okd <-- Nextsections_ENT_SET_OBJ(psect2next, sect);
+		Section_STO_FNC_OBJ(sect,next_idx,nextsects);
+		Section_STO_FNC_OBJ(sect,gradient_idx,grad); 
+		Section_STO_FNC_OBJ(sect,length_idx,leng);
+		Section_STO_FNC_OBJ(sect,speedlimit_idx, spd)		
+	END; 
+
+	/*
+	remove_section(sect) = 
+	VAR nextsects IN
+		nextsects <-- Section_VAL_FNC_OBJ(sect,next_idx);
+		Nextsections_KIL_SET_OBJ(nextsects); 
+		Section_KIL_FNC_OBJ(sect)		
+	END; 
+	*/
+
+  	grad <-- section_gradient(sect) =	
+	BEGIN
+		grad <-- Section_VAL_FNC_OBJ(sect, gradient_idx)
+	END; 
+
+  	leng <-- section_length(sect) = 
+	BEGIN
+		leng <-- Section_VAL_FNC_OBJ(sect, length_idx)
+	END; 
+	
+	spd <-- section_speedlimit(sect) = 
+	BEGIN
+		spd <-- Section_VAL_FNC_OBJ(sect, speedlimit_idx)
+	END; 
+
+ 	trck <-- new_track(dir) = 
+	VAR oka, okb, tracksects, okc, trackoffs IN
+		oka, trck <-- Track_CRE_FNC_OBJ;
+		okb, tracksects <-- Tracksects_CRE_SEQ_OBJ;
+		okc, trackoffs <-- Trackoffs_CRE_SEQ_OBJ;
+		Track_STO_FNC_OBJ(trck, tracksections_idx, tracksects);
+		Track_STO_FNC_OBJ(trck, trackoffsets_idx, trackoffs);
+		Track_STO_FNC_OBJ(trck, direction_idx, dir)			
+	END; 
+	
+/*	extend_track(trk,sect) = 
+	VAR tracksects, trackoffs, trackdir, empty, oka, okb, trksize, lastsect, 
+	    nextsectsoflast, nextsects, cond1, cond2, lengthlast, offlast, newoff, 
+	    okc, okd IN
+		tracksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		trackoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		trackdir <-- Track_VAL_FNC_OBJ(trk, direction_idx);	
+		empty <-- Tracksects_EMP_SEQ_OBJ(tracksects);
+		trksize <-- Tracksects_LEN_SEQ_OBJ(tracksects);
+		lastsect <-- Tracksects_VAL_SEQ_OBJ(tracksects,trksize);
+		nextsectsoflast <-- Section_VAL_FNC_OBJ(lastsect, next_idx);
+		nextsects <-- Section_VAL_FNC_OBJ(sect, next_idx);
+		cond1 <-- Nextsections_MBR_SET_OBJ(nextsectsoflast, sect);
+		cond2 <-- Nextsections_MBR_SET_OBJ(nextsects, lastsect);
+		lengthlast <-- Section_VAL_FNC_OBJ(lastsect,length_idx);
+		offlast <-- Trackoffs_VAL_SEQ_OBJ(tracksects,trksize);
+		 
+		IF empty = TRUE THEN 
+			oka <-- Tracksects_PSH_SEQ_OBJ(tracksects,sect);
+			okb <-- Trackoffs_PSH_SEQ_OBJ(tracksects,0)
+		ELSIF ((trackdir = right) & cond1 = TRUE) or ((trackdir = left) & cond2 = TRUE) THEN 
+			okc <-- Tracksects_PSH_SEQ_OBJ(tracksects, sect);
+			newoff := lengthlast + offlast; 
+			okd <--	Trackoffs_PSH_SEQ_OBJ(tracksects, newoff) 
+		END
+	END; */
+
+	extend_track(trk,sect) = 
+	VAR tracksects, trackoffs, empty, oka, okb, trksize, lastsect, 
+	    lengthlast, offlast, newoff,  okc, okd IN
+		tracksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		trackoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		empty <-- Tracksects_EMP_SEQ_OBJ(tracksects);
+		trksize <-- Tracksects_LEN_SEQ_OBJ(tracksects);
+		lastsect <-- Tracksects_VAL_SEQ_OBJ(tracksects,trksize);
+		lengthlast <-- Section_VAL_FNC_OBJ(lastsect,length_idx);
+		offlast <-- Trackoffs_VAL_SEQ_OBJ(tracksects,trksize);
+		 
+		IF empty = TRUE THEN 
+			oka <-- Tracksects_PSH_SEQ_OBJ(tracksects,sect);
+			okb <-- Trackoffs_PSH_SEQ_OBJ(trackoffs,0)
+		ELSE 
+			okc <-- Tracksects_PSH_SEQ_OBJ(tracksects, sect);
+			newoff := lengthlast + offlast; 
+			okd <--	Trackoffs_PSH_SEQ_OBJ(trackoffs, newoff) 
+		END
+	END;	
+
+  	stat <-- new_station(trk,off) = 
+	VAR oka  IN
+		oka, stat <-- Station_CRE_FNC_OBJ ;
+		Station_STO_FNC_OBJ(stat, stationtrack_idx, trk);
+		Station_STO_FNC_OBJ(stat, stationoffset_idx, off)
+	END; 
+
+	cross <-- add_crossover(trk,off,end) = 
+	VAR oka IN 
+		oka, cross <-- Crossover_CRE_FNC_OBJ;
+		Crossover_STO_FNC_OBJ(cross, crossfromtrk_idx, trk);
+		Crossover_STO_FNC_OBJ(cross, crossfromoff_idx, off);
+		Crossover_STO_FNC_OBJ(cross, crosstotrk_idx, end);
+		Crossover_STO_FNC_OBJ(cross, xstatus_idx, c_off)
+	END ; 
+
+	connect_cross(cross) = 
+	BEGIN
+		Crossover_STO_FNC_OBJ(cross, xstatus_idx, c_on)
+	END; 
+
+	disconnect_cross(cross) =
+	BEGIN
+		Crossover_STO_FNC_OBJ(cross, xstatus_idx, c_off)
+	END; 
+
+	dc_connect_crosses(cross1, cross2) =
+	BEGIN
+		Crossover_STO_FNC_OBJ(cross1, xstatus_idx, c_off);
+		Crossover_STO_FNC_OBJ(cross2, xstatus_idx, c_on)
+	END;
+
+  	sect,off <-- track_query(trk,ii) =
+	VAR tracksects, trackoffs IN
+		tracksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		trackoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		sect <-- Tracksects_VAL_SEQ_OBJ(tracksects, ii); 
+		off <-- Trackoffs_VAL_SEQ_OBJ(trackoffs, ii)
+	END; 
+
+	
+	trk, off <-- cross_from_query(cross) = 	
+	BEGIN 		
+		trk <-- Crossover_VAL_FNC_OBJ(cross,crossfromtrk_idx); 
+		off <-- Crossover_VAL_FNC_OBJ(cross, crossfromoff_idx) 
+	END; 
+
+	trk <-- cross_to_query(cross) = 
+	BEGIN
+		trk <-- Crossover_VAL_FNC_OBJ(cross,crosstotrk_idx)
+	END; 
+
+	cstat <-- cross_stat_query(cross) = 
+	BEGIN
+		cstat <--  Crossover_VAL_FNC_OBJ(cross, xstatus_idx) 
+	END; 
+
+	len <-- track_length_query(trk) = 
+	VAR trkoffs, trksects, last_off, last_sect, ii, last_leng  IN
+		trkoffs <-- Track_VAL_FNC_OBJ(trk,trackoffsets_idx);
+		trksects <-- Track_VAL_FNC_OBJ(trk,tracksections_idx);
+		ii <-- Trackoffs_LEN_SEQ_OBJ(trkoffs); 		
+		last_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,ii);
+		last_sect <-- Tracksects_VAL_SEQ_OBJ(trksects, ii); 
+		last_leng <-- Section_VAL_FNC_OBJ(last_sect,length_idx);
+		Calcrn_STO_NVAR(last_off);
+		Calcrn_ADD_NVAR(last_leng);
+		len <-- Calcrn_VAL_NVAR
+	END; 
+
+	thissect <-- this_section_query(trk,off) = 
+	VAR trkoffs, trksects, index, bb, cc, sect_off, sect, leng, next_off IN
+		trkoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		index := 1;		
+  		bb := FALSE;
+		WHILE bb = FALSE  DO
+			sect <-- Tracksects_VAL_SEQ_OBJ(trksects,index); 
+    			sect_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,index);
+			leng <-- Section_VAL_FNC_OBJ(sect,length_idx);
+			Calcrn_STO_NVAR(sect_off);	
+			Calcrn_ADD_NVAR(leng);
+			next_off <-- Calcrn_VAL_NVAR;
+			cc <-- Tracksects_XST_IDX_SEQ_OBJ(trksects, index+1);
+			IF (next_off > off or cc = FALSE) THEN
+				bb := TRUE 
+			ELSE
+				index := index + 1
+			END				
+		INVARIANT
+			(bb = TRUE => next_off > off) &
+			(bb = FALSE => next_off <= off)  	
+		VARIANT 		
+			maxsection /* index */ 
+		END; 
+		thissect <-- Tracksects_VAL_SEQ_OBJ(trksects,index)	
+	END; 
+
+	nextsect <-- next_section_query(trk,off) = 
+	VAR trkoffs, trksects, index, bb, cc, next_off, next_ii  IN
+		trkoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		index := 1;		
+  		bb := FALSE;
+		WHILE bb = FALSE  DO
+			next_ii := index + 1;
+			next_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs, next_ii);
+			cc <-- Tracksects_XST_IDX_SEQ_OBJ(trksects, next_ii+1);
+			IF (next_off > off or cc = FALSE) THEN
+				bb := TRUE 
+			ELSE
+				index := next_ii
+			END				
+		INVARIANT 
+			(bb = TRUE => next_off > off)  &
+			(bb = FALSE => next_off <= off)	
+		VARIANT 		
+			maxsection /* index */  
+		END; 
+		next_ii := index + 1;
+		nextsect <-- Tracksects_VAL_SEQ_OBJ(trksects, next_ii)
+	END;
+
+	exists <-- nextsection_exists_query(trk, off) = 
+	VAR trkoffs, ok, len, lastoff IN	
+		exists := FALSE;
+		trkoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		ok <-- Trackoffs_XST_IDX_SEQ_OBJ(trkoffs, 2);
+		IF ok = TRUE THEN
+		    len <-- Trackoffs_LEN_SEQ_OBJ(trkoffs);
+		    lastoff <-- Trackoffs_VAL_SEQ_OBJ(trkoffs, len);
+		    IF off < lastoff THEN
+			exists := TRUE
+		    END
+		END 	
+	END;			
+
+	sectoff <-- section_offset_query(trk,off) = 
+	VAR trkoffs, trksects, index, bb, cc, sect_off, sect, leng,soff, next_off IN
+		trkoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		index := 1;	
+  		bb := FALSE;			
+		WHILE bb = FALSE  DO
+			sect <-- Tracksects_VAL_SEQ_OBJ(trksects,index);
+    			sect_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,index);
+    			leng <-- Section_VAL_FNC_OBJ(sect,length_idx);
+			Calcrn_STO_NVAR(sect_off);	
+			Calcrn_ADD_NVAR(leng);
+			next_off <-- Calcrn_VAL_NVAR;
+			cc <-- Tracksects_XST_IDX_SEQ_OBJ(trksects, index+1);
+			IF (next_off > off or cc = FALSE) THEN
+				bb := TRUE 
+			ELSE
+				index := index + 1
+			END			
+		INVARIANT  
+			(bb = TRUE => next_off > off) &
+			(bb = FALSE => next_off <= off)  	
+		VARIANT 		
+			index
+		END; 
+		soff <-- Trackoffs_VAL_SEQ_OBJ(trkoffs, index);	
+		sectoff := off - soff 
+	END; 
+
+	trkoff <-- convert_offset(trk,sect,off) =
+	VAR trksects, trkoffs, ii, cur_sect, cur_off, found  IN
+		trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		trkoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		ii := 1; 
+		found := FALSE;
+		WHILE (found = FALSE) DO		
+			cur_sect <-- Tracksects_VAL_SEQ_OBJ(trksects,ii);
+			IF sect = cur_sect THEN 
+				found := TRUE 
+			ELSE
+				ii := ii + 1
+			END 
+		INVARIANT 
+			(found = TRUE => sect = cur_sect) &
+			(found = FALSE => sect /= cur_sect)  		
+		VARIANT 
+			maxsection /* ii */
+		END;        
+      		cur_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,ii);
+		trkoff := cur_off + off 	
+	END;
+
+	new_trk, new_off <-- new_train_position(trk,off,dist) =
+	VAR cur_ii, cur_cross, crossfromtrk, crossfromoff, crosstotrk, 
+	    next_cross, next_cross_offx, trkoffs, trksects, numsects, stat, 
+	    last_off, last_sect, last_leng, track_lengthx, cross_track_lengthx,
+	    index, bb, sect_off, next_off, leng, this_sect, cur_sect, crossed_offx, 
+	    dest_sect_off, cross_sect_offx, next_cross_stat, this_off, next_cross_existsx IN
+
+		/*" Determining the \emph{track\_length} of the track the train is currently on "*/ 
+
+		    trkoffs <-- Track_VAL_FNC_OBJ(trk, trackoffsets_idx);
+		    trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+		    numsects <-- Tracksects_LEN_SEQ_OBJ(trksects);
+		    last_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,numsects);
+		    last_sect <-- Tracksects_VAL_SEQ_OBJ(trksects, numsects);
+		    last_leng <-- Section_VAL_FNC_OBJ(last_sect, length_idx);
+		    Calcrn_STO_NVAR(last_off);  
+		    Calcrn_ADD_NVAR(last_leng);
+		    track_lengthx <-- Calcrn_VAL_NVAR;
+
+		/*" Determining \emph{crossfromtrk}, \emph{crossfromoff}, \emph{crosstotrk} 
+		    provided that a next crossover exists. 
+		    \begin{itemize}
+			\item{crossfromtrk} The track from which the train is crossing over 
+			\item{crossfromoff} The track offset at which the crossover is situated 
+			\item{crosstotrk} The track on which the train will end up after crossing over  
+		    \end{itemize} "*/  
+		
+			
+		next_cross_existsx := FALSE;
+		next_cross_offx := 0; 
+		cur_ii, cur_cross <-- Crossover_FIRST_FNC_OBJ; 
+		WHILE (cur_ii > 0) DO
+			crossfromtrk <-- Crossover_VAL_FNC_OBJ(cur_cross, crossfromtrk_idx);
+			crossfromoff <-- Crossover_VAL_FNC_OBJ(cur_cross, crossfromoff_idx);
+			crosstotrk <-- Crossover_VAL_FNC_OBJ(cur_cross, crosstotrk_idx);
+			stat <-- Crossover_VAL_FNC_OBJ(cur_cross, xstatus_idx); 
+			IF crossfromtrk = trk THEN
+				IF crossfromoff > off THEN 
+					IF (crossfromoff <= off + dist) &
+				  	 ((crossfromoff < next_cross_offx & stat = c_on) or 
+					  (next_cross_offx = 0)) THEN
+						next_cross_existsx := TRUE;
+						next_cross := cur_cross;	
+						next_cross_offx := crossfromoff
+					END 
+				END 
+		 	 END; 
+			cur_ii, cur_cross <-- Crossover_NEXT_FNC_OBJ(cur_ii,cur_cross)
+		INVARIANT 
+			next_cross_offx <= crossfromoff 
+		VARIANT 
+			maxcross
+		END;
+		
+		IF next_cross_existsx = TRUE THEN
+		    crossfromoff <-- Crossover_VAL_FNC_OBJ(next_cross, crossfromoff_idx);
+		    crosstotrk <-- Crossover_VAL_FNC_OBJ(next_cross, crosstotrk_idx);
+		
+		    /*" Determining the track offset of the crossover on the destination track. 
+		        To do this we:- 
+		    \begin{enumerate}      
+		      \item determine the section the crossover is in:  \textbf{this\_sect}
+		      \item note the offset for this section in regard to the current track: 
+			    \textbf{this\_off}
+		      \item calculate the section offset of the crossover :\textbf{cross\_sect\_off}
+		      \item determine the offset for this section in regard to the destination track : 
+			    \textbf{dest\_sect\_off}
+		      \item add 3 and 4 together to get \textbf{crossed\_off} 
+		    \end{enumerate} "*/
+
+		    index := 1;
+		    bb := FALSE;
+		    WHILE bb = FALSE DO
+			cur_sect <-- Tracksects_VAL_SEQ_OBJ(trksects,index); 
+			sect_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,index);
+			leng <--  Section_VAL_FNC_OBJ(cur_sect,length_idx);
+			Calcrn_STO_NVAR(sect_off);	
+			Calcrn_ADD_NVAR(leng);
+			next_off <-- Calcrn_VAL_NVAR;
+			IF next_off >= off THEN
+				bb := TRUE 
+			ELSE
+				index := index + 1
+			END	
+		    INVARIANT
+			(bb = TRUE => next_off >= off) &
+			(bb = FALSE => next_off < off)  	
+		    VARIANT 		
+			maxsection /* index */
+		    END; 
+		    this_sect <-- Tracksects_VAL_SEQ_OBJ(trksects,index);		
+		    this_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,index);
+		    Calcrn_STO_NVAR(crossfromoff);	
+		    Calcrn_SUB_NVAR(this_off);
+		    cross_sect_offx <-- Calcrn_VAL_NVAR;
+		    trkoffs <-- Track_VAL_FNC_OBJ(crosstotrk, trackoffsets_idx);
+		    trksects <-- Track_VAL_FNC_OBJ(crosstotrk, tracksections_idx);
+		    numsects <-- Tracksects_LEN_SEQ_OBJ(trksects);
+		    last_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,numsects);
+		    last_sect <-- Tracksects_VAL_SEQ_OBJ(trksects, numsects);
+		    last_leng <-- Section_VAL_FNC_OBJ(last_sect, length_idx);
+		    Calcrn_STO_NVAR(last_off);  
+		    Calcrn_ADD_NVAR(last_leng);
+		    cross_track_lengthx <-- Calcrn_VAL_NVAR;
+
+		    index := 1;
+		    bb := FALSE;
+		    WHILE bb = FALSE DO
+			cur_sect <-- Tracksects_VAL_SEQ_OBJ(trksects,index);
+			IF this_sect = cur_sect THEN 
+				bb:= TRUE 
+			ELSE
+				index := index + 1
+			END
+		    INVARIANT
+			(bb = FALSE => this_sect /= cur_sect) &
+			(bb = TRUE => this_sect = cur_sect)
+		    VARIANT
+			maxsection /* index */ 
+		    END;
+
+		    dest_sect_off <-- Trackoffs_VAL_SEQ_OBJ(trkoffs,index);
+		    Calcrn_STO_NVAR(dest_sect_off);
+		    Calcrn_ADD_NVAR(cross_sect_offx);
+		    crossed_offx <-- Calcrn_VAL_NVAR;			 		
+	
+		    next_cross_stat <-- Crossover_VAL_FNC_OBJ(next_cross, xstatus_idx);
+			IF (next_cross_stat = c_on) &
+			   (off + dist >= next_cross_offx) THEN
+				new_trk <-- Crossover_VAL_FNC_OBJ(next_cross, crosstotrk_idx);
+				
+				IF cross_track_lengthx < dist - (next_cross_offx - off) + crossed_offx THEN
+					new_off := cross_track_lengthx
+				ELSE
+					new_off := dist - (next_cross_offx - off) + crossed_offx
+				END
+			ELSE
+				new_trk := trk;
+				
+				IF track_lengthx < off + dist THEN 
+					new_off := track_lengthx 
+				ELSE
+					new_off := off + dist 
+				END 					
+			END 
+		ELSE
+			new_trk := trk;
+			/* new_off := calc_min(off + dist, track_lengthx); */
+			IF track_lengthx < off + dist THEN 
+				new_off := track_lengthx 
+			ELSE
+				new_off := off + dist 
+			END 	
+		END 
+	END;
+
+	/*
+	The following are operations added recently by Hong Chen, they are used 
+	to check preconditions. 
+	*/	
+
+	ok <-- more_sections_query =
+	VAR oka IN
+		oka <-- Section_FUL_FNC_OBJ;
+		ok <-- NEG_BOOL(oka)
+	END;
+
+	ok <-- section_exists_query(sect) = 
+	BEGIN
+		ok <-- Section_XST_FNC_OBJ(sect)
+	END;
+
+	sect <-- any_section =
+	BEGIN
+		sect <-- Section_ANY_FNC_OBJ
+	END;
+
+	ok <-- more_tracks_query =
+	  VAR oka IN
+		oka <-- Track_FUL_FNC_OBJ;
+		ok <-- NEG_BOOL(oka)
+	  END;
+
+	ok <-- track_exists_query(trk) = 
+	  BEGIN
+		ok <-- Track_XST_FNC_OBJ(trk)
+	  END;
+
+	trk <-- any_track = 
+	  BEGIN
+		trk <-- Track_ANY_FNC_OBJ
+	  END;
+
+	ok <-- extend_track_query(sect, trk) = 
+	  VAR empty, trackdir, trksects, lastsect, leng, nextsects IN
+	    trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+	    empty <-- Tracksects_EMP_SEQ_OBJ(trksects);
+	    IF empty = TRUE THEN
+		ok := TRUE
+	    ELSE
+		trackdir <-- Track_VAL_FNC_OBJ(trk, direction_idx);
+		leng <-- Tracksects_LEN_SEQ_OBJ(trksects);
+		lastsect <-- Tracksects_VAL_SEQ_OBJ(trksects, leng);
+		IF trackdir = right THEN
+		    nextsects <-- Section_VAL_FNC_OBJ(lastsect, next_idx);
+		    ok <-- Nextsections_MBR_SET_OBJ(nextsects, sect)
+		ELSE
+		    nextsects <-- Section_VAL_FNC_OBJ(sect, next_idx); 
+		    ok <-- Nextsections_MBR_SET_OBJ(nextsects, lastsect)
+		END
+	    END
+	  END;			
+
+	ok <-- more_stations_query = 
+	   VAR oka IN
+		oka <-- Station_FUL_FNC_OBJ;
+		ok <-- NEG_BOOL(oka)
+	   END;
+
+	stat <-- any_station = 
+	  BEGIN
+		stat <-- Station_ANY_FNC_OBJ
+	  END;
+
+	ok <-- more_crossovers_query =
+	  VAR oka IN
+	    oka <-- Crossover_FUL_FNC_OBJ;
+	    ok <-- NEG_BOOL(oka)
+	   END;
+
+	cross <-- any_crossover =
+	  BEGIN
+		cross <-- Crossover_ANY_FNC_OBJ
+	  END;
+
+	ok <-- same_dir_query(trk1, trk2) =
+	  VAR dir1, dir2 IN
+	    dir1 <-- Track_VAL_FNC_OBJ(trk1, direction_idx);
+	    dir2 <-- Track_VAL_FNC_OBJ(trk2, direction_idx);
+	    IF dir1 = dir2 THEN
+		ok := TRUE
+	    ELSE
+		ok := FALSE
+	    END
+	  END;
+	    
+	ok <-- tracksiz_query(trk, siz) = 
+	  VAR trksiz, trksects IN
+	    trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+	    trksiz <-- Tracksects_LEN_SEQ_OBJ(trksects);
+	    IF trksiz >= siz THEN
+		ok := TRUE
+	    ELSE
+		ok := FALSE
+	    END
+	  END;
+
+	ok <-- cross_exists_query(cross) = 
+	  BEGIN
+		ok <-- Crossover_XST_FNC_OBJ(cross)
+	  END;
+
+	ok <-- track_section_query(trk, sect) = 
+	  VAR trksects, ii IN
+	    trksects <-- Track_VAL_FNC_OBJ(trk, tracksections_idx);
+	    ok, ii <-- Tracksects_MBR_SEQ_OBJ(trksects, sect)
+	  END;
+
+	ok <-- stat_exists_query(stat) = 
+	  BEGIN
+		ok <-- Station_XST_FNC_OBJ(stat)
+	  END;
+
+	ok <-- cross_follows_query(cross1, cross2) = 
+	  VAR trk1, trk2 IN
+	    trk1 <-- Crossover_VAL_FNC_OBJ(cross1, crosstotrk_idx);
+	    trk2 <-- Crossover_VAL_FNC_OBJ(cross2, crossfromtrk_idx);
+	    IF trk1 = trk2 THEN
+		ok := TRUE
+	    ELSE
+		ok := FALSE
+	    END
+	  END;
+
+	ok <-- connect_cross_query(cross) =
+	  VAR index, cur_cross, bb, crosstrk, crossoff,  
+	      cur_crosstrk, cur_crossoff, cur_stat IN
+	    crosstrk <-- Crossover_VAL_FNC_OBJ(cross, crossfromtrk_idx);
+	    crossoff <-- Crossover_VAL_FNC_OBJ(cross, crossfromoff_idx);
+	    index, cur_cross <-- Crossover_FIRST_FNC_OBJ;
+	    bb := TRUE;
+	    WHILE index > 0 & bb = TRUE DO
+		cur_crosstrk <-- Crossover_VAL_FNC_OBJ(cur_cross, crossfromtrk_idx);
+	        cur_crossoff <-- Crossover_VAL_FNC_OBJ(cur_cross, crossfromoff_idx);
+	        cur_stat <-- Crossover_VAL_FNC_OBJ(cur_cross, xstatus_idx);
+		IF crosstrk = cur_crosstrk & crossoff = cur_crossoff & 
+		   cur_stat = c_on THEN
+			bb := FALSE
+		END;
+		index, cur_cross <-- Crossover_NEXT_FNC_OBJ(index, cur_cross)
+	    INVARIANT 
+		(bb = FALSE => crosstrk = cur_crosstrk & crossoff = cur_crossoff &
+			cur_stat = c_on) &
+		(bb = TRUE => crosstrk /= cur_crosstrk or crossoff /= cur_crossoff or
+			cur_stat /= c_on)
+	    VARIANT
+		maxcross
+	    END;
+	    ok := bb
+	END
+		
+END	
+	
+
+
+
+
