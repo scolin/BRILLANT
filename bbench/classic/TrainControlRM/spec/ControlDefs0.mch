@@ -36,10 +36,10 @@ DEFINITIONS
 				dist = (cur_spd * tme) - (acc * tme * tme /2)};
 
 	/*" "*/
-/*MG
+
 	minus == {(aa , bb), res | aa, bb : NAT * NAT & res : NAT & 
 			aa >= bb & res = aa - bb}; 
-*/
+
 	/*" "*/
 
 	next_cross_exists ==
@@ -72,12 +72,12 @@ DEFINITIONS
 		);
 
 	/*" "*/
-/*MG
+
 	off_conv == {(trk, sect, off), conv | 
 			(trk, sect, off) : track * section * NAT & conv : NAT &
 	               	conv = ((track_sections(trk)~);track_offsets(trk))(sect) + off
 		};
-*/
+
 	/*" "*/	
 
 	OFFSET == NAT;

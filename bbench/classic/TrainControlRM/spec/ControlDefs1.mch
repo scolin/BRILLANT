@@ -34,9 +34,9 @@ DEFINITIONS
 		);
 
 	/*" "*/	
-/*MG
+
 	off_elem == prj2(track, NAT);
-*/
+
 	/*" "*/
 
 	section_offset == (off - (
@@ -51,7 +51,7 @@ DEFINITIONS
 				max(dom((track_offsets(tts) |> (0..oos)))))};
 
 	/*" "*/
-/*MG
+
 	trk_elem == prj1(track, NAT)
-	*/	   
+
 END

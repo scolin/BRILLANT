@@ -24,9 +24,9 @@ DEFINITIONS
 		#(idd1).(
 			idd1 : train_id & idd1 /= idd &
 			trk_elem(position(idd1)) = cross_to(next_cross(idd)) &
-/*MG
+
 			approaching_cross &
-*/
+
 			(((off_elem(position(idd1)) <=( 
 			    off_conv(cross_to(next_cross(idd)), 
 			      this_section, crossed_off)))
@@ -46,9 +46,9 @@ DEFINITIONS
 		#(idd1).(
 			idd1 : train_id & idd1 /= idd &
 			trk_elem(position(idd1)) = cross_to(next_cross(idd)) &
-/*MG
+
 			approaching_cross &
-*/
+
 			(((off_elem(position(idd1)) >= (
 			    off_conv(cross_to(next_cross(idd)), 
 			      this_section, crossed_off)))
@@ -72,9 +72,9 @@ DEFINITIONS
 		#(idd1).(
 			idd1 : train_id & idd1 /= idd &
 			trk_elem(position(idd1)) = cross_to(nextcross) &
-/*MG
+
 			approaching_cross1 &
-*/
+
 			(((off_elem(position(idd1)) <= ( 
 			    off_conv(cross_to(nextcross), 
 			      this_section, crossed_off1)))
@@ -94,7 +94,7 @@ DEFINITIONS
 		#(idd1).(
 			idd1 : train_id & idd1 /= idd &
 			trk_elem(position(idd1)) = cross_to(nextcross) &
-/*MG			approaching_cross1 & */
+			approaching_cross1 & 
 			(((off_elem(position(idd1)) >= (
 			    off_conv(cross_to(nextcross), 
 			      this_section, crossed_off1)))

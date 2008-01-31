@@ -14,10 +14,10 @@ SEES
 	Timetable_seq_ctx, Crosssched_seq_ctx 
 
 DEFINITIONS 
-/*MG
+
 	elem1 == prj1(track, NAT);
 	elem2 == prj2(track, NAT);
-*/
+
 	OFFSET == NAT;
 	TrainInfo == NAT \/ CSTATE \/ SSTATE  \/ TRACK \/ NAT \/ 
 			Schedule_FNCOBJ \/ CROSSOVER \/ BOOL 

@@ -1,7 +1,7 @@
 MACHINE           AllDefs
 
 DEFINITIONS
-/*MG */
+
 	approaching_cross ==
 		 ((off + (spd * spd) / (2 *max_acc(idd))) >=
 			prj2(track|->NAT)(cross_from(next_cross(idd))));
@@ -11,7 +11,7 @@ DEFINITIONS
 			prj2(track|->NAT)(cross_from(((cross_sched(sched(idd)))(
 			(cross_sched(sched(idd))~(next_cross(idd))) + 1)
 		))));
-/* */
+
 	crit_dist_limit == 
 		(((spd *  spd)  - 
 		  (
@@ -127,9 +127,9 @@ DEFINITIONS
 		  ((track_sections(trck)~);track_offsets(trck))(sect) + off
 		)
 		));
-/*MG
+
 	off_elem == prj2(track , NAT);
-*/
+
 	OFFSET == NAT;
 
 	section_offset == (off - (
@@ -137,9 +137,9 @@ DEFINITIONS
                 (track_sections(trk)) /|\ max(dom((track_offsets(trk) |> (0..off))))
                 ))
 		));
-/*MG
+
 	trk_elem == prj1(track |-> NAT);
-*/
+
 	this_section == last(
                 (track_sections(trk)) /|\ max(dom((track_offsets(trk) |> (0..off))))
                 );
