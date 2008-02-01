@@ -452,7 +452,6 @@ predParentInverted:
 	pred_parent (B_TILDE^)?
 ;
 
-protected
 pred_parent	:
 	c:B_LPAREN^ 
 {#c.setType(PARENT);}
@@ -461,7 +460,6 @@ pred_parent	:
 |	nameRenamedDecorated 
 ;
 
-protected
 pred_func_composition:
 	predicate 
 	( 
@@ -473,6 +471,7 @@ pred_func_composition:
 		predicate
 	)* 
 ;
+
 // Il faut absorber toutes les parentheses
 quantification	:		
 	(B_FORALL^ | B_EXISTS^)
@@ -607,10 +606,6 @@ a_record	:
 |	is_struct
 ;
 
-
-
-
-protected
 basic_sets:
 	"INT"
 |	"INT1"
@@ -804,13 +799,13 @@ B_SUCH 			: '|' 			;
 
 B_CPRED			: "$0"			;
 
-protected 
+protected
 DIGIT
 :
         '0' .. '9'
 ;
 
-protected
+
 B_NUMBER 
 options {
   	paraphrase = "a number";

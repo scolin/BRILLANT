@@ -5,12 +5,14 @@
 // File            : ABTools.java
 // Description     : Main class of this "Another B Tool"
 //
-
+//
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 
 
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
-
 
 
 // January 2000
@@ -100,6 +102,9 @@
 // November  2004
 //      Version 1.4
 //         Add XML printer for PO
+// January 2008
+//      Version 1.5
+//         Introduce XML file generation
 
 /**
  * @author <a href="mailto:jean.louis.boulanger@wanadoo.fr">Jean-Louis Boulanger</a>
@@ -402,15 +407,15 @@ class ABTools {
 			doFile(new File(f, files[i]));
 		}
 // otherwise, if this is a B file, parse it!
-		else if ( f.isFile())
+		else if ( f.isFile() )
 		{
 		    if ( (f.getName().length()>4) &&
-		         (    f.getName().substring(f.getName().length()-4).equals(".mch") ||
+		         (f.getName().substring(f.getName().length()-4).equals(".mch") ||
 			      f.getName().substring(f.getName().length()-4).equals(".ref") ||
 			      f.getName().substring(f.getName().length()-4).equals(".imp") ||
-			    ( f.getName().substring(f.getName().length()-4).equals(".sys")  && (bsystem || bevent)) ||
-			    ( f.getName().substring(f.getName().length()-4).equals(".exp") && (expression)      )
-			 )
+			     (f.getName().substring(f.getName().length()-4).equals(".sys") && (bsystem || bevent)) ||
+			     (f.getName().substring(f.getName().length()-4).equals(".exp") && (expression)      )
+			    )
 		       )
 	            {
 			// test si le repertoire "target" existe sinon "EXIT()"
@@ -897,7 +902,7 @@ class ABTools {
 
 		 BTyping Btyping = new BTyping();
 
-		 // DEBUG debug = new DEBUG();
+		 //DEBUG debug = new DEBUG();
 		 //debug.Enable_Debugging();
 		 //Btyping.setDebug(debug);
 
@@ -938,13 +943,13 @@ class ABTools {
 	     doTreeAction(f, ast, tokenNames);
 
 // XML
-	     if ( Xml && (ast != null))  
-		 // Si on a une demande de generation du Xml il est fait avant la fin.
+	     if ( Xml && (ast != null))  // Si on a une demande de generation du Xml il est fait avant la fin.
 	     {
 		 // Cette section vise a construire l'arbre XML 
 		 // a partir de l'AST avec les moyens d'ANTLR
+		 System.out.println("\n XML generation  : see file "+f+".xml");
 		 BaseAST asts =(BaseAST)ast;
-		 doXmlAction(asts);
+		 doXmlAction(f+".tex",asts);
 	     }
 
 // TEX
@@ -1173,30 +1178,27 @@ class ABTools {
 
     // Operation permettant de generer du XML a partir de l'arbre syntaxique
 
-	public static void doXmlAction(BaseAST ast) 
+	public static void doXmlAction(String f,BaseAST ast) 
 	throws Exception 
         {
 	 try 
 	 {
+	 // Initialement introduit en Novembre 2004
+	 // repris en Janvier 2008
+	 
 	     // XML serialize the tree, 
+ 	     System.out.println("   Begin : Activing XML generation ");      
 
-System.out.println("BEGIN -- XML serialized");
-System.out.println("BEGIN -- V1\n");
+// V1 on utilise ANTLR	   
+//	     Writer w = new OutputStreamWriter(System.out);  
+//	     ast.xmlSerialize(w);
+//	     w.write("\n");
+//	     w.flush();
 
+// V2 XMLSerialize.serialize(ast);
 
-	     Writer w = new OutputStreamWriter(System.out);
-
-	     // V1 on utilise ANTLR	     
-	     ast.xmlSerialize(w);
-
-	     // V2 XMLSerialize.serialize(ast);
-
-	     w.write("\n");
-	     w.flush();
-
-// Novembre 2004
-
-System.out.println("\nBEGIN -- V2 \n");
+	     out       = new File(target+"/"+f) ;
+	     outwriter = new FileWriter(out);
 
 	     BXML b2xml = new BXML();
 	     b2xml.setDebug(debugging);
@@ -1205,13 +1207,10 @@ System.out.println("\nBEGIN -- V2 \n");
 
 	     b2xml.composant(ast);
 
-System.out.println("Sortie : "+b2xml.toString()+"\n");
+	     outwriter.write(b2xml.toString());
+	     outwriter.close();
 
-
-// Fin Novembre 2004
-System.out.println("END -- XML serialized");
-
-
+System.out.println("End : XML generation ");
 	 }
 	 catch (Exception e) 
 	 {

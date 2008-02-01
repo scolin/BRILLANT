@@ -3,7 +3,9 @@
 //	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 //	FILE		:	ReadMe.txt
 //	DESCRIPTION	:	A ReadMe that explain contain of directory
-
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 
 FILE:
 =====

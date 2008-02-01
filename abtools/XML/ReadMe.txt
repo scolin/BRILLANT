@@ -3,7 +3,9 @@
 // Author	:	Boulanger Jean-Louis
 // Email	:	Jean.louis.boulanger@wanadoo.fr
 // Description	:	This file described the contains of this directory
-
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 
 Files:
 

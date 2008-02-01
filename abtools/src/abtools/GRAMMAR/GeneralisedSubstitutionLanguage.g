@@ -63,11 +63,11 @@ header
 class GeneralisedSubstitutionLanguageParser extends ExpressionParser;
 options 
 {
-        importVocab                 =   Expression;
-        exportVocab			        =	GeneralisedSubstitutionLanguage;	// Call its vocabulary "predicate" 
+        importVocab     =   Expression;
+        exportVocab	=   GeneralisedSubstitutionLanguageLexer;		// Call its vocabulary "xxxx" 
     	k				            =	1 ;		// k tokens lookahead
 
-    	codeGenMakeSwitchThreshold 	= 	2;  		// Some optimizations
+    	codeGenMakeSwitchThreshold 	= 	2;  			// Some optimizations
     	codeGenBitsetTestThreshold 	= 	3;
 
 //defaultErrorHandler = false;     // Don't generate parser error handlers
@@ -146,18 +146,19 @@ list_identifier	:
 	import antlr.DumpASTVisitor;
 
 	import abtools.DEBUGGING.*;
-    import abtools.ANTLR_TOOLS.*;
+    	import abtools.ANTLR_TOOLS.*;
 }
 
 class GeneralisedSubstitutionLanguageLexer extends ExpressionLexer;
 options 
 {
-        exportVocab		        =	GeneralisedSubstitutionLanguage;
+        importVocab		=	GeneralisedSubstitutionLanguageLexer;
+        exportVocab		=	GeneralisedSubstitutionLanguage;
 
-        caseSensitive		    =	true	    ;		// In Predicate, the case is signifiant
+        caseSensitive		=	true	    ;		// In Predicate, the case is signifiant
         caseSensitiveLiterals	=	true	;		// In Predicate, the case is signifiant
 
-        testLiterals		    =	true	;		    // automatically test for literals
+        testLiterals		=	true	;		    // automatically test for literals
     	k			            =	5	;               // k characters of lookahead
 }
 
@@ -227,6 +228,7 @@ options
 GSL_SUCH        : "|"   ;
 GSL_FOR_SUCH    : "@"   ;
 GSL_GUARD       : "==>" ;
+
 //GSL_BOUNDED     : "[]"  ;
 SUBST_TO        : "[["  ;
 

@@ -1736,7 +1736,7 @@ cset_description returns [String st]
         )
     |	B_EMPTYSET
     |	#(B_CURLYOPEN
-            cvalue_set
+            tmp1 = cvalue_set
         )
     |   B_SEQEMPTY
     |	is_record 
@@ -1747,7 +1747,7 @@ cset_description returns [String st]
 // Dans un ensemble il peut y avoir 
 cvalue_set	 returns [String st]
 {
-    String tmp1;
+    String tmp1, tmp2;
     st = "Not Defined";
 }  
     :
@@ -1756,7 +1756,7 @@ cvalue_set	 returns [String st]
             tmp1 =	 predicate
         )
     |	#(B_COMMA
-            cvalue_set
+            tmp2 =      cvalue_set
             tmp1 =	predicate
         )
     |   tmp1 =	predicate

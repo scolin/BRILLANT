@@ -1620,24 +1620,24 @@ a_func_call_quoted:
 //}
     ;
 
-a_func_call	:
-                nameRenamed 
-				(	c:B_LPAREN^ 
+a_func_call:
+	nameRenamed 
+	(	c:B_LPAREN^ 
 // parse the formal parameter declarations.
 {
 	#c.setType(FUNC_CALL_PARAM);
 } 
-						listPredicate 
-					B_RPAREN! 
-				)*
-		;
+		listPredicate 
+		B_RPAREN! 
+	)*
+;
 
 list_func_call	:
-    a_func_call_quoted 
-    (
-        B_COMMA^ 
-        a_func_call_quoted
-    )*
+	a_func_call_quoted 
+	(
+        	B_COMMA^ 
+        	a_func_call_quoted
+   	 )*
 ;
 
 // Deux cas 
@@ -1650,7 +1650,10 @@ simple_affect	:
 {
 	RU1(#l1);
 }
-    |	(list_func_call B_OUT) 		=> list_func_call	B_OUT^	 	func_call
+    |	(list_func_call B_OUT) 		=> l2:list_func_call	B_OUT^	 	func_call
+{
+	RU1(#l2);
+}
     |	a_func_call_quoted
     ;
 
@@ -1665,7 +1668,10 @@ simple_affect_ref:
 {
 	RU1(#l1);
 }
-	|	(list_func_call B_OUT) 		=> list_func_call	B_OUT^	 			func_call
+	|	(list_func_call B_OUT) 		=> l2:list_func_call	B_OUT^	 			func_call
+{
+	RU1(#l2);
+}
 	|	(list_func_call B_INSET) 	=> l3:list_func_call	d:B_INSET^ {#d.setType(INSET);}	B_LPAREN! expression  B_RPAREN!
 {
 	RU1(#l3);
@@ -1676,18 +1682,18 @@ simple_affect_ref:
 	RU1(#l4);
 }
 	|	a_func_call_quoted
-		;
+;
 
 // extension B'
 // 	VAR x,y,z IN ...
 //	VAR x:P, y:Q, z:R IN ...
-var_ref		:
-		"VAR"^
+var_ref	:
+	"VAR"^
             listIdentifier
         "IN"!
             parallele_ref
         "END"!
-		;
+;
 
 var_imp	:
 	"VAR"^
@@ -1695,7 +1701,7 @@ var_imp	:
         "IN"!
             sequential
         "END"!
-		;
+;
 
 
 // Somes imaginaries tokens for conflict
@@ -1867,6 +1873,9 @@ options
 // February 2003
 // En plus
 SUBST_TO        : "[["              ;
+
+
+
 
 WS
 options {

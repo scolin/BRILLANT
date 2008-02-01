@@ -1,11 +1,13 @@
 // 
 // Author          : Boulanger Jean-Louis
-// Email           : jean-louis.boulanger@utc.fr
+// Email           : jean.louis.boulanger@wanadoo.fr
 //
 // File            : Predicate.java
 // Description     : Main class of this "Another B Tool" part that manage predicate
 //
-
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 // This file is provided WITHOUT ANY WARRANTY either expressed or implied.
 // You may study, use, modify, and distribute it for non-commercial purposes.  
 

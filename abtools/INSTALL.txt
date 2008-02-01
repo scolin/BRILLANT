@@ -3,7 +3,9 @@
 //      Author          : Boulanger Jean-Louis
 //      Email           : jean.louis.boulanger@wanadoo.fr
 //
- 
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 // RELEASES
 //      April 2001       Creation
 //      February 2007    Completion

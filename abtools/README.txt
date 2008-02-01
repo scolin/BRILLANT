@@ -3,7 +3,9 @@
 //      Author          : Boulanger Jean-Louis
 //      Email           : jean.louis.boulanger@wanadoo.fr
 //
- 
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 // RELEASES
 //      April 2001       Creation
 //	May   2001	 Add some paragraph.
@@ -71,6 +73,9 @@ The ABTools CVS site is now hosted by the project BRILLANT on Savannah
 Home : http://savannah.gnu.org/projects/brillant/
 
 CVS : http://savannah.gnu.org/cgi-bin/viewcvs/brillant/abtools/
+
+Attention : Passage a GNA ...
+
 
 Licensing
 ---------

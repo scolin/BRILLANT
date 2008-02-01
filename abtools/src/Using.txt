@@ -1,5 +1,8 @@
 // Boulanger Jean-Louis
 // File Using.txt
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 
 Expliquer comment lancer la construction de l'application et son utilisation.
 

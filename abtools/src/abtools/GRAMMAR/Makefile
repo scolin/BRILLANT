@@ -5,6 +5,8 @@
 # FILE		:	Makefile
 # DESCRIPTION	:	Fichier de compilation et d'installation des
 #			outils de la famille ABTools	
+#	
+#	Copyright 1999-2008 Boulanger Jean-Louis
 #
 
 # RELEASES
@@ -164,14 +166,14 @@ ExpressionLexer.java ExpressionTokenTypes.java ExpressionLexerTokenTypes.java Ex
 	@echo "Generation du langage des Expressions"
 	$(ANTLR) -glib "Predicat.g" Expression.g 2> Expression.g.err
 
-GeneralisedSubstitutionLanguageLexer.java GeneralisedSubstitutionLanguageTokenTypes.java GeneralisedSubstitutionLanguageParser.java: Predicate.g Expression.g GeneralisedSubstitutionLanguage.g
+GeneralisedSubstitutionLanguageLexer.java GeneralisedSubstitutionLanguageTokenTypes.java GeneralisedSubstitutionLanguageParser.java: Predicat.g Expression.g GeneralisedSubstitutionLanguage.g
 	@echo "Generation du langage des substitutions generalisees"
-	$(ANTLR) -glib "Expression.g" GeneralisedSubstitutionLanguage.g  2> GeneralisedSubstitutionLanguage.g.err
+	$(ANTLR) -glib "expandedExpression.g" GeneralisedSubstitutionLanguage.g  2> GeneralisedSubstitutionLanguage.g.err
 
 BTokenTypes.java BLexer.java BLexerTokenTypes.java BParser.java: Predicat.g Expression.g B.g
 	@echo "Generation du langage B"
-	$(ANTLR) -glib "expandedExpression.g" B.g 2> B.g.err
-#	$(ANTLR) -traceParser -glib "expandedExpression.g" B.g 2> B.g.err
+#	$(ANTLR) -glib "expandedExpression.g" B.g 2> B.g.err
+	$(ANTLR) -traceParser -glib "expandedExpression.g" B.g 2> B.g.err
 
 
 # Les TRACES et le DEBUG
@@ -255,7 +257,7 @@ EventTreeWalker.java EventTreeWalkerTokenTypes.java : TreeWalker.g EventTreeWalk
 
 # Imprimeur 
 BXML.java BXMLTokenTypes.java : POWalker.g BXML.g
-	@echo "GŽnŽration du gŽnŽrateur de XML pour les machines B"
+	@echo "Generation du generateur de XML pour les machines B"
 #	$(ANTLR) -glib "POWalker.g" BXML.g 2> BXML.g.err
 	$(ANTLR) -trace -glib "POWalker.g" BXML.g 2> BXML.g.err
 

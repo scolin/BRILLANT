@@ -3,6 +3,9 @@
 //	EMAIL		:	jean.louis.boulanger@wanadoo.fr
 //	FILE		:	Todo.txt
 //	DESCRIPTION	:	
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 
 RELEASES
 	January 2003	:	Creation
