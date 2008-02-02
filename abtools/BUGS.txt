@@ -3,7 +3,9 @@
 //	AUTHOR		:	Boulanger Jean-Louis (jean.lous.boulanger@wanadoo.fr)
 //	DESCRIPTION	:	This file describe some BUG
 //
-
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 
 If you think you may have found a bug in ABTools, please report it to the
 ABTools project maintainer.  

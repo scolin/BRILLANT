@@ -2,6 +2,8 @@
 // Part of	: ABTools distribution
 // Authors	: Boulanger Jean-Louis
 // Mails	: jean.louis.boulanger@wanadoo.fr
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
 //
 // File		: Contents.txt
 // Description	: Describe the content of this directory

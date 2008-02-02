@@ -3,6 +3,9 @@
 //
 // Todo file : in french
 //
+//	
+//	Copyright 1999-2008 Boulanger Jean-Louis
+//
 
 ABTOOLS:
 
