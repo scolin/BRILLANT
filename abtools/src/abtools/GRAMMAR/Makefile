@@ -68,7 +68,7 @@ include ../../make/make.inc
 ######################### User configurable options ##########################
 #
 #ANTLR		= cantlr
-ANTLR 		= $(JAVA) $(JAVACARG) antlr.Tool
+#ANTLR 		= $(JAVA) $(JAVACARG) antlr.Tool
 
 # This Module Name
 MODULE          = GRAMMAR
@@ -133,7 +133,9 @@ classfiles =  	PredicatTokenTypes.class		PredicatLexerTokenTypes.class				\
 		GeneralisedSubstitutionLanguageParser.class	
 
 
-include ../../make/make.inc
+#include ../../make/make.inc
+
+all: 
 
 all_clean:
 	$(RM)	expanded*.*
@@ -143,7 +145,8 @@ all_clean:
 	$(RM)	*.smap
 
 html : 
-	$(JAVA) antlr.Tool -html B.g 
+#	$(JAVA) antlr.Tool -html B.g 
+	$(ANTLR) -html B.g 
 	$(MV)   BLexer.txt 		../../HTML/BLexer.html
 	$(MV)	BParser.html		../../HTML/BParser.html
 	$(JAVA) antlr.Tool -html -glib "B.g" BPrime.g 
