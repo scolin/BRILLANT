@@ -159,31 +159,6 @@ clean:
 	$(RM) core
 	$(RM) ../bin/*.class ../bin/*.jar
 
-all2:						# Build all 
-	$(CD) abtools/DEBUGGING;       		make install
-	$(CD) abtools/PRINTING;    		make install
-	$(CD) abtools/TYPING;      		make install
-	$(CD) abtools/ANTLR_TOOLS; 		make install
-	$(CD) abtools/CODEG   ;                 make install 
-	$(CD) abtools/PO ;      		make install
-	$(CD) abtools/GRAMMAR ;      		make install
-	$(CD) abtools/Interface_Texte ;        	make install
-#	$(CD) abtools/Interface_Graphique ;	make install
-
-clean2:						# Destroy all produced files
-	$(CD) abtools/DEBUGGING;       		make clean
-	$(CD) abtools/PRINTING;    		make clean
-	$(CD) abtools/TYPING;      		make clean
-	$(CD) abtools/ANTLR_TOOLS; 		make clean
-	$(CD) abtools/CODEG;			make clean
-	$(CD) abtools/PO;			make clean
-	$(CD) abtools/GRAMMAR;      		make clean
-	$(CD) abtools/Interface_Texte ;     	make clean 
-#	$(CD) abtools/Interface_Graphique ; 	make clean
-	$(RM) *~
-	$(RM) core
-	$(RM) ../bin/*.class ../bin/*.jar
-
 all_clean:					# Destroy specific file in ANTLR dir
 	$(CD) abtools/GRAMMAR;			make all_clean
 

@@ -68,7 +68,7 @@ include ../../make/make.inc
 ######################### User configurable options ##########################
 #
 #ANTLR		= cantlr
-#ANTLR 		= $(JAVA) $(JAVACARG) antlr.Tool
+ANTLR 		= $(JAVA) $(JAVACARG) antlr.Tool
 
 # This Module Name
 MODULE          = GRAMMAR
@@ -133,9 +133,7 @@ classfiles =  	PredicatTokenTypes.class		PredicatLexerTokenTypes.class				\
 		GeneralisedSubstitutionLanguageParser.class	
 
 
-#include ../../make/make.inc
-
-all: 
+include ../../make/make.inc
 
 all_clean:
 	$(RM)	expanded*.*
