@@ -1,0 +1,59 @@
+
+	<d>[Lecteur] TownsRRR.ref</d>
+
+	<d>[Lecteur] Parsing TownsRRR.ref</d>
+
+ --Bhappy <TownsRRR.ref> parsed
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>as_Set TOWN</d>
+
+	<d>Refines MRB 7.6 p117</d>
+
+	<d>name_of TownsRR</d>
+
+	<d>[Typing] Loading TownsRR ...</d>
+
+	<d>[Lecteur] TownsRR.mch</d>
+
+ --Sys error: TownsRR.mch: No such file or directory
+
+
+	<d>[Typing] TownsRR loaded</d>
+
+	<d>[Typing] TownsRR typed</d>
+
+	<d>name_of TownsRR</d>
+
+	<d>ajout de variables</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+identificateur non déclaré
+**** Undeclared :
+<Id>rep</Id>
+
+	<d>file: TownsRRR.ref, start: 9:66</d>
+
+	<d>end: 9:69
+</d>
+**** expr_ctx: <TotalFunc>
+                 <Expr>
+                 <Id>TOWN</Id>
+                 </Expr>
+                   <Expr>
+                   <Id>TOWN</Id>
+                   </Expr>
+               </TotalFunc>
+

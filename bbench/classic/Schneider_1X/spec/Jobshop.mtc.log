@@ -1,0 +1,44 @@
+
+	<d>[Lecteur] Jobshop.mch</d>
+
+	<d>[Lecteur] Parsing Jobshop.mch</d>
+
+ --Bhappy <Jobshop.mch> parsed
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>as_Set JOB</d>
+
+	<d>Constraints MRB 7.14 p 138</d>
+
+	<d>ajout de variables</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>(* YP Initialisation MRB 7.22 p 161*)</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>Machine MRB 7.1 p110</d>

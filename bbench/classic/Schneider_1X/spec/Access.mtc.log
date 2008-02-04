@@ -1,0 +1,125 @@
+
+	<d>[Lecteur] Access.mch</d>
+
+	<d>[Lecteur] Parsing Access.mch</d>
+
+ --Bhappy <Access.mch> parsed
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>as_Set USER</d>
+
+	<d>as_Set PRINTER</d>
+
+	<d>as_Set OPTION</d>
+
+	<d>as_Set PERMISSION</d>
+
+	<d>Sets MRB 7.13 p 135</d>
+
+	<d>ajout de constantes</d>
+
+	<d>(*YP Properties MRB 7.16 p 142 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>ajout de variables</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+	<d>(* YP Initialisation MRB 7.22 p 161*)</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+**** type error:
+<Id>PRINTER</Id>
+
+	<d>file: Access.mch, start: 34:36</d>
+
+	<d>end: 35:53
+</d>
+<ProdType>
+  <Id>USER</Id>
+  <Id>PRINTER</Id>
+</ProdType>**** expr_ctx: <UnionSets>
+                            <Expr>
+                              <Image>
+                                <Expr>
+                                <Id>access</Id>
+                                </Expr>
+                                  <Expr>
+                                    <SetCompr>
+                                      <Expr>
+                                      <Id>u2</Id>
+                                      </Expr>
+                                    </SetCompr>
+                                  </Expr>
+                              </Image>
+                            </Expr>
+                              <Expr>
+                                <Mul>
+                                  <Expr>
+                                    <SetCompr>
+                                      <Expr>
+                                      <Id>u2</Id>
+                                      </Expr>
+                                    </SetCompr>
+                                  </Expr>
+                                    <Expr>
+                                      <Image>
+                                        <Expr>
+                                        <Id>access</Id>
+                                        </Expr>
+                                          <Expr>
+                                            <SetCompr>
+                                              <Expr>
+                                              <Id>u1</Id>
+                                              </Expr>
+                                            </SetCompr>
+                                          </Expr>
+                                      </Image>
+                                    </Expr>
+                                </Mul>
+                              </Expr>
+                          </UnionSets>
+

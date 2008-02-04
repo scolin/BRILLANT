@@ -1,0 +1,30 @@
+
+	<d>[Lecteur] Marriage.mch</d>
+
+	<d>[Lecteur] Parsing Marriage.mch</d>
+
+ --Bhappy <Marriage.mch> parsed
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>ajout de variables</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+identificateur non déclaré
+**** Undeclared :
+<Id>male</Id>
+
+	<d>file: Marriage.mch, start: 19:11</d>
+
+	<d>end: 19:15
+</d>
+**** expr_ctx: <PartialInj>
+                 <Expr>
+                 <Id>male</Id>
+                 </Expr>
+                   <Expr>
+                   <Id>female</Id>
+                   </Expr>
+               </PartialInj>
+

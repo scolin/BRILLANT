@@ -1,0 +1,212 @@
+
+	<d>[Lecteur] Safes.mch</d>
+
+	<d>[Lecteur] Parsing Safes.mch</d>
+
+ --Bhappy <Safes.mch> parsed
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>name_of Locks</d>
+
+	<d>name_of Keys</d>
+
+	<d>name_of Locks</d>
+
+	<d>[Typing] Loading Locks ...</d>
+
+	<d>[Lecteur] Locks.mch</d>
+
+	<d>[Lecteur] Parsing Locks.mch</d>
+
+ --Bhappy <Locks.mch> parsed
+
+	<d>[Typing] Locks loaded</d>
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>name_of Doors</d>
+
+	<d>name_of Doors</d>
+
+	<d>[Typing] Loading Doors ...</d>
+
+	<d>[Lecteur] Doors.mch</d>
+
+	<d>[Lecteur] Parsing Doors.mch</d>
+
+ --Bhappy <Doors.mch> parsed
+
+	<d>[Typing] Doors loaded</d>
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>as_Set DOOR</d>
+
+	<d>as_Set POSITION</d>
+
+	<d>Sets MRB 7.13 p 135</d>
+
+	<d>ajout de variables</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(* YP Initialisation MRB 7.22 p 161*)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Machine MRB 7.1 p110</d>
+
+	<d>[Typing] Doors typed</d>
+
+	<d>name_of Doors</d>
+
+	<d>name_of Doors</d>
+
+	<d>as_Set STATUS</d>
+
+	<d>Sets MRB 7.13 p 135</d>
+
+	<d>ajout de variables</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(* YP Initialisation MRB 7.22 p 161*)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Machine MRB 7.1 p110</d>
+
+	<d>[Typing] Locks typed</d>
+
+	<d>name_of Locks</d>
+
+	<d>name_of Locks</d>
+
+	<d>name_of Doors</d>
+
+	<d>[Typing] Loading Doors ...</d>
+
+	<d>[Typing] Doors already in cache</d>
+
+	<d>name_of Doors</d>
+
+	<d>name_of Doors</d>
+
+	<d>name_of Keys</d>
+
+	<d>[Typing] Loading Keys ...</d>
+
+	<d>[Lecteur] Keys.mch</d>
+
+	<d>[Lecteur] Parsing Keys.mch</d>
+
+ --Bhappy <Keys.mch> parsed
+
+	<d>[Typing] Keys loaded</d>
+
+	<d>Head MRB 7.1 - 7.2 p109 - 111</d>
+
+	<d>as_Set KEY</d>
+
+	<d>Sets MRB 7.13 p 135</d>
+
+	<d>ajout de variables</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+	<d>(* YP Initialisation MRB 7.22 p 161*)</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>Machine MRB 7.1 p110</d>
+
+	<d>[Typing] Keys typed</d>
+
+	<d>name_of Keys</d>
+
+	<d>name_of Keys</d>
+
+	<d>ajout de constantes</d>
+
+	<d>(*YP Properties MRB 7.16 p 142 *)</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>YP Invariant MRB 7.20 p 156</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>Sets Mult.</d>
+
+	<d>Sets Sub.</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>(*YP Precondition MRB 6.4 p 88 *)</d>
+
+	<d>Typing a predbin...</d>
+
+	<d>Machine MRB 7.1 p110</d>
