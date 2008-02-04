@@ -47,9 +47,6 @@ let rec in_env ()=
       type predicate_ty = env_ty -> predicate
       type operation_ty = operation
       type expr_ty = env_ty -> (expr * type_B)
-(*MG      type exprRecords_ty = env_ty -> (exprRecords * type_B) 
-      type recordsItem_ty = id * expr_ty
-	  *)
       type exprSeq_ty = env_ty -> (exprSeq * type_B)
       type exprSet_ty = env_ty -> (exprSet * type_B)
       type number_ty = number
@@ -78,12 +75,7 @@ let rec in_env ()=
       (* \subsection{Super type} *)
       let rec super ty =
 	match ty with
-	    TypeNatSetRange _ -> mk_integer
-	      (*MG
-		| RecordsType fs -> 
-		RecordsType (List.map (fun (i,t) -> i,super t) fs)
-	      *)
-	      
+	  | TypeNatSetRange _ -> mk_integer
 	  | TypeIdentifier i -> super_id i
 	  | PFunType(ty1,ty2) -> 
 	      mk_Fin (Blast_lib.mk_ProdType (super ty1) (super ty2))
@@ -107,7 +99,7 @@ let rec in_env ()=
 	      (*MG ?*)
   	  | Id (Local,"INT",None,_) -> mk_integer
 	  | Id (p,s,_,k) -> 
-	      (*	    let _ = Error.debug ("typing Id "^s) 
+	    (* let _ = Error.debug ("typing Id "^s) 
 			    in *)
 	      TypeIdentifier (Id(p,s,None,k))
       and 
@@ -164,7 +156,7 @@ let rec in_env ()=
        match t with
          ProdType(t1,t2) -> t2
        | _ ->
-           begin
+           begin 
              match (super t) with
                ProdType(t1,t2) -> t2
              | _ -> raise (NotProduct t)
@@ -289,18 +281,14 @@ let rec in_env ()=
 	  SetAbstDec id -> 
 	    add_tyvar (id,0) (mk_Fin (TypeIdentifier id)) Local
   	| SetEnumDec (id,ids) -> 
-	    let nt = add_tyvar (id,0) (mk_Fin (TypeIdentifier id)) Local in
+	(* ?    let nt = add_tyvar (id,0) (mk_Fin (TypeIdentifier id)) Local 
+	    in *)
 	      List.iter 
 		(fun e -> 
 		   match e with 
 		     | Id(Local,s,_,_) 
 		       -> add_tyvar (e,0) (TypeIdentifier id) Local
 		     | _ -> raise (NotYetImplemented "Typing.env_of_set \n") ) ids
-		(*MG
-  		  | SetRecordsDec (id,rec_items) -> 
-		  add_tyvar (id,0) (mk_Fin (RecordsType 
-	       	  (List.map (fun (i,e) -> i, PredType e) rec_items))) Local
-		*)
       let rec env_of_cl org = function
 	| ConstantsConcrete ids -> List.iter env_of_cst_id ids
 	| ConstantsAbstract ids -> List.iter env_of_cst_id ids
@@ -573,7 +561,7 @@ let rec in_env ()=
       (* MRB p17 (?) *)  
       let mk_SetEnumDec self id_ty ids =
 	let k_id = Id.as_Set id_ty in
-	let nt = add_tyvar (k_id,0) (mk_Fin (TypeIdentifier k_id)) Local in
+	(* ? let nt = add_tyvar (k_id,0) (mk_Fin (TypeIdentifier k_id)) Local in *)
 	List.iter (fun e -> 
 	  match e with 
 	  | Id(Local,s,_,_) -> 
@@ -885,8 +873,8 @@ let rec in_env ()=
 	       
 	     (* \typage{MRB 5.7 Expressions ensemblistes} *)
 	     | Bbop.NatSetRange ->
-		 let t1 = valueof e1 in
-		 let t2 = valueof e2 in
+		 (* ? let t1 = valueof e1 in *)
+		 (* ? let t2 = valueof e2 in *)
 		 echeck_type self 
 		   (list_mk_prod [mk_integer;mk_integer]) 
 		   (list_mk_prod [typeof e1;typeof e2]);
@@ -1122,14 +1110,7 @@ let rec in_env ()=
       let mk_ExprString self string =
 	let _ = Error.debug "(*YP ExprString MRB 5.6 p 44*)" in
 	  fun e ->  exc_expr := Some self;(ExprString (string)), mk_string
-	    
-	    (*MG
-      let mk_ExprRecords self exprRecords_ty =
-	let _ = Error.debug "(*YP MRB 5.9 p 51 (?)*)" in
-	  fun e -> exc_expr := Some self;
-	    let ne,t = exprRecords_ty e in
-	      (ExprRecords ne), t
-	    *)
+
       (*YP MRB ???*)
       let mk_ExprPred self predicate_ty =
 	fun e -> (ExprPred (predicate_ty e)), mk_bool
@@ -1281,7 +1262,7 @@ let rec in_env ()=
 	let t1 = typeof_id id_ty in
 	  begin
 	    match t1 with
-		Untyped when (lookup id_ty ep) ->
+	      |	Untyped when (lookup id_ty ep) ->
 		  if is_typed (super t2) then 
 	      	    change_tyvar (id_ty,0) t2 (* BUG loc *)
 		  else raise (BadAssign t2)
