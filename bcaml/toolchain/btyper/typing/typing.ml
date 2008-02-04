@@ -569,15 +569,7 @@ let rec in_env ()=
 	  | _ -> raise (NotYetImplemented "Typing.mk_SetEnumDec") ) ids;
 	SetEnumDec (k_id, ids)
 	  
-      (*YP MRB p 18 (?)
-      let mk_SetRecordsDec self id_ty recordsItem_ty_list =
-	let elems = List.map (fun (i,e) -> (i, (e mk_empty)))
-			 recordsItem_ty_list in
-	let elems_v = List.map (fun (i,e) -> (i,valueof e)) elems in
-	add_tyvar (Id.as_Set id_ty,0) 
-	  (mk_Fin (RecordsType (List.map(fun (i,e)->i,asType e) elems))) Local;
-	SetRecordsDec (Id.as_Set id_ty, elems_v)
-	  *)
+
 
       (* YP MRB ??? peut etre 7.17 p 145 valuation*)
       let mk_instance self id_ty exprList_ty =
@@ -594,10 +586,6 @@ let rec in_env ()=
       let mk_PredType self expr_ty =
 	PredType (untype mk_pred (expr_ty mk_empty))
 	  
-      (*YP MRB 3.4 p 18 (?)
-      let mk_RecordsType self field_ty_list =
-	RecordsType (field_ty_list)
-	  *)
      (*YP MRB ??? *)
       let mk_TypeIdentifier self id_ty =
 	TypeIdentifier (id_ty)
@@ -1104,7 +1092,8 @@ let rec in_env ()=
       
       let mk_ExprBool self bool =
 	let _ = Error.debug "ExprBool MRB 5.6 p.44" in
-	fun e -> exc_expr := Some self;(ExprBool (bool)), mk_bool
+	fun e -> exc_expr := Some self;
+	  (ExprBool (bool)), mk_bool
 	  
       
       let mk_ExprString self string =
@@ -1143,52 +1132,6 @@ let rec in_env ()=
 	  let nids = List.map extract_id_type kids in
 	  (ExprPI (nids, e1, untype mk_integer e2)), mk_integer
 	    
-      (*YP MRB 5.9 p 51
-      let mk_RecordsWithField self recordsItem_ty_list =
-	fun e -> 
-	  let nr = List.map (fun (i,e1) -> (i,e1 e)) recordsItem_ty_list in
-	  RecordsWithField (List.map (fun (i,e1) -> (i, valueof e1)) nr),	
-	  RecordsType (List.map (fun (i,e1) -> (i, typeof e1)) nr)
-*)
-      (*YP MRB 5.9 p 51 Ensemble de records ?
-      let mk_RecordsSet self recordsItem_ty_list =
-	fun e -> 
-	  let nr = List.map (fun (i,e1) -> (i,e1 e)) recordsItem_ty_list in
-	  List.iter (fun (i,e1) -> 
-	    if not (check_is_set (typeof e1)) 
-	    then  raise (NotPowerSet (typeof e1)))
-	    nr;
-	  RecordsSet (List.map (fun (i,e1) -> (i, valueof e1)) nr),
-	  (* a trier *)
-	  Fin (RecordsType (List.map (fun (i,e1) -> (i, asType e1)) nr))
-	    
-      (*YP MRB 5.9 p 51 (?)*)    
-      let mk_Records self expr_ty_list =
-	fun e -> 
-	  let ne = mk_exprList expr_ty_list e in
-	  Records (List.map valueof ne),
-	  list_mk_prod (List.map typeof ne)
-
-      (*YP MRB 5.9 p 51 Acces a un champ de record ? *)
-      let ty_access ty id = 
-	match super ty with
-	  RecordsType fs -> begin
-	    try 
-	      List.assoc id fs 
-	    with
-	      Not_found -> raise (InvalidApplication (name_of id,[ty]))
-	  end
-	| _ -> raise (InvalidApplication (name_of id,[ty]))
-
-      let mk_RecordsAccess self variable_ty id_ty =
-	fun e -> 
-	  let nv = (variable_ty e) in
-	  RecordsAccess (valueof nv, id_ty),
-	  ty_access (typeof nv) id_ty
-	    
-      let mk_recordsItem self id_ty expr_ty =
-	(id_ty, expr_ty)
-*)	    	  
       (*YP MRB 5.17 p 66 *)
       let mk_SeqEnum self expr_ty_list =
 	fun e ->
@@ -1432,11 +1375,6 @@ let rec in_env ()=
 	    (typeof exp);
 	  SubstSetEqualFun(valueof ff, List.map valueof args, valueof exp)
 	    
-      (*YP MRB ??? 
-      let mk_SubstSetEqualRecords self exprRecords_ty expr_ty =
-	fun ev ->
-	  SubstSetEqualRecords(valueof(exprRecords_ty ev),valueof(expr_ty ev))
-	*)
       (*YP MRB 6.13 p 99 *)    
       let mk_SubstBecomeSuch self ids pred_ty =
 	fun ev ->
