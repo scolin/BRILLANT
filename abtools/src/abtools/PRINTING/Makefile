@@ -55,4 +55,6 @@ classfiles 	= INDEX.class OUT.class OutASCII.class OutTEX.class  XML.class
 
 include ../../make/make.inc 
 
+all: $(JARNAME)
+
 # End of file Makefile

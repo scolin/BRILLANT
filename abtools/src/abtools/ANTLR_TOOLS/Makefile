@@ -60,5 +60,7 @@ classfiles = 	MyToken.class		MyNode.class	MyStack.class	\
 		Defaults.class		info.class		Version.class
 
 include ../../make/make.inc
+
+all: $(JARNAME)
  
 # End of file Makefile

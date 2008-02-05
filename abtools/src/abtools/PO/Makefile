@@ -49,4 +49,6 @@ classfiles 	= OutPO.class
 
 include ../../make/make.inc 
 
+all: $(JARNAME)
+
 # End of file Makefile

@@ -56,4 +56,7 @@ javafiles = DEBUG.java  ErrorMessage.java
 classfiles = DEBUG.class  ErrorMessage.class 
 
 include ../../make/make.inc
+
+all: $(JARNAME)
+
 # End of file Makefile

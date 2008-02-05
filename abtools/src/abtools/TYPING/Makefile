@@ -69,4 +69,6 @@ classfiles = 	ABType.class	Typing_ERROR.class	UNARY.class 	INFIXE.class 	\
 
 include ../../make/make.inc
 
+all: $(JARNAME)
+
 # End of file Makefile
