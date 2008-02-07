@@ -1,0 +1,10 @@
+#!/bin/sh
+
+
+rm -f citations.tex
+touch citations.tex
+
+for i in ../Bmethod.bib
+do
+  sed -e '/@[a-zA-Z0-9]\+[ ]*{\([[:print:]]\+\),/!d' -e 's/@[a-zA-Z0-9]\+[  ]*{\([[:print:]]\+\),/\\cite{\1}/g' "$i" >>citations.tex
+done
