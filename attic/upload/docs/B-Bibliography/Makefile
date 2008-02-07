@@ -71,6 +71,10 @@ bibtex2html:
 
 #DOMAINS ###############################################################
 
+#Tools
+	-$(BIB2BIB) -ob Bmethod-Tools.bib -oc Tools -c 'keywords : "tools"' Bmethod.bib
+	-bibtex2html -t "B-Method / Tools around B" Bmethod-Tools.bib
+
 #Hardware
 	-$(BIB2BIB) -ob Bmethod-Code.bib -oc Code -c 'keywords : "code generation"' Bmethod.bib
 	-bibtex2html -t "B-Method / Code Generation" Bmethod-Code.bib
