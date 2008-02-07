@@ -13,106 +13,102 @@ variable = Variable
 # (from classical B)
 # Sequences, trees, etc
 
-# Basically:
-# U+0030 U+0031 U+0032 U+0033 U+0034
-# U+0035 U+0036 U+0037 U+0038 U+0039
-number = Number
+number_constants = Number
 
-# TODO:
-# ℙ  U+2119        powerset
-# ℙ1 U+2119 U+0031 set of non-empty subsets
-
-constant =
+set_constants =
     "BOOL"
-  | "NAT"
+  | "NAT" #Note: something like ConcreteNaturals wouldn't be better/less ambiguous ?
   | "NAT1"
   | "INT"
-#TODO: Darn, NAT is ℕ in Rodin, while it's NATURAL that is ℕ in classical B
-  | "NATURAL" | "ℕ" # U+2115
-  | "NATURAL1" | "ℕ1" # U+2115 U+0031
-  | "INTEGER" | "ℤ" # U+2124
-#TODO: conflict with set_manipulation
-  | "EmptySet" | "∅" # U+2205
-  | "TRUE"
+  | "NATURAL"
+  | "NATURAL1"
+  | "INTEGER"
+  | "EmptySet"
+
+bool_constants =
+    "TRUE"
   | "FALSE"
 
+
+
+constant =
 unary_function = 
     "Succ" 
   | "Pred" 
   | "Minus"
 
 binary_function =
-    "Add" | "+" | "+" # U+002B
-  | "Sub"  | "-" | "−" # U+2212
-  | "Mult"  | "*" | "∗" # U+2217
-  | "Div"  | "/" | "÷" # U+00F7
+    "Add"
+  | "Sub" 
+  | "Mult"
+  | "Div"
 #TODO: not sure about ASCII for pow 
-  | "Pow"  | "**" | "^" # U+005E
-  | "Mod" | "mod" # No unicode 
-  | "UpTo" | ".." | "‥" # U+2025
+  | "Pow" 
+  | "Mod"
+  | "UpTo" #The range construction, better in set_ops ? (it creates a set)
 
 relation =
-   "Relation" | "<->" | "↔" # U+2194 B,Bev
- | "TotalRelation" | "<<->" | "" # U+E100 Bev
- | "SurjRelation" | "<->>" | "" # U+E101 Bev
- | "TotalSurjRelation" | "<<->>" | "" # U+E102 Bev
- | "PartialFunction" | "+->" | "⇸" # U+21F8 B,Bev
- | "TotalFunction" | "-->" | "→" # U+2192 B,Bev
- | "PartialInjection" | ">+>" | "⤔" # U+2914 B,Bev
- | "TotalInjection" | ">->" | "↣" # U+21A3 B,Bev
- | "PartialSurjection" | "+->>" | "⤀" # U+2900 B,Bev
- | "TotalSurjection" | "-->>" | "↠" # U+21A0 B,Bev
- | "PartialBijection" | ">+>>" | "" # B
- | "Bijection" | ">->>" | "⤖" # U+2916 B,Bev
+   "Relation"
+ | "PartialFunction"
+ | "TotalFunction"
+ | "PartialInjection"
+ | "TotalInjection"
+ | "PartialSurjection"
+ | "TotalSurjection"
+ | "PartialBijection"
+ | "Bijection"
+
+# TODO:
+# ℙ  U+2119        powerset
+# ℙ1 U+2119 U+0031 set of non-empty subsets
 
 # With { U+007B left curly bracket
 # With } U+007D right curly bracket
-set_manipulation =
-   "Maplet" | "|->" | "↦" # U+21A6
- | "EmptySet" | "{}" | "∅" # U+2205
- | "Intersection" | "/\" | "∩" # U+2229
- | "Union" | "\/" | "∪" # U+222A
- | "SetMinus" | "\" | "∖" # U+2216
+set_ops =
+   "Maplet"
+ | "Intersection"
+ | "Union"
+ | "SetMinus"
 # TODO: not sure about the ASCII of the product
- | "Product" | "><" | "×" # U+00D7
+ | "CartesianProduct"
+ | "PowerSet"
+ | "PowerSetOne"
 
 # With [ U+005B left square bracket
 # With ] U+005D right square bracket
 relation_manipulation = 
-#TODO: duplicate Maplet ? (see set_manipulation)
-   "Maplet" | "|->" | "↦" # U+21A6
- | "Override" | "<+" | "" # U+E103
- | "BackwardComposition" | "" | "∘" # U+2218 Bev
- | "ForwardComposition" | ";" | ";" # U+003B
-#TODO: not sure about the ASCII (see cartesian product in set_manipulation)
- | "DirectProduct" | "(><)" | "⊗" # U+2297
+#TODO: duplicate Maplet ? (see set_ops)
+   "Maplet"
+ | "Override"
+ | "ForwardComposition"
+ | "DirectProduct"
  | "ParallelProduct" | "||" | "∥" # U+2225
- | "Inverse" | "~" | "∼" # U+223C
- | "DomainRestriction" | "<|" | "◁" # U+25C1
- | "DomainSubstraction" | "<<|" | "⩤" # U+2A64
- | "RangeRestriction" | "|>" | "▷" # U+25B7
- | "RangeSubstraction" | "|>>" | "⩥" # U+2A65
+ | "Inverse"
+ | "DomainRestriction"
+ | "DomainSubstraction"
+ | "RangeRestriction"
+ | "RangeSubstraction"
 
 binder = 
-    "Lambda" | "%" | "λ" # U+03BB
+    "Lambda" 
 #TODO: not sure about those two
   | "GenIntersection" | "INTER" | "⋂" # U+22C2
   | "GenUnion" | "UNION" | "⋃" # U+22C3
-  | "SetComprehension" | "|" | "∣" # U+2223
+  | "SetComprehension"
 
 binary_relation =
-    "Equal" | "=" # U+003D
-  | "NotEqual" | "≠" # U+2260
-  | "Less" | "<" # U+003C
-  | "LessEqual" | "≤" # U+2264
-  | "Greater" | ">" # U+003E
-  | "GreaterEqual" | "≥" # U+2265
-  | "In" | "∈" # U+2208
-  | "NotIn" | "∉" # U+2209
-  | "Subset" | "⊂" # U+2282
-  | "SubsetEqual" | "⊆" # U+2286
-  | "NotSubset" | "⊄" # U+2284
-  | "NotSubsetEqual" | "⊈" # U+2288
+    "Equal"
+  | "NotEqual"
+  | "Less" 
+  | "LessEqual"
+  | "Greater"
+  | "GreaterEqual"
+  | "In"
+  | "NotIn"
+  | "Subset"
+  | "SubsetEqual"
+  | "NotSubset"
+  | "NotSubsetEqual"
 
 #TODO: text ? Why not xsd:integer ?...
 Number = 
@@ -145,12 +141,12 @@ UnaryExpression =
      predicate }
 Constant = 
    element Constant { 
-      attribute name { constant } }
+      attribute name { number_constants | set_constants | bool_constants } }
 
 expression =
     Variable
   | Constant
-  | Number
+#  | Number
   | UnaryExpression
   | BinaryExpression
   | BoundExpression
@@ -166,21 +162,21 @@ expression =
 # , U+002C comma
 
 unary_connector = 
-   "Not" | "not" | "¬" # U+00AC
+   "Not"
 #TODO: is it relevant to have parentheses ? In the ASCII syntax, yes,
 # but XML is structured, we might want not to retain all the parsing
 # information
-  | "Paren" | "()" # U+0028 U+0029
+  | "Paren"
 binary_connector = 
-   "And" | "&" | "∧" # U+2227
-  | "Or" | "or" | "∨" # U+2228
-  | "Implies" | "=>" | "⇒" # U+21D2
-  | "Equiv"| "<=>" | "⇔" # U+21D4
+   "And" 
+  | "Or"
+  | "Implies"
+  | "Equiv"
 
 # With middle dot "·" U+00B7
 quantifier = 
-    "Forall" | "!" | "∀" # U+2200
-  | "Exists" | "#" | "∃" # U+2203
+    "Forall"
+  | "Exists"
 
 BoundPredicate =
    element BoundPredicate {
