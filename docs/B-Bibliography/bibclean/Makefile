@@ -1,14 +1,16 @@
 #!/usr/bin/make -f
 
+FILE=main
+
 all:
 	./make-citations
-	latex main
-	bibtex main
-	latex main
-	latex main
+	latex $(FILE)
+	bibtex $(FILE)
+	latex $(FILE)
+	latex $(FILE)
 
 clean:
-	-rm -f *.aux *.bbl *.blg *.dvi main.log
+	-rm -f *.aux *.bbl *.blg *.dvi $(FILE).log
 
 # Correct upper Bmethod.bib, look errors, correct upper Bmethod.bib, rinse
 # and repeat until no more errors : then the Bmethod.bib produced here can
