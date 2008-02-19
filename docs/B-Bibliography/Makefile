@@ -1,151 +1,175 @@
-FILE = B-Bibliography
+#!/usr/bin/make -f
 
-include $(HOME)/texmf/Makefile.source
+BIBFILE = Bmethod
 
-TEXMODE=pdflatex
+OUT_DIR=output
+CONF_DIR=conferences
+AUTHOR_DIR=authors
+YEAR_DIR=years
 
-HEVEA_OPTS = -v
-HEVEA_OPTS+= $(HOME)/HVA/bug.hva 
-HEVEA_OPTS+= $(HOME)/HVA/trouble.hva 
+hascleangoals:=$(if $(sort $(filter clean,$(MAKECMDGOALS))),1)
 
-AUTHORS =
-AUTHORS+= Abrial
-AUTHORS+= Attiogbe
-AUTHORS+= Legeard
-AUTHORS+= Laleau
-AUTHORS+= Bert
-AUTHORS+= Petit
-AUTHORS+= Boulanger
-AUTHORS+= Marcano
-AUTHORS+= Mariano
-AUTHORS+= Colin
-AUTHORS+= Petit
-AUTHORS+= Butler
-AUTHORS+= Banach
+ECHO=@
 
+define keys
+  $(patsubst %,%.keys,$(1))
+endef
 
+define crossrefs
+$(shell scripts/crossrefs $(1))
+endef
 
-HTMLDIR=.
+define years
+$(shell scripts/years $(1))
+endef
 
-BIB2BIB = bib2bib -q
-BIB2BIB = bib2bib -d
+CONFERENCES=$(call crossrefs,$(BIBFILE).bib)
 
-bib:
-	cp $(HOME)/texmf/bibtex/Bmethod.bib Bmethod2.bib
-
-all: bibs $(TEXMODE) latex-all  hevea  web bibtex2html all-clean
-	-gzip -f $(FILE).ps
-	-cp $(HOME)/texmf/Makefile.source .
-	-cd ../.. ; make do-it
-
-authors:
-	-@for author in $(AUTHORS); do \
-	echo $$author ;\
-	make -f make.author AUTHOR=$$author ;\
-	done
-
-bibs: bibtex2html zb2003 zb2005 afadl2004
-
-zb2005:
-	-$(BIB2BIB) -d -ob Bmethod-ZB2005.bib -oc ZB2005 -c 'crossref : "ZB05"' Bmethod.bib
-	-bibtex2html -t "B-Method @ ZB'2005 (Guildford, United-Kingdom)" Bmethod-ZB2005.bib
-
-zb2003:
-	-$(BIB2BIB) -d -ob Bmethod-ZB2003.bib -oc ZB2003 -c 'crossref : "ZB03"' Bmethod.bib
-	-bibtex2html -t "B-Method @ ZB'2003 (Turku, Finland)" Bmethod-ZB2003.bib
-
-afadl2004:
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2004"
-	-$(BIB2BIB) -d -ob Bmethod-AFADL2004.bib -oc AFADL2004 -c 'crossref : "AFADL2004"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2004 (Besançon)" Bmethod-AFADL2004.bib
-
-bibtex2html:
-	-$(BIB2BIB)  -ob Bmethod-protocol.bib -oc protocol -c 'title : "protocol"' Bmethod.bib
-
-	-$(BIB2BIB) -ob Bmethod-online.bib -oc online -c 'url : "://"' Bmethod.bib
-	-bibtex2html -t "B-Method online" Bmethod-online.bib
-
-# Jean-Louis LANET
-	-$(BIB2BIB) -ob Bmethod-GEMPLUS.bib -oc GEMPLUS -c 'source : "GEMPLUS"' Bmethod.bib
-	-bibtex2html -t "B-Method / GEMPLUS" Bmethod-GEMPLUS.bib
-
-#DOMAINS ###############################################################
-
-#Tools
-	-$(BIB2BIB) -ob Bmethod-Tools.bib -oc Tools -c 'keywords : "tools"' Bmethod.bib
-	-bibtex2html -t "B-Method / Tools around B" Bmethod-Tools.bib
-
-#Hardware
-	-$(BIB2BIB) -ob Bmethod-Code.bib -oc Code -c 'keywords : "code generation"' Bmethod.bib
-	-bibtex2html -t "B-Method / Code Generation" Bmethod-Code.bib
-
-#Hardware
-	-$(BIB2BIB) -ob Bmethod-Hardware.bib -oc Hardware -c 'keywords : "Hardware"' Bmethod.bib
-	-bibtex2html -t "B-Method / Hardware" Bmethod-Hardware.bib
-
-#Probabilistic B
-	-$(BIB2BIB) -ob Bmethod-pAMN.bib -oc Protocols -c 'keywords : "Probabilistic B"' Bmethod.bib
-	-bibtex2html -t "B-Method / Probabilistic B" Bmethod-pAMN.bib
-
-#Protocols
-	-$(BIB2BIB) -ob Bmethod-protocols.bib -oc Protocols -c 'keywords : "protocol"' Bmethod.bib
-	-bibtex2html -t "B-Method / Protocols" Bmethod-protocols.bib
-
-#UML
-	-$(BIB2BIB) -ob Bmethod-UML.bib -oc UML -c 'keywords : "UML"' Bmethod.bib
-	-bibtex2html -t "B-Method / Protocols" Bmethod-UML.bib
-
-#UML2B
-	-$(BIB2BIB) -ob Bmethod-UML2B.bib -oc UML2B -c 'keywords : "UML2B"' Bmethod.bib
-	-bibtex2html -t "B-Method / From UML to B" Bmethod-UML2B.bib
-
-#Railway
-	-$(BIB2BIB) -ob Bmethod-Railway.bib -oc Railway -c 'keywords : "railway"' Bmethod.bib
-	-bibtex2html -t "B-Method / Railway systems" Bmethod-Railway.bib
-#JavaCard
-	-$(BIB2BIB) -ob Bmethod-Javacard.bib -oc Javacard -c 'keywords : "javacard"' Bmethod.bib
-	-bibtex2html -t "B-Method / Java Card" Bmethod-Javacard.bib
-#Event-B
-	-$(BIB2BIB) -ob Bmethod-EventB.bib -oc EventB -c 'keywords : "Event-B"' Bmethod.bib
-	-bibtex2html -t "B-Method / Event B " Bmethod-EventB.bib
-
-#Distributed systems
-	-$(BIB2BIB) -ob Bmethod-distributed.bib -oc Distributed -c 'keywords : "distributed"' Bmethod.bib
-	-bibtex2html -t "B-Method / Distributed systems&problems" Bmethod-distributed.bib
-#ZB2002
-	-$(BIB2BIB) -d -ob Bmethod-ZB2002.bib -oc ZB2002 -c 'key : "ZB02"' Bmethod.bib
-	-bibtex2html -t "B-Method @ ZB'2002 (Grenoble, France)" Bmethod-ZB2002.bib
-#ZB2000
-	-$(BIB2BIB) -d -ob Bmethod-ZB2000.bib -oc ZB2000 -c 'crossref : "ZB00"' Bmethod.bib
-
-	-bibtex2html -t "B-Method @ ZB'2000 (Oxford)" Bmethod-ZB2000.bib
-
-	-$(BIB2BIB) -d -ob Bmethod-FM99.bib -oc FM99 -c 'crossref : "FM99"' Bmethod.bib
-
-	-bibtex2html -t "B-Method @ FM'1999 (Toulouse)" Bmethod-FM99.bib
-
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2000"
-	-$(BIB2BIB) -d -ob Bmethod-AFADL2000.bib -oc AFADL2000 -c 'crossref : "AFADL2000"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2000 (Grenoble)" Bmethod-AFADL2000.bib
-
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2001"
-	-$(BIB2BIB) -d -ob Bmethod-AFADL2001.bib -oc AFADL2001 -c 'crossref : "AFADL2001"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2001 (Grenoble)" Bmethod-AFADL2001.bib
-
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@ AFADL'2003"
-	-$(BIB2BIB) -d -ob Bmethod-AFADL2003.bib -oc AFADL2003 -c 'crossref : "AFADL2003"' Bmethod.bib
-	-bibtex2html -t "B-Method @ AFADL'2003 (Rennes)" Bmethod-AFADL2003.bib
+CONFERENCES_FILES=$(patsubst %,$(OUT_DIR)/$(CONF_DIR)/$(BIBFILE)-%.bib,$(CONFERENCES))
+CONFERENCES_KEYS=$(patsubst %,$(OUT_DIR)/$(CONF_DIR)/%,$(call keys,$(CONFERENCES)))
+CONFERENCES_HTML=$(patsubst %.bib,%.html,$(CONFERENCES_FILES))
+CONFERENCES_BIBHTML=$(patsubst %.bib,%_bib.html,$(CONFERENCES_FILES))
 
 
-	@echo "@@@@@@@@@@@@@@@@@@@@@@@ Bmethod'1997"
-	-$(BIB2BIB) -d -ob Bmethod-1997.bib -oc B1997.oc -c 'year : "1997"' Bmethod.bib
-	-bibtex2html -t "B-Method @ 1997" Bmethod-1997.bib
+# We exploit the fact that make can remake its included files for
+# building the authors list. authors.d ensures the existence of
+# $(BIBFILE).authors
+ifeq "$(hascleangoals)" ""
+-include authors.d
+endif
 
-	-$(BIB2BIB) -d -ob Bmethod-local.bib -oc Blocal -c 'local : "yes"' Bmethod.bib
+AUTHORS=$(shell cut -f 2 -d ';' -s $(BIBFILE).authors)
+AUTHORS_FILES=$(patsubst %,$(OUT_DIR)/$(AUTHOR_DIR)/$(BIBFILE)-%.bib,$(AUTHORS))
+AUTHORS_KEYS=$(patsubst %,$(OUT_DIR)/$(AUTHOR_DIR)/%,$(call keys,$(AUTHORS)))
+AUTHORS_HTML=$(patsubst %.bib,%.html,$(AUTHORS_FILES))
+AUTHORS_BIBHTML=$(patsubst %.bib,%_bib.html,$(AUTHORS_FILES))
 
-	-$(BIB2BIB) -d -ob Bmethod-local-2000.bib -oc Blocal2000 -c 'local : "yes" & year : "2000"' Bmethod.bib
-	-bibtex2html -t "/estas/methodeb/Biblio/local" Bmethod-local.bib
+YEARS=$(call years,$(BIBFILE).bib)
+
+YEARS_FILES=$(patsubst %,$(OUT_DIR)/$(YEAR_DIR)/$(BIBFILE)-%.bib,$(YEARS))
+YEARS_KEYS=$(patsubst %,$(OUT_DIR)/$(YEAR_DIR)/%,$(call keys,$(YEARS)))
+YEARS_HTML=$(patsubst %.bib,%.html,$(YEARS_FILES))
+YEARS_BIBHTML=$(patsubst %.bib,%_bib.html,$(YEARS_FILES))
+
+# Note: these functions take the last matching name ("tail -n 1"),
+# hence if there are homonyms among the authors, or people for who the
+# translated filename is identical (Colin and C{\" o}l{\' \i}n), for
+# instance, then only the last will appear.
+
+# These functions are strongly dependent on the format of
+# $(BIBFILE).authors, hence also on scripts/make_authors_list
+
+# $(call gettexname,author_fname,<file.authors>)
+define gettexname
+$(shell grep $(1) $(2) |
+  sort |
+  tail -n 1 |
+  cut -f 1 -d ';' -s 
+)
+endef
+
+# $(call getutf8name,author_fname,<file.authors>)
+define getutf8name
+$(shell grep $(1) $(2) |
+  sort |
+  tail -n 1 |
+  cut -f 3 -d ';' -s
+)
+endef
+
+# $(call getbib2bibname,author_fname,<file.authors>)
+define getbib2bibname
+$(shell grep $(1) $(2) |
+  sort |
+  tail -n 1 |
+  cut -f 4 -d ';' -s
+)
+endef
+
+# We want to keep all intermediate files
+.SECONDARY:
+
+help:
+	$(ECHO)echo Beware, \"all\" generates a ton of files -- ok, in the \"$(OUT_DIR)\" directory, but still
+	$(ECHO)echo To clean absolutely everything: \"clean\" \(recursively removes \"$(OUT_DIR)\" directory \)
+	$(ECHO)echo To clean everything *but* the generated files \(*.bib, *.keys, *.html\): \"mostlyclean\"
+
+all: conferences authors years
+
+authors.d: $(BIBFILE).authors
+	$(ECHO)touch $@
+
+%.authors: %.bib
+# We do a list of first authors only
+	$(ECHO)scripts/make_authors_list first $< $@
 
 
+conferences-bib: $(CONFERENCES_FILES)
+conferences-keys: $(CONFERENCES_KEYS)
+conferences-html: $(CONFERENCES_HTML) $(CONFERENCES_BIBHTML)
+conferences: conferences-bib conferences-keys conferences-html
+
+authors-bib: $(AUTHORS_FILES)
+authors-keys: $(AUTHORS_KEYS)
+authors-html: $(AUTHORS_HTML) $(AUTHORS_BIBHTML)
+authors: authors-bib authors-keys authors-html
+
+years-bib: $(YEARS_FILES)
+years-keys: $(YEARS_KEYS)
+years-html: $(YEARS_HTML) $(YEARS_BIBHTML)
+years: years-bib years-keys years-html
 
 
+%.keys: $(BIBFILE)-%.bib
+	$(ECHO)echo Generating keys: $* \(from $<\)
+	$(ECHO)bib2bib -q -oc $@ $< >/dev/null
+
+$(OUT_DIR)/$(CONF_DIR)/$(BIBFILE)-%.bib: $(BIBFILE).bib
+	$(ECHO)if [ ! -d "$(dir $@)" ]; then mkdir -p "$(dir $@)"; fi
+	$(ECHO)echo Generating Conferences: $*
+	$(ECHO)bib2bib -q -ob $@ -c 'crossref : "$*"' $< >/dev/null 2>&1
+
+$(OUT_DIR)/$(CONF_DIR)/$(BIBFILE)-%.html \
+$(OUT_DIR)/$(CONF_DIR)/$(BIBFILE)-%_bib.html \
+ : $(OUT_DIR)/$(CONF_DIR)/$(BIBFILE)-%.bib
+	$(ECHO)echo Generating Conferences in html and _bib.html: $*
+	$(ECHO)cd $(dir $@) && bibtex2html -q -t "B-Method @ $*" $(notdir $<)
+
+$(OUT_DIR)/$(AUTHOR_DIR)/$(BIBFILE)-%.bib: $(BIBFILE).bib
+	$(ECHO)if [ ! -d "$(dir $@)" ]; then mkdir -p "$(dir $@)"; fi
+	$(ECHO)echo Generating Authors: $(call getutf8name,$*,$(BIBFILE).authors) \(from normalised form: $*\)
+	$(ECHO)bib2bib -q -ob $@ -c 'author : "$(call getbib2bibname,$*,$(BIBFILE).authors)\b"' $< >/dev/null 2>&1
+
+$(OUT_DIR)/$(AUTHOR_DIR)/$(BIBFILE)-%.html \
+$(OUT_DIR)/$(AUTHOR_DIR)/$(BIBFILE)-%_bib.html \
+ : $(OUT_DIR)/$(AUTHOR_DIR)/$(BIBFILE)-%.bib
+	$(ECHO)echo Generating Authors in html and _bib.html: $(call getutf8name,$*,$(BIBFILE).authors) \(from normalised form: $*\)
+	$(ECHO)cd $(dir $@) && bibtex2html -q -t "B-Method by $(call getutf8name,$*,$(BIBFILE).authors)" $(notdir $<)
+
+$(OUT_DIR)/$(YEAR_DIR)/$(BIBFILE)-%.bib: $(BIBFILE).bib
+	$(ECHO)if [ ! -d "$(dir $@)" ]; then mkdir -p "$(dir $@)"; fi
+	$(ECHO)echo Generating Years: $*
+	$(ECHO)bib2bib -q -ob $@ -c 'year : "$*"' $< >/dev/null  2>&1
+
+$(OUT_DIR)/$(YEAR_DIR)/$(BIBFILE)-%.html \
+$(OUT_DIR)/$(YEAR_DIR)/$(BIBFILE)-%_bib.html \
+ : $(OUT_DIR)/$(YEAR_DIR)/$(BIBFILE)-%.bib
+	$(ECHO)echo Generating Years in html and _bib.html: $*
+	$(ECHO)cd $(dir $@) && bibtex2html -q -t "B-Method in $*" $(notdir $<)
+
+
+clean: mostlyclean
+	$(ECHO)-rm -rf $(OUT_DIR)
+
+distclean: clean
+
+mostlyclean:
+	$(ECHO)-rm -f $(BIBFILE).authors authors.d
+
+maintainer-clean: distclean
+
+# Emacs variables
+# 
+# Local Variables:
+# mode:makefile
+# End:

@@ -1,0 +1,16 @@
+#!/bin/sh
+
+if [ $# -ne 1 ] 
+then
+  echo Usage: $0 \<file in the bib format\>
+  exit 1
+fi
+
+# Creates a list of the years of a bib file
+  grep '[ \t]*year[ \t]*=[ \t]*"[0-9]\+",$' $1 \
+| sed -e 's/[ \t]*year[ \t]*=[ \t]*"\([0-9]\+\)",$/\1/g' \
+| sort \
+| uniq 
+
+# Note: the years are bibclean-compliant, i.e. "1997" and not 1997
+

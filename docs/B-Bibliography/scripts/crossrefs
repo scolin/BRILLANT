@@ -1,0 +1,13 @@
+#!/bin/sh
+
+if [ $# -ne 1 ] 
+then
+  echo Usage: $0 \<file in the bib format\>
+  exit 1
+fi
+
+# Creates a list of the crossrefs of a bib file
+  grep '[ \t]*crossref[ \t]*=[ \t]*"[^"]*",$' $1 \
+| sed -e 's/[ \t]*crossref[ \t]*=[ \t]*"\([^"]*\)",$/\1/g' \
+| sort \
+| uniq 

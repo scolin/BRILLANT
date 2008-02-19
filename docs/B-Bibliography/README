@@ -1,0 +1,59 @@
+
+Policy for bibliographic entries:
+=================================
+
+Author format:
+--------------
+
+author = "LastName1, FirstName1 MiddleNames1 and LastName2, FirstName2 MiddleNames2"
+
+When diacritics appear in the name of an author, use rather:
+N{\x a}me or N{\xy}me
+
+where x is the macro and a can be a a letter or a macro (like \i). \xy
+is a sole macro (like \oe, for instance)
+
+Titles:
+-------
+
+Diacritics in titles should follow the same convention as the author
+field above. Capitals should _not_ be protected, except for acronyms
+and capitals that might disappear. For instance:
+
+title = "{B}ad {T}itle {W}ith {T}oo {M}any {C}apitals"
+
+should be avoided.
+
+title = "Bad Title With Too Many Capitals"
+
+is better: "smart" bibliographic styles will retain the capitals,
+other good styles will just keep the necessary ones (here, only the
+first). Now for an example of the title with capitals protected
+correctly:
+
+title = "{``}{E}xample{''} of {B} and {CSP}"
+
+Acronyms are protected. The first capital is also protected because it
+might disappear in the bibliography: basic bibliographic styles apply
+the capitalisation only to the first character, the double quotes
+here.
+
+Urls, links:
+------------
+
+This can get complicated, thus below is a list of the only electronic
+links-related fields that should appear in the bib file and their
+meaning:
+
+- ps: a (possibly gzipped) postscript file
+
+- pdf: a (possibly gzipped) PDF file
+
+- url: 
+  - The webpage if it's a project or a tool
+  - ...
+
+- doi: only for DOI urls
+
+- eprint: not supported by bibtex2html yet
+

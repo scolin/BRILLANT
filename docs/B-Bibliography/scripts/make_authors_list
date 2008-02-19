@@ -1,0 +1,29 @@
+#!/bin/sh
+
+if [ $# -ne 3 ]
+then
+  echo Usage: $0 \<all,first\> \<bib file\> \<output file\>
+  echo It creates an association list for \(all,first\) authors: latex_name\;file-compatible-name\;utf8-name\;bib2bib-name
+  exit 1
+fi
+
+chosen=all
+
+case $1 in
+first) chosen=first;;
+*) ;;
+esac
+
+author_list=`scripts/"$chosen"_authors $2 | scripts/hide_spaces.sed`
+
+rm -f "$3"
+touch "$3"
+
+for i in $author_list
+do
+  filenamed=`echo $i | scripts/reveal_spaces.sed | scripts/latex2filename.sed`
+  utf8ed=`echo $i | scripts/reveal_spaces.sed | scripts/latex2utf8.sed`
+  bib2bibed=`echo $i | scripts/reveal_spaces.sed | scripts/latex2bib2bibname.sed`
+  revealed=`echo $i | scripts/reveal_spaces.sed`
+  echo $revealed\;$filenamed\;$utf8ed\;$bib2bibed >>"$3"
+done

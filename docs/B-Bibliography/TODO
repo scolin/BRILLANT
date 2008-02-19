@@ -1,11 +1,17 @@
-2004-05-26  Georges Mariano  <mariano@comix>
-
-	* Reprendre les abstracts à partir du site Springer pour ZB2002, ZB2003
-
-2004-10-06 Boulanger Jean-Louis <jean-louis.boulanger@utc.fr>	
-        * enlever le leins sur le style estas.sty dans B-Bibliography.tex 
-          ou le mettre a disposition
-
-        * Décrire la configuration minimum pour compiler B-Bibliography.tex 
-          (liste des paquetages tex a avoir)
+* Revoir B-Bibliography.tex (+liste des packages LaTeX, enlever
+   estas.sty?)
+* Reprendre les abstracts à partir du site Springer pour ZB2002,
+   ZB2003 (ancienne entrée TODO)
+* Generation des sous-biblios: online et par mot-clef
+* À discuter par rapport à l'ancien Makefile: sous-biblios local=yes,
+   mots dans les titres, source=GEMPLUS. Garder ou enlever ces champs
+   de Bmethod.bib selon décision
+* Compléter scripts/latex2utf8.sed pour les caractères manquants (peut
+   se faire au besoin, quand un nom avec un accent non géré est ajouté
+   dans Bmethod.bib -- donc pas d'urgence)
+* Créer des fichiers index.html pour toutes les versions html des
+   sous-biblios générées ?
+* Conformance non-GNU des scripts: les scripts sed utilisent \t pour
+   la tabulation, ce qui peut ne pas marcher sous des implémentations
+   non-GNU de sed. À vérifier.
 
