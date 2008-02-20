@@ -1,4 +1,25 @@
 
+Policy for commiting Bmethod.bib:
+=================================
+
+- Invariant: (these items MUST hold at the time of commiting)
+
+  * make bibclean under bibclean/ show no error nor any warning in Bmethod.log
+  * Bmethod.bib and the Bmethod.bib produced by make bibclean are identical
+    (use diff)
+  * Still under bibclean, "make" produces a correct document (even if bibtex
+    shows warnings -- but no errors)
+  * authors in the right format
+
+- Ideal Invariant: (these items SHOULD hold at the time of commiting, and
+  might move to the "normal" invariant when completed -- see TODO)
+
+  * Titles in the right format
+  * urls in the right format
+  * keywords in the right format
+  * each field is a line (except, maybe, abstracts -- to be discussed)
+  * crossrefs in the right format
+
 Policy for bibliographic entries:
 =================================
 
@@ -45,15 +66,79 @@ This can get complicated, thus below is a list of the only electronic
 links-related fields that should appear in the bib file and their
 meaning:
 
-- ps: a (possibly gzipped) postscript file
+- url: 
+  - The webpage if it's a project or a tool
+  - A page where the document is accessible but not directly linkable,
+    with possibly several formats for the document (ps, pdf, tex, etc)
+  - The document itself if it is not available elsewhere as a regular
+    paper (e.g. technical report, deliverable). If several formats exist,
+    pdf is to be chosen
+
+- ps: a (possibly gzipped) postscript file, e.g. a version of the paper left
+  available by the authors as a technical report
 
 - pdf: a (possibly gzipped) PDF file
 
-- url: 
-  - The webpage if it's a project or a tool
-  - ...
+- doi: only for DOI urls (activate the -f flag in bibtex2html for this one)
 
-- doi: only for DOI urls
+- eprint: not supported by bibtex2html yet, but should have a role similar
+  with doi (minus the specification of the whole url, I don't know if
+  activating the -f flag in bibtex2html is relevant there)
 
-- eprint: not supported by bibtex2html yet
+- Forbidden/should be removed/changed: urlps, urlpdf, ftp, http, rtf, dvi,
+  urldvi,...
+
+All these fields are to be used in the generation of "online"
+sub-bibliographies. These rules are not enforced yet and still have to be
+evaluated.
+
+Suggestion: regularly check validity of links with wget on the generated
+html files.
+
+Keywords:
+---------
+
+Use "scripts/keywords Bmethod.bib" to get an idea of the discrepancies
+between all keywords. A few rules seem necessary:
+
+- Keywords should appear as a comma-separated list, with a space after the
+  comma, e.g. keywords = "word1, word2, word3".
+
+- Spaces can appear in the keyword, but only one space between words, then,
+  e.g.: keywords = "composed word1, composed word2".
+
+- Keywords should be all in _english_, and no LaTeX macro shall be used. Nor
+  should any underscore appear in the keywords ("composed_word" is bad).
+
+- No case protection should appear, e.g. "{PVS}" or "{B} method" are bad,
+  "PVS" and "B method". This is because no .bst file knows about keywords,
+  and bibtex2html does not put them lowercase (I think).
+
+- No capital shall be used except for well-known, non-ambiguous acronyms
+  (e.g. "PVS" is okay). Ideally both the acronym and its expansion should
+  appear in the keywords (e.g. "PVS, prototype verification system"), but
+  it's not mandatory.
+
+- Plural is not neutral. "formal method" is for a document about a
+  particular formal method, while "formal methods" is for a document dealing
+  with several formal methods at once. Use wisely.
+
+With these rules there should be less false splitting among keywords. The
+scripts will attempt to ``guess'' when two keywords are the same, but they
+can only do so much...
+
+Abstracts:
+----------
+
+Text in abstracts should be correctly protected ("{\' e}") and be summaries
+of the contents of the reference. Hence "see such url" or "contact such
+person" are not acceptable.
+
+Crossrefs:
+----------
+
+- For conferences, the acronym of the conference + the 4-digit year with no
+  fancy character: ZB2000 is good, ZB'00 is bad
+
+- For other books, no specific convention yet
 

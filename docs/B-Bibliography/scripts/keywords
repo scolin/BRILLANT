@@ -1,0 +1,16 @@
+#!/bin/sh
+
+if [ $# -ne 1 ] 
+then
+  echo Usage: $0 \<file in the bib format\>
+  exit 1
+fi
+
+# Creates a list of the keywords of a bib file
+  grep '[ \t]*keywords[ \t]*=[ \t]*".*",$' $1 \
+| sed -e 's/[ \t]*keywords[ \t]*=[ \t]*"\(.*\)",$/\1/g' \
+| sed -e 's/,/\n/g' \
+| sed -e 's/^[ \t]*\(.*\)[ \t]*$/\1/g' \
+| sort \
+| uniq 
+

@@ -1,0 +1,3 @@
+B;B method
+VDM;vienna development method
+PVS;prototype verification system
