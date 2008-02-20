@@ -1,7 +1,10 @@
+* Systématiser l'expansion des accents ?
+
 * Revoir B-Bibliography.tex (+liste des packages LaTeX, enlever
-   estas.sty?)
-* Reprendre les abstracts à partir du site Springer pour ZB2002,
-   ZB2003 (ancienne entrée TODO)
+   estas.sty?) / plutot permettre d'inhiber le comportement de estas.sty ?
+* Reprendre les abstracts à partir du site Springer 
+   pour ZB2002 /fait/
+   pour ZB2003 (ancienne entrée TODO)
 * Generation des sous-biblios: online et par mot-clef
 * À discuter par rapport à l'ancien Makefile: sous-biblios local=yes,
    mots dans les titres, source=GEMPLUS. Garder ou enlever ces champs
