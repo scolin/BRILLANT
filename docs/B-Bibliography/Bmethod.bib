@@ -1303,7 +1303,7 @@
 @InProceedings{Bert2003,
   author =       "Bert, Didier and Boulm{\' e}, Sylvain and Potet, Marie-Laure and Requet, Antoine and Voisin, Laurent",
   title =        "Adaptable translator of {B} specifications to embedded {C} programs",
-  booktitle =    "FME 2003",
+  booktitle =    "Formal Methods Europe 2003",
   pages =        "94--113",
   year =         "2003",
   editor =       "Araki, K. and Gnesi, S. and Mandrioli, D.",
@@ -1847,12 +1847,15 @@
   title =        "{ProB}: {A} Model Checker for {B}",
   booktitle =    "Proceedings of Formal Methods Europe 2003",
   pages =        "855--874",
+month = sep,
   year =         "2003",
+url = "http://eprints.ecs.soton.ac.uk/8341/",
   editor =       "Keijiro, Araki and Gnesi, Stefania and Dino, Mandrio",
-  address =      "Pisa, Ital",
+  address =      "Pisa, Italy",
   keywords =     "model checking, animation, logic programming, constraints, proB, tools",
   abstract =     "We present {ProB}, an animation and model checking tool for the {B} method. {ProB}'s animation facilities allow users to gain confidence in their specifications, and unlike the animator provided by the B-Toolkit, the user does not have to guess the right values for the operation arguments or choice variables. {ProB} contains a model checker and a constraint-based checker, both of which can be used to detect various errors in {B} specifications. We present our first experiences in using {ProB} on several case studies, highlighting that {ProB} enables users to uncover errors that are not easily discovered by existing tools.",
 }
+
 
 %%% XXX:stopped here
 @InProceedings{FME2001-Bellegarde,
@@ -4122,7 +4125,6 @@
 @Proceedings{B07,
   editor =       "Julliand, Jacques and Kouchnarenko, Olga",
   title =        "{B} 2007: Formal Specification and Development in {B}, 7th International Conference of {B} Users, Besan{\c c}on, France, January 17-19, 2007, Proceedings",
-  booktitle =    "B",
   publisher =    "Springer",
   series =       "Lecture Notes in Computer Science",
   volume =       "4355",
@@ -4133,32 +4135,85 @@
 }
 
 @InProceedings{B07-Jaffuel,
-  author =       "Jaffuel, Eddie",
-  title =        "Using {B} Machines for Model-Based Testing of Smartcard Software.",
-  booktitle =    "B",
-  year =         "2007",
-  pages =        "2",
-  ee =           "http://dx.doi.org/10.1007/11955757_2",
-  crossref =     "B07",
-  keywords =     "testing, tool, test generation, smartcard",
-  abstract =     "Automated test generation from {B} abstract machines is commonly used in the smart card industry since 2003. Several domains are concerned such as mobile communication applications (e.g. SIM cards) [1], identity applications (e.g. health cards or identity cards) and banking applications. The model-based testing tool LTG (LEIRIOS Test Generator) [2] makes it possible to generate executable test scripts from a {B} formal model of the functional requirements. Therefore, the design of the test cases and the development of the test scripts are based on a modeling and automated test generation approach. The model-based testing process is structured in 3 main steps: Model. The first step consists in developing a behavior model using the B abstract machine notation. The model represents the expected behavior of the smart card application under test. Configure test generation. The configuration of the test generation with LTG is based on model coverage criteria. Three families of criteria give a precise control over the test generation: decision coverage, operation effect coverage and data coverage. Adapt. The generated test cases are then translated in executable test scripts using an adaptor customized for the test execution environment and the project. This talk show how {B} abstract machines are developed in the context of model-based testing of smart card applications, how model coverage criteria makes it possible to generate accurate test cases and how those test cases are adapted into executable test scripts for a targeted test execution environment.",
+  author =	 "Jaffuel, Eddie",
+  title =	 "Using {B} Machines for Model-Based Testing of
+                  Smartcard Software.",
+  booktitle =    "The 7th International {B} Conference",
+  year =	 "2007",
+  pages =	 "2",
+  ee =		 "http://dx.doi.org/10.1007/11955757_2",
+  crossref =	 "B07",
+  keywords =	 "testing, tool, test generation, smartcard",
+  abstract =	 "Automated test generation from {B} abstract machines
+                  is commonly used in the smart card industry since
+                  2003. Several domains are concerned such as mobile
+                  communication applications (e.g. SIM cards) [1],
+                  identity applications (e.g. health cards or identity
+                  cards) and banking applications. The model-based
+                  testing tool LTG (LEIRIOS Test Generator) [2] makes
+                  it possible to generate executable test scripts from
+                  a {B} formal model of the functional
+                  requirements. Therefore, the design of the test
+                  cases and the development of the test scripts are
+                  based on a modeling and automated test generation
+                  approach. The model-based testing process is
+                  structured in 3 main steps: Model. The first step
+                  consists in developing a behavior model using the B
+                  abstract machine notation. The model represents the
+                  expected behavior of the smart card application
+                  under test. Configure test generation. The
+                  configuration of the test generation with LTG is
+                  based on model coverage criteria. Three families of
+                  criteria give a precise control over the test
+                  generation: decision coverage, operation effect
+                  coverage and data coverage. Adapt. The generated
+                  test cases are then translated in executable test
+                  scripts using an adaptor customized for the test
+                  execution environment and the project. This talk
+                  show how {B} abstract machines are developed in the
+                  context of model-based testing of smart card
+                  applications, how model coverage criteria makes it
+                  possible to generate accurate test cases and how
+                  those test cases are adapted into executable test
+                  scripts for a targeted test execution environment.",
 }
 
 @InProceedings{B07-Chemouil,
-  author =       "Chemouil, David",
-  title =        "The Design of Spacecraft On-Board Software.",
-  booktitle =    "B",
-  year =         "2007",
-  pages =        "3",
-  ee =           "http://dx.doi.org/10.1007/11955757_3",
-  abstract =     "This presentation deals with the way Space Systems and particularly Spacecraft On-Board Software are designed. I will try to show how the design of Space Systems is undergoing a shift from a seasoned-expert craft to a methodology based upon modelling. First, I will introduce Space Systems by presenting their applications and architecture. Then I will detail the design of such systems, insisting on systems and software aspects. Finally, I will describe some directions currently followed by CNES regarding modelling technologies. Among them, I will bring the notion of pre-proven business-specific refinement patterns to the forefront, as a possible (partial) solution to the reluctance to proof-based development methods in industry. David Chemouil works in the On-Board Software Office at the French Space Agency (CNES) in Toulouse. His activities include monitoring the development of On-Board Software contracted by CNES and carrying out R\&D on Embedded Software Engineering. David Chemouil holds a PhD in Computer Science from Universit{\' e} Paul Sabatier, Toulouse (2004).",
-  crossref =     "B07",
+  author =	 "Chemouil, David",
+  title =	 "The Design of Spacecraft On-Board Software.",
+  booktitle =    "The 7th International {B} Conference",
+  year =	 "2007",
+  pages =	 "3",
+  ee =		 "http://dx.doi.org/10.1007/11955757_3",
+  abstract =	 "This presentation deals with the way Space Systems
+                  and particularly Spacecraft On-Board Software are
+                  designed. I will try to show how the design of Space
+                  Systems is undergoing a shift from a seasoned-expert
+                  craft to a methodology based upon modelling. First,
+                  I will introduce Space Systems by presenting their
+                  applications and architecture. Then I will detail
+                  the design of such systems, insisting on systems and
+                  software aspects. Finally, I will describe some
+                  directions currently followed by CNES regarding
+                  modelling technologies. Among them, I will bring the
+                  notion of pre-proven business-specific refinement
+                  patterns to the forefront, as a possible (partial)
+                  solution to the reluctance to proof-based
+                  development methods in industry. David Chemouil
+                  works in the On-Board Software Office at the French
+                  Space Agency (CNES) in Toulouse. His activities
+                  include monitoring the development of On-Board
+                  Software contracted by CNES and carrying out R\&D on
+                  Embedded Software Engineering. David Chemouil holds
+                  a PhD in Computer Science from Universit{\' e} Paul
+                  Sabatier, Toulouse (2004).",
+  crossref =	 "B07",
 }
 
 @InProceedings{B07-Boulme,
   author =       "Boulm{\' e}, Sylvain and Potet, Marie-Laure",
   title =        "Interpreting Invariant Composition in the {B} Method Using the Spec\# Ownership Relation: {A} Way to Explain and Relax {B} Restrictions.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "4--18",
   ee =           "http://dx.doi.org/10.1007/11955757_4",
@@ -4168,7 +4223,7 @@
 @InProceedings{B07-Dunne,
   author =       "Dunne, Steve",
   title =        "Chorus Angelorum.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "19--33",
   ee =           "http://dx.doi.org/10.1007/11955757_5",
@@ -4178,7 +4233,7 @@
 @InProceedings{B07-Ifill,
   author =       "Ifill, Wilson and Schneider, Steve A. and Treharne, Helen",
   title =        "Augmenting {B} with Control Annotations.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "34--48",
   ee =           "http://dx.doi.org/10.1007/11955757_6",
@@ -4188,7 +4243,7 @@
 @InProceedings{B07-Hallerstede,
   author =       "Hallerstede, Stefan",
   title =        "Justifications for the Event-{B} Modelling Notation.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "49--63",
   keywords =     "event-B",
@@ -4198,8 +4253,8 @@
 
 @InProceedings{B07-Yang,
   author =       "Yang, Letu and Poppleton, Michael",
-  title =        "Automatic Translation from Combined {\it } and {CSP} Specification to Java Programs.",
-  booktitle =    "B",
+  title =        "Automatic Translation from Combined {B} and {CSP} Specification to Java Programs.",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "64--78",
   ee =           "http://dx.doi.org/10.1007/11955757_8",
@@ -4209,7 +4264,7 @@
 @InProceedings{B07-Leuschel,
   author =       "Leuschel, Michael and Butler, Michael and Spermann, Corinna and Turner, Edd",
   title =        "Symmetry Reduction for {B} by Permutation Flooding.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "79--93",
   ee =           "http://dx.doi.org/10.1007/11955757_9",
@@ -4219,7 +4274,7 @@
 @InProceedings{B07-Bouquet,
   author =       "Bouquet, Fabrice and Couchot, Jean-Francois and Dadeau, Fr{\' e}d{\' e}ric and Giorgetti, Alain",
   title =        "Instantiation of Parameterized Data Structures for Model-Based Testing.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "94--108",
   ee =           "http://dx.doi.org/10.1007/11955757_10",
@@ -4229,7 +4284,7 @@
 @InProceedings{B07-Groslambert,
   author =       "Groslambert, Julien",
   title =        "Verification of {LTL} on {B} Event Systems.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "109--124",
   ee =           "http://dx.doi.org/10.1007/11955757_11",
@@ -4239,7 +4294,7 @@
 @InProceedings{B07-Chan,
   author =       "Chan, Edward and Robinson, Ken and Welch, Brett",
   title =        "Patterns for {B}: Bridging Formal and Informal Development.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "125--139",
   ee =           "http://dx.doi.org/10.1007/11955757_12",
@@ -4249,7 +4304,7 @@
 @InProceedings{B07-Cansell,
   author =       "Cansell, Dominique and M{\' e}ry, Dominique and Rehm, Joris",
   title =        "Time Constraint Patterns for Event {B} Development.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "140--154",
   ee =           "http://dx.doi.org/10.1007/11955757_13",
@@ -4259,7 +4314,7 @@
 @InProceedings{B07-Stoddart,
   author =       "Stoddart, Bill and Cansell, Dominique and Zeyda, Frank",
   title =        "Modelling and Proof Analysis of Interrupt Driven Scheduling.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "155--170",
   ee =           "http://dx.doi.org/10.1007/11955757_14",
@@ -4269,7 +4324,7 @@
 @InProceedings{B07-Snook,
   author =       "Snook, Colin and Wald{\' e}n, Marina",
   title =        "Refinement of Statemachines Using Event {B} Semantics.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "171--185",
   ee =           "http://dx.doi.org/10.1007/11955757_15",
@@ -4279,7 +4334,7 @@
 @InProceedings{B07-Bostrom,
   author =       "Bostr{\" o}m, Pontus and Neovius, Mats and Oliver, Ian and Wald{\' e}n, Marina",
   title =        "Formal Transformation of Platform Independent Models into Platform Specific Models.",
-  booktitle =    "B",
+  booktitle =    "The 7th International {B} Conference",
   year =         "2007",
   pages =        "186--200",
   ee =           "http://dx.doi.org/10.1007/11955757_16",
@@ -4551,7 +4606,7 @@
   author =       "Yang, Letu and Poppleton, Michael R.",
   title =        "{JCSProB}: Implementing Integrated Formal Specifications in Concurrent Java",
   crossref =     "CPA07",
-  urml =         "http://eprints.ecs.soton.ac.uk/14300/",
+  url =         "http://eprints.ecs.soton.ac.uk/14300/",
   booktitle =    "Communication Process Architecture 2007",
   keywords =     "java, ProB, tools, model checking, CSP",
   abstract =     "The {ProB} model checker provides tool support for an integrated formal specification approach, combining the classical state-based B language with the eventbased process algebra CSP. In this paper, we present a developing strategy for implementing such a combined {Prob} specification as a concurrent Java program. A Java implementation of the combined B and CSP model has been developed using a similar approach to {JCSP}. A set of translation rules relates the formal model to its Java implementation, and we also provide a translation tool {JCSProB} to automatically generate a Java program from a {Prob} specification. To demonstrate and exercise the tool, several {B/CSP} models, varying both in syntactic structure and behavioural/concurrency properties, are translated by the tool. The models manifest the presence and absence of various safety, deadlock, and bounded fairness properties; the generated Java code is shown to faithfully reproduce them. Run-time safety and bounded fairness checking is also demonstrated. The Java programs are discussed to demonstrate our implementation of the abstract {B/CSP} concurrencymodel in Java. In conclusion we consider the effectiveness and generality of the implementation strategy.",
@@ -4634,5 +4689,5 @@
   keywords =     "Méthode B, Systèmes de transitions, Raffinement, Vues, Aide au développement, Validation",
   pdf =          "http://www.lri.fr/~stoulsn/Productions/These/These.pdf",
   ps =           "http://www.lri.fr/~stoulsn/Productions/These/These.ps.gz",
-  timestamp =    "2007.12.14",
+  month =    dec
 }
