@@ -1,0 +1,13 @@
+#!/bin/sh
+
+if [ $# -ne 1 ] 
+then
+  echo Usage: $0 \<file in the bib format\>
+  exit 1
+fi
+
+# Displays what fields are used throughout the bib file
+  grep '^[ \t]*\([[:alpha:]]\+\)[ \t]*=[ \t]*\("\|{\).*$' $1 \
+| sed -e 's/^[ \t]*\([[:alpha:]]\+\)[ \t]*=[ \t]*\("\|{\).*$/\1/g' \
+| sort \
+| uniq 
