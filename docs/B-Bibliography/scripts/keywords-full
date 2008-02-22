@@ -1,0 +1,17 @@
+#!/bin/sh
+
+if [ $# -ne 1 ] 
+then
+  echo Usage: $0 \<file in the bib format\>
+  exit 1
+fi
+
+# Creates a list of keywords of a bib file
+# *and* their breaking down into simpler words
+  scripts/keywords "$1" \
+| sed -e 's/^.*$/&\n;&/' \
+| sed -e '/^;.*$/ { s/ /\n/g}' \
+| sed -e 's/;//' \
+| sort \
+| uniq
+

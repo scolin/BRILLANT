@@ -3,7 +3,7 @@
 if [ $# -ne 3 ]
 then
   echo Usage: $0 \<all,first\> \<bib file\> \<output file\>
-  echo It creates an association list for \(all,first\) authors: latex_name\;file-compatible-name\;utf8-name\;bib2bib-name
+  echo It creates an association list for \(all,first\) authors: latex_name:file-compatible-name:utf8-name:bib2bib-name
   exit 1
 fi
 
@@ -25,5 +25,5 @@ do
   utf8ed=`echo $i | scripts/reveal_spaces.sed | scripts/latex2utf8.sed`
   bib2bibed=`echo $i | scripts/reveal_spaces.sed | scripts/latex2bib2bibname.sed`
   revealed=`echo $i | scripts/reveal_spaces.sed`
-  echo $revealed\;$filenamed\;$utf8ed\;$bib2bibed >>"$3"
+  echo $revealed:$filenamed:$utf8ed:$bib2bibed >>"$3"
 done

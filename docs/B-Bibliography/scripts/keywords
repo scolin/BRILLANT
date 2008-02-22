@@ -11,6 +11,7 @@ fi
 | sed -e 's/[ \t]*keywords[ \t]*=[ \t]*"\(.*\)",$/\1/g' \
 | sed -e 's/,/\n/g' \
 | sed -e 's/^[ \t]*\(.*\)[ \t]*$/\1/g' \
+| sed -e 's/[ \t]\+/ /g' \
 | sort \
 | uniq 
 

@@ -7,8 +7,8 @@ then
 fi
 
 # Creates a list of all first authors from a .bib file passed in $1
-  grep '[ \t]*author[ \t]*=[ \t]*"[^"]*",$' $1 \
-| sed -e 's/[ \t]*author[ ]*=[ ]*"\([^"]*\)",$/\1/g' \
+  grep '[ \t]*author[ \t]*=[ \t]*".*",$' $1 \
+| sed -e 's/[ \t]*author[ ]*=[ ]*"\(.*\)",$/\1/g' \
 | sed -e 's/ and /;/g' \
 | sed -e 's/,[^;]*//g' \
 | sed -e 's/;.*$//g' \
