@@ -1,8 +1,3 @@
-* Systématiser l'expansion des accents ? Uniquement uft8 -> latex, a priori,
-  j'ai pas vu d'accents latin-9. L'expansion sera complétée lorsque "file
-  Bmethod.bib" ne dira plus qu'il s'agit d'un document UTF8 (ou
-  ISO-quelquechose)
-
 * Revoir B-Bibliography.tex (+liste des packages LaTeX, enlever
    estas.sty?) / plutot permettre d'inhiber le comportement de estas.sty ?
   SC: inhibition jouable, je pense. 
@@ -10,10 +5,6 @@
 * Reprendre les abstracts à partir du site Springer 
    pour ZB2002 /fait/
    pour ZB2003 (ancienne entrée TODO)
-
-* Generation des sous-biblios: online(requiert l'unification des noms de
-  champs pour les urls) et par mot-clef (requiert l'unification des
-  mots-clefs)
 
 * À discuter par rapport à l'ancien Makefile: sous-biblios local=yes,
    mots dans les titres, source=GEMPLUS. Garder ou enlever ces champs
