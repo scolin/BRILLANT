@@ -1,0 +1,15 @@
+;; Object debian/
+;; SEMANTICDB Tags save file
+(semanticdb-project-database-file "debian/"
+  :tables (list 
+   (semanticdb-table "rules"
+    :major-mode 'makefile-mode
+    :tags '(("CFLAGS" variable (:default-value ("-Wall" "-g")) nil [435 453]) ("configure" function (:arguments ("configure-stamp")) nil [546 588]) ("configure-stamp" function nil nil [573 650]) ("build" function (:arguments ("build-stamp")) nil [675 695]) ("build-stamp" function (:arguments ("configure-stamp")) nil [695 738]) ("clean" function nil nil [869 937]) ("install" function (:arguments ("build")) nil [1024 1095]) ("binary-indep" function (:arguments ("build" "install")) nil [1269 1333]) ("binary-arch" function (:arguments ("build" "install")) nil [1377 1501]) ("binary" function (:arguments ("binary-indep" "binary-arch")) nil [1833 1872]))
+    :file "rules"
+    :pointmax 1936
+    )
+   )
+  :file "semantic.cache"
+  :semantic-tag-version "2.0pre3"
+  :semanticdb-version "2.0pre3"
+  )

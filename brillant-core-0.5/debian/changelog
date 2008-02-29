@@ -1,0 +1,12 @@
+brillant-core (0.5-2) unstable; urgency=low
+
+  * Adding LaTeX stuff (B2.sty), small boulinette improvement, and a test for updating a Debian package ;)
+
+ -- Georges MARIANO <mariano@pnix>  Wed, 30 Jan 2008 12:55:48 +0100
+
+brillant-core (0.5-1) unstable; urgency=low
+
+  * Initial release 
+
+ -- Brillant Devel Team <brillant-dev@gna.org>  Mon, 28 Jan 2008 13:45:31 +0100
+
