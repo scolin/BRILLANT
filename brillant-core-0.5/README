@@ -1,0 +1,17 @@
+
+While waiting for (Debian) brillant-core documentation, here is my 'ls -l' :
+
+
+lrwxrwxrwx 1 mariano 5100    9 2008-01-29 10:32 bcaml -> ../bcaml/
+lrwxrwxrwx 1 mariano 5100    9 2008-01-29 10:32 bphox -> ../bphox/
+lrwxrwxrwx 1 mariano 5100   19 2008-01-29 10:32 brillant-common -> ../brillant-common/
+drwxr-xr-x 3 mariano 5100 4096 2008-02-29 10:08 debian
+lrwxrwxrwx 1 mariano 5100    9 2008-01-29 16:41 latex -> ../latex/
+-rw-r--r-- 1 mariano 5100 1234 2008-01-29 16:48 Makefile
+
+
+So, you have to symlink a few directories before calling the debian building command of your choice.
+
+contact : georges.mariano@inrets.fr  / brillant-devel@gna.org
+
+
