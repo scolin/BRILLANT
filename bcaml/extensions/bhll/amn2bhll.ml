@@ -39,13 +39,13 @@ let rec amn t =
 (*DP raise (NotYetImplemented ("amn","Machine"))*)
     | Blast.Refinement (h,i,clause_list) -> 
 	let h' = head h in
-	let i' = id i in
+(*GM	let i' = id i in *)
 	let def_list = List.map (fun x -> clause x clause_list) clause_list in
 	  BMod.Module_str (fst h',BMod.Structure (List.concat def_list))
 (*DP raise (NotYetImplemented ("amn","Refinement"))*)
     | Blast.Implementation (h,i,clause_list) -> 
 	let h' = head h in
-	let i' = id i in
+(*GM	let i' = id i in *)
 	let def_list = List.map (fun x -> clause x clause_list) clause_list in
 	  BMod.Module_str (fst h',BMod.Structure (List.concat def_list))
     | Blast.EmptyTree -> raise (Invalid_argument "EmptyTree")

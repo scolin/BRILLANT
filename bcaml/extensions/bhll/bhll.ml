@@ -218,219 +218,220 @@ let val_type_of_enumerate_type id =
 
 let number_of_expr expr =
   match expr with 
-    ExprNumber(n) -> n
-  | _ -> raise (Invalid_argument "number_of_expr : could get number only from ExprNumber")
+      ExprNumber(n) -> n
+    | _ -> raise (Invalid_argument "number_of_expr : could get number only from ExprNumber")
 let expr_to_number = number_of_expr 
-    
+  
 (* \subsection{fonction subst\_btype} *)		  
-    let rec subst_btype subst = function
-	PFunType (bt1,bt2) -> PFunType (subst_btype subst bt1,subst_btype subst bt2)
-      | Fin  bt -> Fin (subst_btype subst bt)
-      | Power bt -> Power(subst_btype subst bt) 
-      |	ProdType (bt1,bt2) -> ProdType (subst_btype subst bt1,subst_btype subst bt2)
-      |	TypeIdentifier (path,idlist)  -> TypeIdentifier(Subst.path path subst,idlist)
-(*DP      | Operation (btlist1,btlist2)  -> Operation(List.map (subst_btype subst) btlist1,List.map (subst_btype subst) btlist2)*)
-      | FunType (bt1,bt2) -> FunType (subst_btype subst bt1,subst_btype subst bt2)
-      |	Sequence bt -> Sequence (subst_btype subst bt)
-      |	SubType (bt,exp) -> SubType (subst_btype subst bt,exp)
-      | bt -> bt
-
+let rec subst_btype subst = function
+    PFunType (bt1,bt2) -> PFunType (subst_btype subst bt1,subst_btype subst bt2)
+  | Fin  bt -> Fin (subst_btype subst bt)
+  | Power bt -> Power(subst_btype subst bt) 
+  |	ProdType (bt1,bt2) -> ProdType (subst_btype subst bt1,subst_btype subst bt2)
+  |	TypeIdentifier (path,idlist)  -> TypeIdentifier(Subst.path path subst,idlist)
+	  (*DP      | Operation (btlist1,btlist2)  -> Operation(List.map (subst_btype subst) btlist1,List.map (subst_btype subst) btlist2)*)
+  | FunType (bt1,bt2) -> FunType (subst_btype subst bt1,subst_btype subst bt2)
+  |	Sequence bt -> Sequence (subst_btype subst bt)
+  |	SubType (bt,exp) -> SubType (subst_btype subst bt,exp)
+  | bt -> bt
+      
 (* \subsection{fonction subst\_valtype} *)            
-    let subst_valtype vty subst = 
-      match vty with 
-        Var_Abstract(btype) -> Var_Abstract(subst_btype subst btype)
-      | Var_Concrete(btype) -> Var_Concrete(subst_btype subst btype)
-      | Cons_Concrete(btype) -> Cons_Concrete(subst_btype subst btype)
-      | Cons_Abstract(btype) -> Cons_Abstract(subst_btype subst btype)
-      | Predicate -> Predicate 
-      | Operation(btypelist1,btypelist2) -> Operation(List.map (subst_btype subst) btypelist1,List.map (subst_btype subst) btypelist2)
-
-    
+let subst_valtype vty subst = 
+  match vty with 
+      Var_Abstract(btype) -> Var_Abstract(subst_btype subst btype)
+    | Var_Concrete(btype) -> Var_Concrete(subst_btype subst btype)
+    | Cons_Concrete(btype) -> Cons_Concrete(subst_btype subst btype)
+    | Cons_Abstract(btype) -> Cons_Abstract(subst_btype subst btype)
+    | Predicate -> Predicate 
+    | Operation(btypelist1,btypelist2) -> Operation(List.map (subst_btype subst) btypelist1,List.map (subst_btype subst) btypelist2)
+	
+	
 (* \subsection{fonction subst\_deftype} *)
-    let subst_deftype dty subst = dty
-(*voir pour le expr      match dty with 
-        SetAbstract(Some(expr)) -> SetAbstract(Some(subst_expr subst expr))
-      | SetAbstract(None) -> dty
-      | SetEnumerate(ids) 
-*)
-
-    
+let subst_deftype dty subst = dty
+  (*voir pour le expr      match dty with 
+    SetAbstract(Some(expr)) -> SetAbstract(Some(subst_expr subst expr))
+    | SetAbstract(None) -> dty
+    | SetEnumerate(ids) 
+  *)
+  
+  
 (* \subsection{fonction subst\_kind} *)
-    let subst_kind kind subst = kind
-        
+let subst_kind kind subst = kind
+  
   end
-
+    
 (* \section{module BMod} *)
 module BMod = Mod_syntax(B)
-
+  
 (* \section{module BEnv} *)
 module BEnv = Env(BMod)
-
+  
 (* \section{module BTyping} *)
-
+  
 (*i*)
 module BTyping =
-  struct
-    module Core = B
-    module Env = BEnv
-    open BMod
-    open B
-(*i*)
-
-(* \subsection{Les fonctions type\_of...} 
-   Avant de commencer à coder les fonctions définies dans la signature \texttt{CORE\_TYPING}, nous devons nous
-   définir des fonctions permettant de retourner le type d'une expression \texttt{expr}, etc...
-   Ces fonctions vont notamment faire appel à \texttt{Env.find\_value} (cf ??) qui va retourner une valeur de
-   type \texttt{btype} ( car \texttt{val\_type} et \texttt{btype} sont égaux).
-   DP Faux maintenant val_type et btype sont différents.
-*)
-    let btype_of_valtype = function
-        Var_Abstract(btype) -> btype
-      | Var_Concrete(btype) -> btype
-      | Cons_Concrete(btype) -> btype
-      | Cons_Abstract(btype) -> btype
-      | Predicate -> Bool
-      | Operation(_,_) -> raise (Invalid_argument "btype_of_valtype : can't get the btype of an operation")
-
-
-    let rec type_of_expr env expr =
-      match expr with
-	  ExprParen expr' -> type_of_expr env expr'
-	| ExprId path -> btype_of_valtype (Env.find_value path env)
-	| ExprFunCall (expr',_) -> type_of_expr env expr'
-	| ExprSet exprset -> type_of_exprSet env exprset
-        | ExprNumber n -> Z
-	| ExprBool b -> Bool
-	| ExprString s -> String
-	| ExprPred pred -> type_of_predicate env pred
-	| ExprNuplet nuplet -> type_of_expr env (List.hd nuplet)
-	| ExprRecords record -> type_of_exprRecords env record
-	| _ -> raise (Invalid_argument "type_of_expr")
-    
-    and type_of_exprSet env exprset =
-      match exprset with
-	  SetRange (exp1,exp2) ->
-	    (match (exp1,exp2) with
-		(ExprNumber _,ExprNumber _) -> TypeNatSetRange (exp1,exp2)
-	      | _ -> raise (Invalid_argument "type_of_exprSet"))
-	| SetEnum l -> type_of_expr env (List.hd l)
-	| SetCompr l -> type_of_expr env (List.hd l)
-	| SetComprPred (_,pred) -> type_of_predicate env pred
-	| SetEmpty -> Untyped
-	| SetUnionQuantify (_,exp1,exp2) -> type_of_expr env exp2
-	| SetInterQuantify (_,exp1,exp2) -> type_of_expr env exp2
-	| _ -> raise (NotImplemented "type_of_exprSet")(*Invalid_argument "type_of_exprSet") i*)
-
-    and type_of_predicate env pred =
-      match pred with
-	| _ -> Bool
+struct
+  module Core = B
+  module Env = BEnv
+  open BMod
+  open B
+  (*i*)
+  
+  (* \subsection{Les fonctions type\_of...} 
+     Avant de commencer à coder les fonctions définies dans la signature \texttt{CORE\_TYPING}, nous devons nous
+     définir des fonctions permettant de retourner le type d'une expression \texttt{expr}, etc...
+     Ces fonctions vont notamment faire appel à \texttt{Env.find\_value} (cf ??) qui va retourner une valeur de
+     type \texttt{btype} ( car \texttt{val\_type} et \texttt{btype} sont égaux).
+     DP Faux maintenant val_type et btype sont différents.
+  *)
+  let btype_of_valtype = function
+      Var_Abstract(btype) -> btype
+    | Var_Concrete(btype) -> btype
+    | Cons_Concrete(btype) -> btype
+    | Cons_Abstract(btype) -> btype
+    | Predicate -> Bool
+    | Operation(_,_) -> 
+	raise (Invalid_argument "btype_of_valtype : can't get the btype of an operation")
 	  
-    and type_of_exprRecords env record =
-      match record with
+	  
+  let rec type_of_expr env expr =
+    match expr with
+	ExprParen expr' -> type_of_expr env expr'
+      | ExprId path -> btype_of_valtype (Env.find_value path env)
+      | ExprFunCall (expr',_) -> type_of_expr env expr'
+      | ExprSet exprset -> type_of_exprSet env exprset
+      | ExprNumber n -> Z
+      | ExprBool b -> Bool
+      | ExprString s -> String
+      | ExprPred pred -> type_of_predicate env pred
+      | ExprNuplet nuplet -> type_of_expr env (List.hd nuplet)
+      | ExprRecords record -> type_of_exprRecords env record
+      | _ -> raise (Invalid_argument "type_of_expr")
+	  
+  and type_of_exprSet env exprset =
+    match exprset with
+	SetRange (exp1,exp2) ->
+	  (match (exp1,exp2) with
+	       (ExprNumber _,ExprNumber _) -> TypeNatSetRange (exp1,exp2)
+	     | _ -> raise (Invalid_argument "type_of_exprSet"))
+      | SetEnum l -> type_of_expr env (List.hd l)
+      | SetCompr l -> type_of_expr env (List.hd l)
+      | SetComprPred (_,pred) -> type_of_predicate env pred
+      | SetEmpty -> Untyped
+      | SetUnionQuantify (_,exp1,exp2) -> type_of_expr env exp2
+      | SetInterQuantify (_,exp1,exp2) -> type_of_expr env exp2
+      | _ -> raise (NotImplemented "type_of_exprSet")(*Invalid_argument "type_of_exprSet") i*)
+	  
+  and type_of_predicate env pred =
+    match pred with
+      | _ -> Bool
+	  
+  and type_of_exprRecords env record =
+    match record with
       | _ -> raise (Invalid_argument "type_of_exprRecords")
-            
-(* \subsection{fonction check\_valtype} *)    
-    let rec check_btype env = function
-        PFunType (btyp1,btyp2) -> check_btype env btyp1;check_btype env btyp2
-      | Fin btyp -> check_btype env btyp
-      |	ProdType (btyp1,btyp2) -> check_btype env btyp1;check_btype env btyp2
-      |	TypeIdentifier (path,idlist) -> ignore(BEnv.find_value path env)
-      | FunType (btyp1,btyp2) -> check_btype env btyp1;check_btype env btyp2
-      |	Sequence btyp -> check_btype env btyp
-      |	SubType (btyp,exp) -> check_btype env btyp
-      | _ -> ()
-
-
-    let check_valtype env = function
-        Var_Abstract(btype) -> check_btype env btype
-      | Var_Concrete(btype) -> check_btype env btype
-      | Cons_Concrete(btype) -> check_btype env btype
-      | Cons_Abstract(btype) -> check_btype env btype
-      | Predicate -> ()
-      | Operation(btypelistout,btypelistin) -> 
-          (List.iter (check_btype env) btypelistout) ; 
-          (List.iter (check_btype env) btypelistin)
-            
-            
-            
-(* \subsection{fonction kind\_deftype} *)
-    let kind_deftype env dt = ()
-
-(* \subsection{fonction check\_find} *)
-    let check_kind env k = ()
-
-(* \subsection{fonction deftype\_of\_path} *)
-    let deftype_of_path path kind = (*DP a priori cette fonction ne nous sert pas (pas de variables de type). A revoir
-                                       TypeIdentifier (path,[])*)
-      SetAbstract(None)  
-
-(* \subsection{fonction valtype\_match}
-   Cette fonction va permettre de vérifier la concordance de types de deux variables. Dans le typeur de l'IRIT, la fonction
-   équivalente est \texttt{Tyenv.cmpty1}. Certains constructeurs sont transformés avant l'appel de cette fonction. 
-   Par exemple, \texttt{TypeNatSetRange} devient un \texttt{TypeIdentifier}
- *)
-
-    let rec super t =
-      match t with
-	  TypeNatSetRange _ -> TypeIdentifier ((Pident (Ident.create "INTEGER")),[])
-(*i	| PredType exp -> super (type_of_expr exp)i*)
-	| t' -> t'
-
-    let rec btype_match env bty1 bty2 =
-      match (super bty1,super bty2) with
+          
+  (* \subsection{fonction check\_valtype} *)    
+  let rec check_btype env = function
+      PFunType (btyp1,btyp2) -> check_btype env btyp1;check_btype env btyp2
+    | Fin btyp -> check_btype env btyp
+    |	ProdType (btyp1,btyp2) -> check_btype env btyp1;check_btype env btyp2
+    |	TypeIdentifier (path,idlist) -> ignore(BEnv.find_value path env)
+    | FunType (btyp1,btyp2) -> check_btype env btyp1;check_btype env btyp2
+    |	Sequence btyp -> check_btype env btyp
+    |	SubType (btyp,exp) -> check_btype env btyp
+    | _ -> ()
+	
+	
+  let check_valtype env = function
+      Var_Abstract(btype) -> check_btype env btype
+    | Var_Concrete(btype) -> check_btype env btype
+    | Cons_Concrete(btype) -> check_btype env btype
+    | Cons_Abstract(btype) -> check_btype env btype
+    | Predicate -> ()
+    | Operation(btypelistout,btypelistin) -> 
+        (List.iter (check_btype env) btypelistout) ; 
+        (List.iter (check_btype env) btypelistin)
+          
+          
+          
+  (* \subsection{fonction kind\_deftype} *)
+  let kind_deftype env dt = ()
+    
+  (* \subsection{fonction check\_find} *)
+  let check_kind env k = ()
+    
+  (* \subsection{fonction deftype\_of\_path} *)
+  let deftype_of_path path kind = (*DP a priori cette fonction ne nous sert pas (pas de variables de type). A revoir
+                                    TypeIdentifier (path,[])*)
+    SetAbstract(None)  
+      
+  (* \subsection{fonction valtype\_match}
+     Cette fonction va permettre de vérifier la concordance de types de deux variables. Dans le typeur de l'IRIT, la fonction
+     équivalente est \texttt{Tyenv.cmpty1}. Certains constructeurs sont transformés avant l'appel de cette fonction. 
+     Par exemple, \texttt{TypeNatSetRange} devient un \texttt{TypeIdentifier}
+  *)
+      
+  let rec super t =
+    match t with
+	TypeNatSetRange _ -> TypeIdentifier ((Pident (Ident.create "INTEGER")),[])
+	  (*i	| PredType exp -> super (type_of_expr exp)i*)
+      | t' -> t'
+	  
+  let rec btype_match env bty1 bty2 =
+    match (super bty1,super bty2) with
 	(Z,Z) -> true
       | (Bool,Bool) -> true
       | (String,String) -> true
       | (RecordsType l1,RecordsType l2) ->
-	    (List.for_all2 
-	       (fun x y -> 
-	         (path_equal (fst x) (fst y)) && 
-	       (btype_match env (snd x) (snd y))) l1 l2)
-(*      | (TypeIdentifier (path1,_),TypeIdentifier (path2,_)) -> 
-          path_equal path1 path2 ||
-          begin match (Env.find_type path1 env,
-                       Env.find_type path2 env) with
-            ({manifest = Some def}, _) -> valtype_match env def bty2
-          | (_, {manifest = Some def}) -> valtype_match env bty1 def
-          | ({manifest = None}, {manifest = None}) -> false
-          end
-	| (TypeIdentifier (path,_),_) ->
-            begin 
-              match Env.find_type path env with
-		{manifest = Some def} -> valtype_match env def bty2
-	      | {manifest = None} -> false
-            end
-	| (_,TypeIdentifier (path,_)) -> 
-            begin 
-              match Env.find_type path env  with
-		{manifest = Some def} -> valtype_match env def bty2
-	      | {manifest = None} -> false
-            end
-*)
-	| (PFunType (btyp1,btyp2),PFunType (btyp3,btyp4)) -> 
-	    (btype_match env btyp1 btyp3) &&
+	  (List.for_all2 
+	     (fun x y -> 
+	        (path_equal (fst x) (fst y)) && 
+		  (btype_match env (snd x) (snd y))) l1 l2)
+	    (*      | (TypeIdentifier (path1,_),TypeIdentifier (path2,_)) -> 
+		    path_equal path1 path2 ||
+		    begin match (Env.find_type path1 env,
+                    Env.find_type path2 env) with
+		    ({manifest = Some def}, _) -> valtype_match env def bty2
+		    | (_, {manifest = Some def}) -> valtype_match env bty1 def
+		    | ({manifest = None}, {manifest = None}) -> false
+		    end
+		    | (TypeIdentifier (path,_),_) ->
+		    begin 
+		    match Env.find_type path env with
+		    {manifest = Some def} -> valtype_match env def bty2
+		    | {manifest = None} -> false
+		    end
+		    | (_,TypeIdentifier (path,_)) -> 
+		    begin 
+		    match Env.find_type path env  with
+		    {manifest = Some def} -> valtype_match env def bty2
+		    | {manifest = None} -> false
+		    end
+	    *)
+      | (PFunType (btyp1,btyp2),PFunType (btyp3,btyp4)) -> 
+	  (btype_match env btyp1 btyp3) &&
 	    (btype_match env btyp2 btyp4)
-	| (FunType (btyp1,btyp2),FunType (btyp3,btyp4)) -> 
-	    (btype_match env btyp1 btyp3) &&
+      | (FunType (btyp1,btyp2),FunType (btyp3,btyp4)) -> 
+	  (btype_match env btyp1 btyp3) &&
 	    (btype_match env btyp2 btyp4)
-	| (ProdType (btyp1,btyp2),ProdType (btyp3,btyp4)) -> 
-	    (btype_match env btyp1 btyp3) &&
+      | (ProdType (btyp1,btyp2),ProdType (btyp3,btyp4)) -> 
+	  (btype_match env btyp1 btyp3) &&
 	    (btype_match env btyp2 btyp4)
-	| (Sequence btyp1,Sequence btyp2) -> btype_match env btyp1 btyp2
-	| (SubType (btyp1,exp1),SubType (btyp2,exp2)) ->
-	    (btype_match env btyp1 btyp2) &&
+      | (Sequence btyp1,Sequence btyp2) -> btype_match env btyp1 btyp2
+      | (SubType (btyp1,exp1),SubType (btyp2,exp2)) ->
+	  (btype_match env btyp1 btyp2) &&
 	    ((type_of_expr env exp1)=(type_of_expr env exp2))
-	| (Fin btyp1,Fin btyp2) -> btype_match env btyp1 btyp2
-(*	| (Power btyp1,Power btyp2) -> valtype_match env btyp1 btyp2 *)
-(*	| (Operation (l1,l2),Operation (l3,l4)) ->  
-	    (List.length l1 = List.length l3) &&
-            (List.length l2 = List.length l4) &&
-            (List.for_all2 (valtype_match env) l1 l3) &&
-            (List.for_all2 (valtype_match env) l2 l4) *)
-	| (_,_) -> false
-              
-    and valtype_match env ty1 ty2 =
-      match (ty1,ty2) with
+      | (Fin btyp1,Fin btyp2) -> btype_match env btyp1 btyp2
+	  (*	| (Power btyp1,Power btyp2) -> valtype_match env btyp1 btyp2 *)
+	  (*	| (Operation (l1,l2),Operation (l3,l4)) ->  
+		(List.length l1 = List.length l3) &&
+		(List.length l2 = List.length l4) &&
+		(List.for_all2 (valtype_match env) l1 l3) &&
+		(List.for_all2 (valtype_match env) l2 l4) *)
+      | (_,_) -> false
+          
+  and valtype_match env ty1 ty2 =
+    match (ty1,ty2) with
         (Var_Abstract(btype1),Var_Abstract(btype2)) -> btype_match env btype1 btype2
       | (Var_Concrete(btype1),Var_Concrete(btype2)) -> btype_match env btype1 btype2
       | (Cons_Concrete(btype1),Cons_Concrete(btype2)) -> btype_match env btype1 btype2
@@ -438,69 +439,69 @@ module BTyping =
       | (Predicate,Predicate) -> true
       | (Operation(btypelistin1,btypelistout1),Operation(btypelistin2,btypelistout2)) ->
 	  (List.length btypelistin1 = List.length btypelistin2) &&
-          (List.length btypelistout1 = List.length btypelistout2) &&
-          (List.for_all2 (btype_match env) btypelistin1 btypelistin2) &&
-          (List.for_all2 (btype_match env) btypelistout1  btypelistout2)
+            (List.length btypelistout1 = List.length btypelistout2) &&
+            (List.for_all2 (btype_match env) btypelistin1 btypelistin2) &&
+            (List.for_all2 (btype_match env) btypelistout1  btypelistout2)
       | _ -> raise(NotImplemented " valtype_match ")
-    let deftype_equiv env kind t1 t2 =   (* a revoir *)
-      match (t1,t2) with
+  let deftype_equiv env kind t1 t2 =   (* a revoir *)
+    match (t1,t2) with
         (SetAbstract(_),SetAbstract(_)) -> true
       | (SetEnumerate(ids1),SetEnumerate(ids2)) -> true
       | _ -> raise(NotImplemented "deftype_equiv")
-
-    let kind_match env k1 k2 = true
-
-
-(* \subsection{type\_term}
- Dans le typeur de l'IRIT, c'est la fonction \texttt{type\_vars}
-*)
-
-
-(* à commenter !!!! *)
-    let ty_apply env ty ta =
-      let sta = super ta and sty = super ty in
-	match sty with
-	    Fin (ProdType (t1,t2)) -> ignore(btype_match env t1 sta) ; t2
-	  | PFunType (t1,t2) -> ignore(btype_match env t1 sta); t2
-	  | FunType (t1,t2) -> ignore(btype_match env t1 sta); t2
-	  | Untyped -> raise (UnknownTyping)
-	  | _ -> raise (BadApply (sty,sta))
-
-(* à commenter !!!! *)
-    let ty_elems t =
-      match t with
-	  Fin t' -> t'
-	| ty -> raise (NotPowerSet ty)
-
-(* à commenter !!!! *)
-    let asType (_,t) =
-      try ty_elems t with _ -> ty_elems (super t)
-
-
-(* à commenter !!!! *)
-    let list_mk_prod l =
-      match l with
-	| [] -> Untyped
-	| t::l -> List.fold_left (fun x y -> ProdType (x,y)) t l
-
-(* ... ??????????????????? *)
-    let rec dest_prod_ty = function
-	ProdType(t1,t2) -> (dest_prod_ty t1)@[t2]
-      | t -> [t]
-
-(* ... ??????????????????? *)
-    let change_tyvar id e = raise (NotImplemented "change_tyvar")
-
-    let get_prj1 t = 
-      match t with
-          ProdType(t1,t2) -> t1
-	| _ ->
-            begin
-              match (super t) with
-		  ProdType(t1,t2) -> t1
-		| _ -> raise (NotProduct t)
-            end
-
+	  
+  let kind_match env k1 k2 = true
+    
+    
+  (* \subsection{type\_term}
+     Dans le typeur de l'IRIT, c'est la fonction \texttt{type\_vars}
+  *)
+    
+    
+  (* à commenter !!!! *)
+  let ty_apply env ty ta =
+    let sta = super ta and sty = super ty in
+      match sty with
+	  Fin (ProdType (t1,t2)) -> ignore(btype_match env t1 sta) ; t2
+	| PFunType (t1,t2) -> ignore(btype_match env t1 sta); t2
+	| FunType (t1,t2) -> ignore(btype_match env t1 sta); t2
+	| Untyped -> raise (UnknownTyping)
+	| _ -> raise (BadApply (sty,sta))
+	    
+  (* à commenter !!!! *)
+  let ty_elems t =
+    match t with
+	Fin t' -> t'
+      | ty -> raise (NotPowerSet ty)
+	  
+  (* à commenter !!!! *)
+  let asType (_,t) =
+    try ty_elems t with _ -> ty_elems (super t)
+      
+      
+  (* à commenter !!!! *)
+  let list_mk_prod l =
+    match l with
+      | [] -> Untyped
+      | t::l -> List.fold_left (fun x y -> ProdType (x,y)) t l
+	  
+  (* ... ??????????????????? *)
+  let rec dest_prod_ty = function
+      ProdType(t1,t2) -> (dest_prod_ty t1)@[t2]
+    | t -> [t]
+	
+  (* ... ??????????????????? *)
+  let change_tyvar id e = raise (NotImplemented "change_tyvar")
+    
+  let get_prj1 t = 
+    match t with
+        ProdType(t1,t2) -> t1
+      | _ ->
+          begin
+            match (super t) with
+		ProdType(t1,t2) -> t1
+	      | _ -> raise (NotProduct t)
+          end
+	    
     let get_prj2 t =  
       match t with
           ProdType(t1,t2) -> t2
@@ -510,31 +511,31 @@ module BTyping =
 		  ProdType(t1,t2) -> t2
 		| _ -> raise (NotProduct t)
             end
-
-	    
+	      
+	      
     let rec split_prod exp n =
       if n = 1 
       then [exp]
       else (get_prj1 exp)::(split_prod (get_prj2 exp) (n - 1))
 
     let untype ty exp = raise (NotImplemented "untype")
-
+      
     let check_is_set ty = 
       match (super ty) with
 	| Fin _ -> true
 	| Untyped -> raise (NotImplemented "check_is_set")
 	| _ -> false
-
+	    
     let get_dom t = 
       match (super t) with
 	  Fin (ProdType(t1,t2)) -> t1
 	| _ -> raise (NotRelation t)
-
+	    
     let get_ran t = match (super t) with
 	Fin (ProdType(t1,t2)) -> t2
       | _ -> raise (NotRelation t)
-	    
-
+	  
+	  
     let ty_access ty path = 
       match super ty with
 	  RecordsType fs -> begin
@@ -544,7 +545,7 @@ module BTyping =
 		Not_found -> raise (InvalidApplication (name_of_path path,[ty]))
 	  end
 	| _ -> raise (InvalidApplication (name_of_path path,[ty]))
-
+	    
     let rec is_typed = function
       | RecordsType fl -> List.for_all (fun (_,t) -> is_typed t) fl
       | TypeIdentifier (i1,_) -> true
@@ -553,30 +554,30 @@ module BTyping =
       | Fin t -> is_typed t
       | Untyped -> false
       | _ -> failwith "is_typed"
-
+	  
     let check_tyassigns env p t2 =
       let t1 = btype_of_valtype(Env.find_value (p) env) in
-      btype_match env t1 t2; t1
-(*	begin
-	  match t1 with
-(*i	      Untyped  ->
+	btype_match env t1 t2; t1
+	  (*	begin
+		match t1 with
+	  (*i	      Untyped  ->
 		if is_typed (super t2) then 
-	      	  change_tyvar id t2
+	      	change_tyvar id t2
 		else raise (BadAssign t2) i*)
-          | Untyped -> raise (UntypedId id)
-	    | _ -> 
-	end
-*)
-(* vérifie que tous les éléments de la liste sont cohérents entre eux, id est qui ils sont tous du même type... *)
-
-(* equivaut à list_unique_ty chez IRIT *)
+		| Untyped -> raise (UntypedId id)
+		| _ -> 
+		end
+	  *)
+	  (* vérifie que tous les éléments de la liste sont cohérents entre eux, id est qui ils sont tous du même type... *)
+	  
+    (* equivaut à list_unique_ty chez IRIT *)
     let list_unique_ty env l =
       match l with
 	| [] -> raise (Invalid_argument "list_unique_ty")
 	| t::tl -> List.for_all (btype_match env t) tl; t
-(* typeof equivaut à snd et valueof à fst ... *)
-
-
+	    (* typeof equivaut à snd et valueof à fst ... *)
+	    
+	    
     let rec type_expr env expr =
       match expr with
           ExprSequence (expr1,expr2) ->
@@ -588,7 +589,7 @@ module BTyping =
 	    let t = type_expr env expr in
 	      (ExprParen (fst t),snd t)
 	| ExprId path ->
-(* à vérifier ... !!! *)
+	    (* à vérifier ... !!! *)
 	    let t = Env.find_value path env in
 	      (ExprId path,btype_of_valtype t)
 	| ExprFunCall (expr,exprlist) ->
@@ -596,7 +597,7 @@ module BTyping =
 	    let lt = List.map (type_expr env) exprlist in
 	    let lt' = List.map (snd) lt in
 	      (ExprFunCall (fst t,List.map fst lt),
-	      if lt = [] then (snd t) else ty_apply env (snd t) (list_mk_prod lt'))
+	       if lt = [] then (snd t) else ty_apply env (snd t) (list_mk_prod lt'))
 	| ExprSeq exprSeq ->
 	    let t = type_exprSeq env exprSeq in
 	      (ExprSeq (fst t),snd t)
@@ -622,21 +623,22 @@ module BTyping =
 	    let lt = List.map (type_expr env) exprlist in
 	      (ExprNuplet (List.map fst lt),
 	       list_mk_prod (List.map snd lt))
-(* mise à LocVar des ids inutile car pas de champ Bbop.kind dans id ... ??? *)
-	| ExprLambda  (ids,pred,expr) ->  (* regarder si les variables sont typées dans le prédicat pred. Si oui aller chercher le type
-                                             avant d'insérer les variables dans l'environnement. *) 
+		(* mise à LocVar des ids inutile car pas de champ Bbop.kind dans id ... ??? *)
+	| ExprLambda  (ids,pred,expr) ->  
+	    (* regarder si les variables sont typées dans le prédicat pred. Si oui aller chercher le type
+               avant d'insérer les variables dans l'environnement. *) 
 	    let rec add i e =
 	      match i with
-		[] -> e
-              | h::t -> 
-                  let new_e = Env.add_value h (Var_Concrete(Untyped)) env in
-		  add t new_e
+		  [] -> e
+		| h::t -> 
+                    let new_e = Env.add_value h (Var_Concrete(Untyped)) env in
+		      add t new_e
 	    in
 	    let new_env = add ids env in
 	    let t1 = type_predicate new_env pred in
 	    let t2 = type_expr new_env expr in
 	    let l = List.map (fun x -> btype_of_valtype (Env.find_value (Pident x) new_env)) ids in 
-(* en attendant quelques explications de l'IRIT. *)
+	      (* en attendant quelques explications de l'IRIT. *)
 	      (ExprLambda (ids,t1,fst(t2)),
                if ids = [] then snd t2 else PFunType (list_mk_prod l , snd t2))
 	| ExprSIGMA (ids,pred,expr) -> (* idem que pour ExprLambda *)
