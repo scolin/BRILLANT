@@ -165,7 +165,7 @@ binary_connector =
   | "Equiv"
 
 quantifier = 
-    "Forall"
+    "ForAll"
   | "Exists"
 
 BoundPredicate =
@@ -211,4 +211,4 @@ ProofObligations =
     proof_obligation,
     proof_obligation+
   }
-start = BoundPredicate | ProofObligations
+start = ProofObligations

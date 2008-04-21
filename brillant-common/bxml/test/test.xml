@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<!DOCTYPE ProofObligations SYSTEM "bxml.dtd">
+
+<ProofObligations>
+
+  <ProofObligation>
+    <BoundPredicate name="ForAll">
+      <BindingVariable name="x" id="_00001"></BindingVariable>
+      <BindingVariable name="y" id="_00002"></BindingVariable>
+      <AtomicPredicate name="NotEqual">
+        <BoundedVariable name="x" idref="_00001"></BoundedVariable>
+        <BoundedVariable name="y" idref="_00002"></BoundedVariable>
+      </AtomicPredicate>
+    </BoundPredicate>
+  </ProofObligation>
+
+  <ProofObligation>
+    <BoundPredicate name="Exists">
+      <BindingVariable name="x" id="_00003"></BindingVariable>
+      <AtomicPredicate name="Equal">
+        <BoundedVariable name="x" idref="_00003"></BoundedVariable>
+        <Constant name="10"></Constant>
+      </AtomicPredicate>
+    </BoundPredicate>
+  </ProofObligation>
+
+</ProofObligations>

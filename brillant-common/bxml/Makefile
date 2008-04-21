@@ -50,3 +50,18 @@ $$(file).$(1): $$(file).$$(from)
 endef
 
 $(foreach ext,$(TARGET_EXTENSIONS),$(eval $(call transfo,$(ext))))
+
+.PHONY: test
+test:
+	@for i in test/*.xml; \
+	do \
+	  xmllint --valid $$i 1>/dev/null 2>"$$i".err; \
+	  error=$$? ; \
+	  if [ $$error -ne 0 ]; \
+	  then \
+	    echo "$$i" ERROR \(see "$$i".err\); \
+	  else \
+	    echo "$$i" OK; \
+	    rm "$$i".err; \
+	  fi; \
+	done
