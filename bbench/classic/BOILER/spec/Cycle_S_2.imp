@@ -1,0 +1,82 @@
+/*? **************************** DIGILOG ************************************
+ * Date : @(#) sccs get %G%
+ *
+ * File : %M%
+ *
+ * Version : %I%
+ *
+ * Directory : %P%
+ *
+ * Type	:	IMPLEMENTATION
+ *
+ * Object :
+ *
+ * Copyright : (C) 1996 Jean-Raymond ABRIAL / DIGILOG - STERIA Mediterranee
+ *
+ *   Permission is granted to make and distribute verbatim copies of
+ *   this file provided the copyright notice and this permission notice
+ *   are preserved on all copies.
+ *
+ *   Permission is granted to copy and distribute modified versions of
+ *   this file under the conditions for verbatim copying, provided also
+ *   that the entire resulting derived work is distributed under the terms
+ *   of a permission notice identical to this one.
+ *
+ *   Permission is granted to copy and distribute translations of this
+ *   manual into another language, under the above conditions for modified
+ *   versions
+ *
+ *	 This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ *   This program can be redistributed or modified under the terms of
+ *   the GNU General Public License. The General Public License can be
+ *	 found in the file COPYING tha accompanies the source code.
+ *
+ *
+ *---------------------------------------------------------------------------
+ *
+ * Liste des fonctions :
+ *
+ *---------------------------------------------------------------------------
+ *
+ * Modifications apres livraison :
+ *
+ ************************************************************************* ?*/
+
+IMPLEMENTATION
+	Cycle_S_2
+
+REFINES
+	Cycle_S_1
+
+IMPORTS
+	Service_S_1
+
+OPERATIONS
+	main_S =
+		BEGIN
+			calculate_current_steam;
+			read_steam;
+			steam_test;
+			adjust_steam
+		END;
+
+    va1_a, va2_a <-- read_va =
+        BEGIN
+            va1_a := va1;
+            va2_a := va2
+        END;
+ 
+    stk_a <-- read_stk =
+        BEGIN
+            stk_a := stk
+        END;
+ 
+    sok_a <-- read_sok =
+        BEGIN
+            sok_a := sok
+        END
+END
+

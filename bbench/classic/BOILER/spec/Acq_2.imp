@@ -1,0 +1,173 @@
+/*? **************************** DIGILOG ************************************
+ * Date : @(#) sccs get %G%
+ *
+ * File : %M%
+ *
+ * Version : %I%
+ *
+ * Directory : %P%
+ *
+ * Type	:	IMPLEMENTATION
+ *
+ * Object :
+ *
+ * Copyright : (C) 1996 Jean-Raymond ABRIAL / DIGILOG - STERIA Mediterranee
+ *
+ *   Permission is granted to make and distribute verbatim copies of
+ *   this file provided the copyright notice and this permission notice
+ *   are preserved on all copies.
+ *
+ *   Permission is granted to copy and distribute modified versions of
+ *   this file under the conditions for verbatim copying, provided also
+ *   that the entire resulting derived work is distributed under the terms
+ *   of a permission notice identical to this one.
+ *
+ *   Permission is granted to copy and distribute translations of this
+ *   manual into another language, under the above conditions for modified
+ *   versions
+ *
+ *	 This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ *
+ *   This program can be redistributed or modified under the terms of
+ *   the GNU General Public License. The General Public License can be
+ *	 found in the file COPYING tha accompanies the source code.
+ *
+ *
+ *---------------------------------------------------------------------------
+ *
+ * Functions :
+ *      main_Acquisition
+ *      read_lim
+ *      read_lfam
+ *      read_lrm
+ *      read_qr
+ *      read_sim
+ *      read_sfam
+ *      read_srm
+ *      read_vr
+ *      read_wim
+ *      read_wfam
+ *      read_wrm
+ *      read_pr
+ *      read_rim
+ *      read_rfam
+ *      read_rrm
+ *      read_rr
+ *      read_cmd_pompe
+ *      read_cmd_moniteur
+ *---------------------------------------------------------------------------
+ *
+ * Modifications :
+ *
+ ************************************************************************* ?*/
+
+IMPLEMENTATION
+	Acq_2
+
+REFINES
+	Acq_1
+
+SEES
+	Constants_L_1
+
+OPERATIONS
+	main_Acquisition =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_lim =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_lfam =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_lrm =
+		BEGIN
+			skip
+		END;
+
+	measure <--read_qr =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_sim =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_sfam =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_srm =
+		BEGIN
+			skip
+		END;
+
+	measure <--read_vr =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_wim(number) =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_wfam(number) =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_wrm(number) =
+		BEGIN
+			skip
+		END;
+
+	measure <--read_pr(number) =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_rim(number) =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_rfam(number) =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_rrm(number) =
+		BEGIN
+			skip
+		END;
+
+	bb <--read_rr(number) =
+		BEGIN
+			skip
+		END;
+
+	pop_0_a, pcl_0_a <--read_cmd_pompe =
+		BEGIN
+			skip	
+		END;
+
+	wpop_1_a, wpcl_0_a <--read_cmd_moniteur =
+		BEGIN
+			skip
+		END
+
+
+END
+
