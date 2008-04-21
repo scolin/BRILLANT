@@ -10,52 +10,124 @@ BindingVariable =
       attribute name { xsd:token },
       attribute id { xsd:ID }? }
 
-BoundedVariable =
-   element BoundedVariable {
+BoundVariable =
+   element BoundVariable {
       attribute name { xsd:token } ,
       attribute idref { xsd:IDREF }? }
 
 
 constant =
-    xsd:integer
+   xsd:integer
 # Sets
-  | "BOOL"
+ | "BOOL"
 #Note: ConcreteNaturals might be better ?
-  | "NAT"
-  | "NAT1"
-  | "INT"
-  | "NATURAL"
-  | "NATURAL1"
-  | "INTEGER"
-  | "EmptySet"
+ | "NAT"
+ | "NAT1"
+ | "INT"
+ | "NATURAL"
+ | "NATURAL1"
+ | "INTEGER"
+ | "STRING"
+ | "EmptySet"
 # Booleans
-  | "TRUE"
-  | "FALSE"
+ | "TRUE"
+ | "FALSE"
+# Sequences
+ | "EmptySequence"
+
+Constant = 
+   element Constant { 
+      attribute name { constant } }
+
+unary_arith_operations = 
+   "Succ" 
+ | "Pred" 
+ | "Minus"
+
+unary_misc_operations =
+   "Cardinal"
+ | "Domain"
+ | "Range"
+ | "Min"
+ | "Max"
+ | "Identity"
+ | "Bool"
+#TODO: The famous $0, here ?
+ | "Before"
+
+unary_set_operations =
+   "PowerSet"
+ | "PowerSetOne"
+ | "Finite"
+ | "FiniteOne"
+ | "GenIntersection"
+ | "GenUnion"
+
+unary_relation_operations =
+   "ReflexiveClosure"
+ | "Closure"
+ | "TransformedFunction"
+ | "TransformedRelation"
+
+sequence_constructions =
+   "Sequence"
+ | "SequenceOne" 
+ | "InjectiveSequence"
+ | "InjectiveSequenceOne"
+ | "Permutation"
+ | "GeneralConcatenation"
+
+sequence_operations =
+   "Size"
+ | "First"
+ | "Last" 
+ | "Front"
+ | "Tail"
+ | "Reverse"
+
+tree_constructions =
+   "Tree"
+ | "BinaryTree"
+# Beware : this also appears in ternary expressions
+ | "ExtensiveBTree"
+
+tree_operations =
+   "TreeRoot"
+ | "TreeSons"
+ | "PrefixedTreeFlattening"
+ | "PostfixedTreeFlattening"
+ | "TreeSize"
+ | "TreeMirror" 
+ | "BTreeLeft"
+ | "BTreeRight"
+ | "InfixedBTreeFlattening"
+
+unary_expression =
+   unary_arith_operations
+ | unary_misc_operations
+ | unary_set_operations
+ | unary_relation_operations
+ | sequence_constructions
+ | sequence_operations
+ | tree_constructions
+ | tree_operations
+
+UnaryExpression =
+  element UnaryExpression { 
+     attribute name { unary_expression }, 
+     expression }
 
 
-# TODO, still missing (from Rodin)
-# bool  card  dom  finite id
-# inter max   min  mod    pred
-# prj1  prj2  ran  succ   union
-# (from classical B)
-# Sequences, trees, etc
+binary_arith_operations =
+   "Add"
+ | "Sub" 
+ | "Mult"
+ | "Div"
+#TODO: not sure about ASCII for pow (Exp ?)
+ | "Pow" 
+ | "Mod"
 
-unary_function = 
-    "Succ" 
-  | "Pred" 
-  | "Minus"
-
-binary_function =
-    "Add"
-  | "Sub" 
-  | "Mult"
-  | "Div"
-#TODO: not sure about ASCII for pow 
-  | "Pow" 
-  | "Mod"
-  | "UpTo" #The range construction, better in set_ops ? (it creates a set)
-
-relation =
+set_relations =
    "Relation"
  | "PartialFunction"
  | "TotalFunction"
@@ -64,95 +136,148 @@ relation =
  | "PartialSurjection"
  | "TotalSurjection"
  | "PartialBijection"
- | "Bijection"
+ | "TotalBijection"
 
-set_ops =
+set_constructions =
+   "ForwardComposition"
+ | "DirectProduct"
+ | "ParallelProduct"
+ | "Projection1"
+ | "Projection2"
+ | "Iteration"
+ | "Image"
+
+binary_set_operations =
    "Intersection"
  | "Union"
  | "SetMinus"
  | "CartesianProduct"
- | "PowerSet"
- | "PowerSetOne"
+ | "Interval"
 
-# With [ U+005B left square bracket
-# With ] U+005D right square bracket
 relation_manipulation = 
    "Maplet"
- | "Override"
- | "ForwardComposition"
- | "DirectProduct"
- | "ParallelProduct"
+ | "Overwrite"
  | "Inverse"
  | "DomainRestriction"
  | "DomainSubstraction"
  | "RangeRestriction"
  | "RangeSubstraction"
+ | "FunctionCall"
 
-binder = 
-    "Lambda" 
-  | "GenIntersection"
-  | "GenUnion"
-  | "SetComprehension"
+sequence_manipulation =
+   "Concatenation"
+ | "FrontInsertion"
+ | "TailInsertion"
+ | "FrontRestriction"
+ | "TailRestriction"
 
-binary_relation =
-# Number relationships
-    "Equal"
-  | "NotEqual"
-  | "Less" 
-  | "LessEqual"
-  | "Greater"
-  | "GreaterEqual"
-# Mixed relationships
-  | "In"
-  | "NotIn"
-# Set relationships
-  | "Subset"
-  | "SubsetEqual"
-  | "NotSubset"
-  | "NotSubsetEqual"
+tree_manipulation =
+   "TreeConstructor"
+ | "TreeNodeRank"
+ | "TreeNodeFather"
+ | "TreeNodeSubtree"
+ | "TreeNodeArity"
 
-Number = 
-   element Number { 
-      attribute value { xsd:integer } }
-#TODO: enforce some rules on the function name
-FunctionCall =
-  element FunctionCall { 
-     attribute name { xsd:token }, 
-     expression* }
-BoundExpression =
-  element BoundExpression {
-    attribute name { binder }, 
-     BindingVariable+, 
-     expression
-  }
+binary_expression =
+   binary_arith_operations
+ | set_relations
+ | set_constructions
+ | binary_set_operations 
+ | relation_manipulation
+ | sequence_manipulation
+ | tree_manipulation
+
 BinaryExpression =
   element BinaryExpression {
-    attribute name { binary_function 
-                   | relation 
-                   | set_ops 
-                   | relation_manipulation }, 
+    attribute name { binary_expression }, 
      expression, 
      expression
   }
-UnaryExpression =
-  element UnaryExpression { 
-     attribute name { unary_function }, 
-     predicate }
-Constant = 
-   element Constant { 
-      attribute name { constant } }
+
+ternary_expression =
+   "TreeNodeSon"
+# Beware: this also appears in unary expressions
+ | "ExtensiveBTree"
+   
+TernaryExpression =
+  element TernaryExpression {
+    attribute name { ternary_expression }, 
+     expression, 
+     expression, 
+     expression
+  }
+
+nary_expression =
+   "SetExtension"
+ | "SequenceExtension"
+
+NaryExpression=
+  element NaryExpression {
+    attribute name { nary_expression }, 
+     expression+
+  }
+
+binder = 
+   "Lambda"
+ | "QuantifiedIntersection"
+ | "QuantifiedUnion"
+ | "GenSum"
+ | "GenProduct"
+
+BoundExpression =
+  element BoundExpression {
+    attribute name { binder }, 
+     BindingVariable+,
+     predicate,
+     expression
+  }
+
+set_comprehension =
+   "SetComprehension"
+ 
+SetComprehension =
+  element SetComprehension {
+    attribute name { set_comprehension }, 
+     BindingVariable+,
+     predicate
+  }
 
 expression =
-    BoundedVariable
-  | Constant
-  | UnaryExpression
-  | BinaryExpression
-  | BoundExpression
-  | FunctionCall
+   BoundVariable
+ | Constant
+ | UnaryExpression
+ | BinaryExpression
+ | TernaryExpression
+ | NaryExpression
+ | BoundExpression
+ | SetComprehension
 
 ########################
 ###### Predicates ######
 ########################
+
+belonging =
+   "In"
+ | "NotIn"
+
+arith_comparisons =
+   "Equal"
+ | "NotEqual"
+ | "Less" 
+ | "LessEqual"
+ | "Greater"
+ | "GreaterEqual"
+
+set_comparisons =
+   "Subset"
+ | "SubsetEqual"
+ | "NotSubset"
+ | "NotSubsetEqual"
+
+atom_predicates =
+   belonging
+ | arith_comparisons
+ | set_comparisons
 
 # Note: I prefer no parentheses
 unary_connector = 
@@ -160,13 +285,13 @@ unary_connector =
 
 binary_connector = 
    "And" 
-  | "Or"
-  | "Implies"
-  | "Equiv"
+ | "Or"
+ | "Implies"
+ | "Equiv"
 
 quantifier = 
-    "ForAll"
-  | "Exists"
+   "ForAll"
+ | "Exists"
 
 BoundPredicate =
    element BoundPredicate {
@@ -184,16 +309,17 @@ UnaryPredicate =
    element UnaryPredicate { 
       attribute name { unary_connector }, predicate }
 AtomicPredicate =
-  element AtomicPredicate {
-     attribute name { binary_relation }, 
-     expression, 
-     expression
-  }
+   element AtomicPredicate {
+      attribute name {atom_predicates }, 
+      expression, 
+      expression
+   }
+
 predicate =
-    AtomicPredicate
-  | UnaryPredicate
-  | BinaryPredicate
-  | BoundPredicate
+   AtomicPredicate
+ | UnaryPredicate
+ | BinaryPredicate
+ | BoundPredicate
 
 
 

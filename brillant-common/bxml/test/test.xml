@@ -8,8 +8,8 @@
       <BindingVariable name="x" id="_00001"></BindingVariable>
       <BindingVariable name="y" id="_00002"></BindingVariable>
       <AtomicPredicate name="NotEqual">
-        <BoundedVariable name="x" idref="_00001"></BoundedVariable>
-        <BoundedVariable name="y" idref="_00002"></BoundedVariable>
+        <BoundVariable name="x" idref="_00001"></BoundVariable>
+        <BoundVariable name="y" idref="_00002"></BoundVariable>
       </AtomicPredicate>
     </BoundPredicate>
   </ProofObligation>
@@ -18,7 +18,7 @@
     <BoundPredicate name="Exists">
       <BindingVariable name="x" id="_00003"></BindingVariable>
       <AtomicPredicate name="Equal">
-        <BoundedVariable name="x" idref="_00003"></BoundedVariable>
+        <BoundVariable name="x" idref="_00003"></BoundVariable>
         <Constant name="10"></Constant>
       </AtomicPredicate>
     </BoundPredicate>

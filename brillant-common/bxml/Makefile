@@ -52,7 +52,7 @@ endef
 $(foreach ext,$(TARGET_EXTENSIONS),$(eval $(call transfo,$(ext))))
 
 .PHONY: test
-test:
+test: build
 	@for i in test/*.xml; \
 	do \
 	  xmllint --valid $$i 1>/dev/null 2>"$$i".err; \
