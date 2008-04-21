@@ -3,35 +3,43 @@
 #########################
 ###### Expressions ######
 #########################
-variable = Variable
 
-# TODO, still missing (from Rodin)
-# BOOL  FALSE TRUE
-# bool  card  dom  finite id
-# inter max   min  mod    pred
-# prj1  prj2  ran  succ   union
-# (from classical B)
-# Sequences, trees, etc
+# TODO: add pattern restrictions for that of classical B
+BindingVariable = 
+   element BindingVariable { 
+      attribute name { xsd:token },
+      attribute id { xsd:ID }? }
 
-number_constants = Number
+BoundedVariable =
+   element BoundedVariable {
+      attribute name { xsd:token } ,
+      attribute idref { xsd:IDREF }? }
 
-set_constants =
-    "BOOL"
-  | "NAT" #Note: something like ConcreteNaturals wouldn't be better/less ambiguous ?
+
+constant =
+    xsd:integer
+# Sets
+  | "BOOL"
+#Note: ConcreteNaturals might be better ?
+  | "NAT"
   | "NAT1"
   | "INT"
   | "NATURAL"
   | "NATURAL1"
   | "INTEGER"
   | "EmptySet"
-
-bool_constants =
-    "TRUE"
+# Booleans
+  | "TRUE"
   | "FALSE"
 
 
+# TODO, still missing (from Rodin)
+# bool  card  dom  finite id
+# inter max   min  mod    pred
+# prj1  prj2  ran  succ   union
+# (from classical B)
+# Sequences, trees, etc
 
-constant =
 unary_function = 
     "Succ" 
   | "Pred" 
@@ -58,18 +66,10 @@ relation =
  | "PartialBijection"
  | "Bijection"
 
-# TODO:
-# ℙ  U+2119        powerset
-# ℙ1 U+2119 U+0031 set of non-empty subsets
-
-# With { U+007B left curly bracket
-# With } U+007D right curly bracket
 set_ops =
-   "Maplet"
- | "Intersection"
+   "Intersection"
  | "Union"
  | "SetMinus"
-# TODO: not sure about the ASCII of the product
  | "CartesianProduct"
  | "PowerSet"
  | "PowerSetOne"
@@ -77,12 +77,11 @@ set_ops =
 # With [ U+005B left square bracket
 # With ] U+005D right square bracket
 relation_manipulation = 
-#TODO: duplicate Maplet ? (see set_ops)
    "Maplet"
  | "Override"
  | "ForwardComposition"
  | "DirectProduct"
- | "ParallelProduct" | "||" | "∥" # U+2225
+ | "ParallelProduct"
  | "Inverse"
  | "DomainRestriction"
  | "DomainSubstraction"
@@ -91,47 +90,47 @@ relation_manipulation =
 
 binder = 
     "Lambda" 
-#TODO: not sure about those two
-  | "GenIntersection" | "INTER" | "⋂" # U+22C2
-  | "GenUnion" | "UNION" | "⋃" # U+22C3
+  | "GenIntersection"
+  | "GenUnion"
   | "SetComprehension"
 
 binary_relation =
+# Number relationships
     "Equal"
   | "NotEqual"
   | "Less" 
   | "LessEqual"
   | "Greater"
   | "GreaterEqual"
+# Mixed relationships
   | "In"
   | "NotIn"
+# Set relationships
   | "Subset"
   | "SubsetEqual"
   | "NotSubset"
   | "NotSubsetEqual"
 
-#TODO: text ? Why not xsd:integer ?...
 Number = 
    element Number { 
-      attribute value { text } }
-#TODO: variables with ID and IDREF attributes
-#TODO: try to enforce some rules on the text, maybe ? (not starting with [0-9], etc)
-Variable = 
-   element Variable { 
-      attribute name { text } }
+      attribute value { xsd:integer } }
+#TODO: enforce some rules on the function name
 FunctionCall =
   element FunctionCall { 
-     attribute name { text }, 
+     attribute name { xsd:token }, 
      expression* }
 BoundExpression =
   element BoundExpression {
     attribute name { binder }, 
-     variable+, 
+     BindingVariable+, 
      expression
   }
 BinaryExpression =
   element BinaryExpression {
-    attribute name { binary_function }, 
+    attribute name { binary_function 
+                   | relation 
+                   | set_ops 
+                   | relation_manipulation }, 
      expression, 
      expression
   }
@@ -141,12 +140,11 @@ UnaryExpression =
      predicate }
 Constant = 
    element Constant { 
-      attribute name { number_constants | set_constants | bool_constants } }
+      attribute name { constant } }
 
 expression =
-    Variable
+    BoundedVariable
   | Constant
-#  | Number
   | UnaryExpression
   | BinaryExpression
   | BoundExpression
@@ -156,24 +154,16 @@ expression =
 ###### Predicates ######
 ########################
 
-# Still missing (as appearing in the spec, or as a comment like the dot)
-# ⊤  U+22A4 true predicate 
-# ⊥  U+22A5 false predicate
-# , U+002C comma
-
+# Note: I prefer no parentheses
 unary_connector = 
    "Not"
-#TODO: is it relevant to have parentheses ? In the ASCII syntax, yes,
-# but XML is structured, we might want not to retain all the parsing
-# information
-  | "Paren"
+
 binary_connector = 
    "And" 
   | "Or"
   | "Implies"
   | "Equiv"
 
-# With middle dot "·" U+00B7
 quantifier = 
     "Forall"
   | "Exists"
@@ -181,7 +171,7 @@ quantifier =
 BoundPredicate =
    element BoundPredicate {
       attribute name { quantifier }, 
-      variable+, 
+      BindingVariable+, 
       predicate
    }
 BinaryPredicate =

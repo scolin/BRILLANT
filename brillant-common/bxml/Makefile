@@ -8,86 +8,45 @@ file = bxml
 from = rnc
 to = 
 
-DTD = $(file:=.dtd)
-XSD = $(file:=.xsd)
-RNG = $(file:=.rng)
-RNC = $(file:=.rnc)
-ALL = $(DTD) $(XSD) $(RNG) $(RNC)
+define TRANGBIN
+$(shell \
+if [ "`which trang`x" != "x" ]; \
+then echo trang; \
+else echo java -jar trang.jar; \
+fi)
+endef
 
-all: $(filter-out $(file).$(from),$(ALL))
+TRANGFLAGS=
+
+TRANG=$(TRANGBIN) $(TRANGFLAGS)
+
+INPUT_FORMATS=rng rnc dtd xml
+
+OUTPUT_FORMATS=rng rnc dtd xsd
+
+TARGET_EXTENSIONS=$(filter-out $(from),$(OUTPUT_FORMATS))
+TARGET_FILES=$(foreach ext,$(TARGET_EXTENSIONS),$(file).$(ext))
+
+CLEAN_TARGETS=$(file).$(from)~ $(TARGET_FILES) Makefile~
+
+all: build
+
+build: $(TARGET_FILES)
 
 install:
 	$(INSTALL_DATA) AMN.dtd $(datadir)
 help: 
-	@echo "launching 'make build' converts $(file:=.$(from)) to $(file:=.$(to))"
-	@echo "launching 'make clean' deletes files $(file:=.$(from)~) and $(file:=.$(to))"
+	@echo "launching 'make build' converts $(file:=.$(from)) to $(TARGET_FILES)"
+	@echo "launching 'make clean' deletes $(CLEAN_TARGETS)"
 
 clean: 
-	rm -f $(file).$(from)~ $(filter-out $(file).$(from),$(ALL)) Makefile~
+	rm -f $(CLEAN_TARGETS)
 
 .SUFFIXES: .dtd .xsd .rng .rnc .xml
 
+define transfo
+$$(file).$(1): $$(file).$$(from)
+	$$(TRANG) -I $$(from) -O $(1) $$< $$@
+endef
 
-#SC: il doit y avoir plus élégant, en se basant sur les suffixes
-
-#Conditional parts to avoid circular definitions, such as dtd -> rnc
-#-> dtd. Decision is based on the extension of the source file
-
-ifeq ($(filter xsd,$(from)),)
-.dtd.xsd:
-	trang -I dtd -O xsd $< $@
-
-.rng.xsd:
-	trang -I rng -O xsd $< $@
-
-.rnc.xsd:
-	trang -I rnc -O xsd $< $@
-
-.xml.xsd:
-	trang -I xml -O xsd $< $@
-endif
-
-ifeq ($(filter rng,$(from)),)
-.dtd.rng:
-	trang -I dtd -O rng $< $@
-
-.xsd.rng:
-	trang -I xsd -O rng $< $@
-
-.rnc.rng:
-	trang -I rnc -O rng $< $@
-
-.xml.rng:
-	trang -I xml -O rng $< $@
-endif
-
-
-ifeq ($(filter rnc,$(from)),)
-.dtd.rnc:
-	trang -I dtd -O rnc $< $@
-
-.xsd.rnc:
-	trang -I xsd -O rnc $< $@
-
-.rng.rnc:
-	trang -I rng -O rnc $< $@
-
-.xml.rnc:
-	trang -I xml -O rnc $< $@
-endif
-
-
-ifeq ($(filter dtd,$(from)),)
-.xsd.dtd:
-	trang -I xsd -O dtd $< $@
-
-.rng.dtd:
-	trang -I rng -O dtd $< $@
-
-.rnc.dtd:
-	trang -I rnc -O dtd $< $@
-
-.xml.dtd:
-	trang -I xml -O dtd $< $@
-endif
-
+$(foreach ext,$(TARGET_EXTENSIONS),$(eval $(call transfo,$(ext))))
