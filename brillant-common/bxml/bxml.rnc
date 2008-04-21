@@ -51,7 +51,6 @@ unary_misc_operations =
  | "Min"
  | "Max"
  | "Identity"
- | "Bool"
 #TODO: The famous $0, here ?
  | "Before"
 
@@ -188,11 +187,11 @@ binary_expression =
  | tree_manipulation
 
 BinaryExpression =
-  element BinaryExpression {
-    attribute name { binary_expression }, 
-     expression, 
-     expression
-  }
+   element BinaryExpression {
+      attribute name { binary_expression }, 
+      expression, 
+      expression
+   }
 
 ternary_expression =
    "TreeNodeSon"
@@ -200,22 +199,22 @@ ternary_expression =
  | "ExtensiveBTree"
    
 TernaryExpression =
-  element TernaryExpression {
-    attribute name { ternary_expression }, 
-     expression, 
-     expression, 
-     expression
-  }
+   element TernaryExpression {
+      attribute name { ternary_expression }, 
+      expression, 
+      expression, 
+      expression
+   }
 
 nary_expression =
    "SetExtension"
  | "SequenceExtension"
 
 NaryExpression=
-  element NaryExpression {
-    attribute name { nary_expression }, 
-     expression+
-  }
+   element NaryExpression {
+      attribute name { nary_expression }, 
+      expression+
+   }
 
 binder = 
    "Lambda"
@@ -225,22 +224,29 @@ binder =
  | "GenProduct"
 
 BoundExpression =
-  element BoundExpression {
-    attribute name { binder }, 
-     BindingVariable+,
-     predicate,
-     expression
-  }
+   element BoundExpression {
+      attribute name { binder }, 
+      BindingVariable+,
+      predicate,
+      expression
+   }
 
 set_comprehension =
    "SetComprehension"
  
 SetComprehension =
-  element SetComprehension {
-    attribute name { set_comprehension }, 
-     BindingVariable+,
-     predicate
-  }
+   element SetComprehension {
+      attribute name { set_comprehension }, 
+      BindingVariable+,
+      predicate
+   }
+
+# bool() is a special case
+Bool =
+   element Bool {
+      predicate
+   }
+  
 
 expression =
    BoundVariable
@@ -251,6 +257,7 @@ expression =
  | NaryExpression
  | BoundExpression
  | SetComprehension
+ | Bool
 
 ########################
 ###### Predicates ######
