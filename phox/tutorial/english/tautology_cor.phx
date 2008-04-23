@@ -102,7 +102,7 @@ New goal is:
 H := A
    |- A
 
-The ligne H0 := A indicated that we have as an hypothesis the formula
+The line H0 := A indicated that we have as an hypothesis the formula
 "A". "H0" is thename of this hypothesis. The formula to be proved
 using this hypothesis is "A".
 
@@ -199,7 +199,7 @@ H1 := B
 
 We have now two goals to prove because the introduction rule for
 conjunction has two premices. The first printed goal is the current
-goal. We can solve it by an axiom rule, then we are left we the second
+goal. We can solve it by an axiom rule, then we are left with the second
 goal to prove which is solved in the same way:
 
 *)
@@ -211,7 +211,7 @@ save my_second_theorem.
 (*
 Remark: We just saw two kinds of rules:
 
-- Introdution rules, used to prove a formula without using the
+- Introduction rules, used to prove a formula without using the
   hypothesis. These rules decompose the formula to be proven.
 - Elimination rules, which allow to use the hypothesis (or any other
   formula which then must be proved too) to deduce other formulas.  
@@ -349,7 +349,7 @@ save th6.
 The option "with [l]" indicates to use the rule saying "A & B |- A"
 for the first elimination.
 
-We could have use left rules to write the same proof:
+We could have used left rules to write the same proof:
 
 *)
 
@@ -398,8 +398,8 @@ save th8.
 PhoX also knows negation written " ~A " for "non A" and absurdum
 written "False".
 
-PhoX can also be used to do classical logic using absurdity reasonning
-and the law of excluded middle. To use absurdity reasonning, we use
+PhoX can also be used to do classical logic using absurdity reasoning
+and the law of excluded middle. To use absurdity reasoning, we use
 the command "by_absurd" as in the following proof:
 
 *)
@@ -420,7 +420,7 @@ save th9.
 
 (*
 
-Remark: when an hypothesis ends with a disjunction or a negation, we
+Remark: when a hypothesis ends with a disjunction or a negation, we
 can always use the "elim" command. This makes the proof harder because
 we have more choices to finish the proof.
 
@@ -454,7 +454,7 @@ save th10.
 
 (*
 
-We can tell which axioms is used by a given theorem by typing:
+We can tell which axioms are used by a given theorem by typing:
 
 *)
 
@@ -504,7 +504,7 @@ Cst f : term -> term.
 and gives a proposition (a formula) as a result: this is indeed the
 definition of a unary predicate.
 
-Enter this two proofs:
+Enter these two proofs:
 
 *)
 
@@ -537,7 +537,7 @@ Exercise:
 
 Understand the two previous proofs yourself from what you know about
 logical rules. Remark that when we use the introduction rule for "there
-exists", a unkown variable written "?x" is introduced and we have to
+exists", a unknown variable written "?x" is introduced and we have to
 find the value of this variable. This is also the case of the "for
 all" elimination, but very often the elim tactic guesses the value of
 the variable. In fact, in the last proof, the instance command was
@@ -559,7 +559,7 @@ So, we remark that there are two kinds of variables:
 Important remark: the logical rules introduce some constraints like
 the variable "?1" can not use the constant "x". These constraints can
 be printed using the command "constraints". These constraints can
-prevent you to terminate a proof if you apply the rules in the wrong
+prevent you from terminating a proof if you apply the rules in the wrong
 order.
 
 Exercise: 
@@ -606,7 +606,7 @@ save th15.
 
 (*
 
-The following exrecise show how to use the "prove" command and De
+The following exrecise shows how to use the "prove" command and De
 Moargan's laws (you just have to finish the proof):
 
 *)
