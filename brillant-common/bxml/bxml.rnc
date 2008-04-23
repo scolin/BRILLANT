@@ -1,26 +1,449 @@
-# -*- coding: utf-8 -*-
+## -*- coding: utf-8 -*-
+
+# Draft version of an XML specification for B, derived from a Relax NG
+# Compact definition
+
+# Copyright (c) 1999-2008 Samuel Colin on behalf of the BRILLANT team,
+# identified as the developers of the BRILLANT project.  Permission is
+# granted to copy, distribute and/or modify this document under the
+# terms of the GNU Free Documentation License, Version 1.2 or any
+# later version published by the Free Software Foundation; with no
+# Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts.
+# A copy of the license is included in the section entitled "GNU Free
+# Documentation License".
+
+
+start = AMN
+
+AMN =
+   element AMN {
+      attribute typed { "true"|"false" }?,
+      attribute scoped { "true"|"false" }?,
+      (Machine | Refinement | Implementation)
+   }
+
+###############################
+###### Proof obligations ######
+###############################
+
+#TODO: Hmmm, rather keep only ProofObligations ?
+ProofObligation =
+  element ProofObligation { predicate }
+proof_obligation = ProofObligation
+#Force to have at least 2 ?
+ProofObligations =
+  element ProofObligations {
+    proof_obligation,
+    proof_obligation+
+  }
+#start = ProofObligations
+
+###############################
+######### Identifiers #########
+###############################
+
+# Identifiers are near the beginning because of their central role
+
+# TODO: add pattern restrictions for that of classical B
+BindingIdent = 
+   element BindingIdent { 
+      attribute name { xsd:token },
+      attribute id { xsd:ID }? }
+
+# TODO: make a difference between normal idents and renamable/prefixable idents ?
+BoundIdent =
+   element BoundIdent {
+      attribute prefix { xsd:token }?,
+      attribute name { xsd:token } ,
+      attribute idref { xsd:IDREF }? }
+
+
+###############################
+########### Headers ###########
+###############################
+
+Machine =
+   element Machine {
+      MachineHeader,
+      element MachineClauses { 
+         ConstraintsClause?,
+         SeesClause?,
+         IncludesClause?,
+         PromotesClause?,
+         ExtendsClause?,
+         UsesClause?,
+         SetsClause?,
+         ConcreteConstantsClause?,
+         AbstractConstantsClause?,
+         PropertiesClause?,
+         ConcreteVariablesClause?,
+         AbstractVariablesClause?,
+         InvariantClause?,
+         AssertionsClause?,
+         InitialisationClause?,
+         OperationsClause
+      }
+   }
+
+MachineHeader =
+   element MachineHeader {
+      BindingIdent,
+      BindingIdent*      
+   }
+
+Refinement =
+   element Refinement {
+      MachineHeader,
+      RefinesClause,
+      element RefinementClauses { 
+         SeesClause?,
+         IncludesClause?,
+         PromotesClause?,
+         ExtendsClause?,
+         SetsClause?,
+         ConcreteConstantsClause?,
+         AbstractConstantsClause?,
+         PropertiesClause?,
+         ConcreteVariablesClause?,
+         AbstractVariablesClause?,
+         InvariantClause?,
+         AssertionsClause?,
+         InitialisationClause?,
+         OperationsClause
+      }
+   }
+
+Implementation =
+   element Implementation {
+      MachineHeader,
+      RefinesClause,
+      element ImplementationClauses { 
+         SeesClause?,
+         ImportsClause?,
+         PromotesClause?,
+         ExtendsClause?,
+         SetsClause?,
+         ConcreteConstantsClause?,
+         PropertiesClause?,
+         ValuesClause?,
+         ConcreteVariablesClause?,
+         InvariantClause?,
+         AssertionsClause?,
+         InitialisationClause?,
+         OperationsClause
+      }
+   }
+
+
+###############################
+########### Clauses ###########
+###############################
+
+#TODO: one predicate, or a predicate list ?
+ConstraintsClause = element Constraints { predicate }
+
+RefinesClause = element Refines { BoundIdent }
+
+# Prefixes are handled by BoundIdent
+ImportsClause = element Imports { (BoundIdent,expression+)+ }
+
+SeesClause = element Sees { BoundIdent+ }
+
+# Prefixes are handled by BoundIdent
+IncludesClause = element Includes { (BoundIdent,expression+)+ }
+
+PromotesClause = element Promotes { BoundIdent+ }
+
+# Prefixes are handled by BoundIdent
+ExtendsClause = element Extends { (BoundIdent,expression+)+ }
+
+UsesClause = element Uses { BoundIdent+ }
+
+#TODO: not sure of "BindingIdent+" for set elements...
+SetsClause = element Sets { SetDeclaration+ }
+
+SetDeclaration = 
+   element AbstractSet { BindingIdent }
+ | element EnumeratedSet { BindingIdent, BindingIdent+ }
+
+# ConcreteConstants == Constants
+ConcreteConstantsClause = element ConcreteConstants { BindingIdent+ }
+
+AbstractConstantsClause = element AbstractConstants { BindingIdent+ }
+
+PropertiesClause = element Properties { predicate }
+
+#TODO: not an expression, actually it's more precise
+ValuesClause = element Values { (BoundIdent, expression)+ }
+
+# AbstractVariables == Variables
+ConcreteVariablesClause =
+   element ConcreteVariables { BindingIdent+ }
+AbstractVariablesClause =
+   element AbstractVariables { BindingIdent+ }
+
+InvariantClause = element Invariant { predicate }
+
+AssertionsClause = element Assertions { predicate }
+
+InitialisationClause = element Initialisation { substitution }
+
+OperationsClause = element Operations { operation* }
+  
+
+###############################
+######### Operations ##########
+###############################
+
+operation = 
+   element Operation {
+      element OutParameters {BindingIdent*},
+      element OperationIdent {BindingIdent},
+      element InParameters {BindingIdent+},
+      element OperationBody {substitution}
+   }
+
+###############################
+######## Substitutions ########
+###############################
+
+substitution = 
+   Substitution_Skip
+ | Substitution_Block
+ | Substitution_BecomesEqual
+ | Substitution_Precondition
+ | Substitution_Assertion
+ | Substitution_BoundedChoice
+ | Substitution_If
+ | Substitution_Select
+ | Substitution_Case
+ | Substitution_UnboundedChoice
+ | Substitution_Let
+ | Substitution_BecomesElement
+ | Substitution_BecomesSuchThat
+ | Substitution_Var
+ | Substitution_Sequence
+ | Substitution_OperationCall
+ | Substitution_While
+ | Substitution_Parallel
+
+Substitution_Skip =
+   element Substitution_Skip { empty }
+
+Substitution_Block =
+   element Substitution_Block {
+      expression
+   }
+
+#TODO: records go here
+Substitution_BecomesEqual =
+   element Substitution_BecomesEqual {
+      (BoundIdent+, expression+)
+    | (BoundIdent,expression+,expression)
+   }
+
+Substitution_Precondition =
+   element Substitution_Precondition {
+      (predicate, substitution)
+   }
+
+Substitution_Assertion =
+   element Substitution_Assertion {
+      (predicate, substitution)
+   }
+
+Substitution_BoundedChoice =
+   element Substitution_BoundedChoice {
+      substitution,
+      substitution+
+   }
+
+# TODO: this format is closer to the IF THEN ELSEIF THEN ELSE format
+Substitution_If =
+   element Substitution_If {
+      (predicate, substitution),
+      (predicate, substitution)*,
+      substitution?
+   }
+
+Substitution_Select =
+   element Substitution_Select {
+      (predicate, substitution),
+      (predicate, substitution)*,
+      substitution?
+   }
+
+#TODO: expression+ is actually much more restricted: integers & idents only
+Substitution_Case =
+   element Substitution_Case {
+      expression,
+      (expression+, substitution)+,
+      substitution?
+   }
+
+Substitution_UnboundedChoice =
+   element Substitution_UnboundedChoice {
+      BindingIdent+,
+      (predicate, substitution)
+   }
+
+Substitution_Let =
+   element Substitution_Let {
+      BindingIdent+,
+      (BoundIdent, expression)+,
+      substitution
+   }
+
+Substitution_BecomesElement =
+   element Substitution_BecomesElement {
+      BoundIdent+,
+      expression
+   }
+
+Substitution_BecomesSuchThat =
+   element Substitution_BecomesSuchThat {
+      BoundIdent+,
+      predicate
+   }
+
+Substitution_Var =
+   element Substitution_Var {
+      BindingIdent+,
+      substitution
+   }
+
+#TODO: rather a list of substitutions ?
+Substitution_Sequence =
+   element Substitution_Sequence {
+      substitution,
+      substitution
+   }
+
+Substitution_OperationCall =
+   element Substitution_OperationCall {
+      BoundIdent+,
+      BoundIdent,
+      expression*
+   }
+
+Substitution_While =
+   element Substitution_While {
+      predicate,
+      substitution,
+      predicate,
+      expression
+   }
+
+#TODO: cf sequence
+Substitution_Parallel =
+   element Substitution_Parallel {
+      substitution,
+      substitution
+   }
+
+
+########################
+###### Predicates ######
+########################
+
+predicate =
+   AtomicPredicate
+ | UnaryPredicate
+ | BinaryPredicate
+ | BoundPredicate
+
+
+BoundPredicate =
+   element BoundPredicate {
+      attribute name { quantifier }, 
+      BindingIdent+, 
+      predicate
+   }
+
+quantifier = 
+   "ForAll"
+ | "Exists"
+
+BinaryPredicate =
+   element BinaryPredicate {
+      attribute name { binary_connector }, 
+      predicate, 
+      predicate
+   }
+
+binary_connector = 
+   "And" 
+ | "Or"
+ | "Implies"
+ | "Equiv"
+
+UnaryPredicate =
+   element UnaryPredicate { 
+      attribute name { unary_connector }, 
+      predicate 
+   }
+
+unary_connector = 
+   "Not"
+ | "PredParentheses"
+
+AtomicPredicate =
+   element AtomicPredicate {
+      attribute name { atom_predicates }, 
+      expression, 
+      expression
+   }
+
+atom_predicates =
+   belonging
+ | arith_comparisons
+ | set_comparisons
+
+belonging =
+   "In"
+ | "NotIn"
+
+arith_comparisons =
+   "Equal"
+ | "NotEqual"
+ | "Less" 
+ | "LessEqual"
+ | "Greater"
+ | "GreaterEqual"
+
+set_comparisons =
+   "Subset"
+ | "SubsetEqual"
+ | "NotSubset"
+ | "NotSubsetEqual"
+
 
 #########################
 ###### Expressions ######
 #########################
 
-# TODO: add pattern restrictions for that of classical B
-BindingVariable = 
-   element BindingVariable { 
-      attribute name { xsd:token },
-      attribute id { xsd:ID }? }
+expression =
+   BoundIdent
+ | Constant
+ | UnaryExpression
+ | BinaryExpression
+ | TernaryExpression
+ | NaryExpression
+ | BoundExpression
+ | SetComprehension
+ | Bool
 
-BoundVariable =
-   element BoundVariable {
-      attribute name { xsd:token } ,
-      attribute idref { xsd:IDREF }? }
-
+Constant = 
+   element Constant { 
+      attribute name { constant } }
 
 constant =
    xsd:integer
+ | "MININT"
+ | "MAXINT"
 # Sets
  | "BOOL"
-#Note: ConcreteNaturals might be better ?
+#TODO: ConcreteNaturals might be better ?
  | "NAT"
  | "NAT1"
  | "INT"
@@ -35,9 +458,21 @@ constant =
 # Sequences
  | "EmptySequence"
 
-Constant = 
-   element Constant { 
-      attribute name { constant } }
+
+UnaryExpression =
+  element UnaryExpression { 
+     attribute name { unary_expression }, 
+     expression }
+
+unary_expression =
+   unary_arith_operations
+ | unary_misc_operations
+ | unary_set_operations
+ | unary_relation_operations
+ | sequence_constructions
+ | sequence_operations
+ | tree_constructions
+ | tree_operations
 
 unary_arith_operations = 
    "Succ" 
@@ -53,6 +488,7 @@ unary_misc_operations =
  | "Identity"
 #TODO: The famous $0, here ?
  | "Before"
+ | "ExprParentheses"
 
 unary_set_operations =
    "PowerSet"
@@ -101,21 +537,22 @@ tree_operations =
  | "BTreeRight"
  | "InfixedBTreeFlattening"
 
-unary_expression =
-   unary_arith_operations
- | unary_misc_operations
- | unary_set_operations
- | unary_relation_operations
- | sequence_constructions
- | sequence_operations
- | tree_constructions
- | tree_operations
 
-UnaryExpression =
-  element UnaryExpression { 
-     attribute name { unary_expression }, 
-     expression }
+BinaryExpression =
+   element BinaryExpression {
+      attribute name { binary_expression }, 
+      expression, 
+      expression
+   }
 
+binary_expression =
+   binary_arith_operations
+ | set_relations
+ | set_constructions
+ | binary_set_operations 
+ | relation_manipulation
+ | sequence_manipulation
+ | tree_manipulation
 
 binary_arith_operations =
    "Add"
@@ -177,18 +614,10 @@ tree_manipulation =
  | "TreeNodeSubtree"
  | "TreeNodeArity"
 
-binary_expression =
-   binary_arith_operations
- | set_relations
- | set_constructions
- | binary_set_operations 
- | relation_manipulation
- | sequence_manipulation
- | tree_manipulation
-
-BinaryExpression =
-   element BinaryExpression {
-      attribute name { binary_expression }, 
+TernaryExpression =
+   element TernaryExpression {
+      attribute name { ternary_expression }, 
+      expression, 
       expression, 
       expression
    }
@@ -198,22 +627,22 @@ ternary_expression =
 # Beware: this also appears in unary expressions
  | "ExtensiveBTree"
    
-TernaryExpression =
-   element TernaryExpression {
-      attribute name { ternary_expression }, 
-      expression, 
-      expression, 
-      expression
+NaryExpression=
+   element NaryExpression {
+      attribute name { nary_expression }, 
+      expression+
    }
 
 nary_expression =
    "SetExtension"
  | "SequenceExtension"
 
-NaryExpression=
-   element NaryExpression {
-      attribute name { nary_expression }, 
-      expression+
+BoundExpression =
+   element BoundExpression {
+      attribute name { binder }, 
+      BindingIdent+,
+      predicate,
+      expression
    }
 
 binder = 
@@ -223,24 +652,16 @@ binder =
  | "GenSum"
  | "GenProduct"
 
-BoundExpression =
-   element BoundExpression {
-      attribute name { binder }, 
-      BindingVariable+,
-      predicate,
-      expression
+SetComprehension =
+   element SetComprehension {
+      attribute name { set_comprehension }, 
+      BindingIdent+,
+      predicate
    }
 
 set_comprehension =
    "SetComprehension"
  
-SetComprehension =
-   element SetComprehension {
-      attribute name { set_comprehension }, 
-      BindingVariable+,
-      predicate
-   }
-
 # bool() is a special case
 Bool =
    element Bool {
@@ -248,100 +669,3 @@ Bool =
    }
   
 
-expression =
-   BoundVariable
- | Constant
- | UnaryExpression
- | BinaryExpression
- | TernaryExpression
- | NaryExpression
- | BoundExpression
- | SetComprehension
- | Bool
-
-########################
-###### Predicates ######
-########################
-
-belonging =
-   "In"
- | "NotIn"
-
-arith_comparisons =
-   "Equal"
- | "NotEqual"
- | "Less" 
- | "LessEqual"
- | "Greater"
- | "GreaterEqual"
-
-set_comparisons =
-   "Subset"
- | "SubsetEqual"
- | "NotSubset"
- | "NotSubsetEqual"
-
-atom_predicates =
-   belonging
- | arith_comparisons
- | set_comparisons
-
-# Note: I prefer no parentheses
-unary_connector = 
-   "Not"
-
-binary_connector = 
-   "And" 
- | "Or"
- | "Implies"
- | "Equiv"
-
-quantifier = 
-   "ForAll"
- | "Exists"
-
-BoundPredicate =
-   element BoundPredicate {
-      attribute name { quantifier }, 
-      BindingVariable+, 
-      predicate
-   }
-BinaryPredicate =
-   element BinaryPredicate {
-      attribute name { binary_connector }, 
-      predicate, 
-      predicate
-   }
-UnaryPredicate =
-   element UnaryPredicate { 
-      attribute name { unary_connector }, predicate }
-AtomicPredicate =
-   element AtomicPredicate {
-      attribute name {atom_predicates }, 
-      expression, 
-      expression
-   }
-
-predicate =
-   AtomicPredicate
- | UnaryPredicate
- | BinaryPredicate
- | BoundPredicate
-
-
-
-###############################
-###### Proof obligations ######
-###############################
-
-#TODO: Hmmm, rather keep only ProofObligations ?
-ProofObligation =
-  element ProofObligation { predicate }
-proof_obligation = ProofObligation
-#Force to have at least 2 ?
-ProofObligations =
-  element ProofObligations {
-    proof_obligation,
-    proof_obligation+
-  }
-start = ProofObligations
