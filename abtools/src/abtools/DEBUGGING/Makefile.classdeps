@@ -1,0 +1,11 @@
+# Automatically generated, contains additional dependencies
+#
+# $Id$
+
+
+# Additional dependencies for abtools.DEBUGGING.ErrorMessage
+#
+# Additional dependencies for abtools.DEBUGGING.DEBUG
+#
+abtools/DEBUGGING/DEBUG.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/DEBUGGING/DEBUG.class: abtools/DEBUGGING/ErrorMessage.class

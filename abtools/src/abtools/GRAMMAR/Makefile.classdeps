@@ -1,0 +1,497 @@
+# Automatically generated, contains additional dependencies
+#
+# $Id$
+
+
+# Additional dependencies for abtools.GRAMMAR.BLexerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BLexer
+#
+abtools/GRAMMAR/BLexer.o: abtools/GRAMMAR/BTokenTypes.o
+abtools/GRAMMAR/BLexer.class: abtools/GRAMMAR/BTokenTypes.class
+abtools/GRAMMAR/BLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/BLexer.class: abtools/ANTLR_TOOLS/MyToken.class
+# Additional dependencies for abtools.GRAMMAR.BParser
+#
+abtools/GRAMMAR/BParser.o: abtools/GRAMMAR/BLexerTokenTypes.o
+abtools/GRAMMAR/BParser.class: abtools/GRAMMAR/BLexerTokenTypes.class
+abtools/GRAMMAR/BParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BParser.o: abtools/ANTLR_TOOLS/ListAM.o
+abtools/GRAMMAR/BParser.class: abtools/ANTLR_TOOLS/ListAM.class
+abtools/GRAMMAR/BParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BParser.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/BParser.o: abtools/ANTLR_TOOLS/LinkedAM.o
+abtools/GRAMMAR/BParser.class: abtools/ANTLR_TOOLS/LinkedAM.class
+abtools/GRAMMAR/BParser.o: abtools/ANTLR_TOOLS/ASTterme.o
+abtools/GRAMMAR/BParser.class: abtools/ANTLR_TOOLS/ASTterme.class
+abtools/GRAMMAR/BParser.o: abtools/GRAMMAR/BLexer.o
+abtools/GRAMMAR/BParser.class: abtools/GRAMMAR/BLexer.class
+# Additional dependencies for abtools.GRAMMAR.BModelTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BModelLexer
+#
+abtools/GRAMMAR/BModelLexer.o: abtools/GRAMMAR/BModelTokenTypes.o
+abtools/GRAMMAR/BModelLexer.class: abtools/GRAMMAR/BModelTokenTypes.class
+abtools/GRAMMAR/BModelLexer.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BModelLexer.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BModelLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/BModelLexer.class: abtools/ANTLR_TOOLS/MyToken.class
+# Additional dependencies for abtools.GRAMMAR.BPrimeTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BXMLTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.POWalkerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.Simple_Subst_GrammarTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BSystemTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.GeneralisedSubstitutionLanguageLexerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BSystemLexer
+#
+abtools/GRAMMAR/BSystemLexer.o: abtools/GRAMMAR/BSystemTokenTypes.o
+abtools/GRAMMAR/BSystemLexer.class: abtools/GRAMMAR/BSystemTokenTypes.class
+abtools/GRAMMAR/BSystemLexer.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BSystemLexer.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BSystemLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/BSystemLexer.class: abtools/ANTLR_TOOLS/MyToken.class
+# Additional dependencies for abtools.GRAMMAR.PredicatLexerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.TreeWalkerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.TreeWalker
+#
+abtools/GRAMMAR/TreeWalker.o: abtools/GRAMMAR/TreeWalkerTokenTypes.o
+abtools/GRAMMAR/TreeWalker.class: abtools/GRAMMAR/TreeWalkerTokenTypes.class
+abtools/GRAMMAR/TreeWalker.o: abtools/PRINTING/INDEX.o
+abtools/GRAMMAR/TreeWalker.class: abtools/PRINTING/INDEX.class
+abtools/GRAMMAR/TreeWalker.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/TreeWalker.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/TreeWalker.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/TreeWalker.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/TreeWalker.o: abtools/PRINTING/OUT.o
+abtools/GRAMMAR/TreeWalker.class: abtools/PRINTING/OUT.class
+abtools/GRAMMAR/TreeWalker.o: abtools/PRINTING/OutTEX.o
+abtools/GRAMMAR/TreeWalker.class: abtools/PRINTING/OutTEX.class
+abtools/GRAMMAR/TreeWalker.o: abtools/PRINTING/OutASCII.o
+abtools/GRAMMAR/TreeWalker.class: abtools/PRINTING/OutASCII.class
+abtools/GRAMMAR/TreeWalker.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/TreeWalker.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.ExpressionTreeWalkerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.ExpressionTreeWalker
+#
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/GRAMMAR/ExpressionTreeWalkerTokenTypes.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/GRAMMAR/ExpressionTreeWalkerTokenTypes.class
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/PRINTING/INDEX.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/PRINTING/INDEX.class
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/PRINTING/OUT.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/PRINTING/OUT.class
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/PRINTING/OutTEX.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/PRINTING/OutTEX.class
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/PRINTING/OutASCII.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/PRINTING/OutASCII.class
+abtools/GRAMMAR/ExpressionTreeWalker.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/ExpressionTreeWalker.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.EventTreeWalkerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.ExpressionLexerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.ExpressionParser
+#
+abtools/GRAMMAR/ExpressionParser.o: abtools/GRAMMAR/ExpressionLexerTokenTypes.o
+abtools/GRAMMAR/ExpressionParser.class: abtools/GRAMMAR/ExpressionLexerTokenTypes.class
+abtools/GRAMMAR/ExpressionParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/ExpressionParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/ExpressionParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/ExpressionParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/ExpressionParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/ExpressionParser.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.BModelLexerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BModelParser
+#
+abtools/GRAMMAR/BModelParser.o: abtools/GRAMMAR/BModelLexerTokenTypes.o
+abtools/GRAMMAR/BModelParser.class: abtools/GRAMMAR/BModelLexerTokenTypes.class
+abtools/GRAMMAR/BModelParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BModelParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BModelParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BModelParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BModelParser.o: abtools/ANTLR_TOOLS/ListAM.o
+abtools/GRAMMAR/BModelParser.class: abtools/ANTLR_TOOLS/ListAM.class
+abtools/GRAMMAR/BModelParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BModelParser.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/BModelParser.o: abtools/ANTLR_TOOLS/LinkedAM.o
+abtools/GRAMMAR/BModelParser.class: abtools/ANTLR_TOOLS/LinkedAM.class
+abtools/GRAMMAR/BModelParser.o: abtools/ANTLR_TOOLS/ASTterme.o
+abtools/GRAMMAR/BModelParser.class: abtools/ANTLR_TOOLS/ASTterme.class
+abtools/GRAMMAR/BModelParser.o: abtools/GRAMMAR/BLexer.o
+abtools/GRAMMAR/BModelParser.class: abtools/GRAMMAR/BLexer.class
+abtools/GRAMMAR/BModelParser.o: abtools/GRAMMAR/BParser.o
+abtools/GRAMMAR/BModelParser.class: abtools/GRAMMAR/BParser.class
+# Additional dependencies for abtools.GRAMMAR.ExpressionTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.ExpressionLexer
+#
+abtools/GRAMMAR/ExpressionLexer.o: abtools/GRAMMAR/ExpressionTokenTypes.o
+abtools/GRAMMAR/ExpressionLexer.class: abtools/GRAMMAR/ExpressionTokenTypes.class
+abtools/GRAMMAR/ExpressionLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/ExpressionLexer.class: abtools/ANTLR_TOOLS/MyToken.class
+# Additional dependencies for abtools.GRAMMAR.BSystemParser
+#
+abtools/GRAMMAR/BSystemParser.o: abtools/GRAMMAR/BSystemTokenTypes.o
+abtools/GRAMMAR/BSystemParser.class: abtools/GRAMMAR/BSystemTokenTypes.class
+abtools/GRAMMAR/BSystemParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BSystemParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BSystemParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BSystemParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BSystemParser.o: abtools/ANTLR_TOOLS/ListAM.o
+abtools/GRAMMAR/BSystemParser.class: abtools/ANTLR_TOOLS/ListAM.class
+abtools/GRAMMAR/BSystemParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BSystemParser.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/BSystemParser.o: abtools/ANTLR_TOOLS/LinkedAM.o
+abtools/GRAMMAR/BSystemParser.class: abtools/ANTLR_TOOLS/LinkedAM.class
+abtools/GRAMMAR/BSystemParser.o: abtools/ANTLR_TOOLS/ASTterme.o
+abtools/GRAMMAR/BSystemParser.class: abtools/ANTLR_TOOLS/ASTterme.class
+abtools/GRAMMAR/BSystemParser.o: abtools/GRAMMAR/BLexer.o
+abtools/GRAMMAR/BSystemParser.class: abtools/GRAMMAR/BLexer.class
+abtools/GRAMMAR/BSystemParser.o: abtools/GRAMMAR/BParser.o
+abtools/GRAMMAR/BSystemParser.class: abtools/GRAMMAR/BParser.class
+# Additional dependencies for abtools.GRAMMAR.BPrimeLexer
+#
+abtools/GRAMMAR/BPrimeLexer.o: abtools/GRAMMAR/BPrimeTokenTypes.o
+abtools/GRAMMAR/BPrimeLexer.class: abtools/GRAMMAR/BPrimeTokenTypes.class
+abtools/GRAMMAR/BPrimeLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/BPrimeLexer.class: abtools/ANTLR_TOOLS/MyToken.class
+# Additional dependencies for abtools.GRAMMAR.BPrimeLexerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BPrimeParser
+#
+abtools/GRAMMAR/BPrimeParser.o: abtools/GRAMMAR/BPrimeLexerTokenTypes.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/GRAMMAR/BPrimeLexerTokenTypes.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/ANTLR_TOOLS/ListAM.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/ANTLR_TOOLS/ListAM.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/ANTLR_TOOLS/LinkedAM.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/ANTLR_TOOLS/LinkedAM.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/ANTLR_TOOLS/ASTterme.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/ANTLR_TOOLS/ASTterme.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/GRAMMAR/BLexer.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/GRAMMAR/BLexer.class
+abtools/GRAMMAR/BPrimeParser.o: abtools/GRAMMAR/BParser.o
+abtools/GRAMMAR/BPrimeParser.class: abtools/GRAMMAR/BParser.class
+# Additional dependencies for abtools.GRAMMAR.BEventTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BEventLexer
+#
+abtools/GRAMMAR/BEventLexer.o: abtools/GRAMMAR/BEventTokenTypes.o
+abtools/GRAMMAR/BEventLexer.class: abtools/GRAMMAR/BEventTokenTypes.class
+abtools/GRAMMAR/BEventLexer.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BEventLexer.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BEventLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/BEventLexer.class: abtools/ANTLR_TOOLS/MyToken.class
+# Additional dependencies for abtools.GRAMMAR.BEventLexerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BEventParser
+#
+abtools/GRAMMAR/BEventParser.o: abtools/GRAMMAR/BEventLexerTokenTypes.o
+abtools/GRAMMAR/BEventParser.class: abtools/GRAMMAR/BEventLexerTokenTypes.class
+abtools/GRAMMAR/BEventParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BEventParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BEventParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BEventParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BEventParser.o: abtools/ANTLR_TOOLS/ListAM.o
+abtools/GRAMMAR/BEventParser.class: abtools/ANTLR_TOOLS/ListAM.class
+abtools/GRAMMAR/BEventParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BEventParser.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/BEventParser.o: abtools/ANTLR_TOOLS/LinkedAM.o
+abtools/GRAMMAR/BEventParser.class: abtools/ANTLR_TOOLS/LinkedAM.class
+abtools/GRAMMAR/BEventParser.o: abtools/ANTLR_TOOLS/ASTterme.o
+abtools/GRAMMAR/BEventParser.class: abtools/ANTLR_TOOLS/ASTterme.class
+abtools/GRAMMAR/BEventParser.o: abtools/GRAMMAR/BLexer.o
+abtools/GRAMMAR/BEventParser.class: abtools/GRAMMAR/BLexer.class
+abtools/GRAMMAR/BEventParser.o: abtools/GRAMMAR/BParser.o
+abtools/GRAMMAR/BEventParser.class: abtools/GRAMMAR/BParser.class
+# Additional dependencies for abtools.GRAMMAR.NormalizeTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.GSLTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.GSL
+#
+abtools/GRAMMAR/GSL.o: abtools/GRAMMAR/GSLTokenTypes.o
+abtools/GRAMMAR/GSL.class: abtools/GRAMMAR/GSLTokenTypes.class
+abtools/GRAMMAR/GSL.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/GSL.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/GSL.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/GSL.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/GSL.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/GSL.class: abtools/DEBUGGING/DEBUG.class
+# Additional dependencies for abtools.GRAMMAR.Normalize
+#
+abtools/GRAMMAR/Normalize.o: abtools/GRAMMAR/NormalizeTokenTypes.o
+abtools/GRAMMAR/Normalize.class: abtools/GRAMMAR/NormalizeTokenTypes.class
+abtools/GRAMMAR/Normalize.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/Normalize.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/Normalize.o: abtools/GRAMMAR/GSL.o
+abtools/GRAMMAR/Normalize.class: abtools/GRAMMAR/GSL.class
+abtools/GRAMMAR/Normalize.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/Normalize.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/Normalize.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/Normalize.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/Normalize.o: abtools/ANTLR_TOOLS/ListDefinition.o
+abtools/GRAMMAR/Normalize.class: abtools/ANTLR_TOOLS/ListDefinition.class
+abtools/GRAMMAR/Normalize.o: abtools/ANTLR_TOOLS/ADefinition.o
+abtools/GRAMMAR/Normalize.class: abtools/ANTLR_TOOLS/ADefinition.class
+# Additional dependencies for abtools.GRAMMAR.BTypingTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BTyping
+#
+abtools/GRAMMAR/BTyping.o: abtools/GRAMMAR/BTypingTokenTypes.o
+abtools/GRAMMAR/BTyping.class: abtools/GRAMMAR/BTypingTokenTypes.class
+abtools/GRAMMAR/BTyping.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BTyping.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/GRAMMAR/BTyping.o: abtools/ANTLR_TOOLS/MySymbolTable.o
+abtools/GRAMMAR/BTyping.class: abtools/ANTLR_TOOLS/MySymbolTable.class
+abtools/GRAMMAR/BTyping.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BTyping.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BTyping.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BTyping.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BTyping.o: abtools/ANTLR_TOOLS/Project.o
+abtools/GRAMMAR/BTyping.class: abtools/ANTLR_TOOLS/Project.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/ABType.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/ABType.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/EQUAL.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/EQUAL.class
+abtools/GRAMMAR/BTyping.o: abtools/ANTLR_TOOLS/ListAM.o
+abtools/GRAMMAR/BTyping.class: abtools/ANTLR_TOOLS/ListAM.class
+abtools/GRAMMAR/BTyping.o: abtools/ANTLR_TOOLS/AbstractMachine.o
+abtools/GRAMMAR/BTyping.class: abtools/ANTLR_TOOLS/AbstractMachine.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/BOOL.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/BOOL.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/Typing_ERROR.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/Typing_ERROR.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/JOKER.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/JOKER.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/FUNC_DEF.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/FUNC_DEF.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/CONSTANT.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/CONSTANT.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/PROD.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/PROD.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/ID.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/ID.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/SET.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/SET.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/INTEGER.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/INTEGER.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/STRUCT.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/STRUCT.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/LIST.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/LIST.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/INT.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/INT.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/INT1.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/INT1.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/INTEGER1.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/INTEGER1.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/NAT.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/NAT.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/NAT1.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/NAT1.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/NATURAL.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/NATURAL.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/NATURAL1.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/NATURAL1.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/STRING.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/STRING.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/ENUM.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/ENUM.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/RANGE.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/RANGE.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/POW.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/POW.class
+abtools/GRAMMAR/BTyping.o: abtools/TYPING/EMPTYSEQ.o
+abtools/GRAMMAR/BTyping.class: abtools/TYPING/EMPTYSEQ.class
+# Additional dependencies for abtools.GRAMMAR.EventTreeWalker
+#
+abtools/GRAMMAR/EventTreeWalker.o: abtools/GRAMMAR/EventTreeWalkerTokenTypes.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/GRAMMAR/EventTreeWalkerTokenTypes.class
+abtools/GRAMMAR/EventTreeWalker.o: abtools/PRINTING/INDEX.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/PRINTING/INDEX.class
+abtools/GRAMMAR/EventTreeWalker.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/EventTreeWalker.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/EventTreeWalker.o: abtools/PRINTING/OUT.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/PRINTING/OUT.class
+abtools/GRAMMAR/EventTreeWalker.o: abtools/PRINTING/OutTEX.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/PRINTING/OutTEX.class
+abtools/GRAMMAR/EventTreeWalker.o: abtools/PRINTING/OutASCII.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/PRINTING/OutASCII.class
+abtools/GRAMMAR/EventTreeWalker.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/EventTreeWalker.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.SystemTreeWalkerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.SystemTreeWalker
+#
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/GRAMMAR/SystemTreeWalkerTokenTypes.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/GRAMMAR/SystemTreeWalkerTokenTypes.class
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/PRINTING/INDEX.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/PRINTING/INDEX.class
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/PRINTING/OUT.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/PRINTING/OUT.class
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/PRINTING/OutTEX.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/PRINTING/OutTEX.class
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/PRINTING/OutASCII.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/PRINTING/OutASCII.class
+abtools/GRAMMAR/SystemTreeWalker.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/SystemTreeWalker.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.BXML
+#
+abtools/GRAMMAR/BXML.o: abtools/GRAMMAR/BXMLTokenTypes.o
+abtools/GRAMMAR/BXML.class: abtools/GRAMMAR/BXMLTokenTypes.class
+abtools/GRAMMAR/BXML.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BXML.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BXML.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BXML.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BXML.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BXML.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.BCodeGeneratorTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.BCodeGenerator
+#
+abtools/GRAMMAR/BCodeGenerator.o: abtools/GRAMMAR/BCodeGeneratorTokenTypes.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/GRAMMAR/BCodeGeneratorTokenTypes.class
+abtools/GRAMMAR/BCodeGenerator.o: abtools/PRINTING/INDEX.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/PRINTING/INDEX.class
+abtools/GRAMMAR/BCodeGenerator.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/BCodeGenerator.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/BCodeGenerator.o: abtools/CODEG/CodeGenerator.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/CODEG/CodeGenerator.class
+abtools/GRAMMAR/BCodeGenerator.o: abtools/CODEG/CG_JAVA.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/CODEG/CG_JAVA.class
+abtools/GRAMMAR/BCodeGenerator.o: abtools/CODEG/CG_ADA.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/CODEG/CG_ADA.class
+abtools/GRAMMAR/BCodeGenerator.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/BCodeGenerator.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.POTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.generic
+#
+abtools/GRAMMAR/generic.o: abtools/GRAMMAR/POTokenTypes.o
+abtools/GRAMMAR/generic.class: abtools/GRAMMAR/POTokenTypes.class
+abtools/GRAMMAR/generic.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/generic.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/generic.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/generic.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/generic.o: abtools/ANTLR_TOOLS/ASTterme.o
+abtools/GRAMMAR/generic.class: abtools/ANTLR_TOOLS/ASTterme.class
+abtools/GRAMMAR/generic.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/generic.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.PO_GSLTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.Substitution
+#
+abtools/GRAMMAR/Substitution.o: abtools/GRAMMAR/PO_GSLTokenTypes.o
+abtools/GRAMMAR/Substitution.class: abtools/GRAMMAR/PO_GSLTokenTypes.class
+abtools/GRAMMAR/Substitution.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/Substitution.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/Substitution.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/Substitution.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/Substitution.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/Substitution.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.POWalker
+#
+abtools/GRAMMAR/POWalker.o: abtools/GRAMMAR/POWalkerTokenTypes.o
+abtools/GRAMMAR/POWalker.class: abtools/GRAMMAR/POWalkerTokenTypes.class
+abtools/GRAMMAR/POWalker.o: abtools/PRINTING/INDEX.o
+abtools/GRAMMAR/POWalker.class: abtools/PRINTING/INDEX.class
+abtools/GRAMMAR/POWalker.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/POWalker.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/POWalker.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/POWalker.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/POWalker.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/POWalker.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.PredicatParser
+#
+abtools/GRAMMAR/PredicatParser.o: abtools/GRAMMAR/PredicatLexerTokenTypes.o
+abtools/GRAMMAR/PredicatParser.class: abtools/GRAMMAR/PredicatLexerTokenTypes.class
+abtools/GRAMMAR/PredicatParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/PredicatParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/PredicatParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/PredicatParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/PredicatParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/PredicatParser.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.Simple_Subst_Grammar
+#
+abtools/GRAMMAR/Simple_Subst_Grammar.o: abtools/GRAMMAR/Simple_Subst_GrammarTokenTypes.o
+abtools/GRAMMAR/Simple_Subst_Grammar.class: abtools/GRAMMAR/Simple_Subst_GrammarTokenTypes.class
+abtools/GRAMMAR/Simple_Subst_Grammar.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/Simple_Subst_Grammar.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/Simple_Subst_Grammar.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/Simple_Subst_Grammar.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/Simple_Subst_Grammar.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/Simple_Subst_Grammar.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.GeneralisedSubstitutionLanguageParser
+#
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.o: abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexerTokenTypes.o
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.class: abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexerTokenTypes.class
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageParser.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.PredicateTreeWalkerTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.GeneralisedSubstitutionLanguageTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.GeneralisedSubstitutionLanguageLexer
+#
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexer.o: abtools/GRAMMAR/GeneralisedSubstitutionLanguageTokenTypes.o
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexer.class: abtools/GRAMMAR/GeneralisedSubstitutionLanguageTokenTypes.class
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexer.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexer.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/GeneralisedSubstitutionLanguageLexer.class: abtools/ANTLR_TOOLS/MyToken.class
+# Additional dependencies for abtools.GRAMMAR.PredicateTreeWalker
+#
+abtools/GRAMMAR/PredicateTreeWalker.o: abtools/GRAMMAR/PredicateTreeWalkerTokenTypes.o
+abtools/GRAMMAR/PredicateTreeWalker.class: abtools/GRAMMAR/PredicateTreeWalkerTokenTypes.class
+abtools/GRAMMAR/PredicateTreeWalker.o: abtools/PRINTING/INDEX.o
+abtools/GRAMMAR/PredicateTreeWalker.class: abtools/PRINTING/INDEX.class
+abtools/GRAMMAR/PredicateTreeWalker.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/GRAMMAR/PredicateTreeWalker.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/GRAMMAR/PredicateTreeWalker.o: abtools/DEBUGGING/DEBUG.o
+abtools/GRAMMAR/PredicateTreeWalker.class: abtools/DEBUGGING/DEBUG.class
+abtools/GRAMMAR/PredicateTreeWalker.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/GRAMMAR/PredicateTreeWalker.class: abtools/ANTLR_TOOLS/MyNode.class
+# Additional dependencies for abtools.GRAMMAR.PredicatTokenTypes
+#
+# Additional dependencies for abtools.GRAMMAR.PredicatLexer
+#
+abtools/GRAMMAR/PredicatLexer.o: abtools/GRAMMAR/PredicatTokenTypes.o
+abtools/GRAMMAR/PredicatLexer.class: abtools/GRAMMAR/PredicatTokenTypes.class
+abtools/GRAMMAR/PredicatLexer.o: abtools/ANTLR_TOOLS/MyToken.o
+abtools/GRAMMAR/PredicatLexer.class: abtools/ANTLR_TOOLS/MyToken.class

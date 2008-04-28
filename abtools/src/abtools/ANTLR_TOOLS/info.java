@@ -88,7 +88,7 @@ public class info implements Defaults
 
     public static void info () 
     {
-     System.out.println("ABTools is a -Another B Tools- produced by ANTLR 2.7.7");
+     System.out.println("ABTools is a -Another B Tools- produced by ANTLR "+antlr_version);
      System.out.println("Author "+author+", version "+version);
     }
 

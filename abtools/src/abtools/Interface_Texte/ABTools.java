@@ -137,7 +137,7 @@ import abtools.GRAMMAR.*;
 
 // Root Class
 // ----------
-class ABTools {
+public class ABTools {
 
     static String  module       = "ABTools.java";
 

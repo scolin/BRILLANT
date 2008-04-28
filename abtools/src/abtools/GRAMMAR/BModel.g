@@ -43,13 +43,13 @@ header
 }
 
 
-// Define a Parser, calling it BEventParser
+// Define a Parser, calling it BModelParser
 // -----------------------------------------
 class BModelParser extends BParser;
 options 
 {
     importVocab			        = B;
-    exportVocab			        = BModel;	            // Call its vocabulary "BEvent"
+    exportVocab			        = BModelLexer;	            // Call its vocabulary "BModel"
 
     k                           =7;                     // k tokens lookahead
 
@@ -160,7 +160,7 @@ composant [boolean loadLinked] 	:
 
 // In MODEL :
 model		:
-        "MODEL"^   Name
+        "MODEL"^   paramName
         (	
             sets
         |	constants
@@ -171,7 +171,7 @@ model		:
         |   observations
         |	assertions
         |   modalities
-        |	initialisation
+        |	initialisation_mch
         |	events
         )*
         "END"! 
@@ -179,7 +179,7 @@ model		:
 ;
 
 refinement		:
-        "REFINEMENT"^   Name
+        "REFINEMENT"^   paramName
         (	
             refines
         |   sets
@@ -189,10 +189,10 @@ refinement		:
         |	invariant
         |   observables
         |   observations
-        |   variants
+        |   variant
         |	assertions
         |   modalities
-        |	initialisation
+        |	initialisation_ref
         |	events
         )*
         "END"! 
@@ -235,7 +235,7 @@ event	:
 	;
 
 substitution_event :
-			substitution
+			substitution_mch
 	;
 
 modalities :
@@ -293,13 +293,6 @@ event_list :
 }
 	;
 
-
-Name	:
-		        aa:B_IDENTIFIER 
-{ 
-	#aa.memorizeOpname(#aa.getText());
-}
-;
 
 events_ref 	:
         "EVENTS"^
@@ -474,7 +467,11 @@ predInvertedParamInvertedQuoted:
 
 
 dummy :
-    B_OR_EVENT
+            B_OR_EVENT
+    |       B_ANY_POST
+    |       B_SELECT_POST
+    |       B_PRE_POST
+    |       B_BEGIN_POST
 ;
 
 // My B Event lexer
@@ -495,11 +492,11 @@ dummy :
 }
 
 
-class BEventLexer extends BLexer;
+class BModelLexer extends BLexer;
 options 
 {
-        importVocab             = B   ;
-        exportVocab		        = BEvent	;		    // Call its vocabulary "BEvent" 
+        importVocab             = BModelLexer   ;
+        exportVocab		        = BModel	;		    // Call its vocabulary "BModel" 
 
         caseSensitive		    =	true	;		    // In B, the case is signifiant
         caseSensitiveLiterals	=	true	;		    // In B, the case is signifiant
@@ -510,7 +507,7 @@ options
 
 //Introduce some behaviours....
 
-{String module = "BEvent.g";
+{String module = "BModel.g";
 
     ErrorMessage errors = new ErrorMessage();
     

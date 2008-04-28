@@ -10,7 +10,7 @@
 ABTOOLS:
 
 
-000. d�crire le fait qu'on est sur GNA ...
+000. décrire le fait qu'on est sur GNA ...
 
 
 00. passage a ANTLR 3.0
@@ -93,3 +93,18 @@ A Etudier, l'utilisation de TokenBuffer ... regarder si gain de parsing.
     }
   }
 }
+
+
+5. (indiqué par SC)
+- Utiliser les capacités de génération automatique des dépendances
+lors du passage à antlr3
+- Utiliser un mécanisme plus automatique pour les dépendances de
+fichiers java: cf des outils comme javamake, ou ant
+(http://ant.apache.org/). Le but est de spécifier uniquement dans le
+"Makefile" Interface_texte.class (par exemple) et il dérive le reste
+des dépendances automatiquement
+Note: regarder aussi "gcj -M" qui pourrait créer ces dépendances (pas
+réussi pour le moment)
+- Avoir des informations plus précises sur les fichiers générés par
+javadoc pour que ça entre dans le calcul des dépendances. Mais comme
+les docs sont vite générées c'est pas crucial.

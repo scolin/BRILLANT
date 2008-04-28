@@ -1,0 +1,75 @@
+# Automatically generated, contains additional dependencies
+#
+# $Id$
+
+
+# Additional dependencies for abtools.Interface_Texte.ABTools
+#
+abtools/Interface_Texte/ABTools.o: abtools/DEBUGGING/DEBUG.o
+abtools/Interface_Texte/ABTools.class: abtools/DEBUGGING/DEBUG.class
+abtools/Interface_Texte/ABTools.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/Interface_Texte/ABTools.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/Project.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/Project.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BParser.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BParser.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BLexer.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BLexer.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/ASTterme.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/ASTterme.class
+abtools/Interface_Texte/ABTools.o: abtools/CODEG/CodeGenerator.o
+abtools/Interface_Texte/ABTools.class: abtools/CODEG/CodeGenerator.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/info.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/info.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/AbstractMachine.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/AbstractMachine.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/MyNode.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/MyNode.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/ListAM.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/ListAM.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/ExpressionLexer.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/ExpressionLexer.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/ExpressionParser.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/ExpressionParser.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BSystemLexer.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BSystemLexer.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BSystemParser.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BSystemParser.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/LinkedAM.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/LinkedAM.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BPrimeLexer.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BPrimeLexer.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BPrimeParser.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BPrimeParser.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BEventLexer.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BEventLexer.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BEventParser.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BEventParser.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/Normalize.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/Normalize.class
+abtools/Interface_Texte/ABTools.o: abtools/ANTLR_TOOLS/ListDefinition.o
+abtools/Interface_Texte/ABTools.class: abtools/ANTLR_TOOLS/ListDefinition.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BTyping.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BTyping.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/EventTreeWalker.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/EventTreeWalker.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/SystemTreeWalker.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/SystemTreeWalker.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/TreeWalker.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/TreeWalker.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BXML.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BXML.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/BCodeGenerator.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/BCodeGenerator.class
+abtools/Interface_Texte/ABTools.o: abtools/CODEG/CG_JAVA.o
+abtools/Interface_Texte/ABTools.class: abtools/CODEG/CG_JAVA.class
+abtools/Interface_Texte/ABTools.o: abtools/CODEG/CG_ADA.o
+abtools/Interface_Texte/ABTools.class: abtools/CODEG/CG_ADA.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/generic.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/generic.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/Substitution.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/Substitution.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/GSL.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/GSL.class
+abtools/Interface_Texte/ABTools.o: abtools/GRAMMAR/POWalker.o
+abtools/Interface_Texte/ABTools.class: abtools/GRAMMAR/POWalker.class

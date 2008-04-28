@@ -18,6 +18,11 @@
 // You may study, use, modify, and distribute it for non-commercial purposes.  
 //
 
+header 
+{
+    package abtools.GRAMMAR;
+}
+
 // Import the necessary classes 
 //-----------------------------------------------------------------------------
 
@@ -26,6 +31,10 @@
 
 	import antlr.debug.misc.*;
 	import antlr.DumpASTVisitor;
+
+// Our Packages
+        import abtools.DEBUGGING.*;
+        import abtools.ANTLR_TOOLS.*;
 }
 
 /**

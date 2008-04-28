@@ -1,6 +1,0 @@
-#!/bin/sh   
-
-ABPARSER=/Users/jean-louisboulanger/MyWORLD/svn/abtools/bin/
-ANTLR_PATH=/Users/jean-louisboulanger/MyWORLD/antlr-2.7.7/
-
-java -classpath .:abtools.jar:$ANTLR_PATH/antlr.jar abtools.Interface_Texte.ABTools $1 $2 $3 $4 $5 $6 $7 $8 $9

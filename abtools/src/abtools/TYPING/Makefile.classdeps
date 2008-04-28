@@ -1,0 +1,213 @@
+# Automatically generated, contains additional dependencies
+#
+# $Id$
+
+
+# Additional dependencies for abtools.TYPING.ABType
+#
+abtools/TYPING/ABType.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/ABType.class: abtools/DEBUGGING/ErrorMessage.class
+# Additional dependencies for abtools.TYPING.INFIXE
+#
+abtools/TYPING/INFIXE.o: abtools/TYPING/ABType.o
+abtools/TYPING/INFIXE.class: abtools/TYPING/ABType.class
+abtools/TYPING/INFIXE.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/INFIXE.class: abtools/DEBUGGING/ErrorMessage.class
+# Additional dependencies for abtools.TYPING.UNARY
+#
+abtools/TYPING/UNARY.o: abtools/TYPING/ABType.o
+abtools/TYPING/UNARY.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.POW
+#
+abtools/TYPING/POW.o: abtools/TYPING/UNARY.o
+abtools/TYPING/POW.class: abtools/TYPING/UNARY.class
+abtools/TYPING/POW.o: abtools/TYPING/ABType.o
+abtools/TYPING/POW.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.JOKER
+#
+abtools/TYPING/JOKER.o: abtools/TYPING/ABType.o
+abtools/TYPING/JOKER.class: abtools/TYPING/ABType.class
+abtools/TYPING/JOKER.o: abtools/TYPING/POW.o
+abtools/TYPING/JOKER.class: abtools/TYPING/POW.class
+# Additional dependencies for abtools.TYPING.Typing_ERROR
+#
+abtools/TYPING/Typing_ERROR.o: abtools/TYPING/ABType.o
+abtools/TYPING/Typing_ERROR.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.LIST
+#
+abtools/TYPING/LIST.o: abtools/TYPING/INFIXE.o
+abtools/TYPING/LIST.class: abtools/TYPING/INFIXE.class
+abtools/TYPING/LIST.o: abtools/TYPING/ABType.o
+abtools/TYPING/LIST.class: abtools/TYPING/ABType.class
+abtools/TYPING/LIST.o: abtools/TYPING/JOKER.o
+abtools/TYPING/LIST.class: abtools/TYPING/JOKER.class
+abtools/TYPING/LIST.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/LIST.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/TYPING/LIST.o: abtools/TYPING/Typing_ERROR.o
+abtools/TYPING/LIST.class: abtools/TYPING/Typing_ERROR.class
+# Additional dependencies for abtools.TYPING.RANGE
+#
+abtools/TYPING/RANGE.o: abtools/TYPING/INFIXE.o
+abtools/TYPING/RANGE.class: abtools/TYPING/INFIXE.class
+abtools/TYPING/RANGE.o: abtools/TYPING/ABType.o
+abtools/TYPING/RANGE.class: abtools/TYPING/ABType.class
+abtools/TYPING/RANGE.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/RANGE.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/TYPING/RANGE.o: abtools/TYPING/LIST.o
+abtools/TYPING/RANGE.class: abtools/TYPING/LIST.class
+# Additional dependencies for abtools.TYPING.PROD
+#
+abtools/TYPING/PROD.o: abtools/TYPING/INFIXE.o
+abtools/TYPING/PROD.class: abtools/TYPING/INFIXE.class
+abtools/TYPING/PROD.o: abtools/TYPING/ABType.o
+abtools/TYPING/PROD.class: abtools/TYPING/ABType.class
+abtools/TYPING/PROD.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/PROD.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/TYPING/PROD.o: abtools/TYPING/POW.o
+abtools/TYPING/PROD.class: abtools/TYPING/POW.class
+# Additional dependencies for abtools.TYPING.ID
+#
+abtools/TYPING/ID.o: abtools/TYPING/ABType.o
+abtools/TYPING/ID.class: abtools/TYPING/ABType.class
+abtools/TYPING/ID.o: abtools/TYPING/POW.o
+abtools/TYPING/ID.class: abtools/TYPING/POW.class
+# Additional dependencies for abtools.TYPING.BOOL
+#
+abtools/TYPING/BOOL.o: abtools/TYPING/ABType.o
+abtools/TYPING/BOOL.class: abtools/TYPING/ABType.class
+abtools/TYPING/BOOL.o: abtools/TYPING/POW.o
+abtools/TYPING/BOOL.class: abtools/TYPING/POW.class
+# Additional dependencies for abtools.TYPING.EQUAL
+#
+abtools/TYPING/EQUAL.o: abtools/TYPING/INFIXE.o
+abtools/TYPING/EQUAL.class: abtools/TYPING/INFIXE.class
+abtools/TYPING/EQUAL.o: abtools/TYPING/ABType.o
+abtools/TYPING/EQUAL.class: abtools/TYPING/ABType.class
+abtools/TYPING/EQUAL.o: abtools/TYPING/JOKER.o
+abtools/TYPING/EQUAL.class: abtools/TYPING/JOKER.class
+abtools/TYPING/EQUAL.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/EQUAL.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/TYPING/EQUAL.o: abtools/TYPING/BOOL.o
+abtools/TYPING/EQUAL.class: abtools/TYPING/BOOL.class
+abtools/TYPING/EQUAL.o: abtools/TYPING/Typing_ERROR.o
+abtools/TYPING/EQUAL.class: abtools/TYPING/Typing_ERROR.class
+abtools/TYPING/EQUAL.o: abtools/TYPING/POW.o
+abtools/TYPING/EQUAL.class: abtools/TYPING/POW.class
+# Additional dependencies for abtools.TYPING.FUNC_DEF
+#
+abtools/TYPING/FUNC_DEF.o: abtools/TYPING/INFIXE.o
+abtools/TYPING/FUNC_DEF.class: abtools/TYPING/INFIXE.class
+abtools/TYPING/FUNC_DEF.o: abtools/TYPING/ABType.o
+abtools/TYPING/FUNC_DEF.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.CONSTANT
+#
+abtools/TYPING/CONSTANT.o: abtools/TYPING/UNARY.o
+abtools/TYPING/CONSTANT.class: abtools/TYPING/UNARY.class
+abtools/TYPING/CONSTANT.o: abtools/TYPING/ABType.o
+abtools/TYPING/CONSTANT.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.SET
+#
+abtools/TYPING/SET.o: abtools/TYPING/UNARY.o
+abtools/TYPING/SET.class: abtools/TYPING/UNARY.class
+abtools/TYPING/SET.o: abtools/TYPING/ABType.o
+abtools/TYPING/SET.class: abtools/TYPING/ABType.class
+abtools/TYPING/SET.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/SET.class: abtools/DEBUGGING/ErrorMessage.class
+abtools/TYPING/SET.o: abtools/TYPING/POW.o
+abtools/TYPING/SET.class: abtools/TYPING/POW.class
+# Additional dependencies for abtools.TYPING.INTEGER
+#
+abtools/TYPING/INTEGER.o: abtools/TYPING/ABType.o
+abtools/TYPING/INTEGER.class: abtools/TYPING/ABType.class
+abtools/TYPING/INTEGER.o: abtools/TYPING/POW.o
+abtools/TYPING/INTEGER.class: abtools/TYPING/POW.class
+abtools/TYPING/INTEGER.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/INTEGER.class: abtools/DEBUGGING/ErrorMessage.class
+# Additional dependencies for abtools.TYPING.STRUCT
+#
+abtools/TYPING/STRUCT.o: abtools/TYPING/UNARY.o
+abtools/TYPING/STRUCT.class: abtools/TYPING/UNARY.class
+abtools/TYPING/STRUCT.o: abtools/TYPING/ABType.o
+abtools/TYPING/STRUCT.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.INT
+#
+abtools/TYPING/INT.o: abtools/TYPING/INTEGER.o
+abtools/TYPING/INT.class: abtools/TYPING/INTEGER.class
+abtools/TYPING/INT.o: abtools/TYPING/ABType.o
+abtools/TYPING/INT.class: abtools/TYPING/ABType.class
+abtools/TYPING/INT.o: abtools/TYPING/POW.o
+abtools/TYPING/INT.class: abtools/TYPING/POW.class
+abtools/TYPING/INT.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/INT.class: abtools/DEBUGGING/ErrorMessage.class
+# Additional dependencies for abtools.TYPING.INT1
+#
+abtools/TYPING/INT1.o: abtools/TYPING/INT.o
+abtools/TYPING/INT1.class: abtools/TYPING/INT.class
+abtools/TYPING/INT1.o: abtools/TYPING/ABType.o
+abtools/TYPING/INT1.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.INTEGER1
+#
+abtools/TYPING/INTEGER1.o: abtools/TYPING/INTEGER.o
+abtools/TYPING/INTEGER1.class: abtools/TYPING/INTEGER.class
+abtools/TYPING/INTEGER1.o: abtools/TYPING/ABType.o
+abtools/TYPING/INTEGER1.class: abtools/TYPING/ABType.class
+abtools/TYPING/INTEGER1.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/INTEGER1.class: abtools/DEBUGGING/ErrorMessage.class
+# Additional dependencies for abtools.TYPING.NATURAL
+#
+abtools/TYPING/NATURAL.o: abtools/TYPING/INTEGER.o
+abtools/TYPING/NATURAL.class: abtools/TYPING/INTEGER.class
+abtools/TYPING/NATURAL.o: abtools/TYPING/ABType.o
+abtools/TYPING/NATURAL.class: abtools/TYPING/ABType.class
+abtools/TYPING/NATURAL.o: abtools/TYPING/POW.o
+abtools/TYPING/NATURAL.class: abtools/TYPING/POW.class
+abtools/TYPING/NATURAL.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/NATURAL.class: abtools/DEBUGGING/ErrorMessage.class
+# Additional dependencies for abtools.TYPING.NAT
+#
+abtools/TYPING/NAT.o: abtools/TYPING/NATURAL.o
+abtools/TYPING/NAT.class: abtools/TYPING/NATURAL.class
+abtools/TYPING/NAT.o: abtools/TYPING/ABType.o
+abtools/TYPING/NAT.class: abtools/TYPING/ABType.class
+abtools/TYPING/NAT.o: abtools/TYPING/POW.o
+abtools/TYPING/NAT.class: abtools/TYPING/POW.class
+abtools/TYPING/NAT.o: abtools/TYPING/INTEGER.o
+abtools/TYPING/NAT.class: abtools/TYPING/INTEGER.class
+abtools/TYPING/NAT.o: abtools/DEBUGGING/ErrorMessage.o
+abtools/TYPING/NAT.class: abtools/DEBUGGING/ErrorMessage.class
+# Additional dependencies for abtools.TYPING.NAT1
+#
+abtools/TYPING/NAT1.o: abtools/TYPING/NAT.o
+abtools/TYPING/NAT1.class: abtools/TYPING/NAT.class
+abtools/TYPING/NAT1.o: abtools/TYPING/ABType.o
+abtools/TYPING/NAT1.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.NATURAL1
+#
+abtools/TYPING/NATURAL1.o: abtools/TYPING/NATURAL.o
+abtools/TYPING/NATURAL1.class: abtools/TYPING/NATURAL.class
+abtools/TYPING/NATURAL1.o: abtools/TYPING/ABType.o
+abtools/TYPING/NATURAL1.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.STRING
+#
+abtools/TYPING/STRING.o: abtools/TYPING/ABType.o
+abtools/TYPING/STRING.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.ENUM
+#
+abtools/TYPING/ENUM.o: abtools/TYPING/UNARY.o
+abtools/TYPING/ENUM.class: abtools/TYPING/UNARY.class
+abtools/TYPING/ENUM.o: abtools/TYPING/ABType.o
+abtools/TYPING/ENUM.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.EMPTYSET
+#
+abtools/TYPING/EMPTYSET.o: abtools/TYPING/ABType.o
+abtools/TYPING/EMPTYSET.class: abtools/TYPING/ABType.class
+# Additional dependencies for abtools.TYPING.EMPTYSEQ
+#
+abtools/TYPING/EMPTYSEQ.o: abtools/TYPING/ABType.o
+abtools/TYPING/EMPTYSEQ.class: abtools/TYPING/ABType.class
+abtools/TYPING/EMPTYSEQ.o: abtools/TYPING/EMPTYSET.o
+abtools/TYPING/EMPTYSEQ.class: abtools/TYPING/EMPTYSET.class
+abtools/TYPING/EMPTYSEQ.o: abtools/TYPING/POW.o
+abtools/TYPING/EMPTYSEQ.class: abtools/TYPING/POW.class
+abtools/TYPING/EMPTYSEQ.o: abtools/TYPING/PROD.o
+abtools/TYPING/EMPTYSEQ.class: abtools/TYPING/PROD.class

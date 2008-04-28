@@ -1,0 +1,100 @@
+#!/bin/sh
+
+# Execute this script only in src/
+
+to_script=`dirname $0`
+
+tmpfile=tmp.txt
+
+dirs=
+
+# Warning: no space in the filename !
+for fname in `ls abtools`
+do
+  if [ -d "abtools/$fname" ]
+  then 
+    dirs="$dirs $fname"
+  fi
+done
+
+java -jar $to_script/javadeps.jar abtools/*/*.java >$tmpfile
+
+for i in $dirs
+do
+  echo Preparing the full file for $i
+
+# Keeping the stuff relevant to that dir
+  sed \
+  -e '/^\# Rules for abtools\.'$i'\.[[:print:]]\+$/ {' \
+  -e 'N; s/Rules/Additional dependencies/g; p}' \
+  -e '/^\(abtools\/'$i'\/[[:print:]]\+\)\.class: \1\.java$/d' \
+  -e '/^abtools\/'$i'\/[[:print:]]\+\.class: .*$/p' \
+  -e '/^CLASSES[ ]*=[ ]\+\\$/p' \
+  -e '/^	abtools\/'$i'\/[[:print:]]\+\.class\( \\\)\?$/p' \
+  -e 'd' \
+  $tmpfile \
+  >abtools/$i/Makefile.tmp
+
+  echo Replacing paths by variables in the full file for $i
+# Changing some paths into variables
+  sed \
+  -e 's/CLASSES =/CLASSES+=/g' \
+  -e '$ { s/\\$//g}' \
+  abtools/$i/Makefile.tmp \
+  >abtools/$i/Makefile.tmp2
+
+  rm -f abtools/$i/Makefile.tmp
+
+  echo Splitting the full file for $i
+
+# Now separating additional dependencies from variables
+
+  echo Variables for $i
+
+  sed \
+  -e '/^CLASSES+=[ ]\+\\$/p' \
+  -e '/^	abtools\/'$i'\/[[:print:]]\+\.class[ ]*\(\\\)\?$/p' \
+  -e 'd' \
+  abtools/$i/Makefile.tmp2 \
+  >abtools/$i/Makefile.vars.init
+
+  echo Dependencies for $i
+
+  sed \
+  -e '/^\#.*$/p' \
+  -e '/^abtools\/'$i'\/[[:print:]]\+\.class:.*$/ {' \
+  -e ' h' \
+  -e ' s/\.class\(:\|$\)/.o\1/g' \
+  -e ' G' \
+  -e ' p }' \
+  -e 'd' \
+  abtools/$i/Makefile.tmp2 \
+  >abtools/$i/Makefile.classdeps.init
+
+  rm -f abtools/$i/Makefile.tmp2
+  rm -f abtools/$i/Makefile.classdeps
+  rm -f abtools/$i/Makefile.vars
+
+  echo Small beautification of the makefiles
+
+  echo \# Automatically generated, contains additional dependencies >>abtools/$i/Makefile.classdeps
+  echo \# >>abtools/$i/Makefile.classdeps
+  echo \# \$Id\$ >>abtools/$i/Makefile.classdeps
+  echo >>abtools/$i/Makefile.classdeps
+  echo >>abtools/$i/Makefile.classdeps
+  cat abtools/$i/Makefile.classdeps.init >> abtools/$i/Makefile.classdeps
+  rm -f abtools/$i/Makefile.classdeps.init
+
+  echo \# Automatically generated, contains relevant variables >>abtools/$i/Makefile.vars
+  echo \# >>abtools/$i/Makefile.vars
+  echo \# \$Id\$ >>abtools/$i/Makefile.vars
+  echo >>abtools/$i/Makefile.vars
+  echo >>abtools/$i/Makefile.vars
+  cat abtools/$i/Makefile.vars.init >> abtools/$i/Makefile.vars
+  rm -f abtools/$i/Makefile.vars.init
+
+  echo Done for $i
+
+done
+
+rm "$tmpfile"
