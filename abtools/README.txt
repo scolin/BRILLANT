@@ -1,7 +1,7 @@
 //
 //      File            : README.txt
 //      Author          : Boulanger Jean-Louis
-//      Email           : jean.louis.boulanger@wanadoo.fr
+//      Email           : jean.louis.boulanger@gmail.com
 //
 //	
 //	Copyright 1999-2008 Boulanger Jean-Louis
@@ -9,7 +9,7 @@
 // RELEASES
 //      April 2001       Creation
 //	May   2001	 Add some paragraph.
-
+//	May   2008       change some things ..
 
 What is it?
 -----------  
@@ -92,6 +92,6 @@ Thanks for using ABTOOLS.
  
 
 ----------------------------------------------------------------
-Please send all your feedback to jl.boulanger@wanadoo.fr
+Please send all your feedback to jean.louis.boulanger@gmail.com
 
 // End of file README.txt
