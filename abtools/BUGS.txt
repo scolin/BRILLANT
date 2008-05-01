@@ -1,6 +1,6 @@
 //
 //	File		:	BUGS.txt
-//	AUTHOR		:	Boulanger Jean-Louis (jean.lous.boulanger@wanadoo.fr)
+//	AUTHOR		:	Boulanger Jean-Louis (jean.louis.boulanger@gmail.com)
 //	DESCRIPTION	:	This file describe some BUG
 //
 //	
@@ -11,7 +11,7 @@ If you think you may have found a bug in ABTools, please report it to the
 ABTools project maintainer.  
 
 The maintainer is currently:
-			Jean-Louis Boulanger <jean.louis.boulanger@wanadoo.fr>
+			Jean-Louis Boulanger <jean.louis.boulanger@gmail.com>
 
 The current version is define in the file VERSION.txt
 

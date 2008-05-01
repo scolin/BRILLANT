@@ -1,5 +1,5 @@
 //
-// Jean-louis Boulanger : jean-louis.boulanger@utc.fr
+// Jean-louis Boulanger : jean.louis.boulanger@gmail.com
 //
 // Todo file : in french
 //
@@ -14,12 +14,6 @@ ABTOOLS:
 
 
 00. passage a ANTLR 3.0
-
-0. Introduire la notion de paquetage.
-header{
-        package MonLangage;
-.... 
-}
 
 1. Constante pour le saut de ligne:
 private static String NEW_LINE = System.getProperty("line.separator");
