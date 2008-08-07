@@ -7,12 +7,12 @@ MACHINE
          T_V_Interval
 	
 VARIABLES
-	f
+	ff
 	
 INVARIANT
-	f :  1  .. 10
+	ff :  1  .. 10
 	
 INITIALISATION
-	f :: (  1  .. 10) 
+	ff :: (  1  .. 10) 
 	
 END

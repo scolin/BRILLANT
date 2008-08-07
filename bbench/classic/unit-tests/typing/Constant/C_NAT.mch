@@ -7,9 +7,9 @@ MACHINE
 	C_NAT
 	
 CONSTANTS
-	n 
+	nn 
 	
 PROPERTIES
-	n : NAT
+	nn : NAT
 	
 END

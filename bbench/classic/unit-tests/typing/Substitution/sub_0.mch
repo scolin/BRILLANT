@@ -1,3 +1,8 @@
+/* 
+   Description : Machine de test du typage
+   Author : Boulanger jean-louis
+*/
+
 MACHINE
 	sub_0
 
@@ -7,7 +12,7 @@ xx <-- OP (aa) =
 	xx := - aa
 ;
 
-x <-- OPE (aa,bb) =
+xx <-- OPE (aa,bb) =
 	xx := aa - bb
 
 END

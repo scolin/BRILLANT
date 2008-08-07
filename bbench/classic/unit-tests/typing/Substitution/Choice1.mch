@@ -1,5 +1,10 @@
+/* 
+   Description : Machine de test du typage
+   Author : Boulanger jean-louis
+*/
+
 MACHINE
-	choice1
+	Choice1
 
 VARIABLES
 	xx, yy , zz, aa

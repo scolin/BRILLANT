@@ -72,7 +72,7 @@ public class CodeGenerator
 	debug.Disable();
     }
 
-// Intitiate the generation process
+// Initiate the generation process
 
     static String path = "To Be Defined";
 

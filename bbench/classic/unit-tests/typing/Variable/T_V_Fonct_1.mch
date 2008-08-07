@@ -7,19 +7,19 @@ MACHINE
 	T_V_Fonct_1
 	
 CONSTANTS
-	n /* : NATURAL */
+	nn /* : NATURAL */
 	
 PROPERTIES
-	n : NATURAL
+	nn : NATURAL
 	
 VARIABLES
-	f /* : PROD(RANGE(NAT,NATURAL),NATURAL) */
+	ff /* : PROD(RANGE(NAT,NATURAL),NATURAL) */
 	
 INVARIANT
-	f :  1  .. n --> NATURAL
+	ff :  1  .. nn --> NATURAL
 	
 INITIALISATION
-	f :( f :  1  .. n --> NATURAL ) 
+	ff :( ff :  1  .. nn --> NATURAL ) 
 	
 END
  /* Begin AST Tree 

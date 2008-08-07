@@ -7,9 +7,9 @@ MACHINE
 	C_NATURAL
 	
 CONSTANTS
-	n 
+	nn 
 	
 PROPERTIES
-	n : NATURAL
+	nn : NATURAL
 	
 END

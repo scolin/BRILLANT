@@ -28,7 +28,7 @@ OPERATIONS
 
    l1Tol2 =
     ANY ii WHERE ii :  1..pidNumber & isat(ii) = l1 &
-      (! j . (j:  1..pidNumber => (isat(j)=  l1 or isat(j)=  l2 or isat(j) = l4))) THEN
+      (! jj . (jj:  1..pidNumber => (isat(jj)=  l1 or isat(jj)=  l2 or isat(jj) = l4))) THEN
         isat := isat <+ {ii |-> l2}
     END ;
 

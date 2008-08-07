@@ -1,5 +1,10 @@
+/* 
+   Description : Machine de test du typage
+   Author : Boulanger jean-louis
+*/
+
 MACHINE
-	t2
+	t3
 
 VARIABLES
 	tt

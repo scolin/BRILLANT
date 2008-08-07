@@ -1,4 +1,5 @@
-// Boulanger Jean-Louis
+// Author : Boulanger Jean-Louis
+// Email : jean.louis.boulanger@wanadoo.fr
 // File Using.txt
 //	
 //	Copyright 1999-2008 Boulanger Jean-Louis

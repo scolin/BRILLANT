@@ -1,3 +1,8 @@
+/* 
+   Description : Machine de test du typage
+   Author : Boulanger jean-louis
+*/
+
 MACHINE
 	Ex_1
 

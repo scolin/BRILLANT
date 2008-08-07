@@ -7,9 +7,9 @@ MACHINE
 	C_INT
 	
 CONSTANTS
-	n 
+	nn 
 	
 PROPERTIES
-	n : INT 
+	nn : INT 
 	
 END
