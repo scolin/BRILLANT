@@ -26,20 +26,20 @@ INITIALISATION
 OPERATIONS
 /*Client sends a request for exclusive access to server*/
     reqe=
-       ANY p WHERE p:pID  & rdclient(p)=null & server=idle  THEN
+       ANY pp WHERE pp:pID  & rdclient(pp)=null & server=idle  THEN
            server:=serveE||
-           rdclient:=rdclient<+{p|->waitE}
+           rdclient:=rdclient<+{pp|->waitE}
        END;
 /*Client sends a request for shared access to server*/
    reqs=
-       ANY p WHERE p:pID & rdclient(p)=null & server=idle THEN
+       ANY pp WHERE pp:pID & rdclient(pp)=null & server=idle THEN
            server:=serveS||
-           rdclient:=rdclient<+{p|->waitS}
+           rdclient:=rdclient<+{pp|->waitS}
        END;     
 /*The server sends an invalidation broadcast to all clients in state shared.
 All sharers react to the braodcast downgrading their access rights.*/
    invs=
-       ANY p WHERE server=serveE & p:pID & rdclient(p)=shared THEN
+       ANY pp WHERE server=serveE & pp:pID & rdclient(pp)=shared THEN
            server:=invE||
            rdclient:=dom(rdclient|>{shared})*{null}\/
                      dom(rdclient|>{null})*{null}\/
@@ -51,18 +51,18 @@ All sharers react to the braodcast downgrading their access rights.*/
 invalidation message. On reception, the client with exclusive 
 access downgrades it to null and the server grants exclusive access.*/
    inve=
-       ANY p WHERE p:pID & server=invE & ex=tt & rdclient(p)=exclusive THEN
+       ANY pp WHERE pp:pID & server=invE & ex=tt & rdclient(pp)=exclusive THEN
            server:=grantE||
-           rdclient:=rdclient<+{p|->null}||
+           rdclient:=rdclient<+{pp|->null}||
            ex:=ff    
        END;
 /*If there is still a client in exclusive state, it sends him the invalidation
 message. On reception, the client with exclusive access downgrades it to null 
 and the server grants shared access.*/
    inv=
-       ANY p WHERE p:pID & server=serveS & rdclient(p)=exclusive & ex=tt THEN
+       ANY pp WHERE pp:pID & server=serveS & rdclient(pp)=exclusive & ex=tt THEN
          server:=grantS||
-         rdclient:=rdclient<+{p|->null}||
+         rdclient:=rdclient<+{pp|->null}||
          ex:=ff
        END;
 /*If there is not a client in state Exclusive, the server immediately grants 
@@ -79,21 +79,21 @@ shared access.*/
        END;
 /*The client manipulates in state Exlussive*/
    grante=
-       ANY p WHERE p:pID & server=grantE & rdclient(p)=waitE THEN
+       ANY pp WHERE pp:pID & server=grantE & rdclient(pp)=waitE THEN
            server:=idle||
-           rdclient:=rdclient<+{p|->exclusive}||
+           rdclient:=rdclient<+{pp|->exclusive}||
            ex:=tt
        END;
 /*The client shares data.*/
    grants=
-       ANY p WHERE p:pID & server=grantS & rdclient(p)=waitS THEN
+       ANY pp WHERE pp:pID & server=grantS & rdclient(pp)=waitS THEN
             server:=idle||
-           rdclient:=rdclient<+{p|->shared}
+           rdclient:=rdclient<+{pp|->shared}
        END;
 /*The client in state Shared want to exclussive access. */
    sharedreqe=
-       ANY p WHERE p:pID  & rdclient(p)=shared & server=idle  THEN
+       ANY pp WHERE pp:pID  & rdclient(pp)=shared & server=idle  THEN
            server:=serveE||
-           rdclient:=rdclient<+{p|->waitE}
+           rdclient:=rdclient<+{pp|->waitE}
        END
 END
