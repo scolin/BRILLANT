@@ -39,31 +39,31 @@ OPERATIONS
 
    l3Tol4 =
    ANY ii WHERE ii :  1..pidNumber &  isat(ii) = l3 &
-      ( # j. (j :  1..pidNumber & (isat(j) = l1 or isat(j) = l2))) THEN
+      ( # jj. (jj :  1..pidNumber & (isat(jj) = l1 or isat(jj) = l2))) THEN
         isat := isat <+ {ii |-> l4}
    END ;
   
    l3Tol5 =
    ANY ii WHERE ii :  1..pidNumber &  isat(ii) = l3 &
-      ( ! j .(j :  1..pidNumber => (isat(j) /= l1 & isat(j) /= l2))) THEN
+      ( ! jj .(jj :  1..pidNumber => (isat(jj) /= l1 & isat(jj) /= l2))) THEN
         isat := isat <+ {ii |-> l5}
    END ;
 
    l4Tol5 =
    ANY ii WHERE ii :  1..pidNumber & isat(ii) = l4 &
-      (# j .(j :  1..pidNumber & (isat(j) = l5 or isat(j) = l6 or isat(j) = l7))) THEN
+      (# jj .(jj :  1..pidNumber & (isat(jj) = l5 or isat(jj) = l6 or isat(jj) = l7))) THEN
         isat := isat <+ {ii |-> l5}
       END;
 
    l5Tol6=
     ANY ii WHERE ii :  1..pidNumber & isat(ii) = l5 & 
-      (! j .(j :  1..pidNumber => (isat(j) /= l3 & isat(j) /= l4))) THEN
+      (! jj .(jj :  1..pidNumber => (isat(jj) /= l3 & isat(jj) /= l4))) THEN
         isat := isat <+ {ii |-> l6}
       END;
 
     l6Tol7=
     ANY ii WHERE ii :  1..pidNumber &  isat(ii) = l6 &
-      (! j  . (j :  1..pidNumber => ((j < ii) => (isat(j) = l0 or isat(j) = l1 or isat(j) = l2)))) THEN
+      (! jj  . (jj :  1..pidNumber => ((jj < ii) => (isat(jj) = l0 or isat(jj) = l1 or isat(jj) = l2)))) THEN
         isat := isat <+ {ii |-> l7}         /* Critical section. */
       END;
 
