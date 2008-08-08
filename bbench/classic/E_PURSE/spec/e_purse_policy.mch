@@ -53,25 +53,22 @@ PROPERTIES
 
     (
         (
-            mode = INVALID & 
-            isBankAuth = TRUE
+            mode = INVALID &             isBankAuth = TRUE
         )
          => 
         (terminalBancaire |-> setHpc) : permission
     ) & 
-        
-    (    
         (
-            mode = USE & 
-            isHoldAuth = TRUE
+        
+        (
+            mode = USE &             isHoldAuth = TRUE
         )
          => 
         (terminalBancaire |-> credit) : permission
     ) & 
     (
         (
-            mode = USE & 
-	    isHoldAuth = TRUE
+            mode = USE & 	    isHoldAuth = TRUE
         )
          => 
         (terminalBancaire |-> getBalance) : permission
