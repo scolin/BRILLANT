@@ -1,0 +1,19 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\TRACK,credit,limit,playset( 
+ (TRACK in (part1 Z)) -> 
+(limit in Nstar) -> 
+(credit in N) -> 
+(credit <= limit) -> 
+(playset subseteq TRACK) -> 
+(playset != emptyset)
+  -> (
+ /\tr ((((tr in playset) -> (((credit in N) & (credit <= limit)) & ((playset sub ((singleton tr))) subseteq TRACK))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

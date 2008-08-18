@@ -1,0 +1,23 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\BOOK,COPY,READER,RESPONSE,copyof,hasread,no,reading,rr,yes( 
+ (READER in (part1 Z)) -> 
+(BOOK in (part1 Z)) -> 
+(COPY in (part1 Z)) -> 
+(RESPONSE in (part1 Z)) -> 
+(RESPONSE = \o ((o = yes) or (o = no))) -> 
+(copyof in (total.surjective COPY BOOK)) -> 
+(hasread in (relation READER BOOK)) -> 
+(reading in (partial.injective READER COPY)) -> 
+(((reading ; copyof) inter hasread) = emptyset) -> 
+(rr in READER)
+  -> (
+ (((rr in (dom reading)) -> (((hasread in (relation READER BOOK)) & (reading in (partial.injective READER COPY))) & (((reading ; copyof) inter hasread) = emptyset))) & (~ ((rr in (dom reading))) -> (((hasread in (relation READER BOOK)) & (reading in (partial.injective READER COPY))) & (((reading ; copyof) inter hasread) = emptyset)))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

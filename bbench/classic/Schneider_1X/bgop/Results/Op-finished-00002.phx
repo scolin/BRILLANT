@@ -1,0 +1,17 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\RUNNER,finish,rr( 
+ (RUNNER in (part1 Z)) -> 
+(finish in (iseq RUNNER)) -> 
+(rr in RUNNER) -> 
+(rr notin (ran finish))
+  -> (
+ ((finish gets rr) in (iseq RUNNER)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>ITEM</Id><Id>ii</Id><Id>limit</Id><Id>pile</Id></IdList><Predicate><Implies><PredParen><And><And><In><Id>ITEM</Id><PowOne><Expr><SetPredefined><INT/></SetPredefined></Expr></PowOne></In><And><In><Id>limit</Id><SetPredefined><NAT1/></SetPredefined></In><And><In><Id>pile</Id><Seq><Expr><Id>ITEM</Id></Expr></Seq></In><LessEqual><Size><Expr><Id>pile</Id></Expr></Size><Id>limit</Id></LessEqual></And></And></And><And><In><Id>ii</Id><Id>ITEM</Id></In><Less><Size><Expr><Id>pile</Id></Expr></Size><Id>limit</Id></Less></And></And></PredParen><And><In><AppendSeq><Expr><Id>pile</Id></Expr><Expr><Id>ii</Id></Expr></AppendSeq><Seq><Expr><Id>ITEM</Id></Expr></Seq></In><LessEqual><Size><Expr><AppendSeq><Expr><Id>pile</Id></Expr><Expr><Id>ii</Id></Expr></AppendSeq></Expr></Size><Id>limit</Id></LessEqual></And></Implies></Predicate></ProofObligation>

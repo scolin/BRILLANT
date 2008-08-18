@@ -1,0 +1,26 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\TRACK,credit,creditr,free,freefreq,limit,playlist,playset,tt( 
+ (TRACK in (part1 Z)) -> 
+(limit in Nstar) -> 
+(credit in N) -> 
+(credit <= limit) -> 
+(playset subseteq TRACK) -> 
+(freefreq in Nstar) -> 
+(creditr in N) -> 
+(creditr = credit) -> 
+(playlist in (iseq TRACK)) -> 
+((ran playlist) = playset) -> 
+(free in (zero interval freefreq)) -> 
+(credit > zero) -> 
+(tt in TRACK)
+  -> (
+ (((tt notin (ran playlist)) -> (((free = freefreq) -> (~ ((~ ((((((creditr in N) & (creditr = (credit sub one))) & ((playlist gets tt) in (iseq TRACK))) & ((ran (playlist gets tt)) = (playset union ((singleton tt))))) & (zero in (zero interval freefreq)))) & ~ ((((((creditr in N) & (creditr = credit)) & ((playlist gets tt) in (iseq TRACK))) & ((ran (playlist gets tt)) = (playset union ((singleton tt))))) & (zero in (zero interval freefreq)))))) & ~ ((~ (((((((creditr sub one) in N) & ((creditr sub one) = (credit sub one))) & ((playlist gets tt) in (iseq TRACK))) & ((ran (playlist gets tt)) = (playset union ((singleton tt))))) & (free in (zero interval freefreq)))) & ~ (((((((creditr sub one) in N) & ((creditr sub one) = credit)) & ((playlist gets tt) in (iseq TRACK))) & ((ran (playlist gets tt)) = (playset union ((singleton tt))))) & (free in (zero interval freefreq)))))))) & (~ ((free = freefreq)) -> ~ ((~ (((((((creditr sub one) in N) & ((creditr sub one) = (credit sub one))) & ((playlist gets tt) in (iseq TRACK))) & ((ran (playlist gets tt)) = (playset union ((singleton tt))))) & ((free plus one) in (zero interval freefreq)))) & ~ (((((((creditr sub one) in N) & ((creditr sub one) = credit)) & ((playlist gets tt) in (iseq TRACK))) & ((ran (playlist gets tt)) = (playset union ((singleton tt))))) & ((free plus one) in (zero interval freefreq))))))))) & (~ ((tt notin (ran playlist))) -> (((free = freefreq) -> (~ ((~ ((((((creditr in N) & (creditr = (credit sub one))) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset union ((singleton tt))))) & (zero in (zero interval freefreq)))) & ~ ((((((creditr in N) & (creditr = credit)) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset union ((singleton tt))))) & (zero in (zero interval freefreq)))))) & ~ ((~ (((((((creditr sub one) in N) & ((creditr sub one) = (credit sub one))) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset union ((singleton tt))))) & (free in (zero interval freefreq)))) & ~ (((((((creditr sub one) in N) & ((creditr sub one) = credit)) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset union ((singleton tt))))) & (free in (zero interval freefreq)))))))) & (~ ((free = freefreq)) -> ~ ((~ (((((((creditr sub one) in N) & ((creditr sub one) = (credit sub one))) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset union ((singleton tt))))) & ((free plus one) in (zero interval freefreq)))) & ~ (((((((creditr sub one) in N) & ((creditr sub one) = credit)) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset union ((singleton tt))))) & ((free plus one) in (zero interval freefreq)))))))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

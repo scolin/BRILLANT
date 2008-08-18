@@ -1,0 +1,17 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\CANDIDATE,marks,num,total( 
+ (CANDIDATE in (part1 Z)) -> 
+(marks in (partial.function CANDIDATE (zero interval 100))) -> 
+(total = (Sigma zz ((zz in (dom marks))) (marks app (zz)))) -> 
+(num = (card (dom marks)))
+  -> (
+ ~ (~ ((((total = (Sigma zz ((zz in (dom marks))) (marks app (zz)))) & (num = (card (dom marks)))) & ((card (dom marks)) = num)))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

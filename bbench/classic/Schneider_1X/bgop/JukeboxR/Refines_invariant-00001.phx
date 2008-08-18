@@ -1,0 +1,16 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\TRACK,freefreq,limit( 
+ (TRACK in (part1 Z)) -> 
+(limit in Nstar) -> 
+(freefreq in Nstar)
+  -> (
+ ~ (~ ((((((zero in N) & (zero = zero)) & ( in (iseq TRACK))) & ((ran ) = emptyset)) & (zero in (zero interval freefreq))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,20 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\ANSWER,PLAYER,in,out,pp,team( 
+ (ANSWER in (part1 Z)) -> 
+(ANSWER = \o ((o = in) or (o = out))) -> 
+(PLAYER in (part1 Z)) -> 
+((card PLAYER) > 11) -> 
+(team subseteq PLAYER) -> 
+((card team) = 11) -> 
+(pp in PLAYER)
+  -> (
+ (((pp in team) -> ((team subseteq PLAYER) & ((card team) = 11))) & (~ ((pp in team)) -> ((team subseteq PLAYER) & ((card team) = 11)))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

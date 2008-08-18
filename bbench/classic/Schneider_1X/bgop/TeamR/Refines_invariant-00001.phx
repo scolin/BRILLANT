@@ -1,0 +1,15 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\ANSWER,in,out( 
+ (ANSWER in (part1 Z)) -> 
+(ANSWER = \o ((o = in) or (o = out)))
+  -> (
+ ~ (~ (((\nn (((nn in (one interval 11))) & nn) in (total.injective (one interval 11) (one interval 22))) & ((ran \nn (((nn in (one interval 11))) & nn)) = (one interval 11))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

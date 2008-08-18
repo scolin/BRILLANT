@@ -1,0 +1,24 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\PERSON,SEX,boy,female,ff,girl,male,marriage,mm( 
+ (marriage in (partial.injective male female)) -> 
+(PERSON in (part1 Z)) -> 
+(SEX in (part1 Z)) -> 
+(SEX = \o ((o = boy) or (o = girl))) -> 
+(male subseteq PERSON) -> 
+(female subseteq PERSON) -> 
+((male inter female) = emptyset) -> 
+(mm in male) -> 
+(mm notin (dom marriage)) -> 
+(ff in female) -> 
+(ff notin (ran marriage))
+  -> (
+ (marriage <+ \o ((o = mm,ff)) in (partial.injective male female)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

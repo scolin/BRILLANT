@@ -1,0 +1,16 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\KEY,keys,kk( 
+ (KEY in (part1 Z)) -> 
+(keys subseteq KEY) -> 
+(kk in KEY)
+  -> (
+ ((keys sub ((singleton kk))) subseteq KEY) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,14 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\ITEM,limit( 
+ (ITEM in (part1 Z))
+  -> (
+ ~ (~ (((( in (partial.function (one interval limit) ITEM)) & (zero in (zero interval limit))) & ((domain.restriction (one interval zero) ) = )))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

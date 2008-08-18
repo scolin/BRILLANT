@@ -1,0 +1,23 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\NAME,REPORT,ROOM,empty,guests,nn,notpresent,present,rr,sze( 
+ (ROOM in (part1 Z)) -> 
+(NAME in (part1 Z)) -> 
+(REPORT in (part1 Z)) -> 
+(REPORT = \o ((o = present) or (o = notpresent))) -> 
+(sze in Nstar) -> 
+(empty in NAME) -> 
+(guests in (total.function ROOM NAME )) -> 
+(rr in ROOM) -> 
+(nn in NAME) -> 
+(nn != empty)
+  -> (
+ (guests <+ \o ((o = rr,nn)) in (total.function ROOM NAME )) ) )
+ .
+Try intros ;; auto.
+save.
+ 

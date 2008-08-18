@@ -1,0 +1,16 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\ELEMENT,ee,list( 
+ (ELEMENT in (part1 Z)) -> 
+(list in (seq ELEMENT)) -> 
+(ee in ELEMENT)
+  -> (
+ ((list gets ee) in (seq ELEMENT)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

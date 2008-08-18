@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>ITEM</Id><Id>limit</Id></IdList><Predicate><Implies><PredParen><In><Id>ITEM</Id><PowOne><Expr><SetPredefined><INT/></SetPredefined></Expr></PowOne></In></PredParen><Neg><Neg><And><And><In><SeqEmpty/><PartialFunc><Expr><NatSetRange><Expr><Number>1</Number></Expr><Expr><Id>limit</Id></Expr></NatSetRange></Expr><Expr><Id>ITEM</Id></Expr></PartialFunc></In><In><Number>0</Number><NatSetRange><Expr><Number>0</Number></Expr><Expr><Id>limit</Id></Expr></NatSetRange></In></And><Equal><ExprParen><DomRestrict><Expr><ExprParen><NatSetRange><Expr><Number>1</Number></Expr><Expr><Number>0</Number></Expr></NatSetRange></ExprParen></Expr><Expr><SeqEmpty/></Expr></DomRestrict></ExprParen><SeqEmpty/></Equal></And></Neg></Neg></Implies></Predicate></ProofObligation>

@@ -1,0 +1,22 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\ANSWER,in,out,pp,rr,team,teamr( 
+ (ANSWER in (part1 Z)) -> 
+(ANSWER = \o ((o = in) or (o = out))) -> 
+(team subseteq (one interval 22)) -> 
+((card team) = 11) -> 
+(teamr in (total.injective (one interval 11) (one interval 22))) -> 
+((ran teamr) = team) -> 
+(pp in team) -> 
+(rr in (one interval 22)) -> 
+(rr notin team)
+  -> (
+ ~ (~ (((teamr <+ \o ((o = ( app (pp)),rr)) in (total.injective (one interval 11) (one interval 22))) & ((ran teamr <+ \o ((o = ( app (pp)),rr))) = ((team union ((singleton rr))) sub ((singleton pp))))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

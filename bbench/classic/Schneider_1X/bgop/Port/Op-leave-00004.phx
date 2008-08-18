@@ -1,0 +1,20 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\QUAY,SHIP,docked,ss,waiting( 
+ (SHIP in (part1 Z)) -> 
+(QUAY in (part1 Z)) -> 
+(waiting in (iseq SHIP)) -> 
+(docked in (partial.injective QUAY SHIP)) -> 
+(((ran waiting) inter (ran docked)) = emptyset) -> 
+(ss in SHIP) -> 
+(ss in (ran docked))
+  -> (
+ (((waiting in (iseq SHIP)) & ((ran.substract docked ((singleton ss))) in (partial.injective QUAY SHIP))) & (((ran waiting) inter (ran (ran.substract docked ((singleton ss))))) = emptyset)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

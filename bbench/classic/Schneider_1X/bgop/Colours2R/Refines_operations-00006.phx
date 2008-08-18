@@ -1,0 +1,21 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\COLOUR,blue,cols,green,in,out,red( 
+ (COLOUR in (part1 Z)) -> 
+(COLOUR = \o ((o = red) or (o = green) or (o = blue))) -> 
+(cols subseteq COLOUR) -> 
+(in in cols) -> 
+(out in COLOUR) -> 
+((cols != COLOUR) -> (out in (COLOUR sub cols))) -> 
+(in != out) -> 
+(cols != COLOUR)
+  -> (
+ /\tt ((~ (~ (((((out in (COLOUR sub cols)) & (in in COLOUR)) & (((COLOUR sub cols) != COLOUR) -> (in in (COLOUR sub (COLOUR sub cols))))) & (out != in)))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

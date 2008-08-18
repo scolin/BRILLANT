@@ -1,0 +1,24 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\OPTION,PERMISSION,PRINTER,USER,access,noaccess,ok,options,u1,u2( 
+ (USER in (part1 Z)) -> 
+(PRINTER in (part1 Z)) -> 
+(OPTION in (part1 Z)) -> 
+(PERMISSION in (part1 Z)) -> 
+(PERMISSION = \o ((o = ok) or (o = noaccess))) -> 
+(options in (relation PRINTER OPTION)) -> 
+((dom options) = PRINTER) -> 
+((ran options) = OPTION) -> 
+(access in (relation USER PRINTER)) -> 
+(u1 in USER) -> 
+(u2 in USER)
+  -> (
+ ((access union (((singleton u1)) mult (access((singleton u2)) union (((singleton u2)) mult access((singleton u1)))))) in (relation USER PRINTER)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

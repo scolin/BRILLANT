@@ -1,0 +1,19 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\ITEM,ii,limit,pile( 
+ (ITEM in (part1 Z)) -> 
+(limit in Nstar) -> 
+(pile in (seq ITEM)) -> 
+((lenght pile) <= limit) -> 
+(ii in ITEM) -> 
+((lenght pile) < limit)
+  -> (
+ (((pile gets ii) in (seq ITEM)) & ((lenght (pile gets ii)) <= limit)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

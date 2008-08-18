@@ -1,0 +1,16 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\GOODS,price,takings( 
+ (takings in N) -> 
+(price in (total.function GOODS Nstar )) -> 
+(GOODS in (part1 Z))
+  -> (
+ (takings in N) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,19 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\CUSTOMER,SEAT,cc,nn,reserved,tickets( 
+ (CUSTOMER in (part1 Z)) -> 
+(SEAT in (part1 Z)) -> 
+(reserved in (total.function CUSTOMER N )) -> 
+(tickets in (partial.function SEAT CUSTOMER)) -> 
+(cc in CUSTOMER) -> 
+(nn in Nstar)
+  -> (
+ ((reserved <+ \o ((o = cc,((reserved app (cc)) plus nn))) in (total.function CUSTOMER N )) & (tickets in (partial.function SEAT CUSTOMER))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,20 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\JOB,jj,jobs,limit( 
+ (JOB in (part1 Z)) -> 
+(limit in Nstar) -> 
+(jobs subseteq JOB) -> 
+((card jobs) <= limit) -> 
+(jj in JOB) -> 
+(jj notin jobs) -> 
+((card jobs) < limit)
+  -> (
+ (((jobs union ((singleton jj))) subseteq JOB) & ((card (jobs union ((singleton jj)))) <= limit)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

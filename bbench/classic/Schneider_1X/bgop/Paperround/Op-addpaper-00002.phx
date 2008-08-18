@@ -1,0 +1,18 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\hh,magazines,papers( 
+ (papers subseteq (one interval 163)) -> 
+(magazines subseteq papers) -> 
+((card papers) <= 60) -> 
+(hh in (one interval 163)) -> 
+((card papers) < 60)
+  -> (
+ ((((papers union ((singleton hh))) subseteq (one interval 163)) & (magazines subseteq (papers union ((singleton hh))))) & ((card (papers union ((singleton hh)))) <= 60)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>GOODS</Id><Id>gg</Id><Id>pp</Id><Id>price</Id></IdList><Predicate><Implies><PredParen><And><And><In><Id>price</Id><TotalFunc><Expr><Id>GOODS</Id></Expr><Expr><SetPredefined><NAT1/></SetPredefined></Expr></TotalFunc></In><In><Id>GOODS</Id><PowOne><Expr><SetPredefined><INT/></SetPredefined></Expr></PowOne></In></And><And><In><Id>gg</Id><Id>GOODS</Id></In><In><Id>pp</Id><SetPredefined><NAT1/></SetPredefined></In></And></And></PredParen><In><OverRideFwd><Expr><Id>price</Id></Expr><Expr><SetEnum><Expr><Maplet><Expr><Id>gg</Id></Expr><Expr><Id>pp</Id></Expr></Maplet></Expr></SetEnum></Expr></OverRideFwd><TotalFunc><Expr><Id>GOODS</Id></Expr><Expr><SetPredefined><NAT1/></SetPredefined></Expr></TotalFunc></In></Implies></Predicate></ProofObligation>

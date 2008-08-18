@@ -1,0 +1,15 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\QUAY,SHIP,list( 
+ (SHIP in (part1 Z)) -> 
+(QUAY in (part1 Z))
+  -> (
+ ~ (~ (((((zero in N) & (zero = (lenght ))) & ( = list)) & ( = emptyset)))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

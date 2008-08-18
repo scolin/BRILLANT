@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>RUNNER</Id><Id>finish</Id><Id>rr</Id></IdList><Predicate><Implies><PredParen><And><And><In><Id>RUNNER</Id><PowOne><Expr><SetPredefined><INT/></SetPredefined></Expr></PowOne></In><In><Id>finish</Id><ISeq><Expr><Id>RUNNER</Id></Expr></ISeq></In></And><And><In><Id>rr</Id><Id>RUNNER</Id></In><NotIn><Id>rr</Id><Ran><Expr><Id>finish</Id></Expr></Ran></NotIn></And></And></PredParen><In><AppendSeq><Expr><Id>finish</Id></Expr><Expr><Id>rr</Id></Expr></AppendSeq><ISeq><Expr><Id>RUNNER</Id></Expr></ISeq></In></Implies></Predicate></ProofObligation>

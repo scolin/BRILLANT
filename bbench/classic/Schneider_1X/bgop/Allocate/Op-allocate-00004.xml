@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>allocated</Id></IdList><Predicate><Implies><PredParen><SubSet><Id>allocated</Id><SetPredefined><NAT1/></SetPredefined></SubSet></PredParen><ForAll><IdList><Id>mm</Id></IdList><Predicate><PredParen><Implies><In><Id>mm</Id><Minus><Expr><SetPredefined><NAT1/></SetPredefined></Expr><Expr><Id>allocated</Id></Expr></Minus></In><PredParen><SubSet><UnionSets><Expr><Id>allocated</Id></Expr><Expr><SetCompr><Expr><Id>mm</Id></Expr></SetCompr></Expr></UnionSets><SetPredefined><NAT1/></SetPredefined></SubSet></PredParen></Implies></PredParen></Predicate></ForAll></Implies></Predicate></ProofObligation>

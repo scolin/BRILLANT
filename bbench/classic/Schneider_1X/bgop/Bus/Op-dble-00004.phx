@@ -1,0 +1,18 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\passengers,tickets( 
+ (tickets in N) -> 
+(passengers in N) -> 
+(tickets <= passengers) -> 
+((two mult tickets) in N) -> 
+((two mult passengers) in N)
+  -> (
+ ((((two mult tickets) in N) & ((two mult passengers) in N)) & ((two mult tickets) <= (two mult passengers))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

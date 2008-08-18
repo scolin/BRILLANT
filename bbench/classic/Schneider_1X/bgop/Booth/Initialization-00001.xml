@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>CUSTOMER</Id><Id>SEAT</Id></IdList><Predicate><Implies><PredParen><And><In><Id>CUSTOMER</Id><PowOne><Expr><SetPredefined><INT/></SetPredefined></Expr></PowOne></In><In><Id>SEAT</Id><PowOne><Expr><SetPredefined><INT/></SetPredefined></Expr></PowOne></In></And></PredParen><And><In><Mul><Expr><Id>CUSTOMER</Id></Expr><Expr><SetCompr><Expr><Number>0</Number></Expr></SetCompr></Expr></Mul><TotalFunc><Expr><Id>CUSTOMER</Id></Expr><Expr><SetPredefined><NAT/></SetPredefined></Expr></TotalFunc></In><In><SetEmpty/><PartialFunc><Expr><Id>SEAT</Id></Expr><Expr><Id>CUSTOMER</Id></Expr></PartialFunc></In></And></Implies></Predicate></ProofObligation>

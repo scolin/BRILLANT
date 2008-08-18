@@ -1,0 +1,24 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\QUAY,SHIP,docked,fun,list,num,waiting( 
+ (SHIP in (part1 Z)) -> 
+(QUAY in (part1 Z)) -> 
+(waiting in (iseq SHIP)) -> 
+(docked in (partial.injective QUAY SHIP)) -> 
+(((ran waiting) inter (ran docked)) = emptyset) -> 
+(num in N) -> 
+(num = (lenght waiting)) -> 
+(waiting = list) -> 
+( = fun) -> 
+(list in (seq SHIP)) -> 
+(fun in (partial.function SHIP QUAY))
+  -> (
+ ~ (~ ((((((num in N) & (num = (lenght waiting))) & (waiting = list)) & ( = fun)) & ((lenght waiting) = num)))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

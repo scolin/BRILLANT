@@ -1,0 +1,14 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\CANDIDATE( 
+ (CANDIDATE in (part1 Z))
+  -> (
+ ~ (~ (((zero = (Sigma zz ((zz in (dom emptyset))) (emptyset app (zz)))) & (zero = (card (dom emptyset)))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

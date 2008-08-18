@@ -1,0 +1,14 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\GOODS( 
+ (GOODS in (part1 Z))
+  -> (
+ /\price_fresh_0000 ((((price_fresh_0000 in (total.function GOODS Nstar )) -> (price_fresh_0000 in (total.function GOODS Nstar ))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

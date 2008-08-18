@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>COLOUR</Id><Id>blue</Id><Id>green</Id><Id>red</Id></IdList><Predicate><Implies><PredParen><And><In><Id>COLOUR</Id><PowOne><Expr><SetPredefined><INT/></SetPredefined></Expr></PowOne></In><Equal><Id>COLOUR</Id><SetEnum><Expr><Id>red</Id></Expr><Expr><Id>green</Id></Expr><Expr><Id>blue</Id></Expr></SetEnum></Equal></And></PredParen><ForAll><IdList><Id>ss</Id></IdList><Predicate><PredParen><Implies><And><SubSet><Id>ss</Id><Id>COLOUR</Id></SubSet><NotIn><Id>blue</Id><Id>ss</Id></NotIn></And><PredParen><SubSet><Id>ss</Id><Id>COLOUR</Id></SubSet></PredParen></Implies></PredParen></Predicate></ForAll></Implies></Predicate></ProofObligation>

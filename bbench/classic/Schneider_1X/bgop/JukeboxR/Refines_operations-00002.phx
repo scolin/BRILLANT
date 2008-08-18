@@ -1,0 +1,25 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\TRACK,cc,credit,creditr,free,freefreq,limit,playlist,playset( 
+ (TRACK in (part1 Z)) -> 
+(limit in Nstar) -> 
+(credit in N) -> 
+(credit <= limit) -> 
+(playset subseteq TRACK) -> 
+(freefreq in Nstar) -> 
+(creditr in N) -> 
+(creditr = credit) -> 
+(playlist in (iseq TRACK)) -> 
+((ran playlist) = playset) -> 
+(free in (zero interval freefreq)) -> 
+(cc in Nstar)
+  -> (
+ ~ (~ (((((((inf ((singleton (creditr plus cc)) union (singleton limit))) in N) & ((inf ((singleton (creditr plus cc)) union (singleton limit))) = (inf ((singleton (credit plus cc)) union (singleton limit))))) & (playlist in (iseq TRACK))) & ((ran playlist) = playset)) & (free in (zero interval freefreq))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

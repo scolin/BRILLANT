@@ -1,0 +1,10 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+(emptyset subseteq Nstar).
+Try intros ;; auto.
+save.
+ 

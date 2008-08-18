@@ -1,0 +1,20 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\NAME,REPORT,capacity,no,total,yes( 
+ (REPORT in (part1 Z)) -> 
+(REPORT = \o ((o = yes) or (o = no))) -> 
+(NAME in (part1 Z)) -> 
+(capacity in Nstar) -> 
+(capacity <= 4096) -> 
+(total in Nstar) -> 
+(total > 4096)
+  -> (
+ (((((emptyset subseteq NAME) & (emptyset subseteq NAME)) & ((emptyset inter emptyset) = emptyset)) & ((card emptyset) <= 4096)) & ((card emptyset) <= total)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

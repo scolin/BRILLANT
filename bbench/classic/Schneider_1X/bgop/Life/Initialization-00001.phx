@@ -1,0 +1,16 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\PERSON,SEX,boy,girl( 
+ (PERSON in (part1 Z)) -> 
+(SEX in (part1 Z)) -> 
+(SEX = \o ((o = boy) or (o = girl)))
+  -> (
+ (((emptyset subseteq PERSON) & (emptyset subseteq PERSON)) & ((emptyset inter emptyset) = emptyset)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

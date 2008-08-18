@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>mm</Id><Id>passengers</Id><Id>tickets</Id></IdList><Predicate><Implies><PredParen><And><And><And><In><Id>tickets</Id><SetPredefined><NAT/></SetPredefined></In><In><Id>passengers</Id><SetPredefined><NAT/></SetPredefined></In></And><LessEqual><Id>tickets</Id><Id>passengers</Id></LessEqual></And><And><In><Id>mm</Id><SetPredefined><NAT/></SetPredefined></In><LessEqual><Plus><Expr><Id>tickets</Id></Expr><Expr><Id>mm</Id></Expr></Plus><Id>passengers</Id></LessEqual></And></And></PredParen><And><And><In><Plus><Expr><Id>tickets</Id></Expr><Expr><Id>mm</Id></Expr></Plus><SetPredefined><NAT/></SetPredefined></In><In><Id>passengers</Id><SetPredefined><NAT/></SetPredefined></In></And><LessEqual><Plus><Expr><Id>tickets</Id></Expr><Expr><Id>mm</Id></Expr></Plus><Id>passengers</Id></LessEqual></And></Implies></Predicate></ProofObligation>

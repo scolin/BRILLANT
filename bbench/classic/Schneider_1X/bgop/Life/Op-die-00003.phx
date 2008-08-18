@@ -1,0 +1,21 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\PERSON,SEX,boy,female,girl,male,nn( 
+ (PERSON in (part1 Z)) -> 
+(SEX in (part1 Z)) -> 
+(SEX = \o ((o = boy) or (o = girl))) -> 
+(male subseteq PERSON) -> 
+(female subseteq PERSON) -> 
+((male inter female) = emptyset) -> 
+(nn in PERSON) -> 
+(nn in (male union female))
+  -> (
+ (((nn in male) -> ((((male sub ((singleton nn))) subseteq PERSON) & (female subseteq PERSON)) & (((male sub ((singleton nn))) inter female) = emptyset))) & (~ ((nn in male)) -> (((male subseteq PERSON) & ((female sub ((singleton nn))) subseteq PERSON)) & ((male inter (female sub ((singleton nn)))) = emptyset)))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

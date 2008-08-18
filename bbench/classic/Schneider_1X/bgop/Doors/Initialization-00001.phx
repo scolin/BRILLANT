@@ -1,0 +1,16 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\DOOR,POSITION,closed,open( 
+ (DOOR in (part1 Z)) -> 
+(POSITION in (part1 Z)) -> 
+(POSITION = \o ((o = open) or (o = closed)))
+  -> (
+ ((DOOR mult ((singleton closed))) in (total.function DOOR POSITION )) ) )
+ .
+Try intros ;; auto.
+save.
+ 

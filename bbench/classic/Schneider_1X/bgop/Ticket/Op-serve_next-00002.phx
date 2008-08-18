@@ -1,0 +1,17 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\next,serve( 
+ (serve in N) -> 
+(next in N) -> 
+(serve <= next) -> 
+(serve < next)
+  -> (
+ ((((serve plus one) in N) & (next in N)) & ((serve plus one) <= next)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,19 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\DOOR,STATUS,closed,dd,locked,open,position,status,unlocked( 
+ (STATUS in (part1 Z)) -> 
+(STATUS = \o ((o = locked) or (o = unlocked))) -> 
+(status in (total.function DOOR STATUS )) -> 
+(((singleton open)) subseteq ((singleton unlocked))) -> 
+(dd in DOOR) -> 
+((position app (dd)) = closed)
+  -> (
+ ((status <+ \o ((o = dd,locked)) in (total.function DOOR STATUS )) & (((singleton open)) subseteq ((singleton unlocked)))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,14 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\allocated,x( 
+ (allocated subseteq Nstar)
+  -> (
+ ~ (/\mm ((((mm in (Nstar sub (allocated union ((singleton (inf (Nstar sub allocated))))))) -> ~ (((x = x) & (mm = (inf (Nstar sub allocated))))))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

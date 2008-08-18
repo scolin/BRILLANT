@@ -1,0 +1,18 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\INDEX,ITEM,fun,ss1,ss2( 
+ (INDEX in (part1 Z)) -> 
+(ITEM in (part1 Z)) -> 
+(fun in (partial.function INDEX ITEM)) -> 
+(ss1 in INDEX) -> 
+(ss2 in ITEM)
+  -> (
+ (fun <+ \o ((o = ss1,ss2)) in (partial.function INDEX ITEM)) ) )
+ .
+Try intros ;; auto.
+save.
+ 

@@ -1,0 +1,21 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\DOOR,KEY,dd,keys,kk,locked,status,unlocked,unlocks( 
+ (unlocks in (total.bijective KEY DOOR)) -> 
+(((singleton unlocked)) subseteq unlockskeys) -> 
+(KEY in (part1 Z)) -> 
+(keys subseteq KEY) -> 
+(kk in KEY) -> 
+(dd in DOOR) -> 
+((unlocks app (kk)) = dd) -> 
+((status app (dd)) = locked)
+  -> (
+ ((kk in KEY) & (((singleton unlocked)) subseteq unlocks(keys sub ((singleton kk))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

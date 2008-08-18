@@ -1,0 +1,21 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\ITEM,counter,limit,pile,pilearr( 
+ (limit in Nstar) -> 
+(ITEM in (part1 Z)) -> 
+(pile in (seq ITEM)) -> 
+((lenght pile) <= limit) -> 
+(pilearr in (partial.function (one interval limit) ITEM)) -> 
+(counter in (zero interval limit)) -> 
+((domain.restriction (one interval counter) pilearr) = pile) -> 
+(pile != )
+  -> (
+ ~ (~ (((((pilearr in (partial.function (one interval limit) ITEM)) & ((counter sub one) in (zero interval limit))) & ((domain.restriction (one interval (counter sub one)) pilearr) = (front pile))) & ((last pile) = (pilearr app (counter)))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 

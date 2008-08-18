@@ -1,0 +1,24 @@
+ 
+add_path "/usr/share/brillant/bphox/".
+Import Blib.
+flag auto_lvl 2.
+flag auto_type true.
+theorem op 
+/\TRACK,credit,creditr,free,freefreq,limit,playlist,playset( 
+ (TRACK in (part1 Z)) -> 
+(limit in Nstar) -> 
+(credit in N) -> 
+(credit <= limit) -> 
+(playset subseteq TRACK) -> 
+(freefreq in Nstar) -> 
+(creditr in N) -> 
+(creditr = credit) -> 
+(playlist in (iseq TRACK)) -> 
+((ran playlist) = playset) -> 
+(free in (zero interval freefreq))
+  -> (
+ (((playlist != ) -> ~ ((((credit > zero) -> ~ ((((((creditr in N) & (creditr = (credit sub one))) & ((tail playlist) in (iseq TRACK))) & ((ran (tail playlist)) = playset)) & (free in (zero interval freefreq))))) & (((playset != emptyset) -> /\pp ((((pp in playset) -> ~ ((((((creditr in N) & (creditr = credit)) & ((tail playlist) in (iseq TRACK))) & ((ran (tail playlist)) = (playset sub ((singleton pp))))) & (free in (zero interval freefreq)))))))) & (~ (((credit > zero) or (playset != emptyset))) -> ~ ((((((creditr in N) & (creditr = credit)) & ((tail playlist) in (iseq TRACK))) & ((ran (tail playlist)) = playset)) & (free in (zero interval freefreq))))))))) & (~ ((playlist != )) -> (((creditr > zero) -> ~ ((((credit > zero) -> ~ (((((((creditr sub one) in N) & ((creditr sub one) = (credit sub one))) & (playlist in (iseq TRACK))) & ((ran playlist) = playset)) & (free in (zero interval freefreq))))) & (((playset != emptyset) -> /\pp ((((pp in playset) -> ~ (((((((creditr sub one) in N) & ((creditr sub one) = credit)) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset sub ((singleton pp))))) & (free in (zero interval freefreq)))))))) & (~ (((credit > zero) or (playset != emptyset))) -> ~ (((((((creditr sub one) in N) & ((creditr sub one) = credit)) & (playlist in (iseq TRACK))) & ((ran playlist) = playset)) & (free in (zero interval freefreq))))))))) & (~ ((creditr > zero)) -> ~ ((((credit > zero) -> ~ ((((((creditr in N) & (creditr = (credit sub one))) & (playlist in (iseq TRACK))) & ((ran playlist) = playset)) & (free in (zero interval freefreq))))) & (((playset != emptyset) -> /\pp ((((pp in playset) -> ~ ((((((creditr in N) & (creditr = credit)) & (playlist in (iseq TRACK))) & ((ran playlist) = (playset sub ((singleton pp))))) & (free in (zero interval freefreq)))))))) & (~ (((credit > zero) or (playset != emptyset))) -> ~ ((((((creditr in N) & (creditr = credit)) & (playlist in (iseq TRACK))) & ((ran playlist) = playset)) & (free in (zero interval freefreq)))))))))))) ) )
+ .
+Try intros ;; auto.
+save.
+ 
