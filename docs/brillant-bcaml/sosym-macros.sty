@@ -98,10 +98,42 @@
 
 %Substitution
 \RequirePackage{ulem}
-\renewcommand{\emph}{\normalem}
+%\renewcommand{\emph}{\normalem}
+\renewcommand{\normalem}{\textsl}
 \newcommand{\replace}[3]{%\fbox{#1}
 \marginpar[\textbf{#1} subst.]{}%
 \colorlet{savedcolor}{.}
 {\color{red}$\blacktriangleleft$\sout{#2 }$\blacktriangleright$ \color{black}{$\blacktriangleleft$ #3 $\blacktriangleright$}}%
 \color{savedcolor}
 }
+
+
+\newcommand{\Figure}[1]{figures/#1}
+
+%% A deplacer/factoriser %%
+\newenvironment{ocl}{%
+\smallskip{}
+%\hrule
+\sffamily\small
+%\marginpar{\fbox{\texttt{ocl}}}
+}{%
+\smallskip{}
+%\hrule\smallskip{}
+}
+
+% typographie d'elements informatiques (variable, etats, ...)
+
+\newcommand{\code}[1]{%
+\texttt{#1}\normalsize
+}
+
+\newcommand{\requirement}[1]{%
+\textbf{Req.}%
+\textsl{#1}
+}
+
+\newcommand{\Oclass}[1]{%
+\textsl{#1}
+}
+
+

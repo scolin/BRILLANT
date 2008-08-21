@@ -3,8 +3,9 @@
 FILE=sosym06
 FILE=draft
 
-include Makefile.source
-#include $(HOME)/texmf/Makefile.source
+#include Makefile.source
+#
+include $(HOME)/texmf/Makefile.source
 
 CLASS=article
 

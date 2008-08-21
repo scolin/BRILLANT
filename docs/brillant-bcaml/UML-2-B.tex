@@ -1,5 +1,15 @@
 % -*- coding: iso-8859-1 -*-
 
+%GM / adding "semantic"
+%
+\newcommand{\event}[1]{\code{#1}%
+%may be for indexing% \index{event|#1}
+}
+%
+\newcommand{\etat}[1]{\code{#1}%
+%may be for indexing% \index{state|#1}
+}
+
 \subsection{Formalization of classes and state diagrams}
 \label{sec:formalisation-classes-state-diagrams}
 
@@ -23,9 +33,7 @@ Consequently, the \B specification is not a good illustration of
 code generation because the overall process was designed with
 consistency checking in mind rather than code generation.
 However, the existence of a tool allows us to explore in what 
-measure code generation is feasible, and
-  what adaptations to the process need to be made in order to be able
-  to generate code from UML specifications.
+measure code generation is feasible, and  what adaptations to the process need to be made in order to be able to generate code from UML specifications.
 
 
 
@@ -82,11 +90,11 @@ incoming event. Whereas the precondition of the operation is deduced
 from the transition guard, the postcondition describes the transition
 to the new state. Let us consider the state diagram of the
 \code{LCC\_System} class shown in figure \ref{statediag0}: the
-transition from the \code{showingYlight} state to the \code{closingB}
-state activated by the event \code{timeOut\_1} is formalized as shown
+transition from the \etat{showingYlight} state to the \etat{closingB}
+state activated by the event \event{timeOut\_1} is formalized as shown
 in Fig.\ref{transition0}.  Note that we have included some information
 obtained from the OCL definition of the operation closeBarrier, since
-this operation is activated by the event \code{timeOut\_1}. (The OCL
+this operation is activated by the event \event{timeOut\_1}. (The OCL
 translation is described below.)
 
 When the same event can activate two different transitions depending
@@ -94,7 +102,7 @@ on the guard condition, then both transitions are formalized by the
 same operation of the \B machine.  The non-deterministic construction
 \textsc{select} is used to describe each transition, as illustrated in
 Fig.\ref{transition0} for the formalization of the event
-\code{timeOut\_2}. 
+\event{timeOut\_2}. 
 The time constraints (not shown in the example, see reference \cite{Marcano04}
 for details) are handled in the precondition by checking the value of
 a clock variable defined in a abstract clock machine. The progression of time is
