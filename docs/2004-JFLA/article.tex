@@ -1,0 +1,1459 @@
+\documentclass[twoside,french,a4paper]{article}
+
+\usepackage{style}
+
+\title
+{
+  {\huge Évaluation de l'extensibilité de PhoX}\\
+  {\huge B/PhoX un assistant de preuves pour B}
+}
+
+\author
+{ \large
+  Jérôme \textsc{Rocheteau}, 
+  Samuel \textsc{Colin}, 
+  Georges \textsc{Mariano}, 
+  \& Vincent \textsc{Poirriez}
+}
+
+\date{Publication ESTAS n°018/2003}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+  PhoX est un assistant à la preuve en logique d'ordre supérieur. Nous
+  étendons PhoX par un ensemble de théories afin de l'utiliser comme outil de démonstration
+  pour la méthode de développement formel B. Notre construisons ainsi 
+  un plongement du formalisme B
+  dans PhoX. Nous définissons une traduction
+  des obligations de preuves B par des énoncés de PhoX et
+  nous montrons que toutes les preuves du formalisme B sont
+  conservées avec PhoX. 
+\end{abstract}
+
+\section*{Introduction}
+
+Nos motivations initiales sont de tester et si possible valider l'extensibilité
+du logiciel de démonstration PhoX et, d'autre part, de  
+compléter une plate-forme d'outils écrits en OCaml pour
+l'expérimentation de la méthode B. 
+Il s'agit de la plate-forme Brillant 
+qui ne possède pas encore de moyen d'effectuer de preuves de programmes.   
+L'attrait de PhoX réside dans sa « légèreté » qui n'est pas obtenue au prix d'une  
+limitation de la logique d'ordre supérieure implémentée\footnote{La preuve de complétude 
+  de la logique d'ordre supérieur
+  est donnée dans \cite[théorème 6.5.7]{DavidNourRaffalli01}.}. 
+L'expressivité du langage et 
+le pouvoir de démonstration sont comparables à ceux des systèmes 
+Coq \cite{Coq03}, Hol98
+\cite{GordonMelham93}, Isabelle/HOL \cite{NipkowPaulsonWenzel02} et
+PVS \cite{ShankarOwreRushby93}.
+Notre projet est d'établir une théorie d'ordre supérieur 
+qui est équivalente à la théorie de B afin de développer 
+un assistant à la preuve interactif et automatique. 
+Nous appelons cette théorie du nom du projet : B/PhoX.
+Plus précisément, nous  définissons une traduction
+d'un langage du premier ordre dans un langage d'ordre supérieur qui
+vérifie qu'une formule du premier ordre est un théorème de B si et
+seulement si sa traduction est un théorème de B/PhoX.
+
+Nous pourrions penser qu'une telle traduction est triviale 
+le premier ordre étant un cas particulier de l'ordre supérieur. Mais
+nous omettrions alors ce qui fait la spécificité d'un langage
+d'ordre supérieur.  Les langages d'ordre supérieur sont
+des langages applicatifs : la notion de fonction y est fondamentale
+; et ce contrairement aux langages du premier ordre.  Une autre
+différence concerne la formalisation des objets mathématiques. La
+théorie des ensembles est nécessaire pour définir des objets
+mathématiques dans un langage du premier
+ordre. Ces objets y sont construits par des \emph{points fixes} et
+aucun enrichissement du langage ou aucun nouvel axiome n'est
+nécessaire. Nous sommes ainsi assurés que ces constructions sont correctes si 
+la théorie des ensembles l'est. En revanche, la construction d'ordre supérieur des objets
+mathématiques par des \emph{types de données} exige que le langage soit
+enrichi et que la théorie soit étoffée. 
+Nous devons par conséquent maîtriser cette double asymétrie
+quantitative (enrichissement du langage) et qualitative (langage applicatif)
+pour construire notre plongement.
+
+Après avoir brièvement présenté 
+la méthode B dans la section \ref{methode-b}, nous définissons 
+ce qu'est une traduction 
+et nous établissons à quelles conditions elle constitue un plongement 
+dans la section \ref{principes-plongement}. 
+Nous construisons alors un plongement des preuves de B dans celles de B/PhoX 
+dans la section \ref{plongement-b-phox}
+après avoir présenter successivement ces deux théories. 
+Dans la section \ref{comparaison}, nous comparons 
+notre étude aux travaux qui concernent B ou des méthodes formelles 
+similaires et des environnements de preuves pour des logiques d'ordre supérieur.
+Enfin, nous appliquons 
+B/PhoX à une étude de cas classique dans la section \ref{plateforme-bcaml} ; 
+il s'agit du modèle B dit « de la chaudière ».
+
+\section{La méthode B}\label{methode-b}
+
+La méthode B définie par J.-R. Abrial dans le B-Book
+\cite{Abrial96} est un processus de construction de programmes conformes
+à leurs spécifications.  
+La méthode B permet de générer un code exécutable sécurisé et prouvé 
+à partir d'expressions mathématiques formelles 
+d'une théorie des ensembles du premier ordre\footnote{Nous
+  parlerons, par la suite, de \emph{B} ou de la \emph{théorie de B}
+  pour la théorie mathématique qui fonde la méthode B.}.
+Ces expressions mathématiques sont rassemblées dans un composant B appelé 
+\emph{machine} B.
+Elles sont ensuite raffinées dans un ou plusieurs autres composants B 
+appelés \emph{raffinement(s)} de la machine B.
+Après tous les raffinements successifs, nous trouvons le dernier composant 
+dit d'\emph{implémentation} B.
+L'ensemble de ces composants forme alors un \emph{module} B.
+Le code généré par la méthode B dans un langage de programmation impératif
+est \emph{a priori} sécurisé et prouvé, c'est-à-dire conforme aux spécifications 
+des composants. 
+Les \emph{obligations de preuve} d'un module B expriment la cohérence 
+des machines B et des raffinements par rapport à leurs spécifications. 
+Ces obligations de preuve sont formulées dans une logique du premier ordre. 
+La démonstration de ces obligations de preuve 
+se base sur la logique de Floyd-Hoare et 
+la preuve de programme impératif auxquelles sont classiquement associées 
+une sémantique de pré/post-conditions.
+
+\begin{figure}[htbp]
+  \begin{center}
+    \begin{footnotesize}
+      \begin{tabular}{lc}
+        \textsc{machine} & $\mathcal{M}$ \\
+        \textsc{variables} & $y$ \\
+        \textsc{invariant}  & $y \in \mathbb{F} (\mathbb{N})$ \\
+        \textsc{initialisation} & $y~:= \emptyset$ \\
+        \textsc{operations} & \\
+        & 
+        $\texttt{lire} (n) =
+        \textsc{pre}\ n \in \mathbb{N}\ \textsc{then}\ y~:= y \cup \{ n \}\ \textsc{end}$ \\
+        & 
+        $m \gets \texttt{maximum} =
+        \textsc{pre}\ y \neq \emptyset\ \textsc{then}\ m~:= \mathrm{max}(y)\ \textsc{end}$ \\
+        \textsc{end}   & 
+      \end{tabular}
+      \caption{Un petit exemple de machine B\label{machine-B}}
+    \end{footnotesize}
+  \end{center}
+\end{figure}
+
+Prenons l'exemple de la machine $\mathcal{M}$ de la figure \ref{machine-B} 
+qui est inspiré du « petit exemple » dans \cite[section 11.2]{Abrial96}.
+Elle définit une variable $y$ qui représente un ensemble fini d'entiers  
+et dont la valeur initiale est l'\textsl{ensemble vide}. 
+Les seules manipulations autorisées sur cet ensemble sont
+l'opération \texttt{lire} qui ajoute un entier à la variable de la machine 
+et l'opération \texttt{maximum} qui retourne l'entier le plus grand contenu dans $y$.
+Pour que cette machine soit conforme à sa spécification,
+il faut montrer, d'une part, que l'initialisation vérifie l'invariant et, d'autre part, 
+que toute opération préserve l'invariant. 
+Pour l'initialisation, nous devons monter que l'ensemble vide
+est une partie finie des entiers naturels, formellement 
+$\emptyset \in \mathbb{F} (\mathbb{N})$.
+L'obligation de preuve de l'opération \texttt{lire} est $\forall y,n \ (y \in \mathbb{F} 
+(\mathbb{N}) \et n \in \mathbb{N} \implique y \cup \{ n \} \in \mathbb{F} (\mathbb{N}))$ 
+et celle de l'opération \texttt{maximum} est
+$\forall y \ (y \in \mathbb{F} (\mathbb{N}) \et y \neq \emptyset 
+\implique y \in \mathbb{F} (\mathbb{N}) )$.
+
+L'originalité de la méthode B réside dans le processus de raffinement. La machine 
+$\mathcal{N}$ de la figure \ref{raffinement-B} constitue un raffinement de 
+la machine $\mathcal{M}$ précédente. Le processus de raffinement s'achève lorsque 
+toutes les pré-conditions « {\small \textsc{pre}...\textsc{then}} » ont été remplacées 
+par « {\small \textsc{begin}} » comme ce qui se fait pour l'opération \texttt{maximum}. 
+La cohérence des raffinements est vérifiée par des obligations de preuve spécifiques. 
+D'une part, un raffinement est cohérent si son invariant est vérifié par les initialisations 
+de la machine et du raffinement. Par exemple, l'obligation de preuve de l'initialisation 
+du raffinement $\mathcal{N}$ est $0 = \mathrm{max} (\emptyset \cup \{ 0 \})$. 
+D'autre part, un raffinement est cohérent si les invariants de la machine et du raffinement 
+sont préservés par toutes les opérations. Ainsi, 
+$\forall y,z,n \ (y \in \mathbb{F} (\mathbb{N}) \et  z = \mathrm{max} (y \cup \{ 0 \}) \et 
+y \neq \emptyset \implique z = \mathrm{max} (y \cup \{ 0 \}) \et z = \mathrm{max} (y))$ 
+est l'obligation de preuve de raffinement 
+pour l'opération \texttt{maximum} de la machine $\mathcal{N}$.
+\begin{figure}[htbp]
+  \begin{center}
+    \begin{footnotesize}
+      \begin{tabular}{lc}
+        \textsc{refinement} & $\mathcal{N}$ \\
+        \textsc{refines} & $\mathcal{M}$ \\
+        \textsc{variables} & $z$ \\
+        \textsc{invariant}  & $z = \mathrm{max} (y \cup \{ 0 \})$ \\
+        \textsc{initialisation} & $z~:= 0$ \\
+        \textsc{operations} & \\
+        & 
+        $\texttt{lire} (n) =
+        \textsc{pre}\ n \in \mathbb{N}\ \textsc{then}\ 
+        z~:= \mathrm{max}(\{ z ,n \})\ \textsc{end}$ \\
+        & 
+        $m \gets \texttt{maximum} =
+        \textsc{begin}\ m~:= z\ \textsc{end}$ \\
+        \textsc{end}   & 
+      \end{tabular}
+      \caption{Le raffinement $\mathcal{N}$ de la machine $\mathcal{M}$\label{raffinement-B}}
+    \end{footnotesize}
+  \end{center}
+\end{figure}
+
+\section{Plongement du premier ordre dans l'ordre supérieur}\label{principes-plongement}
+
+Nous supposons dans ce qui suit qu'un langage d'ordre supérieur
+contient la sorte de base $\theta$ qui représente la catégorie des
+formules et la sorte de base $\tau$ qui représente celle des termes.  Une
+formule  est alors une expression de sorte
+$\theta$ et un terme  est une expression de sorte $\tau$.
+
+Une \emph{traduction} d'un langage du premier ordre dans un langage 
+d'ordre supérieur associe,  
+\begin{itemize}
+\item à chaque fonction $f$ d'arité $n$, une expression close 
+  $f^\dag$ de sorte $\tau_1 \fleche \cdots \fleche (\tau_n \fleche \tau)$ ; 
+\item à chaque relation $R$ d'arité $n$, une expression close 
+  $R^\dag$ de sorte $\tau_1 \fleche \cdots \fleche (\tau_n \fleche \theta)$ ; 
+\item à chaque connecteur $C$ d'arité $n$, une expression close 
+  $C^\dag$ de sorte $\theta_1 \fleche \cdots \fleche (\theta_n \fleche \theta)$ ; 
+\item à chaque quantificateur $Q$, une expression close  $Q^\dag$ de sorte
+  $(\tau \fleche \theta) \fleche \theta$.  
+\end{itemize}
+Son prolongement aux termes, aux formules\footnote{Nous notons
+  plus simplement $Q x F$ la formule d'ordre supérieur $Q \lambda x F$.
+  L'abstraction d'une variable est effectuée par le lieur $\lambda$ 
+  et non le quantificateur.} et aux ensembles de formules 
+est défini par :
+\begin{center}
+  \begin{tabular}{ccc}
+    $\begin{array}{rcl} 
+      (x)^\dag & \equiv & x \\ 
+      (f\ t_1 \cdots t_{\arity f})^\dag & \equiv & f^\dag \ t_1^\dag \cdots t_{\arity f}^\dag \\
+      (R\ t_1 \cdots t_{\arity R})^\dag & \equiv & R^\dag \ t_1^\dag \cdots t_{\arity R}^\dag \\
+    \end{array}$
+    & $\quad\quad$
+    $\begin{array}{rcl}
+      (C\ F_1 \cdots F_{\arity C})^\dag & \equiv & C^\dag \ F_1^\dag \cdots F_{\arity C}^\dag \\
+      (Q x F)^\dag & \equiv & Q^\dag \lambda x F^\dag \\
+      \Gamma^\dag & \equiv & \{ F^\dag \ | \ F \in \Gamma \} \\
+    \end{array}$
+  \end{tabular}
+\end{center}
+Nous avons montré dans \cite{RocheteauMarianoColin03} que
+toute traduction d'un terme du premier ordre est une expression
+d'ordre supérieur de sorte $\tau$ et 
+toute traduction d'une formule du premier ordre est une expression
+d'ordre supérieur de sorte $\theta$.
+
+Pour qu'une traduction d'un langage du premier
+ordre dans un langage d'ordre supérieur constitue un plongement
+entre une logique du premier ordre et une logique d'ordre supérieur, 
+il faut démontrer qu'il existe une preuve du séquent $\Gamma
+\these F$ si et seulement s'il existe une preuve
+du séquent $\Gamma^\dag \force F^\dag$.
+
+Un \emph{plongement} ou un morphisme est, en effet, défini 
+dans \cite[définition 2.4.3]{DavidNourRaffalli01} 
+comme étant une fonction entre deux structures $(X,R_X)$ et $(Y,R_Y)$
+qui vérifie que tous les éléments de $X$ sont en relation par $R_X$
+si et seulement si leurs images  sont en relation par $R_Y$.
+Notre plongement est une fonction $()^\dag$ entre les formules de B
+et les formules de B/PhoX qui vérifie qu'une formule $F$ est 
+une conséquence d'un ensemble de formules $\Gamma$ dans une logique du premier ordre, 
+ce que nous notons $\Gamma \these F$, si et seulement si la formule $F^\dag$
+est une conséquence de l'ensemble $\Gamma^\dag$ dans une logique d'ordre supérieur, 
+ce que nous notons $\Gamma^\dag \force F^\dag$. 
+C'est ce que récapitule la figure \ref{morphisme-fig}.
+
+Nous précisons ici les différents usages que nous faisons de l'égalité :
+\begin{itemize}
+\item l'égalité entre deux formules $F$ et $G$ 
+  d'un langage du premier ordre (resp. $\mathcal{F}$ et $\mathcal{F}$ d'un langage 
+  d'ordre supérieur) 
+  est désignée par $F = G$ (resp. par $\mathcal{F} = \mathcal{G}$) ;
+\item l'égalité syntaxique qui définit une abréviation $F'$ d'une formule $F$, 
+  qu'elle soit du premier ordre ou d'ordre supérieur, est
+  désignée par $F' \abrev F$ ;
+\item l'égalité introduite par la traduction 
+  entre une formule $F$ du premier ordre et une formule $\mathcal{F}$ d'ordre supérieur
+  est  désignée par  $F \equiv \mathcal{F}$.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \begin{center}
+    $\psmatrix[colsep=4cm,rowsep=2cm]
+    \rnode{B}{\mathrm{B}} & 
+    \rnode{G}{\Gamma} & \rnode{F}{F} & \rnode{B'}{} \\
+    \rnode{P}{\mathrm{B/PhoX}} &
+    \rnode{G'}{\Gamma^\dag} & \rnode{F'}{F^\dag} & \rnode{P'}{\mathrm{\ \ \ \ \ }}
+    \psset{arrows=->,nodesep=5pt}
+    \ncline[linecolor=lightgray]{->}{G}{F}\ncput*{\these}
+    \ncline[linecolor=lightgray]{->}{G'}{F'}\ncput*{\force}
+    \ncline[linecolor=lightgray]{->}{G}{G'}\ncput*{\equiv}
+    \ncline[linecolor=lightgray]{->}{F}{F'}\ncput*{\equiv}
+    \endpsmatrix$
+  \end{center}
+  \caption{Le principe du plongement de B dans PhoX \label{morphisme-fig}}
+\end{figure}
+
+\section{Plongement de B dans PhoX}\label{plongement-b-phox}
+
+Nous procédons à la construction de notre traduction en trois étapes
+qui correspondent à la présentation des fondements mathématiques de B dans \cite{Abrial96}
+et de B$^\#$ qui est une évolution de B décrite dans \cite{Abrial03}. Il s'agit :
+\begin{itemize}
+\item[1)] de la définition de la logique des prédicats avec
+  égalité et paire ordonnée ;
+\item[2)] de la théorie des ensembles ;
+\item[3)] de la construction des objets mathématiques.
+\end{itemize}
+Nous présentons au préalable la logique cible qu'est PhoX. 
+
+Nous scindons la présentation de la logique de PhoX
+en deux sections. La première correspond aux fondements de la logique d'ordre supérieur.
+La seconde concerne les extensions de PhoX 
+aux définitions des types de données pour le formalisme B. 
+
+\subsection{La logique d'ordre supérieur de PhoX}
+
+PhoX est une logique d'ordre supérieur composée, 
+de la sorte ${\tt prop}$, 
+\begin{itemize}
+\item de la constante infixe $\implique$ de sorte 
+  ${\tt prop} \fleche ({\tt prop} \fleche {\tt prop})$, 
+\item de la constante $\forall_\alpha$ de sorte 
+  $(\alpha \fleche {\tt prop}) \fleche {\tt prop}$ pour toute sorte $\alpha$ ; 
+\item de la constante infixe $=_\alpha$ de sorte 
+  $\alpha \fleche (\alpha \fleche {\tt prop})$ pour toute sorte $\alpha$ ;
+\item de la constante $\varepsilon_\alpha$ 
+  de sorte $(\alpha \fleche {\tt prop}) \fleche \alpha$ pour toute sorte $\alpha$. 
+\end{itemize}
+Le système de sortes de PhoX est similaire au système de types polymorphes « à la ML ». 
+Une seule définition de constantes ou d'abréviations 
+concernant différentes sortes d'éléments est nécessaire. 
+
+La constante $\varepsilon$ représente une fonction de « choix »
+sur un ensemble qui renvoie l'unique élément d'un ensemble.
+C'est le sens de la règle de description définie, une version \emph{affaiblie}
+de l'axiome du choix :
+\begin{prooftree}
+  \AXC{$\Gamma \force F \ x$}
+  \AXC{$\Gamma \force \forall y \ (F \ y \implique x = y)$}
+  \RL{\small def}
+  \BIC{$\Gamma \force \varepsilon \ (\lambda z \ F \ z) = x$}
+\end{prooftree}
+Les preuves sont aussi obtenues par les règles d'introduction et d'élimination 
+des constantes logiques:       
+\begin{center}
+  \begin{prftree}
+    \AXC{}
+    \RL{\small ax}
+    \UIC{$\Gamma , F \force F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma , F \force G$}
+    \RL{$\implique_i$}
+    \UIC{$\Gamma \force F \implique G$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force F$}
+    \AXC{$\Gamma \force F \implique G$}
+    \RL{$\implique_e$}
+    \BIC{$\Gamma \force G$}
+  \end{prftree}
+\end{center}
+
+\begin{center}
+  \begin{prftree}
+    \AXC{$\Gamma \force F$}
+    \RL{$\forall_i$ $\star$} 
+    \UIC{$\Gamma \force \forall x F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force \forall x F$}
+    \RL{$\forall_e$}
+    \UIC{$\Gamma \force [t \slash x] F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$ \ $}
+    \RL{$=_i$}
+    \UIC{$\ \force \chi = \chi$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force t = u$}
+    \AXC{$\Gamma \force [t \slash x] F$}
+    \RL{$=_e$}
+    \BIC{$\Gamma \force [u \slash x] F$}
+  \end{prftree}
+\end{center}
+La condition $\star$ impose que $x$ ne soit une variable libre 
+d'aucune formule de $\Gamma$.
+Outre, ces règles  usuelles d'un système de déduction naturelle,
+sont ajoutés l'axiome d'extensionnalité selon lequel deux fonctions sont égales si
+à chaque point elles le sont 
+et la loi de Peirce pour obtenir la logique classique :
+\begin{center}
+  \begin{prftree}
+    \AXC{$\Gamma \force \forall x \ (R \ x = S \ x)$}
+    \RL{\small ext}
+    \UIC{$\Gamma \force R = S$}
+  \end{prftree} $\quad \quad \quad$
+  \begin{prftree}
+    \AXC{$\Gamma , P \implique Q \ \force P$}
+    \RL{\small peirce}
+    \UIC{$\Gamma \force P$}
+  \end{prftree}
+\end{center}
+Les règles ci-dessus définissent les fondements de PhoX. 
+Le plongement d'une logique $L$ dans PhoX consiste à coder les expressions de $L$ par 
+des constantes ou des abréviations en PhoX, tout en vérifiant 
+que les propriétés de $L$ sont conservées dans PhoX\footnote{Nous pouvons enrichir
+  PhoX avec de nouvelles règles à condition d'avoir démontré au préalable
+  la clôture universelle de la formule 
+  $(F_0 \implique \ldots \implique F_m \implique F) 
+  \implique 
+  (G_0 \implique \ldots \implique G_n \implique G) 
+  \implique 
+  (H_0 \implique \ldots \implique H_k \implique H)$. 
+  pour obtenir la règle 
+  \begin{prooftree}
+    \AXC{$\Gamma , F_0 , \ldots , F_m \force F$}
+    \AXC{$\cdots$}
+    \AXC{$\Gamma , G_0 , \ldots , G_n \force G$}
+    \TIC{$\Gamma , H_0 , \ldots , H_k \force H$}
+  \end{prooftree}
+  }.
+La consistance de d'une telle extension est alors garantie 
+par la consistance des fondements de PhoX. 
+Par exemple, nous pouvons définir les autres symboles logiques comme 
+le vrai, le faux, la négation, 
+la conjonction, la disjonction, l'équivalence et le quantificateur 
+existentiel par des abréviations de formules composées uniquement 
+du symbole d'implication ou du quantificateur universel\footnote{Notons
+  que nous pouvons définir la relation d'égalité $t = u$ 
+  comme une abréviation
+  de « l'égalité de Leibniz »  qui est la formule $\forall X \ (X \ u 
+  \implique X \ t)$ selon 
+  laquelle deux objets sont indiscernables s'ils vérifient les mêmes propriétés.} : 
+
+\begin{tabular}{lrcl}
+  -- le vrai & $\vrai$ & $\abrev$ & $\forall K \ (K \implique K)$ \\
+  -- le faux & $\faux$ & $\abrev$ & $\forall K \ K$ \\
+  -- la négation & $\non F$ & $\abrev $ & $\forall K \ (F \implique K)$ \\
+  -- la conjonction & $F \et G$ & $\abrev$ & $\forall K \ ((F \implique 
+  (G \implique K)) \implique K)$ \\
+  -- la disjonction & $F \ou G$ & $\abrev$ & $\forall K \ ((F \implique K) 
+  \implique G)$ \\
+  -- l'équivalence & $F \ssi G$ & $\abrev$ & $(F \implique G) \et (G \implique F)$ \\
+  -- le quantificateur existentiel & $\exists x \ F$ & 
+  $\abrev$ & $\forall K \ (\forall x \ (F \implique K) \implique K)$
+\end{tabular}
+
+Les règles d'inférence pour ces abréviations sont dérivées des règles précédentes 
+de PhoX :
+\begin{center}
+  \begin{prftree}
+    \AXC{}
+    \RL{$\vrai_i$}
+    \UIC{$\ \force \vrai$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force F$}
+    \AXC{$\Gamma \force \vrai$}
+    \RL{$\vrai_e$}
+    \BIC{$\Gamma \force F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force \faux$}
+    \RL{$\faux_e$}
+    \UIC{$\Gamma  \force F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma , F \force \faux$}
+    \RL{$\non_i$}
+    \UIC{$\Gamma  \force \non F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force \non F$}
+    \AXC{$\Gamma \force F$}
+    \RL{$\non_e$}
+    \BIC{$\Gamma  \force \faux$}
+  \end{prftree}
+\end{center}
+%% Les règles d'introduction et d'élimination pour la conjonction sont dérivées 
+%% des règles de base :
+\begin{center}
+  \begin{prftree}
+    \AXC{$\Gamma \force F \et G$}
+    \RL{$\et^1_e$}
+    \UIC{$\Gamma \force F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force F \et G$}
+    \RL{$\et^2_e$}
+    \UIC{$\Gamma \force G$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force F$}
+    \AXC{$\Gamma \force G$}
+    \RL{$\et_i$}
+    \BIC{$\Gamma  \force F \et G$}
+  \end{prftree}
+\end{center}
+%% de même, que les règles d'introduction et d'élimination pour la disjonction :
+\begin{center}
+  \begin{prftree}
+    \AXC{$\Gamma \force F$}
+    \RL{$\ou^1_i$}
+    \UIC{$\Gamma \force F \ou G$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force G$}
+    \RL{$\ou^2_i$}
+    \UIC{$\Gamma \force F \ou G$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force F \ou G$}
+    \AXC{$\Gamma , F \force H$}
+    \AXC{$\Gamma , G \force H$}
+    \RL{$\ou_e$}
+    \TIC{$\Gamma  \force H$}
+  \end{prftree}
+\end{center}
+%% que celles de l'équivalence : 
+\begin{center}
+  \begin{prftree}
+    \AXC{$\Gamma \force F \implique G$}
+    \AXC{$\Gamma \force G \implique F$}
+    \RL{$\ssi_i$}
+    \BIC{$\Gamma \force F \ssi G$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force F \ssi G$}
+    \RL{$\ssi^1_e$}
+    \UIC{$\Gamma \force F \implique G$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force F \ssi G$}
+    \RL{$\ssi^2_e$}
+    \UIC{$\Gamma \force G \implique F$}
+  \end{prftree}
+\end{center}
+%% et que celles du quantificateur existentiel :
+\begin{center}
+  \begin{prftree}
+    \AXC{$\Gamma \force F$}
+    \RL{$\exists_i$}
+    \UIC{$\Gamma \force \exists x F$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force \exists x F$}
+    \AXC{$\Gamma , F \force G$}
+    \RL{$\exists_e$ $*$}
+    \BIC{$\Gamma \force G$}
+  \end{prftree}
+\end{center}
+La condition $*$ est la même que pour la règle d'introduction du quantificateur universel.
+
+\subsection{Ensembles et types de donnée en PhoX}
+
+La construction d'ordre supérieur des objets mathématiques consiste à
+définir un type de donnée et à vérifier des théorèmes relatifs sur ce type de donnée.
+Un \emph{type de donnée} pour la sorte $\alpha$ est une expression close
+$F$ de sorte $\alpha \fleche {\tt prop}$ qui vérifie, d'une part,
+qu'il existe une expression $c$ de sorte $\alpha$ telle  $F \ c$ est un théorème et
+que la formule $F \ x$ est un théorème pour toute expression $x$ de sorte $\alpha$ ;
+formellement, si $\Gamma \rhd x : \alpha$ alors $\force F \ x$.
+
+Nous présentons d'abord la notion d'ensemble d'ordre supérieur,
+puis nous construisons le type de donnée du produit cartésien
+parce qu'il est nécessaire aux définitions des relations et des fonctions
+qui viennent ensuite.
+Nous nous limitons enfin aux types de donnée des nombres naturels et des suites finies
+parce qu'ils constituent des exemples significatifs de ce genre de construction 
+et qu'ils forment les extensions essentielles de PhoX à B.
+
+\paragraph{Les ensembles}
+
+Les ensembles sont de simples abréviations d'expressions 
+de sorte $\alpha \fleche {\tt prop}$, c'est-à-dire 
+qu'un ensemble est défini par sa fonction d'appartenance. 
+L'appartenance d'un élément $e$
+à un ensemble $S$ revient alors à appliquer $S$ à $e$, le
+schéma de compréhension $\{ x \ | \ F \}$ revient à
+abstraire la variable $x$ dans la formule $F$, etc.
+Nous obtenons les définitions :
+
+\begin{tabular}{lrcl}
+  -- de l'appartenance & $x \in S$ & $\abrev$ & $(S) \ x$ \\
+  -- du schéma de compréhension & $\{ x \ | \ F \}$ & $\abrev$ & $\lambda x \ F$ \\
+  -- de l'inclusion & $A \subseteq B$ & $\abrev$ & $\forall x\ (x \in A 
+  \implique x \in B)$ \\
+  -- des parties d'un ensemble & $\powerset(S)$ &$\abrev$& $\{ X\ |\ X \subseteq S\}$ \\
+  -- l'ensemble vide & $\emptyset$ & $\abrev$ & $\{ x \ |\ \faux \}$ \\
+  -- la réunion & $A \union B$ & $\abrev$ & $\{ x \ | \ A\ x \ou B\ x \}$ \\
+  -- l'intersection & $A \inter B$ & $\abrev$ & $\{ x \ | \ A\ x \et B\ x \}$ \\
+  -- la différence & $A \setminus B$ & $\abrev$ & $\{ x \ | \ A\ x \et \non B\ x \}$ \\
+\end{tabular}
+
+Un ensemble est défini par une fonction polymorphe. 
+Cela revient à dire qu'il n'y a pas « un » ensemble vide $\emptyset$ 
+mais autant d'ensembles vides $\emptyset_\alpha$ que de sortes $\alpha$. 
+Si $A$ est un type de donnée pour la sorte $\alpha$ alors 
+l'ensemble $\{ x \ | \ F \}$ des éléments de sorte $\alpha$ qui vérifient 
+la propriété $F$ est équivalent à l'ensemble $\{ x \in A \ | \ F \}$. 
+
+\paragraph{Le produit cartésien}
+
+Nous choisissons de définir le produit cartésien dans une logique d'ordre supérieur 
+par un type de donnée.
+Nous enrichissons le langage avec :
+\begin{itemize}
+\item la sorte $\alpha * \beta$ quelles que soient les sortes $\alpha$ et $\beta$ ;
+\item la constante infixe $,$ de sorte $\alpha \fleche (\beta \fleche \alpha * \beta)$ ;
+\item le produit cartésien $A \times B$ est l'expression\footnote{La
+    formule $\forall x \in A \ F$
+    est une abréviation pour $\forall x \ (A \ x \implique F)$ et
+    la formule $\forall x,y \ F$ désigne $\forall x \forall y \ F$.
+
+    De même, la formule $\exists x \in A \ F$
+    est une abréviation pour $\exists x \ (A \ x \et F)$ et
+    la formule $\exists x,y \ F$ désigne $\exists x \exists y \ F$.} 
+  $\{ x \ | \ \forall X (\forall a\in A \ \forall b \in B \ (a,b) \in X 
+  \implique x \in X) \}$
+  qui est l'ensemble des couples composés
+  d'un élément d'un type de donnée $A$ et d'un élément d'un type de donnée $B$.
+\end{itemize}
+Nous ajoutons l'axiome qui affirme que le couple est une fonction injective : 
+\begin{prooftree}
+  \AXC{}
+  \UIC{$\force \forall x,y,z,v \ ( (x,y) = (z,v) \implique x = z \et y = v)$}
+\end{prooftree}
+Les règles d'introduction et d'élimination qui suivent sont 
+dérivées des règles de base de PhoX : 
+\begin{center}
+  \begin{prftree}
+    \AXC{$\Gamma \force A \ x$}
+    \AXC{$\Gamma \force B \ y$}
+    \RL{$\times_i$}
+    \BIC{$\Gamma \force A \times B \ (x,y)$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force A \times B \ (x,y)$}
+    \RL{$\times_e^1$}
+    \UIC{$\Gamma \force A \ x$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force A \times B \ (x,y)$}
+    \RL{$\times_e^2$}
+    \UIC{$\Gamma \force B \ y$}
+  \end{prftree}
+\end{center}
+
+\paragraph{Les relations et les fonctions}
+
+Les points de vue entre le premier ordre et l'ordre
+supérieur concernant les relations et les fonctions sont
+diamétralement opposés. La théorie des ensembles du
+premier ordre considère, en effet, les fonctions comme la
+classe de relations dont le graphe associe à toutes les premières projections
+qu'une seule seconde projection.
+En revanche, une fonction d'ordre supérieur est une
+expression de sorte $\alpha \fleche \beta$ et une relation
+d'ordre supérieur est une fonction de sorte $\alpha \fleche
+{\tt prop}$. L'application d'une fonction à un élément et
+la construction d'une fonction par abstraction ne sont pas
+de opérations primitives d'un langage du premier ordre
+contrairement au langage d'ordre supérieur.
+Malgré tout, nous avons, à l'instar de J. Bowen et M. Gordon dans \cite{BowenGordon95},
+choisi de représenter les fonctions et les relations à la manière de
+la théorie des ensembles et de (re)définir explicitement un
+opérateur d'application d'une fonction à un argument. 
+La raison est qu'il nous est nécessaire de pouvoir exprimer 
+le concept de fonction partielle tandis que PhoX ne permet d'exprimer 
+que des fonctions totales.
+
+\begin{tabular}{lrcl}
+  -- les relations &  $A \rel B$ & $\abrev$ & 
+  $\{ R \ | \ R \subseteq \powerset (A \times B) \}$ \\
+  -- le domaine d'une relation &  ${\rm dom} \ R$ & $\abrev$ & 
+  $\{ x \ | \ \exists y \ (x,y) \in R \}$ \\
+  -- l'image d'une relation &  ${\rm ran} \ R$ & $\abrev$ & 
+  $\{ y \ | \ \exists x \ (x,y) \in R \}$ \\
+  -- les fonctions partielles & $A \pfun B$ & $\abrev$ & 
+  $\{ f \ | \ f \in (A \rel B) \et {\rm dom} (f) \subseteq A \}$ \\ 
+  -- les fonctions totales &   $A \fun B$ & $\abrev$ & 
+  $\{ f \ | \ f \in (A \nrightarrow B) \et {\rm dom} (f) = A \}$ \\ 
+  
+  -- l'application & $f \app x$ & $\abrev$ & 
+  $\varepsilon \ \{ y \ | \ (x,y) \in  f \}$ 
+\end{tabular}
+
+L'application $f \frown x$ renvoie un élément de choix 
+de l'ensemble des secondes projections des couples $(x,y)$ de $f$.
+Si $f$ est une fonction, cet ensemble est un singleton ;
+par conséquent, ce « choix » est unique.
+
+\paragraph{Les nombres naturels}
+
+fournissent une excellente illustration de construction d'un type de donnée.
+Nous enrichissons le langage et la théorie de PhoX par :
+\begin{itemize}
+\item la sorte de base ${\tt nat}$ qui représente l'ensemble des nombres naturels ;
+\item la constante $0$ de sorte ${\tt nat}$ qui désigne l'entier zéro ; 
+\item la constante ${succ}$ de sorte ${\tt nat} \fleche {\tt nat}$ 
+  qui désigne la fonction $n \mapsto n+1$ ;
+\item le type de donnée des entiers naturels qui est l'expression
+  $$N\abrev\{x\ |\ \forall X\ (\forall y\in X\ (succ\ y)\in X 
+  \implique (0\in X\implique x\in X))\}$$
+  qui exprime qu'un nombre naturel est obtenu par itération de la fonction $succ$
+  à partir de 0.
+\end{itemize}
+Nous ajoutons les deux axiomes qui définissent la théorie 
+de l'arithmétique d'ordre supérieur. 
+Le premier qui exige que 0 ne soit le successeur d'aucun nombre. 
+Le second impose que $succ$ soit un fonction injective\footnote{Un tel enrichissment
+  du langage et de la théorie constitue une définition inductive des entiers naturels
+  comme l'explique C. Raffalli dans \cite[chapitre 7]{RaffalliRoziere0.83}.} : 
+\begin{center}
+  \begin{prftree}
+    \AXC{}
+    \UIC{$\force \forall x \in N \ ({succ} \ x \neq 0)$}
+  \end{prftree}
+  $\quad\quad$
+  \begin{prftree}
+    \AXC{}
+    \UIC{$\force \forall x,y \in N \ ( {succ} \ x = {succ} \ y \implique x = y)$}
+  \end{prftree}
+\end{center}
+Les règles qui suivent sont alors dérivées de règles de base de PhoX. 
+Les deux premières règles correspondent 
+aux théorèmes de totalité pour les constructeurs des nombres naturels 
+et la dernière est la principe de récurrence sur les entiers : 
+\begin{center}
+  \begin{prftree}
+    \AXC{}
+    \UIC{$\Gamma \force 0 \in N$}
+  \end{prftree}
+  $\quad$
+  \begin{prftree}
+    \AXC{$\Gamma \force x \in N$}
+    \UIC{$\Gamma \force succ \ x \in N$}
+  \end{prftree}
+  $\quad$
+  \begin{prftree}
+    \AXC{$\Gamma \force 0 \in X$}
+    \AXC{$\Gamma , y \in N , y \in X \force succ \ y \in X$}
+    \BIC{$\Gamma \force \forall x \in N \ x \in X$}
+  \end{prftree}
+\end{center}
+Cette arithmétique d'ordre supérieur contient l'arithmétique 
+du premier ordre de Peano.  
+Elle  permet, en effet, de définir l'addition  
+et la multiplication comme des abréviations d'expressions d'ordre supérieur 
+de telle sorte que les axiomes de la théorie de Peano 
+sont des conséquences logiques  de cette théorie.
+
+\paragraph{Les suites finies}
+
+sont aussi un exemple classique de construction de types de donnée.
+Nous ajoutons au langage et à la théorie de PhoX :
+\begin{itemize}
+\item la fonction de sorte à un argument ${\tt list} [\alpha]$ 
+  qui représente les suites finies d'éléments de sorte $\alpha$ ;
+\item la constante $[~]$ de sorte ${\tt list} [\alpha]$ qui désigne la liste vide ;
+  
+\item la constante infixe $::$ de sorte 
+  $\alpha \fleche ( {\tt list} [\alpha] \fleche {\tt list} [\alpha])$ 
+  qui désigne l'insertion d'un élément de sorte $\alpha$ en tête d'une liste ;
+\item le type de donnée des listes de type $A$ qui est l'expression 
+  $$L_A \abrev \{ x \ | \ \forall X (\forall y \in A \ \forall l \in X \ (y :: l) 
+  \in X \implique ([~] \in X \implique x \in X)) \}$$
+  qui affirme qu'une liste est le plus petit ensemble 
+  qui contient la liste vide et qui est 
+  clos par l'insertion d'un élément en tête de liste.
+\end{itemize}
+Nous ajoutons les axiomes qui posent que le symbole $[~]$ est la liste vide :
+\begin{prooftree}
+  \AXC{}
+  \UIC{$\force \forall A \ \forall x \in A \ \forall l \in L_A \ (x :: l \neq [~])$}
+\end{prooftree}
+et que l'insertion d'un élément de type $A$ en tête d'une liste 
+est une opération injective : 
+\begin{prooftree}
+  \AXC{}
+  \UIC
+  {
+    $\force \forall A \ \forall x,x' \in A \ \forall l,l' \in L_A \ 
+    ( x :: l =  \ x' :: l' \implique x = x' \et l = l')$
+  }
+\end{prooftree}
+Nous obtenons alors les règles d'introduction et d'élimination pour les listes 
+qui sont dérivées des règles de bases de PhoX. 
+Les deux premières sont des théorèmes de totalité pour les constructeurs, 
+la troisième correspond au principe d'induction structurelle sur les listes :
+\begin{center}
+  \begin{prftree}
+    \AXC{}
+    \UIC{$\Gamma \force [~] \in L_A$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force x \in A$}
+    \AXC{$\Gamma \force l \in L_A$}
+    \BIC{$\Gamma \force x :: l \in L_A$}
+  \end{prftree}
+  \begin{prftree}
+    \AXC{$\Gamma \force [~] \in X$}
+    \AXC{$\Gamma , A \ x , L_A \ l , X \ l \force x :: l \in X$}
+    \BIC{$\Gamma \force \forall l \in L_A \ l \in X$}
+  \end{prftree}
+\end{center}
+
+\subsection{La logique du premier ordre de B}\label{b-logic}
+
+Nous passons maintenant à la présentation de la théorie de B qui constitue 
+le domaine de notre plongement.
+Cette section concerne la logique de B
+qui est exposée dans \cite[chapitre 1]{Abrial96}.
+Elle se base sur ces trois  connecteurs logiques, 
+la négation, la conjonction et l'implication. Ce sont les trois symboles primitifs
+de la logique de Floyd-Hoare dédiée à la preuve de programme et dont la logique de 
+B s'inspire.
+À ceux-ci s'ajoutent le quantificateur universel, l'égalité et la paire ordonnée.
+Les formules du calcul des prédicats avec égalité et paire ordonnée sont obtenues 
+par la grammaire :
+$$t \ ::= \ x \ | \ (t,t)$$
+$$ F \ ::= \ t = t \ | \ \non F \ | \ F \et F \ | \ F \implique F \ | \ \forall x F$$
+Nous pouvons définir ce qu'est la disjonction, l'équivalence et la quantificateur
+existentiel comme des abréviations de formules du calcul des prédicats 
+de manière analogue à ce qui se fait  dans  PhoX :
+\begin{eqnarray*}
+  F \ou G & \abrev & \non F \implique G \\
+  F \ssi G & \abrev & (F \implique G) \et (G \implique F) \\
+  \exists x \ F & \abrev & \non \forall x \ \non F
+\end{eqnarray*}
+Le système d'inférence de B est un système de déduction naturelle intuitionniste 
+qui comporte des traits d'un calcul des séquents. 
+La règle {\small BR 4} du B-Book est, en effet, la règle de coupure.
+Ce n'est pas un système minimal de règles parce que les règles {\small BR 4} et {\small R 4}
+peuvent être dérivées des autres règles.
+Les théorèmes de la logique classique utilisent la règle {\small R 5}
+parce qu'elle contient implicitement l'élimination d'une double négation.
+Les preuves du calcul des prédicats en B sont obtenues par les règles qui suivent :
+  \begin{center}
+    \begin{prftree}
+      \AXC{}
+      \RL{\small BR 1}
+      \UIC{$\Gamma , F \these F$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma \these F$}
+      \AXC{$\Gamma , F \these G$}
+      \RL{\small BR 4}
+      \BIC{$\Gamma \these G$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma \these F$}
+      \AXC{$\Gamma \these F \implique G$}
+      \RL{\small MP}
+      \BIC{$\Gamma \these G$}
+    \end{prftree}
+  \end{center}
+  \begin{center}
+    \begin{prftree}
+      \AXC{$\Gamma \these F$}
+      \AXC{$\Gamma \these G$}
+      \RL{\small R 1}
+      \BIC{$\Gamma \these F \et G$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma \these F \et G$}
+      \RL{\small R 2}
+      \UIC{$\Gamma \these F$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma \these F \et G$}
+      \RL{\small R 2'}
+      \UIC{$\Gamma \these F$}
+    \end{prftree}
+  \end{center}
+  \begin{center}
+    \begin{prftree}
+      \AXC{$\Gamma , F \these G$}
+      \RL{\small R 3}
+      \UIC{$\Gamma \these F \implique G$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma \these F \implique G$}
+      \RL{\small R 4}
+      \UIC{$\Gamma , F \these G$}
+    \end{prftree}
+  \end{center}
+  \begin{center}
+    \begin{prftree}
+      \AXC{$\Gamma , \non G \these \non F$}
+      \AXC{$\Gamma , \non G \these F$}
+      \RL{\small R 5}
+      \BIC{$\Gamma \these G$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma , G \these \non F$}
+      \AXC{$\Gamma , G \these F$}
+      \RL{\small R 6}
+      \BIC{$\Gamma \these \non G$}
+    \end{prftree}
+  \end{center}
+  \begin{center}
+    \begin{prftree}
+      \AXC{$\Gamma \these F$}
+      \RL{R 7 *} 
+      \UIC{$\Gamma \these \forall x F$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma \these \forall x F$}
+      \RL{R 8}
+      \UIC{$\Gamma \these [x \gets t] F$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{$\Gamma \these t = u$}
+      \AXC{$\Gamma \these [x \gets t] F$}
+      \RL{\small R 9}
+      \BIC{$\Gamma \these [x \gets u] F$}
+    \end{prftree}
+    \begin{prftree}
+      \AXC{}
+      \RL{\small R 10}
+      \UIC{$\quad \these t = t$}
+    \end{prftree}
+  \end{center}
+La condition * impose que la variable $x$ ne soit libre dans aucune formule de $\Gamma$.
+
+Il y a des règles d'introduction et d'élimination pour chaque symbole sauf
+pour la paire ordonnée. C'est un symbole de fonction et non de relation.
+Elle ne définit donc pas une formule mais un terme. 
+Or, les règles de séquents ne concernent que des formules.
+Nous définissons la traduction $F^\dag$ (resp. $t^\dag$) de la formule $F$ 
+(resp. du terme $t$) : 
+
+\begin{center}
+  \begin{tabular}{ccc}
+    \begin{tabular}{rcl}
+      $(\non F)^\dag$ & $\equiv$ & $\non F^\dag$\\
+      $(F \et G)^\dag$ & $\equiv$ &$F^\dag \et G^\dag$ \\
+      $(F \implique G)^\dag$ & $\equiv$ & $F^\dag \implique G^\dag$ \\
+    \end{tabular}
+    & $\quad\quad $ &
+    \begin{tabular}{rcl}
+      $(\forall x \ F)^\dag$ & $\equiv$ & $\forall x \ F^\dag$\\
+      $(u = v)^\dag$ & $\equiv$ & $u^\dag = v^\dag$\\
+      $(u,v)^\dag$ & $\equiv$ & $(u^\dag , v^\dag)$\\
+    \end{tabular} 
+  \end{tabular}
+\end{center}
+
+Il faut remarquer que nous avons attribué le même symbole aux constantes d'ordre supérieur 
+et aux fonctions, relations, connecteurs et quantificateurs du premier ordre. 
+Ne les confondons pas : les expressions à gauche des équations sont 
+du premier ordre et celles à droite sont d'ordre supérieur. 
+
+\subsection{La théorie des ensembles en B}\label{b-set}
+
+Le langage de la théorie des ensembles de B est plus riche que 
+celui de la théorie des ensembles de Zermelo. Ce dernier ne contient, en effet, 
+qu'un unique symbole pour la relation d'appartenance.
+Le langage de B contient en plus des symboles pour le produit cartésien, 
+l'ensemble des parties et le schéma de compréhension. Ces trois symboles
+sont des « constructeurs » de la catégorie des ensembles pour reprendre 
+l'expression de J.-R. Abrial dans \cite[section 2.1]{Abrial03}.
+Les formules de la théorie des ensembles de B sont obtenues par la grammaire :
+$$t \ ::= \ x \ | \ (t,t)  \ | \ s$$
+$$s \ ::= \ s \times s \ | \ \powerset ( s ) \ | \ \{ x \ | \ F \} $$
+$$F \ ::= \ t \in s \ | \ t = t \ | \ \non F \ |\ F \et F\ |\ F 
+\implique F \ |\ \forall x F$$
+Les axiomes de la théorie des ensembles de B sont :
+\begin{small}
+  \begin{prooftree}
+    \AXC{}
+    \RL{\small SET 1}
+    \UIC{$\these (x,y) \in S \times T \ssi (x \in S \et y \in T)$}
+  \end{prooftree}
+  \begin{center}
+    \begin{prftree}
+      \AXC{}
+      \RL{\small SET 2}
+      \UIC{$\these S \in \powerset (T) \ssi \forall x (x \in S \implique x \in T)$}
+    \end{prftree}
+    \hfill
+    \begin{prftree}
+      \AXC{}
+      \RL{\small SET 3}
+      \UIC{$\these t \in \{ x\ |\ x \in S \et F \} \ssi (t \in S \et [x \gets t] F)$}
+    \end{prftree}
+  \end{center}
+  \begin{prooftree}
+    \AXC{}
+    \RL{\small SET 4}
+    \UIC{$\these \forall x (x \in S \ssi x \in T) \implique S = T$}
+  \end{prooftree}
+\end{small}
+Nous prolongeons la traduction aux formules et aux termes 
+de la théorie des ensembles de B par :
+
+\begin{center}
+  \begin{tabular}{ccc}
+    \begin{tabular}{rcl}
+      $(e \in S)^\dag$ & $\equiv$ & $e^\dag \in S^\dag$ \\
+      $(S \times U) ^\dag$ & $\equiv$ & $S^\dag \times U^\dag$ \\
+    \end{tabular}
+    & $\quad\quad$ & 
+    \begin{tabular}{rcl}
+      $\powerset (S) ^\dag$  & $\equiv$ & $\powerset (S^\dag)$ \\
+      $\{ x \ | \ F\} ^\dag$ & $\equiv$ & $\{ x \ | \   F^\dag \}$ \\
+    \end{tabular}
+  \end{tabular}
+\end{center}
+
+\paragraph{Axiome du choix et axiome de l'infini}
+
+À proprement parler, ce n'est pas le langage des ensembles de B décrit
+dans \cite[chapitre 2]{Abrial96} mais c'est celui de
+B$^\#$ dans \cite[section 2.1]{Abrial03}.
+Le langage de B contient deux autres symboles, l'un pour la fonction de choix et 
+l'axiome du choix,
+l'autre pour l'ensemble infini et l'axiome de l'infini.
+Ces symboles et ces axiomes  sont absents des fondements de B$^\#$.
+Nous pouvons cependant étendre PhoX à cette théorie.
+D'une part, il nous suffit d'utiliser la constante $\epsilon$ 
+pour la fonction de « choix »
+et d'ajouter la règle qui correspond à une version « forte » de l'axiome du choix : 
+\begin{prooftree}
+  \AXC{$\Gamma \force \exists x \ F \ x$}
+  \UIC{$\Gamma \force F (\epsilon \ (\lambda y \ F \ y))$}
+\end{prooftree}
+D'autre part, il nous suffit de définir formellement ce qu'est un ensemble fini :
+$${\rm Finite} \ E \abrev 
+\forall X \ (\forall Y \in X \forall x \ \{ x \} \cup Y \in X \implique 
+(\emptyset \in X \implique E \in X))$$
+et d'affirmer qu'il existe un ensemble qui n'est pas fini.
+C'est la raison pour laquelle nous ne présentons que 
+les axiomes qui concernent le produit cartésien
+{\small SET 1}, l'ensemble des parties {\small SET 2} ,
+le schéma de compréhension {\small SET 3} auxquels s'ajoute l'axiome 
+d'extensionnalité {\small SET 4}.
+
+\subsection{Les points fixes avec B}\label{b-fix}
+
+Nous abordons la construction des objets mathématiques en B. Nous
+nous limitons, comme pour les extensions de PhoX, aux cas des
+entiers naturels et des suites finies.
+La technique des points fixes dans ce cadre 
+n'alourdit pas la théorie des ensembles 
+mais elle oblige à manipuler des expressions complexes, 
+ce qui constitue une « asymétrie » par rapport à la construction avec des types de donnée.
+
+Dans ces conditions, comment pouvons-nous démontrer que notre traduction
+constitue toujours un plongement ?  Une première solution
+consiste à vérifier, au cas par cas, que les théorèmes du premier ordre sont aussi 
+des théorèmes d'ordre supérieur, comme c'est le cas avec les exemples 
+concernant les entiers naturels et les suites finies. 
+Dans le cas des entiers naturels, J.-R. Abrial démontre que les axiomes 
+de la théorie de l'arithmétique du premier ordre de Peano deviennent 
+de simples théorèmes dans le cadre de la théorie des ensembles de B 
+\cite[section 3.5.2]{Abrial96}. 
+Comme nous l'avons déja remarqué, la théorie d'ordre supérieur 
+concernant les entiers naturels contient aussi les axiomes de Peano. 
+La seconde consiste à montrer que la définition par point fixe
+est équivalente à la définition du type de donnée correspondant 
+modulo la traduction.
+
+Nous présentons brièvement la construction d'un ensemble par point fixe 
+à la manière de ce qui est fait dans \cite[chapitre 3]{Abrial96}.
+Pour construire un ensemble non vide $S$, il suffit de trouver
+une opération croissante\footnote{Une opération $\phi$ est croissante, ou 
+  monotone, si $\phi(X) \subseteq \phi(Y)$ quels que soient les ensembles $X$ et $Y$ 
+  tels que $X \subseteq Y$.} $genset$ :
+l'ensemble $S$ est l'intersection des parties stables\footnote{Un ensemble $X$ 
+  est stable par une opération $\phi$ si $\phi(X) \subseteq X$.} par $genset$\footnote{Il 
+  est alors le plus petit point fixe de $genset$ d'après le théorème 
+  de Tarski, cf. \cite[théorème 6.3.20]{DavidNourRaffalli01}.}. 
+Pour définir l'opération $genset$, il suffit de se donner un élément $c$
+et une (ou plusieurs) fonction(s) injective(s) $f$ (à un argument pour simplifier) :
+$genset$ est la fonction qui associe l'ensemble 
+$\{ c \} \cup \{ y \ | \ \exists x \in X \ y = f(x) \}$ à l'ensemble $X$.
+La traduction d'un point fixe est alors l'expression :
+\begin{eqnarray*}
+  S^\dag & \abrev & ( \cap \{ X \ | \ genset\ (X) \subset X \} )^\dag \\
+  & \equiv & 
+  \lambda x \ \forall X \ ( (\forall y \ (y = c^\dag \ou 
+  \exists y \in X \ y = f^\dag(z)) \implique X y) \implique X \ x)
+\end{eqnarray*}
+En revanche, définir l'ensemble $\mathcal{S}$ par un type de donnée d'ordre supérieur
+consiste à introduire une sorte ${\tt set}$ et les symboles $c$ et $f$ (respectivement 
+de sorte ${\tt set}$ et ${\tt set} \fleche {\tt set}$)
+dans le langage. L'ensemble $\mathcal{S}$ est
+alors l'expression :
+$\lambda x \ \forall X \ (\forall y \in X \ (f \ y) \in X \implique (X \ c \implique X x))$. 
+
+Nous avons démontré dans \cite{RocheteauMarianoColin03}
+que la traduction du point fixe est identique
+à la définition du type de donnée, 
+c'est-à-dire que $S^\dag = \mathcal{S}$, à condition que nous 
+n'expansions pas les traductions de $c$ et de $f$ et que nous supposions 
+que $c^\dag = c$ et que $f^\dag = f$.
+
+Nous en arrivons au théorème principal de cette étude :
+
+\begin{theoreme}
+  La traduction $()^\dag$ constitue un plongement des preuves de B dans celles de PhoX.
+\end{theoreme}
+
+La démonstration de ce théorème se situe dans le rapport \cite{RocheteauMarianoColin03}. 
+L'idée consiste à associer chaque règle de B à la même » règle dans PhoX afin de 
+prolonger la traduction $()^\dag$ sur les séquents en posant 
+que $(\Gamma \these F)^\dag \equiv \Gamma^\dag \force F^\dag$.
+
+\section{Comparaison avec d'autres travaux}\label{comparaison}
+
+Nous présentons cinq travaux similaires au nôtre en en restituant, à chaque
+fois, les objectifs, les dé\-marches et les résultats.
+Nous dégageons les points de convergence ou de divergence
+entre notre travail et le leur.  Ces points peuvent être, d'une
+part, le type de plongement effectué et,
+d'autre part, le domaine de B pris en compte par ce plongement.
+
+Nous avons défini un plongement \emph{superficiel} (shallow embedding) 
+qui est généralement opposé à un plongement \emph{profond} (deep embedding). 
+Un plongement profond de B dans PhoX consiste à définir 
+la syntaxe et la sémantique du formalisme B dans PhoX. 
+Notre interprétation du formalisme B reste, quant à elle, extérieur à PhoX. 
+Il s'agit d'une sémantique dénotationnelle. 
+
+Une autre différence concerne le domaine de B pris en compte
+par le plongement. Nous distinguons trois niveaux dans la méthode B :
+\begin{itemize}
+\item les fondements mathématiques \cite[chapitres 1-3]{Abrial96},
+\item les substitutions généralisées \cite[chapitres 4-6]{Abrial96}
+\item la théorie des machines abstraites \cite[chapitres 4-8]{Abrial96}.
+\end{itemize}
+Nous nous sommes limités, au cours de cette étude, à la
+théorie mathématique qui fonde la méthode B.  La raison est
+que la plate-forme Brillant dispose d'un outil de
+génération des obligations de preuves.  Son existence 
+nous évite de constituer des
+librairies spécifiques aux substitutions généralisées, à la
+théorie des machines abstraites et des raffinements et 
+nous permet de traiter tous modules B.
+
+\textbf{A shallow embedding of Z in HOL \cite{BowenGordon95}} 
+Z est un langage de spécifications formelles dont la méthode B s'est
+inspiré. Comme la méthode B, Z se base sur un langage du premier ordre
+et la théorie des ensembles. C'est pourquoi le plongement de
+Z dans HOL -- un assistant à la preuve d'ordre supérieur --
+nous concerne puisque Z et B partagent les mêmes fondements
+et que notre domaine de recherche se limite aux fondements.  
+La motivation de J. Bowen 
+et de M. Gordon
+autour de Z et de HOL est proche de la nôtre à
+l'égard de B et de PhoX : ils suggèrent comment HOL fournit
+un support de preuve automatique pour Z.  Ils justifient le
+choix d'un plongement superficiel pour limiter les notations
+complexes.  
+
+\textbf{Formalisation of B in Isabelle/HOL \cite{Chartier98}} 
+L'objectif de P. Chartier est de déterminer un prédicat
+d'ordre supérieur dans Isabelle/HOL\footnote{Isabelle est un
+  méta-environnement de preuves. Son couplage avec HOL en fait
+  un assistant à la preuve d'ordre supérieur.)} qui définit
+formellement la génération d'obligations de preuve d'une
+machine B et de démontrer sa validité. Le domaine
+de la méthode B qui est traité dans \cite{Chartier98} 
+est par conséquent plus large que le nôtre
+puisqu'il concerne, outre les bases mathématiques de B, les
+substitutions généralisées et les machines abstraites.  
+Il a dû réaliser un plongement profond du formalisme B dans Isabelle/HOL.
+
+\textbf{Formalisation de la méthode B en Coq et PVS \cite{BodeveixFilaliMunoz00}} 
+L'objectif de J.-P. Bodeveix, de M. Filali et
+de C.A. Mu\~noz est de formaliser les substitutions
+généralisées dans une logique d'ordre supérieur afin de
+valider les mécanismes propres à la méthode B dans un assistant à la preuve comme Coq ou
+PVS. Le plongement de B dans PVS est principalement  un plongement profond
+qui est automatisé par l'outil PBS de Mu\~noz.
+
+\textbf{Type synthesis in B and the Translation of B to PVS \cite{BodeveixFilali02}} 
+L'objectif de J.-P. Bodeveix et de M. Filali dans cet article
+est de donner une sémantique fonctionnelle pour
+la méthode B. Cette traduction constitue un plongement
+superficiel similaire à celui de J. Bowen et M. Gordon \cite{BowenGordon95} ou au
+nôtre quant aux bases mathématiques. Ce papier s'attache essentiellement aux conditions
+de typage du formalisme B. D'ailleurs, suite à ce papier, M. Filali a implémenté un 
+vérificateur de types (type checking). Notons que ce
+programme (\textsl{btyper}) s'appuit sur un
+outil issu de la plate-forme Brillant (le \textsl{bparser})
+et qu'en retour le \textsl{btyper} a 
+été intégré à la plate-forme. 
+
+\textbf{Validation des règles de base de l'Atelier B \cite{BerkaniDuboisFaivreFalampin03}} 
+L'objectif de K. Berkani, C. Dubois, A. Faivre et J. Falampin
+est de démontrer la validité des règles du
+calcul des séquents de l'Atelier B -- un logiciel
+commercialisé par Clearsy qui supporte le processus de développement
+d'un module B -- règles qui n'ont pu
+être validées par le prouveur de l'Atelier B lui-même.
+Ils utilisent un plongement profond de B dans Coq afin 
+de garantir la correction de règles de l'Atelier B.
+
+\textbf{Synthèse} 
+Les travaux qui ont pour ambition de développer un 
+assistant de preuve efficace pour le formalisme B ont opté pour un plongement superficiel. 
+Ce logiciel doit être efficace parce qu'il peut être amené à traiter des milliers 
+d'obligations de preuve pour un seul module B ! 
+Ceux qui ont effectué le choix contraire, à savoir un plongement profond,
+ont pour objectif de valider des éléments de la méthode B 
+dans un environnement qui est lui-même valide.
+Nous récapitulons dans ce tableau les différents points de convergence et de divergence :
+
+\begin{figure}[htbp]
+  \begin{center}
+    \begin{tabular}{l
+        p{.05\linewidth}
+        p{.05\linewidth}
+        p{.05\linewidth}
+        p{.05\linewidth}
+        p{.05\linewidth}
+        p{.05\linewidth}
+      }
+      & {\rotatebox{40}{\cite{BowenGordon95}}}
+      & {\rotatebox{40}{\cite{Chartier98}}}
+      & {\rotatebox{40}{\cite{BodeveixFilaliMunoz00}}}
+      & {\rotatebox{40}{\cite{BodeveixFilali02}}}
+      & {\rotatebox{40}{\cite{BerkaniDuboisFaivreFalampin03}}}
+      & {\rotatebox{40}{B/PhoX}} \\
+      
+      \hline\hline
+      
+      \textbf{type de plongement} & & & & & & \\
+      
+      plongement profond         
+      &         & $\star$ & $\star$ &         & $\star$ &        \\
+      plongement superficiel     
+      & $\star$ &         &         & $\star$ &         & $\star$\\
+      
+      \hline\hline
+      
+      \textbf{domaine de B} & & & & & & \\
+      
+      fondements mathématiques   
+      & $\star$ & $\star$ &         & $\star$ & $\star$ & $\star$\\
+      substitutions généralisées 
+      &         & $\star$ & $\star$ &         &         &        \\
+      machines abstraites        
+      &         & $\star$ &         &         &         &        \\
+      
+      \hline\hline
+      
+      \textbf{objectifs} & & & & & & \\
+      
+      validation de processus de la méthode B 
+      &         &    $?$  & $\star$ &         & $\star$ &        \\
+      support informatique pour la méthode B
+      &  $?$    &         &         & $\star$ &         & $\star$\\
+      
+      
+      \hline
+    \end{tabular}
+    \caption{Synthèse des différents travaux\label{synthese-on-b}}
+  \end{center}
+\end{figure}
+
+\section{Étude de cas : la modèle B de « la chaudière »}\label{plateforme-bcaml}
+
+Dans \cite[section 4.1]{Abrial03}, J.-R. Abrial
+présente les trois « chaînes » d'outils principaux nécessaires au
+traitement d'un module complet de B ou de B$^\#$ :
+
+\begin{tabular}{ll}
+   & \\
+  Type de chaîne & Fonction des outils \\
+  \hline
+  La chaîne supérieure (\textit{the upper chain})&  
+  analyses lexicale et syntaxique, synthèse des types
+  \\
+  La chaîne intermédiaire (\textit{the middle chain})&
+  génération des obligations de preuves
+  \\
+  La chaîne de preuve (\textit{the lower chain})&
+  logiciel  de preuves interactives et automatiques \\
+  \hline
+\end{tabular}
+
+À cela, nous ajoutons, une « chaîne externe » destinée à
+générer automatiquement le code source dans différents langages
+de programmation « en dehors » de B. B/PhoX concerne la chaîne de preuve.
+
+\subsection{Architecture de la plate-forme Brillant}\label{presentation-bphox}
+
+Nous présentons la plate-forme Brillant en fonction 
+du classement ci-dessus.
+\begin{itemize}
+\item[\textbf{la chaîne supérieure}] 
+  Le \textsl{btyper} (vérification de types pour les modules B)
+  est un programme qui accepte en entrée un projet écrit en langage B
+  et qui le transforme en un projet écrit en B-xml. Il a été écrit par 
+  Mamoun Filali et il correspond
+  à la partie « type synthesis in B » dans \cite{BodeveixFilali02}. Il prolonge
+  le \textsl{bparser} (analyses lexicale et syntaxique pour les modules B) 
+  qui appartient à la plate-forme Brillant.
+\item[\textbf{la chaîne intermédiaire}] 
+  Le \emph{bgop} (générateur d'obligations de preuves pour les modules B),
+  s'appuie sur les définitions de \cite{Abrial96}.
+  Il génère des obligations de preuves d'un module B.
+  Il transforme une obligation de preuves
+  de la forme $H \implique (C_1 \et \ldots \et C_n)$
+  en $n$ obligations de preuves de la forme $H \implique C_i$. 
+  
+\item[\textbf{la chaîne de preuve}] 
+  Le programme \textsl{bphox} (prouveur interactif et automatique PhoX pour B)
+  accepte en entrée des obligations de preuves générées
+  par le \textsl{bgop}. Il traduit ces obligations de preuves de B vers B/PhoX 
+  et applique PhoX  à ces obligations de preuves.
+\item[\textbf{la chaîne externe}] 
+  Le \textsl{bunfold} (algorithme de dépliage des composants B) prend en entrée 
+  plusieurs composants  B et
+  renvoie une seule  implémentation B. Il résulte directement des travaux de 
+  Dorian Petit dans \cite{Petit03}.
+  Du code source est alors généré à partir du composant déplié.
+  Il s'agit, à l'heure actuelle, de programmes en Ada/Spark ou en Eiffel.
+\end{itemize}
+
+\subsection{Résultats de B/PhoX}\label{resultats-bphox}
+
+Nous donnons les résultats les plus récents de l'application de B/PhoX 
+aux obligations de preuves d'un module B complet à savoir l'étude 
+de la chaudière (ou du boiler) qui est un cas d'école. 
+Ces résultats concernent, 
+d'une part, le taux de succès des preuves et, d'autre part, le type 
+des échecs rencontrés.
+Ces résultats sont comparables aux résultats obtenus 
+avec la version 3.5 du « prouveur » l'Atelier B 
+en preuve automatique comme le remarque G. Mariano 
+dans \cite[section 5.3.3.3]{Mariano97}. 
+
+Nous scindons l'ensemble des preuves générées en deux catégories :
+\begin{itemize}
+\item   les succès, c'est-à-dire les obligations de preuves
+  que PhoX réussit à prouver
+\item   et les échecs, c'est-à-dire toutes les autres.
+\end{itemize}
+Nous les étudions composants par composants afin d'identifier les
+composants « problèmatiques ».
+
+\begin{center}
+  \begin{tabular}{|l|c|c|c|}
+    \hline
+    Composants B & nombre de preuves & nombre d'échecs & taux de succès \\
+    \hline
+    Acq 1 & 480 & 21 & 95\% \\
+    Acq 2 &  19 & 18 &  5\% \\
+    ... & ... & ... & ... \\
+    Service Y 1 & 4 & 2 & 50\% \\
+    Service Y 2 & 2 & 0 & 100\% \\
+    \hline
+    Boiler & 1422 & 368 & 74\% \\
+    \hline
+  \end{tabular}
+\end{center}
+
+Parmi la catégorie des échecs, nous distinguons quatre  causes :
+\begin{description}
+  
+\item[Erreur de typage]
+  L'algorithme d'inférence de types
+  dans PhoX échoue. Lorsqu'un un tel problème surgit, il provient
+  d'une mauvaise traduction des formules du premier ordre de B dans 
+  les expressions d'ordre supérieur de PhoX. Mais nous n'avons pas 
+  ce type d'erreur actuellement.
+  
+\item[Échec de la tactique]
+  L'algorithme de démonstration
+  automatique échoue.
+  Ou bien, l'obligation de preuve
+  n'est pas un théorème (le module B sous-jacent doit être revu),
+  ou bien, sa preuve est trop « complexe » pour PhoX. 
+  
+\item[Temps dépassé]
+  En effet, l'application de PhoX à une obligation de preuve est limitée à 3 minutes
+  La démonstration nécessite donc plus de 3 minutes pour qu'elle
+  se solde par un succès ou par un échec.
+  Cependant, nous devons être vigilant à ne pas créer de cycle\footnote{Par exemple, 
+    les règles {\footnotesize R 3} et {\footnotesize R 4}
+    de la logique des prédicats de B, 
+    si elles appartenaient aux règles 
+    pour l'implication de PhoX, 
+    constitueraient un cycle dès lors qu'une formule de la forme $F \implique G$ 
+    se présenterait !} lors de l'appel des règles par PhoX sans quoi
+  son exécution  ne s'arrêterait pas s'il n'était  pas limité dans le temps.
+
+\item[Autres erreurs]
+  Sous la classification « autres erreurs » sont regroupés les problèmes bloquants 
+  pour PhoX dont l'erreur est en général l'utilisation d'identificateurs inconnus de PhoX. 
+  Dans le cas de la 
+  chaudière, les erreurs proviennent d'un manque de spécification des obligations de preuve 
+  dans le cadre de la modularité B.
+
+\end{description}
+
+\begin{center}
+  \begin{tabular}{|l|rr|}
+    \hline
+    Type d'erreur &  Nombre d'erreurs & Proportion \\
+    \hline
+    Erreur de typage     &   0  &  0 \% \\
+    Échec de la tactique &   0  &  0 \% \\
+    Temps dépassé        & 331  & 90 \% \\ 
+    Autres erreurs       &  37  & 10 \% \\
+    \hline
+  \end{tabular}
+\end{center}
+
+\section*{Conclusion}
+
+Étant donné que notre traduction constitue un plongement des
+preuves de B dans celles de PhoX, aucun obstacle théorique 
+ne s'oppose au bon fonctionnement de l'outil informatique. 
+Cela nous a permis de valider l'extensibilité, l'adaptabilité et la flexibilité de PhoX 
+dans un contexte de preuves automatiques. Alors qu'il a été créé pour une utilisation 
+interactive et bien que nous l'utilisons uniquement en mode automatique, 
+nous obtenons sur le module B de la chaudière des résultats équivalents 
+aux logiciels de démonstration automatique exclusivement dédié au formalisme B. 
+Ces résultats sont d'autant plus prometteurs que, 
+jusque là, il a fallu 7 hommes/mois pour constituer les 
+librairies de B/PhoX qui comptent 1500 lignes de code et 3000 lignes de documentation.
+
+Plusieurs perspectives s'offrent maintenant à nous.  
+La première concerne un traitement de la modularité en B similaire 
+à ce qu'étudie D. Petit dans \cite{Petit02} 
+afin d'éliminer les « autres erreurs ». 
+Une perspective de nature quantitative
+consiste à étendre le plongement à l'ensemble de la méthode B comme P.
+Chartier dans \cite{Chartier98}.  Une perspective de nature qualitative 
+est d'utiliser B/PhoX pour
+valider les extensions expérimentales autour de B comme par exemple
+l'introduction du calcul des durées à la suite des travaux de S.
+Colin dans \cite{Colin01} ou d'une logique de la partialité,
+suite à la thèse de L. Burdy \cite{Burdy00}.
+
+\section*{Remerciements}
+Nous tenons à remercier Stéphane \textsc{Leitao-Louro} pour la mise en {\oe}uvre 
+du support informatique de B/PhoX 
+et de l'évalutation quantitative de la « chaîne de preuve » de la plate-forme 
+Brillant qui se trouve dans \cite{LeitaoLouro03}. 
+Nous remercions également Frédéric \textsc{Ruyer} pour avoir conçu 
+la première version de B/PhoX et Christophe \textsc{Raffalli} pour tous 
+ses conseils sur PhoX. 
+
+\bibliography{references}
+
+\end{document}
