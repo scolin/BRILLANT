@@ -52,9 +52,6 @@ Qed.
 
 (*
 integers normal form
-theorem int014 /\X /\n (X zero -> /\m:Z (X m -> X (succ m)) -> /\m:Z  (X m -> X (pred m)) ->  Z n -> X n).
-theorem int015 /\X /\n ((n = zero -> X zero) -> /\m:Z  (n = succ m -> X (succ m)) -> /\m:Z  (n = pred m -> X (pred m)) -> Z n -> X n).
-TODO: interesting
 *)
 
 Theorem int014: forall (X:Z -> Prop) (n: Z), (X 0 -> (forall (m:Z), X m -> X (Zsucc m)) -> (forall (m:Z), X m -> X (Zpred m)) -> X n).
@@ -82,64 +79,257 @@ reflexivity.
 apply Pplus_one_succ_r.
 Qed.
 
-(*
+(* SC: Does not make much sense ?!
+theorem int015 /\X /\n ((n = zero -> X zero) -> /\m:Z  (n = succ m -> X (succ m)) -> /\m:Z  (n = pred m -> X (pred m)) -> Z n -> X n).
+*)
+
+(* TODO
 unicity of the last element of a relation defined by induction on integers
 claim recint000 /\c,f,g /\n:Z \/!z (recintP c f g n z).
+*)
 
+(* TODO
 function defined by induction on integers
 theorem recint001 /\f,g,c recint c f g zero = c.
 theorem recint002 /\f,g,c /\n:Z recint c f g (succ n) = f n (recint c f g n).
 theorem recint003 /\f,g,c /\n:Z recint c f g (pred n) = g n (recint c f g n).
 unsolved
 theorem recint004 /\X,Y /\f,g:(Z => X => X) /\c:X /\n:Z X (recint c f g n).
+*)
 
+
+(*
 successor and predecessor 
-theorem succpred001 /\n:Z succ (pred n) = pred (succ n). 
-theorem succpred002 /\n:Z (succ n != n).
-theorem succpred003 /\n:Z (pred n != n).
-theorem succpred004 /\n:Z (succ (succ n) != n).
-theorem succpred005 /\n:Z (pred (pred n) != n).
+*)
 
+Theorem succpred001: forall (n:Z), Zsucc (Zpred n) = Zpred (Zsucc n).
+intros.
+replace (Zsucc (Zpred n)) with n by Zsucc_pred.
+replace (Zpred (Zsucc n)) with n by Zpred_succ.
+reflexivity.
+apply Zpred_succ.
+apply Zsucc_pred.
+Qed.
+
+Theorem succpred002: forall (n:Z), Zsucc n <> n.
+intros.
+cut (n <> Zsucc n).
+intuition.
+apply Zsucc_discr.
+Qed.
+
+Theorem succpred003: forall (n:Z), Zpred n <> n.
+intros.
+apply Zlt_not_eq.
+apply Zlt_pred.
+Qed.
+
+Theorem succpred004: forall (n:Z), Zsucc (Zsucc n) <> n.
+intros.
+cut (n <> Zsucc (Zsucc n)).
+intuition.
+apply Zlt_not_eq.
+apply Zlt_lt_succ.
+apply Zlt_succ.
+Qed.
+
+Theorem succpred005: forall (n:Z), Zpred (Zpred n) <> n.
+intros.
+apply Zlt_not_eq.
+apply Zlt_trans with (Zpred n).
+apply Zlt_pred.
+apply Zlt_pred.
+Qed.
+
+
+(*
 one
 theorem one001 Z one.
-theorem one002 one != zero.
+*)
 
+Theorem one002: 1 <> 0.
+discriminate.
+Qed.
+
+(*
 two
 theorem two001 Z two.
-theorem two002 two != one.
-theorem two003 two != zero.
+*)
 
+Theorem two002: 2 <> 1.
+discriminate.
+Qed.
+
+Theorem two003: 2 <> 0.
+discriminate.
+Qed.
+
+(*
 addition
-theorem plus001 /\n:Z n plus zero = n.
-theorem plus002 /\n,m:Z (n plus succ m = succ (n plus m)).
-theorem plus003 /\n,m:Z (n plus pred m = pred (n plus m)).
-theorem plus004 /\n,m:Z Z (n plus m).
-theorem plus005 /\n:Z zero plus n = n.
-theorem plus006 /\n,m:Z (succ m plus n = succ (m plus n)).
-theorem plus007 /\n,m:Z (pred m plus n = pred (m plus n)).
-theorem plus008 /\n,m:Z (n plus m = m plus n).
-theorem plus010 /\m,n,v:Z (v plus m = v plus n -> m = n).
-theorem plus011 /\X /\m,n,v:Z ((m = n -> X) -> v plus m = v plus n -> X).
-theorem plus012 /\m,n,v:Z (m plus v = n plus v -> m = n).
-theorem plus013 /\X /\m,n,v:Z ((m = n -> X) -> m plus v = n plus v -> X).
-theorem plus014 /\x:Z x plus one = succ x.
-theorem plus015 /\x:Z one plus x = succ x.
-theorem plus016 /\x:Z x plus two = succ (succ x).
-theorem plus017 /\x:Z two plus x = succ (succ x).
-theorem plus018 /\x,y,z:Z (x = y -> x plus z = y plus z).
-theorem plus019 /\x,y,z:Z (x = y -> z plus x = z plus y).
-theorem plus020 /\m,n,v:Z m plus (n plus v) = (m plus n) plus v.
-theorem plus021 /\m,n,v:Z m plus (n plus v) = (n plus m) plus v.
-theorem plus022 /\m,n,v:Z m plus (n plus v) = (m plus v) plus n.
-theorem plus023 /\m,n,v:Z m plus (n plus v) = (v plus m) plus n.
-theorem plus024 /\m,n,v:Z m plus (n plus v) = (n plus v) plus m.
-theorem plus025 /\m,n,v:Z m plus (n plus v) = (v plus n) plus m.
-theorem plus026 /\m,n,v:Z (m plus n plus v = m plus v plus n).
-theorem plus027 /\m,n,v:Z (m plus n plus v = n plus m plus v).
-theorem plus028 /\m,n,v:Z (m plus n plus v = n plus v plus m).
-theorem plus029 /\m,n,v:Z (m plus n plus v = v plus m plus n).
-theorem plus030 /\m,n,v:Z (m plus n plus v = v plus n plus m).
+*)
 
+Theorem plus001: forall (n:Z), n + 0 = n.
+intros.
+ring.
+Qed.
+
+Theorem plus002: forall (n m:Z), (n + Zsucc m = Zsucc (n + m)).
+intros.
+ring.
+Qed.
+
+Theorem plus003: forall (n m:Z), (n + Zpred m = Zpred (n + m)).
+intros.
+unfold Zpred.
+ring.
+Qed.
+
+(* Not useful
+theorem plus004 /\n,m:Z Z (n plus m). 
+*)
+
+Theorem plus005: forall (n:Z), 0 + n = n.
+intros.
+ring.
+Qed.
+
+Theorem plus006: forall (n m:Z), (Zsucc m + n = Zsucc (m + n)).
+intros.
+ring.
+Qed.
+
+Theorem plus007: forall (n m:Z), (Zpred m + n = Zpred (m + n)).
+intros.
+unfold Zpred.
+ring.
+Qed.
+
+Theorem plus008: forall (n m:Z), (n + m = m + n).
+intros.
+ring.
+Qed.
+
+Theorem plus010: forall (m n v:Z), (v + m = v + n -> m = n).
+intros.
+apply Zplus_reg_l with v.
+exact H.
+Qed.
+
+Theorem plus011: forall (X: Prop) (m n v:Z), ((m = n -> X) -> v + m = v + n -> X).
+intros.
+apply H; apply plus010 with v.
+exact H0.
+Qed.
+
+Theorem plus012: forall (m n v:Z), (m + v = n + v -> m = n).
+intros.
+cut (-v + (m+v) = -v + (n+v)).
+rewrite Zplus_permute.
+rewrite (Zplus_comm (- v) v).
+rewrite Zplus_opp_r.
+rewrite Zplus_permute.
+rewrite (Zplus_comm (- v) v).
+rewrite Zplus_opp_r.
+do 2 rewrite Zplus_0_r.
+trivial.
+apply Zplus_eq_compat.
+reflexivity.
+assumption.
+Qed.
+
+Theorem plus013: forall (X: Prop) (m n v:Z), ((m = n -> X) -> m + v = n + v -> X).
+intros.
+apply H; apply plus012 with v.
+exact H0.
+Qed.
+
+Theorem plus014: forall (x:Z), x + 1 = Zsucc x.
+intros.
+ring.
+Qed.
+
+Theorem plus015: forall (x:Z), 1 + x = Zsucc x.
+intros.
+ring.
+Qed.
+
+Theorem plus016: forall (x:Z), x + 2 = Zsucc (Zsucc x).
+intros.
+ring.
+Qed.
+
+Theorem plus017: forall (x:Z), 2 + x = Zsucc (Zsucc x).
+intros.
+ring.
+Qed.
+
+Theorem plus018: forall (x y z:Z), (x = y -> x + z = y + z).
+intros.
+apply Zplus_eq_compat; [ assumption | reflexivity ].
+Qed.
+
+Theorem plus019: forall (x y z:Z), (x = y -> z + x = z + y).
+intros.
+apply Zplus_eq_compat; [ reflexivity | assumption ].
+Qed.
+
+Theorem plus020: forall (m n v:Z), m + (n + v) = (m + n) + v.
+intros.
+ring.
+Qed.
+
+Theorem plus021: forall (m n v:Z), m + (n + v) = (n + m) + v.
+intros.
+ring.
+Qed.
+
+Theorem plus022: forall (m n v:Z), m + (n + v) = (m + v) + n.
+intros.
+ring.
+Qed.
+
+Theorem plus023: forall (m n v:Z), m + (n + v) = (v + m) + n.
+intros.
+ring.
+Qed.
+
+Theorem plus024: forall (m n v:Z), m + (n + v) = (n + v) + m.
+intros.
+ring.
+Qed.
+
+Theorem plus025: forall (m n v:Z), m + (n + v) = (v + n) + m.
+intros.
+ring.
+Qed.
+
+Theorem plus026: forall (m n v:Z), (m + n + v = m + v + n).
+intros.
+ring.
+Qed.
+
+Theorem plus027: forall (m n v:Z), (m + n + v = n + m + v).
+intros.
+ring.
+Qed.
+
+Theorem plus028: forall (m n v:Z), (m + n + v = n + v + m).
+intros.
+ring.
+Qed.
+
+Theorem plus029: forall (m n v:Z), (m + n + v = v + m + n).
+intros.
+ring.
+Qed.
+
+Theorem plus030: forall (m n v:Z), (m + n + v = v + n + m).
+intros.
+ring.
+Qed.
+
+
+(*
 substraction
 theorem sub001 /\n:Z n sub zero = n.
 theorem sub002 /\n,m:Z (n sub succ m = pred (n sub m)).
