@@ -24,7 +24,7 @@ Definition range := fun U V:Type => fun R: (Ensemble (U * V)) => fun y: V => exi
 Definition inv := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) => In _ R (snd p, fst p).
 
 (* composition *)
-Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) := 
+Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
   fun (p: U * W) => forall (x: V), In _ R (fst p,x) /\ In _ S (x, snd p).
 
 (* identity: see Bprod_def *)

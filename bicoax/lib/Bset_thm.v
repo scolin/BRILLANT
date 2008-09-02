@@ -115,7 +115,7 @@ Qed.
 
 (* union *)
 
-Theorem union001: forall (U: Type) (A B: Ensemble U) (x: U),  (In U (Union U A B) x) <-> (A x \/ B x). 
+Theorem union001: forall (U: Type) (A B: Ensemble U) (x: U),  (In U (Union U A B) x) <-> (A x \/ B x).
 Proof.
 compute.
 split.
@@ -616,7 +616,7 @@ auto with sets.
 Qed.
 
 
-(* 
+(*
 Here follow some theorems for easier manipulation of the axiom of choice/definite description.
 Most if nota all are taken from Pierre Casteran's Epsilon.v, with modifications
 to accomodate for non-implicit arguments

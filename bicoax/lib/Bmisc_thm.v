@@ -28,7 +28,7 @@ Qed.
 (* Trying to see about empty datatypes *)
 Require Export Infinite_sets.
 
-Theorem empty_datatype: forall (x y: Z), x > y -> 
+Theorem empty_datatype: forall (x y: Z), x > y ->
   (forall (interv_set:(Ensemble (interval x y))),
       Included _ interv_set (Empty_set _)
   ).
@@ -43,7 +43,7 @@ intuition.
 Qed.
 
 
-Theorem empty_set_datatype: forall (x y: Z), x > y -> 
+Theorem empty_set_datatype: forall (x y: Z), x > y ->
   (forall (interv_set:(Ensemble (interval x y))),
       interv_set = (Empty_set _)
   ).

@@ -2,7 +2,7 @@
 
 (* Wrt to the bphox library, "TRUE" is noted "true" (all lowercase), same goes for "false" *)
 
-(* 
+(*
 Theorems generated from the bool inductive datatype definition, in PhoX notation:
 Proof.
 B TRUE

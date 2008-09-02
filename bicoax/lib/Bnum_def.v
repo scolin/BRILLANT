@@ -1,6 +1,6 @@
 (* Library of definitions for the integer datatype *)
 
-(* 
+(*
 We use the definitions of integers of Coq. B natural numbers are a subset of
 integers hence the focus on integers. *)
 Require Export ZArith.
@@ -17,7 +17,7 @@ discriminate.
 intros; simpl; discriminate.
 Qed.
 
-Theorem nat002: forall (m n: N), Nsucc m = Nsucc n -> m = n. 
+Theorem nat002: forall (m n: N), Nsucc m = Nsucc n -> m = n.
 Proof.
 apply Nsucc_inj.
 Qed.
@@ -72,8 +72,8 @@ Coercion Z_of_bNstar: bNstar >-> Z.
 Definition MAXINT := 2147483647.
 Definition MININT := -2147483648.
 
-(* Advantage: we can not build inconsistent intervals. 
-But do we want to detect inconsistent intervals, or just set them to the empty set ? 
+(* Advantage: we can not build inconsistent intervals.
+But do we want to detect inconsistent intervals, or just set them to the empty set ?
 Hmmm, the empty datatype does not exist, thus it is not possible to do something here.
 *)
 Inductive interval (x y: Z): Set :=

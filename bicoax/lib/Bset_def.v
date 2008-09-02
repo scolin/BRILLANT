@@ -2,8 +2,8 @@
 
 Require Export Ensembles.
 
-(* 
-  Note: when building an ensemble upon a type, 
+(*
+  Note: when building an ensemble upon a type,
   you might want to use the Full_set construct if you want this "ensemble" to cover all
   of the datatype.
 
@@ -126,10 +126,10 @@ Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Powe
 
 (* Axiom of choice
 
-  It is not the axiom of choice per se, but it nonetheless allows us to define the notion of 
+  It is not the axiom of choice per se, but it nonetheless allows us to define the notion of
   choice in a set.
-  
-  It is of absolute importance to note that the use of this axiom and of Classical imply 
+
+  It is of absolute importance to note that the use of this axiom and of Classical imply
   that the option "-impredicative-set" *can not be used*: it would render coq inconsistent.
   You have been warned.
 *)
@@ -141,4 +141,4 @@ Definition choice_operator := epsilon.
 
 (* We will need this one for function application *)
 Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
-  epsilon i (unique P). 
+  epsilon i (unique P).

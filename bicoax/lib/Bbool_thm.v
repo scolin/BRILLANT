@@ -3,8 +3,8 @@ Require Export Bbool_def.
 Require Export Bool.
 
 (*
-goal /\b (b -> B b). 
-goal /\b (~ b -> B b). 
+goal /\b (b -> B b).
+goal /\b (~ b -> B b).
 goal /\X /\b ((~b -> b = FALSE -> X FALSE) -> (b -> b = TRUE -> X TRUE) -> B b -> X b).
 The bool datatype here is not the same as Prop.
 *)

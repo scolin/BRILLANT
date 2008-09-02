@@ -8,27 +8,27 @@ s +-> t == {r | r : s <-> t /\ (r~;r) <: id(t)}
 
 Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   partial_fun_intro : forall (f: Ensemble (U*V)),
-    In _ (rel U V A B) f 
+    In _ (rel U V A B) f
   -> (forall (x: U) (y: V), In _ f (x,y) -> (forall (z: V), In _ f (x,z) -> y=z))
   -> partial_function U V A B f.
 
 (* This one is similar (the type seems different but deep down it is the same) *)
 Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => 
-  (   In _ (rel U V A B) f 
+  fun f:(Ensemble (U*V)) =>
+  (   In _ (rel U V A B) f
   /\ forall (x: U) (y: V), In _ f (x,y) -> (forall (z: V), In _ f (x,z) -> y=z)).
 
 Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => 
-  (   In _ (partial_function U V A B) f 
+  fun f:(Ensemble (U*V)) =>
+  (   In _ (partial_function U V A B) f
   /\ forall (x z: U) (y:V), In _ f (x,y) -> In _ f (z,y) -> x=z).
 
 (* TODO: check if additional (In _ B y) hypotheses are needed. I think not, because
 f's use of the A and B sets is set when stating it is a partial function/relation over those
 sets *)
 Definition partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => 
-  (   In _ (partial_function U V A B) f 
+  fun f:(Ensemble (U*V)) =>
+  (   In _ (partial_function U V A B) f
   /\ forall (y:V), exists x:U, In _ f (x,y)).
 
 Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
@@ -36,7 +36,7 @@ Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemb
 
 Definition total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
-  (  In _ (partial_function U V A B) f 
+  (  In _ (partial_function U V A B) f
    /\ domain U V f = A).
 
 Definition total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
@@ -62,7 +62,7 @@ def Infix[5.0] A ">-->>" B = total.bijective A B.
 (* Inhabited V (fun x : V => In V B x /\ (forall y : V, In V B y -> x = y)) *)
 
 Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
-  forall (f: Ensemble (U*V)) (x: U), 
+  forall (f: Ensemble (U*V)) (x: U),
   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x ->
   Inhabited V (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
 Proof.
@@ -97,7 +97,7 @@ Qed.
 Definition nepfiui:=non_empty_partial_function_is_uniquely_inhabited.
 
 Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
-  forall (f: Ensemble (U*V)) (x: U), 
+  forall (f: Ensemble (U*V)) (x: U),
   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> forall (y:V), In _ f (x,y) -> unique (fun y => f (x,y)) y.
 Proof.
 intros.
@@ -108,7 +108,7 @@ intros; apply H2 with x; intuition.
 Qed.
 
 Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
-  forall (f: Ensemble (U*V)) (x: U), 
+  forall (f: Ensemble (U*V)) (x: U),
   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x ->
    inhabited V.
 Proof.
@@ -121,11 +121,11 @@ Qed.
   - You must give a proof that the given relation is a partial function
   - You must give a proof that the given element inhabits the domain (implying that the domain is non-empty, btw)
   This corresponds exactly to the definition of function application of the BBook.
-  It will probably be a bit more cumbersome to use but the right theorems and a few tactics should alleviate 
+  It will probably be a bit more cumbersome to use but the right theorems and a few tactics should alleviate
   this problem elegantly.
 *)
 
-Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) 
+Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U)
   (is_partial_function: In _ (partial_function U V A B) f) (element_in_domain: In _ (domain _ _ f) x) :=
   iota V
      (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)

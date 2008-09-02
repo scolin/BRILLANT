@@ -38,7 +38,7 @@ Proof.
 intuition.
 Qed.
 
-(* 
+(*
 Kept for reference purposes:
 theorem choice001 /\X /\x:X (/\y:X y = x -> Def (\z X z) = x).
 *)

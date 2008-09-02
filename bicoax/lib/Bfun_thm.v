@@ -31,13 +31,13 @@ split.
  exact H.
  exact H0.
  compute.
- exists x0; assumption. 
+ exists x0; assumption.
  intuition.
 
  firstorder.
 Qed.
 
-Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V), 
+Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (total_bijection U V A B) (total_injection U V A B).
 Proof.
 firstorder.

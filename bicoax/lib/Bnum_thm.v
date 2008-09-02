@@ -97,7 +97,7 @@ TODO
 
 (* function defined by induction on integers *)
 
-(* TODO 
+(* TODO
 theorem recint001 /\f,g,c recint c f g zero = c.
 theorem recint002 /\f,g,c /\n:Z recint c f g (succ n) = f n (recint c f g n).
 theorem recint003 /\f,g,c /\n:Z recint c f g (pred n) = g n (recint c f g n).
@@ -202,7 +202,7 @@ ring.
 Qed.
 
 (* Not useful
-theorem plus004 /\n,m:Z Z (n plus m). 
+theorem plus004 /\n,m:Z Z (n plus m).
 *)
 
 Theorem plus005: forall (n:Z), 0 + n = n.
@@ -744,10 +744,10 @@ Proof.
 
 (* even *)
 
-(* TODO: move card to the theorems about sets 
+(* TODO: move card to the theorems about sets
 card
 claim card001 card emptyset = zero.
-claim card002 card emptyset <= one. 
+claim card002 card emptyset <= one.
 claim card003 /\x (card (singleton x) = one).
 claim card004 /\X /\n:N ((card X = n) or (card X <= n) -> card X <= (succ n)).
 *)

@@ -56,7 +56,7 @@ claim rel00 /\R (well.founded R -> /\X (\/x X x -> \/x (X x & /\y (X y -> ~ R (y
 claim rel007 /\A,B,C /\R:(relation A B) /\S:(relation B C) (relation A C) (R ; S).
 *)
 
-(* lexical order is well founded 
+(* lexical order is well founded
 
-claim rel008 /\R,S (well.founded R -> well.founded S -> well.founded (lexical.order R S)). 
+claim rel008 /\R,S (well.founded R -> well.founded S -> well.founded (lexical.order R S)).
 *)

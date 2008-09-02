@@ -26,10 +26,10 @@ the elements of the list are, or redefine the sequences as per the BBook *)
 (* appending = gets *)
 
 (*
-Cst Infix[4.6] l "gets" e : list['a] -> 'a -> list['a]. 
+Cst Infix[4.6] l "gets" e : list['a] -> 'a -> list['a].
 
-claim insert.nil /\D /\x:D nil gets x  = x :: nil. 
-claim insert.cons /\D /\x,y:D /\l:(List D) x::l gets y = x :: (l gets y). 
+claim insert.nil /\D /\x:D nil gets x  = x :: nil.
+claim insert.cons /\D /\x,y:D /\l:(List D) x::l gets y = x :: (l gets y).
 *)
 
 (* revesing = rev *)
@@ -37,8 +37,8 @@ claim insert.cons /\D /\x,y:D /\l:(List D) x::l gets y = x :: (l gets y).
 (*
 Cst Prefix[4.6] "rev" l : list['a] -> list['a].
 
-claim rev.nil rev nil = nil. 
-claim rev.cons /\D /\x:D /\l:(List D) rev x::l = (rev l) gets x. 
+claim rev.nil rev nil = nil.
+claim rev.cons /\D /\x:D /\l:(List D) rev x::l = (rev l) gets x.
 *)
 
 (* generalized concatenation *)
