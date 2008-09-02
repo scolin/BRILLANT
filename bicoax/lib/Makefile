@@ -1,0 +1,21 @@
+
+FILES=\
+ Bprop_def.v\
+ Bprop_thm.v\
+ Bbool_def.v\
+ Bbool_thm.v\
+ Blib.v
+
+#all: $(FILES:.v=.vo)
+all: Blib.vo
+
+-include Blib.depend
+
+%.vo: %.v
+	coqc $<
+
+Blib.depend: $(FILES)
+	coqdep $^ >$@
+
+clean:
+	-rm -f $(FILES:.v=.vo) Blib.depend
