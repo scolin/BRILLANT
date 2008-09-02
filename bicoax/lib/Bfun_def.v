@@ -72,14 +72,80 @@ Definition Def (A: Type) :=
     A -> { x:A | (exists! x, P x) -> P x }.
 
 (* TODO: still need to think this one thouroughly *)
-Definition appP (U V: Type) := 
-  fun f:(U*V) -> Prop => fun x : U => fun y : V => f (x,y).
+(* SC: look into Init/Specif, with the definition of sig *)
 
-Definition app (U V:Type) :=
-  fun f:(U*V)->Prop => fun x:U => Def V.
+Axiom images_rec: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U),
+  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> exists! y: V, f (x,y).
+
+Axiom is_a_function: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (P: Ensemble (U*V) -> U -> Type),
+  (forall (f: Ensemble (U*V)) (x: U), In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> P f x) -> 
+  forall (f: Ensemble (U*V)) (x: U), P f x.
+
+Inductive pfun_app (U V: Type) (A: Ensemble U) (B: Ensemble V):  (Ensemble (U*V)) -> U -> V -> Prop:= 
+  pfun_app_intro: forall (f: Ensemble (U*V)) (x: U) (y: V),
+   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> (f (x,y)) -> pfun_app U V A B f x y.
+
+Theorem image_of: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U), 
+  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> { y:V | pfun_app U V A B f x y}.
+intros.
+compute in H.
+pattern f, x.
+apply pfun_app_ind with U V A B.
+elim H.
+
+apply 
+
+generalize (partial_function_ind U V A B).
+intros.
+compute in H.
+compute in H0.
+cut (V).
+intros.
+exists X.
+constructor.
+intuition.
+intuition.
+
+elimtype H0.
+Check H0.
+generalize (ex_ind); intros.
+elim H0.
+
+Check H0.
+exists y.
+
+
+Check partial_function_ind.
+
+
+Theorem image_of: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U), 
+  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> { y:V | f (x,y)}.
+intros.
+pattern f,x in |- *.
+apply (is_a_function U V A B).
+
+Check images_rec.
+
+
+Definition app (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U) 
+  (H: In (Ensemble (U * V)) (partial_function U V A B) f) :=
+  proj1_sig (image_of U V A B f x H).
+
+Print app.
 Check app.
 
-Def  V (fun y => f (x,y)).
+Theorem stuff: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
+  In (Ensemble (U * V)) (partial_function U V A B) f -> forall (x:U), In _ (domain _ _ f) x -> exists! y:V, f (x,y).
+intros.
+induction H.
+induction H0.
+exists (x0).
+unfold unique.
+split; [ intuition | ].
+intros.
+apply H1 with x; intuition.
+Qed.
+
 
 (* 
 def appP f x y = (f (x,y)).

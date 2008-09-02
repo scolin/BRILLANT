@@ -30,7 +30,7 @@ apply H; intuition.
 assumption.
 Qed.
 
-(* type for catesian products: see prod in Init/Datatypes.v *)
+(* type for cartesian products: see prod in Init/Datatypes.v *)
 (* couple: see pair in Init/Datatypes.v. This is a basic Coq construction. *)
 
 (* A couple is noted (x,y) which is (pair x y) *)
