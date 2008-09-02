@@ -46,6 +46,11 @@ tactic.
 What is left to do in BiCoax ?
 ==============================
 
+- Set implicit arguments for most of the constructs: (partial_function U V A
+  B) could actually be written (partial_function A B) as U and V can be
+  inferred from the types of A and B. This nonetheless illustrates that sets
+  are built upon classes of elements, preventing well-known paradoxes.
+
 - Defining the sequences: as set constructs or coercions from Coq's
   lists to sets. The latter would be the preferred approach of BPhoX
 
@@ -61,3 +66,21 @@ What is left to do in BiCoax ?
   have both B ASCII notations and EventB Unicode notations. At any
   rate it would make BiCoax a candidate for proving EventB proof
   obligations.
+
+Speaking of proof obligations...
+================================
+
+Thanks to type inference, BPhoX could take universally-quantified formulas
+where bound variables had no type specifications: PhoX inferred them.
+
+With BiCoax it is not that simple, because for some constructs have
+non-inferrable parameters (function application is a good example of this:
+it is dependent upon some properties about the passed function and element).
+Moreover, at the moment intervals are defined as coercions: this means each
+proof obligations using intervals must have a declaration of coercion from
+this interval to Z in it. This might be alleviated in the future, but
+coercions are an example of additional declarations required for a proof
+obligation. Hence it is less likely that an xsl stylesheet is enough to
+translate from BXml to BiCoax formulas. This part of BiCoax is still to be
+discussed and developed anyway.
+
