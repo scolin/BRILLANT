@@ -540,26 +540,89 @@ intros.
 ring.
 Qed.
 
+(*
+opposite
+*)
+
+Theorem opp001: - 0 = 0.
+intros.
+ring.
+Qed.
+
+Theorem opp002: forall (n:Z), - Zsucc n = Zpred (- n).
+intros.
+unfold Zsucc; unfold Zpred.
+ring.
+Qed.
+
+Theorem opp003: forall (n:Z), - Zpred n = Zsucc (- n).
+intros.
+unfold Zsucc; unfold Zpred.
+ring.
+Qed.
+
+
+(* Not useful
+theorem opp004 /\n:Z Z (- n).
+*)
+
+Theorem opp005: forall (n:Z), - n = 0 - n.
+intros.
+ring.
+Qed.
+
+Theorem opp006: forall (n:Z), - (- n) = n.
+intros.
+ring.
+Qed.
+
+Theorem opp007: forall (m n:Z), (- m) + (- n) = - (m + n).
+intros.
+ring.
+Qed.
+
+Theorem opp008: forall (m n:Z), - m + n = - (m - n).
+intros.
+ring.
+Qed.
+
+Theorem opp009: forall (m n:Z), m + - n = m - n.
+intros.
+ring.
+Qed.
+
+Theorem opp010: forall (m n:Z), - m - - n = n - m.
+intros.
+ring.
+Qed.
+
+(*
+Theorem opp011: forall (m n:Z), - m - n = m + n.
+Oops: this "claim" was wrong in bphox, whatever the priority of opp
+*)
+
+(*
+Theorem opp012: forall (m n:Z), m - - n = - (m + n).
+Oops: same as above.
+*)
+
+Theorem opp013: forall (m n:Z), - m * - n = m * n.
+intros.
+ring.
+Qed.
+
+Theorem opp014: forall (m n:Z), - m * n = - (m * n).
+intros.
+ring.
+Qed.
+
+Theorem opp015: forall (m n:Z), m * - n = - (m * n).
+intros.
+ring.
+Qed.
 
 
 (*
-opposite
-theorem opp001 opp zero = zero.
-theorem opp002 /\n:Z opp succ n = pred (opp n).
-theorem opp003 /\n:Z opp pred n = succ (opp n).
-theorem opp004 /\n:Z Z (opp n).
-theorem opp005 /\n:Z opp n = zero sub n.
-theorem opp006 /\n:Z opp (opp n) = n.
-claim opp007 /\m,n:Z (opp m) plus (opp n) = opp (m plus n).
-claim opp008 /\m,n:Z opp m plus n = opp (m sub n).
-claim opp009 /\m,n:Z m plus opp n = m sub n.
-claim opp010 /\m,n:Z opp m sub opp n = n sub m.
-claim opp011 /\m,n:Z opp m sub n = m plus n.
-claim opp012 /\m,n:Z m sub opp n = opp (m plus n).
-claim opp013 /\m,n:Z opp m mult opp n = m mult n.
-claim opp014 /\m,n:Z opp m mult n = opp (m mult n).
-claim opp015 /\m,n:Z m mult opp n = opp (m mult n).
-
 division
 claim div000 /\x,y:Z \/!z:Z (divP x y z).
 
