@@ -489,28 +489,58 @@ Qed.
 (* TODO Theorem Inter001: forall (A: Ensemble U) (x: U), ((Inter A) x = /\B:A (B x)). *)
 (* part *)
 
-Theorem part001: forall (A X: Ensemble U), In (Ensemble U) (Power_set U A) X = (Included U X A).
+Theorem part001: forall (A X: Ensemble U), In (Ensemble U) (Power_set U A) X <-> (Included U X A).
 intros.
-auto with sets.
+unfold Included.
+split.
+intros.
+induction H.
+intuition.
+intros.
+constructor.
+intuition.
 Qed.
 
 (* part + subseteq *)
 
 Theorem part002: forall (A B: Ensemble U), (Included U A B) -> Included (Ensemble U) (Power_set U A) (Power_set U B).
+unfold Included.
 intros.
-auto with sets.
+induction H0.
+constructor.
+intuition.
 Qed.
 
 (* part1 *)
 
-Theorem part1001: forall (A X: Ensemble U), In (Ensemble U) (Power_set1 U A) X = (In (Ensemble U) (Power_set U A) /\ X <> (Empty_set U)).
+Theorem part1001: forall (A X: Ensemble U), In (Ensemble U) (Power_set1 U A) X <-> ((In (Ensemble U) (Power_set U A) X) /\ X <> (Empty_set U)).
 intros.
-auto with sets.
+unfold Power_set1.
+unfold Subtract.
+unfold Setminus.
+split.
+intros.
+induction H.
+split; [ assumption | ].
+intro H1; apply H0; intros.
+intuition.
+intros.
+induction H; intros.
+red.
+split; [ intuition | ].
+compute.
+intros H2; apply H0; intuition.
+elim H2.
+reflexivity.
 Qed.
 
-Theorem part1002: forall (A: Ensemble U), (Power_set1 U A) = Setminus (Ensemble U) (Power_set U A) (Empty_set (Ensemble U)).
-intros.
-auto with sets.
+
+(* SC: the BPhoX (unsolved) version had Setminus _ (Power_set U A) (Empty_set (Ensemble U)).
+It was wrong because of a subtlety: in the solved case it tried to remove nothing, while in the correct case below,
+it removes the element that is the empty_set over elements of U. Subtle, I told you.
+*)
+Theorem part1002: forall (A: Ensemble U), (Power_set1 U A) = Setminus (Ensemble U) (Power_set U A) (Singleton (Ensemble U) (Empty_set U)).
+intuition.
 Qed.
 
 (* finite *)
@@ -525,7 +555,8 @@ Theorem finite003: forall (X: Power_finite U) (Y: Ensemble U), Power_finite U (I
 
 (* finite1 *)
 
-Theorem finite1001: forall (A: Ensemble U), (Power_finite1 U A) = Setminus (Ensemble U) (Power_finite U A) (Empty_set (Ensemble U)) .
+(* SC: Same remark as for part1002 *)
+Theorem finite1001: forall (A: Ensemble U), (Power_finite1 U A) = Setminus (Ensemble U) (Power_finite U A) (Singleton (Ensemble U) (Empty_set U)) .
 intros.
 auto with sets.
 Qed.
