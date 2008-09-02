@@ -1,0 +1,63 @@
+
+What is BiCoax ?
+================
+
+BiCoax is the transcription of the efforts done in BPhoX into Coq. It
+could have been named BiCoq but:
+
+- The name is already taken (though I [SC] still wait to see it -- it
+  seems that every effort of coding B in Coq is never displayed. Let
+  BiCoax be the exception !)
+
+- BiCoax means it follows the same "axe" as BPhoX.
+
+
+What is the status of BiCoax ?
+==============================
+
+If we except a few inductions schematas not verified through theorems,
+BiCoax contains more theorems than BPhoX. Indeed some formulas stated
+as "claim" in BPhoX (mostly because a lack of time to prove them) are
+theorems in BiCoax.
+
+
+Can I use it ?
+==============
+
+Yes, the types of the various operators are set, or close enough. What
+might change though:
+
+- The name of the operators ("rel" might be renamed "relation", for
+  instance)
+
+- The overall organisation of the modules, so as to reflect the
+  constructive presentation of the mathematical language in the BBook.
+
+
+How can I help ?
+================
+
+Open the BBook at chapter 2, translate the formulas of the "catalog of
+properties" into theorems and prove them ! Sometimes it might even be
+as simple as "firstorder", "intuition", "ring" or another automated
+tactic.
+
+
+What is left to do in BiCoax ?
+==============================
+
+- Defining the sequences: as set constructs or coercions from Coq's
+  lists to sets. The latter would be the preferred approach of BPhoX
+
+- A few constructs for relations and sets (domain restriction,
+  cardinal, etc). Look into the Sets/Ensembles library of Coq and the
+  files of BiCoax and propose a definition for those !
+
+- Automated tactics: these will become more crucial as the number of
+  theorems increase. They also might be necessary to make handling
+  function application easier.
+
+- Pretty-printing: Coq supports unicode, it might be an occasion to
+  have both B ASCII notations and EventB Unicode notations. At any
+  rate it would make BiCoax a candidate for proving EventB proof
+  obligations.
