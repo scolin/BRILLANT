@@ -2,3 +2,56 @@
 
 Require Export Brel_thm.
 
+(* Import list. *)
+
+(* seq = List *)
+
+(* [] = nil *)
+
+(* -> = :: *)
+
+(* iseq *)
+
+(* perm *)
+
+(* interval *)
+
+(* size *)
+
+(* concatenation = @ *)
+
+(* appending = gets *)
+
+(*
+Cst Infix[4.6] l "gets" e : list['a] -> 'a -> list['a]. 
+
+claim insert.nil /\D /\x:D nil gets x  = x :: nil. 
+claim insert.cons /\D /\x,y:D /\l:(List D) x::l gets y = x :: (l gets y). 
+*)
+
+(* revesing = rev *)
+
+(*
+Cst Prefix[4.6] "rev" l : list['a] -> list['a].
+
+claim rev.nil rev nil = nil. 
+claim rev.cons /\D /\x:D /\l:(List D) rev x::l = (rev l) gets x. 
+*)
+
+(* generalized concatenation *)
+
+(* sum *)
+
+(* prod *)
+
+(* keep *)
+
+(* cut *)
+
+(* first = head *)
+
+(* last *)
+
+(* tail = tail *)
+
+(* front *)
