@@ -2,63 +2,63 @@
 
 Require Export Bprod_def.
 
-Theorem prod002: forall (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In U A x -> In V B y -> In (prod U V) (times A B) (x,y).
+Theorem prod002: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In U A x -> In V B y -> In (prod U V) (times U V A B) (x,y).
 intros.
 constructor; assumption.
 Qed.
 
-Theorem prod003: forall (X: Prop) (A: Ensemble U) (B: Ensemble V) (z: prod U V),
-  (forall (x: U) (y: V), In _ A x -> In _ B y -> z = (x,y) -> X) -> In _ (times A B) z -> X.
+Theorem prod003: forall (U V: Type) (X: Prop) (A: Ensemble U) (B: Ensemble V) (z: prod U V),
+  (forall (x: U) (y: V), In _ A x -> In _ B y -> z = (x,y) -> X) -> In _ (times U V A B) z -> X.
 intros.
 induction H0.
 apply H with a b; intuition.
 Qed.
 
-Theorem prod004: forall (X: Prop) (x x': U) (y y': V), ((x = x' -> y = y' -> X) -> (x,y) = (x',y') -> X).
+Theorem prod004: forall (U V: Type) (X: Prop) (x x': U) (y y': V), ((x = x' -> y = y' -> X) -> (x,y) = (x',y') -> X).
 intros.
 apply H; injection H0; intuition.
 Qed.
 
-Theorem prod005: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> (exists x:U, fst z = x).
+Theorem prod005: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> (exists x:U, fst z = x).
 intros.
 induction H.
 exists a; intuition.
 Qed.
 
-Theorem prod006: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> (exists y: V, snd z = y).
+Theorem prod006: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> (exists y: V, snd z = y).
 intros.
 induction H.
 exists b; intuition.
 Qed.
 
-Theorem prod007: forall (x: U) (y: V), fst (x,y) = x.
+Theorem prod007: forall (U V: Type) (x: U) (y: V), fst (x,y) = x.
 intuition.
 Qed.
 
-Theorem prod008: forall (x: U) (y: V), snd (x,y) = y.
+Theorem prod008: forall (U V: Type) (x: U) (y: V), snd (x,y) = y.
 intuition.
 Qed.
 
-Theorem prod009: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> In _ A (fst z).
+Theorem prod009: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> In _ A (fst z).
 intros.
 induction H.
 intuition.
 Qed.
 
 (* SC: An alternative to show that bicoax definitions of sets are really close to that of bphox *)
-Theorem prod009_2: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> A (fst z).
+Theorem prod009_2: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> A (fst z).
 intros.
 induction H.
 intuition.
 Qed.
 
-Theorem prod010: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> In _ B (snd z).
+Theorem prod010: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> In _ B (snd z).
 intros.
 induction H.
 intuition.
 Qed.
 
-Theorem prod011: forall (A: Ensemble U) (B: Ensemble V) (x: U * V), In _ (times A B) x -> (fst x, snd x)=x.
+Theorem prod011: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U * V), In _ (times U V A B) x -> (fst x, snd x)=x.
 intros.
 induction H.
 intuition.
@@ -66,7 +66,7 @@ Qed.
 
 (* times + subseteq *)
 
-Theorem times002: forall (A C: Ensemble U) (B D: Ensemble V), Included _ A C -> Included _ B D -> Included _ (times A B) (times C D).
+Theorem times002: forall (U V: Type) (A C: Ensemble U) (B D: Ensemble V), Included _ A C -> Included _ B D -> Included _ (times U V A B) (times U V C D).
 unfold Included.
 intros.
 induction H1.
