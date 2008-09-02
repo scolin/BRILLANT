@@ -2,6 +2,31 @@
 
 Require Export Bfun_def.
 
+Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
+  (H: In (Ensemble (U * V)) (partial_function U V A B) f) (x: U) (H1:  In _ (domain _ _ f) x),
+  exists! y, In _ B y /\ y = (app U V A B f x H H1).
+intros.
+exists (app U V A B f x H H1).
+split.
+ split; [ | reflexivity ].
+ unfold app.
+ apply (iota_ind V (codomain_unique_inhabitation U V A B f x H H1) (fun y0:V => f (x,y0))).
+ induction H.
+ induction H.
+ compute in H.
+ intros.
+ induction H2.
+ generalize (H (x,b) H2).
+ intros.
+ inversion H4; intuition.
+ induction H.
+ induction H.
+ compute in H.
+ induction H1.
+ 
+ induction H4.
+ dependent inversion_clear H with (x,b).
+
 (*
 Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
   (H: In (Ensemble (U * V)) (partial_function U V A B) f) (x: U) (H1:  In _ (domain _ _ f) x),
