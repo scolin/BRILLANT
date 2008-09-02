@@ -13,12 +13,12 @@ Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble
   -> partial_function U V A B f.
 
 (* This one is similar (the type seems different but deep down it is the same) *)
-Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => 
   (   In _ (rel U V A B) f 
   /\ forall (x: U) (y: V), In _ f (x,y) -> (forall (z: V), In _ f (x,z) -> y=z)).
 
-Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => 
   (   In _ (partial_function U V A B) f 
   /\ forall (x z: U) (y:V), In _ f (x,y) -> In _ f (z,y) -> x=z).
@@ -26,26 +26,26 @@ Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
 (* TODO: check if additional (In _ B y) hypotheses are needed. I think not, because
 f's use of the A and B sets is set when stating it is a partial function/relation over those
 sets *)
-Definition partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => 
   (   In _ (partial_function U V A B) f 
   /\ forall (y:V), exists x:U, In _ f (x,y)).
 
-Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In _ (partial_injection U V A B) f /\ In _ (partial_surjection U V A B) f).
 
-Definition total_function (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
   (  In _ (partial_function U V A B) f 
    /\ domain U V f = A).
 
-Definition total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In _ (partial_injection U V A B) f /\ In _ (total_function U V A B) f).
 
-Definition total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In _ (partial_surjection U V A B) f /\ In _ (total_function U V A B) f).
 
-Definition total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
+Definition total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In _ (partial_bijection U V A B) f /\ In _ (total_function U V A B) f).
 
 (* TODO: pretty-printing of functions

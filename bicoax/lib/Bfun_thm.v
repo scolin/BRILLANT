@@ -23,39 +23,89 @@ split.
  induction H.
  compute in H.
  induction H1.
- 
- induction H4.
- dependent inversion_clear H with (x,b).
+ exists x0.
+ apply unique_image with A B.
+ constructor.
+ constructor.
+ exact H.
+ exact H0.
+ compute.
+ exists x0; assumption. 
+ intuition.
 
-(*
-Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
-  (H: In (Ensemble (U * V)) (partial_function U V A B) f) (x: U) (H1:  In _ (domain _ _ f) x),
-  exists! y, In _ B y /\ y = (app U V A B f x H H1).
+ firstorder.
+Qed.
+
+Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V), 
+ Included _ (total_bijection U V A B) (total_injection U V A B).
+firstorder.
+Qed.
+
+Theorem fun003: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (total_bijection U V A B) (total_surjection U V A B).
+firstorder.
+Qed.
+
+Theorem fun004: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ (total_bijection U V A B) = (Intersection _ (total_injection U V A B) (total_surjection U V A B)).
 intros.
-exists (app U V A B f x H H1).
+apply Extensionality_Ensembles.
+unfold Same_set; unfold Included.
 split.
- split; [ | reflexivity ].
- unfold app.
- apply (iota_ind V (codomain_unique_inhabitation U V A B f x H H1) (fun y0:V => f (x,y0))).
- intros.
- induction H.
- induction H.
- compute in H.
-*) 
+intros.
+unfold total_injection; unfold total_surjection.
+elim H; intros.
+elim H0; intros.
+unfold total_injection; unfold total_surjection.
+intuition.
+intros.
+elim H; intros.
+firstorder.
+Qed.
+
+Theorem fun005: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (total_injection U V A B) (total_function U V A B).
+firstorder.
+Qed.
+
+Theorem fun006: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (total_injection U V A B) (partial_injection U V A B).
+firstorder.
+Qed.
+
+Theorem fun007: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (total_surjection U V A B) (total_function U V A B).
+firstorder.
+Qed.
+
+Theorem fun008: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (total_surjection U V A B) (partial_surjection U V A B).
+firstorder.
+Qed.
+
+Theorem fun009: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (total_function U V A B) (partial_function U V A B).
+firstorder.
+Qed.
+
+Theorem fun010: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (partial_injection U V A B) (partial_function U V A B).
+firstorder.
+Qed.
+
+Theorem fun011: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+ Included _ (partial_surjection U V A B) (partial_function U V A B).
+firstorder.
+Qed.
+
+Theorem fun012: forall (U V:Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
+ In _ (partial_function U V A B) f -> In _ (rel U V A B) f.
+intros.
+elim H.
+firstorder.
+Qed.
 
 (*
-claim fun001 /\A,B /\f:(partial.function A B) /\x:A \/!y:B (appP f x y).
-claim fun002 /\A,B ((total.bijective A B) subseteq (total.injective A B)).
-claim fun003 /\A,B ((total.bijective A B) subseteq (total.surjective A B)).
-claim fun004 /\A,B ((total.bijective A B) = ((total.injective A B) inter (total.surjective A B))).
-claim fun005 /\A,B ((total.injective A B) subseteq (total.function A B)).
-claim fun006 /\A,B ((total.injective A B) subseteq (partial.injective A B)).
-claim fun007 /\A,B ((total.surjective A B) subseteq (total.function A B)).
-claim fun008 /\A,B ((total.surjective A B) subseteq (partial.surjective A B)).
-claim fun009 /\A,B ((total.function A B) subseteq (partial.function A B)).
-claim fun010 /\A,B ((partial.injective A B) subseteq (partial.function A B)).
-claim fun011 /\A,B ((partial.surjective A B) subseteq (partial.function A B)).
-claim fun012 /\A,B /\f:(partial.function A B) (relation A B) f.
 claim fun013 /\A,B /\f:(partial.injective A B) (inv f) in (partial.injective B A).
 claim fun014 /\A,B /\f:(total.surjective A B) (inv f) in (total.surjective B A).
 claim fun015 /\A,B /\f:(total.injective A B) (inv f) in (total.injective B A).
