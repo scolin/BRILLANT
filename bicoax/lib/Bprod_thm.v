@@ -1,68 +1,88 @@
 (* Library of theorems about products *)
 
 Require Export Bprod_def.
-Require Export Bset_thm.
 
-(*
+Theorem prod002: forall (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In U A x -> In V B y -> In (prod U V) (times A B) (x,y).
+intros.
+constructor; assumption.
+Qed.
 
-theorem prod002 /\A,B /\x:A /\y:B (A times B) (x,y).
-intro 8.
-elim H1.
-axiom H.
-axiom H0.
-save.
+Theorem prod003: forall (X: Prop) (A: Ensemble U) (B: Ensemble V) (z: prod U V),
+  (forall (x: U) (y: V), In _ A x -> In _ B y -> z = (x,y) -> X) -> In _ (times A B) z -> X.
+intros.
+induction H0.
+apply H with a b; intuition.
+Qed.
 
-theorem prod003 /\X,A,B,z (/\x:A /\y:B (z = (x,y) -> X) -> (A times B) z -> X).
-intro 6.
-elim H0 with /\x:A /\y:B (z = x,y -> X).
-axiom H.
-intro.
-save.
+Theorem prod004: forall (X: Prop) (x x': U) (y y': V), ((x = x' -> y = y' -> X) -> (x,y) = (x',y') -> X).
+intros.
+apply H; injection H0; intuition.
+Qed.
 
-theorem prod004 /\X,x,y,x',y' ((x = x' -> y = y' -> X) -> x,y = x',y' -> X).
-intro 7.
-elim H.
-elim  x= x' & y = y'.
-elim prod001.
-axiom H0.
-elim  x= x' & y = y'.
-elim prod001.
-axiom H0.
-save.
+Theorem prod005: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> (exists x:U, fst z = x).
+intros.
+induction H.
+exists a; intuition.
+Qed.
 
-claim prod005 /\A,B /\z:(A times B) \/!x (fstP z x).
+Theorem prod006: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> (exists y: V, snd z = y).
+intros.
+induction H.
+exists b; intuition.
+Qed.
 
-claim prod006 /\A,B /\z:(A times B) \/!y (sndP z y).
+Theorem prod007: forall (x: U) (y: V), fst (x,y) = x.
+intuition.
+Qed.
 
-claim prod007 /\x,y (fst (x,y) = x).
+Theorem prod008: forall (x: U) (y: V), snd (x,y) = y.
+intuition.
+Qed.
 
-claim prod008 /\x,y (snd (x,y) = y).
+Theorem prod009: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> In _ A (fst z).
+intros.
+induction H.
+intuition.
+Qed.
 
-claim prod009 /\A,B /\z:(A times B) A (fst z).
+(* SC: An alternative to show that bicoax definitions of sets are really close to that of bphox *)
+Theorem prod009_2: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> A (fst z).
+intros.
+induction H.
+intuition.
+Qed.
 
-claim prod010 /\A,B /\z:(A times B) B (snd z).
+Theorem prod010: forall (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times A B) z -> In _ B (snd z).
+intros.
+induction H.
+intuition.
+Qed.
 
-claim prod011 /\A,B /\x:(A times B) fst x, snd x = x. 
-*)
+Theorem prod011: forall (A: Ensemble U) (B: Ensemble V) (x: U * V), In _ (times A B) x -> (fst x, snd x)=x.
+intros.
+induction H.
+intuition.
+Qed.
 
 (* times + subseteq *)
 
-(* unsolved
-theorem times002 /\A,B,C,D (A subseteq C -> B subseteq D -> (A times B) subseteq (C times D)).
-intro 4.
-intro 2.
-intro 2.
-save.
-*)
+Theorem times002: forall (A C: Ensemble U) (B D: Ensemble V), Included _ A C -> Included _ B D -> Included _ (times A B) (times C D).
+unfold Included.
+intros.
+induction H1.
+constructor; intuition.
+Qed.
 
 (* prj1 *)
 
 (* untested
+SC: not the correct type, thus should'nt work
 theorem prj1001 /\A,B (prj1 A times B = A).
 *)
 
 (* prj2 *)
 
 (* untested
+SC: see remark for prj1001
 theorem prj2001 /\A,B (prj2 A times B = B).
 *)
