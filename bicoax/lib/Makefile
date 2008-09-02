@@ -8,6 +8,8 @@ FILES=\
  Bnum_thm.v\
  Bset_def.v\
  Bset_thm.v\
+ Bprod_def.v\
+ Bprod_thm.v\
  Brel_def.v\
  Brel_thm.v\
  Bmisc_thm.v\
