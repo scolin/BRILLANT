@@ -2,28 +2,31 @@
 
 Require Export Bnum_def.
 
-(* zero
+(* zero *)
+
+(*
 theorem nat010 N zero.
 theorem int010 Z zero.
 Not necessary: Z0 belongs to all constructs, thanks to coercions
 *)
 
+(* successor *)
+
 (*
-successor
 theorem nat011 /\n:N N (succ n).
 theorem int011 /\n:Z Z (succ n).
 theorem succ001 /\X /\x,y:Z ((x = y -> X) -> succ x = succ y -> X).
 *)
 
-(* successor *)
 Theorem succ001: forall (X: Prop) (x y:Z), (x = y -> X) -> Zsucc x = Zsucc y -> X.
 intros.
 apply H; apply Zsucc_inj.
 tauto.
 Qed.
 
+(* predecessor *)
+
 (*
-predecessor
 theorem int012 /\n:Z Z (pred n).
 theorem pred001 /\X /\x,y:Z ((x = y -> X) -> pred x = pred y -> X).
 *)
@@ -50,9 +53,7 @@ intuition.
 Qed.
 
 
-(*
-integers normal form
-*)
+(* integers normal form *)
 
 Theorem int014: forall (X:Z -> Prop) (n: Z), (X 0 -> (forall (m:Z), X m -> X (Zsucc m)) -> (forall (m:Z), X m -> X (Zpred m)) -> X n).
 intros.
@@ -83,13 +84,16 @@ Qed.
 theorem int015 /\X /\n ((n = zero -> X zero) -> /\m:Z  (n = succ m -> X (succ m)) -> /\m:Z  (n = pred m -> X (pred m)) -> Z n -> X n).
 *)
 
-(* TODO
-unicity of the last element of a relation defined by induction on integers
+(* unicity of the last element of a relation defined by induction on integers *)
+
+(*
 claim recint000 /\c,f,g /\n:Z \/!z (recintP c f g n z).
+TODO
 *)
 
-(* TODO
-function defined by induction on integers
+(* function defined by induction on integers *)
+
+(* TODO 
 theorem recint001 /\f,g,c recint c f g zero = c.
 theorem recint002 /\f,g,c /\n:Z recint c f g (succ n) = f n (recint c f g n).
 theorem recint003 /\f,g,c /\n:Z recint c f g (pred n) = g n (recint c f g n).
@@ -98,9 +102,7 @@ theorem recint004 /\X,Y /\f,g:(Z => X => X) /\c:X /\n:Z X (recint c f g n).
 *)
 
 
-(*
-successor and predecessor 
-*)
+(* successor and predecessor *)
 
 Theorem succpred001: forall (n:Z), Zsucc (Zpred n) = Zpred (Zsucc n).
 intros.
@@ -142,8 +144,9 @@ apply Zlt_pred.
 Qed.
 
 
+(* one *)
+
 (*
-one
 theorem one001 Z one.
 *)
 
@@ -151,8 +154,9 @@ Theorem one002: 1 <> 0.
 discriminate.
 Qed.
 
+(* two *)
+
 (*
-two
 theorem two001 Z two.
 *)
 
@@ -164,9 +168,7 @@ Theorem two003: 2 <> 0.
 discriminate.
 Qed.
 
-(*
-addition
-*)
+(* addition *)
 
 Theorem plus001: forall (n:Z), n + 0 = n.
 intros.
@@ -329,10 +331,7 @@ ring.
 Qed.
 
 
-(*
-substraction
-*)
-
+(* substraction *)
 
 Theorem sub001:forall (n:Z), n - 0 = n.
 intros.
@@ -418,9 +417,7 @@ intuition.
 Qed.
 
 
-(*
-multiplication
-*)
+(* multiplication *)
 
 Theorem mult001:forall (n:Z), n * 0 = 0.
 intros.
@@ -540,9 +537,7 @@ intros.
 ring.
 Qed.
 
-(*
-opposite
-*)
+(* opposite *)
 
 Theorem opp001: - 0 = 0.
 intros.
@@ -621,14 +616,13 @@ intros.
 ring.
 Qed.
 
+(* division *)
+
 (* TODO
-division
 claim div000 /\x,y:Z \/!z:Z (divP x y z).
 *)
 
-(*
-exponentiation
-*)
+(* exponentiation *)
 
 Theorem exp001: forall (n:Z), n ^ 0 = 1.
 intros.
@@ -664,9 +658,7 @@ claim card003 /\x (card (singleton x) = one).
 claim card004 /\X /\n:N ((card X = n) or (card X <= n) -> card X <= (succ n)).
 *)
 
-(*
-<=
-*)
+(* <= *)
 
 Theorem leq001: forall (n:Z), n <= n.
 intuition.
@@ -715,10 +707,7 @@ intuition.
 Qed.
 
 
-
-(*
-<
-*)
+(* < *)
 
 Theorem lneq001: forall (m n:Z), (0 < 1).
 intros.
