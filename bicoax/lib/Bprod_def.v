@@ -11,6 +11,7 @@ Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
   id_intro: forall (a: U), In U A a -> id U A (pair a a).
 
 Theorem testing: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id U A) (id U B).
+Proof.
 unfold Included; intros.
 induction H0.
 constructor.
@@ -23,6 +24,7 @@ Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
   )).
 
 Theorem testing2: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id2 U A) (id2 U B).
+Proof.
 unfold Included; intros.
 induction H0.
 constructor.
@@ -46,6 +48,7 @@ Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V)
 
 (* 
 Theorem testing: forall (U V: Type) (A: Ensemble U) (B: Ensemble V), forall (x: prod U V), In (prod U V) (times A B) x -> In U A (fst x).
+Proof.
 intros.
 induction H.
 compute.
@@ -56,6 +59,7 @@ Qed.
 (* injective couple *)
 
 Theorem prod001: forall (U V: Type) (x a: U) (y b: V), (x,y)= (a,b) -> x=a /\ y=b.
+Proof.
 intros.
 injection H.
 intuition.

@@ -15,6 +15,7 @@ See the diff_true_false Lemma.
 *)
 
 Theorem absurd_true_false1: forall (X: Prop), true = false -> X.
+Proof.
 intros.
 absurd (true = false).
 intuition.
@@ -22,6 +23,7 @@ assumption.
 Qed.
 
 Theorem absurd_true_false2: forall (X: Prop), false = true -> X.
+Proof.
 intros.
 absurd (false = true).
 intuition.

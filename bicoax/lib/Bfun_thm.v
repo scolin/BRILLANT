@@ -5,6 +5,7 @@ Require Export Bfun_def.
 Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
   (H: In (Ensemble (U * V)) (partial_function U V A B) f) (x: U) (H1:  In _ (domain _ _ f) x),
   exists! y, In _ B y /\ y = (app U V A B f x H H1).
+Proof.
 intros.
 exists (app U V A B f x H H1).
 split.
@@ -38,16 +39,19 @@ Qed.
 
 Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V), 
  Included _ (total_bijection U V A B) (total_injection U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun003: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (total_bijection U V A B) (total_surjection U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun004: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  (total_bijection U V A B) = (Intersection _ (total_injection U V A B) (total_surjection U V A B)).
+Proof.
 intros.
 apply Extensionality_Ensembles.
 unfold Same_set; unfold Included.
@@ -65,41 +69,49 @@ Qed.
 
 Theorem fun005: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (total_injection U V A B) (total_function U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun006: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (total_injection U V A B) (partial_injection U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun007: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (total_surjection U V A B) (total_function U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun008: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (total_surjection U V A B) (partial_surjection U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun009: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (total_function U V A B) (partial_function U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun010: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (partial_injection U V A B) (partial_function U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun011: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included _ (partial_surjection U V A B) (partial_function U V A B).
+Proof.
 firstorder.
 Qed.
 
 Theorem fun012: forall (U V:Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
  In _ (partial_function U V A B) f -> In _ (rel U V A B) f.
+Proof.
 intros.
 elim H.
 firstorder.

@@ -19,6 +19,7 @@ theorem succ001 /\X /\x,y:Z ((x = y -> X) -> succ x = succ y -> X).
 *)
 
 Theorem succ001: forall (X: Prop) (x y:Z), (x = y -> X) -> Zsucc x = Zsucc y -> X.
+Proof.
 intros.
 apply H; apply Zsucc_inj.
 tauto.
@@ -32,6 +33,7 @@ theorem pred001 /\X /\x,y:Z ((x = y -> X) -> pred x = pred y -> X).
 *)
 
 Theorem pred001: forall (X: Prop) (x y:Z), (x = y -> X) -> Zpred x = Zpred y -> X.
+Proof.
 intros.
 apply H; apply int002.
 tauto.
@@ -43,6 +45,7 @@ theorem int013 /\n:N Z n.
 *)
 
 Theorem int013: forall (n: bN), (exists z:Z, z = n).
+Proof.
 intros.
 elim n.
 exists Z0.
@@ -56,6 +59,7 @@ Qed.
 (* integers normal form *)
 
 Theorem int014: forall (X:Z -> Prop) (n: Z), (X 0 -> (forall (m:Z), X m -> X (Zsucc m)) -> (forall (m:Z), X m -> X (Zpred m)) -> X n).
+Proof.
 intros.
 induction n.
 tauto.
@@ -105,6 +109,7 @@ theorem recint004 /\X,Y /\f,g:(Z => X => X) /\c:X /\n:Z X (recint c f g n).
 (* successor and predecessor *)
 
 Theorem succpred001: forall (n:Z), Zsucc (Zpred n) = Zpred (Zsucc n).
+Proof.
 intros.
 replace (Zsucc (Zpred n)) with n by Zsucc_pred.
 replace (Zpred (Zsucc n)) with n by Zpred_succ.
@@ -114,6 +119,7 @@ apply Zsucc_pred.
 Qed.
 
 Theorem succpred002: forall (n:Z), Zsucc n <> n.
+Proof.
 intros.
 cut (n <> Zsucc n).
 intuition.
@@ -121,12 +127,14 @@ apply Zsucc_discr.
 Qed.
 
 Theorem succpred003: forall (n:Z), Zpred n <> n.
+Proof.
 intros.
 apply Zlt_not_eq.
 apply Zlt_pred.
 Qed.
 
 Theorem succpred004: forall (n:Z), Zsucc (Zsucc n) <> n.
+Proof.
 intros.
 cut (n <> Zsucc (Zsucc n)).
 intuition.
@@ -136,6 +144,7 @@ apply Zlt_succ.
 Qed.
 
 Theorem succpred005: forall (n:Z), Zpred (Zpred n) <> n.
+Proof.
 intros.
 apply Zlt_not_eq.
 apply Zlt_trans with (Zpred n).
@@ -151,6 +160,7 @@ theorem one001 Z one.
 *)
 
 Theorem one002: 1 <> 0.
+Proof.
 discriminate.
 Qed.
 
@@ -161,26 +171,31 @@ theorem two001 Z two.
 *)
 
 Theorem two002: 2 <> 1.
+Proof.
 discriminate.
 Qed.
 
 Theorem two003: 2 <> 0.
+Proof.
 discriminate.
 Qed.
 
 (* addition *)
 
 Theorem plus001: forall (n:Z), n + 0 = n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus002: forall (n m:Z), (n + Zsucc m = Zsucc (n + m)).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus003: forall (n m:Z), (n + Zpred m = Zpred (n + m)).
+Proof.
 intros.
 unfold Zpred.
 ring.
@@ -191,39 +206,46 @@ theorem plus004 /\n,m:Z Z (n plus m).
 *)
 
 Theorem plus005: forall (n:Z), 0 + n = n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus006: forall (n m:Z), (Zsucc m + n = Zsucc (m + n)).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus007: forall (n m:Z), (Zpred m + n = Zpred (m + n)).
+Proof.
 intros.
 unfold Zpred.
 ring.
 Qed.
 
 Theorem plus008: forall (n m:Z), (n + m = m + n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus010: forall (m n v:Z), (v + m = v + n -> m = n).
+Proof.
 intros.
 apply Zplus_reg_l with v.
 exact H.
 Qed.
 
 Theorem plus011: forall (X: Prop) (m n v:Z), ((m = n -> X) -> v + m = v + n -> X).
+Proof.
 intros.
 apply H; apply plus010 with v.
 exact H0.
 Qed.
 
 Theorem plus012: forall (m n v:Z), (m + v = n + v -> m = n).
+Proof.
 intros.
 cut (-v + (m+v) = -v + (n+v)).
 rewrite Zplus_permute.
@@ -240,92 +262,110 @@ assumption.
 Qed.
 
 Theorem plus013: forall (X: Prop) (m n v:Z), ((m = n -> X) -> m + v = n + v -> X).
+Proof.
 intros.
 apply H; apply plus012 with v.
 exact H0.
 Qed.
 
 Theorem plus014: forall (x:Z), x + 1 = Zsucc x.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus015: forall (x:Z), 1 + x = Zsucc x.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus016: forall (x:Z), x + 2 = Zsucc (Zsucc x).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus017: forall (x:Z), 2 + x = Zsucc (Zsucc x).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus018: forall (x y z:Z), (x = y -> x + z = y + z).
+Proof.
 intros.
 apply Zplus_eq_compat; [ assumption | reflexivity ].
 Qed.
 
 Theorem plus019: forall (x y z:Z), (x = y -> z + x = z + y).
+Proof.
 intros.
 apply Zplus_eq_compat; [ reflexivity | assumption ].
 Qed.
 
 Theorem plus020: forall (m n v:Z), m + (n + v) = (m + n) + v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus021: forall (m n v:Z), m + (n + v) = (n + m) + v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus022: forall (m n v:Z), m + (n + v) = (m + v) + n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus023: forall (m n v:Z), m + (n + v) = (v + m) + n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus024: forall (m n v:Z), m + (n + v) = (n + v) + m.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus025: forall (m n v:Z), m + (n + v) = (v + n) + m.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus026: forall (m n v:Z), (m + n + v = m + v + n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus027: forall (m n v:Z), (m + n + v = n + m + v).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus028: forall (m n v:Z), (m + n + v = n + v + m).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus029: forall (m n v:Z), (m + n + v = v + m + n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem plus030: forall (m n v:Z), (m + n + v = v + n + m).
+Proof.
 intros.
 ring.
 Qed.
@@ -334,17 +374,20 @@ Qed.
 (* substraction *)
 
 Theorem sub001:forall (n:Z), n - 0 = n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub002:forall (n m:Z), (n - Zsucc m = Zpred (n - m)).
+Proof.
 intros.
 unfold Zpred; unfold Zsucc.
 ring.
 Qed.
 
 Theorem sub003:forall (n m:Z), (n - Zpred m = Zsucc (n - m)).
+Proof.
 intros.
 unfold Zpred; unfold Zsucc.
 ring.
@@ -355,63 +398,75 @@ theorem sub004 /\n,m:Z, Z (n sub m).
 *)
 
 Theorem sub005:forall (n:Z), 0 - n = - n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub006:forall (m n:Z), Zsucc m - n = Zsucc (m - n).
+Proof.
 intros.
 unfold Zsucc.
 ring.
 Qed.
 
 Theorem sub007:forall (m n:Z), Zpred m - n = Zpred (m - n).
+Proof.
 intros.
 unfold Zpred.
 ring.
 Qed.
 
 Theorem sub008:forall (m n v:Z), (m + n) - v = (m - v) + n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub009:forall (m n v:Z), (m - n) + v = m - (n - v).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub010:forall (m n v:Z), (m - n) - v = m - (n + v).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub011:forall (m n v:Z), (v - m - n = v - n - m).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub012:forall (m n v:Z), (v - (m - n) = v - m + n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub013:forall (m n v:Z), (v - (m + n) = v - m - n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub014:forall (m n v:Z), (v + (m - n) = v + m - n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem sub015:forall (m n v:Z), (m = n -> m - v = n - v).
+Proof.
 intros.
 intuition.
 Qed.
 
 Theorem sub016:forall (m n v:Z), (m = n -> m - v = n - v).
+Proof.
 intros.
 intuition.
 Qed.
@@ -420,17 +475,20 @@ Qed.
 (* multiplication *)
 
 Theorem mult001:forall (n:Z), n * 0 = 0.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult002:forall (n m:Z), (n * Zsucc m = n * m + n).
+Proof.
 intros.
 unfold Zsucc.
 ring.
 Qed.
 
 Theorem mult003:forall (n m:Z), (n * Zpred m = n * m - n).
+Proof.
 intros.
 unfold Zpred.
 ring.
@@ -441,98 +499,117 @@ theorem mult004 /\n,m:Z, Z (n mult m).
 *)
 
 Theorem mult005:forall (n:Z), (0 * n = 0).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult006:forall (m n:Z), (Zsucc m * n = m * n + n).
+Proof.
 intros.
 unfold Zsucc.
 ring.
 Qed.
 
 Theorem mult007:forall (m n:Z), (Zpred m * n = m * n - n).
+Proof.
 intros.
 unfold Zpred.
 ring.
 Qed.
 
 Theorem mult008:forall (m n:Z), (m * n = n * m).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult009:forall (m n v:Z), m * (n + v) = m * n + m * v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult010:forall (m n v:Z), (n + v) * m = n * m + v * m.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult011:forall (m n v:Z), m * (n - v) = m * n - m * v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult012:forall (m n v:Z), (m - n) * v = m * v - n * v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult013:forall (m n v:Z), m * (n * v) = (m * n) * v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult014:forall (m n v:Z), m * (n * v) = (m * v) * n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult015:forall (m n v:Z), m * (n * v) = (n * m) * v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult016:forall (m n v:Z), m * (n * v) = (n * v) * m.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult017:forall (m n v:Z), m * (n * v) = (v * m) * n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult018:forall (m n v:Z), m * (n * v) = (v * n) * m.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult019:forall (m n v:Z), m * n * v = m * v * n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult020:forall (m n v:Z), m * n * v = n * m * v.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult021:forall (m n v:Z), m * n * v = n * v * m.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult022:forall (m n v:Z), m * n * v = v * m * n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem mult023:forall (m n v:Z), m * n * v = v * n * m.
+Proof.
 intros.
 ring.
 Qed.
@@ -540,17 +617,20 @@ Qed.
 (* opposite *)
 
 Theorem opp001: - 0 = 0.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp002: forall (n:Z), - Zsucc n = Zpred (- n).
+Proof.
 intros.
 unfold Zsucc; unfold Zpred.
 ring.
 Qed.
 
 Theorem opp003: forall (n:Z), - Zpred n = Zsucc (- n).
+Proof.
 intros.
 unfold Zsucc; unfold Zpred.
 ring.
@@ -562,56 +642,67 @@ theorem opp004 /\n:Z Z (- n).
 *)
 
 Theorem opp005: forall (n:Z), - n = 0 - n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp006: forall (n:Z), - (- n) = n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp007: forall (m n:Z), (- m) + (- n) = - (m + n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp008: forall (m n:Z), - m + n = - (m - n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp009: forall (m n:Z), m + - n = m - n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp010: forall (m n:Z), - m - - n = n - m.
+Proof.
 intros.
 ring.
 Qed.
 
 (*
 Theorem opp011: forall (m n:Z), - m - n = m + n.
+Proof.
 Oops: this "claim" was wrong in bphox, whatever the priority of opp
 *)
 
 (*
 Theorem opp012: forall (m n:Z), m - - n = - (m + n).
+Proof.
 Oops: same as above.
 *)
 
 Theorem opp013: forall (m n:Z), - m * - n = m * n.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp014: forall (m n:Z), - m * n = - (m * n).
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem opp015: forall (m n:Z), m * - n = - (m * n).
+Proof.
 intros.
 ring.
 Qed.
@@ -625,11 +716,13 @@ claim div000 /\x,y:Z \/!z:Z (divP x y z).
 (* exponentiation *)
 
 Theorem exp001: forall (n:Z), n ^ 0 = 1.
+Proof.
 intros.
 ring.
 Qed.
 
 Theorem exp002: forall (n m:Z), m >= 0 -> n ^ (Zsucc m) = (n ^ m) * n.
+Proof.
 intros.
 unfold Zsucc.
 replace (n^(m+1)) with (n^m * n^1).
@@ -642,6 +735,7 @@ Qed.
 (* This one is hard, not much theorems to tackle in Coq's ZArith library
 TODO interesting
 Theorem exp003: forall (n m:Z), n ^ (Zpred m) = (n ^ m) / n.
+Proof.
 *)
 
 (* modulo *)
@@ -661,45 +755,54 @@ claim card004 /\X /\n:N ((card X = n) or (card X <= n) -> card X <= (succ n)).
 (* <= *)
 
 Theorem leq001: forall (n:Z), n <= n.
+Proof.
 intuition.
 Qed.
 
 Theorem leq002: forall (m n:Z), (0 <= 1).
+Proof.
 intuition.
 Qed.
 
 Theorem leq003: forall (m n:Z), (1 <= 2).
+Proof.
 intuition.
 Qed.
 
 Theorem leq004: forall (m n:Z), (m <= n -> Zsucc m <= Zsucc n).
+Proof.
 intros.
 omega.
 Qed.
 
 Theorem leq005: forall (m n:Z), (m <= n -> Zpred m <= Zpred n).
+Proof.
 intros.
 unfold Zpred.
 omega.
 Qed.
 
 Theorem leq006: forall (m n:Z), (m <= n -> m <= Zsucc n).
+Proof.
 intros.
 omega.
 Qed.
 
 Theorem leq007: forall (m n:Z), (m <= n -> Zpred m <= n).
+Proof.
 intros.
 unfold Zpred.
 omega.
 Qed.
 
 Theorem leq008: forall (m n v:Z), (m <= n -> n <= v -> m <= v).
+Proof.
 intros.
 omega.
 Qed.
 
 Theorem leq009: forall (m n:Z), (m <= n \/ n <= m).
+Proof.
 intros.
 elim (Ztrichotomy m n).
 intuition.
@@ -710,11 +813,13 @@ Qed.
 (* < *)
 
 Theorem lneq001: forall (m n:Z), (0 < 1).
+Proof.
 intros.
 omega.
 Qed.
 
 Theorem lneq002: forall (m n:Z), (1 < 2).
+Proof.
 intros.
 omega.
 Qed.

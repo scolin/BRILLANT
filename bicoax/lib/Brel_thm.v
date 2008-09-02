@@ -4,6 +4,7 @@ Require Export Brel_def.
 
 (* SC: this one is interesting, as it requires an inversion step at the end *)
 Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> In _ (rel _ _ B A) (inv _ _ R).
+Proof.
 intros.
 compute in H.
 induction H.
@@ -18,6 +19,7 @@ constructor; intuition.
 Qed.
 
 Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> Included _ (domain _ _ R) A.
+Proof.
 intros.
 induction H.
 compute in H |- *.
@@ -30,6 +32,7 @@ intuition.
 Qed.
 
 Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> Included _ (range _ _ R) B.
+Proof.
 intros.
 induction H.
 compute in H |- *.

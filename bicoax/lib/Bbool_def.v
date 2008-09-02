@@ -4,6 +4,7 @@
 
 (* 
 Theorems generated from the bool inductive datatype definition, in PhoX notation:
+Proof.
 B TRUE
 B FALSE
 /\X /\x (X TRUE -> X FALSE -> B x -> X x) (elimination principle)

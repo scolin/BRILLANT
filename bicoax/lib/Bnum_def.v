@@ -10,6 +10,7 @@ Open Scope Z_scope.
 
 (* The Z version involves more complicated stuff *)
 Theorem nat001: forall n: N, N0 <> (Nsucc n).
+Proof.
 intros.
 case n.
 discriminate.
@@ -17,14 +18,17 @@ intros; simpl; discriminate.
 Qed.
 
 Theorem nat002: forall (m n: N), Nsucc m = Nsucc n -> m = n. 
+Proof.
 apply Nsucc_inj.
 Qed.
 
 Theorem int001: forall (m n: Z), Zsucc m = Zsucc n -> m = n.
+Proof.
 apply Zsucc_inj.
 Qed.
 
 Theorem int002: forall (m n: Z), Zpred m = Zpred n -> m = n.
+Proof.
 intros.
 change (Zpos 1 + Zneg 1 + m = Zpos 1 + Zneg 1 + n) in |- *.
 do 2 rewrite <- Zplus_assoc; do 2 rewrite (Zplus_comm (Zneg 1)).
@@ -34,12 +38,14 @@ reflexivity.
 Qed.
 
 Theorem int003: forall (n: Z), Zsucc n <> Zpred n.
+Proof.
 intros.
 unfold Zsucc; unfold Zpred.
 omega.
 Qed.
 
 Theorem int004: forall (n: Z), Zpred (Zsucc n) = n.
+Proof.
 intros.
 unfold Zsucc; unfold Zpred.
 ring.

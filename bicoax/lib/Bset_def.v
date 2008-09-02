@@ -41,6 +41,7 @@ or something close.
 
 Here is an example illustrating it:
 Theorem truc: Included _ (fun x:nat => x >=1) (fun x:nat => x >=0).
+Proof.
 unfold Included.
 intros.
 compute in H.
@@ -54,6 +55,7 @@ Definition Comprehension (U:Type) (P:U->Prop):=P.
 
 (* Another example:
 Theorem test: In _ (Comprehension nat (fun x:nat => x=0)) 0.
+Proof.
 compute.
 Qed.
 *)
@@ -76,6 +78,7 @@ Require Export Powerset.
 
 (* Example:
 Theorem in_itself: In _ (Power_set nat (Full_set nat)) (Full_set nat).
+Proof.
 compute.
 constructor.
 auto with sets.
@@ -88,6 +91,7 @@ Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_se
 
 (* Example time:
 Theorem easy: forall (U:Type) (A: Ensemble U), Included _ (Power_set1 U A) (Power_set U A).
+Proof.
 intros.
 unfold Included.
 unfold Power_set1.
@@ -104,6 +108,7 @@ Definition Power_finite (U:Type) (A: Ensemble U) := Approximant U A.
 
 (* Example time, again:
 Theorem easyagain: forall (U: Type) (A: Ensemble U), Included _ (Power_finite U A) (Power_set U A).
+Proof.
 intros.
 unfold Included.
 unfold Power_finite.

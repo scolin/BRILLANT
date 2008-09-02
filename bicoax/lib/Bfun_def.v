@@ -65,6 +65,7 @@ Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: 
   forall (f: Ensemble (U*V)) (x: U), 
   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x ->
   Inhabited V (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
+Proof.
 intros.
 inversion H.
 inversion H1.
@@ -80,6 +81,7 @@ intuition.
 Qed.
 
 Definition Inhabitation: forall (V: Type) (P:V -> Prop), Inhabited V P -> inhabited V.
+Proof.
 intros.
 cut (ex (fun y => P y)).
 intros.
@@ -97,6 +99,7 @@ Definition nepfiui:=non_empty_partial_function_is_uniquely_inhabited.
 Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U), 
   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> forall (y:V), In _ f (x,y) -> unique (fun y => f (x,y)) y.
+Proof.
 intros.
 split.
 intuition.
@@ -108,6 +111,7 @@ Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: E
   forall (f: Ensemble (U*V)) (x: U), 
   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x ->
    inhabited V.
+Proof.
 intros.
 apply Inhabitation with (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
 apply non_empty_partial_function_is_uniquely_inhabited with A B; intuition.
@@ -131,6 +135,7 @@ Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: 
   (H: In (Ensemble (U * V)) (partial_function U V A B) f)
   (H1:  In _ (domain _ _ f) x),
   forall (y:V), In _ f (x,y) -> y = (app U V A B f x H H1).
+Proof.
 intros.
 unfold app.
 apply (iota_ind V (codomain_unique_inhabitation U V A B f x H H1) (fun y0:V => f(x,y0))).
