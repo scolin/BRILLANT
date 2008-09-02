@@ -5,6 +5,7 @@ FILES=\
  Bbool_def.v\
  Bbool_thm.v\
  Bnum_def.v\
+ Bnum_thm.v\
  Bmisc_thm.v\
  Blib.v
 

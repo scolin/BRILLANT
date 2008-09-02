@@ -96,3 +96,14 @@ end.
 Coercion Z_of_bNAT: bNAT >-> Z.
 Coercion Z_of_bINT: bINT >-> Z.
 
+Inductive bNATstar: Set :=
+  bNATstar_intro: forall (n: bNAT), n > 0 -> bNATstar.
+Function Z_of_bNATstar (n: bNATstar): Z :=
+match n with | bNATstar_intro m m_pos => Z_of_bNAT m end.
+Coercion Z_of_bNATstar: bNATstar >-> Z.
+
+Inductive bINTstar: Set :=
+  bINTstar_intro: forall (n: bINT), 0 <> n -> bINTstar.
+Function Z_of_bINTstar (n: bINTstar): Z :=
+match n with | bINTstar_intro m m_nonzero => Z_of_bINT m end.
+Coercion Z_of_bINTstar: bINTstar >-> Z.
