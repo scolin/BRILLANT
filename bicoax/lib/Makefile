@@ -5,6 +5,7 @@ FILES=\
  Bbool_def.v\
  Bbool_thm.v\
  Bnum_def.v\
+ Bmisc_thm.v\
  Blib.v
 
 #all: $(FILES:.v=.vo)
