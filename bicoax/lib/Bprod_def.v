@@ -2,6 +2,32 @@
 
 Require Export Bset_def.
 
+(* TODO: move id elsewhere. The organisation of the libraries is different from the BBook, 
+ which does not help in building things on top of one another *)
+
+Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
+  id_intro: forall (a: U), In U A a -> id U A (pair a a).
+
+Theorem testing: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id  U A) (id U B).
+unfold Included; intros.
+induction H0.
+constructor.
+apply H; intuition.
+Qed.
+
+Definition id2 (U:Type) (A: Ensemble U): Ensemble (prod U U) :=
+  Comprehension (prod U U) (fun p:(prod U U) => (
+    In U A (fst p) /\ (fst p = snd p)
+  )).
+
+Theorem testing2: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id2  U A) (id2 U B).
+unfold Included; intros.
+induction H0.
+constructor.
+apply H; intuition.
+assumption.
+Qed.
+
 Section Product_definitions.
 
   Parameter U V: Type.
@@ -36,6 +62,9 @@ intros.
 injection H.
 intuition.
 Qed.
+
+
+
 
 (* prj1 *)
 
