@@ -116,3 +116,31 @@ elim x.
 simpl.
 intuition.
 Qed.
+
+(* Trying to see about empty datatypes *)
+Require Export Infinite_sets.
+
+Theorem empty_datatype: forall (x y: Z), x > y -> 
+  (forall (interv_set:(Ensemble (interval x y))),
+      Included _ interv_set (Empty_set _)
+  ).
+intros.
+unfold Included.
+intros.
+elim x0; intros.
+absurd (x <= y).
+intuition.
+intuition.
+Qed.
+
+
+Theorem empty_set_datatype: forall (x y: Z), x > y -> 
+  (forall (interv_set:(Ensemble (interval x y))),
+      interv_set = (Empty_set _)
+  ).
+intros.
+apply Extensionality_Ensembles.
+split.
+apply empty_datatype; intuition.
+apply Included_Empty.
+Qed.
