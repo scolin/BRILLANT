@@ -3,6 +3,22 @@
 Require Export Bfun_def.
 
 (*
+Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
+  (H: In (Ensemble (U * V)) (partial_function U V A B) f) (x: U) (H1:  In _ (domain _ _ f) x),
+  exists! y, In _ B y /\ y = (app U V A B f x H H1).
+intros.
+exists (app U V A B f x H H1).
+split.
+ split; [ | reflexivity ].
+ unfold app.
+ apply (iota_ind V (codomain_unique_inhabitation U V A B f x H H1) (fun y0:V => f (x,y0))).
+ intros.
+ induction H.
+ induction H.
+ compute in H.
+*) 
+
+(*
 claim fun001 /\A,B /\f:(partial.function A B) /\x:A \/!y:B (appP f x y).
 claim fun002 /\A,B ((total.bijective A B) subseteq (total.injective A B)).
 claim fun003 /\A,B ((total.bijective A B) subseteq (total.surjective A B)).

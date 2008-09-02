@@ -59,160 +59,89 @@ def Infix[5.0] A "-->>" B = total.surjective A B.
 def Infix[5.0] A ">-->>" B = total.bijective A B.
 *)
 
-(* 
-Definition RelationalChoice_on :=
-  forall R:A->B->Prop,
-    (forall x : A, exists y : B, R x y) ->
-    (exists R' : A->B->Prop, subrelation R' R /\ forall x, exists! y, R' x y).
-*)
+(* Inhabited V (fun x : V => In V B x /\ (forall y : V, In V B y -> x = y)) *)
 
-(* Taken from ClassicalDefiniteDescription of Logic/ChoiceFacts *)
-Definition Def (A: Type) := 
-  forall P:A->Prop,
-    A -> { x:A | (exists! x, P x) -> P x }.
-
-(* TODO: still need to think this one thouroughly *)
-(* SC: look into Init/Specif, with the definition of sig *)
-
-Axiom app_rec:forall (U V:Type) (A: Ensemble U) (B: Ensemble V), 
-  forall (P: Ensemble (U*V) -> U -> Type),
-  (forall (f: Ensemble (U*V)) (x: U),  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> P f x) ->
-  forall  (f: Ensemble (U*V)) (x: U), P f x.
-
-Inductive app_spec (U V: Type) (A: Ensemble U) (B: Ensemble V): (Ensemble (U*V)) -> U -> V -> Prop :=
-  app_intro: forall (f: Ensemble (U*V)) (x: U) (y: V), 
-  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> (f (x,y)) -> app_spec U V A B f x y.
-
-Theorem app_ex: forall (U V:Type) (A: Ensemble U) (B: Ensemble V), 
-  forall (f: Ensemble (U*V)) (x: U), {y: V | app_spec U V A B f x y}.
+Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+  forall (f: Ensemble (U*V)) (x: U), 
+  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x ->
+  Inhabited V (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
 intros.
-pattern f, x in |- *.
-apply app_rec with U V A B.
+inversion H.
+inversion H1.
+inversion H0.
+compute in H4.
+constructor 1 with (x0).
+split.
+intuition.
 intros.
-
-cut (exists y:V, f0 (x0,y)).
-intros.
-
-cut (forall z:V, f0 (x0, z) -> {y : V | app_spec U V A B f0 x0 y}).
-intros.
-apply (ex_ind X).
-
-
-generalize (ex_ind (forall z:V, f (x, z) -> {y:V | app_spec U V A B f0 x0 y}))
-
-
-eapply ex_ind.
-
-Check ex_ind.
-cut (forall z:V, f0 (x0, z)).
-intros.
-
-
-
-cut ( (forall z:V, f0(x0,z)) -> {y : V | app_spec U V A B f0 x0 y}).
-intros.
-apply X.
-intros.
-elim H1.
-intros.
-
-
-apply (ex_ind V (fun z:V => f (x,z)) ({y:V | app_spec U V A B f0 x0 y})).
-
-generalize (ex_ind).
-intros.
-generalize (H2 V (fun z:V => f(x,z)) (forall (z:V), In _ f (x,z) -> z = )).
-intros.
-(forall (z:V), In _ f (x,z) -> z = y)
-
-
-elim H1.
-
-induction H.
-apply partial_function_ind with H.
-
-
-
-Definition app (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U) :=
-  proj1_sig (app_ex U V A B f x).
-
-Check app.
-
-Axiom images_rec: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U),
-  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> exists! y: V, f (x,y).
-
-Axiom is_a_function: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (P: Ensemble (U*V) -> U -> Type),
-  (forall (f: Ensemble (U*V)) (x: U), In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> P f x) -> 
-  forall (f: Ensemble (U*V)) (x: U), P f x.
-
-Inductive pfun_app (U V: Type) (A: Ensemble U) (B: Ensemble V):  (Ensemble (U*V)) -> U -> V -> Prop:= 
-  pfun_app_intro: forall (f: Ensemble (U*V)) (x: U) (y: V),
-   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> (f (x,y)) -> pfun_app U V A B f x y.
-
-Theorem image_of: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U), 
-  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> { y:V | pfun_app U V A B f x y}.
-intros.
-compute in H.
-pattern f, x.
-apply pfun_app_ind with U V A B.
-elim H.
-
-apply 
-
-generalize (partial_function_ind U V A B).
-intros.
-compute in H.
-compute in H0.
-cut (V).
-intros.
-exists X.
-constructor.
+apply H2 with x.
 intuition.
 intuition.
-
-elimtype H0.
-Check H0.
-generalize (ex_ind); intros.
-elim H0.
-
-Check H0.
-exists y.
-
-
-Check partial_function_ind.
-
-
-Theorem image_of: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U), 
-  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> { y:V | f (x,y)}.
-intros.
-pattern f,x in |- *.
-apply (is_a_function U V A B).
-
-Check images_rec.
-
-
-Definition app (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U) 
-  (H: In (Ensemble (U * V)) (partial_function U V A B) f) :=
-  proj1_sig (image_of U V A B f x H).
-
-Print app.
-Check app.
-
-Theorem stuff: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
-  In (Ensemble (U * V)) (partial_function U V A B) f -> forall (x:U), In _ (domain _ _ f) x -> exists! y:V, f (x,y).
-intros.
-induction H.
-induction H0.
-exists (x0).
-unfold unique.
-split; [ intuition | ].
-intros.
-apply H1 with x; intuition.
 Qed.
 
+Definition Inhabitation: forall (V: Type) (P:V -> Prop), Inhabited V P -> inhabited V.
+intros.
+cut (ex (fun y => P y)).
+intros.
+elim H0.
+intros.
+constructor 1.
+apply x.
+elim H.
+intros.
+exists x; intuition.
+Qed.
 
-(* 
-def appP f x y = (f (x,y)).
+Definition nepfiui:=non_empty_partial_function_is_uniquely_inhabited.
 
-def lInfix [4.95] f "app" x = Def \y (appP f x y).
+Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+  forall (f: Ensemble (U*V)) (x: U), 
+  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> forall (y:V), In _ f (x,y) -> unique (fun y => f (x,y)) y.
+intros.
+split.
+intuition.
+induction H.
+intros; apply H2 with x; intuition.
+Qed.
+
+Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+  forall (f: Ensemble (U*V)) (x: U), 
+  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x ->
+   inhabited V.
+intros.
+apply Inhabitation with (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
+apply non_empty_partial_function_is_uniquely_inhabited with A B; intuition.
+Qed.
+
+(* This definition of app is more restrictive than the "app" of bphox:
+  - You must give a proof that the given relation is a partial function
+  - You must give a proof that the given element inhabits the domain (implying that the domain is non-empty, btw)
+  This corresponds exactly to the definition of function application of the BBook.
+  It will probably be a bit more cumbersome to use but the right theorems and a few tactics should alleviate 
+  this problem elegantly.
 *)
+
+Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) 
+  (is_partial_function: In _ (partial_function U V A B) f) (element_in_domain: In _ (domain _ _ f) x) :=
+  iota V
+     (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)
+     (fun y:V => f (x,y)).
+
+Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
+  (H: In (Ensemble (U * V)) (partial_function U V A B) f)
+  (H1:  In _ (domain _ _ f) x),
+  forall (y:V), In _ f (x,y) -> y = (app U V A B f x H H1).
+intros.
+unfold app.
+apply (iota_ind V (codomain_unique_inhabitation U V A B f x H H1) (fun y0:V => f(x,y0))).
+intros.
+induction H.
+apply H3 with x.
+intuition.
+firstorder.
+induction H.
+exists y.
+split.
+intuition.
+firstorder.
+Qed.

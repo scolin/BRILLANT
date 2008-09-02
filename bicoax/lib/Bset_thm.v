@@ -554,3 +554,65 @@ intros.
 auto with sets.
 Qed.
 
+
+(* 
+Here follow some theorems for easier manipulation of the axiom of choice/definite description.
+Most if nota all are taken from Pierre Casteran's Epsilon.v, with modifications
+to accomodate for non-implicit arguments
+*)
+
+
+Theorem epsilon_ind :
+   forall (A:Type)(i : inhabited A)(P:A->Prop)
+          (Q:A->Prop), (exists x,  P x)->
+                       (forall x : A, P x -> Q x) ->
+                       Q (epsilon  i P).
+Proof.
+ intros A a  P Q exP P_Q.
+ apply P_Q.
+  apply epsilon_spec; assumption.
+Qed.
+
+Lemma iota_e : forall (A:Type) (i: inhabited A) (P : A -> Prop),
+                     ex (unique P) ->
+                     unique P (iota A i P).
+Proof.
+ intros A a P  H; unfold iota.
+ apply epsilon_ind;auto.
+Qed.
+
+Lemma  iota_e_weak : forall (A:Type) (i: inhabited A) (P : A -> Prop),
+                     ex (unique P) ->
+                      P (iota A i P).
+Proof.
+ intros.
+ case (iota_e A i P H).
+ auto.
+Qed.
+
+Theorem iota_ind :
+   forall (A:Type)(i: inhabited A)(P:A->Prop)
+          (Q:A->Prop),
+                      (forall b : A, unique P b -> Q b) ->
+                       ex (unique P) ->
+                       Q (iota A i P).
+Proof.
+  intros A a P Q H (x,H0).
+ apply H.
+apply iota_e.
+  exists x;auto.
+Qed.
+
+Theorem iota_ind_weak :  forall (A:Type)(i: inhabited A)(P:A->Prop)
+          (Q:A->Prop),
+              (forall b : A,  P b -> Q b) ->
+              ex (unique P) ->
+              Q (iota A i P).
+Proof.
+ intros.
+ apply H.
+ apply iota_e_weak.
+ auto.
+Qed.
+
+
