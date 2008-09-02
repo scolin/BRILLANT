@@ -621,44 +621,117 @@ intros.
 ring.
 Qed.
 
-
-(*
+(* TODO
 division
 claim div000 /\x,y:Z \/!z:Z (divP x y z).
+*)
 
+(*
 exponentiation
-theorem exp001 /\n:Z n exp zero = one.
-theorem exp002 /\n,m:Z (n exp succ m = n exp m mult n).
-theorem exp003 /\n,m:Z (n exp pred m = n exp m div n).
+*)
 
-modulo
+Theorem exp001: forall (n:Z), n ^ 0 = 1.
+intros.
+ring.
+Qed.
 
-odd
+Theorem exp002: forall (n m:Z), m >= 0 -> n ^ (Zsucc m) = (n ^ m) * n.
+intros.
+unfold Zsucc.
+replace (n^(m+1)) with (n^m * n^1).
+ring.
+symmetry; apply Zpower_exp.
+assumption.
+intuition.
+Qed.
 
-even
+(* This one is hard, not much theorems to tackle in Coq's ZArith library
+TODO interesting
+Theorem exp003: forall (n m:Z), n ^ (Zpred m) = (n ^ m) / n.
+*)
 
+(* modulo *)
+
+(* odd *)
+
+(* even *)
+
+(* TODO: move card to the theorems about sets 
 card
 claim card001 card emptyset = zero.
 claim card002 card emptyset <= one. 
 claim card003 /\x (card (singleton x) = one).
 claim card004 /\X /\n:N ((card X = n) or (card X <= n) -> card X <= (succ n)).
-TODO: card in a set-related library
+*)
 
+(*
 <=
-theorem leq001 /\n:Z n <= n.
-theorem leq002 /\m,n:Z (zero <= one).
-theorem leq003 /\m,n:Z (one <= two).
-claim leq004 /\m,n:Z (m <= n -> succ m <= succ n).
-claim leq005 /\m,n:Z (m <= n -> pred m <= pred n).
-claim leq006 /\m,n:Z (m <= n -> m <= succ n).
-claim leq007 /\m,n:Z (m <= n -> pred m <= n).
-claim leq008 /\m,n,v:Z (m <= n -> n <= v -> m <= v).
-claim leq009 /\m,n:Z (m <= n or n <= m).
+*)
 
+Theorem leq001: forall (n:Z), n <= n.
+intuition.
+Qed.
+
+Theorem leq002: forall (m n:Z), (0 <= 1).
+intuition.
+Qed.
+
+Theorem leq003: forall (m n:Z), (1 <= 2).
+intuition.
+Qed.
+
+Theorem leq004: forall (m n:Z), (m <= n -> Zsucc m <= Zsucc n).
+intros.
+omega.
+Qed.
+
+Theorem leq005: forall (m n:Z), (m <= n -> Zpred m <= Zpred n).
+intros.
+unfold Zpred.
+omega.
+Qed.
+
+Theorem leq006: forall (m n:Z), (m <= n -> m <= Zsucc n).
+intros.
+omega.
+Qed.
+
+Theorem leq007: forall (m n:Z), (m <= n -> Zpred m <= n).
+intros.
+unfold Zpred.
+omega.
+Qed.
+
+Theorem leq008: forall (m n v:Z), (m <= n -> n <= v -> m <= v).
+intros.
+omega.
+Qed.
+
+Theorem leq009: forall (m n:Z), (m <= n \/ n <= m).
+intros.
+elim (Ztrichotomy m n).
+intuition.
+intuition.
+Qed.
+
+
+
+(*
 <
-theorem lneq001 /\m,n:Z (zero < one).
-theorem lneq002 /\m,n:Z (one < two).
+*)
 
+Theorem lneq001: forall (m n:Z), (0 < 1).
+intros.
+omega.
+Qed.
+
+Theorem lneq002: forall (m n:Z), (1 < 2).
+intros.
+omega.
+Qed.
+
+
+(*TODO: stuff
 inf
 claim inf001 /\X \/!x (infP X x).
 
