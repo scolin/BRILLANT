@@ -9,15 +9,27 @@ Section Relations_definitions.
 
 (* relation *)
 
+(* def relation A B R = R subseteq (A times B). *)
+
 (* domain *)
+
+(* def dom R = \x \/y R (x,y). *)
 
 (* range *)
 
+(* def ran R = \y \/x R (x,y). *)
+
 (* converse *)
+
+(* def inv R = \c /\x,y (R (x,y) -> c = (y,x)). *)
 
 (* composition *)
 
+(* def rInfix R ";" S = \c /\x,y,z (R (x,y) & S (y,z) -> c = (x,z)). *)
+
 (* identity *)
+
+(* def id S = \c /\x:S c = (x,x).  *)
 
 (* domain restriction *)
 
