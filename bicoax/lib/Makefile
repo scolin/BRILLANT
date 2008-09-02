@@ -12,6 +12,10 @@ FILES=\
  Bprod_thm.v\
  Brel_def.v\
  Brel_thm.v\
+ Bfun_def.v\
+ Bfun_thm.v\
+ Bseq_def.v\
+ Bseq_thm.v\
  Bmisc_thm.v\
  Blib.v
 
