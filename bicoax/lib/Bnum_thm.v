@@ -331,48 +331,218 @@ Qed.
 
 (*
 substraction
-theorem sub001 /\n:Z n sub zero = n.
-theorem sub002 /\n,m:Z (n sub succ m = pred (n sub m)).
-theorem sub003 /\n,m:Z (n sub pred m = succ (n sub m)).
-theorem sub004 /\n,m:Z Z (n sub m).
-theorem sub005 /\n:Z zero sub n = opp n.
-theorem sub006 /\m,n:Z succ m sub n = succ (m sub n).
-theorem sub007 /\m,n:Z pred m sub n = pred (m sub n).
-theorem sub008 /\m,n,v:Z (m plus n) sub v = (m sub v) plus n.
-theorem sub009 /\m,n,v:Z (m sub n) plus v = m sub (n sub v).
-theorem sub010 /\m,n,v:Z (m sub n) sub v = m sub (n plus v).
-theorem sub011 /\m,n,v:Z (v sub m sub n = v sub n sub m).
-theorem sub012 /\m,n,v:Z (v sub (m sub n) = v sub m plus n).
-theorem sub013 /\m,n,v:Z (v sub (m plus n) = v sub m sub n).
-theorem sub014 /\m,n,v:Z (v plus (m sub n) = v plus m sub n).
-theorem sub015 /\m,n,v:Z (m = n -> m sub v = n sub v).
-theorem sub016 /\m,n,v:Z (m = n -> m sub v = n sub v).
+*)
 
+
+Theorem sub001:forall (n:Z), n - 0 = n.
+intros.
+ring.
+Qed.
+
+Theorem sub002:forall (n m:Z), (n - Zsucc m = Zpred (n - m)).
+intros.
+unfold Zpred; unfold Zsucc.
+ring.
+Qed.
+
+Theorem sub003:forall (n m:Z), (n - Zpred m = Zsucc (n - m)).
+intros.
+unfold Zpred; unfold Zsucc.
+ring.
+Qed.
+
+(* Not useful
+theorem sub004 /\n,m:Z, Z (n sub m).
+*)
+
+Theorem sub005:forall (n:Z), 0 - n = - n.
+intros.
+ring.
+Qed.
+
+Theorem sub006:forall (m n:Z), Zsucc m - n = Zsucc (m - n).
+intros.
+unfold Zsucc.
+ring.
+Qed.
+
+Theorem sub007:forall (m n:Z), Zpred m - n = Zpred (m - n).
+intros.
+unfold Zpred.
+ring.
+Qed.
+
+Theorem sub008:forall (m n v:Z), (m + n) - v = (m - v) + n.
+intros.
+ring.
+Qed.
+
+Theorem sub009:forall (m n v:Z), (m - n) + v = m - (n - v).
+intros.
+ring.
+Qed.
+
+Theorem sub010:forall (m n v:Z), (m - n) - v = m - (n + v).
+intros.
+ring.
+Qed.
+
+Theorem sub011:forall (m n v:Z), (v - m - n = v - n - m).
+intros.
+ring.
+Qed.
+
+Theorem sub012:forall (m n v:Z), (v - (m - n) = v - m + n).
+intros.
+ring.
+Qed.
+
+Theorem sub013:forall (m n v:Z), (v - (m + n) = v - m - n).
+intros.
+ring.
+Qed.
+
+Theorem sub014:forall (m n v:Z), (v + (m - n) = v + m - n).
+intros.
+ring.
+Qed.
+
+Theorem sub015:forall (m n v:Z), (m = n -> m - v = n - v).
+intros.
+intuition.
+Qed.
+
+Theorem sub016:forall (m n v:Z), (m = n -> m - v = n - v).
+intros.
+intuition.
+Qed.
+
+
+(*
 multiplication
-theorem mult001 /\n:Z n mult zero = zero.
-theorem mult002 /\n,m:Z (n mult succ m = n mult m plus n).
-theorem mult003 /\n,m:Z (n mult pred m = n mult m sub n).
-theorem mult004 /\n,m:Z Z (n mult m).
-theorem mult005 /\n:Z (zero mult n = zero).
-theorem mult006 /\m,n:Z (succ m mult n = m mult n plus n).
-theorem mult007 /\m,n:Z (pred m mult n = m mult n sub n).
-theorem mult008 /\m,n:Z (m mult n = n mult m).
-theorem mult009 /\m,n,v:Z m mult (n plus v) = m mult n plus m mult v.
-theorem mult010 /\m,n,v:Z (n plus v) mult m = n mult m plus v mult m.
-theorem mult011 /\m,n,v:Z m mult (n sub v) = m mult n sub m mult v.
-theorem mult012 /\m,n,v:Z (m sub n) mult v = m mult v sub n mult v.
-theorem mult013 /\m,n,v:Z m mult (n mult v) = (m mult n) mult v.
-theorem mult014 /\m,n,v:Z m mult (n mult v) = (m mult v) mult n.
-theorem mult015 /\m,n,v:Z m mult (n mult v) = (n mult m) mult v.
-theorem mult016 /\m,n,v:Z m mult (n mult v) = (n mult v) mult m.
-theorem mult017 /\m,n,v:Z m mult (n mult v) = (v mult m) mult n.
-theorem mult018 /\m,n,v:Z m mult (n mult v) = (v mult n) mult m.
-theorem mult019 /\m,n,v:Z m mult n mult v = m mult v mult n.
-theorem mult020 /\m,n,v:Z m mult n mult v = n mult m mult v.
-theorem mult021 /\m,n,v:Z m mult n mult v = n mult v mult m.
-theorem mult022 /\m,n,v:Z m mult n mult v = v mult m mult n.
-theorem mult023 /\m,n,v:Z m mult n mult v = v mult n mult m.
+*)
 
+Theorem mult001:forall (n:Z), n * 0 = 0.
+intros.
+ring.
+Qed.
+
+Theorem mult002:forall (n m:Z), (n * Zsucc m = n * m + n).
+intros.
+unfold Zsucc.
+ring.
+Qed.
+
+Theorem mult003:forall (n m:Z), (n * Zpred m = n * m - n).
+intros.
+unfold Zpred.
+ring.
+Qed.
+
+(* Not useful
+theorem mult004 /\n,m:Z, Z (n mult m).
+*)
+
+Theorem mult005:forall (n:Z), (0 * n = 0).
+intros.
+ring.
+Qed.
+
+Theorem mult006:forall (m n:Z), (Zsucc m * n = m * n + n).
+intros.
+unfold Zsucc.
+ring.
+Qed.
+
+Theorem mult007:forall (m n:Z), (Zpred m * n = m * n - n).
+intros.
+unfold Zpred.
+ring.
+Qed.
+
+Theorem mult008:forall (m n:Z), (m * n = n * m).
+intros.
+ring.
+Qed.
+
+Theorem mult009:forall (m n v:Z), m * (n + v) = m * n + m * v.
+intros.
+ring.
+Qed.
+
+Theorem mult010:forall (m n v:Z), (n + v) * m = n * m + v * m.
+intros.
+ring.
+Qed.
+
+Theorem mult011:forall (m n v:Z), m * (n - v) = m * n - m * v.
+intros.
+ring.
+Qed.
+
+Theorem mult012:forall (m n v:Z), (m - n) * v = m * v - n * v.
+intros.
+ring.
+Qed.
+
+Theorem mult013:forall (m n v:Z), m * (n * v) = (m * n) * v.
+intros.
+ring.
+Qed.
+
+Theorem mult014:forall (m n v:Z), m * (n * v) = (m * v) * n.
+intros.
+ring.
+Qed.
+
+Theorem mult015:forall (m n v:Z), m * (n * v) = (n * m) * v.
+intros.
+ring.
+Qed.
+
+Theorem mult016:forall (m n v:Z), m * (n * v) = (n * v) * m.
+intros.
+ring.
+Qed.
+
+Theorem mult017:forall (m n v:Z), m * (n * v) = (v * m) * n.
+intros.
+ring.
+Qed.
+
+Theorem mult018:forall (m n v:Z), m * (n * v) = (v * n) * m.
+intros.
+ring.
+Qed.
+
+Theorem mult019:forall (m n v:Z), m * n * v = m * v * n.
+intros.
+ring.
+Qed.
+
+Theorem mult020:forall (m n v:Z), m * n * v = n * m * v.
+intros.
+ring.
+Qed.
+
+Theorem mult021:forall (m n v:Z), m * n * v = n * v * m.
+intros.
+ring.
+Qed.
+
+Theorem mult022:forall (m n v:Z), m * n * v = v * m * n.
+intros.
+ring.
+Qed.
+
+Theorem mult023:forall (m n v:Z), m * n * v = v * n * m.
+intros.
+ring.
+Qed.
+
+
+
+(*
 opposite
 theorem opp001 opp zero = zero.
 theorem opp002 /\n:Z opp succ n = pred (opp n).
