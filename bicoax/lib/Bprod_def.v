@@ -63,23 +63,37 @@ injection H.
 intuition.
 Qed.
 
-
-
-
 (* prj1 *)
 
-(*TODO def Prefix [4.75] "prj1" C = \x /\c:C (x = (fst c)). *)
+Definition prj1 (C: Ensemble (prod U V)) (x: prod U V) : U := fst x.
 
 (* prj2 *)
 
-(* TODO def Prefix [4.75] "prj2" C = \y /\c:C (y = (snd c)). *)
+Definition prj2 (C: Ensemble (prod U V)) (x: prod U V) : V := snd x.
+
+End Product_definitions.
 
 (* direct product *)
+(* SC: I have the feeling basic operators, even if defined upon simpler constructs,
+should be defined through an Inductive declaration, it might make proofs cleaner. 
+Probably at the cost of simplicity, as different inductive datatypes can not be made equal.
+*)
 
-(* TODO def rInfix R "><" S = \c /\x \/y,z  (R (x,y) & S (x,z) -> c = y,z). *)
+Inductive direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)): Ensemble (prod S (prod U V)) :=
+  direct_product_intro: forall (x: S) (y: U) (z: V), 
+     In (prod S U) f (x,y) -> In (prod S V) g (x,z) -> direct_product S U V f g (x, (y, z)).
+
+Definition direct_product2 (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)) :=
+ fun p:(prod S (prod U V)) => In _ f (pair (fst p) (fst (snd p))) /\ In _ g (pair (fst p) (snd (snd p))).
 
 (* parallel product *)
 
-(* TODO def Infix h "||" k =  \c /\x,a \/y,b (h (x,y) & k (a,b) -> c = y,b). *)
+Inductive parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
+  parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V),
+    In (prod S U) h (x,z) -> In (prod T V) k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
 
-End Product_definitions.
+Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)) :=
+  fun p:(prod (prod S T) (prod U V)) => 
+    In _ h ((fst (fst p)), (fst (snd p)))
+  /\ In _ k ((snd (fst p)), (snd (snd p))).
+
