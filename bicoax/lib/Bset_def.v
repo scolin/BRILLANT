@@ -59,9 +59,9 @@ Qed.
 
 (* minus: see Setminus *)
 
-(* Union *)
+(* Union: TODO *)
 
-(* Inter *)
+(* Inter: TODO *)
 
 
 Require Export Powerset.
