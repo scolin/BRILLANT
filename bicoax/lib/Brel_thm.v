@@ -1,13 +1,48 @@
 (* Library of theorems about set relations *)
 
 Require Export Brel_def.
-Require Export Bset_thm.
-Require Export Bprod_thm.
 
-(*
-claim rel001 /\A,B /\R:(relation A B) (inv R) in (relation B A).
-claim rel005 /\A,B /\R:(relation A B) (dom R) subseteq A.
-claim rel006 /\A,B /\R:(relation A B) (ran R) subseteq B.
+(* SC: this one is interesting, as it requires an inversion step at the end *)
+Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> In _ (rel _ _ B A) (inv _ _ R).
+intros.
+compute in H.
+induction H.
+compute in H.
+compute; constructor; compute.
+intros.
+induction x.
+generalize (H (b,a) H0).
+intros.
+inversion H1.
+constructor; intuition.
+Qed.
+
+Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> Included _ (domain _ _ R) A.
+intros.
+induction H.
+compute in H |- *.
+intros.
+elim H0; intros.
+generalize (H (x,x0) H1).
+intros.
+inversion H2.
+intuition.
+Qed.
+
+Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> Included _ (range _ _ R) B.
+intros.
+induction H.
+compute in H |- *.
+intros.
+elim H0; intros.
+generalize (H (x0,x) H1).
+intros.
+inversion H2.
+intuition.
+Qed.
+
+(* TODO: well-foundedness. The following commented claims from bphox seem a bit rushed :-P
+The well-foundedness theorems of Coq seem general enough to deal directly with it
 *)
 
 (*
