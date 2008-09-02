@@ -59,7 +59,29 @@ def Infix[5.0] A "-->>" B = total.surjective A B.
 def Infix[5.0] A ">-->>" B = total.bijective A B.
 *)
 
-(* TODO: need to think this one thouroughly
+(* 
+Definition RelationalChoice_on :=
+  forall R:A->B->Prop,
+    (forall x : A, exists y : B, R x y) ->
+    (exists R' : A->B->Prop, subrelation R' R /\ forall x, exists! y, R' x y).
+*)
+
+(* Taken from ClassicalDefiniteDescription of Logic/ChoiceFacts *)
+Definition Def (A: Type) := 
+  forall P:A->Prop,
+    A -> { x:A | (exists! x, P x) -> P x }.
+
+(* TODO: still need to think this one thouroughly *)
+Definition appP (U V: Type) := 
+  fun f:(U*V) -> Prop => fun x : U => fun y : V => f (x,y).
+
+Definition app (U V:Type) :=
+  fun f:(U*V)->Prop => fun x:U => Def V.
+Check app.
+
+Def  V (fun y => f (x,y)).
+
+(* 
 def appP f x y = (f (x,y)).
 
 def lInfix [4.95] f "app" x = Def \y (appP f x y).
