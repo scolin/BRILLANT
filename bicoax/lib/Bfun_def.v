@@ -9,14 +9,14 @@ s +-> t == {r | r : s <-> t /\ (r~;r) <: id(t)}
 Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   partial_fun_intro : forall (f: Ensemble (U*V)),
     In _ (rel U V A B) f 
-  -> (forall (x: U) (y z:V), In _ f (x,y) -> In _ f (x,z) -> y=z)
+  -> (forall (x: U) (y: V), In _ f (x,y) -> (forall (z: V), In _ f (x,z) -> y=z))
   -> partial_function U V A B f.
 
 (* This one is similar (the type seems different but deep down it is the same) *)
 Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
   fun f:(Ensemble (U*V)) => 
   (   In _ (rel U V A B) f 
-  /\ forall (x: U) (y z:V), In _ f (x,y) -> In _ f (x,z) -> y=z).
+  /\ forall (x: U) (y: V), In _ f (x,y) -> (forall (z: V), In _ f (x,z) -> y=z)).
 
 Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V) :=
   fun f:(Ensemble (U*V)) => 
@@ -73,6 +73,70 @@ Definition Def (A: Type) :=
 
 (* TODO: still need to think this one thouroughly *)
 (* SC: look into Init/Specif, with the definition of sig *)
+
+Axiom app_rec:forall (U V:Type) (A: Ensemble U) (B: Ensemble V), 
+  forall (P: Ensemble (U*V) -> U -> Type),
+  (forall (f: Ensemble (U*V)) (x: U),  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> P f x) ->
+  forall  (f: Ensemble (U*V)) (x: U), P f x.
+
+Inductive app_spec (U V: Type) (A: Ensemble U) (B: Ensemble V): (Ensemble (U*V)) -> U -> V -> Prop :=
+  app_intro: forall (f: Ensemble (U*V)) (x: U) (y: V), 
+  In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> (f (x,y)) -> app_spec U V A B f x y.
+
+Theorem app_ex: forall (U V:Type) (A: Ensemble U) (B: Ensemble V), 
+  forall (f: Ensemble (U*V)) (x: U), {y: V | app_spec U V A B f x y}.
+intros.
+pattern f, x in |- *.
+apply app_rec with U V A B.
+intros.
+
+cut (exists y:V, f0 (x0,y)).
+intros.
+
+cut (forall z:V, f0 (x0, z) -> {y : V | app_spec U V A B f0 x0 y}).
+intros.
+apply (ex_ind X).
+
+
+generalize (ex_ind (forall z:V, f (x, z) -> {y:V | app_spec U V A B f0 x0 y}))
+
+
+eapply ex_ind.
+
+Check ex_ind.
+cut (forall z:V, f0 (x0, z)).
+intros.
+
+
+
+cut ( (forall z:V, f0(x0,z)) -> {y : V | app_spec U V A B f0 x0 y}).
+intros.
+apply X.
+intros.
+elim H1.
+intros.
+
+
+apply (ex_ind V (fun z:V => f (x,z)) ({y:V | app_spec U V A B f0 x0 y})).
+
+generalize (ex_ind).
+intros.
+generalize (H2 V (fun z:V => f(x,z)) (forall (z:V), In _ f (x,z) -> z = )).
+intros.
+(forall (z:V), In _ f (x,z) -> z = y)
+
+
+elim H1.
+
+induction H.
+apply partial_function_ind with H.
+
+
+
+Definition app (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U) :=
+  proj1_sig (app_ex U V A B f x).
+
+Check app.
 
 Axiom images_rec: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U),
   In _ (partial_function U V A B) f -> In _ (domain _ _ f) x -> exists! y: V, f (x,y).
