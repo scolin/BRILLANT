@@ -107,10 +107,13 @@ Qed.
 Implicit Arguments Singleton [U].
 
 (* union: see Union *)
+Implicit Arguments Union [U].
 
 (* inter: see Intersection *)
+Implicit Arguments Intersection [U].
 
 (* minus: see Setminus *)
+Implicit Arguments Setminus [U].
 
 (* Union: TODO *)
 
@@ -396,7 +399,7 @@ Qed.
 
 (* union *)
 
-Theorem union001: forall (U: Type) (A B: Ensemble U) (x: U),  (In (Union U A B) x) <-> (A x \/ B x).
+Theorem union001: forall (U: Type) (A B: Ensemble U) (x: U),  (In (Union A B) x) <-> (A x \/ B x).
 Proof.
 compute.
 split.
@@ -409,32 +412,32 @@ intuition.
 right; intuition.
 Qed.
 
-Theorem union002: forall (U: Type) (A B: Ensemble U), (Union U A B) = (Union U B A).
+Theorem union002: forall (U: Type) (A B: Ensemble U), (Union A B) = (Union B A).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union003: forall (U: Type) (A B C: Ensemble U),  (Union U A (Union U B C)) = (Union U (Union U A B) C).
+Theorem union003: forall (U: Type) (A B C: Ensemble U),  (Union A (Union B C)) = (Union (Union A B) C).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union004: forall (U: Type) (A: Ensemble U), (Union U A A) = A.
+Theorem union004: forall (U: Type) (A: Ensemble U), (Union A A) = A.
 Proof.
 apply Union_idempotent.
 Qed.
 
 (* union + emptyset *)
 
-Theorem union005: forall (U: Type) (A: Ensemble U), (Union U A (Empty_set U)) = A.
+Theorem union005: forall (U: Type) (A: Ensemble U), (Union A (Empty_set U)) = A.
 Proof.
 intros.
 auto 6 with sets.
 Qed.
 
-Theorem union006: forall (U: Type) (A: Ensemble U), (Union U (Empty_set U) A) = A.
+Theorem union006: forall (U: Type) (A: Ensemble U), (Union (Empty_set U) A) = A.
 Proof.
 intros.
 auto with sets.
@@ -442,25 +445,25 @@ Qed.
 
 (* union + subseteq *)
 
-Theorem union007: forall (U: Type) (A B: Ensemble U), Included A (Union U A B).
+Theorem union007: forall (U: Type) (A B: Ensemble U), Included A (Union A B).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union008: forall (U: Type) (A B: Ensemble U), Included B (Union U A B).
+Theorem union008: forall (U: Type) (A B: Ensemble U), Included B (Union A B).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union009: forall (U: Type) (A B C: Ensemble U),  (Included A C) -> (Included B C) -> Included (Union U A B) C.
+Theorem union009: forall (U: Type) (A B C: Ensemble U),  (Included A C) -> (Included B C) -> Included (Union A B) C.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union010: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Union U A B) (Union U A C).
+Theorem union010: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Union A B) (Union A C).
 Proof.
 intros.
 auto with sets.
@@ -468,7 +471,7 @@ Qed.
 
 (* inter *)
 
-Theorem inter001: forall (U: Type) (A B: Ensemble U) (x: U), (In (Intersection U A B) x) <-> (A x /\ B x).
+Theorem inter001: forall (U: Type) (A B: Ensemble U) (x: U), (In (Intersection A B) x) <-> (A x /\ B x).
 Proof.
 intros.
 compute.
@@ -477,12 +480,12 @@ intros; elim H; intuition.
 intros; constructor; intuition.
 Qed.
 
-Theorem inter002: forall (U: Type) (A B: Ensemble U), (Intersection U A B) = (Intersection U B A).
+Theorem inter002: forall (U: Type) (A B: Ensemble U), (Intersection A B) = (Intersection B A).
 Proof.
 apply Intersection_commutative.
 Qed.
 
-Theorem inter003: forall (U: Type) (A B C: Ensemble U),  (Intersection U A (Intersection U B C)) = (Intersection U (Intersection U A B) C).
+Theorem inter003: forall (U: Type) (A B C: Ensemble U),  (Intersection A (Intersection B C)) = (Intersection (Intersection A B) C).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -505,7 +508,7 @@ elim H0; intuition.
 assumption.
 Qed.
 
-Theorem inter004: forall (U: Type) (A: Ensemble U), (Intersection U A A) = A.
+Theorem inter004: forall (U: Type) (A: Ensemble U), (Intersection A A) = A.
 Proof.
 intros.
 auto 7 with sets.
@@ -513,13 +516,13 @@ Qed.
 
 (* inter  + emptyset *)
 
-Theorem inter005: forall (U: Type) (A: Ensemble U), (Intersection U A (Empty_set U)) = (Empty_set U).
+Theorem inter005: forall (U: Type) (A: Ensemble U), (Intersection A (Empty_set U)) = (Empty_set U).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem inter006: forall (U: Type) (A: Ensemble U), (Intersection U (Empty_set U) A) = (Empty_set U).
+Theorem inter006: forall (U: Type) (A: Ensemble U), (Intersection (Empty_set U) A) = (Empty_set U).
 Proof.
 intros.
 auto with sets.
@@ -527,13 +530,13 @@ Qed.
 
 (* inter + = *)
 
-Theorem inter016: forall (U: Type) (A B C: Ensemble U), B = C -> ((Intersection U A B) = (Intersection U A C)).
+Theorem inter016: forall (U: Type) (A B C: Ensemble U), B = C -> ((Intersection A B) = (Intersection A C)).
 Proof.
 intros.
 rewrite H; intuition.
 Qed.
 
-Theorem inter017: forall (U: Type) (A B C: Ensemble U), B = C -> ((Intersection U B A) = (Intersection U C A)).
+Theorem inter017: forall (U: Type) (A B C: Ensemble U), B = C -> ((Intersection B A) = (Intersection C A)).
 Proof.
 intros.
 rewrite H; intuition.
@@ -541,7 +544,7 @@ Qed.
 
 (* inter + singleton + emptyset *)
 
-Theorem inter018: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection U A (Singleton x) = (Empty_set U).
+Theorem inter018: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection A (Singleton x) = (Empty_set U).
 Proof.
 intros.
 rewrite H.
@@ -553,7 +556,7 @@ elim H0; intuition.
 apply Included_Empty.
 Qed.
 
-Theorem inter019: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection U (Singleton x) A = (Empty_set U).
+Theorem inter019: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection (Singleton x) A = (Empty_set U).
 Proof.
 intros.
 rewrite H.
@@ -567,33 +570,33 @@ Qed.
 
 (* inter + subseteq *)
 
-Theorem inter007: forall (U: Type) (A B: Ensemble U), Included (Intersection U A B) A.
+Theorem inter007: forall (U: Type) (A B: Ensemble U), Included (Intersection A B) A.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem inter008: forall (U: Type) (A B: Ensemble U), Included (Intersection U A B) B.
+Theorem inter008: forall (U: Type) (A B: Ensemble U), Included (Intersection A B) B.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem inter009: forall (U: Type) (A B C: Ensemble U), (Included A C) -> Included (Intersection U A B) C.
+Theorem inter009: forall (U: Type) (A B C: Ensemble U), (Included A C) -> Included (Intersection A B) C.
 Proof.
 unfold Included.
 intros.
 apply H; elim H0; intuition.
 Qed.
 
-Theorem inter010: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection U A B) C.
+Theorem inter010: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection A B) C.
 Proof.
 unfold Included.
 intros.
 apply H; elim H0; intuition.
 Qed.
 
-Theorem inter011: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection U A B) (Intersection U A C).
+Theorem inter011: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection A B) (Intersection A C).
 Proof.
 unfold Included.
 intros.
@@ -604,7 +607,7 @@ Qed.
 
 (* union + inter *)
 
-Theorem inter012: forall (U: Type) (A B: Ensemble U), (Intersection U A (Union U A B)) = A.
+Theorem inter012: forall (U: Type) (A B: Ensemble U), (Intersection A (Union A B)) = A.
 Proof.
 intros.
 apply Extensionality_Ensembles; unfold Same_set; unfold Included; split.
@@ -617,7 +620,7 @@ left.
 assumption.
 Qed.
 
-Theorem inter013: forall (U: Type) (A B: Ensemble U), (Union U A (Intersection U A B)) = A.
+Theorem inter013: forall (U: Type) (A B: Ensemble U), (Union A (Intersection A B)) = A.
 Proof.
 intros.
 apply Extensionality_Ensembles; unfold Same_set; unfold Included; split.
@@ -629,7 +632,7 @@ intros.
 left; intuition.
 Qed.
 
-Theorem inter014: forall (U: Type) (A B C: Ensemble U), (Union U (Intersection U A B) (Intersection U A C)) = (Intersection U A (Union U B C)).
+Theorem inter014: forall (U: Type) (A B C: Ensemble U), (Union (Intersection A B) (Intersection A C)) = (Intersection A (Union B C)).
 Proof.
 intros.
 apply Extensionality_Ensembles; unfold Same_set; unfold Included; split.
@@ -648,7 +651,7 @@ auto with sets.
 Qed.
 
 
-Theorem inter015: forall (U: Type) (A B C: Ensemble U), (Intersection U (Union U A B) (Union U A C)) = (Union U A (Intersection U B C)).
+Theorem inter015: forall (U: Type) (A B C: Ensemble U), (Intersection (Union A B) (Union A C)) = (Union A (Intersection B C)).
 Proof.
 intros.
 apply Extensionality_Ensembles; unfold Same_set; unfold Included; split.
@@ -669,13 +672,13 @@ Qed.
 
 (* minus *)
 
-Theorem minus001: forall (U: Type) (A B: Ensemble U) (x: U), In (Setminus U A B) x = (A x /\ ~ (B x)).
+Theorem minus001: forall (U: Type) (A B: Ensemble U) (x: U), In (Setminus A B) x = (A x /\ ~ (B x)).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem minus002: forall (U: Type) (A B C: Ensemble U), (Setminus U A (Setminus U B C)) = (Union U (Intersection U A C) (Setminus U A B)).
+Theorem minus002: forall (U: Type) (A B C: Ensemble U), (Setminus A (Setminus B C)) = (Union (Intersection A C) (Setminus A B)).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -712,7 +715,7 @@ Qed.
 
 (* minus + emptyset *)
 
-Theorem minus003: forall (U: Type) (A: Ensemble U), (Setminus U A A) = (Empty_set U).
+Theorem minus003: forall (U: Type) (A: Ensemble U), (Setminus A A) = (Empty_set U).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -721,14 +724,14 @@ intuition.
 intuition.
 Qed.
 
-Theorem minus004: forall (U: Type) (A: Ensemble U), (Setminus U A (Empty_set U)) = A.
+Theorem minus004: forall (U: Type) (A: Ensemble U), (Setminus A (Empty_set U)) = A.
 Proof.
 intros.
 apply Extensionality_Ensembles.
 unfold Same_set; unfold Included; compute; split; intuition.
 Qed.
 
-Theorem minus005: forall (U: Type) (A: Ensemble U), (Setminus U (Empty_set U) A) = (Empty_set U).
+Theorem minus005: forall (U: Type) (A: Ensemble U), (Setminus (Empty_set U) A) = (Empty_set U).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -737,19 +740,19 @@ Qed.
 
 (* minus + subseteq *)
 
-Theorem minus006: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus U B A) (Setminus U C A).
+Theorem minus006: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus B A) (Setminus C A).
 Proof.
 unfold Included; compute.
 intuition.
 Qed.
 
-Theorem minus007: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus U A C) (Setminus U A B).
+Theorem minus007: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus A C) (Setminus A B).
 Proof.
 unfold Included; compute.
 intuition.
 Qed.
 
-Theorem minus008: forall (U: Type) (A B C: Ensemble U),  (Included A C) -> Included (Setminus U A B) C.
+Theorem minus008: forall (U: Type) (A B C: Ensemble U),  (Included A C) -> Included (Setminus A B) C.
 Proof.
 unfold Included; compute.
 intuition.
@@ -757,7 +760,7 @@ Qed.
 
 (* minus + union *)
 
-Theorem minus009: forall (U: Type) (A B C: Ensemble U),  (Setminus U A (Union U B C)) = (Setminus U (Setminus U A B) C).
+Theorem minus009: forall (U: Type) (A B C: Ensemble U),  (Setminus A (Union B C)) = (Setminus (Setminus A B) C).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -778,7 +781,7 @@ Qed.
 
 (* minus + inter *)
 
-Theorem minus010: forall (U: Type) (A B C: Ensemble U),  (Intersection U A (Setminus U B C)) = (Setminus U (Intersection U A B) C).
+Theorem minus010: forall (U: Type) (A B C: Ensemble U),  (Intersection A (Setminus B C)) = (Setminus (Intersection A B) C).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -795,7 +798,7 @@ induction H.
 intuition.
 Qed.
 
-Theorem minus011: forall (U: Type) (A B: Ensemble U), (Intersection U (Setminus U A B) B) = (Empty_set U).
+Theorem minus011: forall (U: Type) (A B: Ensemble U), (Intersection (Setminus A B) B) = (Empty_set U).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -810,7 +813,7 @@ Qed.
 
 (* Union *)
 
-(* TODO Theorem Union001: forall (U: Type) (A: Ensemble U) (x: U), ((Union U A) x) = (exists B:Ensemble U, B x). *)
+(* TODO Theorem Union001: forall (U: Type) (A: Ensemble U) (x: U), ((Union A) x) = (exists B:Ensemble U, B x). *)
 (* Inter *)
 
 (* TODO Theorem Inter001: forall (U: Type) (A: Ensemble U) (x: U), ((Inter A) x = /\B:A (B x)). *)
@@ -865,11 +868,11 @@ reflexivity.
 Qed.
 
 
-(* SC: the BPhoX (unsolved) version had Setminus _ (Power_set U A) (Empty_set (Ensemble U)).
+(* SC: the BPhoX (unsolved) version had Setminus (Power_set U A) (Empty_set (Ensemble U)).
 It was wrong because of a subtlety: in the solved case it tried to remove nothing, while in the correct case below,
 it removes the element that is the empty_set over elements of U. Subtle, I told you.
 *)
-Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 U A) = Setminus (Ensemble U) (Power_set U A) (Singleton (Empty_set U)).
+Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 U A) = Setminus (Power_set U A) (Singleton (Empty_set U)).
 Proof.
 intuition.
 Qed.
@@ -879,18 +882,18 @@ Qed.
 (* These theorems were untyped and commented out in BPhoX. There also
 seem to have been some confusion between being finite and being a set
 of finite parts. To study and correct: TODO
-Theorem finite001: forall (X Y: Power_finite U), In (Ensemble U) (Power_finite U) (Union (Ensemble U) X Y).
+Theorem finite001: forall (X Y: Power_finite U), In (Ensemble U) (Power_finite U) (Union X Y).
 
 Theorem finite002: forall (X: Ensemble (Ensemble U)) (Y: Power_finite U), Included X Y -> Power_finite U X.
 
-Theorem finite003: forall (X: Power_finite U) (Y: Ensemble U), Power_finite U (Intersection U X Y).
+Theorem finite003: forall (X: Power_finite U) (Y: Ensemble U), Power_finite U (Intersection X Y).
 
 *)
 
 (* finite1 *)
 
 (* SC: Same remark as for part1002 *)
-Theorem finite1001: forall (U: Type) (A: Ensemble U), (Power_finite1 U A) = Setminus (Ensemble U) (Power_finite U A) (Singleton (Empty_set U)) .
+Theorem finite1001: forall (U: Type) (A: Ensemble U), (Power_finite1 U A) = Setminus (Power_finite U A) (Singleton (Empty_set U)) .
 Proof.
 intros.
 auto with sets.

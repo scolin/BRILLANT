@@ -203,7 +203,7 @@ firstorder.
 Qed.
 
 Theorem fun004: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- (total_bijection U V A B) = (Intersection _ (total_injection U V A B) (total_surjection U V A B)).
+ (total_bijection U V A B) = (Intersection (total_injection U V A B) (total_surjection U V A B)).
 Proof.
 intros.
 apply Extensionality_Ensembles.
