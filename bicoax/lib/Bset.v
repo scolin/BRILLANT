@@ -122,6 +122,7 @@ Implicit Arguments Setminus [U].
 
 Require Export Powerset.
 (* part: see Power_set *)
+Implicit Arguments Power_set [U].
 
 (* Example:
 Theorem in_itself: In _ (Power_set nat (Full_set nat)) (Full_set nat).
@@ -134,10 +135,11 @@ Qed.
 
 (* part1 *)
 
-Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_set U A) (Empty_set U).
+Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_set A) (Empty_set U).
+Implicit Arguments Power_set1 [U].
 
 (* Example time:
-Theorem easy: forall (U:Type) (A: Ensemble U), Included (Power_set1 U A) (Power_set U A).
+Theorem easy: forall (U:Type) (A: Ensemble U), Included (Power_set1 A) (Power_set A).
 Proof.
 intros.
 unfold Included.
@@ -152,9 +154,10 @@ Require Export Infinite_sets.
 (* finite *)
 
 Definition Power_finite (U:Type) (A: Ensemble U) := Approximant U A.
+Implicit Arguments Power_finite [U].
 
 (* Example time, again:
-Theorem easyagain: forall (U: Type) (A: Ensemble U), Included (Power_finite U A) (Power_set U A).
+Theorem easyagain: forall (U: Type) (A: Ensemble U), Included (Power_finite A) (Power_set A).
 Proof.
 intros.
 unfold Included.
@@ -169,7 +172,8 @@ Qed.
 
 (* finite1 *)
 
-Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Power_finite U A) (Empty_set U).
+Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Power_finite A) (Empty_set U).
+Implicit Arguments Power_finite1 [U].
 
 (* Axiom of choice
 
@@ -819,7 +823,7 @@ Qed.
 (* TODO Theorem Inter001: forall (U: Type) (A: Ensemble U) (x: U), ((Inter A) x = /\B:A (B x)). *)
 (* part *)
 
-Theorem part001: forall (U: Type) (A X: Ensemble U), In (Power_set U A) X <-> (Included X A).
+Theorem part001: forall (U: Type) (A X: Ensemble U), In (Power_set A) X <-> (Included X A).
 Proof.
 intros.
 unfold Included.
@@ -834,7 +838,7 @@ Qed.
 
 (* part + subseteq *)
 
-Theorem part002: forall (U: Type) (A B: Ensemble U), (Included A B) -> Included (Power_set U A) (Power_set U B).
+Theorem part002: forall (U: Type) (A B: Ensemble U), (Included A B) -> Included (Power_set A) (Power_set B).
 Proof.
 unfold Included.
 intros.
@@ -845,7 +849,7 @@ Qed.
 
 (* part1 *)
 
-Theorem part1001: forall (U: Type) (A X: Ensemble U), In (Power_set1 U A) X <-> ((In (Power_set U A) X) /\ X <> (Empty_set U)).
+Theorem part1001: forall (U: Type) (A X: Ensemble U), In (Power_set1 A) X <-> ((In (Power_set A) X) /\ X <> (Empty_set U)).
 Proof.
 intros.
 unfold Power_set1.
@@ -868,11 +872,11 @@ reflexivity.
 Qed.
 
 
-(* SC: the BPhoX (unsolved) version had Setminus (Power_set U A) (Empty_set (Ensemble U)).
+(* SC: the BPhoX (unsolved) version had Setminus (Power_set A) (Empty_set (Ensemble U)).
 It was wrong because of a subtlety: in the solved case it tried to remove nothing, while in the correct case below,
 it removes the element that is the empty_set over elements of U. Subtle, I told you.
 *)
-Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 U A) = Setminus (Power_set U A) (Singleton (Empty_set U)).
+Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 A) = Setminus (Power_set A) (Singleton (Empty_set U)).
 Proof.
 intuition.
 Qed.
@@ -886,14 +890,14 @@ Theorem finite001: forall (X Y: Power_finite U), In (Ensemble U) (Power_finite U
 
 Theorem finite002: forall (X: Ensemble (Ensemble U)) (Y: Power_finite U), Included X Y -> Power_finite U X.
 
-Theorem finite003: forall (X: Power_finite U) (Y: Ensemble U), Power_finite U (Intersection X Y).
+Theorem finite003: forall (X: Power_finite U) (Y: Ensemble U), Power_finite (Intersection X Y).
 
 *)
 
 (* finite1 *)
 
 (* SC: Same remark as for part1002 *)
-Theorem finite1001: forall (U: Type) (A: Ensemble U), (Power_finite1 U A) = Setminus (Power_finite U A) (Singleton (Empty_set U)) .
+Theorem finite1001: forall (U: Type) (A: Ensemble U), (Power_finite1 A) = Setminus (Power_finite A) (Singleton (Empty_set U)) .
 Proof.
 intros.
 auto with sets.

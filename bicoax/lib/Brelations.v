@@ -7,7 +7,7 @@ in Relations_1, Relation is defined upon two arguments of the same datatype, whi
 general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance. *)
 
   (* relation *)
-Definition rel := fun U V:Type => fun A: Ensemble U => fun B: Ensemble V => Power_set _ (times U V A B).
+Definition rel := fun U V:Type => fun A: Ensemble U => fun B: Ensemble V => Power_set (times U V A B).
 
   (* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
 
