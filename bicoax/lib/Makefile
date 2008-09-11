@@ -4,8 +4,7 @@ FILES=\
  Bdatatypes.v\
  Bset.v\
  Brelations.v\
- Bfun_def.v\
- Bfun_thm.v\
+ Bfunctions.v\
  Bseq_def.v\
  Bseq_thm.v\
  Bmisc_thm.v\
