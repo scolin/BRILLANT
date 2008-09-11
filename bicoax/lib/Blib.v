@@ -1,5 +1,5 @@
 
-Require Export Bprop_thm.
+Require Export Blogic.
 Require Export Bdatatypes.
 Require Export Bset_thm.
 Require Export Bprod_thm.

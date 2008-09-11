@@ -1,7 +1,6 @@
 
 FILES=\
- Bprop_def.v\
- Bprop_thm.v\
+ Blogic.v\
  Bdatatypes.v\
  Bset_def.v\
  Bset_thm.v\

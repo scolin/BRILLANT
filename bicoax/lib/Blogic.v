@@ -1,5 +1,7 @@
+(* Definitions about general logic *)
+
+(* As we use Coq's definitions this file will likely be empty *)
 (* Library of theorems about general logic *)
-Require Export Bprop_def.
 
 (* Note: using type inference here leads to Type datatype instead of Prop. Hence it is better expliciting types here *)
 
