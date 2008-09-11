@@ -202,8 +202,9 @@ Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
 
 Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
   id_intro: forall (a: U), In A a -> id U A (pair a a).
+Implicit Arguments id [U].
 
-Theorem testing: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id U A) (id U B).
+Theorem testing: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id A) (id B).
 Proof.
 unfold Included; intros.
 induction H0.
@@ -215,8 +216,9 @@ Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
   Comprehension (fun p:(prod U U) => (
     In A (fst p) /\ (fst p = snd p)
   )).
+Implicit Arguments id2 [U].
 
-Theorem testing2: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id2 U A) (id2 U B).
+Theorem testing2: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id2 A) (id2 B).
 Proof.
 unfold Included; intros.
 induction H0.
@@ -238,6 +240,7 @@ Qed.
 
 Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V) :=
   times_intro: forall (a: U) (b: V), In A a -> In B b -> times U V A B (pair a b).
+Implicit Arguments times [U V].
 
 (*
 Theorem testing: forall (U V: Type) (A: Ensemble U) (B: Ensemble V), forall (x: prod U V), In (prod U V) (times A B) x -> In U A (fst x).
@@ -261,10 +264,12 @@ Qed.
 (* prj1 *)
 
 Definition prj1 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : U := fst x.
+Implicit Arguments prj1 [U V].
 
 (* prj2 *)
 
 Definition prj2 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : V := snd x.
+Implicit Arguments prj2 [U V].
 
 (* direct product *)
 (* SC: I have the feeling basic operators, even if defined upon simpler constructs,
@@ -276,20 +281,27 @@ has to use the extensionality axiom for sets.
 Inductive direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)): Ensemble (prod S (prod U V)) :=
   direct_product_intro: forall (x: S) (y: U) (z: V),
      In f (x,y) -> In g (x,z) -> direct_product S U V f g (x, (y, z)).
+Implicit Arguments direct_product [S U V].
 
 Definition direct_product2 (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)) :=
  fun p:(prod S (prod U V)) => In f (pair (fst p) (fst (snd p))) /\ In g (pair (fst p) (snd (snd p))).
+Implicit Arguments direct_product2 [S U V].
 
 (* parallel product *)
 
 Inductive parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
   parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V),
     In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
+Implicit Arguments parallel_product [S T U V].
+
 
 Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)) :=
   fun p:(prod (prod S T) (prod U V)) =>
     In h ((fst (fst p)), (fst (snd p)))
   /\ In k ((snd (fst p)), (snd (snd p))).
+Implicit Arguments parallel_product2 [S T U V].
+
+
 (* Library of theorems about set theory *)
 
 
@@ -968,14 +980,14 @@ Qed.
 (* Library of theorems about products *)
 
 
-Theorem prod002: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In A x -> In B y -> In (times U V A B) (x,y).
+Theorem prod002: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In A x -> In B y -> In (times A B) (x,y).
 Proof.
 intros.
 constructor; assumption.
 Qed.
 
 Theorem prod003: forall (U V: Type) (X: Prop) (A: Ensemble U) (B: Ensemble V) (z: prod U V),
-  (forall (x: U) (y: V), In A x -> In B y -> z = (x,y) -> X) -> In (times U V A B) z -> X.
+  (forall (x: U) (y: V), In A x -> In B y -> z = (x,y) -> X) -> In (times A B) z -> X.
 Proof.
 intros.
 induction H0.
@@ -988,14 +1000,14 @@ intros.
 apply H; injection H0; intuition.
 Qed.
 
-Theorem prod005: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> (exists x:U, fst z = x).
+Theorem prod005: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times A B) z -> (exists x:U, fst z = x).
 Proof.
 intros.
 induction H.
 exists a; intuition.
 Qed.
 
-Theorem prod006: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> (exists y: V, snd z = y).
+Theorem prod006: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times A B) z -> (exists y: V, snd z = y).
 Proof.
 intros.
 induction H.
@@ -1012,7 +1024,7 @@ Proof.
 intuition.
 Qed.
 
-Theorem prod009: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> In A (fst z).
+Theorem prod009: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times A B) z -> In A (fst z).
 Proof.
 intros.
 induction H.
@@ -1020,21 +1032,21 @@ intuition.
 Qed.
 
 (* SC: An alternative to show that bicoax definitions of sets are really close to that of bphox *)
-Theorem prod009_2: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> A (fst z).
+Theorem prod009_2: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times A B) z -> A (fst z).
 Proof.
 intros.
 induction H.
 intuition.
 Qed.
 
-Theorem prod010: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> In B (snd z).
+Theorem prod010: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times A B) z -> In B (snd z).
 Proof.
 intros.
 induction H.
 intuition.
 Qed.
 
-Theorem prod011: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U * V), In (times U V A B) x -> (fst x, snd x)=x.
+Theorem prod011: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U * V), In (times A B) x -> (fst x, snd x)=x.
 Proof.
 intros.
 induction H.
@@ -1043,7 +1055,7 @@ Qed.
 
 (* times + subseteq *)
 
-Theorem times002: forall (U V: Type) (A C: Ensemble U) (B D: Ensemble V), Included A C -> Included B D -> Included (times U V A B) (times U V C D).
+Theorem times002: forall (U V: Type) (A C: Ensemble U) (B D: Ensemble V), Included A C -> Included B D -> Included (times A B) (times C D).
 Proof.
 unfold Included.
 intros.
