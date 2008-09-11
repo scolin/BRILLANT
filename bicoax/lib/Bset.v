@@ -1,8 +1,248 @@
-(* Library of theorems about set theory *)
+(* Library of definitions for set theory *)
 
-Require Export Bset_def.
+Require Export Blogic.
+Require Export Bdatatypes.
+Require Export Ensembles.
+
+
+(*
+  Note: when building an ensemble upon a type,
+  you might want to use the Full_set construct if you want this "ensemble" to cover all
+  of the datatype.
+
+  As a consequence, x : INTEGER will be translated into In _ (Full_set INTEGER) x or something
+  like that
+*)
+
+(* in: see In *)
+
+(* notin *)
+
+Definition NotIn (U: Type) (A:Ensemble U) (x:U) := ~ (In U A x).
+
+(* subseteq: see Included *)
+
+(* subset: see Strict_Included *)
+
+(* nsubseteq *)
+
+Definition NotIncluded (U: Type) (A B:Ensemble U) := ~ (Included U A B).
+
+(* nsubset *)
+
+Definition NotStrict_Included (U: Type) (A B:Ensemble U) := ~ (Strict_Included U A B).
+
+(* emptyset: see Empty_set *)
+
+(* Set defined in comprehension *)
+
+(* Here we see that sets here are exactly how they were defined in BPhoX: witnesses of a property. Hence a set defined in comprehension is the truth of this property wrt its argument.
+
+Hence if in B we have: !x. x : { z | z : Z & z >= 10}, we will have in Coq:
+forall (x:Z), In x (fun z:Z => (In (Ensemble Z) z  /\ z >= 10))
+or something close.
+
+Here is an example illustrating it:
+Theorem truc: Included _ (fun x:nat => x >=1) (fun x:nat => x >=0).
+Proof.
+unfold Included.
+intros.
+compute in H.
+compute.
+Require Omega.
+omega.
+Qed.
+*)
+
+Definition Comprehension (U:Type) (P:U->Prop):=P.
+
+(* Another example:
+Theorem test: In _ (Comprehension nat (fun x:nat => x=0)) 0.
+Proof.
+compute.
+Qed.
+*)
+
+(* singleton: see Singleton *)
+
+(* union: see Union *)
+
+(* inter: see Intersection *)
+
+(* minus: see Setminus *)
+
+(* Union: TODO *)
+
+(* Inter: TODO *)
+
+
+Require Export Powerset.
+(* part: see Power_set *)
+
+(* Example:
+Theorem in_itself: In _ (Power_set nat (Full_set nat)) (Full_set nat).
+Proof.
+compute.
+constructor.
+auto with sets.
+Qed.
+*)
+
+(* part1 *)
+
+Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_set U A) (Empty_set U).
+
+(* Example time:
+Theorem easy: forall (U:Type) (A: Ensemble U), Included _ (Power_set1 U A) (Power_set U A).
+Proof.
+intros.
+unfold Included.
+unfold Power_set1.
+unfold Subtract.
+compute.
+intuition.
+Qed.
+*)
+
 Require Export Infinite_sets.
-Require Classical.
+(* finite *)
+
+Definition Power_finite (U:Type) (A: Ensemble U) := Approximant U A.
+
+(* Example time, again:
+Theorem easyagain: forall (U: Type) (A: Ensemble U), Included _ (Power_finite U A) (Power_set U A).
+Proof.
+intros.
+unfold Included.
+unfold Power_finite.
+compute.
+intros.
+elim H; intros.
+constructor.
+tauto.
+Qed.
+*)
+
+(* finite1 *)
+
+Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Power_finite U A) (Empty_set U).
+
+(* Axiom of choice
+
+  It is not the axiom of choice per se, but it nonetheless allows us to define the notion of
+  choice in a set.
+
+  It is of absolute importance to note that the use of this axiom and of Classical imply
+  that the option "-impredicative-set" *can not be used*: it would render coq inconsistent.
+  You have been warned.
+*)
+
+Require Export ClassicalEpsilon.
+
+(* choice is actually Hilbert's epsilon *)
+Definition choice_operator := epsilon.
+
+(* We will need this one for function application *)
+Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
+  epsilon i (unique P).
+
+(* Library of definitions about products *)
+
+
+(* TODO: move id elsewhere. The organisation of the libraries is different from the BBook,
+ which does not help in building things on top of one another *)
+
+Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
+  id_intro: forall (a: U), In U A a -> id U A (pair a a).
+
+Theorem testing: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id U A) (id U B).
+Proof.
+unfold Included; intros.
+induction H0.
+constructor.
+apply H; intuition.
+Qed.
+
+Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
+  Comprehension (prod U U) (fun p:(prod U U) => (
+    In U A (fst p) /\ (fst p = snd p)
+  )).
+
+Theorem testing2: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id2 U A) (id2 U B).
+Proof.
+unfold Included; intros.
+induction H0.
+constructor.
+apply H; intuition.
+assumption.
+Qed.
+
+(* type for cartesian products: see prod in Init/Datatypes.v *)
+(* couple: see pair in Init/Datatypes.v. This is a basic Coq construction. *)
+
+(* A couple is noted (x,y) which is (pair x y) *)
+
+(* first projection: see fst *)
+
+(* second projection: see snd *)
+
+(* cartesian product *)
+
+Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V) :=
+  times_intro: forall (a: U) (b: V), In U A a -> In V B b -> times U V A B (pair a b).
+
+(*
+Theorem testing: forall (U V: Type) (A: Ensemble U) (B: Ensemble V), forall (x: prod U V), In (prod U V) (times A B) x -> In U A (fst x).
+Proof.
+intros.
+induction H.
+compute.
+apply H.
+Qed.
+*)
+
+(* injective couple *)
+
+Theorem prod001: forall (U V: Type) (x a: U) (y b: V), (x,y)= (a,b) -> x=a /\ y=b.
+Proof.
+intros.
+injection H.
+intuition.
+Qed.
+
+(* prj1 *)
+
+Definition prj1 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : U := fst x.
+
+(* prj2 *)
+
+Definition prj2 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : V := snd x.
+
+(* direct product *)
+(* SC: I have the feeling basic operators, even if defined upon simpler constructs,
+should be defined through an Inductive declaration, it might make proofs cleaner.
+Probably at the cost of simplicity, as different inductive datatypes can not be made equal directly, one
+has to use the extensionality axiom for sets.
+*)
+
+Inductive direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)): Ensemble (prod S (prod U V)) :=
+  direct_product_intro: forall (x: S) (y: U) (z: V),
+     In (prod S U) f (x,y) -> In (prod S V) g (x,z) -> direct_product S U V f g (x, (y, z)).
+
+Definition direct_product2 (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)) :=
+ fun p:(prod S (prod U V)) => In _ f (pair (fst p) (fst (snd p))) /\ In _ g (pair (fst p) (snd (snd p))).
+
+(* parallel product *)
+
+Inductive parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
+  parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V),
+    In (prod S U) h (x,z) -> In (prod T V) k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
+
+Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)) :=
+  fun p:(prod (prod S T) (prod U V)) =>
+    In _ h ((fst (fst p)), (fst (snd p)))
+  /\ In _ k ((snd (fst p)), (snd (snd p))).
+(* Library of theorems about set theory *)
 
 
 (* subset *)
@@ -618,7 +858,7 @@ Qed.
 
 (*
 Here follow some theorems for easier manipulation of the axiom of choice/definite description.
-Most if nota all are taken from Pierre Casteran's Epsilon.v, with modifications
+Most if not all are taken from Pierre Casteran's Epsilon.v, with modifications
 to accomodate for non-implicit arguments
 *)
 
@@ -677,3 +917,102 @@ Proof.
 Qed.
 
 
+(* Library of theorems about products *)
+
+
+Theorem prod002: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In U A x -> In V B y -> In (prod U V) (times U V A B) (x,y).
+Proof.
+intros.
+constructor; assumption.
+Qed.
+
+Theorem prod003: forall (U V: Type) (X: Prop) (A: Ensemble U) (B: Ensemble V) (z: prod U V),
+  (forall (x: U) (y: V), In _ A x -> In _ B y -> z = (x,y) -> X) -> In _ (times U V A B) z -> X.
+Proof.
+intros.
+induction H0.
+apply H with a b; intuition.
+Qed.
+
+Theorem prod004: forall (U V: Type) (X: Prop) (x x': U) (y y': V), ((x = x' -> y = y' -> X) -> (x,y) = (x',y') -> X).
+Proof.
+intros.
+apply H; injection H0; intuition.
+Qed.
+
+Theorem prod005: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> (exists x:U, fst z = x).
+Proof.
+intros.
+induction H.
+exists a; intuition.
+Qed.
+
+Theorem prod006: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> (exists y: V, snd z = y).
+Proof.
+intros.
+induction H.
+exists b; intuition.
+Qed.
+
+Theorem prod007: forall (U V: Type) (x: U) (y: V), fst (x,y) = x.
+Proof.
+intuition.
+Qed.
+
+Theorem prod008: forall (U V: Type) (x: U) (y: V), snd (x,y) = y.
+Proof.
+intuition.
+Qed.
+
+Theorem prod009: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> In _ A (fst z).
+Proof.
+intros.
+induction H.
+intuition.
+Qed.
+
+(* SC: An alternative to show that bicoax definitions of sets are really close to that of bphox *)
+Theorem prod009_2: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> A (fst z).
+Proof.
+intros.
+induction H.
+intuition.
+Qed.
+
+Theorem prod010: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> In _ B (snd z).
+Proof.
+intros.
+induction H.
+intuition.
+Qed.
+
+Theorem prod011: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U * V), In _ (times U V A B) x -> (fst x, snd x)=x.
+Proof.
+intros.
+induction H.
+intuition.
+Qed.
+
+(* times + subseteq *)
+
+Theorem times002: forall (U V: Type) (A C: Ensemble U) (B D: Ensemble V), Included _ A C -> Included _ B D -> Included _ (times U V A B) (times U V C D).
+Proof.
+unfold Included.
+intros.
+induction H1.
+constructor; intuition.
+Qed.
+
+(* prj1 *)
+
+(* untested
+SC: not the correct type, thus should'nt work
+theorem prj1001 /\A,B (prj1 A times B = A).
+*)
+
+(* prj2 *)
+
+(* untested
+SC: see remark for prj1001
+theorem prj2001 /\A,B (prj2 A times B = B).
+*)

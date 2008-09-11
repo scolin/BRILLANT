@@ -2,10 +2,7 @@
 FILES=\
  Blogic.v\
  Bdatatypes.v\
- Bset_def.v\
- Bset_thm.v\
- Bprod_def.v\
- Bprod_thm.v\
+ Bset.v\
  Brel_def.v\
  Brel_thm.v\
  Bfun_def.v\

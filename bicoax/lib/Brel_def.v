@@ -1,6 +1,6 @@
 (* Library of definitions about set relations *)
 
-Require Export Bprod_thm.
+Require Export Bset.
 
 (* Here we depart from Coq's definitions in Relations_1, because it is not general enough:
 in Relations_1, Relation is defined upon two arguments of the same datatype, while in
@@ -27,7 +27,7 @@ Definition inv := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) =>
 Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
   fun (p: U * W) => forall (x: V), In _ R (fst p,x) /\ In _ S (x, snd p).
 
-(* identity: see Bprod_def *)
+(* identity: see Bset *)
 
 (* domain restriction: TODO *)
 
