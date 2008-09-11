@@ -1,6 +1,6 @@
 (* Library about definitions for functions *)
 
-Require Export Brel_thm.
+Require Export Brelations.
 
 (* TODO: try also for a "à la BBook" definition:
 s +-> t == {r | r : s <-> t /\ (r~;r) <: id(t)}

@@ -3,8 +3,7 @@ FILES=\
  Blogic.v\
  Bdatatypes.v\
  Bset.v\
- Brel_def.v\
- Brel_thm.v\
+ Brelations.v\
  Bfun_def.v\
  Bfun_thm.v\
  Bseq_def.v\
