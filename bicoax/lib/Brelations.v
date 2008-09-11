@@ -6,10 +6,12 @@ Require Export Bset.
 in Relations_1, Relation is defined upon two arguments of the same datatype, while in
 general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance. *)
 
-  (* relation *)
+(* relation *)
 Definition rel := fun U V:Type => fun A: Ensemble U => fun B: Ensemble V => Power_set (times A B).
+Implicit Arguments rel [U V].
 
-  (* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
+
+(* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
 
 (* domain *)
 
@@ -45,7 +47,7 @@ Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W))
 
 
 (* SC: this one is interesting, as it requires an inversion step at the end *)
-Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> In (rel _ _ B A) (inv _ _ R).
+Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (rel A B) R -> In (rel B A) (inv _ _ R).
 Proof.
 intros.
 compute in H.
@@ -60,7 +62,7 @@ inversion H1.
 constructor; intuition.
 Qed.
 
-Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included (domain _ _ R) A.
+Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel A B) R -> Included (domain _ _ R) A.
 Proof.
 intros.
 induction H.
@@ -73,7 +75,7 @@ inversion H2.
 intuition.
 Qed.
 
-Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included (range _ _ R) B.
+Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel A B) R -> Included (range _ _ R) B.
 Proof.
 intros.
 induction H.
