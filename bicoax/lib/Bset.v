@@ -230,47 +230,6 @@ injection H.
 intuition.
 Qed.
 
-(* prj1 *)
-
-Definition prj1 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : U := fst x.
-Implicit Arguments prj1 [U V].
-
-(* prj2 *)
-
-Definition prj2 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : V := snd x.
-Implicit Arguments prj2 [U V].
-
-(* direct product *)
-(* SC: I have the feeling basic operators, even if defined upon simpler constructs,
-should be defined through an Inductive declaration, it might make proofs cleaner.
-Probably at the cost of simplicity, as different inductive datatypes can not be made equal directly, one
-has to use the extensionality axiom for sets.
-*)
-
-Inductive direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)): Ensemble (prod S (prod U V)) :=
-  direct_product_intro: forall (x: S) (y: U) (z: V),
-     In f (x,y) -> In g (x,z) -> direct_product S U V f g (x, (y, z)).
-Implicit Arguments direct_product [S U V].
-
-Definition direct_product2 (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)) :=
- fun p:(prod S (prod U V)) => In f (pair (fst p) (fst (snd p))) /\ In g (pair (fst p) (snd (snd p))).
-Implicit Arguments direct_product2 [S U V].
-
-(* parallel product *)
-
-Inductive parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
-  parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V),
-    In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
-Implicit Arguments parallel_product [S T U V].
-
-
-Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)) :=
-  fun p:(prod (prod S T) (prod U V)) =>
-    In h ((fst (fst p)), (fst (snd p)))
-  /\ In k ((snd (fst p)), (snd (snd p))).
-Implicit Arguments parallel_product2 [S T U V].
-
-
 (* Library of theorems about set theory *)
 
 
@@ -1031,17 +990,3 @@ intros.
 induction H1.
 constructor; intuition.
 Qed.
-
-(* prj1 *)
-
-(* untested
-SC: not the correct type, thus should'nt work
-theorem prj1001 /\A,B (prj1 A times B = A).
-*)
-
-(* prj2 *)
-
-(* untested
-SC: see remark for prj1001
-theorem prj2001 /\A,B (prj2 A times B = B).
-*)
