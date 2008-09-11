@@ -37,7 +37,7 @@ Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemb
 Definition total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
   (  In (partial_function U V A B) f
-   /\ domain U V f = A).
+   /\ domain f = A).
 
 Definition total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In (partial_injection U V A B) f /\ In (total_function U V A B) f).
@@ -63,7 +63,7 @@ def Infix[5.0] A ">-->>" B = total.bijective A B.
 
 Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
-  In (partial_function U V A B) f -> In (domain _ _ f) x ->
+  In (partial_function U V A B) f -> In (domain f) x ->
   Inhabited V (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
 Proof.
 intros.
@@ -98,7 +98,7 @@ Definition nepfiui:=non_empty_partial_function_is_uniquely_inhabited.
 
 Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
-  In (partial_function U V A B) f -> In (domain _ _ f) x -> forall (y:V), In f (x,y) -> unique (fun y => f (x,y)) y.
+  In (partial_function U V A B) f -> In (domain f) x -> forall (y:V), In f (x,y) -> unique (fun y => f (x,y)) y.
 Proof.
 intros.
 split.
@@ -109,7 +109,7 @@ Qed.
 
 Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
-  In (partial_function U V A B) f -> In (domain _ _ f) x ->
+  In (partial_function U V A B) f -> In (domain f) x ->
    inhabited V.
 Proof.
 intros.
@@ -126,14 +126,14 @@ Qed.
 *)
 
 Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U)
-  (is_partial_function: In (partial_function U V A B) f) (element_in_domain: In (domain _ _ f) x) :=
+  (is_partial_function: In (partial_function U V A B) f) (element_in_domain: In (domain f) x) :=
   iota V
      (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)
      (fun y:V => f (x,y)).
 
 Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
   (H: In (partial_function U V A B) f)
-  (H1: In (domain _ _ f) x),
+  (H1: In (domain f) x),
   forall (y:V), In f (x,y) -> y = (app U V A B f x H H1).
 Proof.
 intros.
@@ -156,7 +156,7 @@ Qed.
 
 
 Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
-  (H: In (partial_function U V A B) f) (x: U) (H1:  In (domain _ _ f) x),
+  (H: In (partial_function U V A B) f) (x: U) (H1:  In (domain f) x),
   exists! y, In B y /\ y = (app U V A B f x H H1).
 Proof.
 intros.
