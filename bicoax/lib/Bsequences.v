@@ -1,6 +1,6 @@
 (* Library about definitions for sequences *)
 
-Require Export Bfun_thm.
+Require Export Bfunctions.
 
 (* TODO: decide here to use the Lists of Coq and add a coercion to partial injection of N to whatever
 the elements of the list are, or redefine the sequences as per the BBook *)
