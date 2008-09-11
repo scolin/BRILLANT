@@ -2,10 +2,7 @@
 FILES=\
  Bprop_def.v\
  Bprop_thm.v\
- Bbool_def.v\
- Bbool_thm.v\
- Bnum_def.v\
- Bnum_thm.v\
+ Bdatatypes.v\
  Bset_def.v\
  Bset_thm.v\
  Bprod_def.v\

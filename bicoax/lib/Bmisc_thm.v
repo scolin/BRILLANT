@@ -1,6 +1,6 @@
 (* Library of misc. theorems, at the moment to test the integrability of libraries *)
 
-Require Export Bnum_def.
+Require Export Bdatatypes.
 
 Theorem test_bNAT_bINT_coercions: forall (n: bNAT), (exists z : Z, (exists i : bINT, z = n /\ z = i)).
 Proof.
