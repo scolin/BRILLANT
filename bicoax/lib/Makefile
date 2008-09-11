@@ -5,9 +5,8 @@ FILES=\
  Bset.v\
  Brelations.v\
  Bfunctions.v\
- Bseq_def.v\
- Bseq_thm.v\
- Bmisc_thm.v\
+ Bsequences.v\
+ Bmisc.v\
  Blib.v
 
 #all: $(FILES:.v=.vo)
