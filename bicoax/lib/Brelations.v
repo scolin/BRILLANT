@@ -33,22 +33,78 @@ Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W))
   fun (p: U * W) => forall (x: V), In R (fst p,x) /\ In S (x, snd p).
 Implicit Arguments composition [U V W].
 
-(* identity: see Bset *)
+(* identity *)
 
-(* domain restriction: TODO *)
+Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
+  id_intro: forall (a: U), In A a -> id U A (pair a a).
+Implicit Arguments id [U].
 
-(* range restriction: TODO *)
+Theorem testing: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id A) (id B).
+Proof.
+unfold Included; intros.
+induction H0.
+constructor.
+apply H; intuition.
+Qed.
 
-(* domain subtraction: TODO *)
+Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
+  Comprehension (fun p:(prod U U) => (
+    In A (fst p) /\ (fst p = snd p)
+  )).
+Implicit Arguments id2 [U].
 
-(* range subtraction: TODO *)
+Theorem testing2: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id2 A) (id2 B).
+Proof.
+unfold Included; intros.
+induction H0.
+constructor.
+apply H; intuition.
+assumption.
+Qed.
 
-(* image: TODO *)
+(* domain restriction *)
 
-(* overwriting: TODO *)
+Definition domain_restriction (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble (U*V) :=
+  fun x: U*V => In R x /\ In s (fst x).
+Implicit Arguments domain_restriction [U V].
+
+(* range restriction *)
+
+Definition range_restriction (U V: Type) (R: Ensemble (U * V)) (t: Ensemble V) : Ensemble (U*V) :=
+  fun x: U*V => In R x /\ In t (snd x).
+Implicit Arguments range_restriction [U V].
+
+(* domain subtraction *)
+
+Definition domain_subtraction (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble (U*V) :=
+  fun x: U*V => In R x /\ NotIn s (fst x).
+Implicit Arguments domain_subtraction [U V].
+
+(* range subtraction *)
+
+Definition range_subtraction (U V: Type) (R: Ensemble (U * V)) (t: Ensemble V) : Ensemble (U*V) :=
+  fun x: U*V => In R x /\ NotIn t (snd x).
+Implicit Arguments range_subtraction [U V].
+
+(* TODO: move prj1, prj2, direct product, parallel product here *)
+
+(* image *)
+
+Definition Image (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble V :=
+  fun y: V => exists x, In s x /\ In R (x,y).
+Implicit Arguments Image [U V].
+
+(* overriding *)
+
+Definition Override (U V: Type) (Q: Ensemble (U * V)) (P: Ensemble (U * V)) : Ensemble (U*V) :=
+  fun r:U*V =>
+    match r with
+    | pair a b => ( In Q r /\ NotIn (domain P) a) \/ In P r
+    end.
+Implicit Arguments Override [U V].
+
 
 (* Library of theorems about set relations *)
-
 
 (* SC: this one is interesting, as it requires an inversion step at the end *)
 Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (rel A B) R -> In (rel B A) (inv R).

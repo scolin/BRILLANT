@@ -196,37 +196,6 @@ Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
 
 (* Library of definitions about products *)
 
-
-(* TODO: move id elsewhere. The organisation of the libraries is different from the BBook,
- which does not help in building things on top of one another *)
-
-Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
-  id_intro: forall (a: U), In A a -> id U A (pair a a).
-Implicit Arguments id [U].
-
-Theorem testing: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id A) (id B).
-Proof.
-unfold Included; intros.
-induction H0.
-constructor.
-apply H; intuition.
-Qed.
-
-Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
-  Comprehension (fun p:(prod U U) => (
-    In A (fst p) /\ (fst p = snd p)
-  )).
-Implicit Arguments id2 [U].
-
-Theorem testing2: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id2 A) (id2 B).
-Proof.
-unfold Included; intros.
-induction H0.
-constructor.
-apply H; intuition.
-assumption.
-Qed.
-
 (* type for cartesian products: see prod in Init/Datatypes.v *)
 (* couple: see pair in Init/Datatypes.v. This is a basic Coq construction. *)
 
