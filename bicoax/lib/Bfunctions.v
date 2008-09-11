@@ -11,42 +11,51 @@ Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble
     In (rel A B) f
   -> (forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z))
   -> partial_function U V A B f.
+Implicit Arguments partial_function [U V].
 
 (* This one is similar (the type seems different but deep down it is the same) *)
 Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
   (   In (rel A B) f
   /\ forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z)).
+Implicit Arguments partial_function2 [U V].
 
 Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
-  (   In (partial_function U V A B) f
+  (   In (partial_function A B) f
   /\ forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z).
+Implicit Arguments partial_injection [U V].
 
 (* TODO: check if additional (In B y) hypotheses are needed. I think not, because
 f's use of the A and B sets is set when stating it is a partial function/relation over those
 sets *)
 Definition partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
-  (   In (partial_function U V A B) f
+  (   In (partial_function A B) f
   /\ forall (y:V), exists x:U, In f (x,y)).
+Implicit Arguments partial_surjection [U V].
 
 Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_injection U V A B) f /\ In (partial_surjection U V A B) f).
+  fun f:(Ensemble (U*V)) => (In (partial_injection A B) f /\ In (partial_surjection A B) f).
+Implicit Arguments partial_bijection [U V].
 
 Definition total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
-  (  In (partial_function U V A B) f
+  (  In (partial_function A B) f
    /\ domain f = A).
+Implicit Arguments total_function [U V].
 
 Definition total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_injection U V A B) f /\ In (total_function U V A B) f).
+  fun f:(Ensemble (U*V)) => (In (partial_injection A B) f /\ In (total_function A B) f).
+Implicit Arguments total_injection [U V].
 
 Definition total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_surjection U V A B) f /\ In (total_function U V A B) f).
+  fun f:(Ensemble (U*V)) => (In (partial_surjection A B) f /\ In (total_function A B) f).
+Implicit Arguments total_surjection [U V].
 
 Definition total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_bijection U V A B) f /\ In (total_function U V A B) f).
+  fun f:(Ensemble (U*V)) => (In (partial_bijection A B) f /\ In (total_function A B) f).
+Implicit Arguments total_bijection [U V].
 
 (* TODO: pretty-printing of functions
 def Infix[5.0] A "+->" B = partial.function A B.
@@ -63,7 +72,7 @@ def Infix[5.0] A ">-->>" B = total.bijective A B.
 
 Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
-  In (partial_function U V A B) f -> In (domain f) x ->
+  In (partial_function A B) f -> In (domain f) x ->
   Inhabited V (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
 Proof.
 intros.
@@ -98,7 +107,7 @@ Definition nepfiui:=non_empty_partial_function_is_uniquely_inhabited.
 
 Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
-  In (partial_function U V A B) f -> In (domain f) x -> forall (y:V), In f (x,y) -> unique (fun y => f (x,y)) y.
+  In (partial_function A B) f -> In (domain f) x -> forall (y:V), In f (x,y) -> unique (fun y => f (x,y)) y.
 Proof.
 intros.
 split.
@@ -109,7 +118,7 @@ Qed.
 
 Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
-  In (partial_function U V A B) f -> In (domain f) x ->
+  In (partial_function A B) f -> In (domain f) x ->
    inhabited V.
 Proof.
 intros.
@@ -126,13 +135,13 @@ Qed.
 *)
 
 Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U)
-  (is_partial_function: In (partial_function U V A B) f) (element_in_domain: In (domain f) x) :=
+  (is_partial_function: In (partial_function A B) f) (element_in_domain: In (domain f) x) :=
   iota V
      (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)
      (fun y:V => f (x,y)).
 
 Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
-  (H: In (partial_function U V A B) f)
+  (H: In (partial_function A B) f)
   (H1: In (domain f) x),
   forall (y:V), In f (x,y) -> y = (app U V A B f x H H1).
 Proof.
@@ -156,7 +165,7 @@ Qed.
 
 
 Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
-  (H: In (partial_function U V A B) f) (x: U) (H1:  In (domain f) x),
+  (H: In (partial_function A B) f) (x: U) (H1:  In (domain f) x),
   exists! y, In B y /\ y = (app U V A B f x H H1).
 Proof.
 intros.
@@ -191,19 +200,19 @@ split.
 Qed.
 
 Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (total_bijection U V A B) (total_injection U V A B).
+ Included (total_bijection A B) (total_injection A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun003: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (total_bijection U V A B) (total_surjection U V A B).
+ Included (total_bijection A B) (total_surjection A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun004: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- (total_bijection U V A B) = (Intersection (total_injection U V A B) (total_surjection U V A B)).
+ (total_bijection A B) = (Intersection (total_injection A B) (total_surjection A B)).
 Proof.
 intros.
 apply Extensionality_Ensembles.
@@ -221,49 +230,49 @@ firstorder.
 Qed.
 
 Theorem fun005: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (total_injection U V A B) (total_function U V A B).
+ Included (total_injection A B) (total_function A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun006: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (total_injection U V A B) (partial_injection U V A B).
+ Included (total_injection A B) (partial_injection A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun007: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (total_surjection U V A B) (total_function U V A B).
+ Included (total_surjection A B) (total_function A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun008: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (total_surjection U V A B) (partial_surjection U V A B).
+ Included (total_surjection A B) (partial_surjection A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun009: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (total_function U V A B) (partial_function U V A B).
+ Included (total_function A B) (partial_function A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun010: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (partial_injection U V A B) (partial_function U V A B).
+ Included (partial_injection A B) (partial_function A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun011: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
- Included (partial_surjection U V A B) (partial_function U V A B).
+ Included (partial_surjection A B) (partial_function A B).
 Proof.
 firstorder.
 Qed.
 
 Theorem fun012: forall (U V:Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
- In (partial_function U V A B) f -> In (rel A B) f.
+ In (partial_function A B) f -> In (rel A B) f.
 Proof.
 intros.
 elim H.
