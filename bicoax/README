@@ -32,7 +32,7 @@ might change though:
 
 - The overall organisation of the modules, so as to reflect the
   constructive presentation of the mathematical language in the BBook.
-
+  [Almost here]
 
 How can I help ?
 ================
@@ -50,6 +50,7 @@ What is left to do in BiCoax ?
   B) could actually be written (partial_function A B) as U and V can be
   inferred from the types of A and B. This nonetheless illustrates that sets
   are built upon classes of elements, preventing well-known paradoxes.
+  [DONE]
 
 - Defining the sequences: as set constructs or coercions from Coq's
   lists to sets. The latter would be the preferred approach of BPhoX
