@@ -31,16 +31,20 @@ Definition NotIn (U: Type) (A:Ensemble U) (x:U) := ~ (In A x).
 Implicit Arguments NotIn [U].
 
 (* subseteq: see Included *)
+Implicit Arguments Included [U].
 
 (* subset: see Strict_Included *)
+Implicit Arguments Strict_Included [U].
 
 (* nsubseteq *)
 
-Definition NotIncluded (U: Type) (A B:Ensemble U) := ~ (Included U A B).
+Definition NotIncluded (U: Type) (A B:Ensemble U) := ~ (Included A B).
+Implicit Arguments NotIncluded [U].
 
 (* nsubset *)
 
-Definition NotStrict_Included (U: Type) (A B:Ensemble U) := ~ (Strict_Included U A B).
+Definition NotStrict_Included (U: Type) (A B:Ensemble U) := ~ (Strict_Included A B).
+Implicit Arguments NotStrict_Included [U].
 
 (* emptyset: see Empty_set *)
 
@@ -53,7 +57,7 @@ forall (x:Z), In x (fun z:Z => (In (Ensemble Z) z  /\ z >= 10))
 or something close.
 
 Here is an example illustrating it:
-Theorem truc: Included _ (fun x:nat => x >=1) (fun x:nat => x >=0).
+Theorem truc: Included (fun x:nat => x >=1) (fun x:nat => x >=0).
 Proof.
 unfold Included.
 intros.
@@ -116,7 +120,7 @@ Qed.
 Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_set U A) (Empty_set U).
 
 (* Example time:
-Theorem easy: forall (U:Type) (A: Ensemble U), Included _ (Power_set1 U A) (Power_set U A).
+Theorem easy: forall (U:Type) (A: Ensemble U), Included (Power_set1 U A) (Power_set U A).
 Proof.
 intros.
 unfold Included.
@@ -133,7 +137,7 @@ Require Export Infinite_sets.
 Definition Power_finite (U:Type) (A: Ensemble U) := Approximant U A.
 
 (* Example time, again:
-Theorem easyagain: forall (U: Type) (A: Ensemble U), Included _ (Power_finite U A) (Power_set U A).
+Theorem easyagain: forall (U: Type) (A: Ensemble U), Included (Power_finite U A) (Power_set U A).
 Proof.
 intros.
 unfold Included.
@@ -178,7 +182,7 @@ Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
 Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
   id_intro: forall (a: U), In A a -> id U A (pair a a).
 
-Theorem testing: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id U A) (id U B).
+Theorem testing: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id U A) (id U B).
 Proof.
 unfold Included; intros.
 induction H0.
@@ -191,7 +195,7 @@ Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
     In A (fst p) /\ (fst p = snd p)
   )).
 
-Theorem testing2: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id2 U A) (id2 U B).
+Theorem testing2: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id2 U A) (id2 U B).
 Proof.
 unfold Included; intros.
 induction H0.
@@ -270,25 +274,25 @@ Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemb
 
 (* subset *)
 
-Theorem subset001: forall (U: Type) (A: Ensemble U), Included U A A.
+Theorem subset001: forall (U: Type) (A: Ensemble U), Included A A.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem subset002: forall (U: Type) (A B C: Ensemble U),  (Included U A B) -> (Included U B C) -> (Included U A C).
+Theorem subset002: forall (U: Type) (A B C: Ensemble U),  (Included A B) -> (Included B C) -> (Included A C).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem subset003: forall (U: Type) (A B: Ensemble U), (Included U A B) -> (Included U B A) -> A = B.
+Theorem subset003: forall (U: Type) (A B: Ensemble U), (Included A B) -> (Included B A) -> A = B.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem subset004: forall (U: Type) (A B: Ensemble U) (x: U), (Included U A B) -> In A x -> In B x.
+Theorem subset004: forall (U: Type) (A B: Ensemble U) (x: U), (Included A B) -> In A x -> In B x.
 Proof.
 intros.
 auto with sets.
@@ -304,7 +308,7 @@ Qed.
 
 (* emptyset + subseteq *)
 
-Theorem emptyset002: forall (U: Type) (A: Ensemble U), Included U (Empty_set U) A.
+Theorem emptyset002: forall (U: Type) (A: Ensemble U), Included (Empty_set U) A.
 Proof.
 intros.
 auto with sets.
@@ -318,7 +322,7 @@ intros.
 auto with sets.
 Qed.
 
-Theorem cs002: forall (U: Type) (X: Prop) (A: U -> Prop), Included U (Comprehension (fun x:U => (A x) /\ X)) A.
+Theorem cs002: forall (U: Type) (X: Prop) (A: U -> Prop), Included (Comprehension (fun x:U => (A x) /\ X)) A.
 Proof.
 intros.
 unfold Included.
@@ -326,7 +330,7 @@ compute.
 intuition.
 Qed.
 
-Theorem cs003: forall (U: Type) (X: Prop) (A B: U -> Prop), (Included U A B) -> Included U (Comprehension (fun x:U => (A x) /\ X)) (Comprehension (fun x:U => (B x) /\ X)).
+Theorem cs003: forall (U: Type) (X: Prop) (A B: U -> Prop), (Included A B) -> Included (Comprehension (fun x:U => (A x) /\ X)) (Comprehension (fun x:U => (B x) /\ X)).
 Proof.
 compute.
 intuition.
@@ -346,7 +350,7 @@ intros; rewrite H.
 constructor.
 Qed.
 
-Theorem singleton002: forall (U: Type) (A: Ensemble U) (x: U), Included U (Singleton U x) A <-> In A x.
+Theorem singleton002: forall (U: Type) (A: Ensemble U) (x: U), Included (Singleton U x) A <-> In A x.
 Proof.
 intros.
 compute.
@@ -367,7 +371,7 @@ constructor 1 with x.
 auto with sets.
 Qed.
 
-Theorem singleton004: forall (U: Type) (A: Ensemble U) (x: U), (A x -> Included U (Singleton U x) A).
+Theorem singleton004: forall (U: Type) (A: Ensemble U) (x: U), (A x -> Included (Singleton U x) A).
 Proof.
 intros.
 compute.
@@ -424,25 +428,25 @@ Qed.
 
 (* union + subseteq *)
 
-Theorem union007: forall (U: Type) (A B: Ensemble U), Included U A (Union U A B).
+Theorem union007: forall (U: Type) (A B: Ensemble U), Included A (Union U A B).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union008: forall (U: Type) (A B: Ensemble U), Included U B (Union U A B).
+Theorem union008: forall (U: Type) (A B: Ensemble U), Included B (Union U A B).
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union009: forall (U: Type) (A B C: Ensemble U),  (Included U A C) -> (Included U B C) -> Included U (Union U A B) C.
+Theorem union009: forall (U: Type) (A B C: Ensemble U),  (Included A C) -> (Included B C) -> Included (Union U A B) C.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem union010: forall (U: Type) (A B C: Ensemble U),  (Included U B C) -> Included U (Union U A B) (Union U A C).
+Theorem union010: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Union U A B) (Union U A C).
 Proof.
 intros.
 auto with sets.
@@ -549,33 +553,33 @@ Qed.
 
 (* inter + subseteq *)
 
-Theorem inter007: forall (U: Type) (A B: Ensemble U), Included U (Intersection U A B) A.
+Theorem inter007: forall (U: Type) (A B: Ensemble U), Included (Intersection U A B) A.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem inter008: forall (U: Type) (A B: Ensemble U), Included U (Intersection U A B) B.
+Theorem inter008: forall (U: Type) (A B: Ensemble U), Included (Intersection U A B) B.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem inter009: forall (U: Type) (A B C: Ensemble U), (Included U A C) -> Included U (Intersection U A B) C.
+Theorem inter009: forall (U: Type) (A B C: Ensemble U), (Included A C) -> Included (Intersection U A B) C.
 Proof.
 unfold Included.
 intros.
 apply H; elim H0; intuition.
 Qed.
 
-Theorem inter010: forall (U: Type) (A B C: Ensemble U), (Included U B C) -> Included U (Intersection U A B) C.
+Theorem inter010: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection U A B) C.
 Proof.
 unfold Included.
 intros.
 apply H; elim H0; intuition.
 Qed.
 
-Theorem inter011: forall (U: Type) (A B C: Ensemble U), (Included U B C) -> Included U (Intersection U A B) (Intersection U A C).
+Theorem inter011: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection U A B) (Intersection U A C).
 Proof.
 unfold Included.
 intros.
@@ -719,19 +723,19 @@ Qed.
 
 (* minus + subseteq *)
 
-Theorem minus006: forall (U: Type) (A B C: Ensemble U),  (Included U B C) -> Included U (Setminus U B A) (Setminus U C A).
+Theorem minus006: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus U B A) (Setminus U C A).
 Proof.
 unfold Included; compute.
 intuition.
 Qed.
 
-Theorem minus007: forall (U: Type) (A B C: Ensemble U),  (Included U B C) -> Included U (Setminus U A C) (Setminus U A B).
+Theorem minus007: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus U A C) (Setminus U A B).
 Proof.
 unfold Included; compute.
 intuition.
 Qed.
 
-Theorem minus008: forall (U: Type) (A B C: Ensemble U),  (Included U A C) -> Included U (Setminus U A B) C.
+Theorem minus008: forall (U: Type) (A B C: Ensemble U),  (Included A C) -> Included (Setminus U A B) C.
 Proof.
 unfold Included; compute.
 intuition.
@@ -798,7 +802,7 @@ Qed.
 (* TODO Theorem Inter001: forall (U: Type) (A: Ensemble U) (x: U), ((Inter A) x = /\B:A (B x)). *)
 (* part *)
 
-Theorem part001: forall (U: Type) (A X: Ensemble U), In (Power_set U A) X <-> (Included U X A).
+Theorem part001: forall (U: Type) (A X: Ensemble U), In (Power_set U A) X <-> (Included X A).
 Proof.
 intros.
 unfold Included.
@@ -813,7 +817,7 @@ Qed.
 
 (* part + subseteq *)
 
-Theorem part002: forall (U: Type) (A B: Ensemble U), (Included U A B) -> Included (Ensemble U) (Power_set U A) (Power_set U B).
+Theorem part002: forall (U: Type) (A B: Ensemble U), (Included A B) -> Included (Power_set U A) (Power_set U B).
 Proof.
 unfold Included.
 intros.
@@ -863,7 +867,7 @@ seem to have been some confusion between being finite and being a set
 of finite parts. To study and correct: TODO
 Theorem finite001: forall (X Y: Power_finite U), In (Ensemble U) (Power_finite U) (Union (Ensemble U) X Y).
 
-Theorem finite002: forall (X: Ensemble (Ensemble U)) (Y: Power_finite U), Included (Ensemble U) X Y -> Power_finite U X.
+Theorem finite002: forall (X: Ensemble (Ensemble U)) (Y: Power_finite U), Included X Y -> Power_finite U X.
 
 Theorem finite003: forall (X: Power_finite U) (Y: Ensemble U), Power_finite U (Intersection U X Y).
 
@@ -1018,7 +1022,7 @@ Qed.
 
 (* times + subseteq *)
 
-Theorem times002: forall (U V: Type) (A C: Ensemble U) (B D: Ensemble V), Included _ A C -> Included _ B D -> Included _ (times U V A B) (times U V C D).
+Theorem times002: forall (U V: Type) (A C: Ensemble U) (B D: Ensemble V), Included A C -> Included B D -> Included (times U V A B) (times U V C D).
 Proof.
 unfold Included.
 intros.

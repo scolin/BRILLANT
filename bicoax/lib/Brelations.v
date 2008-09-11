@@ -60,7 +60,7 @@ inversion H1.
 constructor; intuition.
 Qed.
 
-Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included _ (domain _ _ R) A.
+Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included (domain _ _ R) A.
 Proof.
 intros.
 induction H.
@@ -73,7 +73,7 @@ inversion H2.
 intuition.
 Qed.
 
-Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included _ (range _ _ R) B.
+Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included (range _ _ R) B.
 Proof.
 intros.
 induction H.

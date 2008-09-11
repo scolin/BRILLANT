@@ -10,7 +10,7 @@ Qed.
 
 (* Trying to see about empty datatypes *)
 
-Theorem empty_datatype: forall (x y: Z), x > y -> Included _ (interval x y) (Empty_set _).
+Theorem empty_datatype: forall (x y: Z), x > y -> Included (interval x y) (Empty_set _).
 Proof.
 intros.
 unfold Included.
