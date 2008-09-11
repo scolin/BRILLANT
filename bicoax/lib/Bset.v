@@ -77,7 +77,7 @@ Qed.
 Definition ExtCons (U: Type) (x: U) (tail: U -> Prop): Ensemble U := fun z:U => (z=x \/ (tail z)).
 Implicit Arguments ExtCons [U].
 
-Notation " {= x , .. , y =}" := (ExtCons x .. (ExtCons y (fun z =>True)) .. ) (at level 0, no associativity).
+Notation "{= x , .. , y =}" := (ExtCons x .. (ExtCons y (fun z =>False)) .. ) (at level 0, no associativity).
 
 Theorem machin: In _ (Union _ {= 1 =} {= 2 =}) 1.
 compute.
