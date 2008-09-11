@@ -4,15 +4,24 @@ Require Export Blogic.
 Require Export Bdatatypes.
 Require Export Ensembles.
 
+(* We define the basic sets of B *)
 
-(*
-  Note: when building an ensemble upon a type,
-  you might want to use the Full_set construct if you want this "ensemble" to cover all
-  of the datatype.
+Definition BBOOL := Full_set bool.
 
-  As a consequence, x : INTEGER will be translated into In _ (Full_set INTEGER) x or something
-  like that
-*)
+Definition BZ:=Full_set Z.
+Definition BN:Ensemble Z:= fun x:Z => x >=0.
+Definition BZ1:Ensemble Z:= fun x:Z => x <> 0.
+Definition BN1:Ensemble Z:= fun x:Z => x > 0.
+
+Definition interval (x y:Z): Ensemble Z := fun z:Z => x <= z /\ z <= y.
+
+Definition BConcreteIntegers: Ensemble Z:=interval MININT MAXINT.
+Definition BConcreteNaturals: Ensemble Z:=interval 0 MAXINT.
+Definition BConcreteIntegers1: Ensemble Z:=
+  fun x:Z => (interval MININT MAXINT x) /\ x <> 0.
+Definition BConcreteNaturals1: Ensemble Z:=
+  fun x:Z => (interval 0 MAXINT x) /\ x <> 0.
+
 
 (* in: see In *)
 
@@ -55,13 +64,26 @@ Qed.
 *)
 
 Definition Comprehension (U:Type) (P:U->Prop):=P.
+Implicit Arguments Comprehension [U].
 
 (* Another example:
-Theorem test: In _ (Comprehension nat (fun x:nat => x=0)) 0.
+Theorem test: In _ (Comprehension (fun x:Z => x=0)) 0.
 Proof.
 compute.
+reflexivity.
 Qed.
 *)
+
+Definition ExtCons (U: Type) (x: U) (tail: U -> Prop): Ensemble U := fun z:U => (z=x \/ (tail z)).
+Implicit Arguments ExtCons [U].
+
+Notation " {= x , .. , y =}" := (ExtCons x .. (ExtCons y (fun z =>True)) .. ) (at level 0, no associativity).
+
+Theorem machin: In _ (Union _ {= 1 =} {= 2 =}) 1.
+compute.
+left.
+intuition.
+Qed.
 
 (* singleton: see Singleton *)
 
@@ -164,7 +186,7 @@ apply H; intuition.
 Qed.
 
 Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
-  Comprehension (prod U U) (fun p:(prod U U) => (
+  Comprehension (fun p:(prod U U) => (
     In U A (fst p) /\ (fst p = snd p)
   )).
 
@@ -289,13 +311,13 @@ Qed.
 
 (* comprehension schema *)
 
-Theorem cs001: forall (U: Type) (F: U -> Prop) (x: U), (In U (Comprehension U F) x) = F x.
+Theorem cs001: forall (U: Type) (F: U -> Prop) (x: U), (In U (Comprehension F) x) = F x.
 Proof.
 intros.
 auto with sets.
 Qed.
 
-Theorem cs002: forall (U: Type) (X: Prop) (A: U -> Prop), Included U (Comprehension U (fun x:U => (A x) /\ X)) A.
+Theorem cs002: forall (U: Type) (X: Prop) (A: U -> Prop), Included U (Comprehension (fun x:U => (A x) /\ X)) A.
 Proof.
 intros.
 unfold Included.
@@ -303,7 +325,7 @@ compute.
 intuition.
 Qed.
 
-Theorem cs003: forall (U: Type) (X: Prop) (A B: U -> Prop), (Included U A B) -> Included U (Comprehension U (fun x:U => (A x) /\ X)) (Comprehension U (fun x:U => (B x) /\ X)).
+Theorem cs003: forall (U: Type) (X: Prop) (A B: U -> Prop), (Included U A B) -> Included U (Comprehension (fun x:U => (A x) /\ X)) (Comprehension (fun x:U => (B x) /\ X)).
 Proof.
 compute.
 intuition.
