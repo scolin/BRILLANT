@@ -48,22 +48,33 @@ Implicit Arguments NotStrict_Included [U].
 
 (* emptyset: see Empty_set *)
 
+(*
+Implicit arguments can not be set for the empty set because the type inference algorithm
+has no basis for finding the correct type it is based upon.
+
+It illustrates another interesting property of the empty set has denoted in the BBook, that
+the empty set must be the empty set of a type. This gives way to the following remarks:
+- The proof obligation generator will require the type of each empty set to generate the
+"correct" empty set here. For instance (Empty_set Z) will correspond to all numeric sets.
+- This will also require tricky definitions for abstract sets, whether they are defined in extension,
+such as A= {elt1, etl2} or kept abstract. See the part about those sets below.
+*)
+
 (* Set defined in comprehension *)
 
 (* Here we see that sets here are exactly how they were defined in BPhoX: witnesses of a property. Hence a set defined in comprehension is the truth of this property wrt its argument.
 
 Hence if in B we have: !x. x : { z | z : Z & z >= 10}, we will have in Coq:
-forall (x:Z), In x (fun z:Z => (In (Ensemble Z) z  /\ z >= 10))
+forall x, In (fun z:Z => z >= 10)) x.
 or something close.
 
 Here is an example illustrating it:
-Theorem truc: Included (fun x:nat => x >=1) (fun x:nat => x >=0).
+Theorem truc: Included (fun x => x >=1) (fun x:nat => x >=0).
 Proof.
 unfold Included.
 intros.
 compute in H.
 compute.
-Require Omega.
 omega.
 Qed.
 *)
@@ -90,7 +101,10 @@ left.
 intuition.
 Qed.
 
+(* Abstract sets: TODO *)
+
 (* singleton: see Singleton *)
+Implicit Arguments Singleton [U].
 
 (* union: see Union *)
 
@@ -339,7 +353,7 @@ Qed.
 (* singleton *)
 
 (* TODO: this is actually an equality *)
-Theorem singleton001: forall (U: Type) (x y: U), In (Singleton U y) x <-> (x=y).
+Theorem singleton001: forall (U: Type) (x y: U), In (Singleton y) x <-> (x=y).
 Proof.
 intros.
 compute.
@@ -350,7 +364,7 @@ intros; rewrite H.
 constructor.
 Qed.
 
-Theorem singleton002: forall (U: Type) (A: Ensemble U) (x: U), Included (Singleton U x) A <-> In A x.
+Theorem singleton002: forall (U: Type) (A: Ensemble U) (x: U), Included (Singleton x) A <-> In A x.
 Proof.
 intros.
 compute.
@@ -363,7 +377,7 @@ Qed.
 
 (* singleton + emptyset *)
 
-Theorem singleton003: forall (U: Type) (x: U), Singleton U x <> Empty_set U.
+Theorem singleton003: forall (U: Type) (x: U), Singleton x <> Empty_set U.
 Proof.
 intros.
 apply Inhabited_not_empty.
@@ -371,7 +385,7 @@ constructor 1 with x.
 auto with sets.
 Qed.
 
-Theorem singleton004: forall (U: Type) (A: Ensemble U) (x: U), (A x -> Included (Singleton U x) A).
+Theorem singleton004: forall (U: Type) (A: Ensemble U) (x: U), (A x -> Included (Singleton x) A).
 Proof.
 intros.
 compute.
@@ -527,7 +541,7 @@ Qed.
 
 (* inter + singleton + emptyset *)
 
-Theorem inter018: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection U A (Singleton U x) = (Empty_set U).
+Theorem inter018: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection U A (Singleton x) = (Empty_set U).
 Proof.
 intros.
 rewrite H.
@@ -539,7 +553,7 @@ elim H0; intuition.
 apply Included_Empty.
 Qed.
 
-Theorem inter019: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection U (Singleton U x) A = (Empty_set U).
+Theorem inter019: forall (U: Type) (A: Ensemble U) (x: U), A = (Empty_set U) -> Intersection U (Singleton x) A = (Empty_set U).
 Proof.
 intros.
 rewrite H.
@@ -855,7 +869,7 @@ Qed.
 It was wrong because of a subtlety: in the solved case it tried to remove nothing, while in the correct case below,
 it removes the element that is the empty_set over elements of U. Subtle, I told you.
 *)
-Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 U A) = Setminus (Ensemble U) (Power_set U A) (Singleton (Ensemble U) (Empty_set U)).
+Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 U A) = Setminus (Ensemble U) (Power_set U A) (Singleton (Empty_set U)).
 Proof.
 intuition.
 Qed.
@@ -876,7 +890,7 @@ Theorem finite003: forall (X: Power_finite U) (Y: Ensemble U), Power_finite U (I
 (* finite1 *)
 
 (* SC: Same remark as for part1002 *)
-Theorem finite1001: forall (U: Type) (A: Ensemble U), (Power_finite1 U A) = Setminus (Ensemble U) (Power_finite U A) (Singleton (Ensemble U) (Empty_set U)) .
+Theorem finite1001: forall (U: Type) (A: Ensemble U), (Power_finite1 U A) = Setminus (Ensemble U) (Power_finite U A) (Singleton (Empty_set U)) .
 Proof.
 intros.
 auto with sets.
