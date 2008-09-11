@@ -21,11 +21,11 @@ Definition range := fun U V:Type => fun R: (Ensemble (U * V)) => fun y: V => exi
 
 (* converse *)
 
-Definition inv := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) => In _ R (snd p, fst p).
+Definition inv := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) => In R (snd p, fst p).
 
 (* composition *)
 Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
-  fun (p: U * W) => forall (x: V), In _ R (fst p,x) /\ In _ S (x, snd p).
+  fun (p: U * W) => forall (x: V), In R (fst p,x) /\ In S (x, snd p).
 
 (* identity: see Bset *)
 
@@ -45,7 +45,7 @@ Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W))
 
 
 (* SC: this one is interesting, as it requires an inversion step at the end *)
-Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> In _ (rel _ _ B A) (inv _ _ R).
+Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> In (rel _ _ B A) (inv _ _ R).
 Proof.
 intros.
 compute in H.
@@ -60,7 +60,7 @@ inversion H1.
 constructor; intuition.
 Qed.
 
-Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> Included _ (domain _ _ R) A.
+Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included _ (domain _ _ R) A.
 Proof.
 intros.
 induction H.
@@ -73,7 +73,7 @@ inversion H2.
 intuition.
 Qed.
 
-Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In _ (rel _ _ A B) R -> Included _ (range _ _ R) B.
+Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel _ _ A B) R -> Included _ (range _ _ R) B.
 Proof.
 intros.
 induction H.

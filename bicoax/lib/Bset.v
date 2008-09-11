@@ -22,12 +22,13 @@ Definition BConcreteIntegers1: Ensemble Z:=
 Definition BConcreteNaturals1: Ensemble Z:=
   fun x:Z => (interval 0 MAXINT x) /\ x <> 0.
 
-
 (* in: see In *)
+Implicit Arguments In [U].
 
 (* notin *)
 
-Definition NotIn (U: Type) (A:Ensemble U) (x:U) := ~ (In U A x).
+Definition NotIn (U: Type) (A:Ensemble U) (x:U) := ~ (In A x).
+Implicit Arguments NotIn [U].
 
 (* subseteq: see Included *)
 
@@ -79,7 +80,7 @@ Implicit Arguments ExtCons [U].
 
 Notation "{= x , .. , y =}" := (ExtCons x .. (ExtCons y (fun z =>False)) .. ) (at level 0, no associativity).
 
-Theorem machin: In _ (Union _ {= 1 =} {= 2 =}) 1.
+Theorem machin: In (Union _ {= 1 =} {= 2 =}) 1.
 compute.
 left.
 intuition.
@@ -175,7 +176,7 @@ Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
  which does not help in building things on top of one another *)
 
 Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
-  id_intro: forall (a: U), In U A a -> id U A (pair a a).
+  id_intro: forall (a: U), In A a -> id U A (pair a a).
 
 Theorem testing: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id U A) (id U B).
 Proof.
@@ -187,7 +188,7 @@ Qed.
 
 Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
   Comprehension (fun p:(prod U U) => (
-    In U A (fst p) /\ (fst p = snd p)
+    In A (fst p) /\ (fst p = snd p)
   )).
 
 Theorem testing2: forall (U: Type) (A B: Ensemble U), Included U A B -> Included (prod U U) (id2 U A) (id2 U B).
@@ -211,7 +212,7 @@ Qed.
 (* cartesian product *)
 
 Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V) :=
-  times_intro: forall (a: U) (b: V), In U A a -> In V B b -> times U V A B (pair a b).
+  times_intro: forall (a: U) (b: V), In A a -> In B b -> times U V A B (pair a b).
 
 (*
 Theorem testing: forall (U V: Type) (A: Ensemble U) (B: Ensemble V), forall (x: prod U V), In (prod U V) (times A B) x -> In U A (fst x).
@@ -249,21 +250,21 @@ has to use the extensionality axiom for sets.
 
 Inductive direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)): Ensemble (prod S (prod U V)) :=
   direct_product_intro: forall (x: S) (y: U) (z: V),
-     In (prod S U) f (x,y) -> In (prod S V) g (x,z) -> direct_product S U V f g (x, (y, z)).
+     In f (x,y) -> In g (x,z) -> direct_product S U V f g (x, (y, z)).
 
 Definition direct_product2 (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)) :=
- fun p:(prod S (prod U V)) => In _ f (pair (fst p) (fst (snd p))) /\ In _ g (pair (fst p) (snd (snd p))).
+ fun p:(prod S (prod U V)) => In f (pair (fst p) (fst (snd p))) /\ In g (pair (fst p) (snd (snd p))).
 
 (* parallel product *)
 
 Inductive parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
   parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V),
-    In (prod S U) h (x,z) -> In (prod T V) k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
+    In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
 
 Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)) :=
   fun p:(prod (prod S T) (prod U V)) =>
-    In _ h ((fst (fst p)), (fst (snd p)))
-  /\ In _ k ((snd (fst p)), (snd (snd p))).
+    In h ((fst (fst p)), (fst (snd p)))
+  /\ In k ((snd (fst p)), (snd (snd p))).
 (* Library of theorems about set theory *)
 
 
@@ -287,7 +288,7 @@ intros.
 auto with sets.
 Qed.
 
-Theorem subset004: forall (U: Type) (A B: Ensemble U) (x: U), (Included U A B) -> In U A x -> In U B x.
+Theorem subset004: forall (U: Type) (A B: Ensemble U) (x: U), (Included U A B) -> In A x -> In B x.
 Proof.
 intros.
 auto with sets.
@@ -295,7 +296,7 @@ Qed.
 
 (* emptyset *)
 
-Theorem emptyset001: forall (U: Type) (x:U), ~ In U (Empty_set U) x.
+Theorem emptyset001: forall (U: Type) (x:U), ~ In (Empty_set U) x.
 Proof.
 intros.
 auto with sets.
@@ -311,7 +312,7 @@ Qed.
 
 (* comprehension schema *)
 
-Theorem cs001: forall (U: Type) (F: U -> Prop) (x: U), (In U (Comprehension F) x) = F x.
+Theorem cs001: forall (U: Type) (F: U -> Prop) (x: U), (In (Comprehension F) x) = F x.
 Proof.
 intros.
 auto with sets.
@@ -334,7 +335,7 @@ Qed.
 (* singleton *)
 
 (* TODO: this is actually an equality *)
-Theorem singleton001: forall (U: Type) (x y: U), In U (Singleton U y) x <-> (x=y).
+Theorem singleton001: forall (U: Type) (x y: U), In (Singleton U y) x <-> (x=y).
 Proof.
 intros.
 compute.
@@ -345,7 +346,7 @@ intros; rewrite H.
 constructor.
 Qed.
 
-Theorem singleton002: forall (U: Type) (A: Ensemble U) (x: U), Included U (Singleton U x) A <-> In U A x.
+Theorem singleton002: forall (U: Type) (A: Ensemble U) (x: U), Included U (Singleton U x) A <-> In A x.
 Proof.
 intros.
 compute.
@@ -377,7 +378,7 @@ Qed.
 
 (* union *)
 
-Theorem union001: forall (U: Type) (A B: Ensemble U) (x: U),  (In U (Union U A B) x) <-> (A x \/ B x).
+Theorem union001: forall (U: Type) (A B: Ensemble U) (x: U),  (In (Union U A B) x) <-> (A x \/ B x).
 Proof.
 compute.
 split.
@@ -449,7 +450,7 @@ Qed.
 
 (* inter *)
 
-Theorem inter001: forall (U: Type) (A B: Ensemble U) (x: U), (In U (Intersection U A B) x) <-> (A x /\ B x).
+Theorem inter001: forall (U: Type) (A B: Ensemble U) (x: U), (In (Intersection U A B) x) <-> (A x /\ B x).
 Proof.
 intros.
 compute.
@@ -650,7 +651,7 @@ Qed.
 
 (* minus *)
 
-Theorem minus001: forall (U: Type) (A B: Ensemble U) (x: U), In U (Setminus U A B) x = (A x /\ ~ (B x)).
+Theorem minus001: forall (U: Type) (A B: Ensemble U) (x: U), In (Setminus U A B) x = (A x /\ ~ (B x)).
 Proof.
 intros.
 auto with sets.
@@ -666,13 +667,13 @@ intros.
 induction H.
 unfold In in H0.
 unfold Setminus in H0.
-cut (~ (In U B x) \/ (In U C x)).
+cut (~ (In B x) \/ (In C x)).
 intros.
 elim H1; intros.
 right; intuition.
 left; intuition.
 (* SC: does it really require a classical logic theorem ? *)
-cut (~ In U B x \/ ~~ In U C x).
+cut (~ In B x \/ ~~ In C x).
 intros.
 elim H1; [ left; assumption | right; apply NNPP; assumption].
 apply not_and_or; assumption.
@@ -683,7 +684,7 @@ induction H.
 split.
   elim H; intuition.
 compute.
-cut (~ (In U B x) \/ (In U C x)).
+cut (~ (In B x) \/ (In C x)).
 intuition.
 right; elim H; intuition.
 compute.
@@ -797,7 +798,7 @@ Qed.
 (* TODO Theorem Inter001: forall (U: Type) (A: Ensemble U) (x: U), ((Inter A) x = /\B:A (B x)). *)
 (* part *)
 
-Theorem part001: forall (U: Type) (A X: Ensemble U), In (Ensemble U) (Power_set U A) X <-> (Included U X A).
+Theorem part001: forall (U: Type) (A X: Ensemble U), In (Power_set U A) X <-> (Included U X A).
 Proof.
 intros.
 unfold Included.
@@ -823,7 +824,7 @@ Qed.
 
 (* part1 *)
 
-Theorem part1001: forall (U: Type) (A X: Ensemble U), In (Ensemble U) (Power_set1 U A) X <-> ((In (Ensemble U) (Power_set U A) X) /\ X <> (Empty_set U)).
+Theorem part1001: forall (U: Type) (A X: Ensemble U), In (Power_set1 U A) X <-> ((In (Power_set U A) X) /\ X <> (Empty_set U)).
 Proof.
 intros.
 unfold Power_set1.
@@ -942,14 +943,14 @@ Qed.
 (* Library of theorems about products *)
 
 
-Theorem prod002: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In U A x -> In V B y -> In (prod U V) (times U V A B) (x,y).
+Theorem prod002: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U) (y: V),  In A x -> In B y -> In (times U V A B) (x,y).
 Proof.
 intros.
 constructor; assumption.
 Qed.
 
 Theorem prod003: forall (U V: Type) (X: Prop) (A: Ensemble U) (B: Ensemble V) (z: prod U V),
-  (forall (x: U) (y: V), In _ A x -> In _ B y -> z = (x,y) -> X) -> In _ (times U V A B) z -> X.
+  (forall (x: U) (y: V), In A x -> In B y -> z = (x,y) -> X) -> In (times U V A B) z -> X.
 Proof.
 intros.
 induction H0.
@@ -962,14 +963,14 @@ intros.
 apply H; injection H0; intuition.
 Qed.
 
-Theorem prod005: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> (exists x:U, fst z = x).
+Theorem prod005: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> (exists x:U, fst z = x).
 Proof.
 intros.
 induction H.
 exists a; intuition.
 Qed.
 
-Theorem prod006: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> (exists y: V, snd z = y).
+Theorem prod006: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> (exists y: V, snd z = y).
 Proof.
 intros.
 induction H.
@@ -986,7 +987,7 @@ Proof.
 intuition.
 Qed.
 
-Theorem prod009: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> In _ A (fst z).
+Theorem prod009: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> In A (fst z).
 Proof.
 intros.
 induction H.
@@ -994,21 +995,21 @@ intuition.
 Qed.
 
 (* SC: An alternative to show that bicoax definitions of sets are really close to that of bphox *)
-Theorem prod009_2: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> A (fst z).
+Theorem prod009_2: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> A (fst z).
 Proof.
 intros.
 induction H.
 intuition.
 Qed.
 
-Theorem prod010: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In _ (times U V A B) z -> In _ B (snd z).
+Theorem prod010: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (z: U * V), In (times U V A B) z -> In B (snd z).
 Proof.
 intros.
 induction H.
 intuition.
 Qed.
 
-Theorem prod011: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U * V), In _ (times U V A B) x -> (fst x, snd x)=x.
+Theorem prod011: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (x: U * V), In (times U V A B) x -> (fst x, snd x)=x.
 Proof.
 intros.
 induction H.

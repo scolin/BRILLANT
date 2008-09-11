@@ -2,7 +2,7 @@
 
 Require Export Bset.
 
-Theorem all_bN_positive: forall x, In _ BN x -> x >= 0.
+Theorem all_bN_positive: forall x, In BN x -> x >= 0.
 Proof.
 intros.
 exact H.
