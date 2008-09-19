@@ -126,6 +126,16 @@ apply Inhabitation with (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y
 apply non_empty_partial_function_is_uniquely_inhabited with A B; intuition.
 Qed.
 
+Definition codomain_unique_inhabitation2: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+  forall (f: Ensemble (U*V)) (x: U),
+  In (partial_function A B) f /\ In (domain f) x ->
+   inhabited V.
+Proof.
+intros.
+apply Inhabitation with (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
+apply non_empty_partial_function_is_uniquely_inhabited with A B; intuition.
+Qed.
+
 (* This definition of app is more restrictive than the "app" of bphox:
   - You must give a proof that the given relation is a partial function
   - You must give a proof that the given element inhabits the domain (implying that the domain is non-empty, btw)
@@ -139,128 +149,54 @@ Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:
   iota V
      (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)
      (fun y:V => f (x,y)).
-Check app.
-
-Theorem practical1: forall U A x,
-forall (partid1: In (partial_function A A) (id A)) 
-(dom1: In (domain (id A)) x),
-forall (partid2: In (partial_function A A) (id A)) 
-(dom2: In (domain (id A)) (app U U A A (id A) x partid1 dom1)),
-forall (partid3: In (partial_function A A) (composition (id A) (id A))) 
-(dom3: In (domain (composition (id A) (id A))) x),
-(app U U A A (id A) (app U U A A (id A) x partid1 dom1)  partid2 dom2) = 
-(app U U A A (composition (id A) (id A)) x partid3 dom3).
-Admitted. (* TODO and to automate (omg...) *)
-
-Definition app2 (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) 
-(f_fun: In (partial_function A B) f) (dom: forall (x:U), In (domain f) x): U -> V.
-intros.
-Check app.
-refine (app U V A B f X _ _).
-apply f_fun.
-apply dom.
-Qed.
-Check app2.
-
-
-Inductive epsilon2 (A:Type) (P:A -> Prop): A -> Set:=
-  epsilon2_intro: forall i:inhabited A, epsilon2 A P (epsilon i P).
-Check epsilon2_ind.
-
+Implicit Arguments app [U V A B].
 
 Inductive app_property (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (P: V -> Prop): Prop :=
-  ap_intro:
- (exists ipf:(In (partial_function A B) f), True) -> (exists eid:(In (domain f) x), True) ->
- forall (is_partial_function: In (partial_function A B) f) (element_in_domain: In (domain f) x),
-   (P (iota V
-     (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)
-     (fun y:V => f (x,y)))) -> 
-   app_property U V A B f x P.
-Check app_property.
-
-
-Inductive app_property2 (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (P: V -> Prop): Prop :=
-  ap_intro2:
+  app_intro:
   forall (is_partial_function: In (partial_function A B) f) (element_in_domain: In (domain f) x),
-   (P (iota V
-     (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)
-     (fun y:V => f (x,y)))) -> 
-   app_property2 U V A B f x P.
-Check app_property2.
+   (P (@app U V A B f x is_partial_function element_in_domain)) -> 
+   app_property U V A B f x P.
 
+Inductive applicable (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U): Prop :=
+  applicable_i: In (partial_function A B) f -> In (domain f) x ->
+  applicable U V A B f x.
+Implicit Arguments applicable [U V].
 
+Fixpoint plop1 (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (plop: applicable A B f x) :=
+match plop with
+| applicable_i partiality domainity => partiality
+end.
 
-Theorem test:
-(app_property _ _ (domain {= (1,2), (2,3) =})  (range {= (1,2), (2,3) =})  {= (1,2), (2,3) =} 2 (fun y => y=3)).
-eapply ap_intro.
-compute.
-cut (In (partial_function
-           (fun x : Z =>
-            exists y : Z, (x, y) = (1, 2) \/ (x, y) = (2, 3) \/ False)
-           (fun y : Z =>
-            exists x : Z, (x, y) = (1, 2) \/ (x, y) = (2, 3) \/ False))
-           (fun z : Z * Z => z = (1, 2) \/ z = (2, 3) \/ False)  ).
-intros; exists H; exact I.
-compute.
-split.
-split.
-unfold Included.
-compute.
-intros.
-elim H.
-intros; subst; compute; split; [ compute; exists 2; intuition | compute; exists 1; intuition].
-intros.
-elim H0.
-intros;subst; compute; split; [ compute; exists 3; intuition | compute; exists 2; intuition].
-intros; contradiction.
-intros.
-compute in H.
-compute in H0.
-intuition.
-inversion H1; inversion H; reflexivity.
-inversion H1; inversion H0; intuition.
-inversion H; inversion H0; intuition.
-inversion H0; inversion H1; reflexivity.
-cut (In
-           (domain (ExtCons (1, 2) (ExtCons (2, 3) (fun _ : Z * Z => False))))
-           2).
-intro H; exists H.
-exact I.
-unfold domain; compute.
-exists 3; intuition.
-apply iota_ind.
+Fixpoint plop2 (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (plop: applicable A B f x) :=
+match plop with
+| applicable_i partiality domainity => domainity
+end.
+
+Definition app2 (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U)
+  (is_app: applicable A B f x) :=
+  iota V
+     (codomain_unique_inhabitation U V A B f x (plop1 U V A B f x is_app) (plop2 U V A B f x is_app))
+     (fun y:V => f (x,y)).
+Implicit Arguments app2 [U V A B].
+
+Theorem testing_app2: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U),
+(exists H:(applicable A B f x), True) -> exists y, (exists H1: (applicable A B f x), app2 f x H1 = y).
 intros.
 elim H; intros.
-apply H1.
-compute; intuition.
-exists 3.
-split.
-compute; intuition.
-intros.
-compute in H.
-inversion H.
-inversion H0.
-inversion H0.
-inversion H1; intuition.
-contradiction.
-Admitted.
-
-Theorem app2_1: forall U A f x, 
-app_property2 U Z A (Full_set Z) f x (fun y => y=3) -> 
-app_property2 U Z A (Full_set Z) f x (fun y => 2 < y /\ y < 4).
-intros.
-induction H.
-eapply ap_intro2 with is_partial_function element_in_domain.
-split.
-rewrite H; intuition.
-rewrite H; intuition.
+exists (app2 f x x0).
+exists x0.
+intuition.
 Qed.
-(* most promising *)
+
+(* Conclusion: the handiest "app" definition seems to be app2. It requires "only" wrapping
+the statement containing the app into an "exists" construct. The only problem would be
+finding A and B. Maybe I will have to replace the partiality of f by a simple statement about its 
+functionality. *)
 
 Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
   (H: In (partial_function A B) f)
   (H1: In (domain f) x),
-  forall (y:V), In f (x,y) -> y = (app U V A B f x H H1).
+  forall (y:V), In f (x,y) -> y = (app f x H H1).
 Proof.
 intros.
 unfold app.
@@ -277,16 +213,12 @@ intuition.
 firstorder.
 Qed.
 
-
-(* Library about theorems for functions *)
-
-
 Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V))
   (H: In (partial_function A B) f) (x: U) (H1:  In (domain f) x),
-  exists! y, In B y /\ y = (app U V A B f x H H1).
+  exists! y, In B y /\ y = (app f x H H1).
 Proof.
 intros.
-exists (app U V A B f x H H1).
+exists (app f x H H1).
 split.
  split; [ | reflexivity ].
  unfold app.
@@ -312,15 +244,17 @@ split.
  compute.
  exists x0; assumption.
  intuition.
-
  firstorder.
 Qed.
+
+(* Library about theorems for functions *)
 
 Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_bijection A B) (total_injection A B).
 Proof.
 firstorder.
 Qed.
+
 
 Theorem fun003: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_bijection A B) (total_surjection A B).
