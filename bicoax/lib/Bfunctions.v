@@ -141,6 +141,17 @@ Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:
      (fun y:V => f (x,y)).
 Check app.
 
+Theorem practical1: forall U A x,
+forall (partid1: In (partial_function A A) (id A)) 
+(dom1: In (domain (id A)) x),
+forall (partid2: In (partial_function A A) (id A)) 
+(dom2: In (domain (id A)) (app U U A A (id A) x partid1 dom1)),
+forall (partid3: In (partial_function A A) (composition (id A) (id A))) 
+(dom3: In (domain (composition (id A) (id A))) x),
+(app U U A A (id A) (app U U A A (id A) x partid1 dom1)  partid2 dom2) = 
+(app U U A A (composition (id A) (id A)) x partid3 dom3).
+Admitted. (* TODO and to automate (omg...) *)
+
 Definition app2 (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) 
 (f_fun: In (partial_function A B) f) (dom: forall (x:U), In (domain f) x): U -> V.
 intros.
@@ -166,6 +177,17 @@ Inductive app_property (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U
      (fun y:V => f (x,y)))) -> 
    app_property U V A B f x P.
 Check app_property.
+
+
+Inductive app_property2 (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (P: V -> Prop): Prop :=
+  ap_intro2:
+  forall (is_partial_function: In (partial_function A B) f) (element_in_domain: In (domain f) x),
+   (P (iota V
+     (codomain_unique_inhabitation U V A B f x is_partial_function element_in_domain)
+     (fun y:V => f (x,y)))) -> 
+   app_property2 U V A B f x P.
+Check app_property2.
+
 
 
 Theorem test:
@@ -223,101 +245,17 @@ inversion H1; intuition.
 contradiction.
 Admitted.
 
-Inductive app2_property (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (P: V -> Prop): Prop :=
-  ap2_intro:
-forall (y:V), In (partial_function A B) f -> In f (x,y) -> P y -> app2_property U V A B f x P.
-
-Theorem test2:
-(app2_property _ _ (domain {= (1,2), (2,3) =})  (range {= (1,2), (2,3) =})  {= (1,2), (2,3) =} 2 (fun y => y=3)).
-eapply ap2_intro.
+Theorem app2_1: forall U A f x, 
+app_property2 U Z A (Full_set Z) f x (fun y => y=3) -> 
+app_property2 U Z A (Full_set Z) f x (fun y => 2 < y /\ y < 4).
+intros.
+induction H.
+eapply ap_intro2 with is_partial_function element_in_domain.
 split.
-split.
-unfold Included.
-compute; intros.
-cut (x=(fst x, snd x)).
-intros.
-rewrite H0; split.
-compute.
-elim H.
-intros; subst; compute; exists 2; intuition.
-intros.
-elim H1.
-intros;subst; compute; exists 3; intuition.
-intros; contradiction.
-compute.
-elim H.
-intros; subst; compute; exists 1; intuition.
-intros.
-elim H1.
-intros;subst; compute; exists 2; intuition.
-intros; contradiction.
-apply surjective_pairing.
-intros.
-compute in H, H0.
-inversion H; inversion H0.
-inversion H1; inversion H2; intuition.
-inversion H1; inversion H2; inversion H3; intuition.
-inversion H1; inversion H2; inversion H3; intuition.
-inversion H1; inversion H2; inversion H3; inversion H4; intuition.
-compute.
-right; left; reflexivity.
-reflexivity.
+rewrite H; intuition.
+rewrite H; intuition.
 Qed.
-
-Theorem test2_2:
-(app2_property _ _ (domain {= (1,2), (1,3) =})  (range {= (1,2), (1,3) =})  {= (1,2), (1,3) =} 1 (fun y => y=3)).
-eapply ap2_intro.
-compute.
-split.
-split; unfold Included.
-intros.
-compute.
-compute in H.
-elim H; [ intros; subst |  intros; elim H0; [ intros; subst | contradiction]].
-split; compute.
-exists 2; intuition.
-exists 1; intuition.
-split; compute.
-exists 2; intuition.
-exists 1; intuition.
-intros.
-compute in H, H0.
-Admitted. (* This is not a partial function *)
-
-Theorem test2_3:
-(app2_property _ _ (domain {= (1,2), (2,3) =})  (range {= (1,2), (2,3) =})  {= (1,2), (2,3) =} 3 (fun y => y=3)).
-eapply ap2_intro.
-split.
-split.
-unfold Included.
-compute; intros.
-cut (x=(fst x, snd x)).
-intros.
-rewrite H0; split.
-compute.
-elim H.
-intros; subst; compute; exists 2; intuition.
-intros.
-elim H1.
-intros;subst; compute; exists 3; intuition.
-intros; contradiction.
-compute.
-elim H.
-intros; subst; compute; exists 1; intuition.
-intros.
-elim H1.
-intros;subst; compute; exists 2; intuition.
-intros; contradiction.
-apply surjective_pairing.
-intros.
-compute in H, H0.
-inversion H; inversion H0.
-inversion H1; inversion H2; intuition.
-inversion H1; inversion H2; inversion H3; intuition.
-inversion H1; inversion H2; inversion H3; intuition.
-inversion H1; inversion H2; inversion H3; inversion H4; intuition.
-compute.
-Admitted. (* The given element is not in the domain *)
+(* most promising *)
 
 Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
   (H: In (partial_function A B) f)
