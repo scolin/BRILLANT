@@ -30,7 +30,7 @@ Implicit Arguments inv [U V].
 
 (* composition *)
 Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
-  fun (p: U * W) => forall (x: V), In R (fst p,x) /\ In S (x, snd p).
+  fun (p: U * W) => exists x:V, In R (fst p,x) /\ In S (x, snd p).
 Implicit Arguments composition [U V W].
 
 (* identity *)
