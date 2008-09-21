@@ -1,6 +1,6 @@
 MACHINE Membership_laws_19
-SETS s;t;v
-CONSTANTS r
-PROPERTIES r : s <-> t & v <: t
-ASSERTIONS (r |>> v) : s <-> (t - v)
+SETS ss;tt;vv
+CONSTANTS rr
+PROPERTIES rr : ss <-> tt & vv <: tt
+ASSERTIONS (rr |>> vv) : ss <-> (tt - vv)
 END

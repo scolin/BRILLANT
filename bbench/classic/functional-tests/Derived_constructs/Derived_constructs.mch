@@ -1,8 +1,8 @@
 MODEL  Derived_constructs
-SETS s; t
-CONSTANTS a,b,c
+SETS ss; tt
+CONSTANTS aa,bb,cc
 PROPERTIES 
-  a <: s
-& b <: s
-& c <: s
+  aa <: ss
+& bb <: ss
+& cc <: ss
 END

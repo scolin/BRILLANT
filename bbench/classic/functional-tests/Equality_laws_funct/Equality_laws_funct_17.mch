@@ -1,6 +1,6 @@
 MACHINE Equality_laws_funct_17
-SETS s;t
-CONSTANTS x,y,u
-PROPERTIES u <: s & x : u & y : t
-ASSERTIONS (u*{y})(x) = y
+SETS ss;tt
+CONSTANTS xx,yy,uu
+PROPERTIES uu <: ss & xx : uu & yy : tt
+ASSERTIONS (uu*{yy})(xx) = yy
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_image_15
-SETS s;t
-CONSTANTS x,y,u
-PROPERTIES x : s & y : t & u <: s & x : u
-ASSERTIONS {x|->y}[u]= {y}
+SETS ss;tt
+CONSTANTS xx,yy,uu
+PROPERTIES xx : ss & yy : tt & uu <: ss & xx : uu
+ASSERTIONS {xx|->yy}[uu]= {yy}
 END

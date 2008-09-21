@@ -1,6 +1,6 @@
 MACHINE Equality_laws_domres_04
-SETS s
-CONSTANTS u,v
-PROPERTIES u <: s & v <: s
-ASSERTIONS u <| id(v) = id(u /\ v)
+SETS ss
+CONSTANTS uu,vv
+PROPERTIES uu <: ss & vv <: ss
+ASSERTIONS uu <| id(vv) = id(uu /\ vv)
 END

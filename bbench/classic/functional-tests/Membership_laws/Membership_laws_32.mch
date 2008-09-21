@@ -1,6 +1,6 @@
 MACHINE Membership_laws_32
-SETS s;t;u
-CONSTANTS f,g
-PROPERTIES f : s >-> t & g : s >-> u
-ASSERTIONS (f><g) : s >-> (t*u)
+SETS ss;tt;uu
+CONSTANTS ff,gg
+PROPERTIES ff : ss >-> tt & gg : ss >-> uu
+ASSERTIONS (ff><gg) : ss >-> (tt*uu)
 END

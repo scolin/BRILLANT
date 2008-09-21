@@ -1,8 +1,8 @@
 MACHINE Equality_laws_ran_15
-SETS s;t
-CONSTANTS p,q
+SETS ss;tt
+CONSTANTS pp,qq
 PROPERTIES 
-  p : s <-> t & q : s <-> t
-& p~ : t +-> s & q : t +-> s & q |> ran(p) = p |> ran(q)
-ASSERTIONS ran(f - g) = ran(f) - ran(g)
+  pp : ss <-> tt & qq : ss <-> tt
+& pp~ : tt +-> ss & qq : tt +-> ss & qq |> ran(pp) = pp |> ran(qq)
+ASSERTIONS ran(ff - gg) = ran(ff) - ran(gg)
 END

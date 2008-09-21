@@ -1,6 +1,6 @@
 MACHINE Equality_laws_domsub_24
-SETS s;t
-CONSTANTS f,v
-PROPERTIES f : s +-> t & v <: t
-ASSERTIONS f~[v] <<| f = f |>> v
+SETS ss;tt
+CONSTANTS ff,vv
+PROPERTIES ff : ss +-> tt & vv <: tt
+ASSERTIONS ff~[vv] <<| ff = ff |>> vv
 END

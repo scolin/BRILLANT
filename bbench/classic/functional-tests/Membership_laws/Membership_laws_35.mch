@@ -1,4 +1,4 @@
 MACHINE Membership_laws_35
-SETS s;t
-ASSERTIONS prj1(s,t) : (s*t) --> s
+SETS ss;tt
+ASSERTIONS prj1(ss,tt) : (ss*tt) --> ss
 END

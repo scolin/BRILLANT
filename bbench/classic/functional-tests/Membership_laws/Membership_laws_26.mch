@@ -1,6 +1,6 @@
 MACHINE Membership_laws_26
-SETS s;t
-CONSTANTS f,g
-PROPERTIES f : s --> t & g : s +-> t
-ASSERTIONS (f<+g) : s --> t
+SETS ss;tt
+CONSTANTS ff,gg
+PROPERTIES ff : ss --> tt & gg : ss +-> tt
+ASSERTIONS (ff<+gg) : ss --> tt
 END

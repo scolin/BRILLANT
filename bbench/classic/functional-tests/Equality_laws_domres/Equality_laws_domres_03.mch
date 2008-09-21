@@ -1,6 +1,6 @@
 MACHINE Equality_laws_domres_03
-SETS s;t
-CONSTANTS p,r,u
-PROPERTIES u <: s & r : s <-> t & p : t <-> u
-ASSERTIONS u <| (r;p) = (u <| r);p
+SETS ss;tt
+CONSTANTS pp,rr,uu
+PROPERTIES uu <: ss & rr : ss <-> tt & pp : tt <-> uu
+ASSERTIONS uu <| (rr;pp) = (uu <| rr);pp
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_domsub_12
-SETS s;t;w;z
-CONSTANTS p,q,u,v
-PROPERTIES u <: s & v <: t & p : s <-> w & q : t <-> z
-ASSERTIONS ((u <<| p) || (v <<| q)) <: (u*v) <<| (p || q)
+SETS ss;tt;ww;zz
+CONSTANTS pp,qq,uu,vv
+PROPERTIES uu <: ss & vv <: tt & pp : ss <-> ww & qq : tt <-> zz
+ASSERTIONS ((uu <<| pp) || (vv <<| qq)) <: (uu*vv) <<| (pp || qq)
 END

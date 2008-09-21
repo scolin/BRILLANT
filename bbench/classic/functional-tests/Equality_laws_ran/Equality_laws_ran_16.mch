@@ -1,6 +1,6 @@
 MACHINE Equality_laws_ran_16
-SETS s;t
-CONSTANTS x,y
-PROPERTIES x : s & y : t
-ASSERTIONS ran({x |-> y}) = {y}
+SETS ss;tt
+CONSTANTS xx,yy
+PROPERTIES xx : ss & yy : tt
+ASSERTIONS ran({xx |-> yy}) = {yy}
 END

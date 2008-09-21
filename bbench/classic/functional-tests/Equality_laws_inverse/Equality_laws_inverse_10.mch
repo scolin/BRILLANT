@@ -1,6 +1,6 @@
 MACHINE Equality_laws_inverse_10
-SETS s;t
-CONSTANTS p,q
-PROPERTIES p : s <-> t & q : s <-> t
-ASSERTIONS (p \/ q)~ = p~ \/ q~
+SETS ss;tt
+CONSTANTS pp,qq
+PROPERTIES pp : ss <-> tt & qq : ss <-> tt
+ASSERTIONS (pp \/ qq)~ = pp~ \/ qq~
 END

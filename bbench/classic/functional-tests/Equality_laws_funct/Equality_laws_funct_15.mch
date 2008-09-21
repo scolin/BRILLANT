@@ -1,6 +1,6 @@
 MACHINE Equality_laws_funct_15
-SETS s;t
-CONSTANTS f,g,x
-PROPERTIES f : s +-> t & g : s <-> t  & x : dom(f-g)
-ASSERTIONS (f - g)(x) = f(x)
+SETS ss;tt
+CONSTANTS ff,gg,xx
+PROPERTIES ff : ss +-> tt & gg : ss <-> tt  & xx : dom(ff-gg)
+ASSERTIONS (ff - gg)(xx) = ff(xx)
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_inverse_13
-SETS s;t
-CONSTANTS x,y
-PROPERTIES x : s & y : t
-ASSERTIONS ({x|->y})~ = {y|->x}
+SETS ss;tt
+CONSTANTS xx,yy
+PROPERTIES xx : ss & yy : tt
+ASSERTIONS ({xx|->yy})~ = {yy|->xx}
 END

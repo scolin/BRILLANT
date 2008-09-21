@@ -1,6 +1,6 @@
 MACHINE Equality_laws_compose_23
-SETS s;t
-CONSTANTS p,r,v
-PROPERTIES p : s <-> t & v <: t & r : t <-> u 
-ASSERTIONS ((p |>> v);r) = (p;(v <<| r))
+SETS ss;tt
+CONSTANTS pp,rr,vv
+PROPERTIES pp : ss <-> tt & vv <: tt & rr : tt <-> uu 
+ASSERTIONS ((pp |>> vv);rr) = (pp;(vv <<| rr))
 END

@@ -1,8 +1,8 @@
 MACHINE Monotonicity_laws_16
-SETS s;t
-CONSTANTS p,r,u,v
+SETS ss;tt
+CONSTANTS pp,rr,uu,vv
 PROPERTIES
-  p : s <-> t & v <: s
-& p : s <-> t & u <: s
-ASSERTIONS (r <: p & u <: v) => (r[u] <: p[v])
+  pp : ss <-> tt & vv <: ss
+& pp : ss <-> tt & uu <: ss
+ASSERTIONS (rr <: pp & uu <: vv) => (rr[uu] <: pp[vv])
 END

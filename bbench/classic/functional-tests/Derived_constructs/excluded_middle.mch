@@ -1,6 +1,6 @@
 MACHINE excluded_middle
 SEES Derived_constructs
 ASSERTIONS
-  (a \/ (s - a)) = s
-& (a /\ (s - a)) = {}
+  (aa \/ (ss - aa)) = ss
+& (aa /\ (ss - aa)) = {}
 END

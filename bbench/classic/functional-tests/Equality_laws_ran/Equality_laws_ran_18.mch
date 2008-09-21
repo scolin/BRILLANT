@@ -1,5 +1,5 @@
 MACHINE Equality_laws_ran_18
-SETS s;t
-PROPERTIES s /= {}
-ASSERTIONS ran(s * t) = t
+SETS ss;tt
+PROPERTIES ss /= {}
+ASSERTIONS ran(ss * tt) = tt
 END

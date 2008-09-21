@@ -1,6 +1,6 @@
 MACHINE Membership_laws_18
-SETS s;t;u
-CONSTANTS r
-PROPERTIES u <: s & r : s <-> t
-ASSERTIONS (u <<| r) : (s - u) <-> t
+SETS ss;tt;uu
+CONSTANTS rr
+PROPERTIES uu <: ss & rr : ss <-> tt
+ASSERTIONS (uu <<| rr) : (ss - uu) <-> tt
 END

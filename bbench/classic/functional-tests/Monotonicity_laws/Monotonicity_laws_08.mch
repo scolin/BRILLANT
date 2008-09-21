@@ -1,6 +1,6 @@
 MACHINE Monotonicity_laws_08
-SETS s;t
-CONSTANTS r,p
-PROPERTIES p : s <-> t & r : s <-> t
-ASSERTIONS (r <: p) => (dom(r) <: dom(p))
+SETS ss;tt
+CONSTANTS rr,pp
+PROPERTIES pp : ss <-> tt & rr : ss <-> tt
+ASSERTIONS (rr <: pp) => (dom(rr) <: dom(pp))
 END

@@ -1,6 +1,6 @@
 MACHINE de_morgan
 SEES Derived_constructs
 ASSERTIONS
-  (s - (a \/ b)) = ((s - a) /\ (s - b))
-& (s - (a /\ b)) = ((s - a) \/ (s - b))
+  (ss - (aa \/ bb)) = ((ss - aa) /\ (ss - bb))
+& (ss - (aa /\ bb)) = ((ss - aa) \/ (ss - bb))
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_compose_15
-SETS s;t;u
-CONSTANTS p,r
-PROPERTIES r : s <-> t & p : t <-> u & p = {}
-ASSERTIONS (r;p) = {}
+SETS ss;tt;uu
+CONSTANTS pp,rr
+PROPERTIES rr : ss <-> tt & pp : tt <-> uu & pp = {}
+ASSERTIONS (rr;pp) = {}
 END

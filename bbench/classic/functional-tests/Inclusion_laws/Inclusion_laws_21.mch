@@ -1,6 +1,6 @@
 MACHINE Inclusion_laws_21
-SETS s;t
-CONSTANTS u,v,r
-PROPERTIES r : s <-> t & u <: s & v <: s
-ASSERTIONS (r[u /\ v]) <: (r[u] /\ r[v])
+SETS ss;tt
+CONSTANTS uu,vv,rr
+PROPERTIES rr : ss <-> tt & uu <: ss & vv <: ss
+ASSERTIONS (rr[uu /\ vv]) <: (rr[uu] /\ rr[vv])
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_image_02
-SETS s;t
-CONSTANTS r,u
-PROPERTIES r : s <-> t & r~ : t +-> s & u <: dom(r)
-ASSERTIONS (r;r~)[u] = u 
+SETS ss;tt
+CONSTANTS rr,uu
+PROPERTIES rr : ss <-> tt & rr~ : tt +-> ss & uu <: dom(rr)
+ASSERTIONS (rr;rr~)[uu] = uu 
 END

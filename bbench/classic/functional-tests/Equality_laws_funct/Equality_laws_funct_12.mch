@@ -1,6 +1,6 @@
 MACHINE Equality_laws_funct_12
-SETS s;t
-CONSTANTS x,y
-PROPERTIES x : s & y : t
-ASSERTIONS prj2(s,t)(x,y) = y
+SETS ss;tt
+CONSTANTS xx,yy
+PROPERTIES xx : ss & yy : tt
+ASSERTIONS prj2(ss,tt)(xx,yy) = yy
 END

@@ -1,6 +1,6 @@
 MACHINE Monotonicity_laws_09
-SETS s;t
-CONSTANTS r,p
-PROPERTIES p : s <-> t & r : s <-> t
-ASSERTIONS (r <: p) => (ran(r) <: ran(p))
+SETS ss;tt
+CONSTANTS rr,pp
+PROPERTIES pp : ss <-> tt & rr : ss <-> tt
+ASSERTIONS (rr <: pp) => (ran(rr) <: ran(pp))
 END

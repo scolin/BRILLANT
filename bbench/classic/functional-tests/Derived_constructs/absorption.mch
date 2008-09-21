@@ -1,10 +1,10 @@
 MACHINE absorption
 SEES Derived_constructs
 ASSERTIONS
-  (a /\ (a \/ b)) = a
-& (a \/ (a /\ b)) = a
-& ({} /\ a) = {}
-& (s \/ a) = s
-& ({} - a) = {}
-& (a - {}) = a
+  (aa /\ (aa \/ bb)) = aa
+& (aa \/ (aa /\ bb)) = aa
+& ({} /\ aa) = {}
+& (ss \/ aa) = ss
+& ({} - aa) = {}
+& (aa - {}) = aa
 END

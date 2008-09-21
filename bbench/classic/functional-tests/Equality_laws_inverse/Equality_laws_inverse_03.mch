@@ -1,4 +1,4 @@
 MACHINE Equality_laws_inverse_03
-SETS s
-ASSERTIONS (id(s))~ = (id(s))
+SETS ss
+ASSERTIONS (id(ss))~ = (id(ss))
 END

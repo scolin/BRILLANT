@@ -1,6 +1,6 @@
 MACHINE Membership_laws_05
-SETS s;t
-CONSTANTS r
-PROPERTIES r : s <-> t
-ASSERTIONS dom(r) <: s
+SETS ss;tt
+CONSTANTS rr
+PROPERTIES rr : ss <-> tt
+ASSERTIONS dom(rr) <: ss
 END

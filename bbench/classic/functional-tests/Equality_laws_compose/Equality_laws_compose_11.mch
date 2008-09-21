@@ -1,6 +1,6 @@
 MACHINE Equality_laws_compose_11
-SETS s;t;u
-CONSTANTS r,p,q
-PROPERTIES r : s <-> t & p : t <-> u & q : t <-> u
-ASSERTIONS (r;(p \/ q)) = (r;p) \/ (r;q) 
+SETS ss;tt;uu
+CONSTANTS rr,pp,qq
+PROPERTIES rr : ss <-> tt & pp : tt <-> uu & qq : tt <-> uu
+ASSERTIONS (rr;(pp \/ qq)) = (rr;pp) \/ (rr;qq) 
 END

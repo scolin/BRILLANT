@@ -1,8 +1,8 @@
 MACHINE Monotonicity_laws_17
-SETS s;t
-CONSTANTS h,q,p
+SETS ss;tt
+CONSTANTS hh,qq,pp
 PROPERTIES
-  h : s <-> t & q : s <-> t
-& p : s <-> t
-ASSERTIONS (p <: h) => ((p<+q) <: (h<+q))
+  hh : ss <-> tt & qq : ss <-> tt
+& pp : ss <-> tt
+ASSERTIONS (pp <: hh) => ((pp<+qq) <: (hh<+qq))
 END

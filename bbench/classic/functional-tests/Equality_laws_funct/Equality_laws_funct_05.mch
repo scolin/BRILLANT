@@ -1,6 +1,6 @@
 MACHINE Equality_laws_funct_05
-SETS s;t
-CONSTANTS f,v,x
-PROPERTIES f : s +-> t & v <: t & x : f~[v]
-ASSERTIONS (f |> v)(x) = f(x)
+SETS ss;tt
+CONSTANTS ff,vv,xx
+PROPERTIES ff : ss +-> tt & vv <: tt & xx : ff~[vv]
+ASSERTIONS (ff |> vv)(xx) = ff(xx)
 END

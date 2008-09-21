@@ -1,6 +1,6 @@
 MACHINE Inclusion_laws_06
 SETS Typing_set
-CONSTANTS s,t
-PROPERTIES s <: Typing_set & t <: Typing_set
-ASSERTIONS s >-> t <: s --> t
+CONSTANTS ss,tt
+PROPERTIES ss <: Typing_set & tt <: Typing_set
+ASSERTIONS ss >-> tt <: ss --> tt
 END

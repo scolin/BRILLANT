@@ -1,6 +1,6 @@
 MACHINE Equality_laws_domsub_19
-SETS s,t
-CONSTANTS u,v
-PROPERTIES u <: s & v <: s
-ASSERTIONS u <<| (v*t) = (v - u) * t
+SETS ss,tt
+CONSTANTS uu,vv
+PROPERTIES uu <: ss & vv <: ss
+ASSERTIONS uu <<| (vv*tt) = (vv - uu) * tt
 END

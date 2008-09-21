@@ -1,6 +1,6 @@
 MACHINE Inclusion_laws_12
-SETS s;t
-CONSTANTS r
-PROPERTIES r : s <-> t
-ASSERTIONS id(ran(r)) <: (r~;r)
+SETS ss;tt
+CONSTANTS rr
+PROPERTIES rr : ss <-> tt
+ASSERTIONS id(ran(rr)) <: (rr~;rr)
 END

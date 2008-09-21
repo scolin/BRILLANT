@@ -1,6 +1,6 @@
 MACHINE Equality_laws_ran_02
-SETS s;t
-CONSTANTS r
-PROPERTIES r : s <-> t
-ASSERTIONS ran(r~) = dom(r)
+SETS ss;tt
+CONSTANTS rr
+PROPERTIES rr : ss <-> tt
+ASSERTIONS ran(rr~) = dom(rr)
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_image_21
-SETS s;t
-CONSTANTS r,u,v
-PROPERTIES r : s <-> t & r~ : t +-> s & u <: s & v <: s
-ASSERTIONS r[u /\ v] = r[u] /\ r[v]
+SETS ss;tt
+CONSTANTS rr,uu,vv
+PROPERTIES rr : ss <-> tt & rr~ : tt +-> ss & uu <: ss & vv <: ss
+ASSERTIONS rr[uu /\ vv] = rr[uu] /\ rr[vv]
 END

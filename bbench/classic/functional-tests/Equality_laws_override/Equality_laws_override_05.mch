@@ -1,6 +1,6 @@
 MACHINE Equality_laws_override_05
-SETS s;t
-CONSTANTS x,y,v
-PROPERTIES x : s & v <: t & y : t
-ASSERTIONS ({x}*v) <+ {x|->y} = {x|->y}
+SETS ss;tt
+CONSTANTS xx,yy,vv
+PROPERTIES xx : ss & vv <: tt & yy : tt
+ASSERTIONS ({xx}*vv) <+ {xx|->yy} = {xx|->yy}
 END

@@ -1,4 +1,4 @@
 MACHINE Equality_laws_inverse_15
-SETS s;t
-ASSERTIONS (s*t)~ = t*s
+SETS ss;tt
+ASSERTIONS (ss*tt)~ = tt*ss
 END

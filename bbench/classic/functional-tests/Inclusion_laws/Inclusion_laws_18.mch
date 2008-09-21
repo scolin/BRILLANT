@@ -1,6 +1,6 @@
 MACHINE Inclusion_laws_18
-SETS s;t;u
-CONSTANTS r,p,q
-PROPERTIES r: s <-> t & r : t <-> u & q : t <-> u
-ASSERTIONS ((r;p) - (r;q)) <: (r;(p - q))
+SETS ss;tt;uu
+CONSTANTS rr,pp,qq
+PROPERTIES rr: ss <-> tt & rr : tt <-> uu & qq : tt <-> uu
+ASSERTIONS ((rr;pp) - (rr;qq)) <: (rr;(pp - qq))
 END

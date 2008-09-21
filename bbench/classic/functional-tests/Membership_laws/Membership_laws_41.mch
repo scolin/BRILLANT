@@ -1,6 +1,6 @@
 MACHINE Membership_laws_41
-SETS s;t;u;v
-CONSTANTS f,g
-PROPERTIES f : s --> t & g : u --> v
-ASSERTIONS (f||g) : (s*u) --> (t*v)
+SETS ss;tt;uu;vv
+CONSTANTS ff,gg
+PROPERTIES ff : ss --> tt & gg : uu --> vv
+ASSERTIONS (ff||gg) : (ss*uu) --> (tt*vv)
 END

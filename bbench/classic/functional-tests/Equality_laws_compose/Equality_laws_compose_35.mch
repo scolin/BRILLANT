@@ -1,6 +1,6 @@
 MACHINE Equality_laws_compose_35
-SETS s;t;u;v;w
-CONSTANTS p,q,h,k
-PROPERTIES p : s <-> t & q : s <-> u & h : t <-> v & k : u <-> w
-ASSERTIONS ((p >< q);(h || k)) = (p;h) >< (q;k)
+SETS ss;tt;uu;vv;ww
+CONSTANTS pp,qq,hh,kk
+PROPERTIES pp : ss <-> tt & qq : ss <-> uu & hh : tt <-> vv & kk : uu <-> ww
+ASSERTIONS ((pp >< qq);(hh || kk)) = (pp;hh) >< (qq;kk)
 END

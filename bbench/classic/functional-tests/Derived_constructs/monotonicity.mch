@@ -1,9 +1,9 @@
 MACHINE monotonicity
 SEES Derived_constructs
 ASSERTIONS
-  (b <: c) => ((a /\ b) <: (a /\ c))
-& (b <: c) => ((a \/ b) <: (a \/ c))
-& (b <: c) => ((b - a) <: (c - a))
-& (b <: c) => ((a - c) <: (a - b))
-& (b <: c) => ((s - c) <: (s - b))
+  (bb <: cc) => ((aa /\ bb) <: (aa /\ cc))
+& (bb <: cc) => ((aa \/ bb) <: (aa \/ cc))
+& (bb <: cc) => ((bb - aa) <: (cc - aa))
+& (bb <: cc) => ((aa - cc) <: (aa - bb))
+& (bb <: cc) => ((ss - cc) <: (ss - bb))
 END

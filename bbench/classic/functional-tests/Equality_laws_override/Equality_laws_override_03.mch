@@ -1,6 +1,6 @@
 MACHINE Equality_laws_override_03
-SETS s;t
-CONSTANTS r
-PROPERTIES r : s <-> t 
-ASSERTIONS {} <+ r = r
+SETS ss;tt
+CONSTANTS rr
+PROPERTIES rr : ss <-> tt 
+ASSERTIONS {} <+ rr = rr
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_override_02
-SETS s;t
-CONSTANTS p,q
-PROPERTIES p : s <-> t & q : s <-> t & dom(q) <| p = dom(p) <| q
-ASSERTIONS p <+ q = p \/ q
+SETS ss;tt
+CONSTANTS pp,qq
+PROPERTIES pp : ss <-> tt & qq : ss <-> tt & dom(qq) <| pp = dom(pp) <| qq
+ASSERTIONS pp <+ qq = pp \/ qq
 END

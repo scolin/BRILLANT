@@ -1,5 +1,5 @@
 MACHINE double_complementation
 SEES Derived_constructs
 ASSERTIONS
-  a = (s - (s - a))
+  aa = (ss - (ss - aa))
 END

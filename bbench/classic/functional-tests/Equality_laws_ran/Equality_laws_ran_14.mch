@@ -1,8 +1,8 @@
 MACHINE Equality_laws_ran_14
-SETS s;t
-CONSTANTS p,q
+SETS ss;tt
+CONSTANTS pp,qq
 PROPERTIES 
-  p : s <-> t & q : s <-> t
-& p~ : t +-> s & q : t +-> s & q |> ran(p) = p |> ran(q)
-ASSERTIONS ran(p /\ q) = ran(p) /\ ran(q)
+  pp : ss <-> tt & qq : ss <-> tt
+& pp~ : tt +-> ss & qq : tt +-> ss & qq |> ran(pp) = pp |> ran(qq)
+ASSERTIONS ran(pp /\ qq) = ran(pp) /\ ran(qq)
 END

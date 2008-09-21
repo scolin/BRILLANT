@@ -1,6 +1,6 @@
 MACHINE Inclusion_laws_14
-SETS s;t
-CONSTANTS r,v
-PROPERTIES r : s <-> t & v <: t
-ASSERTIONS (r|>v) <: r
+SETS ss;tt
+CONSTANTS rr,vv
+PROPERTIES rr : ss <-> tt & vv <: tt
+ASSERTIONS (rr|>vv) <: rr
 END

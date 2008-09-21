@@ -1,7 +1,7 @@
 MACHINE inclusion
 SEES Derived_constructs
 ASSERTIONS
-  a <: (a \/ b)
-& (a /\ b) <: a
-& ((a /\ b) <: c) <=> (a <: ((s - b) \/ c))
+  aa <: (aa \/ bb)
+& (aa /\ bb) <: aa
+& ((aa /\ bb) <: cc) <=> (aa <: ((ss - bb) \/ cc))
 END

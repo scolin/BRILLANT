@@ -1,6 +1,6 @@
 MACHINE Equality_laws_compose_04
-SETS s;t
-CONSTANTS r,v
-PROPERTIES r : s <-> t  & v <: t
-ASSERTIONS (r;id(v)) = r |> v
+SETS ss;tt
+CONSTANTS rr,vv
+PROPERTIES rr : ss <-> tt  & vv <: tt
+ASSERTIONS (rr;id(vv)) = rr |> vv
 END

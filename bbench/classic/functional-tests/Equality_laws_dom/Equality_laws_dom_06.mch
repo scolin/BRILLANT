@@ -1,6 +1,6 @@
 MACHINE Equality_laws_dom_06
-SETS s;t
-CONSTANTS u,r
-PROPERTIES u <: s & r : s <-> t
-ASSERTIONS dom(u <| r) = (u /\ dom(r))
+SETS ss;tt
+CONSTANTS uu,rr
+PROPERTIES uu <: ss & rr : ss <-> tt
+ASSERTIONS dom(uu <| rr) = (uu /\ dom(rr))
 END

@@ -1,6 +1,6 @@
 MACHINE Equality_laws_funct_03
-SETS s
-CONSTANTS x
-PROPERTIES x : s
-ASSERTIONS id(s)(x) = x
+SETS ss
+CONSTANTS xx
+PROPERTIES xx : ss
+ASSERTIONS id(ss)(xx) = xx
 END

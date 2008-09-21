@@ -1,8 +1,8 @@
 MACHINE Monotonicity_laws_21
-SETS s;t;u;v
-CONSTANTS h,k,p,q
+SETS ss;tt;uu;vv
+CONSTANTS hh,kk,pp,qq
 PROPERTIES
-  h : s <-> t & k : u <-> v
-& p : s <-> t & q : u <-> v
-ASSERTIONS (p <: h & q <: k) => ((p||q) <: (h||k))
+  hh : ss <-> tt & kk : uu <-> vv
+& pp : ss <-> tt & qq : uu <-> vv
+ASSERTIONS (pp <: hh & qq <: kk) => ((pp||qq) <: (hh||kk))
 END

@@ -1,6 +1,6 @@
 MACHINE Membership_laws_45
-SETS s;t
-CONSTANTS f,g
-PROPERTIES f : s +-> t & g : s +-> t & (dom(g)<| f) = (dom(f)<| g)
-ASSERTIONS (f \/ g) : s +-> t
+SETS ss;tt
+CONSTANTS ff,gg
+PROPERTIES ff : ss +-> tt & gg : ss +-> tt & (dom(gg)<| ff) = (dom(ff)<| gg)
+ASSERTIONS (ff \/ gg) : ss +-> tt
 END

@@ -1,6 +1,6 @@
 MACHINE Inclusion_laws_24
-SETS s;t
-CONSTANTS p,q
-PROPERTIES p : s <-> t & q : s <-> t
-ASSERTIONS (dom(p) - dom(q)) <: (dom(p - q))
+SETS ss;tt
+CONSTANTS pp,qq
+PROPERTIES pp : ss <-> tt & qq : ss <-> tt
+ASSERTIONS (dom(pp) - dom(qq)) <: (dom(pp - qq))
 END

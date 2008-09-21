@@ -1,6 +1,6 @@
 MACHINE Equality_laws_ran_10
-SETS s;t
-CONSTANTS p,q
-PROPERTIES p : s <-> t & q : s <-> t
-ASSERTIONS ran(p <+ q) = ran(dom(q) <<| p) \/ ran(q)
+SETS ss;tt
+CONSTANTS pp,qq
+PROPERTIES pp : ss <-> tt & qq : ss <-> tt
+ASSERTIONS ran(pp <+ qq) = ran(dom(qq) <<| pp) \/ ran(qq)
 END

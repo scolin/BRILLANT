@@ -1,6 +1,6 @@
 MACHINE Equality_laws_domres_17
-SETS s;t
-CONSTANTS u,r
-PROPERTIES u <: s & r : s <-> t & dom(r)/\u = {}
-ASSERTIONS u <| r = {}
+SETS ss;tt
+CONSTANTS uu,rr
+PROPERTIES uu <: ss & rr : ss <-> tt & dom(rr)/\uu = {}
+ASSERTIONS uu <| rr = {}
 END

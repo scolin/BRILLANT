@@ -1,6 +1,6 @@
 MACHINE Equality_laws_inverse_04
-SETS s;t
-CONSTANTS u,r
-PROPERTIES u <: s & r : s <-> t
-ASSERTIONS (u <| r)~ = r~ |> u
+SETS ss;tt
+CONSTANTS uu,rr
+PROPERTIES uu <: ss & rr : ss <-> tt
+ASSERTIONS (uu <| rr)~ = rr~ |> uu
 END

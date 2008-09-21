@@ -1,6 +1,6 @@
 MACHINE Equality_laws_funct_10
-SETS s;t;u
-CONSTANTS f,g,x
-PROPERTIES f : s +-> t & g : s +-> u  & x : dom(f) /\ dom(g)
-ASSERTIONS (f >< g)(x) = f(x) |-> g(x)
+SETS ss;tt;uu
+CONSTANTS ff,gg,xx
+PROPERTIES ff : ss +-> tt & gg : ss +-> uu  & xx : dom(ff) /\ dom(gg)
+ASSERTIONS (ff >< gg)(xx) = ff(xx) |-> gg(xx)
 END

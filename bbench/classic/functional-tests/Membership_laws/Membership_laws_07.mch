@@ -1,6 +1,6 @@
 MACHINE Membership_laws_07
-SETS s;t;u
-CONSTANTS p,q
-PROPERTIES p : s <-> t & q : t <-> u
-ASSERTIONS (p;q) : s <-> u
+SETS ss;tt;uu
+CONSTANTS pp,qq
+PROPERTIES pp : ss <-> tt & qq : tt <-> uu
+ASSERTIONS (pp;qq) : ss <-> uu
 END

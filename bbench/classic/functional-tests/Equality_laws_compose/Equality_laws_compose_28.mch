@@ -1,6 +1,6 @@
 MACHINE Equality_laws_compose_28
-SETS s;t;u
-CONSTANTS x,y,r
-PROPERTIES x : s & y : t & r : t <-> u
-ASSERTIONS ({x|->y};r )= ({x};r[{y}])
+SETS ss;tt;uu
+CONSTANTS xx,yy,rr
+PROPERTIES xx : ss & yy : tt & rr : tt <-> uu
+ASSERTIONS ({xx|->yy};rr )= ({xx};rr[{yy}])
 END
