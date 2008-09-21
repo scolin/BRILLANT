@@ -10,15 +10,12 @@ Definition BBOOL := Full_set bool.
 
 Definition BZ:=Full_set Z.
 Definition BN:Ensemble Z:= fun x:Z => x >=0.
-Definition BZ1:Ensemble Z:= fun x:Z => x <> 0.
 Definition BN1:Ensemble Z:= fun x:Z => x > 0.
 
 Definition interval (x y:Z): Ensemble Z := fun z:Z => x <= z /\ z <= y.
 
 Definition BConcreteIntegers: Ensemble Z:=interval MININT MAXINT.
 Definition BConcreteNaturals: Ensemble Z:=interval 0 MAXINT.
-Definition BConcreteIntegers1: Ensemble Z:=
-  fun x:Z => (interval MININT MAXINT x) /\ x <> 0.
 Definition BConcreteNaturals1: Ensemble Z:=
   fun x:Z => (interval 0 MAXINT x) /\ x <> 0.
 
