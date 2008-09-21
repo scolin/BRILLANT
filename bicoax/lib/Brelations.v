@@ -7,9 +7,9 @@ in Relations_1, Relation is defined upon two arguments of the same datatype, whi
 general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance. *)
 
 (* relation *)
-Definition rel := fun U V:Type => fun A: Ensemble U => fun B: Ensemble V => Power_set (times A B).
-Implicit Arguments rel [U V].
-
+Definition relation (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) := 
+  Power_set (times A B).
+Implicit Arguments relation [U V].
 
 (* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
 
@@ -25,8 +25,8 @@ Implicit Arguments range [U V].
 
 (* converse *)
 
-Definition inv := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) => In R (snd p, fst p).
-Implicit Arguments inv [U V].
+Definition inverse := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) => In R (snd p, fst p).
+Implicit Arguments inverse [U V].
 
 (* composition *)
 Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
@@ -145,7 +145,7 @@ Implicit Arguments Override [U V].
 (* Library of theorems about set relations *)
 
 (* SC: this one is interesting, as it requires an inversion step at the end *)
-Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (rel A B) R -> In (rel B A) (inv R).
+Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> In (relation B A) (inverse R).
 Proof.
 intros.
 compute in H.
@@ -160,7 +160,7 @@ inversion H1.
 constructor; intuition.
 Qed.
 
-Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel A B) R -> Included (domain R) A.
+Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (domain R) A.
 Proof.
 intros.
 induction H.
@@ -173,7 +173,7 @@ inversion H2.
 intuition.
 Qed.
 
-Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (rel A B) R -> Included (range R) B.
+Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (range R) B.
 Proof.
 intros.
 induction H.

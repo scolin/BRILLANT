@@ -59,8 +59,8 @@ Notation "x × y" := (times x y) (at level 61, right associativity): eB_scope.
 
 (* Relations *)
 
-Notation "x ↔ y" := (rel x y) (at level 66, right associativity): eB_scope.
-Notation "x ∼" := (inv x) (at level 16, no associativity): eB_scope.
+Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scope.
+Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
 Notation "x ; y" := (composition x y) (at level 51, right associativity): eB_scope.
 Notation "x ∘ y" := (composition y x) (at level 61, right associativity): eB_scope.
 Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity): eB_scope.

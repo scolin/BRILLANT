@@ -8,7 +8,7 @@ s +-> t == {r | r : s <-> t /\ (r~;r) <: id(t)}
 
 Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   partial_fun_intro : forall (f: Ensemble (U*V)),
-    In (rel A B) f
+    In (relation A B) f
   -> (forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z))
   -> partial_function U V A B f.
 Implicit Arguments partial_function [U V].
@@ -16,7 +16,7 @@ Implicit Arguments partial_function [U V].
 (* This one is similar (the type seems different but deep down it is the same) *)
 Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
-  (   In (rel A B) f
+  (   In (relation A B) f
   /\ forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z)).
 Implicit Arguments partial_function2 [U V].
 
@@ -411,7 +411,7 @@ firstorder.
 Qed.
 
 Theorem fun012: forall (U V:Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
- In (partial_function A B) f -> In (rel A B) f.
+ In (partial_function A B) f -> In (relation A B) f.
 Proof.
 intros.
 elim H.
