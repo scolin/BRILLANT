@@ -9,6 +9,6 @@ Axiom Equality_laws_override_03: forall (U V W: Type)(s: Ensemble X) (t: Ensembl
 Axiom Equality_laws_override_04: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(r: Ensemble X),
 (r ∈ (s ↔ t) ) ⇒(r ⥷ ∅ = r).
 Axiom Equality_laws_override_05: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(x: Ensemble X) (y: Ensemble X) (v: Ensemble X),
-(x ∈ (s ∧ v) ⊆ t ∧ y ∈ t) ⇒(({x}×v) ⥷ {x↦y} = {x↦y}).
+(x ∈ (s ∧ v) ⊆ t ∧ y ∈ t) ⇒(((Singleton (x))×v) ⥷ (Singleton (x↦y)) = (Singleton (x↦y))).
 Axiom Equality_laws_override_06: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(x: Ensemble X) (y: Ensemble X) (u: Ensemble X),
-(u ⊆ s ∧ y ∈ t ∧ x ∈ s) ⇒((u × {y}) ⥷ {x↦y} = (u ∪ {x}) × {y}).
+(u ⊆ s ∧ y ∈ t ∧ x ∈ s) ⇒((u × (Singleton (y))) ⥷ (Singleton (x↦y)) = (u ∪ (Singleton (x))) × (Singleton (y))).

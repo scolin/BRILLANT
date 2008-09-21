@@ -31,7 +31,7 @@ Axiom Equality_laws_ran_14: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(
 Axiom Equality_laws_ran_15: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(p: Ensemble X) (q: Ensemble X),
 (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ p∼ ∈ (t ⇸ s) ∧ q ∈ (t ⇸ s) ∧ q ▷ range(p) = p ▷ range(q)) ⇒(range(f ∖ g) = range(f) ∖ range(g)).
 Axiom Equality_laws_ran_16: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(x: Ensemble X) (y: Ensemble X),
-(x ∈ s ∧ y ∈ t) ⇒(range({x ↦ y}) = {y}).
+(x ∈ s ∧ y ∈ t) ⇒(range((Singleton (x ↦ y))) = (Singleton (y))).
 Axiom Equality_laws_ran_17: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(r: Ensemble X),
 (r ∈ (s ↔ t) ∧ r = ∅) ⇒(range(r) = ∅).
 Axiom Equality_laws_ran_18: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X),

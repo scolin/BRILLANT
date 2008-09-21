@@ -99,7 +99,7 @@ Axiom Membership_laws_48: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(f:
 Axiom Membership_laws_49: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(f: Ensemble X) (g: Ensemble X),
 (f ∈ (s ⤔ t) ∧ g ∈ (s ↔ t)) ⇒((f ∖ g) ∈ (s ⤔ t)).
 Axiom Membership_laws_50: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(x: Ensemble X) (y: Ensemble X),
-(x ∈ s ∧ y ∈ t) ⇒({x↦y} ∈ (s ⇸ t)).
+(x ∈ s ∧ y ∈ t) ⇒((Singleton (x↦y)) ∈ (s ⇸ t)).
 Axiom Membership_laws_51: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X),
 () ⇒((s×t) ∈ (s ↔ t)).
 Axiom Membership_laws_52: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(f: Ensemble X) (x: Ensemble X),

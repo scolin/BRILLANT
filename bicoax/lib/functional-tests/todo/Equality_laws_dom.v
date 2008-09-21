@@ -31,7 +31,7 @@ Axiom Equality_laws_dom_14: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(
 Axiom Equality_laws_dom_15: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(f: Ensemble X) (g: Ensemble X),
 (f ∈ (s ⇸ t) ∧ g ∈ (s ⇸ t) ∧ domain(f) ◁ g = domain(g) ◁ f) ⇒(domain(f ∖ g) = domain(f) ∖ domain(g)).
 Axiom Equality_laws_dom_16: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(x: Ensemble X) (y: Ensemble X),
-(x ∈ s ∧ y ∈ t) ⇒(domain({x ↦ y}) = {x}).
+(x ∈ s ∧ y ∈ t) ⇒(domain((Singleton (x ↦ y))) = (Singleton (x))).
 Axiom Equality_laws_dom_17: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(r: Ensemble X),
 (r ∈ (s ↔ t) ∧ r = ∅) ⇒(domain(r) = ∅).
 Axiom Equality_laws_dom_18: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X),

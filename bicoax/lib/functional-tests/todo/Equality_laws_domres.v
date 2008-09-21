@@ -29,9 +29,9 @@ Axiom Equality_laws_domres_13: forall (U V W: Type)(s: Ensemble X) (t: Ensemble 
 Axiom Equality_laws_domres_14: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(p: Ensemble X) (q: Ensemble X) (u: Ensemble X),
 (u ⊆ s ∧ p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(u ◁ (p ∖ q) = (u ◁ p) ∖ q).
 Axiom Equality_laws_domres_15: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(u: Ensemble X) (x: Ensemble X) (y: Ensemble X),
-(u ⊆ s ∧ x ∈ s ∧ y ∈ t ∧ x ∈ u) ⇒(u ◁ {x↦y} = {x↦y}).
+(u ⊆ s ∧ x ∈ s ∧ y ∈ t ∧ x ∈ u) ⇒(u ◁ (Singleton (x↦y)) = (Singleton (x↦y))).
 Axiom Equality_laws_domres_16: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(u: Ensemble X) (x: Ensemble X) (y: Ensemble X),
-(u ⊆ s ∧ x ∈ s ∧ y ∈ t ∧ x /∈ u) ⇒(u ◁ {x↦y} = ∅).
+(u ⊆ s ∧ x ∈ s ∧ y ∈ t ∧ x /∈ u) ⇒(u ◁ (Singleton (x↦y)) = ∅).
 Axiom Equality_laws_domres_17: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(u: Ensemble X) (r: Ensemble X),
 (u ⊆ s ∧ r ∈ (s ↔ t) ∧ domain(r)∩u = ∅) ⇒(u ◁ r = ∅).
 Axiom Equality_laws_domres_18: forall (U V W: Type)(s: Ensemble X),(t: Ensemble X)(u: Ensemble X) (v: Ensemble X),
@@ -47,6 +47,6 @@ Axiom Equality_laws_domres_22: forall (U V W: Type)(s: Ensemble X) (t: Ensemble 
 Axiom Equality_laws_domres_23: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(f: Ensemble X) (v: Ensemble X),
 (f ∈ (s ⇸ t) ∧ v ⊆ t) ⇒(f∼[v] ◁ f = f ▷ v).
 Axiom Equality_laws_domres_24: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(r: Ensemble X) (x: Ensemble X),
-(x ∈ s ∧ r ∈ (s ↔ t) ) ⇒({x} ◁ r = {x} × r[{x}]).
+(x ∈ s ∧ r ∈ (s ↔ t) ) ⇒((Singleton (x)) ◁ r = (Singleton (x)) × r[(Singleton (x))]).
 Axiom Equality_laws_domres_25: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(r: Ensemble X),
 (r ∈ (s ↔ t) ) ⇒(∅ ◁ r = ∅).

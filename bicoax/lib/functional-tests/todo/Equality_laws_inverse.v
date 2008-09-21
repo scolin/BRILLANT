@@ -25,7 +25,7 @@ Axiom Equality_laws_inverse_11: forall (U V W: Type)(s: Ensemble X) (t: Ensemble
 Axiom Equality_laws_inverse_12: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(p: Ensemble X) (q: Ensemble X),
 (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒((p ∖ q)∼ = p∼ ∖ q∼).
 Axiom Equality_laws_inverse_13: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(x: Ensemble X) (y: Ensemble X),
-(x ∈ s ∧ y ∈ t) ⇒(({x↦y})∼ = {y↦x}).
+(x ∈ s ∧ y ∈ t) ⇒(((Singleton (x↦y)))∼ = (Singleton (y↦x))).
 Axiom Equality_laws_inverse_14: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X)(r: Ensemble X),
 (r ∈ (s ↔ t) ∧ r = ∅) ⇒(r∼ = ∅).
 Axiom Equality_laws_inverse_15: forall (U V W: Type)(s: Ensemble X) (t: Ensemble X),
