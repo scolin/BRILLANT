@@ -7,10 +7,11 @@ FILES=\
  Bfunctions.v\
  Bsequences.v\
  Bmisc.v\
- Blib.v
+ Blib.v\
+ eBnotations.v
 
 #all: $(FILES:.v=.vo)
-all: Blib.vo
+all: Blib.vo eBnotations.vo
 
 -include Blib.depend
 
