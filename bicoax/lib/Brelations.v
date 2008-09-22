@@ -88,13 +88,19 @@ Implicit Arguments range_subtraction [U V].
 
 (* prj1 *)
 
-Definition prj1 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : U := fst x.
-Implicit Arguments prj1 [U V].
+Fixpoint prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)) :=
+match C with
+| (s,t) => fun somepair:S*T => fun x: S => In (times s t) somepair /\ x = (fst somepair)
+end.
+Implicit Arguments prj1 [S T].
 
 (* prj2 *)
 
-Definition prj2 (U V: Type) (C: Ensemble (prod U V)) (x: prod U V) : V := snd x.
-Implicit Arguments prj2 [U V].
+Fixpoint prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)) :=
+match C with
+| (s,t) => fun somepair:S*T => fun y: T => In (times s t) somepair /\ y = (snd somepair)
+end.
+Implicit Arguments prj1 [S T].
 
 (* direct product *)
 (* SC: I have the feeling basic operators, even if defined upon simpler constructs,
