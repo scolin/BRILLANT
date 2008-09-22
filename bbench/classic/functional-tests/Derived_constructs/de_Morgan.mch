@@ -1,4 +1,4 @@
-MACHINE de_morgan
+MACHINE de_Morgan
 SEES Derived_constructs
 ASSERTIONS
   (ss - (aa \/ bb)) = ((ss - aa) /\ (ss - bb))

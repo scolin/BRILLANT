@@ -1,4 +1,4 @@
-MODEL  Derived_constructs
+MACHINE  Derived_constructs
 SETS ss; tt
 CONSTANTS aa,bb,cc
 PROPERTIES 
