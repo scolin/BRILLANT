@@ -4,5 +4,5 @@ CONSTANTS pp,qq
 PROPERTIES 
   pp : ss <-> tt & qq : ss <-> tt
 & pp~ : tt +-> ss & qq : tt +-> ss & qq |> ran(pp) = pp |> ran(qq)
-ASSERTIONS ran(ff - gg) = ran(ff) - ran(gg)
+ASSERTIONS ran(pp - qq) = ran(pp) - ran(qq)
 END
