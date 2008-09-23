@@ -1,4 +1,7 @@
-Require Import eBnotations.
+
+Require Export Bderived_constructs.
+
+Open Scope eB_scope.
 
 Axiom absorption_1: forall (U: Type) (a b: Ensemble U), (a ∩ (a ∪ b)) = a.
 Axiom absorption_2: forall (U: Type) (a b: Ensemble U), (a ∪ (a ∩ b)) = a.
@@ -41,3 +44,5 @@ Axiom monotonicity_4: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((a �
 Axiom monotonicity_5: forall (U: Type) (s b c: Ensemble U), (b ⊆ c) ⇒ ((s ∖ c) ⊆ (s ∖ b)).
 Axiom neutral_element_1: forall (U: Type) (a: Ensemble U), (a ∪ ∅) = a.
 Axiom neutral_element_2: forall (U: Type) (s a: Ensemble U), Included a s -> (a ∩ s) = a.
+
+Close Scope eB_scope.

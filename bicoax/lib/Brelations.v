@@ -10,6 +10,7 @@ general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance.
 Definition relation (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) := 
   Power_set (times A B).
 Implicit Arguments relation [U V].
+Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scope.
 
 (* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
 
@@ -27,11 +28,14 @@ Implicit Arguments range [U V].
 
 Definition inverse := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) => In R (snd p, fst p).
 Implicit Arguments inverse [U V].
+Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
 
 (* composition *)
 Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
   fun (p: U * W) => exists x:V, In R (fst p,x) /\ In S (x, snd p).
 Implicit Arguments composition [U V W].
+Notation "x ; y" := (composition x y) (at level 51, right associativity): eB_scope.
+Notation "x ∘ y" := (composition y x) (at level 61, right associativity): eB_scope.
 
 (* identity *)
 
@@ -73,18 +77,22 @@ Implicit Arguments domain_restriction [U V].
 Definition range_restriction (U V: Type) (R: Ensemble (U * V)) (t: Ensemble V) : Ensemble (U*V) :=
   fun x: U*V => In R x /\ In t (snd x).
 Implicit Arguments range_restriction [U V].
+Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity): eB_scope.
 
 (* domain subtraction *)
 
 Definition domain_subtraction (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble (U*V) :=
   fun x: U*V => In R x /\ NotIn s (fst x).
 Implicit Arguments domain_subtraction [U V].
+Notation "x ⩤ y" := (domain_subtraction y x) (at level 56, right associativity): eB_scope.
 
 (* range subtraction *)
 
 Definition range_subtraction (U V: Type) (R: Ensemble (U * V)) (t: Ensemble V) : Ensemble (U*V) :=
   fun x: U*V => In R x /\ NotIn t (snd x).
 Implicit Arguments range_subtraction [U V].
+Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity): eB_scope.
+Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity): eB_scope.
 
 (* prj1 *)
 
@@ -113,6 +121,7 @@ Inductive direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (pr
   direct_product_intro: forall (x: S) (y: U) (z: V),
      In f (x,y) -> In g (x,z) -> direct_product S U V f g (x, (y, z)).
 Implicit Arguments direct_product [S U V].
+Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
 
 Definition direct_product2 (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)) :=
  fun p:(prod S (prod U V)) => In f (pair (fst p) (fst (snd p))) /\ In g (pair (fst p) (snd (snd p))).
@@ -124,6 +133,7 @@ Inductive parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble
   parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V),
     In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
 Implicit Arguments parallel_product [S T U V].
+Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
 
 
 Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)) :=
@@ -137,6 +147,7 @@ Implicit Arguments parallel_product2 [S T U V].
 Definition Image (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble V :=
   fun y: V => exists x, In s x /\ In R (x,y).
 Implicit Arguments Image [U V].
+Notation "x [ y ]" := (Image x y) (at level 21, right associativity): eB_scope.
 
 (* overriding *)
 
@@ -146,6 +157,7 @@ Definition Override (U V: Type) (Q: Ensemble (U * V)) (P: Ensemble (U * V)) : En
     | pair a b => ( In Q r /\ NotIn (domain P) a) \/ In P r
     end.
 Implicit Arguments Override [U V].
+Notation "x ⥷ y" := (Override x y) (at level 61, right associativity): eB_scope.
 
 
 (* Library of theorems about set relations *)

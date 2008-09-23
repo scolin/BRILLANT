@@ -12,6 +12,7 @@ Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble
   -> (forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z))
   -> partial_function U V A B f.
 Implicit Arguments partial_function [U V].
+Notation "x ⇸ y" := (partial_function x y) (at level 66, right associativity): eB_scope.
 
 (* This one is similar (the type seems different but deep down it is the same) *)
 Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
@@ -25,6 +26,7 @@ Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemb
   (   In (partial_function A B) f
   /\ forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z).
 Implicit Arguments partial_injection [U V].
+Notation "x ⤔ y" := (partial_injection x y) (at level 66, right associativity): eB_scope.
 
 (* TODO: check if additional (In B y) hypotheses are needed. I think not, because
 f's use of the A and B sets is set when stating it is a partial function/relation over those
@@ -34,28 +36,34 @@ Definition partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensem
   (   In (partial_function A B) f
   /\ forall (y:V), exists x:U, In f (x,y)).
 Implicit Arguments partial_surjection [U V].
+Notation "x ⤀ y" := (partial_surjection x y) (at level 66, right associativity): eB_scope.
 
 Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In (partial_injection A B) f /\ In (partial_surjection A B) f).
 Implicit Arguments partial_bijection [U V].
+Notation "x ⤗ y" := (partial_bijection x y) (at level 66, right associativity): eB_scope.
 
 Definition total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) =>
   (  In (partial_function A B) f
    /\ domain f = A).
 Implicit Arguments total_function [U V].
+Notation "x → y" := (total_function x y) (at level 66, right associativity): eB_scope.
 
 Definition total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In (partial_injection A B) f /\ In (total_function A B) f).
 Implicit Arguments total_injection [U V].
+Notation "x ↣ y" := (total_injection x y) (at level 66, right associativity): eB_scope.
 
 Definition total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In (partial_surjection A B) f /\ In (total_function A B) f).
 Implicit Arguments total_surjection [U V].
+Notation "x ↠ y" := (total_surjection x y) (at level 66, right associativity): eB_scope.
 
 Definition total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   fun f:(Ensemble (U*V)) => (In (partial_bijection A B) f /\ In (total_function A B) f).
 Implicit Arguments total_bijection [U V].
+Notation "x ⤖ y" := (total_bijection x y) (at level 66, right associativity): eB_scope.
 
 (* TODO: pretty-printing of functions
 def Infix[5.0] A "+->" B = partial.function A B.

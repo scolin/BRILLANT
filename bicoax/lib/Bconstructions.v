@@ -53,6 +53,7 @@ Require Export Infinite_sets.
 
 Definition Power_finite (U:Type) (A: Ensemble U) := Approximant U A.
 Implicit Arguments Power_finite [U].
+Notation "'FIN' ( x )" := (Power_finite x) (at level 6, no associativity): eB_scope.
 
 (* TODO
 Theorem coqfinite_is_Bfinite: forall (S:Type) (s: Ensemble S), 
@@ -77,6 +78,7 @@ Qed.
 
 Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Power_finite A) (Empty_set U).
 Implicit Arguments Power_finite1 [U].
+Notation "'FIN1' ( x )" := (Power_finite1 x) (at level 6, no associativity): eB_scope.
 
 (* Union *)
 
@@ -119,16 +121,26 @@ Require Export Bdatatypes.
 Definition BBOOL := Full_set bool.
 
 Definition BZ:=Full_set Z.
+Notation "'ℤ'" := BZ (at level 6): eB_scope.
+
 Definition BN:Ensemble Z:= fun x:Z => x >=0.
+Notation "'ℕ'" := BN (at level 6): eB_scope.
+
 Definition BN1:Ensemble Z:= fun x:Z => x > 0.
+Notation "'ℕ1'" := BN1 (at level 6): eB_scope. (* or ℕ₁ *)
 
 Definition interval (x y:Z): Ensemble Z := fun z:Z => x <= z /\ z <= y.
+Notation "x ‥ y" := (interval x y) (at level 41, no associativity): eB_scope.
 
 Definition BConcreteIntegers: Ensemble Z:=interval MININT MAXINT.
+Notation "'INT'" := BConcreteIntegers (at level 6): eB_scope.
+
 Definition BConcreteNaturals: Ensemble Z:=interval 0 MAXINT.
+Notation "'NAT'" := BConcreteNaturals (at level 6): eB_scope.
+
 Definition BConcreteNaturals1: Ensemble Z:=
   fun x:Z => (interval 0 MAXINT x) /\ x <> 0.
-
+Notation "'NAT1'" := BConcreteNaturals1 (at level 6): eB_scope.
 
 (* minimum *)
 (* maximum *)

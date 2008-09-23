@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Membership_laws_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒(r∼ ∈ (t ↔ s)).
 Axiom Membership_laws_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ⤔ t)) ⇒(f∼ ∈ (t ⇸ s)).
@@ -52,3 +54,5 @@ Axiom Membership_laws_49: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f:
 Axiom Membership_laws_50: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒((Singleton (x↦y)) ∈ (s ⇸ t)).
 Axiom Membership_laws_51: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), ((s×t) ∈ (s ↔ t)).
 Axiom Membership_laws_52: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S), (f ∈ (s ⇸ t) ∧ x ∈ domain(f)) ⇒(exists applicable_f:(In (partial_function s t) f /\ In (domain f) x), app f x applicable_f ∈ t).
+
+Close Scope eB_scope.

@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Inclusion_laws_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), ((s ⤖ t) ⊆ (s ↠ t)).
 Axiom Inclusion_laws_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), ((s ⤖ t) ⊆ (s ↣ t)).
@@ -28,3 +30,5 @@ Axiom Inclusion_laws_25: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: 
 Axiom Inclusion_laws_26: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒((range(p) ∖ range(q)) ⊆ (range(p ∖ q))).
 Axiom Inclusion_laws_27: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ u ⊆ s) ⇒(((p ∩ q)[u]) ⊆ ((p[u]) ∩ (q[u]))).
 Axiom Inclusion_laws_28: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ u ⊆ s) ⇒(((p[u]) ∖ (q[u])) ⊆ ((p ∖ q)[u])).
+
+Close Scope eB_scope.

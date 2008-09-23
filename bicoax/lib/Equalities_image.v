@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Equality_laws_image_01: forall (S T V: Type) (s: Ensemble S) (t: Ensemble T) (v: Ensemble V) (p: Ensemble (S*T)) (q: Ensemble (T*V)) (u: Ensemble S), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ v) ∧ u ⊆ s ) ⇒((p;q)[u] = q[p[u]]).
 Axiom Equality_laws_image_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble S), (r ∈ (s ↔ t) ∧ r∼ ∈ (t ⇸ s) ∧ u ⊆ domain(r)) ⇒((r;r∼)[u] = u ).
@@ -26,3 +28,5 @@ Axiom Equality_laws_image_23: forall (S T: Type) (s: Ensemble S) (t: Ensemble T)
 Axiom Equality_laws_image_24: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒(r[∅] = ∅).
 Axiom Equality_laws_image_25: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒(r[domain(r)] = range(r)).
 Axiom Equality_laws_image_26: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒(r∼[range(r)] = domain(r)).
+
+Close Scope eB_scope.

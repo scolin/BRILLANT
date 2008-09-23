@@ -1,4 +1,5 @@
 
+Require Export Bchapter1.
 Require Export Ensembles.
 Require Export Classical_sets.
 Require Export Powerset_facts.
@@ -6,26 +7,34 @@ Require Export ClassicalEpsilon.
 
 (* in: see In *)
 Implicit Arguments In [U].
+Notation "x ∈ y" := (In y x) (at level 11, no associativity): eB_scope.
 
 (* notin *)
 
 Definition NotIn (U: Type) (A:Ensemble U) (x:U) := ~ (In A x).
 Implicit Arguments NotIn [U].
+Notation "x ∉ y" := (NotIn y x) (at level 11, no associativity): eB_scope.
+
+
 (* subseteq: see Included *)
 Implicit Arguments Included [U].
+Notation "x ⊆ y" := (Included x y) (at level 11, no associativity): eB_scope.
 
 (* subset: see Strict_Included *)
 Implicit Arguments Strict_Included [U].
+Notation "x ⊂ y" := (Strict_Included x y) (at level 11, no associativity): eB_scope.
 
 (* nsubseteq *)
 
 Definition NotIncluded (U: Type) (A B:Ensemble U) := ~ (Included A B).
 Implicit Arguments NotIncluded [U].
+Notation "x ⊈ y" := (NotIncluded x y) (at level 11, no associativity): eB_scope.
 
 (* nsubset *)
 
 Definition NotStrict_Included (U: Type) (A B:Ensemble U) := ~ (Strict_Included A B).
 Implicit Arguments NotStrict_Included [U].
+Notation "x ⊄ y" := (NotStrict_Included x y) (at level 11, no associativity): eB_scope.
 
 (* Set defined in comprehension *)
 
@@ -59,6 +68,7 @@ Qed.
 
 (* part: see Power_set *)
 Implicit Arguments Power_set [U].
+Notation "ℙ( x )" := (Power_set x) (at level 6, no associativity): eB_scope.
 
 (* Example:
 Theorem in_itself: In _ (Power_set nat (Full_set nat)) (Full_set nat).
@@ -92,6 +102,7 @@ Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
 (* couple: see pair in Init/Datatypes.v. This is a basic Coq construction. *)
 
 (* A couple is noted (x,y) which is (pair x y) *)
+Notation "x ↦ y" := (pair x y) (at level 71, right associativity): eB_scope.
 
 (* first projection: see fst *)
 
@@ -102,6 +113,7 @@ Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
 Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V) :=
   times_intro: forall (a: U) (b: V), In A a -> In B b -> times U V A B (pair a b).
 Implicit Arguments times [U V].
+Notation "x × y" := (times x y) (at level 61, right associativity): eB_scope.
 
 (*
 Theorem testing: forall (U V: Type) (A: Ensemble U) (B: Ensemble V), forall (x: prod U V), In (prod U V) (times A B) x -> In U A (fst x).

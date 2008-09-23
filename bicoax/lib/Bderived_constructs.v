@@ -4,12 +4,15 @@ Require Export Bbasic.
 
 (* union: see Union *)
 Implicit Arguments Union [U].
+Notation "x ∪ y" := (Union x y) (at level 61, right associativity): eB_scope.
 
 (* inter: see Intersection *)
 Implicit Arguments Intersection [U].
+Notation "x ∩ y" := (Intersection x y) (at level 51, right associativity): eB_scope.
 
 (* minus: see Setminus *)
 Implicit Arguments Setminus [U].
+Notation "x ∖ y" := (Setminus x y) (at level 51, right associativity): eB_scope.
 
 (*
 Implicit arguments can not be set for the empty set because the type inference algorithm
@@ -42,11 +45,13 @@ Qed.
 (* Abstract sets: TODO *)
 
 (* emptyset: see Empty_set *)
+Notation "∅" := (Empty_set _) (at level 10, no associativity): eB_scope.
 
 (* part1 *)
 
 Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_set A) (Empty_set U).
 Implicit Arguments Power_set1 [U].
+Notation "ℙ1( x )" := (Power_set1 x) (at level 6, no associativity): eB_scope.
 
 (* Example time:
 Theorem easy: forall (U:Type) (A: Ensemble U), Included (Power_set1 A) (Power_set A).

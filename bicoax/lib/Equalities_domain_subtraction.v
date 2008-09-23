@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Equality_laws_domsub_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble S), (u ⊆ s ∧ r ∈ (s ↔ t) ∧ domain(r) ∩  u = ∅) ⇒(u ⩤ r = r).
 Axiom Equality_laws_domsub_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t) ∧ r∼ ∈ (t ⇸ s)) ⇒(u ⩤ r = r ⩥ (r[u])).
@@ -11,7 +13,7 @@ Axiom Equality_laws_domsub_08: forall (S T: Type) (s: Ensemble S) (t: Ensemble T
 Axiom Equality_laws_domsub_09: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(u ⩤ (p ⥷ q) = (u ⩤ p) ⥷ (u ⩤ q)).
 Axiom Equality_laws_domsub_10: forall (S T V: Type) (s: Ensemble S) (t: Ensemble T) (v: Ensemble V) (p: Ensemble (S*T)) (q: Ensemble (S*V)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ q ∈ (s ↔ v)) ⇒((u ⩤ p) ⊗ (u ⩤ q) = u ⩤ (p ⊗ q)).
 Axiom Equality_laws_domsub_11: forall (S T Z: Type) (s: Ensemble S) (t: Ensemble T) (z: Ensemble Z) (p: Ensemble (S*T)) (q: Ensemble (S*Z)) (u: Ensemble T) (v: Ensemble Z), (u ⊆ t ∧ v ⊆ z ∧ p ∈ (s ↔ t) ∧ q ∈ (s ↔ z)) ⇒(((p ⩥ u) ⊗ (q ⩥ v)) ⊆ ((p ⊗ q) ⩥ (u×v))).
-Axiom Equality_laws_domsub_12: forall (S T W: Type) (s: Ensemble S) (t: Ensemble T) (w: Ensemble W) (z: Ensemble Z) (p: Ensemble (S*W)) (q: Ensemble (T*Z)) (u: Ensemble S) (v: Ensemble T), (u ⊆ s ∧ v ⊆ t ∧ p ∈ (s ↔ w) ∧ q ∈ (t ↔ z)) ⇒(((u ⩤ p) ∥ (v ⩤ q)) ⊆ ((u×v) ⩤ (p ∥ q))).
+Axiom Equality_laws_domsub_12: forall (S T W Z: Type) (s: Ensemble S) (t: Ensemble T) (w: Ensemble W) (z: Ensemble Z) (p: Ensemble (S*W)) (q: Ensemble (T*Z)) (u: Ensemble S) (v: Ensemble T), (u ⊆ s ∧ v ⊆ t ∧ p ∈ (s ↔ w) ∧ q ∈ (t ↔ z)) ⇒(((u ⩤ p) ∥ (v ⩤ q)) ⊆ ((u×v) ⩤ (p ∥ q))).
 Axiom Equality_laws_domsub_13: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(u ⩤ (p ∪ q) = (u ⩤ p) ∪ (u ⩤ q)).
 Axiom Equality_laws_domsub_14: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(u ⩤ (p ∩ q) = (u ⩤ p) ∩ (u ⩤ q)).
 Axiom Equality_laws_domsub_15: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(u ⩤ (p ∖ q) = (u ⩤ p) ∖ q).
@@ -25,3 +27,5 @@ Axiom Equality_laws_domsub_22: forall (S T: Type) (s: Ensemble S) (t: Ensemble T
 Axiom Equality_laws_domsub_23: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒(domain(r) ⩤ r = ∅).
 Axiom Equality_laws_domsub_24: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (v: Ensemble T), (f ∈ (s ⇸ t) ∧ v ⊆ t) ⇒(f∼[v] ⩤ f = f ⩥ v).
 Axiom Equality_laws_domsub_25: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒(∅ ⩤ r = r).
+
+Close Scope eB_scope.

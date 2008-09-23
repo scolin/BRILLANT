@@ -1,10 +1,6 @@
 
-Require Export Blib.
-
-Delimit Scope eB_scope with eB.
-Bind Scope eB_scope with Ensemble.
-
-Open Scope eB_scope.
+(* As notations have been put together with the corresponding definitions,
+   this files serves as a notation reference *)
 
 (* Logic *)
 Notation "∀ x · P" := (forall x , P) (at level 200, x ident) : eB_scope.
@@ -24,7 +20,6 @@ Notation "'⊥'" := False (at level 5): eB_scope.
 + - 35
 * / mod 30
 ^ 25
-[] 20 (image ou app)
 *)
 
 (* Sets and derived constructs *)
@@ -70,7 +65,7 @@ Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity)
 Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
 Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
 Notation "x [ y ]" := (Image x y) (at level 61, right associativity): eB_scope.
-Notation "x ⥷ y" := (Override x y) (at level 61, right associativity): eB_scope.
+Notation "x ⥷ y" := (Override x y) (at level 21, right associativity): eB_scope.
 
 (* Functions *)
 

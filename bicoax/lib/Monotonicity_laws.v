@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Monotonicity_laws_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (v: Ensemble T), ((u ⊆ s ∧ v ⊆ t) ⇒ ((u ↔ v) ⊆ (s ↔ t))).
 Axiom Monotonicity_laws_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (v: Ensemble T), ((u ⊆ s ∧ v ⊆ t) ⇒ ((u ⇸ v) ⊆ (s ⇸ t))).
@@ -21,3 +23,5 @@ Axiom Monotonicity_laws_18: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T)
 Axiom Monotonicity_laws_19: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (v: Ensemble T), ((u ⊆ s ∧ v ⊆ t) ⇒ (prj1(u,v) ⊆ prj1(s,t))).
 Axiom Monotonicity_laws_20: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (v: Ensemble T), ((u ⊆ s ∧ v ⊆ t) ⇒ (prj2(u,v) ⊆ prj2(s,t))).
 Axiom Monotonicity_laws_21: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (h: Ensemble (S*T)) (k: Ensemble (U*V)) (p: Ensemble (S*T)) (q: Ensemble (U*V)), (h ∈ (s ↔ t) ∧ k ∈ (u ↔ v) ∧ p ∈ (s ↔ t) ∧ q ∈ (u ↔ v)) ⇒((p ⊆ h ∧ q ⊆ k) ⇒ ((p∥q) ⊆ (h∥k))).
+
+Close Scope eB_scope.

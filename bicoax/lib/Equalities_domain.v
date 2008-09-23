@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Equality_laws_dom_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s → t)) ⇒(domain(f) = s).
 Axiom Equality_laws_dom_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒(domain(r∼) = range(r)).
@@ -18,3 +20,5 @@ Axiom Equality_laws_dom_15: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (
 Axiom Equality_laws_dom_16: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒(domain((Singleton (x ↦ y))) = (Singleton (x))).
 Axiom Equality_laws_dom_17: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ r = ∅) ⇒(domain(r) = ∅).
 Axiom Equality_laws_dom_18: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (t <> ∅) ⇒(domain(s × t) = s).
+
+Close Scope eB_scope.

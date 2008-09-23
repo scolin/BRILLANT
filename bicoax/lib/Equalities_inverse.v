@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Equality_laws_inverse_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒((r∼)∼ = r).
 Axiom Equality_laws_inverse_02: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ u)) ⇒((p;q)∼ = (q∼;p∼)).
@@ -15,3 +17,5 @@ Axiom Equality_laws_inverse_12: forall (S T: Type) (s: Ensemble S) (t: Ensemble 
 Axiom Equality_laws_inverse_13: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒(((Singleton (x↦y)))∼ = (Singleton (y↦x))).
 Axiom Equality_laws_inverse_14: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ r = ∅) ⇒(r∼ = ∅).
 Axiom Equality_laws_inverse_15: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (s×t)∼ = t×s.
+
+Close Scope eB_scope.

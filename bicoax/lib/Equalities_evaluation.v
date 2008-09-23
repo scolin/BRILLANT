@@ -1,4 +1,6 @@
-Require Import eBnotations.
+Require Export Bfunctions.
+
+Open Scope eB_scope.
 
 Axiom Equality_laws_funct_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S), (f ∈ (s ⤔ t) ∧ x ∈ domain(f)) ⇒( exists applicable_f:(In (partial_function s t) f /\ In (domain f) x), exists applicable_invf:(In (partial_function t s) (inverse f) /\ In (domain (inverse f)) (app f x applicable_f)), app (f∼) (app f x applicable_f) applicable_invf = x).
 Axiom Equality_laws_funct_02: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (T*U)) (x: S), (p ∈ (s ⇸ t) ∧ q ∈ (t ⇸ u) ∧ x ∈ domain(p;q)) ⇒( exists applicable_pq:(In (partial_function s u) (composition p q) /\ In (domain (composition p q)) x), exists applicable_p:(In (partial_function s t) p /\ In (domain p) x), exists applicable_q:(In (partial_function t u) q /\ In (domain q) (app p x applicable_p)), app (p;q) x applicable_pq = app q (app p x applicable_p) applicable_q).
@@ -17,3 +19,5 @@ Axiom Equality_laws_funct_14: forall (S T: Type) (s: Ensemble S) (t: Ensemble T)
 Axiom Equality_laws_funct_15: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)) (x: S), (f ∈ (s ⇸ t) ∧ g ∈ (s ↔ t)  ∧ x ∈ domain(f∖g)) ⇒(exists applicable_f:(In (partial_function s t) f /\ In (domain f) x), exists applicable_fming:(In (partial_function s t) (f ∖ g) /\ In (domain (f ∖ g)) x), app (f ∖ g) x applicable_fming = app f x applicable_f).
 Axiom Equality_laws_funct_16: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒(exists applicable_sing:(In (partial_function s t) (Singleton (x↦y)) /\ In (domain (Singleton (x↦y))) x), app (Singleton (x↦y)) x applicable_sing = y).
 Axiom Equality_laws_funct_17: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T) (u: Ensemble S), (u ⊆ s ∧ x ∈ u ∧ y ∈ t) ⇒(exists applicable_using:(In (partial_function s t) (u×(Singleton (y))) /\ In (domain (u×(Singleton (y)))) x), app (u×(Singleton (y))) x applicable_using = y).
+
+Close Scope eB_scope.
