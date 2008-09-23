@@ -4,6 +4,7 @@ FILES=\
  Bderived_constructs.v\
  Brelations.v\
  Bfunctions.v\
+ Bconstructions.v\
  Bsequences.v\
  Bmisc.v\
  Blib.v\
