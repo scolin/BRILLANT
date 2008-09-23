@@ -1,6 +1,6 @@
 (* Library of definitions about set relations *)
 
-Require Export Bset.
+Require Export Bderived_constructs.
 
 (* Here we depart from Coq's definitions in Relations_1, because it is not general enough:
 in Relations_1, Relation is defined upon two arguments of the same datatype, while in
