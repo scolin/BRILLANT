@@ -1,6 +1,6 @@
 (* Library of misc. theorems, at the moment to test the integrability of libraries *)
 
-Require Export Bderived_constructs.
+Require Export Bconstructions.
 
 Theorem all_bN_positive: forall x, In BN x -> x >= 0.
 Proof.
