@@ -1,6 +1,5 @@
 (* Library of definitions for set theory *)
 
-Require Export Blogic.
 Require Export Bdatatypes.
 Require Export Ensembles.
 
