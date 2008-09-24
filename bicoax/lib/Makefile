@@ -4,6 +4,7 @@
 FILES=\
  Bchapter1.v\
  Bbasic.v\
+ Binclusion_props.v\
  Bderived_constructs.v\
  Bderived_constructs_props.v\
  Brelations.v\

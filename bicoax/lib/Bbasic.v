@@ -138,52 +138,12 @@ Qed.
 (* Library of theorems about set theory *)
 
 
-(* subset *)
-
-Theorem subset001: forall (U: Type) (A: Ensemble U), Included A A.
-Proof.
-intros.
-auto with sets.
-Qed.
-
-Theorem subset002: forall (U: Type) (A B C: Ensemble U),  (Included A B) -> (Included B C) -> (Included A C).
-Proof.
-intros.
-auto with sets.
-Qed.
-
-Theorem subset003: forall (U: Type) (A B: Ensemble U), (Included A B) -> (Included B A) -> A = B.
-Proof.
-intros.
-auto with sets.
-Qed.
-
-Theorem subset004: forall (U: Type) (A B: Ensemble U) (x: U), (Included A B) -> In A x -> In B x.
-Proof.
-intros.
-auto with sets.
-Qed.
-
 (* comprehension schema *)
 
 Theorem cs001: forall (U: Type) (F: U -> Prop) (x: U), (In (Comprehension F) x) = F x.
 Proof.
 intros.
 auto with sets.
-Qed.
-
-Theorem cs002: forall (U: Type) (X: Prop) (A: U -> Prop), Included (Comprehension (fun x:U => (A x) /\ X)) A.
-Proof.
-intros.
-unfold Included.
-compute.
-intuition.
-Qed.
-
-Theorem cs003: forall (U: Type) (X: Prop) (A B: U -> Prop), (Included A B) -> Included (Comprehension (fun x:U => (A x) /\ X)) (Comprehension (fun x:U => (B x) /\ X)).
-Proof.
-compute.
-intuition.
 Qed.
 
 Theorem part001: forall (U: Type) (A X: Ensemble U), In (Power_set A) X <-> (Included X A).
@@ -195,17 +155,6 @@ intros.
 induction H.
 intuition.
 intros.
-constructor.
-intuition.
-Qed.
-
-(* part + subseteq *)
-
-Theorem part002: forall (U: Type) (A B: Ensemble U), (Included A B) -> Included (Power_set A) (Power_set B).
-Proof.
-unfold Included.
-intros.
-induction H0.
 constructor.
 intuition.
 Qed.
@@ -347,12 +296,3 @@ induction H.
 intuition.
 Qed.
 
-(* times + subseteq *)
-
-Theorem times002: forall (U V: Type) (A C: Ensemble U) (B D: Ensemble V), Included A C -> Included B D -> Included (times A B) (times C D).
-Proof.
-unfold Included.
-intros.
-induction H1.
-constructor; intuition.
-Qed.
