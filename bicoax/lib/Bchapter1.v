@@ -46,11 +46,18 @@ Proof.
 intuition.
 Qed.
 
-(* TODO: does it actually require classical logic ? 
+(* Interesting fact: this theorem seems to require the excluded middle *)
 Theorem equiv_associativity: forall (P Q R: Prop),  ((P <-> Q) <-> R) <-> (P <-> (Q <-> R)).
 Proof.
+intros P Q R. 
+split; intros H; induction H as [H H0].
+split; intros H1.
+intuition.
+apply Peirce; intuition.
+split; intros H1.
+apply Peirce; intuition.
+intuition.
 Qed.
-*)
 
 Theorem or_distributivity: forall (P Q R: Prop),  R /\ (P \/ Q) <-> (R /\ P) \/ (R /\ Q).
 Proof.
@@ -226,7 +233,7 @@ exists x; left; assumption.
 exists x; right; assumption.
 Qed.
 
-(* TODO
+(* Interesting fact: this theorem seems to require the excluded middle *)
 Theorem forall_distributivity: forall (T: Type) (P: Prop) (Q: T -> Prop), (P \/ (forall (x:T), Q x)) <-> (forall (x:T), P \/ Q x).
 Proof.
 intros T P Q.
@@ -234,9 +241,25 @@ split; intros H.
 elim H; intros H0 x.
 left; assumption.
 right; apply H0.
-cut (forall (x:T), P \/ forall (x:T), Q x).
+cut (~(~P /\ ~(forall (x:T), Q x))).
+intros H0.
+elim (not_and_or (~P) (~(forall (x:T),  Q x))).
+intros; left; apply NNPP; assumption.
+intros; right; apply NNPP; assumption.
+assumption.
+intro H0.
+cut (~ (exists x, ~(P \/ Q x))).
+intros H1.
+apply H1.
+elim H0; intros H2 H3.
+elim (not_all_ex_not T Q).
+intros x H4.
+exists x; intuition.
+assumption.
+apply all_not_not_ex.
+intros x.
+elim (H x); intuition.
 Qed.
-*)
 
 Theorem exists_distributivity: forall (T: Type) (P: Prop) (Q: T -> Prop), (P /\ (exists x:T, Q x)) <-> (exists x:T, P /\ Q x).
 Proof.
