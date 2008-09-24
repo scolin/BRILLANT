@@ -96,17 +96,6 @@ Definition choice_operator := epsilon.
 Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
   epsilon i (unique P).
 
-(* Library of definitions about products *)
-
-(* type for cartesian products: see prod in Init/Datatypes.v *)
-(* couple: see pair in Init/Datatypes.v. This is a basic Coq construction. *)
-
-(* A couple is noted (x,y) which is (pair x y) *)
-Notation "x ↦ y" := (pair x y) (at level 71, right associativity): eB_scope.
-
-(* first projection: see fst *)
-
-(* second projection: see snd *)
 
 (* cartesian product *)
 
