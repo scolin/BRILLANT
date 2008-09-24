@@ -20,6 +20,8 @@ BiCoax contains more theorems than BPhoX. Indeed some formulas stated
 as "claim" in BPhoX (mostly because a lack of time to prove them) are
 theorems in BiCoax.
 
+See the STATUS file to get more details.
+
 
 Can I use it ?
 ==============
@@ -30,43 +32,39 @@ might change though:
 - The name of the operators ("rel" might be renamed "relation", for
   instance)
 
-- The overall organisation of the modules, so as to reflect the
-  constructive presentation of the mathematical language in the BBook.
-  [Almost here]
-
 How can I help ?
 ================
 
-Open the BBook at chapter 2, translate the formulas of the "catalog of
-properties" into theorems and prove them ! Sometimes it might even be
-as simple as "firstorder", "intuition", "ring" or another automated
-tactic.
-
+See what is left to be done in the STATUS file.
 
 What is left to do in BiCoax ?
 ==============================
 
-- Set implicit arguments for most of the constructs: (partial_function U V A
-  B) could actually be written (partial_function A B) as U and V can be
-  inferred from the types of A and B. This nonetheless illustrates that sets
-  are built upon classes of elements, preventing well-known paradoxes.
-  [DONE]
+- B ASCII notation
+
+- Show the equivalence for constructs between their Coq's expression and
+  their BBook definition.
+
+- Prove the formulas marked "Axiom" in the theorems-heavy libraries.
+
+- If possible, show arguments that Coq's definition of datatypes (integers,
+  mostly) are equivalent to the BBook definition (see one of the items
+  above)
+
+- Some elaborated constructs that depend upon sets and datatypes (min, max,
+  card) or upon functions (fixpoints and such)
 
 - Defining the sequences: as set constructs or coercions from Coq's
-  lists to sets. The latter would be the preferred approach of BPhoX
+  lists to sets. The latter would be the preferred approach of BPhoX. Keep
+  in mind that at the moment we preferred avoiding coercions to have a
+  direct set-equivalence of definitions
 
-- A few constructs for relations and sets (domain restriction,
-  cardinal, etc). Look into the Sets/Ensembles library of Coq and the
-  files of BiCoax and propose a definition for those !
+- Defining the various flavours of trees
 
 - Automated tactics: these will become more crucial as the number of
   theorems increase. They also might be necessary to make handling
   function application easier.
 
-- Pretty-printing: Coq supports unicode, it might be an occasion to
-  have both B ASCII notations and EventB Unicode notations. At any
-  rate it would make BiCoax a candidate for proving EventB proof
-  obligations.
 
 Speaking of proof obligations...
 ================================
@@ -77,11 +75,7 @@ where bound variables had no type specifications: PhoX inferred them.
 With BiCoax it is not that simple, because for some constructs have
 non-inferrable parameters (function application is a good example of this:
 it is dependent upon some properties about the passed function and element).
-Moreover, at the moment intervals are defined as coercions: this means each
-proof obligations using intervals must have a declaration of coercion from
-this interval to Z in it. This might be alleviated in the future, but
-coercions are an example of additional declarations required for a proof
-obligation. Hence it is less likely that an xsl stylesheet is enough to
-translate from BXml to BiCoax formulas. This part of BiCoax is still to be
-discussed and developed anyway.
+
+At the moment this "non-inferability" of those parts is a strong argument
+for having a typer in the toolchain. 
 

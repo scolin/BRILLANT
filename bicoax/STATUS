@@ -1,0 +1,36 @@
+* Global TODO:
+- B ASCII notation
+- Equivalence between BBook definition and Coq declaration
+- Choose the "Definition" versions (i.e. not the "Inductive" ones) versions
+  of the Coq declarations
+- Most chapter 3 constructs
+- Inspect the proposed proofs for existing theorems
+
+* Chapter 1
+All objects defined (they are those of Coq)
+All Bbook theorems proved.
+TODO: 
+- Substitutions (left to the very long term for now)
+
+* Chapter 2
+All objects defined one way or another (see Global TODO)
+TODO: 
+- Remove the old theorems translated from BPhoX or make them correspond to
+  one of the existing theorems of chapter 2
+- Try for a more BBook-like version of functional application
+- Tactics for functional application
+- Prove all the "Axiom" supposed to be theorems
+
+* Chapter 3
+Quantified and generalized unions and intersections seem OK
+Fixpoints seem ok
+Addition to set and genfin seem ok (useful for BBook checking)
+TODO:
+- min, max, card
+- recursive functions (useful for BBook checking)
+- Natural/integer arithmetics (needed for BBook checking)
+- Iterate and closure of a relation
+- Sequences & theorems
+- Trees (general, labelled and binary) & theorems
+- Well-foundation of relations
+
