@@ -58,26 +58,13 @@ Qed.
 Definition Comprehension (U:Type) (P:U->Prop):=P.
 Implicit Arguments Comprehension [U].
 
-(* Another example:
-Theorem test: In _ (Comprehension (fun x:Z => x=0)) 0.
-Proof.
-compute.
-reflexivity.
-Qed.
-*)
+Notation "{? x | P ?}" := (Comprehension (fun x => P)) (at level 6, no associativity): eB_scope.
+
+(* Usage: { z | z : Z & z >= 10} is (fun z:Z => z >= 10)) *)
 
 (* part: see Power_set *)
 Implicit Arguments Power_set [U].
 Notation "ℙ( x )" := (Power_set x) (at level 6, no associativity): eB_scope.
-
-(* Example:
-Theorem in_itself: In _ (Power_set nat (Full_set nat)) (Full_set nat).
-Proof.
-compute.
-constructor.
-auto with sets.
-Qed.
-*)
 
 (* Axiom of choice
 
@@ -90,12 +77,11 @@ Qed.
 *)
 
 (* choice is actually Hilbert's epsilon *)
-Definition choice_operator := epsilon.
+Definition Bchoice := epsilon.
 
 (* We will need this one for function application *)
 Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
   epsilon i (unique P).
-
 
 (* cartesian product *)
 
@@ -104,16 +90,54 @@ Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V)
 Implicit Arguments times [U V].
 Notation "x × y" := (times x y) (at level 61, right associativity): eB_scope.
 
-(*
-Theorem testing: forall (U V: Type) (A: Ensemble U) (B: Ensemble V), forall (x: prod U V), In (prod U V) (times A B) x -> In U A (fst x).
-Proof.
-intros.
-induction H.
-compute.
-apply H.
-Qed.
-*)
+(* Proving the axioms *)
 
+Theorem SET_1: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (E: S) (F: T), In (times s t) (E,F) <-> (In s E /\ In t F).
+Proof.
+intros S T s t E F.
+split; intros H.
+inversion H; intuition.
+constructor; intuition.
+Qed.
+
+Theorem SET_2: forall (T: Type) (t: Ensemble T) (s: Ensemble T), In (Power_set t) s <-> forall (x:T), (In s x -> In t x).
+Proof.
+intros T t.
+split; intros H.
+induction H; intuition.
+constructor; intuition.
+Qed.
+
+(* TODO: will require a definition of substitution to be really accurate *)
+Theorem SET_3: forall (S: Type) (s: Ensemble S) (P: S -> Prop) (E: S), In (Comprehension (fun x => In s x /\ (P x))) E <-> (In s E /\ P E).
+Proof.
+intros S s P E.
+split; intros H.
+compute in H; intuition.
+compute; intuition.
+Qed.
+
+Theorem SET_4: forall (S: Type) (s t: Ensemble S), (forall (x: S), (In s x <-> In t x)) -> s=t.
+Proof.
+intros S s t H.
+apply Extensionality_Ensembles.
+unfold Same_set; unfold Included.
+split; intros x H0; elim (H x); intuition.
+Qed.
+
+Theorem SET_5: forall (S: Type) (s: Ensemble S), (exists x:S, In s x) -> exists inh_s, In s (Bchoice S inh_s s).
+Proof.
+intros S s H.
+elim H; intros x H0.
+exists (inhabits x).
+pattern (Bchoice S (inhabits x) s).
+apply (epsilon_spec (inhabits x) (fun s0 => In s s0)).
+exists x; assumption.
+Qed.
+
+(* TODO: infinite is not defined at this stage and what BIG is is not clear
+Theorem SET_6: forall (BIG_T: Type), infinite BIG_T BIG.
+*)
 
 (* injective couple *)
 
