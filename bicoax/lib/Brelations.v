@@ -99,19 +99,14 @@ Implicit Arguments direct_product [S U V].
 Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
 
 (* prj1 *)
-
-Fixpoint prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*S) :=
-match C with
-| (s,t) => fun triple:(S*T)*S => In (times s t) (fst triple) /\ (snd triple) = (fst (fst triple))
-end.
+Inductive prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*S) :=
+  prj1_intro: forall (x: S) (y: T) (z: S), In (times (times (fst C) (snd C)) (fst C)) ((x,y),z) -> z=x -> prj1 S T C ((x,y),z).
 Implicit Arguments prj1 [S T].
 
 (* prj2 *)
 
-Fixpoint prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*T) :=
-match C with
-| (s,t) => fun triple:(S*T)*T => In (times s t) (fst triple) /\ (snd triple) = (snd (fst triple))
-end.
+Inductive prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*T) :=
+  prj2_intro: forall (x: S) (y: T) (z: T), In (times (times (fst C) (snd C)) (snd C)) ((x,y),z) -> z=y -> prj2 S T C ((x,y),z).
 Implicit Arguments prj2 [S T].
 
 (* parallel product *)
@@ -413,9 +408,73 @@ induction H1.
 constructor; intuition.
 Qed.
 
+Theorem valid_prj1: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj1(s,t) = (inverse (direct_product (id s) (times s t))).
+Proof.
+intros S T s t .
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+inversion H.
+inversion H3.
+constructor.
+constructor.
+constructor.
+constructor; intuition.
+intuition.
+constructor; intuition.
+induction x.
+induction a.
+inversion H1.
+inversion H0.
+constructor.
+constructor.
+constructor.
+inversion H5.
+inversion H10.
+intuition.
+inversion H7.
+intuition.
+inversion H5.
+inversion H10.
+intuition.
+inversion H5.
+intuition.
+Qed.
+
+Theorem valid_prj2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj2(s,t) = (inverse (direct_product (times t s) (id t))).
+Proof.
+intros S T s t .
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+inversion H.
+inversion H3.
+constructor.
+constructor.
+constructor.
+intuition.
+intuition.
+constructor.
+constructor; intuition.
+intuition.
+induction x.
+induction a.
+inversion H1.
+inversion H0.
+constructor.
+constructor.
+constructor.
+inversion H5.
+intuition.
+inversion H7.
+inversion H10.
+intuition.
+inversion H5.
+intuition.
+inversion H7.
+intuition.
+Qed.
+
+
 (*
-Theorem valid_prj1: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
-Theorem valid_prj2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_parallel_product: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 *)
 
@@ -453,9 +512,29 @@ constructor; left; intuition.
 constructor; right; intuition.
 Qed.
 
+Theorem valid_prj1_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj1(s,t) = (Comprehension (fun C => match C with | ((x,y),z) => In (times (times s t) s)  ((x,y),z)/\ z=x end)).
+intros S T s t .
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+constructor; intuition.
+induction x.
+induction a.
+induction H1.
+constructor; intuition.
+Qed.
+
+Theorem valid_prj2_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj2(s,t) = (Comprehension (fun C => match C with | ((x,y),z) => In (times (times s t) t)  ((x,y),z)/\ z=y end)).
+intros S T s t .
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+constructor; intuition.
+induction x.
+induction a.
+induction H1.
+constructor; intuition.
+Qed.
+
 (*
-Theorem valid_prj1_2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
-Theorem valid_prj2_2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_parallel_product2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 *)
 
