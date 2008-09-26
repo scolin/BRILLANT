@@ -65,7 +65,7 @@ Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity)
 Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
 Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
 Notation "x [ y ]" := (image x y) (at level 61, right associativity): eB_scope.
-Notation "x ⥷ y" := (Override x y) (at level 21, right associativity): eB_scope.
+Notation "x ⥷ y" := (override x y) (at level 21, right associativity): eB_scope.
 
 (* Functions *)
 
