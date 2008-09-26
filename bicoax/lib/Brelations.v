@@ -34,8 +34,8 @@ Inductive range (U V: Type) (p: Ensemble (U*V)): Ensemble V :=
 Implicit Arguments range [U V].
 
 (* composition *)
-Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
-  fun (p: U * W) => exists x:V, In R (fst p,x) /\ In S (x, snd p).
+Inductive composition (U V W: Type) (p: Ensemble (U * V)) (q: Ensemble (V * W)): Ensemble (U*W) :=
+  composition_intro: forall (a: U) (c: W), (exists b:V, In p (a,b) /\ In q (b,c)) -> composition U V W p q (a,c).
 Implicit Arguments composition [U V W].
 Notation "x ; y" := (composition x y) (at level 51, right associativity): eB_scope.
 Notation "x ∘ y" := (composition y x) (at level 61, right associativity): eB_scope.
