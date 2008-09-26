@@ -6,13 +6,22 @@ Require Export Bderived_constructs.
 in Relations_1, Relation is defined upon two arguments of the same datatype, while in
 general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance. *)
 
+(* First series *)
+
 (* relation *)
-Definition relation (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) := 
-  Power_set (times A B).
+
+(* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
+
+Inductive relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) := 
+  relation_intro: forall (r: Ensemble (U*V)), In (Power_set (times u v)) r -> relation U V u v r.
 Implicit Arguments relation [U V].
 Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scope.
 
-(* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
+(* inverse *)
+Inductive inverse (U V: Type) (p: Ensemble (U*V)): Ensemble (V*U) :=
+  inverse_intro: forall (a: U) (b: V), In p (a,b) -> inverse U V p (b,a).
+Implicit Arguments inverse [U V].
+Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
 
 (* domain *)
 
@@ -24,12 +33,6 @@ Implicit Arguments domain [U V].
 Definition range := fun U V:Type => fun R: (Ensemble (U * V)) => fun y: V => exists x:U, R (x,y).
 Implicit Arguments range [U V].
 
-(* converse *)
-
-Definition inverse := fun U V:Type => fun R: (Ensemble (U * V)) => fun (p: V * U) => In R (snd p, fst p).
-Implicit Arguments inverse [U V].
-Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
-
 (* composition *)
 Definition composition (U V W: Type) (R: Ensemble (U * V)) (S: Ensemble (V * W)) :=
   fun (p: U * W) => exists x:V, In R (fst p,x) /\ In S (x, snd p).
@@ -39,32 +42,9 @@ Notation "x ∘ y" := (composition y x) (at level 61, right associativity): eB_s
 
 (* identity *)
 
-Inductive id (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
-  id_intro: forall (a: U), In A a -> id U A (pair a a).
+Inductive id (U: Type) (u: Ensemble U): Ensemble (prod U U) :=
+  id_intro: forall (a b: U), In (times u u) (a,b) -> a=b -> id U u (pair a b).
 Implicit Arguments id [U].
-
-Theorem testing: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id A) (id B).
-Proof.
-unfold Included; intros.
-induction H0.
-constructor.
-apply H; intuition.
-Qed.
-
-Definition id2 (U: Type) (A: Ensemble U): Ensemble (prod U U) :=
-  Comprehension (fun p:(prod U U) => (
-    In A (fst p) /\ (fst p = snd p)
-  )).
-Implicit Arguments id2 [U].
-
-Theorem testing2: forall (U: Type) (A B: Ensemble U), Included A B -> Included (id2 A) (id2 B).
-Proof.
-unfold Included; intros.
-induction H0.
-constructor.
-apply H; intuition.
-assumption.
-Qed.
 
 (* domain restriction *)
 
@@ -94,53 +74,8 @@ Implicit Arguments range_subtraction [U V].
 Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity): eB_scope.
 Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity): eB_scope.
 
-(* prj1 *)
 
-Fixpoint prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*S) :=
-match C with
-| (s,t) => fun triple:(S*T)*S => In (times s t) (fst triple) /\ (snd triple) = (fst (fst triple))
-end.
-Implicit Arguments prj1 [S T].
-
-(* prj2 *)
-
-Fixpoint prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*T) :=
-match C with
-| (s,t) => fun triple:(S*T)*T => In (times s t) (fst triple) /\ (snd triple) = (snd (fst triple))
-end.
-Implicit Arguments prj2 [S T].
-
-(* direct product *)
-(* SC: I have the feeling basic operators, even if defined upon simpler constructs,
-should be defined through an Inductive declaration, it might make proofs cleaner.
-Probably at the cost of simplicity, as different inductive datatypes can not be made equal directly, one
-has to use the extensionality axiom for sets.
-*)
-
-Inductive direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)): Ensemble (prod S (prod U V)) :=
-  direct_product_intro: forall (x: S) (y: U) (z: V),
-     In f (x,y) -> In g (x,z) -> direct_product S U V f g (x, (y, z)).
-Implicit Arguments direct_product [S U V].
-Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
-
-Definition direct_product2 (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)) :=
- fun p:(prod S (prod U V)) => In f (pair (fst p) (fst (snd p))) /\ In g (pair (fst p) (snd (snd p))).
-Implicit Arguments direct_product2 [S U V].
-
-(* parallel product *)
-
-Inductive parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
-  parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V),
-    In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y), (z,w)).
-Implicit Arguments parallel_product [S T U V].
-Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
-
-
-Definition parallel_product2 (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)) :=
-  fun p:(prod (prod S T) (prod U V)) =>
-    In h ((fst (fst p)), (fst (snd p)))
-  /\ In k ((snd (fst p)), (snd (snd p))).
-Implicit Arguments parallel_product2 [S T U V].
+(* Second series *)
 
 (* image *)
 
@@ -159,6 +94,101 @@ Definition Override (U V: Type) (Q: Ensemble (U * V)) (P: Ensemble (U * V)) : En
 Implicit Arguments Override [U V].
 Notation "x ⥷ y" := (Override x y) (at level 61, right associativity): eB_scope.
 
+(* direct product *)
+
+Definition direct_product (S U V: Type) (f: Ensemble (prod S U)) (g: Ensemble (prod S V)): Ensemble (prod S (prod U V)) :=
+fun p:(prod S (prod U V)) => 
+match p with
+| (pair a (pair b c)) => In f (a,b) /\ In g (a,c)
+end.
+Implicit Arguments direct_product [S U V].
+Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
+
+(* prj1 *)
+
+Fixpoint prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*S) :=
+match C with
+| (s,t) => fun triple:(S*T)*S => In (times s t) (fst triple) /\ (snd triple) = (fst (fst triple))
+end.
+Implicit Arguments prj1 [S T].
+
+(* prj2 *)
+
+Fixpoint prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*T) :=
+match C with
+| (s,t) => fun triple:(S*T)*T => In (times s t) (fst triple) /\ (snd triple) = (snd (fst triple))
+end.
+Implicit Arguments prj2 [S T].
+
+(* parallel product *)
+
+Definition parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
+fun p:(prod (prod S T) (prod U V)) =>
+match p with
+| (pair (a,b) (c,d)) => In h (a,c) /\ In k (b,d)
+end.
+Implicit Arguments parallel_product [S T U V].
+Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
+
+(* Validity of first series *)
+
+Theorem valid_relation: forall (U V: Type) (u: Ensemble U) (v: Ensemble V), (relation u v) = Power_set (times u v).
+Proof.
+intros U V u v.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1; intuition.
+constructor; assumption.
+Qed.
+
+Theorem valid_inverse: forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> (inverse p) = (Comprehension (fun C => match C with | (b,a) => (In (times v u) (b,a) /\ In p (a,b)) end)).
+Proof.
+intros U V u v p H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x; induction H.
+inversion H1 as [ a0 b0 H2 H0].
+compute in H.
+induction H.
+generalize (H (b,a) H3); intros H4.
+split.
+inversion H4; constructor; intuition.
+assumption.
+induction x; induction H1; constructor; intuition.
+Qed.
+
+
+(*
+Theorem valid_domain: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_range: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_composition: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_id: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_domain_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_range_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_domain_subtraction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_range_subtraction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+
+Theorem valid_range2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_domain_restriction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_range_restriction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_domain_subtraction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_range_subtraction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+*)
+
+(* Validity of second series *)
+
+(*
+Theorem valid_image: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_overriding: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_direct_product: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_prj1: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_prj2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_parallel_product: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+
+Theorem valid_image2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_overriding2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_prj1_2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_prj2_2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_parallel_product2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+*)
 
 (* Library of theorems about set relations *)
 
@@ -166,41 +196,34 @@ Notation "x ⥷ y" := (Override x y) (at level 61, right associativity): eB_scop
 Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> In (relation B A) (inverse R).
 Proof.
 intros.
-compute in H.
-induction H.
-compute in H.
-compute; constructor; compute.
-intros.
+repeat (induction H).
+repeat constructor.
+intros x H0.
 induction x.
-generalize (H (b,a) H0).
-intros.
-inversion H1.
-constructor; intuition.
+inversion H0.
+generalize (H (b,a) H2); intros H4.
+inversion H4; constructor; intuition.
 Qed.
 
 Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (domain R) A.
 Proof.
 intros.
-induction H.
-compute in H |- *.
-intros.
-elim H0; intros.
-generalize (H (x,x0) H1).
-intros.
-inversion H2.
+repeat (induction H).
+intros x H0.
+induction H0.
+generalize (H (x,x0) H0).
+intros H1; inversion H1.
 intuition.
 Qed.
 
 Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (range R) B.
 Proof.
 intros.
-induction H.
-compute in H |- *.
-intros.
-elim H0; intros.
-generalize (H (x0,x) H1).
-intros.
-inversion H2.
+repeat (induction H).
+intros x H0.
+induction H0.
+generalize (H (x0,x) H0).
+intros H1; inversion H1.
 intuition.
 Qed.
 

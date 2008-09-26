@@ -185,9 +185,7 @@ split.
  unfold app.
  apply (iota_ind V (codomain_unique_inhabitation U V A B f x applicable) (fun y0:V => f (x,y0))).
  induction applicable.
- induction H.
- induction H.
- compute in H.
+ repeat (induction H).
  intros.
  induction H2.
  generalize (H (x,b) H2).
@@ -217,9 +215,7 @@ Theorem application_in_codomain: forall (U V: Type) (A: Ensemble U) (B: Ensemble
 In B (app f x applicable).
 intros.
 elim applicable; intros.
-induction H.
-induction H.
-compute in H.
+repeat (induction H).
 induction H0.
 replace (app X x applicable) with x0.
 generalize (H (x,x0) H0); intros.
@@ -251,31 +247,23 @@ Qed.
 Theorem composition_is_partial: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) f g,
  In (partial_function A B) f -> In (partial_function B C) g -> In (partial_function A C) (composition f g).
 intros.
-induction H.
-induction H.
-induction H0.
-induction H0.
-constructor.
-constructor.
-unfold Included in * |- *; intros.
-induction H3.
-rewrite surjective_pairing.
-induction H3.
-constructor.
-generalize (H (fst x, x0) H3).
+repeat constructor.
+repeat (induction H; induction H0).
+intros x H3.
+induction x.
+inversion H3.
+generalize (H (a,x) (proj1 H4)); intros.
+generalize (H0 (x,b) (proj2 H4)); intros.
+inversion H5; inversion H6.
+constructor; intuition.
 intros.
-inversion H5; assumption.
-generalize (H0 (x0, snd x) H4).
-intros.
-inversion H5; assumption.
-intros.
-induction H3; unfold fst, snd in H3; induction H3.
-induction H4; unfold fst, snd in H4; induction H4.
-apply H2 with x1.
-cut (x1=x0); intros.
-rewrite H7; assumption.
-apply H1 with x; intuition.
-assumption.
+repeat (induction H; induction H0).
+inversion H1; inversion H2.
+cut (x1= x0); intros.
+apply H4 with x0.
+intuition.
+rewrite <- H7; intuition.
+apply H3 with x; intuition.
 Qed.
 
 Theorem composition_domain: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) (f: Ensemble (U*V)) (g: Ensemble (V*W)) (x: U),
