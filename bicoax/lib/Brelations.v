@@ -194,9 +194,28 @@ exists x0.
 intuition.
 Qed.
 
+Theorem valid_composition: forall (U V W: Type) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)), In (relation u v) p -> In (relation v w) q -> composition p q = (Comprehension (fun C => match C with | (a,c) => In (times u w) (a,c) /\ (exists b, In v b /\ In p (a,b) /\ In q (b,c)) end )).
+Proof.
+intros U V W u v w p q H H0.
+repeat (induction H).
+repeat (induction H0).
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+repeat (induction H1).
+split.
+generalize (H (a,x) H1); generalize (H0 (x,c) H2).
+intros H3 H4; inversion H3; inversion H4.
+constructor; intuition.
+exists x; split; [ | intuition].
+generalize (H0 (x,c) H2); intros H3; inversion H3; intuition.
+induction x.
+induction H1 as [H2].
+inversion H1.
+constructor.
+exists x; intuition.
+Qed.
+
 (*
-Theorem valid_composition: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-Theorem valid_id: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_id: forall (U V W: Type) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)), 
 Theorem valid_domain_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
 Theorem valid_range_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
 Theorem valid_domain_subtraction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
