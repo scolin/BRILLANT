@@ -139,6 +139,24 @@ Qed.
 Theorem SET_6: forall (BIG_T: Type), infinite BIG_T BIG.
 *)
 
+(* Validity of Inclusion definition *)
+
+Theorem valid_inclusion: forall (S: Type) (s t: Ensemble S), Included s t <-> In (Power_set t) s.
+Proof.
+intros S s t.
+split; intros H.
+constructor;intuition.
+elim H; intuition.
+Qed.
+
+Theorem valid_strict_inclusion: forall (S: Type) (s t: Ensemble S), Strict_Included s t <-> (Included s t /\ s <>t).
+Proof.
+intros S s t.
+split; intros H.
+elim H; intuition.
+intuition.
+Qed.
+
 (* injective couple *)
 
 Theorem prod001: forall (U V: Type) (x a: U) (y b: V), (x,y)= (a,b) -> x=a /\ y=b.
