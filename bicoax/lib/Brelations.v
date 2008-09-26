@@ -79,10 +79,10 @@ Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity)
 
 (* image *)
 
-Definition Image (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble V :=
-  fun y: V => exists x, In s x /\ In R (x,y).
-Implicit Arguments Image [U V].
-Notation "x [ y ]" := (Image x y) (at level 21, right associativity): eB_scope.
+Inductive image (U V: Type) (r: Ensemble (U * V)) (w: Ensemble U) : Ensemble V :=
+  image_intro: forall (x: U) (y: V), In w x /\ In r (x,y) -> image U V r w y.
+Implicit Arguments image [U V].
+Notation "x [ y ]" := (image x y) (at level 21, right associativity): eB_scope.
 
 (* overriding *)
 
@@ -369,19 +369,46 @@ induction x; induction H1.
 constructor; intuition.
 Qed.
 
-
-
 (* Validity of second series *)
 
+Theorem valid_image: forall (S T: Type) (s w: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), In (relation s t) r -> Included w s -> image r w = range (domain_restriction r w).
+Proof.
+intros S T s w t r H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+constructor.
+exists x.
+constructor; intuition.
+inversion H1.
+inversion H2.
+inversion H4.
+constructor 1 with (x0); intuition.
+Qed.
+
 (*
-Theorem valid_image: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_overriding: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_direct_product: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_prj1: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_prj2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_parallel_product: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+*)
 
-Theorem valid_image2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
+Theorem valid_image2: forall (S T: Type) (s w: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), In (relation s t) r -> Included w s -> image r w = (Comprehension (fun y:T => In t y /\ exists x, In w x /\ In r (x,y))).
+Proof.
+intros S T s w t r H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+constructor.
+repeat (induction H).
+generalize (H (x,y) (proj2 H1)); intros H2; inversion H2; intuition.
+exists x; intuition.
+induction H1.
+elim H2; intros x0 H4.
+constructor 1 with (x0).
+intuition.
+Qed.
+
+(*
 Theorem valid_overriding2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_prj1_2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
 Theorem valid_prj2_2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 

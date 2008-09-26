@@ -44,7 +44,7 @@ end.
 Definition genfin (S: Type) (s: Ensemble S): Ensemble ((Ensemble (Ensemble S)) * (Ensemble (Ensemble S))) :=
 fun C:((Ensemble (Ensemble S)) * (Ensemble (Ensemble S))) =>
 match C with
-  | (z, genfined) => In (Power_set (Power_set s)) z /\ genfined = (Union (Empty_set _) (Image (add S s) (times s z)))
+  | (z, genfined) => In (Power_set (Power_set s)) z /\ genfined = (Union (Empty_set _) (image (add S s) (times s z)))
 end.
 
 
