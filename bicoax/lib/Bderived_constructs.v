@@ -28,21 +28,12 @@ such as A= {elt1, etl2} or kept abstract. See the part about those sets below.
 
 (* singleton: see Singleton *)
 Implicit Arguments Singleton [U].
+Notation "{= x =}" := (Singleton x)  (at level 6, no associativity).
 
 (* Set defined in extension *)
+Notation "{= x , y , .. , z =}" := (Union .. (Union (Singleton x) (Singleton y)) .. (Singleton z)) (at level 6, no associativity).
 
-Definition ExtCons (U: Type) (x: U) (tail: U -> Prop): Ensemble U := fun z:U => (z=x \/ (tail z)).
-Implicit Arguments ExtCons [U].
-
-Notation "{= x , .. , y =}" := (ExtCons x .. (ExtCons y (fun z =>False)) .. ) (at level 0, no associativity).
-
-Theorem machin: In (Union {= 1 =} {= 2 =}) 1.
-compute.
-left.
-intuition.
-Qed.
-
-(* Abstract sets: TODO *)
+(* Abstract sets: TODO ? *)
 
 (* emptyset: see Empty_set *)
 Notation "∅" := (Empty_set _) (at level 10, no associativity): eB_scope.
@@ -64,6 +55,65 @@ compute.
 intuition.
 Qed.
 *)
+
+(* Validity of the various definitions *)
+
+Theorem valid_union: forall (S: Type) (s t u: Ensemble S), Included s u -> Included t u -> (Union s t) = (Comprehension (fun a => In u a /\ (In s a \/ In t a))).
+Proof.
+intros S s t u H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+compute; split; [ apply H; intuition | left; intuition].
+compute; split; [ apply H0; intuition | right; intuition].
+elim H1; intros H2 H3.
+elim H3; [ left; intuition | right; intuition].
+Qed.
+
+Theorem valid_intersection: forall (S: Type) (s t u: Ensemble S), Included s u -> Included t u -> (Intersection s t) = (Comprehension (fun a => In u a /\ (In s a /\ In t a))).
+Proof.
+intros S s t u H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1; compute; split; [ apply H; intuition | intuition ].
+elim H1; intuition.
+Qed.
+
+Theorem valid_setminus: forall (S: Type) (s t u: Ensemble S), Included s u -> Included t u -> (Setminus s t) = (Comprehension (fun a => In u a /\ (In s a /\ NotIn t a))).
+Proof.
+intros S s t u H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1; compute; split; [ apply H; intuition | intuition ].
+elim H1; intuition.
+Qed.
+
+Theorem valid_singleton: forall (S: Type) (u: Ensemble S) (E: S), In u E -> Singleton E = (Comprehension (fun a => In u a /\ a = E)).
+Proof.
+intros S u E H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1; compute; split; [ intuition | reflexivity].
+elim H1; intuition.
+Qed.
+
+(* The definition of a set in extension is more a syntactic construct. Putting it together with more
+semantic constructs in the same table in the BBook does not make much sense *)
+Theorem valid_set_in_extension: forall (S: Type) (u: Ensemble S) (L E: S), {= L, E =} = (Union {= L =} {= E =}).
+Proof.
+reflexivity.
+Qed.
+
+Theorem valid_emptyset: forall (S: Type) (s: Ensemble S), Empty_set _ = Setminus s s.
+Proof.
+intros S s.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+contradiction.
+elim H1; intuition.
+Qed.
+
+Theorem valid_finite_powerset: forall (S: Type) (s: Ensemble S), Power_set1 s = (Setminus (Power_set s) (Singleton (Empty_set _))).
+intros S s.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+elim H1; intuition.
+intuition.
+Qed.
 
 (* Theorems *)
 
