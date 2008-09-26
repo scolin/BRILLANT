@@ -111,11 +111,8 @@ Implicit Arguments prj2 [S T].
 
 (* parallel product *)
 
-Definition parallel_product (S T U V: Type) (h: Ensemble (prod S U)) (k: Ensemble (prod T V)): Ensemble (prod (prod S T) (prod U V)) :=
-fun p:(prod (prod S T) (prod U V)) =>
-match p with
-| (pair (a,b) (c,d)) => In h (a,c) /\ In k (b,d)
-end.
+Inductive parallel_product (S T U V: Type) (h: Ensemble (S*U)) (k: Ensemble (T*V)): Ensemble ((S*T)*(U*V)) :=
+  parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V), In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y),(z,w)).
 Implicit Arguments parallel_product [S T U V].
 Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
 
@@ -473,10 +470,51 @@ inversion H7.
 intuition.
 Qed.
 
-
-(*
-Theorem valid_parallel_product: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
-*)
+Theorem valid_parallel_product: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (h: Ensemble (S*U)) (k: Ensemble (T*V)), In (relation s u) h -> In (relation t v) k -> parallel_product h k = (direct_product (composition (prj1(s,t)) h) (composition (prj2(s,t)) k)).
+Proof.
+intros S T U V s t u v h k H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+constructor.
+constructor.
+exists x.
+split; [ | intuition ].
+constructor.
+repeat (induction H).
+repeat (induction H0).
+generalize (H (x,z) H1).
+generalize (H0 (y,w) H2).
+intros H3 H4.
+inversion H3.
+inversion H4.
+repeat constructor; intuition.
+reflexivity.
+constructor.
+exists y.
+repeat (induction H).
+repeat (induction H0).
+generalize (H (x,z) H1).
+generalize (H0 (y,w) H2).
+intros H3 H4.
+inversion H3.
+inversion H4.
+repeat constructor; intuition.
+induction x.
+induction a; induction b.
+induction H1.
+induction x.
+inversion H1.
+inversion H2.
+inversion H4.
+inversion H7.
+constructor.
+replace a1 with x; [ intuition | ].
+elim H9; intros H11.
+inversion H11; intuition.
+replace b1 with x0; [ intuition | ].
+elim H10; intros H11.
+inversion H11; intuition.
+Qed.
 
 Theorem valid_image2: forall (S T: Type) (s w: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), In (relation s t) r -> Included w s -> image r w = (Comprehension (fun y:T => In t y /\ exists x, In w x /\ In r (x,y))).
 Proof.
@@ -534,13 +572,26 @@ induction H1.
 constructor; intuition.
 Qed.
 
-(*
-Theorem valid_parallel_product2: forall (S T U V: Type) (s w: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (f: Ensemble (S*U)) (g: Ensemble (S*V)) (h: Ensemble (S*U)) (k: Ensemble (T*V)), Included w s -> 
-*)
+Theorem valid_parallel_product2: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (h: Ensemble (S*U)) (k: Ensemble (T*V)), In (relation s u) h -> In (relation t v) k -> parallel_product h k = (Comprehension (fun C => match C with | ((x,y),(z,w)) => In (times (times s t) (times u v)) ((x,y),(z,w))/\ In h (x,z) /\ In k (y,w) end )).
+Proof.
+intros S T U V s t u v h k H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+repeat (induction H).
+repeat (induction H0).
+generalize (H (x,z) H1).
+generalize (H0 (y,w) H2).
+intros H3 H4.
+inversion H3; inversion H4.
+repeat constructor; intuition.
+induction x.
+induction a; induction b.
+induction H1.
+constructor; intuition.
+Qed.
 
 (* Library of theorems about set relations *)
 
-(* SC: this one is interesting, as it requires an inversion step at the end *)
 Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> In (relation B A) (inverse R).
 Proof.
 intros.
