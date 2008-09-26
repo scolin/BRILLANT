@@ -48,30 +48,30 @@ Implicit Arguments id [U].
 
 (* domain restriction *)
 
-Definition domain_restriction (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble (U*V) :=
-  fun x: U*V => In R x /\ In s (fst x).
+Inductive domain_restriction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
+  domain_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In u x -> domain_restriction U V r u (x,y).
 Implicit Arguments domain_restriction [U V].
+Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity): eB_scope.
 
 (* range restriction *)
 
-Definition range_restriction (U V: Type) (R: Ensemble (U * V)) (t: Ensemble V) : Ensemble (U*V) :=
-  fun x: U*V => In R x /\ In t (snd x).
+Inductive range_restriction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
+  range_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In v y -> range_restriction U V r v (x,y).
 Implicit Arguments range_restriction [U V].
-Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity): eB_scope.
+Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity): eB_scope.
 
 (* domain subtraction *)
 
-Definition domain_subtraction (U V: Type) (R: Ensemble (U * V)) (s: Ensemble U) : Ensemble (U*V) :=
-  fun x: U*V => In R x /\ NotIn s (fst x).
+Inductive domain_subtraction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
+  domain_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn u x -> domain_subtraction U V r u (x,y).
 Implicit Arguments domain_subtraction [U V].
 Notation "x ⩤ y" := (domain_subtraction y x) (at level 56, right associativity): eB_scope.
 
 (* range subtraction *)
 
-Definition range_subtraction (U V: Type) (R: Ensemble (U * V)) (t: Ensemble V) : Ensemble (U*V) :=
-  fun x: U*V => In R x /\ NotIn t (snd x).
+Inductive range_subtraction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
+  range_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn v y -> range_subtraction U V r v (x,y).
 Implicit Arguments range_subtraction [U V].
-Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity): eB_scope.
 Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity): eB_scope.
 
 
@@ -226,12 +226,83 @@ constructor; intuition.
 Qed.
 
 
-(*
-Theorem valid_domain_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-Theorem valid_range_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-Theorem valid_domain_subtraction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-Theorem valid_range_subtraction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
+Theorem valid_domain_restriction: forall (U V: Type) (r: Ensemble (U*V)) (s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_restriction r u = composition (id u) r.
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x; induction H1.
+constructor.
+exists x; split.
+constructor; constructor; intuition.
+assumption.
+induction H1.
+inversion H1.
+elim H2; intros H3 H4.
+replace a with x.
+constructor.
+intuition.
+inversion H3.
+inversion H7.
+intuition.
+inversion H3; intuition.
+Qed.
 
+Theorem valid_range_restriction: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_restriction r v = composition r (id v).
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x; induction H1.
+constructor.
+exists y; split.
+assumption.
+constructor; constructor; intuition.
+induction H1.
+inversion H1.
+elim H2; intros H3 H4.
+replace c with x.
+constructor.
+intuition.
+inversion H4.
+inversion H7.
+intuition.
+inversion H4; intuition.
+Qed.
+
+Theorem valid_domain_subtraction: forall (U V: Type) (r: Ensemble (U*V))(s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_subtraction r u = domain_restriction r (Setminus (domain r) u).
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x; induction H1.
+constructor.
+assumption.
+constructor.
+constructor.
+exists y; assumption.
+intuition.
+induction H1.
+inversion H2.
+constructor.
+assumption.
+intuition.
+Qed.
+
+Theorem valid_range_subtraction: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_subtraction r v = range_restriction r (Setminus (range r) v).
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x; induction H1.
+constructor.
+assumption.
+constructor.
+constructor.
+exists x; assumption.
+intuition.
+induction H1.
+inversion H2.
+constructor.
+assumption.
+intuition.
+Qed.
 
 Theorem valid_range2:forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> range p = (Comprehension (fun b:V => In v b /\ exists a, (In u a /\ In p (a,b)))).
 Proof.
@@ -253,11 +324,52 @@ constructor.
 exists x0; intuition.
 Qed.
 
-Theorem valid_domain_restriction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-Theorem valid_range_restriction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-Theorem valid_domain_subtraction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-Theorem valid_range_subtraction2: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
-*)
+
+Theorem valid_domain_restriction2: forall (U V: Type) (r: Ensemble (U*V)) (s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_restriction r u = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ In u a end)).
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x.
+induction H1.
+split; intuition.
+induction x; induction H1.
+constructor; intuition.
+Qed.
+
+Theorem valid_range_restriction2: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_restriction r v = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ In v b end)).
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x.
+induction H1.
+split; intuition.
+induction x; induction H1.
+constructor; intuition.
+Qed.
+
+Theorem valid_domain_subtraction2: forall (U V: Type) (r: Ensemble (U*V))(s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_subtraction r u = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ NotIn u a end)).
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x.
+induction H1.
+split; intuition.
+induction x; induction H1.
+constructor; intuition.
+Qed.
+
+Theorem valid_range_subtraction2: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_subtraction r v = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ NotIn v b end)).
+Proof.
+intros U V r s u t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction x.
+induction H1.
+split; intuition.
+induction x; induction H1.
+constructor; intuition.
+Qed.
+
+
 
 (* Validity of second series *)
 
