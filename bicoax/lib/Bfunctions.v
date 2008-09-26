@@ -87,7 +87,7 @@ intros.
 inversion H.
 inversion H1.
 inversion H0.
-compute in H4.
+induction H6.
 constructor 1 with (x0).
 split.
 intuition.
@@ -195,15 +195,14 @@ split.
  induction H.
  induction H.
  compute in H.
- induction H0.
- exists x0.
+ repeat (induction H0).
+ exists x.
  apply unique_image with A B.
  constructor.
  constructor.
  exact H.
  exact H1.
- compute.
- exists x0; assumption.
+ constructor; exists x; assumption.
  intuition.
  firstorder.
 Qed.
@@ -216,15 +215,15 @@ In B (app f x applicable).
 intros.
 elim applicable; intros.
 repeat (induction H).
-induction H0.
-replace (app X x applicable) with x0.
-generalize (H (x,x0) H0); intros.
+repeat (induction H0).
+replace (app X a applicable) with x.
+generalize (H (a,x) H0); intros.
 inversion H2; assumption.
-apply H1 with x.
+apply H1 with a.
 intuition.
-unfold app; apply (iota_ind V (codomain_unique_inhabitation U V A B X x applicable) (fun y0:V => X (x,y0))).
+unfold app; apply (iota_ind V (codomain_unique_inhabitation U V A B X a applicable) (fun y0:V => X (a,y0))).
 firstorder.
-exists x0.
+exists x.
 firstorder.
 Qed.
 
@@ -236,12 +235,12 @@ elim applicable; intros.
 unfold app; apply (iota_ind V (codomain_unique_inhabitation U V A B f x applicable) (fun y0:V => f (x,y0))).
 intros.
 induction H1; assumption.
-induction H0.
+repeat (induction H0).
 induction H.
-exists x0.
+exists x.
 split; [ assumption | ].
 intros.
-apply H1 with x; intuition.
+apply H1 with a; intuition.
 Qed.
 
 Theorem composition_is_partial: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) f g,
@@ -269,13 +268,13 @@ Qed.
 Theorem composition_domain: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) (f: Ensemble (U*V)) (g: Ensemble (V*W)) (x: U),
 (exists H:(In (partial_function A B) f /\ In (domain f) x), In (domain g) (app f x H)) -> In (domain (composition f g)) x.
 intros.
-compute.
-elim H; intros.
-elim x0; intros.
-elim H0; intros.
+induction H.
+constructor.
+inversion H.
+inversion H0.
 exists x1.
 exists (app f x x0).
-split; [ apply app_trivial_property | assumption ].
+split; [ apply app_trivial_property | intuition ].
 Qed.
 
 Theorem fun_composition: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) f g x,

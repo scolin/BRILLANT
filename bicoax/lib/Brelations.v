@@ -24,13 +24,13 @@ Implicit Arguments inverse [U V].
 Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
 
 (* domain *)
-
-Definition domain := fun U V:Type => fun R: (Ensemble (U * V)) => fun x: U => exists y:V, R (x,y).
+Inductive domain (U V: Type) (p: Ensemble (U*V)): Ensemble U :=
+  domain_intro: forall (a: U), (exists b:V, In p (a,b)) -> domain U V p a.
 Implicit Arguments domain [U V].
 
 (* range *)
-
-Definition range := fun U V:Type => fun R: (Ensemble (U * V)) => fun y: V => exists x:U, R (x,y).
+Inductive range (U V: Type) (p: Ensemble (U*V)): Ensemble V :=
+  range_intro: forall (b: V), (exists a:U, In p (a,b)) -> range U V p b.
 Implicit Arguments range [U V].
 
 (* composition *)
@@ -210,8 +210,8 @@ Proof.
 intros.
 repeat (induction H).
 intros x H0.
-induction H0.
-generalize (H (x,x0) H0).
+repeat (induction H0).
+generalize (H (a,x) H0).
 intros H1; inversion H1.
 intuition.
 Qed.
@@ -221,8 +221,8 @@ Proof.
 intros.
 repeat (induction H).
 intros x H0.
-induction H0.
-generalize (H (x0,x) H0).
+repeat (induction H0).
+generalize (H (x,b) H0).
 intros H1; inversion H1.
 intuition.
 Qed.
