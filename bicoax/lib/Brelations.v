@@ -214,8 +214,19 @@ constructor.
 exists x; intuition.
 Qed.
 
+Theorem valid_id: forall (U: Type) (u: Ensemble U), id u = (Comprehension (fun C => match C with | (a,b) => In (times u u) (a,b) /\ a=b end)).
+Proof.
+intros U u.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+repeat (induction H1).
+split; intuition.
+induction x.
+induction H1.
+constructor; intuition.
+Qed.
+
+
 (*
-Theorem valid_id: forall (U V W: Type) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)), 
 Theorem valid_domain_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
 Theorem valid_range_restriction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
 Theorem valid_domain_subtraction: forall (U V W: Type) (s u: Ensemble U) (t v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)),
