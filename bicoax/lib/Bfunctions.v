@@ -2,81 +2,70 @@
 
 Require Export Brelations.
 
-(* TODO: try also for a "à la BBook" definition:
-s +-> t == {r | r : s <-> t /\ (r~;r) <: id(t)}
-*)
+(* First series: function definitions *)
 
 Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  partial_fun_intro : forall (f: Ensemble (U*V)),
+  pfun_intro : forall (f: Ensemble (U*V)),
     In (relation A B) f
   -> (forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z))
   -> partial_function U V A B f.
 Implicit Arguments partial_function [U V].
 Notation "x ⇸ y" := (partial_function x y) (at level 66, right associativity): eB_scope.
 
-(* This one is similar (the type seems different but deep down it is the same) *)
-Definition partial_function2 (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) =>
-  (   In (relation A B) f
-  /\ forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z)).
-Implicit Arguments partial_function2 [U V].
-
-Definition partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) =>
-  (   In (partial_function A B) f
-  /\ forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z).
+Inductive partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  pinj_intro: forall (f: Ensemble (U*V)),
+    In (partial_function A B) f
+  -> forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z
+  -> partial_injection U V A B f.
 Implicit Arguments partial_injection [U V].
 Notation "x ⤔ y" := (partial_injection x y) (at level 66, right associativity): eB_scope.
 
-(* TODO: check if additional (In B y) hypotheses are needed. I think not, because
-f's use of the A and B sets is set when stating it is a partial function/relation over those
-sets *)
-Definition partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) =>
-  (   In (partial_function A B) f
-  /\ forall (y:V), exists x:U, In f (x,y)).
+Inductive partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  psurj_intro: forall (f: Ensemble (U*V)),
+    In (partial_function A B) f
+  -> forall (y:V), (exists x:U, In f (x,y))
+  -> partial_surjection U V A B f.
 Implicit Arguments partial_surjection [U V].
 Notation "x ⤀ y" := (partial_surjection x y) (at level 66, right associativity): eB_scope.
 
-Definition partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_injection A B) f /\ In (partial_surjection A B) f).
+Inductive partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  pbij_intro: forall (f: Ensemble (U*V)),
+    In (partial_injection A B) f -> In (partial_surjection A B) f ->
+    partial_bijection U V A B f.
 Implicit Arguments partial_bijection [U V].
 Notation "x ⤗ y" := (partial_bijection x y) (at level 66, right associativity): eB_scope.
 
-Definition total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) =>
-  (  In (partial_function A B) f
-   /\ domain f = A).
+Inductive total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  tfun_intro: forall (f: Ensemble (U*V)),
+    In (partial_function A B) f
+  -> domain f = A
+  -> total_function U V A B f.
 Implicit Arguments total_function [U V].
 Notation "x → y" := (total_function x y) (at level 66, right associativity): eB_scope.
 
-Definition total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_injection A B) f /\ In (total_function A B) f).
+Inductive total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  tinj_intro: forall (f: Ensemble (U*V)),
+    In (total_function A B) f
+  -> In (partial_injection A B) f
+  -> total_injection U V A B f.
 Implicit Arguments total_injection [U V].
 Notation "x ↣ y" := (total_injection x y) (at level 66, right associativity): eB_scope.
 
-Definition total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_surjection A B) f /\ In (total_function A B) f).
+Inductive total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  tsurj_intro: forall (f: Ensemble (U*V)),
+    In (total_function A B) f
+  -> In (partial_surjection A B) f
+  -> total_surjection U V A B f.
 Implicit Arguments total_surjection [U V].
 Notation "x ↠ y" := (total_surjection x y) (at level 66, right associativity): eB_scope.
 
-Definition total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  fun f:(Ensemble (U*V)) => (In (partial_bijection A B) f /\ In (total_function A B) f).
+Inductive total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  tbij_intro: forall (f: Ensemble (U*V)),
+    In (total_function A B) f
+  -> In (partial_bijection A B) f
+  -> total_bijection U V A B f.
 Implicit Arguments total_bijection [U V].
 Notation "x ⤖ y" := (total_bijection x y) (at level 66, right associativity): eB_scope.
-
-(* TODO: pretty-printing of functions
-def Infix[5.0] A "+->" B = partial.function A B.
-def Infix[5.0] A ">+>" B = partial.injective A B.
-def Infix[5.0] A "+->>" B = partial.surjective A B.
-def Infix[5.0] A ">+>>" B = partial.bijective A B.
-def Infix[5.0] A "-->" B = total.function A B.
-def Infix[5.0] A ">->" B = total.injective A B.
-def Infix[5.0] A "-->>" B = total.surjective A B.
-def Infix[5.0] A ">-->>" B = total.bijective A B.
-*)
-
-(* Inhabited V (fun x : V => In B x /\ (forall y : V, In B y -> x = y)) *)
 
 Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
@@ -152,7 +141,7 @@ Implicit Arguments app [U V A B].
 Inductive app_property (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (P: V -> Prop): Prop :=
   app_intro:
   forall (applicability: In (partial_function A B) f /\ In (domain f) x),
-   (P (@app U V A B f x applicability)) -> 
+   (P (@app U V A B f x applicability)) ->
    app_property U V A B f x P.
 
 Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
@@ -280,13 +269,13 @@ exists (app f x x0).
 split; [ apply app_trivial_property | intuition ].
 Qed.
 
-(* TODO: commented out because of changes in definitions. Plus, it would be better 
+(* TODO: commented out because of changes in definitions. Plus, it would be better
 to use more basic theorems to prove this one
 Theorem fun_composition: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) f g x,
 (exists H_f: (In (partial_function A B) f /\ In (domain f) x), exists H_g:(In (partial_function B C) g /\ In (domain g) (app f x H_f)), True)
 ->
 (exists H_f2: (In (partial_function A B) f /\ In (domain f) x), exists H_g:(In (partial_function B C) g /\ In (domain g) (app f x H_f2)),
- exists H_fg: (In (partial_function A C) (composition f g) /\ In (domain (composition f g)) x), 
+ exists H_fg: (In (partial_function A C) (composition f g) /\ In (domain (composition f g)) x),
 app (composition f g) x H_fg = app g (app f x H_f2) H_g
 ).
 intros.
@@ -365,82 +354,100 @@ Qed.
 Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_bijection A B) (total_injection A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+constructor; intuition.
+induction H0; intuition.
 Qed.
 
 
 Theorem fun003: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_bijection A B) (total_surjection A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+constructor; intuition.
+induction H0; intuition.
 Qed.
 
 Theorem fun004: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  (total_bijection A B) = (Intersection (total_injection A B) (total_surjection A B)).
 Proof.
-intros.
-apply Extensionality_Ensembles.
-unfold Same_set; unfold Included.
+intros U V A B.
+apply Extensionality_Ensembles; unfold Same_set; unfold Included; split; intros x H.
+induction H.
+induction H0.
 split.
-intros.
-unfold total_injection; unfold total_surjection.
-elim H; intros.
-elim H0; intros.
-unfold total_injection; unfold total_surjection.
-intuition.
-intros.
-elim H; intros.
-firstorder.
+constructor; intuition.
+constructor; intuition.
+induction H.
+induction H.
+induction H0.
+constructor; [ intuition | constructor; intuition ].
 Qed.
 
 Theorem fun005: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_injection A B) (total_function A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 Theorem fun006: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_injection A B) (partial_injection A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 Theorem fun007: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_surjection A B) (total_function A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 Theorem fun008: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_surjection A B) (partial_surjection A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 Theorem fun009: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_function A B) (partial_function A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 Theorem fun010: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (partial_injection A B) (partial_function A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 Theorem fun011: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (partial_surjection A B) (partial_function A B).
 Proof.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 Theorem fun012: forall (U V:Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
  In (partial_function A B) f -> In (relation A B) f.
 Proof.
-intros.
-elim H.
-firstorder.
+intros U V A B x H.
+induction H.
+intuition.
 Qed.
 
 (*
