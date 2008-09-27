@@ -15,7 +15,7 @@ Notation "x ⇸ y" := (partial_function x y) (at level 66, right associativity):
 Inductive partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   pinj_intro: forall (f: Ensemble (U*V)),
     In (partial_function A B) f
-  -> forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z
+  -> (forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z)
   -> partial_injection U V A B f.
 Implicit Arguments partial_injection [U V].
 Notation "x ⤔ y" := (partial_injection x y) (at level 66, right associativity): eB_scope.
@@ -23,7 +23,7 @@ Notation "x ⤔ y" := (partial_injection x y) (at level 66, right associativity)
 Inductive partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   psurj_intro: forall (f: Ensemble (U*V)),
     In (partial_function A B) f
-  -> forall (y:V), (exists x:U, In f (x,y))
+  -> (forall (y:V), (In B y -> exists x:U, In f (x,y)))
   -> partial_surjection U V A B f.
 Implicit Arguments partial_surjection [U V].
 Notation "x ⤀ y" := (partial_surjection x y) (at level 66, right associativity): eB_scope.
@@ -67,6 +67,28 @@ Inductive total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble 
 Implicit Arguments total_bijection [U V].
 Notation "x ⤖ y" := (total_bijection x y) (at level 66, right associativity): eB_scope.
 
+(* Second series *)
+
+Inductive lambda (S T: Type) (s: Ensemble S) (f: S -> T): Ensemble (S*T) :=
+  lambda_intro: forall (x: S) (y: T), In s x -> y = (f x) -> lambda S T s f (x,y).
+
+Notation "'λ' x · ( K | E )" := (lambda _ _ (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
+
+(*
+Theorem plop: (λ x · ( x ∈ (Full_set nat) | x ))%eB = (id (Full_set nat)).
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+rewrite H0; constructor; intuition.
+rewrite H0; reflexivity.
+induction H0.
+inversion H.
+constructor.
+intuition.
+intuition.
+Qed.
+*)
+
 Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
   In (partial_function A B) f -> In (domain f) x ->
@@ -100,19 +122,6 @@ intros.
 exists x; intuition.
 Qed.
 
-Definition nepfiui:=non_empty_partial_function_is_uniquely_inhabited.
-
-Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
-  forall (f: Ensemble (U*V)) (x: U),
-  In (partial_function A B) f -> In (domain f) x -> forall (y:V), In f (x,y) -> unique (fun y => f (x,y)) y.
-Proof.
-intros.
-split.
-intuition.
-induction H.
-intros; apply H2 with x; intuition.
-Qed.
-
 Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
   In (partial_function A B) f /\ In (domain f) x ->
@@ -143,6 +152,229 @@ Inductive app_property (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U
   forall (applicability: In (partial_function A B) f /\ In (domain f) x),
    (P (@app U V A B f x applicability)) ->
    app_property U V A B f x P.
+
+(* Validity of first series *)
+
+Theorem valid_partial_function: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_function s t = (Comprehension (fun r => In (relation s t) r /\ Included (composition (inverse r) r) (id t))).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+constructor.
+intuition.
+intros x H1.
+induction x.
+inversion H1.
+inversion H3.
+constructor.
+repeat (induction H).
+elim H5; intros H6 H7.
+inversion H6.
+generalize (H (x,b) H7); generalize (H (x,a) H9); intros H11 H12.
+inversion H11; inversion H12; constructor; intuition.
+apply H0 with x.
+elim H5; intros H6 H7.
+inversion H6; intuition.
+intuition.
+induction H.
+constructor; [ intuition | ].
+intros x y H1 z H2.
+cut (In (composition (inverse f) f) (y,z)).
+intros H3.
+generalize (H0 (y,z) H3); intros H4.
+inversion H4; intuition.
+constructor.
+exists x.
+split; [ | intuition ].
+constructor; intuition.
+Qed.
+
+Theorem valid_total_function: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_function s t = (Comprehension (fun r => In (partial_function s t) r /\ (domain r) = s)).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+constructor; intuition.
+induction H.
+constructor; intuition.
+Qed.
+
+Theorem valid_partial_injection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_injection s t = (Comprehension (fun r => In (partial_function s t) r /\ In (partial_function t s) (inverse r))).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+constructor; [intuition | ].
+repeat (induction H).
+repeat constructor.
+intros a H9.
+induction a.
+induction H9.
+generalize (H (a0,b0) H2); intros H10; inversion H10; constructor; intuition.
+intros.
+apply H0 with x.
+inversion H2; intuition.
+inversion H3; intuition.
+induction H.
+constructor; [ intuition | ].
+inversion H0.
+intros; apply H2 with y.
+constructor; intuition.
+constructor; intuition.
+Qed.
+
+Theorem valid_total_injection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_injection s t = (Intersection (partial_injection s t) (total_function s t)).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+constructor; intuition.
+induction H.
+constructor; intuition.
+Qed.
+
+Theorem valid_partial_surjection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_surjection s t = (Comprehension (fun r => In (partial_function s t) r /\ (range r) = t)).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+constructor; [ intuition | ].
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros g H1.
+inversion H1.
+inversion H2.
+repeat (induction H).
+generalize (H (x,g) H4); intros H6; inversion H6; intuition.
+constructor.
+generalize (H0 g H1); intros H2; inversion H2.
+exists x; intuition.
+induction H.
+constructor; [ intuition | ].
+intros y H1.
+induction H0.
+induction H1.
+induction H0.
+exists x; intuition.
+Qed.
+
+Theorem valid_total_surjection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_surjection s t = (Intersection (partial_surjection s t) (total_function s t)).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+constructor; intuition.
+induction H.
+constructor; intuition.
+Qed.
+
+(* Not in the BBook, but the equality itself might be useful *)
+Theorem valid_partial_bijection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_bijection s t = (Intersection (partial_injection s t) (partial_surjection s t)).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+constructor; intuition.
+induction H.
+constructor; intuition.
+Qed.
+
+Theorem valid_total_bijection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_bijection s t = (Intersection (total_injection s t) (total_surjection s t)).
+Proof.
+intros S T s t.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
+induction H.
+induction H0.
+constructor; constructor; intuition.
+induction H.
+induction H; induction H0.
+constructor; [ intuition | constructor; intuition ].
+Qed.
+
+(* Validity of second series *)
+
+Theorem valid_lambda: forall (S T: Type) (f: S -> T) (s: Ensemble S) (t: Ensemble T),
+(forall (x:S), In s x -> (In t (f x))) ->
+lambda S T s f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ y = (f x) end)).
+Proof.
+intros S T f s t H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+exists t.
+constructor; [ intuition | ].
+generalize (H x H0); intros H2.
+rewrite H1; intuition.
+intuition.
+induction x.
+induction H0.
+constructor.
+inversion H0.
+inversion H2; intuition.
+intuition.
+Qed.
+
+Theorem valid_lambda2: forall (S T: Type) (f: S -> T) (s: Ensemble S) (t: Ensemble T) (P: Prop),
+(forall (x:S), In s x -> P -> (In t (f x))) ->
+lambda S T (fun x => In s x /\ P) f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ P /\ y = (f x) end)).
+Proof.
+intros S T f s t P H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+exists t.
+constructor; [ intuition | ].
+elim H0; intros H2 H3.
+intuition.
+elim H0; intros H2 H3.
+rewrite H1; intuition.
+elim H0; intuition.
+induction x.
+induction H0.
+constructor.
+inversion H0.
+inversion H2; intuition.
+intuition.
+Qed.
+
+Theorem valid_app: forall (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (E:U),
+  In (partial_function A B) f /\ In (domain f) E -> exists applicability:(In (partial_function A B) f /\ In (domain f) E), app f E applicability = Bchoice V (codomain_unique_inhabitation U V A B f E applicability) (image f (Singleton E)).
+Proof.
+intros U V A B f E H.
+exists H.
+unfold app.
+apply (iota_ind V (codomain_unique_inhabitation U V A B f E H) (fun y:V => f(E,y))).
+intros b H0.
+unfold Bchoice.
+apply epsilon_ind.
+exists b.
+induction H0.
+constructor 1 with E.
+intuition.
+intros.
+apply (proj2 H0).
+induction H1.
+elim H1; intros H2 H3.
+induction H2.
+intuition.
+elim H; intros H0 H1.
+induction H0.
+induction H1.
+induction H1.
+exists x.
+split; [ intuition | intros x' H3; apply H2 with a; intuition].
+Qed.
+
+(* Useful theorems *)
+
+Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
+  forall (f: Ensemble (U*V)) (x: U),
+  In (partial_function A B) f -> In (domain f) x -> forall (y:V), In f (x,y) -> unique (fun y => f (x,y)) y.
+Proof.
+intros.
+split.
+intuition.
+induction H.
+intros; apply H2 with x; intuition.
+Qed.
 
 Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
   (applicable: In (partial_function A B) f /\ In (domain f) x),
