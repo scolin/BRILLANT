@@ -4,7 +4,7 @@
 /* Based on :							*/
 /*	The Open Group Base Specifications Issue 6		*/
 /*	IEEE Std 1003.1, 2004 Edition				*/
-/*	Copyright © 2001-2004 The IEEE and The Open Group	*/
+/*	Copyright Â© 2001-2004 The IEEE and The Open Group	*/
 /*								*/
 /* Authors (1) :						*/
 /*	DADEAU Frederic						*/
@@ -14,14 +14,14 @@
 /* (1) : LIFC...						*/
 /****************************************************************/
 
-/* TODO -> correction sur les permissions de recherche c.f. notes de modélisation */
+/* TODO -> correction sur les permissions de recherche c.f. notes de modÃ©lisation */
 
-/* unlink : le lien entre fichier et repertoire et supprimé, mais le fichier reste ouvert */
+/* unlink : le lien entre fichier et repertoire et supprimÃ©, mais le fichier reste ouvert */
 /* rename : deplacer un fichier ou un repertoire TODO a completer */
 /* taille des repertoires pour stat */
 /* attention au fait que ROOT_ID |-> ROOT_ID pour les NOT_empty, exist*/
 
-/* ENOTENT et ENOTDIR peut être après EACCES -> question de securité */
+/* ENOTENT et ENOTDIR peut Ãªtre aprÃ¨s EACCES -> question de securitÃ© */
 MACHINE posix
 
 /* NOTES : */
@@ -52,6 +52,19 @@ SETS
 		EBUSY,
 		EPERM
 		}
+DEFINITIONS
+	/*MAX_IDS == 512;*/
+	/*IDS == 0..512;*/
+	MAX_FILE_SIZE == 12; /*assurer la cohérence avec ci dessous */
+	FILE_SIZE == 0..12;
+/*	BYTE == 0..255;*/
+	MAX_OPEN == 10; /*assurer la cohérence avec ci dessous */
+	OPENED_FD == 0..10
+/*AccCtrl 	PERMISSIONS_W == {7,6,3,2};*/
+/*AccCtrl 	PERMISSIONS_R == {7,6,5,4};*/
+/*AccCtrl 	PERMISSIONS_RW == {7,6};*/
+/*AccCtrl 	PERMISSIONS_X == {7,5,3,1};*/
+/*AccCtrl 	RIGHTS == 0..7*/
 		
 
 CONSTANTS
@@ -152,7 +165,7 @@ INVARIANT
 	/* contenu des fichier */
 	/***********************/
 
-&	file2content : existing_files <-> NAT /* abstraction avec un numéro de version du fichier */
+&	file2content : existing_files <-> NAT /* abstraction avec un numÃ©ro de version du fichier */
 &	(!(f).((f:existing_files) => (f|->0 : file2content)))
 &	file2size : file2content -->  FILE_SIZE /* relation entre la version d'un ficher et son num de version*/
 
@@ -775,7 +788,7 @@ OPERATIONS
 	/* closedir							*/
 	/*								*/
 	/* int closedir(DIR *dirp)					*/
-	/* ferme un répertoire ouvert - retourne un entier		*/
+	/* ferme un rÃ©pertoire ouvert - retourne un entier		*/
 	/* INPUT :							*/
 	/*	Dir : existing_dirs					*/
 	/* OUTPUT :							*/
@@ -851,12 +864,12 @@ OPERATIONS
 	/*								*/
 	/* TODO :							*/
 	/*	- si old et new sont des repertoire, alors les droits	*/ 
-	/*	en ecriture doivent être acquis [FAIT]			*/
-	/*	- si old est un dir : new ne doit pas être un de 	*/
+	/*	en ecriture doivent Ãªtre acquis [FAIT]			*/
+	/*	- si old est un dir : new ne doit pas Ãªtre un de 	*/
 	/*	ses fils 						*/
 	/****************************************************************/
       /*
-      vérifier avec le standard car peut différé
+      vÃ©rifier avec le standard car peut diffÃ©rÃ©
        [ENOSPC] ?? pas compris
        [EPERM] or [EACCES] pas compris idem que EACCES dans notre cas?
        */
@@ -1064,7 +1077,7 @@ OPERATIONS
 	/* stat								*/
 	/* 								*/
 	/* int stat(const char *restrict path, struct stat *restrict buf)*/
-	/* récupère les informations d'un fichier - retourne un entier	*/
+	/* rÃ©cupÃ¨re les informations d'un fichier - retourne un entier	*/
 	/* INPUT :							*/
 	/*	Parent							*/
 	/*	Name							*/
@@ -1145,7 +1158,7 @@ OPERATIONS
 	/* fstat							*/
 	/* 								*/
 	/* int fstat(const char *restrict path, struct stat *restrict buf)*/
-	/* récupère les informations d'un fichier - retourne un entier 	*/
+	/* rÃ©cupÃ¨re les informations d'un fichier - retourne un entier 	*/
 	/* INPUT :							*/
 	/*	File 							*/
 	/*								*/
@@ -1195,7 +1208,7 @@ OPERATIONS
 	/* mkdir							*/
 	/*								*/
 	/* int mkdir(const char *path, mode_t mode)			*/
-	/* créé un répertoire - retourne un entier			*/
+	/* crÃ©Ã© un rÃ©pertoire - retourne un entier			*/
 	/* INPUT :							*/
 	/*	IN_parent						*/
 	/*	IN_name							*/
@@ -1304,7 +1317,7 @@ OPERATIONS
 	/* rmdir							*/
 	/*								*/
 	/* int rmdir(const char *path)					*/
-	/* supprime un répertoire - retourne un entier			*/
+	/* supprime un rÃ©pertoire - retourne un entier			*/
 	/* 								*/
 	/* INPUT :							*/
 	/*	IN_parent						*/
