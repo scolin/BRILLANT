@@ -30,7 +30,7 @@ MACHINE posix
 
 SETS 
 	NAMES = {n_root, n_null, n_01, n_02, n_03, n_04};
-	MODE_FLAG = {r,w,rw};
+	MODE_FLAG = {read_,write_,readwrite_};
 /*AccCtrl 	UID = {uid0,uid1,uid2};*/
 /*AccCtrl 	GID = {gid0,gid1,gid2};*/
 	BOOLEAN = {true,false};
@@ -55,11 +55,12 @@ SETS
 DEFINITIONS
 	/*MAX_IDS == 512;*/
 	/*IDS == 0..512;*/
-	MAX_FILE_SIZE == 12; /*assurer la cohérence avec ci dessous */
+	MAX_FILE_SIZE == 12; /*assurer la cohÃ©rence avec ci dessous */
 	FILE_SIZE == 0..12;
 /*	BYTE == 0..255;*/
-	MAX_OPEN == 10; /*assurer la cohérence avec ci dessous */
-	OPENED_FD == 0..10
+	MAX_OPEN == 10; /*assurer la cohÃ©rence avec ci dessous */
+	OPENED_FD == (0..10)
+
 /*AccCtrl 	PERMISSIONS_W == {7,6,3,2};*/
 /*AccCtrl 	PERMISSIONS_R == {7,6,5,4};*/
 /*AccCtrl 	PERMISSIONS_RW == {7,6};*/
@@ -166,7 +167,7 @@ INVARIANT
 	/***********************/
 
 &	file2content : existing_files <-> NAT /* abstraction avec un numÃ©ro de version du fichier */
-&	(!(f).((f:existing_files) => (f|->0 : file2content)))
+&	(!(ff).((ff:existing_files) => (ff|->0 : file2content)))
 &	file2size : file2content -->  FILE_SIZE /* relation entre la version d'un ficher et son num de version*/
 
 	/***************************************/
@@ -342,11 +343,11 @@ OPERATIONS
 					/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 					/*AccCtrl  & (current_user /= ROOT_UID)*/
 				/*AccCtrl  THEN*/
-					/*AccCtrl  /* search permission denied for one or more component of the file name*/
+					/*AccCtrl  search permission denied for one or more component of the file name*/
 					/*AccCtrl  errno := EACCES*/
 					/*AccCtrl  || OUT_sw := ko*/
 				/*AccCtrl  ELSE*/
-					/*AccCtrl  /* search permission ok*/
+					/*AccCtrl   search permission ok*/
 					IF ids2name~[{IN_name}] /\ ids2parent~[{IN_path}] ={} THEN
 						/* file doesn't exist */
 						/*AccCtrl  IF file2arights(IN_path) /: PERMISSIONS_W */
@@ -354,7 +355,7 @@ OPERATIONS
 							/*AccCtrl  & (file2urights(IN_path) /: PERMISSIONS_W or current_user /= file2user(IN_path))*/
 							/*AccCtrl  & current_user /= ROOT_UID */
 						/*AccCtrl  THEN*/
-							/*AccCtrl  /* permission denied to create a file in the directory */
+							/*AccCtrl  permission denied to create a file in the directory */
 							/*AccCtrl  errno := EACCES*/
 							/*AccCtrl  || OUT_sw := ko*/
 						/*AccCtrl  ELSE*/
@@ -410,12 +411,12 @@ OPERATIONS
 									/*AccCtrl  & (file2grights(LOC_id) /: PERMISSIONS_RW or user2group[{current_user}] /\ {file2group(LOC_id)} = {})*/
 									/*AccCtrl  & (file2urights(LOC_id) /: PERMISSIONS_RW or current_user /= file2user(LOC_id)))*/
 							/*AccCtrl  THEN*/
-								/*AccCtrl  /* access denied */
+								/*AccCtrl   access denied */
 								/*AccCtrl  errno := EACCES*/
 								/*AccCtrl  || OUT_sw := ko*/
 							/*AccCtrl  ELSE*/
 								/* access allowed */
-								IF LOC_id : existing_dirs & IN_mode /= r THEN
+								IF LOC_id : existing_dirs & IN_mode /= read_ THEN
 									/* file is a dir and mode is w or rw */
 									errno := EISDIR
 									|| OUT_sw := ko
@@ -430,7 +431,7 @@ OPERATIONS
 											errno := EMFILE
 											|| OUT_sw := ko
 										ELSE
-											IF IN_o_trunc = true & IN_mode : {w,rw} THEN
+											IF IN_o_trunc = true & IN_mode : {write_,readwrite_} THEN
 												/* file size is updated to 0*/
 												file2content := file2content \/ {LOC_id |-> max(file2content[{LOC_id}]) + 1}
 												|| file2size := file2size \/ {(LOC_id |-> max(file2content[{LOC_id}]) + 1) |-> 0}
@@ -555,7 +556,7 @@ OPERATIONS
 	&	((IN_fd : fd & fd2ids(IN_fd) : existing_files) => IN_newSize >= file2size(fd2ids(IN_fd) |-> max(file2content[{fd2ids(IN_fd)}]))) 
 	THEN
 		last_IN_fd := IN_fd
-		|| IF IN_fd /: fd or fd2mode(IN_fd) /: {r,rw} or fd2ids(IN_fd) /: existing_files THEN
+		|| IF IN_fd /: fd or fd2mode(IN_fd) /: {read_,readwrite_} or fd2ids(IN_fd) /: existing_files THEN
 			/* bad fd */
 			errno := EBADF
 			|| OUT_sw := ko
@@ -740,11 +741,11 @@ OPERATIONS
 							/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 							/*AccCtrl  & (current_user /= ROOT_UID)*/
 						/*AccCtrl  THEN*/
-							/*AccCtrl  /* search permission denied for one or more component of the file name*/
+							/*AccCtrl  search permission denied for one or more component of the file name*/
 							/*AccCtrl  errno := EACCES*/
 							/*AccCtrl  || OUT_sw := ko*/
 						/*AccCtrl  ELSE*/
-							/*AccCtrl  /* search permission ok*/
+							/*AccCtrl  search permission ok*/
 							ANY LOC_id WHERE /* attention, on doit garantir qu'il n'y a qu'un fichier de meme nom dans le rep*/
 								LOC_id  : ids2name~[{IN_name}] /\ ids2parent~[{IN_path}]
 							THEN
@@ -753,7 +754,7 @@ OPERATIONS
 									/*AccCtrl  & (file2urights(LOC_id) /: PERMISSIONS_W or current_user /= file2user(LOC_id))*/
 									/*AccCtrl  & current_user /= ROOT_UID */
 								/*AccCtrl  THEN*/
-									/*AccCtrl  /* permission denied */
+									/*AccCtrl  permission denied */
 									/*AccCtrl  errno := EACCES*/
 									/*AccCtrl  || OUT_sw := ko*/
 								/*AccCtrl  ELSE*/
@@ -908,7 +909,7 @@ OPERATIONS
 			|| OUT_sw := ko
 		ELSE
 			/* arguments are existing */
-			IF ids2parent~[{IN_oldPath}] /\ ids2name~[{IN_oldName}] /= ids2parent~[{IN_newPath}] /\ ids2name~[{IN_newName}] THEN
+			IF (ids2parent~[{IN_oldPath}] /\ ids2name~[{IN_oldName}]) /= (ids2parent~[{IN_newPath}] /\ ids2name~[{IN_newName}]) THEN
 				/* old and new are not the same file */
 				/*AccCtrl  LET LOC_dirs BE*/
 					/*AccCtrl  LOC_dirs = (ids2parentClosure[{IN_oldPathRoot}] \/ ids2parentClosure[{IN_oldPath}] \/ {IN_oldPathRoot} \/ {IN_oldPath})*/
@@ -920,11 +921,11 @@ OPERATIONS
 						/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 						/*AccCtrl  & (current_user /= ROOT_UID)*/
 					/*AccCtrl  THEN*/
-						/*AccCtrl  /* search permission denied for one or more component of old path*/
+						/*AccCtrl  search permission denied for one or more component of old path*/
 						/*AccCtrl  errno := EACCES*/
 						/*AccCtrl  || OUT_sw := ko*/
 					/*AccCtrl  ELSE*/
-						/*AccCtrl  /* search permission ok for the old path*/
+						/*AccCtrl  search permission ok for the old path*/
 						/*AccCtrl  LET LOC_dirs1 BE*/
 							/*AccCtrl  LOC_dirs1 = (ids2parentClosure[{IN_newPathRoot}] \/ ids2parentClosure[{IN_newPath}] \/ {IN_newPathRoot} \/ {IN_newPath})*/
 								/*AccCtrl  - ids2parent[(ids2parentClosure[{IN_newPathRoot}] \/ {IN_newPathRoot}) /\ (ids2parentClosure[{IN_newPath}] \/ {IN_newPath})]*/
@@ -935,17 +936,17 @@ OPERATIONS
 								/*AccCtrl  & (file2urights[LOC_dirs1]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs1])*/
 								/*AccCtrl  & (current_user /= ROOT_UID)*/
 							/*AccCtrl  THEN*/
-								/*AccCtrl  /* search permission denied for one or more component of the new path*/
+								/*AccCtrl  search permission denied for one or more component of the new path*/
 								/*AccCtrl  errno := EACCES*/
 								/*AccCtrl  || OUT_sw := ko*/
 							/*AccCtrl  ELSE*/
-								/*AccCtrl  /* search permission ok for the old and new paths */
+								/*AccCtrl   search permission ok for the old and new paths */
 								/*AccCtrl  IF (file2arights(IN_oldPath) /: PERMISSIONS_W*/
 									/*AccCtrl  & (file2grights(IN_oldPath) /: PERMISSIONS_W or user2group[{current_user}] /\ {file2group(IN_oldPath)} = {})*/
 									/*AccCtrl  & (file2urights(IN_oldPath) /: PERMISSIONS_W or current_user /= file2user(IN_oldPath))*/
 									/*AccCtrl  & current_user /= ROOT_UID) */
 								/*AccCtrl  THEN*/
-									/*AccCtrl  /* permissions are denied over the old parent directory*/
+									/*AccCtrl   permissions are denied over the old parent directory*/
 									/*AccCtrl  errno := EACCES*/
 									/*AccCtrl  || OUT_sw := ko*/
 								/*AccCtrl  ELSE*/
@@ -954,7 +955,7 @@ OPERATIONS
 										/*AccCtrl  & (file2urights(IN_newPath) /: PERMISSIONS_W or current_user /= file2user(IN_newPath))*/
 										/*AccCtrl  & current_user /= ROOT_UID)*/
 									/*AccCtrl  THEN*/
-										/*AccCtrl  /* permissions are denied over the new parent directory*/
+										/*AccCtrl  permissions are denied over the new parent directory*/
 										/*AccCtrl  errno := EACCES*/
 										/*AccCtrl  || OUT_sw := ko*/
 									/*AccCtrl  ELSE*/
@@ -1005,7 +1006,7 @@ OPERATIONS
 																			/*AccCtrl  & (file2urights(LOC_newId) /: PERMISSIONS_W or current_user /= file2user(LOC_newId))*/
 																			/*AccCtrl  & current_user /= ROOT_UID))*/
 																		/*AccCtrl  THEN*/
-																			/*AccCtrl  /* permission are denied either for the file to move or the new file*/
+																			/*AccCtrl   permission are denied either for the file to move or the new file*/
 																			/*AccCtrl  errno := EACCES*/
 																			/*AccCtrl  || OUT_sw := ko*/
 																		/*AccCtrl  ELSE*/
@@ -1090,12 +1091,12 @@ OPERATIONS
 	/*	[ENOENT]						*/
 	/* 	[ENOTDIR]						*/
 	/****************************************************************/
-	OUT_sw,
+	OUT_sw, /*
 	OUT_urights,
 	OUT_grights,
 	OUT_arights,
 	OUT_owner,
-	OUT_group,
+	OUT_group, */
 	OUT_size
 	<-- stat(IN_pathRoot, IN_path,IN_name) =
 	PRE
@@ -1129,7 +1130,7 @@ OPERATIONS
 						/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 						/*AccCtrl  & (current_user /= ROOT_UID)*/
 					/*AccCtrl  THEN*/
-						/*AccCtrl  /* search permission denied for one or more component of the file name*/
+						/*AccCtrl   search permission denied for one or more component of the file name*/
 						/*AccCtrl  errno := EACCES*/
 						/*AccCtrl  || OUT_sw := ko*/
 					/*AccCtrl  ELSE*/
@@ -1175,12 +1176,12 @@ OPERATIONS
 	/*	[EBADF]							*/
 	/*								*/
 	/****************************************************************/
-	OUT_sw,
+	OUT_sw, /*
 	OUT_urights,
 	OUT_grights,
 	OUT_arights,
 	OUT_owner,
-	OUT_group,
+	OUT_group, */
 	OUT_size
 	<-- fstat(IN_fd) =
 	PRE
@@ -1273,17 +1274,17 @@ OPERATIONS
 							/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 							/*AccCtrl  & (current_user /= ROOT_UID)*/
 						/*AccCtrl  THEN*/
-							/*AccCtrl  /* search permission denied for one or more component of the file name*/
+							/*AccCtrl   search permission denied for one or more component of the file name*/
 							/*AccCtrl  errno := EACCES*/
 							/*AccCtrl  || OUT_sw := ko*/
 						/*AccCtrl  ELSE*/
-							/*AccCtrl  /* search permission ok*/
+							/*AccCtrl   search permission ok*/
 							/*AccCtrl  IF file2arights(IN_path) /: PERMISSIONS_W*/
 								/*AccCtrl  & (file2grights(IN_path) /: PERMISSIONS_W or user2group[{current_user}] /\ {file2group(IN_path)} = {})*/
 								/*AccCtrl  & (file2urights(IN_path) /: PERMISSIONS_W or current_user /= file2user(IN_path))*/
 								/*AccCtrl  & current_user /= ROOT_UID*/
 							/*AccCtrl  THEN*/
-								/*AccCtrl  /* permission denied to create the directory */
+								/*AccCtrl   permission denied to create the directory */
 								/*AccCtrl  errno := EACCES*/
 								/*AccCtrl  || OUT_sw := ko*/
 							/*AccCtrl  ELSE*/
@@ -1390,17 +1391,17 @@ OPERATIONS
 									/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 									/*AccCtrl  & (current_user /= ROOT_UID)*/
 								/*AccCtrl  THEN*/
-									/*AccCtrl  /* search permission denied for one or more component of the file name*/
+									/*AccCtrl  search permission denied for one or more component of the file name*/
 									/*AccCtrl  errno := EACCES*/
 									/*AccCtrl  || OUT_sw := ko*/
 								/*AccCtrl  ELSE*/
-									/*AccCtrl  /* search permission ok*/
+									/*AccCtrl  search permission ok*/
 									/*AccCtrl  IF file2arights(IN_path) /: PERMISSIONS_W*/
 										/*AccCtrl  & (file2grights(IN_path) /: PERMISSIONS_W or user2group[{current_user}] /\ {file2group(IN_path)} = {})*/
 										/*AccCtrl  & (file2urights(IN_path) /: PERMISSIONS_W or current_user /= file2user(IN_path))*/
 										/*AccCtrl  & current_user /= ROOT_UID*/
 									/*AccCtrl  THEN*/
-										/*AccCtrl  /*access denied to remove the directory*/
+										/*AccCtrl  access denied to remove the directory*/
 										/*AccCtrl  errno := EACCES*/
 										/*AccCtrl  || OUT_sw := ko*/
 									/*AccCtrl  ELSE*/
@@ -1484,7 +1485,7 @@ OPERATIONS
 							/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 							/*AccCtrl  & (current_user /= ROOT_UID)*/
 						/*AccCtrl  THEN*/
-							/*AccCtrl  /* search permission denied for one or more component of the file name*/
+							/*AccCtrl   search permission denied for one or more component of the file name*/
 							/*AccCtrl  errno := EACCES*/
 							/*AccCtrl  || OUT_sw := ko*/
 						/*AccCtrl  ELSE*/
@@ -1566,17 +1567,17 @@ OPERATIONS
 									/*AccCtrl  & (file2urights[LOC_dirs]  /<: PERMISSIONS_X or {current_user} /= file2user[LOC_dirs])*/
 									/*AccCtrl  & (current_user /= ROOT_UID)*/
 								/*AccCtrl  THEN*/
-									/*AccCtrl  /* search permission denied for one or more component of the file name*/
+									/*AccCtrl  search permission denied for one or more component of the file name*/
 									/*AccCtrl  errno := EACCES*/
 									/*AccCtrl  || OUT_sw := ko*/
 								/*AccCtrl  ELSE*/
-									/*AccCtrl  /* search permissions ok*/
+									/*AccCtrl  search permissions ok*/
 									/*AccCtrl  IF file2arights(IN_path) /: PERMISSIONS_W*/
 										/*AccCtrl  & (file2grights(IN_path) /: PERMISSIONS_W or user2group[{current_user}] /\ {file2group(IN_path)} = {})*/
 										/*AccCtrl  & (file2urights(IN_path) /: PERMISSIONS_W or current_user /= file2user(IN_path))*/
 										/*AccCtrl  & current_user /= ROOT_UID*/
 									/*AccCtrl  THEN*/
-										/*AccCtrl  /* write permission over the parent directory */
+										/*AccCtrl   write permission over the parent directory */
 										/*AccCtrl  errno := EACCES*/
 										/*AccCtrl  || OUT_sw := ko*/
 									/*AccCtrl  ELSE*/
