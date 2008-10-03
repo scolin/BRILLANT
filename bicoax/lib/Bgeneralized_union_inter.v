@@ -52,15 +52,18 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 constructor; [ | intuition ].
 repeat (induction H).
-generalize (not_in_emptyset_singleton_inhabited (Ensemble U) X H1).
+cut (X <> (Empty_set _)).
 intros.
-induction H2.
+generalize (not_empty_Inhabited _ X H2); intros H3.
+induction H3.
 cut (Included x0 s); intros y.
 intuition.
 intros.
-generalize (H x0 H2); intros.
-induction H4.
-apply H4; intuition.
+generalize (H x0 H3); intros.
+induction H5.
+apply H5; intuition.
+intros H2; apply H1.
+intuition.
 induction H0.
 constructor.
 intuition.
@@ -119,7 +122,7 @@ constructor.
 intuition.
 Qed.
 
-(* The theorems of the section: TODO some *)
+(* The theorems of the section *)
 
 Theorem  GenIntersection_QuantifiedIntersection: forall (U: Type) (u: Ensemble (Ensemble U)), GenIntersection u = QuantifiedIntersection u (fun y => y).
 Proof.
