@@ -109,3 +109,107 @@ constructor.
 intuition.
 Qed.
 
+(* The theorems of the section: TODO some *)
+
+Axiom GenIntersection_QuantifiedIntersection: forall (U: Type) (u: Ensemble (Ensemble U)), GenIntersection u = QuantifiedIntersection u (fun y => y).
+
+Axiom QuantifiedIntersection_GenIntersection: forall (S T: Type) (s: Ensemble (Ensemble S)) (f: Ensemble S -> Ensemble T), QuantifiedIntersection s f = GenIntersection (range (lambda  s f)).
+
+Axiom GenUnion_QuantifiedUnion: forall (U: Type) (u: Ensemble (Ensemble U)), GenUnion u = QuantifiedUnion u (fun y => y).
+
+Axiom QuantifiedUnion_GenUnion: forall (S T: Type) (s: Ensemble (Ensemble S)) (f: Ensemble S -> Ensemble T), QuantifiedUnion s f = GenUnion (range (lambda  s f)).
+
+Axiom QuantifiedIntersection_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
+ (QuantifiedIntersection (QuantifiedUnion s E) F) =
+ (QuantifiedIntersection s (fun x => (QuantifiedIntersection (E x) F))).
+
+Axiom QuantifiedUnion_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
+ (QuantifiedUnion (QuantifiedUnion s E) F) =
+ (QuantifiedUnion s (fun x => (QuantifiedUnion (E x) F))).
+
+Axiom GenIntersection_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+  (GenIntersection (QuantifiedUnion s E)) = QuantifiedIntersection s (fun x => GenIntersection (E x)).
+
+Axiom GenUnion_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+  (GenUnion (QuantifiedUnion s E)) = QuantifiedUnion s (fun x => GenUnion (E x)).
+
+Axiom QuantifiedIntersection_Union_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
+  Union (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
+  QuantifiedIntersection (times s t) (fun c => match c with | (x,y) => Union (E x) (F y) end).
+
+Axiom QuantifiedUnion_Intersection_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
+  Intersection (QuantifiedUnion s E) (QuantifiedUnion t F) =
+  QuantifiedUnion (times s t) (fun c => match c with | (x,y) => Intersection (E x) (F y) end).
+
+Axiom QuantifiedIntersection_times_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
+  times (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
+  QuantifiedIntersection (times s t) (fun c => match c with | (x,y) => times (E x) (F y) end).
+
+Axiom QuantifiedUnion_times_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
+  times (QuantifiedUnion s E) (QuantifiedUnion t F) =
+  QuantifiedUnion (times s t) (fun c => match c with | (x,y) => times (E x) (F y) end).
+
+Theorem GenIntersection_Singleton: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
+Proof.
+intros S a.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+apply H; intuition.
+constructor.
+intros y H0.
+induction H0.
+intuition.
+Qed.
+
+Theorem GenUnion_Singleton: forall (S: Type) (a: Ensemble S), GenUnion (Singleton a) = a.
+Proof.
+intros S a.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+repeat (induction H).
+intuition.
+constructor.
+exists a.
+intuition.
+Qed.
+
+Theorem GenIntersection_Doubleton: forall (S: Type) (a b: Ensemble S), GenIntersection (Union (Singleton a) (Singleton b)) = Intersection a b.
+Proof.
+intros S a b.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+repeat (induction H).
+intuition.
+induction H.
+constructor.
+intros y H1; repeat (induction H1); intuition.
+Qed.
+
+Theorem GenUnion_Doubleton: forall (S: Type) (a b: Ensemble S), GenUnion (Union (Singleton a) (Singleton b)) = Union a b.
+Proof.
+intros S a b.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+repeat (induction H).
+left; intuition.
+right; intuition.
+constructor.
+induction H.
+exists a; intuition.
+exists b; intuition.
+Qed.
+
+Theorem GenIntersection_Union: forall (S: Type) (a b: Ensemble (Ensemble S)), In (Power_set1 (Power_set (Full_set S))) a -> In (Power_set1 (Power_set (Full_set S))) b -> GenIntersection (Union a b) = Intersection (GenIntersection a) (GenIntersection b).
+Proof.
+intros S a b H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+repeat (induction H).
+repeat (induction H0).
+
+
+Qed.
+
+
+Theorem GenUnion_Union: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
+
+Theorem GenIntersection_Union2: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
+
+Theorem GenUnion_Union2: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
