@@ -25,8 +25,18 @@ FILES=\
  Bcatalogue_props.v\
  Bchapter2.v\
  Bdatatypes.v\
+ Bgeneralized_union_inter.v\
+ Bfixpoints.v\
+ Bfinite_subsets.v\
+ Binfinite_subsets.v\
+ Bnaturals.v\
+ Bintegers.v\
+ Bbools.v\
  Bsequences.v\
- Bconstructions.v\
+ Btrees.v\
+ Blabelled_trees.v\
+ Bbinary_trees.v\
+ Bwell_founded.v\
  Bchapter3.v\
  Bmisc.v\
  Blib.v
@@ -44,3 +54,4 @@ Blib.depend: $(FILES)
 
 clean:
 	-rm -f $(FILES:.v=.vo) Blib.depend
+
