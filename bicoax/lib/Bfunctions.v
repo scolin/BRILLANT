@@ -71,8 +71,8 @@ Notation "x ⤖ y" := (total_bijection x y) (at level 66, right associativity): 
 
 Inductive lambda (S T: Type) (s: Ensemble S) (f: S -> T): Ensemble (S*T) :=
   lambda_intro: forall (x: S) (y: T), In s x -> y = (f x) -> lambda S T s f (x,y).
-
-Notation "'λ' x · ( K | E )" := (lambda _ _ (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
+Implicit Arguments lambda [S T].
+Notation "'λ' x · ( K | E )" := (lambda (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
 
 (*
 Theorem plop: (λ x · ( x ∈ (Full_set nat) | x ))%eB = (id (Full_set nat)).
@@ -293,7 +293,7 @@ Qed.
 
 Theorem valid_lambda: forall (S T: Type) (f: S -> T) (s: Ensemble S) (t: Ensemble T),
 (forall (x:S), In s x -> (In t (f x))) ->
-lambda S T s f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ y = (f x) end)).
+lambda s f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ y = (f x) end)).
 Proof.
 intros S T f s t H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
@@ -314,7 +314,7 @@ Qed.
 
 Theorem valid_lambda2: forall (S T: Type) (f: S -> T) (s: Ensemble S) (t: Ensemble T) (P: Prop),
 (forall (x:S), In s x -> P -> (In t (f x))) ->
-lambda S T (fun x => In s x /\ P) f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ P /\ y = (f x) end)).
+lambda (fun x => In s x /\ P) f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ P /\ y = (f x) end)).
 Proof.
 intros S T f s t P H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
