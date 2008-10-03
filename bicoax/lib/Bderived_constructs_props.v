@@ -356,98 +356,150 @@ Qed.
 
 Theorem double_complementation_1: forall (U: Type) (s a: Ensemble U), Included a s -> a = (s ∖ (s ∖ a)).
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U s a H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+constructor.
+apply H; intuition.
+intros H1; induction H1; contradiction.
+induction H0.
+apply NNPP; intros H2; apply H1; constructor; intuition.
 Qed.
 
 Theorem empty_set_1: forall (U: Type) (s: Ensemble U), (s ∖ s) = ∅.
 Proof.
-intros U a b.
+intros U s.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H; contradiction.
+contradiction.
 Qed.
 
 Theorem excluded_middle_1: forall (U: Type) (s a: Ensemble U), Included a s -> (a ∪ (s ∖ a)) = s.
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U s a H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+apply H; intuition.
+induction H0; intuition.
+assert (In a x \/ In (Setminus s a) x).
+apply NNPP; intros H1.
+generalize (not_or_and (In a x) (In (Setminus s a) x) H1); intros H2.
+induction H2.
+apply H3; constructor; intuition.
+induction H1.
+left; intuition.
+right; intuition.
 Qed.
 
 Theorem excluded_middle_2: forall (U: Type) (s a: Ensemble U), Included a s -> (a ∩ (s ∖ a)) = ∅.
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U s a H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+induction H1; contradiction.
+contradiction.
 Qed.
 
 Theorem idempotence_1: forall (U: Type) (a: Ensemble U), (a ∪ a) = a.
 Proof.
-intros U a b.
+intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H; intuition.
+left; intuition.
 Qed.
 
 Theorem idempotence_2: forall (U: Type) (a: Ensemble U), (a ∩ a) = a.
 Proof.
-intros U a b.
+intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H; intuition.
+split; intuition.
 Qed.
 
 Theorem inclusion_1: forall (U: Type) (a b: Ensemble U), a ⊆ (a ∪ b).
 Proof.
 intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros x H.
+left; intuition.
 Qed.
 
 Theorem inclusion_2: forall (U: Type) (a b: Ensemble U), (a ∩ b) ⊆ a.
 Proof.
 intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros x H.
+induction H; intuition.
 Qed.
 
-Theorem inclusion_3: forall (U: Type) (s a b c: Ensemble U), Included a s -> Included b s -> Included c s -> ((a ∩ b) ⊆ c) ⇔ (a ⊆ ((s ∖ b) ∪ c)).
+Theorem inclusion_3: forall (U: Type) (s a b c: Ensemble U), Included a s -> Included b s -> Included c s -> (((a ∩ b) ⊆ c) ⇔ (a ⊆ ((s ∖ b) ∪ c))).
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U s a b c H H0 H1.
+split; intros H2.
+intros x H3.
+assert (In b x \/ ~(In b x)).
+apply classic.
+induction H4.
+right.
+apply H2; constructor; intuition.
+left.
+constructor; intuition.
+intros x H3.
+induction H3.
+generalize (H2 x H3); intros H5.
+induction H5.
+induction H5.
+contradiction.
+intuition.
 Qed.
 
 Theorem monotonicity_1: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((a ∩ b) ⊆ (a ∩ c)).
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U a b c H.
+intros x H0.
+induction H0.
+intuition.
 Qed.
 
 Theorem monotonicity_2: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((a ∪ b) ⊆ (a ∪ c)).
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U a b c H.
+intros x H0.
+induction H0; intuition.
 Qed.
 
 Theorem monotonicity_3: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((b ∖ a) ⊆ (c ∖ a)).
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U a b c H.
+intros x H0.
+induction H0; intuition.
 Qed.
 
 Theorem monotonicity_4: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((a ∖ c) ⊆ (a ∖ b)).
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U a b c H.
+intros x H0.
+induction H0; intuition.
 Qed.
 
 Theorem monotonicity_5: forall (U: Type) (s b c: Ensemble U), (b ⊆ c) ⇒ ((s ∖ c) ⊆ (s ∖ b)).
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U a b c H.
+intros x H0.
+induction H0; intuition.
 Qed.
 
 Theorem neutral_element_1: forall (U: Type) (a: Ensemble U), (a ∪ ∅) = a.
 Proof.
-intros U a b.
+intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H; [ intuition | contradiction ].
+left; intuition.
 Qed.
 
 Theorem neutral_element_2: forall (U: Type) (s a: Ensemble U), Included a s -> (a ∩ s) = a.
 Proof.
-intros U a b.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+intros U s a H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0; intuition.
+intuition.
 Qed.
 
 
