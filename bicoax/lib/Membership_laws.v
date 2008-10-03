@@ -182,27 +182,146 @@ Qed.
 
 Theorem Membership_laws_11: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ↠ t) ∧ g ∈ (t → u)) ⇒((f;g) ∈ (s → u)).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u f g H.
+induction H.
+constructor.
+apply Membership_laws_08 with t; intuition.
+induction H; induction H; intuition.
+induction H0; intuition.
+induction H; induction H.
+induction H1.
+induction H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H5.
+induction H4.
+induction H2.
+inversion H5.
+inversion H2.
+inversion H6.
+inversion H8.
+constructor.
+exists x1; intuition.
+constructor.
+assert (In (partial_function s t) f /\ In (domain f) x).
+rewrite H2; intuition.
+assert (In t (app f x H6)).
+unfold app; apply iota_ind.
+intros.
+elim H7.
+intros.
+repeat (induction H).
+generalize (H (x,b) H8); intros.
+inversion H11; intuition.
+induction H.
+induction H2.
+induction H5.
+induction H2.
+exists x.
+split.
+intuition.
+intros; apply H7 with a; intuition.
+assert (In (domain f0) (app f x H6)).
+rewrite H4 ; intuition.
+assert (In (partial_function t u) f0 /\ In (domain f0) (app f x H6)).
+intuition.
+exists (app f0 (app f x H6) H9).
+constructor.
+exists (app f x H6).
+split.
+apply app_trivial_property.
+apply app_trivial_property.
 Qed.
 
 Theorem Membership_laws_12: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ⤖ t) ∧ g ∈ (t ↣ u)) ⇒((f;g) ∈ (s ↣ u)).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u f g H.
+induction H.
+constructor.
+induction H.
+induction H1.
+induction H0.
+apply Membership_laws_11 with t; intuition.
+constructor; intuition.
+apply Membership_laws_09 with t.
+induction H.
+induction H0.
+induction H1.
+intuition.
 Qed.
 
 Theorem Membership_laws_13: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ↠ t) ∧ g ∈ (t ↠ u)) ⇒((f;g) ∈ (s ↠ u)).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u f g H.
+induction H.
+constructor.
+apply Membership_laws_11 with t.
+induction H0.
+intuition.
+apply Membership_laws_10 with t.
+induction H; induction H0; intuition.
 Qed.
 
 Theorem Membership_laws_14: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ⤖ t) ∧ g ∈ (t ⤖ u)) ⇒((f;g) ∈ (s ⤖ u)).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u f g H.
+induction H.
+constructor.
+apply Membership_laws_11 with t.
+induction H; induction H0.
+induction H1.
+split; [ constructor; intuition | intuition ].
+constructor.
+apply Membership_laws_09 with t.
+induction H; induction H0.
+induction H1; induction H2.
+intuition.
+apply Membership_laws_10 with t.
+induction H; induction H0.
+induction H1; induction H2.
+intuition.
 Qed.
 
 Theorem Membership_laws_15: forall (S: Type) (s: Ensemble S), (id(s) ∈ (s ⤖ s)).
 Proof.
-intros; constructor; intuition.
+intros S s.
+assert (In (relation s s) (id(s)) ).
+constructor.
+constructor.
+intros x H.
+induction H; intuition.
+assert (In (partial_function s s) (id(s))).
+constructor.
+intuition.
+intros.
+inversion H0.
+inversion H1.
+rewrite <- H9; rewrite <- H5; reflexivity.
+constructor.
+constructor.
+intuition.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+induction H1.
+inversion H1.
+inversion H4; intuition.
+constructor.
+exists x.
+constructor.
+constructor; intuition.
+reflexivity.
+constructor.
+constructor.
+intuition.
+intros.
+inversion H1.
+inversion H2.
+rewrite H6; rewrite H10; intuition.
+constructor.
+intuition.
+intros.
+exists y.
+constructor.
+constructor; intuition.
+reflexivity.
 Qed.
 
 Theorem Membership_laws_16: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t)) ⇒((u ◁ r) ∈ (u ↔ t)).
