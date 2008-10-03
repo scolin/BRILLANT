@@ -90,24 +90,57 @@ Theorem commutativity_1: forall (U: Type) (a b: Ensemble U), (a ∪ b) = (b ∪ 
 Proof.
 intros U a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H; [ right; intuition | left; intuition ].
+induction H; [ right; intuition | left; intuition ].
 Qed.
 
 Theorem commutativity_2: forall (U: Type) (a b: Ensemble U), (a ∩ b) = (b ∩ a).
 Proof.
 intros U a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H; constructor; intuition.
+induction H; constructor; intuition.
 Qed.
 
 Theorem de_Morgan_1: forall (U: Type) (s a b: Ensemble U), (s ∖ (a ∪ b)) = ((s ∖ a) ∩ (s ∖ b)).
 Proof.
-intros U a b.
+intros U s a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+constructor.
+constructor.
+intuition.
+intros H1; apply H0; left; intuition.
+constructor.
+intuition.
+intros H1; apply H0; right; intuition.
+induction H.
+induction H; induction H0.
+constructor.
+intuition.
+intros H3; induction H3.
+apply H1; intuition.
+apply H2; intuition.
 Qed.
 
 Theorem de_Morgan_2: forall (U: Type) (s a b: Ensemble U), (s ∖ (a ∩ b)) = ((s ∖ a) ∪ (s ∖ b)).
 Proof.
-intros U a b.
+intros U s a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+assert ( ~(In a x) \/ ~(In b x)).
+apply not_and_or.
+intros H1; apply H0; constructor; intuition.
+induction H1.
+left; constructor; intuition.
+right; constructor; intuition.
+induction H; induction H.
+constructor.
+intuition.
+intros H1; apply H0; induction H1; intuition.
+constructor.
+intuition.
+intros H1; apply H0; induction H1; intuition.
 Qed.
 
 Theorem distributivity_1: forall (U: Type) (a b c: Ensemble U), (a ∩ (b ∪ c)) = ((a ∩ b) ∪ (a ∩ c)).
