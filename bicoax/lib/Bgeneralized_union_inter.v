@@ -30,6 +30,19 @@ Notation "⋃ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => 
 
 (* Validity of generalized intersection and union *)
 
+(* TODO: move this theorem somewhere in chapter 2 *)
+
+Theorem not_in_emptyset_singleton_inhabited: forall (U: Type) (X: Ensemble U), ~ (In (Singleton (Empty_set U)) X) -> Inhabited U X.
+Proof.
+intros.
+cut (X <> (Empty_set _)).
+intros.
+generalize (not_empty_Inhabited _ X H0); intros H1.
+assumption.
+intros H0; apply H.
+intuition.
+Qed.
+
 Theorem valid_GenIntersection: forall (U: Type) (s: Ensemble U) (u: Ensemble (Ensemble U)),
 In (Power_set1 (Power_set s)) u ->
 GenIntersection u = (Comprehension (fun x => In s x /\ (forall (y:Ensemble U), In u y -> In y x))).
@@ -39,18 +52,15 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 constructor; [ | intuition ].
 repeat (induction H).
-cut (X <> (Empty_set _)).
+generalize (not_in_emptyset_singleton_inhabited (Ensemble U) X H1).
 intros.
-generalize (not_empty_Inhabited _ X H2); intros H3.
-induction H3.
+induction H2.
 cut (Included x0 s); intros y.
 intuition.
 intros.
-generalize (H x0 H3); intros.
-induction H5.
-apply H5; intuition.
-intros H2; apply H1.
-intuition.
+generalize (H x0 H2); intros.
+induction H4.
+apply H4; intuition.
 induction H0.
 constructor.
 intuition.
@@ -196,20 +206,87 @@ exists a; intuition.
 exists b; intuition.
 Qed.
 
-Theorem GenIntersection_Union: forall (S: Type) (a b: Ensemble (Ensemble S)), In (Power_set1 (Power_set (Full_set S))) a -> In (Power_set1 (Power_set (Full_set S))) b -> GenIntersection (Union a b) = Intersection (GenIntersection a) (GenIntersection b).
+Theorem GenIntersection_Union: forall (S: Type) (s: Ensemble S) (a b: Ensemble (Ensemble S)), In (Power_set1 (Power_set s)) a -> In (Power_set1 (Power_set s)) b -> GenIntersection (Union a b) = Intersection (GenIntersection a) (GenIntersection b).
 Proof.
-intros S a b H H0.
+intros S s a b H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 repeat (induction H).
 repeat (induction H0).
-
-
+generalize (not_in_emptyset_singleton_inhabited (Ensemble S) X0 H3).
+intros H4; induction H4.
+generalize (H0 x0 H4); intros H5.
+induction H5.
+split.
+constructor; intros; apply H1; left; intuition.
+constructor; intros; apply H1; right; intuition.
+induction H1.
+constructor; intros.
+induction H1; induction H2.
+elim H3.
+intros; apply H1; intuition.
+intros; apply H2; intuition.
 Qed.
 
 
-Theorem GenUnion_Union: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
+Theorem GenUnion_Union: forall (S: Type) (a b: Ensemble (Ensemble S)), GenUnion (Union a b) = Union (GenUnion a) (GenUnion b).
+Proof.
+intros S a b.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+repeat (induction H).
+left; constructor; exists x0; intuition.
+right; constructor; exists x0; intuition.
+repeat (induction H).
+constructor; exists x0; split ; [ left; intuition | intuition ].
+constructor; exists x0; split ; [ right; intuition | intuition ].
+Qed.
 
-Theorem GenIntersection_Union2: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
+Theorem GenIntersection_Union2: forall (S: Type) (s: Ensemble S) (a b: Ensemble (Ensemble S)), In (Power_set1 (Power_set s)) a -> In (Power_set1 (Power_set s)) b -> GenIntersection (Union a b) = GenIntersection (Union (Singleton (GenIntersection a)) (Singleton (GenIntersection b))).
+Proof.
+intros S s a b H H0.
+rewrite GenIntersection_Doubleton.
+rewrite (GenIntersection_Union S s a b); intuition.
+Qed.
 
-Theorem GenUnion_Union2: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
+Theorem GenUnion_Union2: forall (S: Type) (a b: Ensemble (Ensemble S)), GenUnion (Union a b) = GenUnion (Union (Singleton (GenUnion a)) (Singleton (GenUnion b))).
+Proof.
+intros S a b.
+rewrite GenUnion_Doubleton.
+rewrite GenUnion_Union.
+reflexivity.
+Qed.
+
+Theorem GenIntersection_lower_bound: forall (S: Type) (s t: Ensemble S) (u: Ensemble (Ensemble S)), In (Power_set1 (Power_set s)) u -> In u t -> Included (GenIntersection u) t.
+Proof.
+intros S s t u H H0.
+unfold Included.
+intros x H1.
+induction H1; apply H1; intuition.
+Qed.
+
+Theorem GenIntersection_greatest_lower_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S), In (Power_set1 (Power_set s)) u -> Included v (Full_set S) -> (forall (t: Ensemble S), In u t -> Included v t) -> Included v (GenIntersection u).
+Proof.
+intros S u s v H H0 H1.
+unfold Included; intros x H2.
+constructor.
+intros y H3.
+apply (H1 y H3).
+intuition.
+Qed.
+
+Theorem GenUnion_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (t: Ensemble S), In u t -> Included t (GenUnion u).
+Proof.
+intros S u t H.
+unfold Included.
+intros x H1.
+constructor; exists t; intuition.
+Qed.
+
+Theorem GenIntersection_least_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (v: Ensemble S), Included v (Full_set S) -> (forall (t: Ensemble S), In u t -> Included t v) -> Included (GenUnion u) v.
+Proof.
+intros S u v H H0.
+unfold Included; intros x H1.
+induction H1.
+induction H1.
+apply H0 with x0; intuition.
+Qed.
