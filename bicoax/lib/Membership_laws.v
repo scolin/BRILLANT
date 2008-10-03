@@ -180,6 +180,7 @@ exists x.
 intuition.
 Qed.
 
+(* SC: see if it is possible not to use app *)
 Theorem Membership_laws_11: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ↠ t) ∧ g ∈ (t → u)) ⇒((f;g) ∈ (s → u)).
 Proof.
 intros S T U s t u f g H.
@@ -527,6 +528,7 @@ constructor.
 right; intuition.
 Qed.
 
+(* SC: see if it is possible not to use app *)
 Theorem Membership_laws_26: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s → t) ∧ g ∈ (s ⇸ t)) ⇒((f⥷g) ∈ (s → t)).
 Proof.
 intros S T s t f g H.
@@ -579,38 +581,137 @@ Qed.
 
 Theorem Membership_laws_28: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ u)) ⇒((p⊗q) ∈ (s ↔ (t×u))).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u p q H.
+induction H.
+constructor.
+constructor.
+intros x H1.
+induction x.
+induction b.
+induction H1.
+repeat (induction H); repeat (induction H0).
+generalize (H (x,y) H1); intros.
+generalize (H0 (x,z) H2); intros.
+inversion H3; inversion H4.
+constructor; [ intuition | constructor; intuition ].
 Qed.
 
 Theorem Membership_laws_29: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⇸ t) ∧ g ∈ (s ⇸ u)) ⇒((f⊗g) ∈ (s ⇸ (t×u))).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u p q H.
+constructor.
+induction H.
+induction H; induction H0.
+apply Membership_laws_28; intuition.
+induction H.
+induction H; induction H0.
+intros.
+inversion H3.
+inversion H4.
+apply injective_projections.
+compute.
+apply H1 with x; intuition.
+compute.
+apply H2 with x; intuition.
 Qed.
 
 Theorem Membership_laws_30: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⤔ t) ∧ g ∈ (s ⤔ u)) ⇒((f⊗g) ∈ (s ⤔ (t×u))).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u p q H.
+constructor.
+induction H.
+induction H; induction H0.
+apply Membership_laws_29; intuition.
+induction H.
+induction H; induction H0.
+intros.
+inversion H3.
+inversion H4.
+assert ( (y0, z0) = (y1, z1)).
+rewrite H6; rewrite H10; intuition.
+assert (y0 = y1 /\ z0 = z1).
+injection H13; intuition.
+apply H2 with z1.
+rewrite <- (proj2 H14); intuition.
+intuition.
 Qed.
 
 Theorem Membership_laws_31: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s → t) ∧ g ∈ (s → u)) ⇒((f⊗g) ∈ (s → (t×u))).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u p q H.
+constructor.
+induction H.
+induction H; induction H0.
+apply Membership_laws_29; intuition.
+induction H.
+induction H; induction H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H3.
+induction H3.
+induction H3.
+induction H1.
+inversion H3.
+constructor.
+exists y; intuition.
+induction H1.
+constructor.
+assert (In (domain f0) x); [ rewrite H2; intuition | ].
+induction H3.
+induction H1.
+induction H3; induction H1.
+exists (x, x0).
+constructor; intuition.
 Qed.
 
 Theorem Membership_laws_32: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ↣ t) ∧ g ∈ (s ↣ u)) ⇒((f⊗g) ∈ (s ↣ (t×u))).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u p q H.
+constructor.
+induction H.
+induction H; induction H0.
+apply Membership_laws_31; intuition.
+induction H.
+induction H; induction H0.
+apply Membership_laws_30; intuition.
 Qed.
+
+(* TODO: this theorem is likely to be false.
+Counterexample (to be checked):
+f={(1,a), (2,b), (3, c), (4,c)}
+g={{(1,alpha), (2,alpha), (3, beta), (4,gamma)}
+f is a total surjection of 1..4 -> a..c
+g is a total surjection of 1..4 -> alpha..gamma
+Their direct product:
+{1 |-> (a,alpha), 2 |-> (b,alpha), 3 |-> (c,beta), 4 |-> (c,gamma) }
+is not a surjection over a..c >< alpha..gamma.
+Indeed, for instance the couple (a,gamma) is in the aforementioned product set,
+but has no antecedent in 1..4.
 
 Theorem Membership_laws_33: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ↠ t) ∧ g ∈ (s ↠ u)) ⇒((f⊗g) ∈ (s ↠ (t×u))).
 Proof.
-intros; constructor; intuition.
+intros S T U s t u p q H.
+constructor.
+induction H.
+induction H; induction H0.
+apply Membership_laws_31; intuition.
+constructor.
+induction H.
+induction H; induction H0.
+induction H1; induction H2.
+apply Membership_laws_29; intuition.
+induction H.
+induction H; induction H0.
+induction H1; induction H2.
+induction H; induction H0.
 Qed.
+*)
 
+(* TODO: this theorem is likely to be false.
+See Membership_laws_33 for an explanation, which would be similar here
 Theorem Membership_laws_34: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⤖ t) ∧ g ∈ (s ⤖ u)) ⇒((f⊗g) ∈ (s ⤖ (t×u))).
 Proof.
 intros; constructor; intuition.
 Qed.
+*)
 
 Theorem Membership_laws_35: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (prj1(s,t) ∈ ((s×t) → s)).
 Proof.
