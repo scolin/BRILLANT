@@ -62,14 +62,28 @@ Theorem associativity_1: forall (U: Type) (a b c: Ensemble U), ((a ∪ b) ∪ c)
 Proof.
 intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-
-
+induction H.
+induction H.
+left; intuition.
+right; left; intuition.
+right; right; intuition.
+induction H.
+left; left; intuition.
+induction H.
+left; right; intuition.
+right; intuition.
 Qed.
 
 Theorem associativity_2: forall (U: Type) (a b c: Ensemble U), ((a ∩ b) ∩ c) = (a ∩ (b ∩ c)).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H.
+constructor; [ intuition | constructor; intuition ].
+induction H.
+induction H0.
+constructor; [ constructor; intuition | intuition ].
 Qed.
 
 Theorem commutativity_1: forall (U: Type) (a b: Ensemble U), (a ∪ b) = (b ∪ a).
