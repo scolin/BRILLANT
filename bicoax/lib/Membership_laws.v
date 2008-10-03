@@ -693,6 +693,7 @@ Qed.
 
 (* TODO: this theorem is likely to be false.
 See Membership_laws_33 for an explanation, which would be similar here
+
 Theorem Membership_laws_34: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⤖ t) ∧ g ∈ (s ⤖ u)) ⇒((f⊗g) ∈ (s ⤖ (t×u))).
 Proof.
 intros; constructor; intuition.
