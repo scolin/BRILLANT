@@ -278,7 +278,6 @@ rewrite <- GenUnion_QuantifiedUnion.
 intuition.
 Qed.
 
-
 (* SC: this proof is oddly long and uses a lot of demorgan laws. It would be interesting to look into this *)
 Theorem QuantifiedIntersection_Union_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   Union (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
@@ -428,6 +427,7 @@ intros.
 generalize (H x H0); intros.
 induction H0; induction H1; intuition.
 Qed.
+
 
 Theorem QuantifiedUnion_Intersection_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   Intersection (QuantifiedUnion s E) (QuantifiedUnion t F) =
