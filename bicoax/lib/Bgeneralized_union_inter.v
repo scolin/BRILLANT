@@ -451,7 +451,7 @@ constructor; exists a; intuition.
 constructor; exists b; intuition.
 Qed.
 
-
+(* TODO: this theorem 
 Theorem QuantifiedIntersection_times_distr: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble V),
   times (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
   QuantifiedIntersection (times s t) (fun c => match c with | (x,y) => times (E x) (F y) end).
@@ -525,7 +525,7 @@ inversion H1.
 compute.
 intuition.
 inversion H1; compute; intuition.
-
+*)
 
 
 
