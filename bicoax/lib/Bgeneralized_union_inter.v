@@ -121,27 +121,163 @@ Qed.
 
 (* The theorems of the section: TODO some *)
 
-Axiom GenIntersection_QuantifiedIntersection: forall (U: Type) (u: Ensemble (Ensemble U)), GenIntersection u = QuantifiedIntersection u (fun y => y).
+Theorem  GenIntersection_QuantifiedIntersection: forall (U: Type) (u: Ensemble (Ensemble U)), GenIntersection u = QuantifiedIntersection u (fun y => y).
+Proof.
+intros U u.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+constructor.
+intros x0 H0.
+induction H.
+apply (H x0 H0).
+induction H.
+constructor.
+intros y0 H0.
+apply H; intuition.
+Qed.
 
-Axiom QuantifiedIntersection_GenIntersection: forall (S T: Type) (s: Ensemble (Ensemble S)) (f: Ensemble S -> Ensemble T), QuantifiedIntersection s f = GenIntersection (range (lambda  s f)).
+Theorem QuantifiedIntersection_GenIntersection: forall (S T: Type) (s:Ensemble S) (f: S -> Ensemble T), QuantifiedIntersection s f = GenIntersection (range (lambda  s f)).
+Proof.
+intros S T s f.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+constructor.
+intros x0 H0.
+induction H.
+induction H0.
+elim H0; intros x0 H1.
+inversion H1.
+rewrite H5; apply H; intuition.
+induction H.
+constructor.
+intros x0 H0.
+apply H.
+constructor.
+exists x0.
+constructor; intuition.
+Qed.
 
-Axiom GenUnion_QuantifiedUnion: forall (U: Type) (u: Ensemble (Ensemble U)), GenUnion u = QuantifiedUnion u (fun y => y).
+Theorem GenUnion_QuantifiedUnion: forall (U: Type) (u: Ensemble (Ensemble U)), GenUnion u = QuantifiedUnion u (fun y => y).
+Proof.
+intros U u.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+constructor.
+induction H.
+induction H.
+exists x0; intuition.
+induction H.
+induction H.
+constructor.
+exists x; intuition.
+Qed.
 
-Axiom QuantifiedUnion_GenUnion: forall (S T: Type) (s: Ensemble (Ensemble S)) (f: Ensemble S -> Ensemble T), QuantifiedUnion s f = GenUnion (range (lambda  s f)).
+Theorem QuantifiedUnion_GenUnion: forall (S T: Type) (s: Ensemble S) (f: S -> Ensemble T), QuantifiedUnion s f = GenUnion (range (lambda  s f)).
+Proof.
+intros S T s f.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+constructor.
+induction H.
+induction H.
+exists (f x).
+split; [ constructor; exists x; constructor; intuition | intuition ].
+induction H.
+induction H.
+elim H; intros H0 H1.
+induction H0.
+induction H0.
+constructor.
+exists x0.
+inversion H0.
+split; [ intuition | rewrite <- H5; intuition].
+Qed.
 
-Axiom QuantifiedIntersection_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
+Theorem QuantifiedIntersection_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
  (QuantifiedIntersection (QuantifiedUnion s E) F) =
  (QuantifiedIntersection s (fun x => (QuantifiedIntersection (E x) F))).
+Proof.
+intros S T U s E F.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+constructor; intros x H0.
+constructor.
+intros x0 H1.
+apply H.
+constructor.
+exists x; intuition.
+induction H.
+constructor.
+intros x H0.
+induction H0.
+induction H0.
+generalize (H x (proj1 H0)).
+intros H1.
+induction H1.
+apply H1; intuition.
+Qed.
 
-Axiom QuantifiedUnion_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
+Theorem QuantifiedUnion_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
  (QuantifiedUnion (QuantifiedUnion s E) F) =
  (QuantifiedUnion s (fun x => (QuantifiedUnion (E x) F))).
+Proof.
+intros S T U s E F.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H.
+elim H; intros H0 H1.
+induction H0.
+induction H0.
+constructor.
+exists x.
+split; [ intuition | constructor; exists y0; intuition].
+induction H.
+induction H.
+elim H; intros H0 H1; induction H1.
+induction H1.
+constructor.
+exists x0.
+split; [ constructor; exists x; intuition | intuition ].
+Qed.
 
-Axiom GenIntersection_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+Theorem GenIntersection_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
   (GenIntersection (QuantifiedUnion s E)) = QuantifiedIntersection s (fun x => GenIntersection (E x)).
+Proof.
+intros S T s E.
+rewrite GenIntersection_QuantifiedIntersection.
+rewrite QuantifiedIntersection_QuantifiedUnion_assoc.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+intros.
+rewrite GenIntersection_QuantifiedIntersection.
+apply H; intuition.
+induction H0.
+constructor.
+intros.
+rewrite <- GenIntersection_QuantifiedIntersection.
+apply H; intuition.
+Qed.
 
-Axiom GenUnion_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+Theorem GenUnion_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
   (GenUnion (QuantifiedUnion s E)) = QuantifiedUnion s (fun x => GenUnion (E x)).
+Proof.
+intros S T s E.
+rewrite GenUnion_QuantifiedUnion.
+rewrite QuantifiedUnion_QuantifiedUnion_assoc.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+induction H.
+exists x.
+split; [ intuition | ].
+rewrite GenUnion_QuantifiedUnion.
+apply (proj2 H); intuition.
+induction H0.
+constructor.
+induction H.
+exists x.
+split; [ intuition | ].
+rewrite <- GenUnion_QuantifiedUnion.
+intuition.
+Qed.
+
 
 Axiom QuantifiedIntersection_Union_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   Union (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
