@@ -145,80 +145,213 @@ Qed.
 
 Theorem distributivity_1: forall (U: Type) (a b c: Ensemble U), (a ∩ (b ∪ c)) = ((a ∩ b) ∪ (a ∩ c)).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H0.
+left; constructor; intuition.
+right; constructor; intuition.
+induction H; induction H.
+constructor; [ intuition | left; intuition ].
+constructor; [ intuition | right; intuition ].
 Qed.
 
 Theorem distributivity_2: forall (U: Type) (a b c: Ensemble U), (a ∪ (b ∩ c)) = ((a ∪ b) ∩ (a ∪ c)).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+constructor; left; intuition.
+induction H.
+constructor; right; intuition.
+induction H.
+induction H.
+left; intuition.
+induction H0.
+left; intuition.
+right; constructor; intuition.
 Qed.
 
 Theorem distributivity_3: forall (U: Type) (a b c: Ensemble U), (a ∖ (b ∪ c)) = ((a ∖ b) ∩ (a ∖ c)).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+constructor; constructor.
+intuition.
+intros H1; apply H0; left; intuition.
+intuition.
+intros H1; apply H0; right; intuition.
+induction H.
+induction H; induction H0.
+constructor.
+intuition.
+intros H3; induction H3; [ apply H1; intuition | apply H2; intuition ].
 Qed.
 
 Theorem distributivity_4: forall (U: Type) (a b c: Ensemble U), (a ∖ (b ∩ c)) = ((a ∖ b) ∪ (a ∖ c)).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+assert ( ~(In b x) \/ ~(In c x)).
+apply not_and_or.
+intros H1; apply H0; constructor; intuition.
+induction H1.
+left; constructor; intuition.
+right; constructor; intuition.
+induction H; induction H.
+constructor.
+intuition.
+intros H1; induction H1; apply H0; intuition.
+constructor.
+intuition.
+intros H1; induction H1; apply H0; intuition.
 Qed.
 
 Theorem distributivity_5: forall (U: Type) (a b c: Ensemble U), (a ∖ (b ∖ c)) = ((a ∖ b) ∪ (a ∩ c)).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+assert (~(In b x) \/ (In c x)).
+apply imply_to_or.
+intros.
+apply NNPP; intros H2.
+apply H0.
+constructor; intuition.
+induction H1.
+left; constructor; intuition.
+right; constructor; intuition.
+induction H; induction H.
+constructor.
+intuition.
+intros H1; apply H0.
+induction H1; intuition.
+constructor.
+intuition.
+intros H1.
+induction H1; contradiction.
 Qed.
 
 Theorem distributivity_6: forall (U: Type) (a b c: Ensemble U), ((a ∪ b) ∖ c) = ((a ∖ c) ∪ (b ∖ c)).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H.
+left; constructor; intuition.
+right; constructor; intuition.
+induction H; induction H.
+constructor.
+left; intuition.
+intuition.
+constructor.
+right; intuition.
+intuition.
 Qed.
 
 Theorem distributivity_7: forall (U: Type) (a b c: Ensemble U), ((a ∩ b) ∖ c) = ((a ∖ c) ∩ b).
 Proof.
-intros U a b.
+intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H; induction H.
+constructor; [ constructor; intuition | intuition].
+induction H; induction H.
+constructor; [ constructor; intuition | intuition ].
 Qed.
 
 Theorem distributivity_8: forall (U V: Type) (a b: Ensemble U) (t: Ensemble V), ((a ∪ b) × t) = ((a × t) ∪ (b × t)).
 Proof.
-intros U a b.
+intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H.
+left; constructor; intuition.
+right; constructor; intuition.
+induction H.
+induction H; constructor; [ left; intuition | intuition ].
+induction H; constructor; [ right; intuition | intuition ].
 Qed.
 
 Theorem distributivity_9: forall (U V: Type) (a b: Ensemble U) (t: Ensemble V), ((a ∩ b) × t) = ((a × t) ∩ (b × t)).
 Proof.
-intros U a b.
+intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H.
+constructor; constructor; intuition.
+induction H.
+inversion H.
+inversion H0.
+assert (a0 = a1).
+assert ((a0, b0) = (a1, b1)).
+rewrite H3; rewrite H6; intuition.
+injection H7; intuition.
+constructor.
+constructor; [ intuition | rewrite H7; intuition ].
+intuition.
 Qed.
 
 Theorem distributivity_10: forall (U V: Type) (a b: Ensemble U) (t: Ensemble V), ((a ∖ b) × t) = ((a × t) ∖ (b × t)).
 Proof.
-intros U a b.
+intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H.
+constructor.
+constructor; intuition.
+intros H2; apply H1; inversion H2; intuition.
+induction H.
+induction H.
+constructor.
+constructor.
+intuition.
+intros H2; apply H0; constructor; intuition.
+intuition.
 Qed.
 
 Theorem distributivity_11: forall (U V: Type) (a b: Ensemble U) (t: Ensemble V), (t × (a ∪ b)) = ((t × a) ∪ (t × b)).
 Proof.
-intros U a b.
+intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H0.
+left; constructor; intuition.
+right; constructor; intuition.
+induction H; induction H.
+constructor; [ intuition | left; intuition ].
+constructor; [ intuition | right; intuition ].
 Qed.
 
 Theorem distributivity_12: forall (U V: Type) (a b: Ensemble U) (t: Ensemble V), (t × (a ∩ b)) = ((t × a) ∩ (t × b)).
 Proof.
-intros U a b.
+intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H0.
+constructor; constructor; intuition.
+induction H.
+induction H; inversion H0.
+constructor; intuition.
 Qed.
 
 Theorem distributivity_13: forall (U V: Type) (a b: Ensemble U) (t: Ensemble V), (t × (a ∖ b)) = ((t × a) ∖ (t × b)).
 Proof.
-intros U a b.
+intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+induction H.
+induction H0.
+constructor.
+constructor; intuition.
+intros H2; apply H1; inversion H2; intuition.
+induction H.
+induction H.
+constructor.
+intuition.
+constructor.
+intuition.
+intros H2; apply H0; constructor; intuition.
 Qed.
 
 Theorem double_complementation_1: forall (U: Type) (s a: Ensemble U), Included a s -> a = (s ∖ (s ∖ a)).
