@@ -1,10 +1,9 @@
 MACHINE Monotonicity_laws_04
 SETS Typing_set
-CONSTANTS ss,tt,uu,vv
+CONSTANTS ss,tt,vv
 PROPERTIES 
   ss <: Typing_set
 & tt <: Typing_set
-& uu <: Typing_set
 & vv <: Typing_set
-ASSERTIONS (uu <: ss & vv <: tt) => (uu --> vv <: ss --> tt)
+ASSERTIONS (vv <: tt) => (ss --> vv <: ss --> tt)
 END
