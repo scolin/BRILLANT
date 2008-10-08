@@ -4,14 +4,90 @@ Open Scope eB_scope.
 
 Theorem Equality_laws_compose_01: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U)(p: Ensemble (T*U)) (q: Ensemble (T*U)) (r: Ensemble (S*T)), (p ∈ (t ↔ u) ∧ q ∈ (t ↔ u) ∧  r ∈ (s ⤀ t) ∧ (r;p) = (r;q)) ⇒(p = q).
 Proof.
-intros S T s t u r H.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+intros S T U s t u p q r H.
+decompose [and] H; clear H.
+assert (Same_set (S*U) (composition r p) (composition r q)).
+rewrite H1; intuition.
+induction H.
+induction H3.
+
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H6.
+
+induction x.
+induction H0; induction H0.
+generalize (H0 (a,b) H6); intros.
+inversion H7.
+generalize (H5 a H10); intros.
+inversion H12.
+assert (In (composition f X) (x,b)).
+constructor; exists a; intuition.
+generalize (H (x,b) H14); intros.
+inversion H15.
+inversion H17.
+assert (x0=a).
+induction H3.
+apply H20 with x; intuition.
+rewrite <- H20; intuition.
+
+induction x.
+induction H4; induction H4.
+generalize (H4 (a,b) H6); intros.
+inversion H7.
+generalize (H5 a H10); intros.
+inversion H12.
+assert (In (composition f X) (x,b)).
+constructor; exists a; intuition.
+generalize (H2 (x,b) H14); intros.
+inversion H15.
+inversion H17.
+assert (x0=a).
+induction H3.
+apply H20 with x; intuition.
+rewrite <- H20; intuition.
 Qed.
 
 Theorem Equality_laws_compose_02: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U)(p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ r∼ ∈ (u ⤀ t) ∧ (p;r) = (q;r)) ⇒(p = q).
 Proof.
-intros S T s t u r H.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+intros S T U s t u p q r H.
+decompose [and] H; clear H.
+assert (Same_set (S*U) (composition p r) (composition q r)).
+rewrite H1; intuition.
+induction H.
+inversion_clear H3.
+
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H8.
+
+induction x.
+induction H2; induction H2.
+generalize (H2 (a,b) H8); intros.
+inversion H3.
+generalize (H7 b H12); intros.
+inversion H13.
+assert (In (composition X r) (a,x)).
+inversion H14; constructor; exists b; intuition.
+generalize (H (a,x) H15); intros.
+inversion H16.
+inversion H18.
+assert (x0=b).
+inversion H6.
+apply H22 with x; [ constructor; intuition | intuition ].
+rewrite <- H21; intuition.
+
+induction x.
+induction H5; induction H3.
+generalize (H3 (a,b) H8); intros.
+inversion H5.
+generalize (H7 b H12); intros.
+inversion H13.
+assert (In (composition X r) (a,x)).
+inversion H14; constructor; exists b; intuition.
+generalize (H0 (a,x) H15); intros.
+inversion H16.
+inversion H18.
+assert (x0=b).
+inversion H6.
+apply H22 with x; [ constructor; intuition | intuition ].
+rewrite <- H21; intuition.
 Qed.
 
 Theorem Equality_laws_compose_03: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (T*U)) (q: Ensemble (U*V)) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (u ↔ v)) ⇒((r;(p;q)) = ((r;p);q)).
