@@ -4,20 +4,65 @@ Open Scope eB_scope.
 
 Theorem Equality_laws_image_01: forall (S T V: Type) (s: Ensemble S) (t: Ensemble T) (v: Ensemble V) (p: Ensemble (S*T)) (q: Ensemble (T*V)) (u: Ensemble S), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ v) ∧ u ⊆ s ) ⇒((p;q)[u] = q[p[u]]).
 Proof.
-intros S T s t u r H.
+intros S T V s t v p q u H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+inversion H0.
+induction H1.
+inversion H3.
+inversion H5.
+compute; apply image_intro with x1.
+split; [ | intuition ].
+compute; apply image_intro with x0.
+intuition.
+
+inversion H0.
+induction H1.
+inversion H1.
+induction H4.
+compute; apply image_intro with x1.
+split; [ assumption | ].
+constructor; exists x0; intuition.
 Qed.
 
 Theorem Equality_laws_image_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble S), (r ∈ (s ↔ t) ∧ r∼ ∈ (t ⇸ s) ∧ u ⊆ domain(r)) ⇒((r;r∼)[u] = u ).
 Proof.
-intros S T s t u r H.
+intros S T s t r u H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+inversion H0.
+induction H1.
+inversion H3.
+inversion H5.
+assert (x=x0).
+decompose [and] H.
+inversion H11.
+apply H12 with x1; [ | constructor] ; intuition.
+rewrite H8; assumption.
+
+compute; apply image_intro with x.
+split; [ assumption | ].
+decompose [and] H.
+generalize (H2 x H0); intros H5.
+inversion H5.
+inversion H1.
+constructor; exists x0; split; [ | constructor ]; assumption.
 Qed.
 
 Theorem Equality_laws_image_03: forall (S: Type) (s: Ensemble S) (u: Ensemble S) (v: Ensemble S), (u ⊆ s ∧ v ⊆ s) ⇒(id(u)[v] = u ∩ v).
 Proof.
-intros S T s t u r H.
+intros S s u v H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+induction H0.
+inversion H1.
+inversion H4.
+split; [ assumption | rewrite <- H5; assumption ].
+
+induction H0.
+compute; apply image_intro with x.
+split; [ assumption | constructor; [ constructor; assumption | reflexivity ] ].
 Qed.
 
 Theorem Equality_laws_image_04: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble S) (v: Ensemble S), (u ⊆ s ∧ r ∈ (s ↔ t) ∧ v ⊆ s) ⇒((u ◁ r)[v] = r[u ∩ v]).
