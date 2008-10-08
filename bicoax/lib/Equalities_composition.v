@@ -398,122 +398,476 @@ Qed.
 
 Theorem Equality_laws_compose_16: forall (S T V: Type) (s: Ensemble S) (t: Ensemble T) (v: Ensemble V) (r: Ensemble (S*T)) (u: Ensemble T), (r ∈ (s ↔ t) ∧ u ⊆ t) ⇒((r;(u × v)) = r∼[u] × v ).
 Proof.
-intros S T s t u r H.
+intros S T V s t v r u H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H2.
+constructor; [ compute; apply image_intro with x | assumption ].
+split; [ assumption | constructor; assumption ].
+
+induction H0.
+induction H0.
+induction H0.
+inversion H2.
+constructor; exists x.
+split; [ assumption | constructor; assumption ].
 Qed.
 
 Theorem Equality_laws_compose_17: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V)(p: Ensemble (T*U)) (q: Ensemble (T*V)) (f: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (t ↔ v) ) ⇒((f;(p ⊗ q)) = (f;p) ⊗ (f;q) ).
 Proof.
-intros S T s t u r H.
+intros S T U V s t u v p q f H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H2.
+constructor; constructor; exists x; intuition.
+
+decompose [and] H.
+induction H3.
+induction H0.
+inversion H0; inversion H5.
+inversion H7; inversion H10.
+assert (x0 = x1); [ apply H3 with x; intuition | ].
+constructor; exists x0.
+split; [ intuition | ].
+constructor; [ intuition | rewrite H14; intuition ].
 Qed.
 
 Theorem Equality_laws_compose_18: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble S), (u ⊆ s ∧ r ∈ (s ↔ t) ) ⇒((id(u);r) = u ◁ r).
 Proof.
-intros S T s t u r H.
+intros S T s t r u H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+inversion H5.
+constructor; [ rewrite H6; assumption | assumption ].
+
+induction H0.
+constructor; exists x.
+split; [ constructor; [ constructor; assumption | reflexivity ] | assumption ].
 Qed.
 
 Theorem Equality_laws_compose_19: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒((id(s);r) = r).
 Proof.
-intros S T s t u r H.
+intros S T s t r H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+rewrite H6; assumption.
+
+induction x.
+constructor; exists a.
+split; [ | assumption ].
+constructor.
+repeat (induction H).
+generalize (H (a,b) H0); intros H1; inversion H1; constructor; assumption.
+reflexivity.
 Qed.
 
 Theorem Equality_laws_compose_20: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (r: Ensemble (T*S)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ) ⇒(((u ◁ p);r) = u ◁ (p;r)).
 Proof.
-intros S T s t u r H.
+intros S T s t p r u H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+constructor; [ constructor; exists x; intuition | assumption ].
+
+induction H0.
+inversion H0.
+inversion H3.
+constructor; exists x0.
+split; [ constructor; intuition | intuition ].
 Qed.
 
 Theorem Equality_laws_compose_21: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (r: Ensemble (T*U)) (v: Ensemble T), (p ∈ (s ↔ t) ∧ v ⊆ t ∧ r ∈ (t ↔ u) ) ⇒(((p ▷ v);r) = (p;(v ◁ r))).
 Proof.
-intros S T s t u r H.
+intros S T U s t u p r v H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+constructor; exists x.
+split; [ assumption | constructor; intuition ].
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H2.
+constructor; exists x.
+split; [ constructor; assumption | assumption ].
 Qed.
 
 Theorem Equality_laws_compose_22: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (r: Ensemble (T*S)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ) ⇒(((u ⩤ p);r) = u ⩤ (p;r)).
 Proof.
-intros S T s t u r H.
+intros S T s t p r u H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+constructor; [ constructor; exists x; intuition | assumption ].
+
+induction H0.
+inversion H0.
+inversion H3.
+constructor; exists x0.
+split; [ constructor; intuition | intuition ].
 Qed.
 
 Theorem Equality_laws_compose_23: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (r: Ensemble (T*U)) (v: Ensemble T), (p ∈ (s ↔ t) ∧ v ⊆ t ∧ r ∈ (t ↔ u) ) ⇒(((p ⩥ v);r) = (p;(v ⩤ r))).
 Proof.
-intros S T s t u r H.
+intros S T U s t u p r v H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+constructor; exists x.
+split; [ assumption | constructor; intuition ].
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H2.
+constructor; exists x.
+split; [ constructor; assumption | assumption ].
 Qed.
 
 Theorem Equality_laws_compose_24: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ range(q) ⊆ domain(r)) ⇒(((p ⥷ q);r) = (p;r) ⥷ (q;r)).
 Proof.
-intros S T s t u r H.
+intros S T U s t u p q r H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+induction H4.
+constructor.
+left.
+split.
+constructor; exists x; intuition.
+intros H6; apply (proj2 H4).
+induction H6; inversion H6.
+inversion H7.
+inversion H9.
+constructor; exists x2; intuition.
+constructor.
+right.
+constructor; exists x; intuition.
+
+induction H0; induction H0.
+induction H0.
+inversion H0.
+inversion H3.
+constructor; exists x0.
+split; [ constructor | intuition ].
+left.
+split; [ intuition | ].
+intros H6; apply H1.
+induction H6.
+inversion H6.
+assert (In (domain r) x).
+decompose [and] H.
+apply H9.
+constructor; exists a0; assumption.
+induction H8.
+inversion H8.
+constructor; exists x.
+constructor; exists a1; intuition.
+induction H0.
+inversion H0.
+constructor; exists x0.
+split; [ | intuition ].
+constructor; right; intuition.
 Qed.
 
 Theorem Equality_laws_compose_25: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u)) ⇒(((p ∪ q);r) = (p;r) ∪ (q;r)).
 Proof.
-intros S T s t u r H.
+intros S T U s t u r p q H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+left; constructor; exists x; intuition.
+right; constructor; exists x; intuition.
+
+induction H0; induction H0; inversion H0; constructor; exists x.
+split; [ left; intuition | intuition ].
+split; [ right; intuition | intuition ].
 Qed.
 
 Theorem Equality_laws_compose_26: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ r∼ ∈ (u ⇸ t)) ⇒(((p ∩ q);r) = (p;r) ∩ (q;r)).
 Proof.
-intros S T s t u r H.
+intros S T U s t u p q r H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+split; constructor; exists x; intuition.
+
+induction H0.
+decompose [and] H.
+inversion H3.
+inversion H0; inversion H1.
+inversion H9; inversion H11.
+assert ((a,c) = (a0,c0)).
+rewrite H12; rewrite H10; reflexivity.
+injection H15; intros.
+assert (x0 = x1).
+apply H7 with c.
+intuition.
+constructor; intuition.
+rewrite H16; constructor; intuition.
+constructor; exists x0.
+split; [ | intuition ].
+split; [ intuition | rewrite H17; rewrite H18; intuition ].
 Qed.
 
 Theorem Equality_laws_compose_27: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ r∼ ∈ (u ⇸ t)) ⇒(((p ∖ q);r) = (p;r) ∖ (q;r)).
 Proof.
-intros S T s t u r H.
+intros S T U s t u p q r H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+induction H1.
+split.
+constructor; exists x; intuition.
+intros H4; apply H3.
+inversion H4.
+inversion H6.
+assert (x=x0).
+decompose [and] H.
+inversion H10.
+apply H14 with c.
+constructor; assumption.
+constructor; intuition.
+rewrite H9; intuition.
+
+induction H0.
+induction H0.
+inversion H0.
+constructor; exists x.
+split; [ | intuition ].
+constructor.
+intuition.
+intros H3; apply H1.
+constructor; exists x; intuition.
 Qed.
 
 Theorem Equality_laws_compose_28: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (x: S) (y: T) (r: Ensemble (T*U)), (x ∈ s ∧ y ∈ t ∧ r ∈ (t ↔ u)) ⇒(((Singleton (x↦y));r )= ((Singleton x) × r[(Singleton y)])).
 Proof.
-intros S T s t u r H.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+intros S T U s t u x y r H.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros z H0.
+
+inversion H0.
+inversion H1.
+induction H3.
+inversion H3.
+constructor.
+intuition.
+compute; apply image_intro with x0.
+split; [ intuition | assumption ].
+
+induction H0.
+inversion H1.
+induction H2.
+inversion H2.
+inversion H0.
+constructor; exists x0.
+split; [ intuition | assumption ].
 Qed.
 
 Theorem Equality_laws_compose_29: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ p = ∅) ⇒((p;r) = ∅).
 Proof.
-intros S T s t u r H.
+intros S T U s t u p r H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+decompose [and] H.
+induction H0.
+inversion H0.
+assert (In (Empty_set _) (a,x)).
+rewrite <- H2; intuition.
+contradiction.
+
+contradiction.
 Qed.
 
 Theorem Equality_laws_compose_30: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble U) (v: Ensemble S), (v ⊆ s ∧ r ∈ (s ↔ t) ) ⇒(((u × v);r) = u × r[v]).
 Proof.
-intros S T s t u r H.
+intros S T V s t r u v H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+constructor; [ assumption | compute; apply image_intro with x ].
+intuition.
+
+induction H0.
+induction H1.
+induction H1.
+constructor; exists x.
+split; [ constructor; assumption | assumption ].
 Qed.
 
 Theorem Equality_laws_compose_31: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ⇸ t)) ⇒((f∼;f) = id(range(f)) ).
 Proof.
-intros S T s t u r H.
+intros S T s t f H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1.
+constructor; [ constructor; constructor; exists x; assumption | ].
+induction H.
+apply H6 with x; intuition.
+
+induction H0.
+inversion H0.
+induction H4; induction H5.
+inversion H4; inversion H5.
+rewrite <- H1.
+constructor; exists x.
+split; [ constructor; assumption | assumption ].
 Qed.
 
 Theorem Equality_laws_compose_32: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ r∼ ∈ (t ⇸ s)) ⇒((r;r∼) = id(domain(r))).
 Proof.
-intros S T s t u r H.
+intros S T s t r H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H2.
+constructor; [ constructor; constructor; exists x; assumption | ].
+induction H.
+inversion H6.
+apply H8 with x.
+constructor; assumption.
+assumption.
+
+induction H0.
+inversion H0.
+induction H4; induction H5.
+inversion H4; inversion H5.
+rewrite <- H1.
+constructor; exists x.
+split; [ assumption | constructor; assumption ].
 Qed.
 
 Theorem Equality_laws_compose_33: forall (S: Type) (s: Ensemble S)(u: Ensemble S) (v: Ensemble S), (u ⊆ s ∧ v ⊆ s) ⇒((id(u);id(v)) =  id(u ∩ v)).
 Proof.
-intros S T s t u r H.
+intros S s u v H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+induction H0.
+inversion H0.
+induction H1.
+inversion H1; inversion H2.
+inversion H5; inversion H9.
+constructor.
+constructor.
+split; [ assumption | rewrite H6; assumption ].
+split; [ rewrite <- H10; assumption | assumption ].
+transitivity x; assumption.
+
+induction H0.
+inversion H0.
+induction H4; induction H5.
+constructor; exists a0.
+split.
+constructor. 
+constructor; [assumption | rewrite H2; assumption ].
+rewrite H2; reflexivity.
+constructor.
+constructor; [ rewrite H2; assumption | assumption ].
+rewrite H2; rewrite <- H1; reflexivity.
 Qed.
 
 Theorem Equality_laws_compose_34: forall (S T U V W Z: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (z: Ensemble Z) (p: Ensemble (S*T)) (q: Ensemble (U*V)) (h: Ensemble (T*W)) (k: Ensemble (V*Z)), (p ∈ (s ↔ t) ∧ q ∈ (u ↔ v) ∧ h ∈ (t ↔ w) ∧ k ∈ (v ↔ z) ) ⇒(((p ∥ q);(h ∥ k)) = ((p;h) ∥ (q;k))).
 Proof.
-intros S T s t u r H.
+intros S T U V W Z s t u v w z p q h k H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+inversion H0.
+inversion H1.
+induction H3.
+inversion H3; inversion H4.
+assert ((z0,w0)=(x2,y0)).
+rewrite H6; rewrite H9; reflexivity.
+injection H13; intros.
+constructor.
+constructor; exists x2.
+split; [ rewrite <- H15; assumption | assumption ].
+constructor; exists y0.
+split; [ rewrite <- H14; assumption | assumption ].
+
+inversion H0.
+inversion H1; inversion H2.
+inversion H5; inversion H8.
+induction H10; induction H11.
+constructor.
+exists (x1, x2).
+split.
+constructor; assumption.
+constructor; assumption.
 Qed.
 
 Theorem Equality_laws_compose_35: forall (S T U V W: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*U)) (h: Ensemble (T*V)) (k: Ensemble (U*W)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ u) ∧ h ∈ (t ↔ v) ∧ k ∈ (u ↔ w)) ⇒(((p ⊗ q);(h ∥ k)) = (p;h) ⊗ (q;k)).
 Proof.
-intros S T s t u r H.
+intros S T U V W s t u v w p q h k H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+
+inversion H0.
+inversion H1.
+induction H3.
+inversion H3; inversion H4.
+assert ((y,z) = (x2, y0)).
+rewrite H6; rewrite H9; reflexivity.
+injection H13; intros.
+constructor.
+constructor; exists x2.
+split; [ rewrite <- H15; assumption | assumption ].
+constructor; exists y0.
+split; [ rewrite <- H14; assumption | assumption ].
+
+inversion H0.
+inversion H1; inversion H2.
+inversion H5; inversion H8.
+induction H10; induction H11.
+constructor.
+exists (x1, x2).
+split.
+constructor; assumption.
+constructor; assumption.
 Qed.
 
 
