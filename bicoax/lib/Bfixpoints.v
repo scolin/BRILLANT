@@ -145,6 +145,7 @@ assumption.
 Qed.
 
 
+(*
 Theorem fix_lower_bound: forall (S:Type) (s t: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (t_inc_s: (Included t s)), Included (app f t (fixpoint_applicability S s t f t_inc_s total_f)) t ->
   Included (Bfix s f) t.
@@ -248,6 +249,6 @@ intros.
 
 
 Qed.
-
+*)
 
 
