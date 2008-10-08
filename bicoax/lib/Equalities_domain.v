@@ -176,8 +176,6 @@ compute; apply image_intro with x.
 split; [ assumption | constructor; assumption ].
 Qed.
 
-(* TODO: move this theorem elsewhere *)
-
 Theorem Equality_laws_dom_10: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(domain(p ⥷ q) = domain(p) ∪ domain(q)).
 Proof.
 intros S T s t p q H.
