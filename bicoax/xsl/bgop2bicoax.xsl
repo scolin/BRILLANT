@@ -1022,7 +1022,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="NatSetRange">
- <xsl:text>(inverval </xsl:text>
+ <xsl:text>(interval </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
