@@ -278,7 +278,10 @@ rewrite <- GenUnion_QuantifiedUnion.
 intuition.
 Qed.
 
-(* SC: this proof is oddly long and uses a lot of demorgan laws. It would be interesting to look into this *)
+(* SC: this proof is oddly long and uses a lot of demorgan laws. It would be interesting to look into this 
+It looks like I forgot a non-emptiness hypothesis accidentally, but I could prove this theorem. This actually 
+makes this theorem much more interesting.
+*)
 Theorem QuantifiedIntersection_Union_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   Union (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
   QuantifiedIntersection (times s t) (fun c => match c with | (x,y) => Union (E x) (F y) end).
@@ -403,7 +406,6 @@ constructor; exists a; intuition.
 constructor; exists b; intuition.
 Qed.
 
-(* TODO: this theorem *) 
 (* SC: oddly enough, this theorem seem to require a non-emptiness hypothesis, while the other
 distributivity theorem about quantified intersection does not. *)
 Theorem QuantifiedIntersection_times_distr: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble V) (times_non_empty: (times s t) <> (Empty_set (S*T))),
@@ -412,6 +414,7 @@ Theorem QuantifiedIntersection_times_distr: forall (S T U V: Type) (s: Ensemble 
 Proof.
 intros S T U V s t E F times_not_empty.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+
 induction H.
 induction H.
 induction H0.
@@ -419,7 +422,6 @@ constructor.
 intros.
 induction H1.
 constructor; [ apply H; intuition | apply H0; intuition ].
-
 
 induction H.
 induction y.
@@ -436,209 +438,7 @@ constructor; intros.
 assert (In (times s t) (a1,x)); [ constructor; assumption | ].
 generalize (H (a1,x) H3); intros.
 inversion H4; intuition.
-
-
-generalize (H x H0); intros.
-induction x.
-induction H1.
-constructor.
-constructor.
-intros.
-
-
-assert (forall x, (In s (fst x) /\ In t (snd x)) -> (In (E (fst x)) a /\ In (F (snd x)) b)).
-intros.
-assert (In (times s t) x).
-induction x; constructor; intuition.
-generalize (H x H1); intros.
-induction x.
-inversion H2; intuition.
-assert (forall x, ((In s (fst x) /\ In t (snd x)) -> In (E (fst x)) a) /\ ((In s (fst x) /\ In t (snd x)) -> In (F (snd x)) b)).
-intros.
-induction x.
-split; intros; generalize (H0 _ H1); intros; intuition.
-generalize (proj1 (forall_associativity _ _ _) H1); intros.
-assert (In (QuantifiedIntersection s E) a /\ In (QuantifiedIntersection t F) b).
-apply NNPP.
-intros H3.
-generalize (not_and_or _ _ H3); intros.
-assert (~~(forall x, In (times s t) x -> In (let (x0,x1):=x in (times (E x0) (F x1))) (a,b))).
-intuition.
-apply H5.
-apply ex_not_not_all.
-induction H4.
-apply NNPP; intros H6; apply H4.
-constructor.
-intros.
-apply NNPP; intros H8.
-apply H6.
-
-
-
-
-generalize ().
-
-
-
-cut (forall x, In (times s t) x -> (In (E (fst x)) a /\ In (F (snd x)) b)).
-intros.
-cut (forall x, (In (times s t) x -> (In (E (fst x)) a)) /\ (In (times s t) x -> (In (F (snd x)) b))).
-intros.
-cut ((forall x0, In s x0 -> In (E x0) a) /\ (forall x1, In t x1 -> In (F x1) b)).
-intros.
-cut (In (QuantifiedIntersection s E) a /\ In (QuantifiedIntersection t F) b).
-intros.
-constructor; intuition.
-apply NNPP.
-intros H3.
-generalize (not_and_or _ _ H3); intros.
-induction H4.
-apply H4; constructor; intuition.
-apply H4; constructor; intuition.
-assert (forall x0, (In s x0 -> (In (E x0) a /\ (forall x1, In t x1 -> In (F x1) b)))).
-assert (forall x0 , (In s x0 -> (forall x1, In t x1 -> (In (E x0) a) /\ In (F x1) b))).
-intros.
-assert (In (times s t) (x0,x1)); [ constructor; assumption | ].
-generalize (H0 (x0,x1) H4); intros.
-intuition.
-apply NNPP.
-intros H3.
-assert (~~(forall x0 , (In s x0 -> (forall x1, In t x1 -> (In (E x0) a) /\ In (F x1) b)))).
-intuition.
-apply H4.
-apply ex_not_not_all.
-generalize (not_all_ex_not _ _ H3); intros.
-induction H5.
-generalize ((proj1 (de_Morgan_not_implies_and _ _)) H5); intros.
-exists x.
-induction H6.
-intros H8.
-generalize (H8 H6); intros.
-assert (~~(forall x1, In t x1 -> (In (E x) a) /\ In (F x1) b)).
-intuition.
-apply H10.
-apply ex_not_not_all.
-generalize (not_and_or _ _ H7); intros.
-
-
-
-
-
-intuition.
-
-
-
-apply (not_ex_not_all S (fun x0 => forall x1, (In s x0 -> In (E x0) a) /\ (In t x1 -> In (F x1) b))).
-
-
-intros H2.
-induction H2.
-apply H2.
-apply not_ex_not_all.
-intros H3.
-induction H3.
-apply H3.
-assert (In s x \/ ~(In s x)); [ apply classic | ].
-induction H4.
-assert (In t x0 \/ ~(In t x0)); [ apply classic | ].
-induction H5.
-assert (In (times s t) (x,x0)); [ constructor; assumption | ].
-generalize (H0 (x,x0) H6).
-intuition.
-
-
-compute.
-red.
-
-
-intuition.
-
-
-intros.
-
-intros.
-
-
-apply NNPP.
-intros H2.
-assert (~~(forall x, (In (times s t) x -> (In (E (fst x)) a)) /\ (In (times s t) x -> (In (F (snd x)) b)))).
-intuition.
-apply H3.
-apply ex_not_not_all.
-generalize (not_and_or _ _ H2).
-intros.
-
-
-apply or_not_and.
-
-
-induction H2.
-generalize (not
-
-constructor.
-
-
-assert (forall x, In (times s t) x -> (In (E (fst x)) a /\ In (F (snd x)) b)).
-intros.
-generalize (H x H0); intros.
-induction H0.
-inversion H1.
-compute in H1 |- *; intuition.
-assert (forall x, (In (times s t) x -> (In (E (fst x)) a)) /\ (In (times s t) x -> (In (F (snd x)) b))).
-split; intros H1; generalize (H0 x H1); intuition.
-generalize (proj1 (forall_associativity (S*T) (fun x => (In (times s t) x -> (In (E (fst x)) a))) (fun x => (In (times s t) x -> (In (F (snd x)) b)))) H1).
-intros.
-assert ((forall x0, In s x0 -> In (E x0) a) /\ (forall x1, In t x1 -> In (F x1) b)).
-induction H2.
-assert (forall x0 x1, (In s x0 -> In (E x0) a) /\ (In t x1 -> In (F x1) b)).
-intros.
-assert ((In (times s t) (x0,x1)) \/ ~ (In (times s t) (x0,x1))).
-apply classic.
-induction H4.
-generalize (H2 (x0,x1) H4); intros.
-generalize (H3 (x0,x1) H4); intros.
-compute in * |- *; intuition.
-assert (~(In s x0) \/ ~(In t x1)).
-apply not_and_or.
-intros H5; apply H4.
-constructor; intuition.
-induction H5.
-split; [ intros; contradiction | ].
-
-
-apply NNPP.
-intros H5.
-apply H4.
-generalize (not_and_or (In s x0 -> In (E x0) a) (In t x1 -> In (F x1) b) H5).
-intros.
-
-constructor.
-induction H6.
-
-
-
-assert ((In s x0 /\ In t x1) -> (In (E x0) a /\ In (F x1) b)).
-intros.
-induction H4.
-assert (In (times s t) (x0,x1)).
-constructor; intuition.
-generalize (H2 (x0,x1) H6); intros.
-generalize (H3 (x0,x1) H6); intros.
-intuition.
-
-
-induction H2.
-
-
-induction x; intros.
-
-inversion H1.
-compute.
-intuition.
-inversion H1; compute; intuition.
-*)
-
-
+Qed.
 
 Theorem QuantifiedUnion_times_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   times (QuantifiedUnion s E) (QuantifiedUnion t F) =
