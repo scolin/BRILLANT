@@ -59,6 +59,8 @@ intros.
 apply H4 with a; intuition.
 Qed.
 
+
+
 (* Validation of definitions *)
 
 Theorem valid_Bfix: forall (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
@@ -145,7 +147,6 @@ assumption.
 Qed.
 
 
-
 Theorem fix_lower_bound: forall (S:Type) (s t: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (t_inc_s: (Included t s)), Included (app f t (fixpoint_applicability S s t f t_inc_s total_f)) t ->
   Included (Bfix s f) t.
@@ -165,7 +166,6 @@ assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t).
 inversion total_f.
 intuition.
 exists H2.
-(* SC: there is also the irrelevance of the proof of partiality TODO *)
 assert (app f t H2 = app f t (fixpoint_applicability S s t f t_inc_s total_f)).
 inversion H2.
 induction H3.
@@ -190,130 +190,14 @@ inversion H6.
 induction H9.
 apply H9; assumption.
 intros H0.
-
-
-induction H0.
-
-
-induction x.
-
-apply t_inc_s.
-apply H.
-
-
-induction H0.
-
-intuition.
-
-
-induction H2.
-
-intros z H3.
-apply H3.
-
-
-
-exists f.
-
-intuition.
-
-
-constructor.
-constructor.
-constructor.
-intros z H2.
-inversion H1.
-inversion x1.
-inversion total_f.
-assert (In (Power_set s) x0).
-rewrite <- H7; intuition.
-induction H9.
-apply H9; assumption.
-induction H0.
-inversion total_f.
-assert (In (Power_set s) (Empty_set S)).
-constructor.
-intuition.
-generalize (H0  (Empty_set S)).
-intros.
-intros H6.
-assert (In (Empty_set S) x).
-apply H5.
-assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Empty_set S)).
-split.
-intuition.
-rewrite H2; intuition.
-exists H7.
-intros z H8.
-
-
-intros x H0.
-induction H0.
-apply H.
-induction H0.
-apply H0.
-assert (In (domain f) (app f t (fixpoint_applicability S s t f t_inc_s total_f))).
-inversion total_f.
-rewrite H2.
-constructor.
-intros z H4.
-apply t_inc_s; apply H; assumption.
-assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (app f t (fixpoint_applicability S s t f t_inc_s total_f))).
-inversion total_f; intuition.
-exists H2.
-intros z H3.
-assert (In (range f) (app f (app f t (fixpoint_applicability S s t f t_inc_s total_f)) H2)).
-constructor.
-exists (app f t (fixpoint_applicability S s t f t_inc_s total_f)).
-apply app_trivial_property.
-inversion H4.
-inversion H5.
-
-
-
-
-
-unfold app in H8.
-Check iota_ind.
-generalize iota_ind H8.
-
-apply H0.
-
-induction H8.
-
-intuition.
-
-induction H6.
-
-constructor.
-
-exists
-
-apply H5.
-
-intros H1.
-induction H1.
-induction H0.
-assert (forall (y: Ensemble S), In (Empty_set _) y -> False).
-intros; contradiction.
-eapply H1.
-
-
+assert ((Comprehension (fun x => exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applicable_f) x)) = (Empty_set _)).
+induction H0; reflexivity.
+assert (In (Comprehension (fun x => exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applicable_f) x)) t).
+exists (fixpoint_applicability S s t f t_inc_s total_f).
+assumption.
+assert (In (Empty_set _) t).
+rewrite <- H1; assumption.
 contradiction.
-
-
-
-
-apply (GenIntersection_lower_bound S s s H0).
-
-
-
-generalize (H0 (app f (app f t (fixpoint_applicability S s t f t_inc_s total_f)) H2)).
-intros.
-
-
-
 Qed.
-*)
 
 
