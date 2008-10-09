@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>eqs</Id><Id>qa1</Id><Id>qa2</Id><Id>qc1</Id><Id>qc2</Id></IdList><Predicate><Implies><PredParen><And><And><And><And><In><Id>qa1</Id><SetPredefined><NAT/></SetPredefined></In><In><Id>qa2</Id><SetPredefined><NAT/></SetPredefined></In></And><In><Id>qc1</Id><SetPredefined><NAT/></SetPredefined></In></And><In><Id>qc2</Id><SetPredefined><NAT/></SetPredefined></In></And><In><Id>eqs</Id><SetPredefined><BOOL/></SetPredefined></In></And></PredParen><And><And><And><And><In><Id>qa1</Id><SetPredefined><NAT/></SetPredefined></In><In><Id>qa2</Id><SetPredefined><NAT/></SetPredefined></In></And><In><Id>qc1</Id><SetPredefined><NAT/></SetPredefined></In></And><In><Id>qc2</Id><SetPredefined><NAT/></SetPredefined></In></And><In><Id>eqs</Id><SetPredefined><BOOL/></SetPredefined></In></And></Implies></Predicate></ProofObligation>
