@@ -302,6 +302,40 @@ intros.
 induction H2.
 left; compute; constructor; exact H2.
 right; compute; constructor; exact H2.
+(* TODO: remove this comment
+SC: this corresponds to an experimentation trying to base the proof upon
+non-emptiness of the not-mentioned part (t when proving for E, for instance)
+but it seems to require the inhabitation of the base datatype
+
+induction H1.
+left; intros.
+assert (t = Empty_set _ \/ t <> Empty_set _); [ apply classic | ].
+induction H3.
+assert ((times s t) = Empty_set _).
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros z H4.
+induction H4.
+assert (In (Empty_set _) b).
+rewrite <- H3; assumption.
+contradiction.
+contradiction.
+assert (forall (P:Prop) x, In (times s t) x -> P).
+intros.
+assert (In (Empty_set _) x); [ rewrite <- H4; assumption | ].
+contradiction.
+
+
+
+induction H4.
+
+inversion H3.
+
+induction H3.
+
+
+
+apply H1.
+
+*)
 apply NNPP.
 intros H2.
 cut (~~
@@ -310,118 +344,36 @@ cut (~~
 intros H3.
 apply H3.
 apply and_not_or.
-cut ((exists x0, In s x0 /\ ~(In (E x0) y)) /\ (exists x1, In t x1 /\ ~(In (F x1) y))).
-intros.
+generalize (not_or_and _ _ H2); intros.
 induction H4.
-induction H4; induction H5.
+generalize (not_all_ex_not _ _ H4).
+generalize (not_all_ex_not _ _ H5).
+intros.
+induction H6; induction H7.
+generalize ((proj1 (de_Morgan_not_implies_and _ _)) H6).
+generalize ((proj1 (de_Morgan_not_implies_and _ _)) H7).
+intros.
+assert (In (times s t) (x0,x)); [ constructor; intuition | ].
 split.
-apply ex_not_not_all.
-induction H4; induction H5.
-exists (x,x0).
-intros H8.
-apply H6; apply H8; constructor; intuition.
-apply ex_not_not_all.
-induction H4; induction H5.
-exists (x,x0).
-intros H8.
-apply H7; apply H8; constructor; intuition.
-cut ( ~((forall x0, In s x0 -> In (E x0) y)) /\ ~(forall x1, In t x1 -> In (F x1) y) ).
-intros.
-elim H4; split.
-apply not_all_not_ex.
-intros H7; apply H5.
-intros.
-generalize (H7 x0).
-intros.
-apply or_to_imply with (In s x0).
-cut (~(In s x0) \/ ~~(In (E x0) y)).
-intros.
-elim H10; [ left; intuition | right; apply NNPP; intuition ].
-apply not_and_or.
-intuition.
-intuition.
-apply not_all_not_ex.
-intros H7; apply H6.
-intros.
-generalize (H7 x1).
-intros.
-apply or_to_imply with (In t x1).
-cut (~(In t x1) \/ ~~(In (F x1) y)).
-intros.
-elim H10; [ left; intuition | right; apply NNPP; intuition ].
-apply not_and_or.
-intuition.
-intuition.
-apply not_or_and.
-intuition.
-intuition.
+intros H11; generalize (H11 (x0,x) H10); intuition.
+intros H11; generalize (H11 (x0,x) H10); intuition.
+intros H3; apply H3; intuition.
 apply NNPP.
 intros H1.
-cut (~~(
-forall x, In (times s t) x -> In (let (x0, _):=x in E x0) y \/ In (let (_,x1):=x in F x1) y
-)).
-intros H2; apply H2.
-clear H2.
-apply ex_not_not_all.
-cut 
-( (exists x, In (times s t) x /\ ~(In (let (x0, _):=x in E x0) y))
-     /\ (exists x, In (times s t) x /\ ~(In (let (_,x1):=x in F x1) y))).
-intros H2.
+generalize (not_or_and  _ _ H1).
+intros.
 induction H2.
-induction H2; induction H3.
-exists (fst x, snd x0).
-apply (proj2 (de_Morgan_not_implies_and (In (times s t) (fst x, snd x0)) (In (E (fst x)) y \/ In (F (snd x0)) y))).
-split.
-constructor.
-induction H2; induction H2.
-intuition.
-induction H3; induction H3.
-intuition.
-apply and_not_or.
-induction H2; induction H3.
-split.
-induction H2; intuition.
-induction H3; intuition.
-cut 
-( ~~(exists x, In (times s t) x /\ ~(In (let (x0, _):=x in E x0) y))
-     /\ ~~(exists x, In (times s t) x /\ ~(In (let (_,x1):=x in F x1) y))).
-intros H2.
-elim H2; split; apply NNPP; intuition.
-apply not_or_and.
-intros H2.
-apply H1.
-cut
-( (forall x, ~(In (times s t) x /\ ~(In (let (x0, _):=x in E x0) y)))
-     \/ (forall x, ~(In (times s t) x /\ ~(In (let (_,x1):=x in F x1) y)))).
+generalize (not_all_ex_not _ _ H2); intros.
+generalize (not_all_ex_not _ _ H3); intros.
+induction H4.
+generalize ((proj1 (de_Morgan_not_implies_and _ _)) H4).
+induction H5.
+generalize ((proj1 (de_Morgan_not_implies_and _ _)) H5).
 intros.
-induction H3.
-left.
-intros.
-apply or_to_imply with (In (times s t) x).
-cut (~(In (times s t) x) \/ ~~(In (let (x0, _):=x in E x0) y)).
-intros.
-induction H5; [left; intuition | right; apply NNPP; intuition].
-apply not_and_or.
-intros H5.
-generalize (H3 x H5); intuition.
-intuition.
-right.
-intros.
-apply or_to_imply with (In (times s t) x).
-cut (~(In (times s t) x) \/ ~~(In (let (_, x1):=x in F x1) y)).
-intros.
-induction H5; [left; intuition | right; apply NNPP; intuition].
-apply not_and_or.
-intros H5.
-generalize (H3 x H5); intuition.
-intuition.
-induction H2.
-left.
-apply not_ex_all_not.
-intuition.
-right.
-apply not_ex_all_not.
-intuition.
+induction H6; induction H7.
+induction H6; induction H7.
+assert (In (times s t) (a0,b)); [ constructor; assumption | ].
+generalize (H0 (a0,b) H12).
 intuition.
 intros.
 generalize (H x H0); intros.
