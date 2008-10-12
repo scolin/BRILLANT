@@ -568,7 +568,7 @@ intros x H1.
 induction H1; apply H1; intuition.
 Qed.
 
-Theorem GenIntersection_greatest_lower_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S), In (Power_set1 (Power_set s)) u -> Included v (Full_set S) -> (forall (t: Ensemble S), In u t -> Included v t) -> Included v (GenIntersection u).
+Theorem GenIntersection_greatest_lower_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S), In (Power_set1 (Power_set s)) u -> Included v s -> (forall (t: Ensemble S), In u t -> Included v t) -> Included v (GenIntersection u).
 Proof.
 intros S u s v H H0 H1.
 unfold Included; intros x H2.
@@ -586,9 +586,9 @@ intros x H1.
 constructor; exists t; intuition.
 Qed.
 
-Theorem GenIntersection_least_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (v: Ensemble S), Included v (Full_set S) -> (forall (t: Ensemble S), In u t -> Included t v) -> Included (GenUnion u) v.
+Theorem GenIntersection_least_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (v s: Ensemble S), Included v s -> (forall (t: Ensemble S), In u t -> Included t v) -> Included (GenUnion u) v.
 Proof.
-intros S u v H H0.
+intros S u v s H H0.
 unfold Included; intros x H1.
 induction H1.
 induction H1.
