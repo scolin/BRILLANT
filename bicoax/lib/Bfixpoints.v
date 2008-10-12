@@ -1,6 +1,6 @@
 
 Require Export Bgeneralized_union_inter.
-(* Require Export Bchapter2. *)
+Require Export Bchapter2.
 
 (* Least fixpoint *)
 
@@ -199,5 +199,183 @@ assert (In (Empty_set _) t).
 rewrite <- H1; assumption.
 contradiction.
 Qed.
+
+Theorem fix_greatest_lower_bound: forall (S:Type) (s v: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
+  (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (v_inc_s: (Included v s)), 
+  (forall (t: Ensemble S), In (Power_set s) t /\ (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t), Included (app f t applicable_f) t) -> Included v t) ->
+  Included v (Bfix s f).
+Proof.
+intros S s v f H v_inc_s H0.
+
+generalize (H0 (Bfix s f)).
+intros H1.
+apply H1.
+split.
+assert (Included s s); [ intuition | ].
+constructor; apply fix_lower_bound with H H2.
+inversion H.
+repeat (induction H3).
+assert (In X (s, app X s (fixpoint_applicability S s s X H2 H))).
+apply app_trivial_property.
+generalize (H3 (s, app X s (fixpoint_applicability S s s X H2 H)) H7); intros.
+inversion H8.
+inversion H12.
+assumption.
+assert (In (domain f) (Bfix s f)).
+inversion H.
+rewrite H3.
+constructor; intros z H5.
+induction H5.
+induction H5.
+apply H5.
+assert (Included s s); [ intuition | ].
+exists (fixpoint_applicability _ _ _ _ H6 H).
+intros z H7.
+repeat (induction H2).
+assert (In X (s, app X s (fixpoint_applicability S s s X H6 H))).
+apply app_trivial_property.
+generalize (H2 (s, app X s (fixpoint_applicability S s s X H6 H)) H9); intros.
+inversion H10.
+inversion H14.
+apply H15; assumption.
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Bfix s f)).
+inversion H; intuition.
+exists H3.
+assert (forall x, Included x (Bfix s f) -> exists applix:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applix) (Bfix s f)).
+
+intros.
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x).
+split; [ intuition | ].
+induction H.
+assert (In (Power_set s) (Bfix s f)).
+rewrite <- H5; intuition.
+rewrite H5.
+inversion H6; constructor.
+apply inclusion_transitivity with (Bfix s f); assumption.
+exists H5.
+apply inclusion_transitivity with x; [ | assumption ].
+assert (Included x (GenIntersection (Comprehension (fun x => exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applicable_f) x)))).
+intros z H6.
+generalize (H4 z H6); intros.
+induction H7; assumption.
+intros z H7.
+assert (forall a, In x a -> In () a).
+
+assert (x=(Empty_set _) \/ x<>(Empty_set _)); [ apply classic | ].
+induction H7.
+rewrite H7.
+intros z H8.
+
+
+
+assert (Included (app f x H5) x).
+
+
+eapply fix_lower_bound.
+
+
+induction H3.
+induction H5.
+
+induction H4.
+
+
+inversion H2.
+inversion H4.
+
+induction H5.
+induction H2.
+
+
+intros x H4.
+constructor.
+constructor.
+intros.
+
+
+
+
+assert (In ()
+
+assert (In
+
+exists (fixpoint_applicability _ _ _ _ H2 H).
+
+
+*)
+intros x H1.
+constructor.
+cut (In (Power_set1 (Power_set s)) (Comprehension (fun x => exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applicable_f) x))); intros.
+cut (Included v (GenIntersection (Comprehension (fun x => exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applicable_f) x)))).
+intros.
+apply (GenIntersection_greatest_lower_bound _ _ _ _ H2 v_inc_s).
+intros; apply H0.
+split.
+induction H4.
+inversion x0.
+induction H6.
+inversion H6.
+repeat (induction H5).
+generalize (H5 (a,x1) H7).
+intros.
+inversion H9; assumption.
+intuition.
+assumption.
+apply H0.
+split.
+constructor.
+intros z H3.
+inversion H3.
+apply H4.
+assert (Included s s); [ intuition | ].
+exists (fixpoint_applicability _ _ _ _ H6 H).
+intros a H7.
+
+
+
+
+
+induction H5.
+
+Theorem fixpoint_applicability: forall (S:Type) (s t: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
+Included t s -> In (total_function (Power_set s) (Power_set s)) f -> In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t.
+
+
+
+
+constructor; intros z H5.
+induction H4.
+inversion x0.
+
+induction x0.
+
+intuition.
+
+
+assert (
+apply GenIntersection_greatest_lower_bound
+
+forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S),
+ In (Power_set1 (Power_set s)) u -> Included v s ->
+ (forall (t: Ensemble S), In u t -> Included v t) ->
+ Included v (GenIntersection u).
+
+apply H0.
+split.
+constructor; intros z H2.
+induction H2.
+inversion H2.
+apply H3.
+
+
+
+constructor.
+
+
+inversion H2.
+apply v_inc_s; assumption.
+induction H2.
+apply
+induction H2.
 
 
