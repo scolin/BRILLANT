@@ -560,36 +560,36 @@ rewrite GenUnion_Union.
 reflexivity.
 Qed.
 
-Theorem GenIntersection_lower_bound: forall (S: Type) (s t: Ensemble S) (u: Ensemble (Ensemble S)), In (Power_set1 (Power_set s)) u -> In u t -> Included (GenIntersection u) t.
+(* SC: u can contain the empty set only apparently *)
+Theorem GenIntersection_lower_bound: forall (S: Type) (t: Ensemble S) (u: Ensemble (Ensemble S)), In u t -> Included (GenIntersection u) t.
 Proof.
-intros S s t u H H0.
-unfold Included.
-intros x H1.
-induction H1; apply H1; intuition.
+intros S t u H0.
+intros x H.
+induction H; apply H; intuition.
 Qed.
 
-Theorem GenIntersection_greatest_lower_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S), In (Power_set1 (Power_set s)) u -> Included v s -> (forall (t: Ensemble S), In u t -> Included v t) -> Included v (GenIntersection u).
+(* SC: finally this theorem stays true even if the set of sets contains only the empty set *)
+Theorem GenIntersection_greatest_lower_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S), Included v s -> (forall (t: Ensemble S), In u t -> Included v t) -> Included v (GenIntersection u).
 Proof.
-intros S u s v H H0 H1.
-unfold Included; intros x H2.
+intros S u s v H H0.
+intros x H1.
 constructor.
-intros y H3.
-apply (H1 y H3).
+intros y H2.
+apply (H0 y H2).
 intuition.
 Qed.
 
 Theorem GenUnion_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (t: Ensemble S), In u t -> Included t (GenUnion u).
 Proof.
 intros S u t H.
-unfold Included.
 intros x H1.
 constructor; exists t; intuition.
 Qed.
 
-Theorem GenIntersection_least_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (v s: Ensemble S), Included v s -> (forall (t: Ensemble S), In u t -> Included t v) -> Included (GenUnion u) v.
+Theorem GenUnion_least_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (v s: Ensemble S), Included v s -> (forall (t: Ensemble S), In u t -> Included t v) -> Included (GenUnion u) v.
 Proof.
 intros S u v s H H0.
-unfold Included; intros x H1.
+intros x H1.
 induction H1.
 induction H1.
 apply H0 with x0; intuition.
