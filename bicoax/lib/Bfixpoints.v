@@ -420,5 +420,202 @@ rewrite <- H2; assumption.
 induction H8; assumption.
 Qed.
 
-   
+
+Theorem induction_principle: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)) (P: Prop),   In (total_function (Power_set s) (Power_set s)) f ->
+  (exists appli_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ P)))), Included (app f (Comprehension (fun x => (In (Bfix s f) x /\ P))) appli_f) (Comprehension (fun x => (In (Bfix s f) x /\ P)))) ->
+  forall (x: S), In (Bfix s f) x -> P.
+Proof.
+intros S s f P H H0.
+assert (forall x, In (Bfix s f) x -> (In (Bfix s f) x /\ P)).
+assert (Included (Bfix s f) (Comprehension (fun x => In (Bfix s f) x /\ P))).
+assert (Included  (Comprehension (fun x => In (Bfix s f) x /\ P)) s).
+assert (In (Power_set s) (Comprehension (fun x => In (Bfix s f) x /\ P))).
+inversion H0.
+inversion x; inversion H.
+rewrite <- H5; assumption.
+induction H1; assumption.
+apply fix_lower_bound with H H1.
+inversion H0.
+rewrite (irrelevant_applicability _ _ _ _ _ _ f (Comprehension (fun x => In (Bfix s f) x /\ P)) (fixpoint_applicability S s (Comprehension (fun x => In (Bfix s f) x /\ P)) f H1 H) x).
+assumption.
+intros; apply H1; assumption.
+intros.
+generalize (H1 x H2); intuition.
+Qed.
+
+Theorem first_special_case1: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
+In s a -> In (total_function s s) g -> 
+f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
+Bfix s f = Union (Singleton a) (image g (Bfix s f)).
+Proof.
+intros S s a g f H H0 H1.
+assert (In (total_function (Power_set s) (Power_set s)) f).
+constructor.
+constructor.
+constructor.
+constructor.
+rewrite H1.
+intros x H2.
+induction H2.
+constructor; [ assumption | ].
+rewrite H3.
+constructor.
+intros z H4.
+induction H4.
+induction H4; assumption.
+induction H4.
+induction H4.
+repeat (induction H0).
+generalize (H0 (x0,y0) H5); intros.
+inversion H8; assumption.
+rewrite H1.
+intros.
+inversion H2.
+inversion H3.
+rewrite H7; rewrite H11; reflexivity.
+rewrite H1.
+apply Extensionality_Ensembles; unfold Same_set; split.
+constructor.
+inversion H2.
+inversion H3.
+inversion H5.
+induction H8; assumption.
+intros x H2.
+constructor.
+exists (Union (Singleton a) (image g x)).
+constructor; [ assumption | reflexivity ].
+assert (forall x y, In (times (Power_set s) (Power_set s)) (x,y) /\ Included x y -> (exists appli_x:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), exists appli_y:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y), Included (app f x appli_x) (app f y appli_y))).
+intros.
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x).
+induction H2.
+induction H3; inversion H3.
+split; [ assumption | rewrite H4; assumption ].
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y).
+induction H2.
+induction H3; inversion H3.
+split; [ assumption | rewrite H5; assumption ].
+rewrite H1.
+assert (In (partial_function (Power_set s) (Power_set s)) (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) /\ In (domain (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))))) x).
+rewrite <- H1; assumption.
+assert (In (partial_function (Power_set s) (Power_set s)) (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) /\ In (domain (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))))) y).
+rewrite <- H1; assumption.
+exists H6; exists H7.
+assert ( app (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) x H6 = (Union (Singleton a) (image g x))).
+symmetry; apply identifying_app.
+constructor.
+induction H5; induction H2.
+induction H3; inversion H3; assumption.
+reflexivity.
+assert ( app (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) y H7 = (Union (Singleton a) (image g y))).
+symmetry; apply identifying_app.
+constructor.
+induction H3; inversion H3; assumption.
+reflexivity.
+rewrite H8; rewrite H9.
+intros z H10.
+induction H10.
+left; induction H10; intuition.
+right.
+inversion H10.
+red; apply image_intro with x1.
+induction H3.
+split; [ apply H13 | ]; intuition.
+assert (exists appli_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Bfix s f)), (Union (Singleton a) (image g (Bfix s f))) = app f (Bfix s f) appli_f).
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Bfix s f)).
+split.
+induction H2; assumption.
+inversion H2.
+rewrite H5; constructor.
+assert (Included s s); [ intuition | ].
+apply fix_lower_bound with H2 H7.
+assert (In (Power_set s) (app f s (fixpoint_applicability S s s f H7 H2))).
+apply application_in_codomain.
+induction H8; assumption.
+exists H4.
+apply identifying_app.
+assert (In (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) (Bfix s f, Union (Singleton a) (image g (Bfix s f)))).
+constructor.
+induction H4; induction H2.
+rewrite <- H6; assumption.
+reflexivity.
+rewrite H1 in H5 |- *; assumption.
+inversion H4.
+rewrite H5.
+generalize (fix_Knaster_Tarski _ _ _ H2 H3).
+intros.
+induction H6.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ (Bfix s f) x x0).
+symmetry; assumption.
+Qed.
+
+Theorem first_special_case_prop1: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
+In s a -> In (total_function s s) g -> 
+f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
+In (Bfix s f) a.
+Proof.
+intros S s a g f H H0 H1.
+rewrite (first_special_case1 _ _ _ _ _ H H0 H1).
+left; intuition.
+Qed.
+
+Theorem first_special_case_prop2: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
+In s a -> In (total_function s s) g -> 
+f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
+(forall x, In (Bfix s f) x -> exists appli_g:(In (partial_function s s) g /\ In (domain g) x), In (Bfix s f) (app g x appli_g)).
+Proof.
+intros S s a g f H H0 H1.
+intros x H2.
+rewrite (first_special_case1 _ _ _ _ _ H H0 H1).
+assert (In (partial_function s s) g /\ In (domain g) x).
+split.
+induction H0; assumption.
+(* TODO: The following theorem would come in handy and shorten the proofs here :-/ *)
+assert (Included (Bfix s f) s).
+assert (Included s s); [ intuition | ].
+assert (In (total_function (Power_set s) (Power_set s)) f).
+constructor.
+constructor.
+constructor.
+constructor.
+rewrite H1.
+intros z H4.
+induction H4.
+constructor; [ assumption | ].
+rewrite H5.
+constructor.
+intros z H6.
+induction H6.
+induction H6; assumption.
+induction H6.
+induction H6.
+repeat (induction H0).
+generalize (H0 (x1,y0) H7); intros.
+inversion H10; assumption.
+rewrite H1.
+intros.
+inversion H4.
+inversion H5.
+rewrite H9; rewrite H13; reflexivity.
+rewrite H1.
+apply Extensionality_Ensembles; unfold Same_set; split.
+constructor.
+inversion H4.
+inversion H5.
+inversion H7.
+induction H10; assumption.
+intros z H4.
+constructor.
+exists (Union (Singleton a) (image g z)).
+constructor; [ assumption | reflexivity ].
+apply fix_lower_bound with H4 H3.
+assert (In (Power_set s) (app f s (fixpoint_applicability S s s f H3 H4))).
+apply application_in_codomain.
+induction H5; assumption.
+induction H0.
+rewrite H4; apply H3; assumption.
+exists H3.
+right.
+red; apply image_intro with x.
+split; [ assumption | apply app_trivial_property ].
+Qed.
 
