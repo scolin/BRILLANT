@@ -282,14 +282,6 @@ split; [ intuition | rewrite H0; constructor; apply FIX_included_in_its_base_set
 constructor; assumption.
 Qed.
 
-(*
-Theorem valid_inclusion: forall (S: Type) 
-  (s t: Ensemble S), 
-  Included s t <-> In (Power_set t) s.
-power_set of inclusion
-apply (proj2 (valid_inclusion _ _))
-*)
-
 Theorem fix_Knaster_Tarski: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: In (total_function (Power_set s) (Power_set s)) f),
   (forall (x y: Ensemble S), In (times (Power_set s) (Power_set s)) (x,y) /\ Included x y -> exists appli_x:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), exists appli_y:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y), Included (app f x appli_x) (app f y appli_y)) ->
@@ -449,22 +441,22 @@ assumption.
 Qed.
 
 
-Theorem induction_principle: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)) (P: Prop),   In (total_function (Power_set s) (Power_set s)) f ->
-  (exists appli_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ P)))), Included (app f (Comprehension (fun x => (In (Bfix s f) x /\ P))) appli_f) (Comprehension (fun x => (In (Bfix s f) x /\ P)))) ->
-  forall (x: S), In (Bfix s f) x -> P.
+Theorem induction_principle: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)) (P: S -> Prop),   In (total_function (Power_set s) (Power_set s)) f ->
+  (exists appli_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ P x)))), Included (app f (Comprehension (fun x => (In (Bfix s f) x /\ P x))) appli_f) (Comprehension (fun x => (In (Bfix s f) x /\ P x)))) ->
+  forall (x: S), In (Bfix s f) x -> P x.
 Proof.
 intros S s f P H H0.
-assert (forall x, In (Bfix s f) x -> (In (Bfix s f) x /\ P)).
-assert (Included (Bfix s f) (Comprehension (fun x => In (Bfix s f) x /\ P))).
-assert (Included  (Comprehension (fun x => In (Bfix s f) x /\ P)) s).
-assert (In (Power_set s) (Comprehension (fun x => In (Bfix s f) x /\ P))).
+assert (forall x, In (Bfix s f) x -> (In (Bfix s f) x /\ P x)).
+assert (Included (Bfix s f) (Comprehension (fun x => In (Bfix s f) x /\ P x))).
+assert (Included  (Comprehension (fun x => In (Bfix s f) x /\ P x)) s).
+assert (In (Power_set s) (Comprehension (fun x => In (Bfix s f) x /\ P x))).
 inversion H0.
 inversion x; inversion H.
 rewrite <- H5; assumption.
 induction H1; assumption.
 apply fix_lower_bound with H H1.
 inversion H0.
-rewrite (irrelevant_applicability _ _ _ _ _ _ f (Comprehension (fun x => In (Bfix s f) x /\ P)) (fixpoint_applicability S s (Comprehension (fun x => In (Bfix s f) x /\ P)) f H1 H) x).
+rewrite (irrelevant_applicability _ _ _ _ _ _ f (Comprehension (fun x => In (Bfix s f) x /\ P x)) (fixpoint_applicability S s (Comprehension (fun x => In (Bfix s f) x /\ P x)) f H1 H) x).
 assumption.
 intros; apply H1; assumption.
 intros.
@@ -598,5 +590,86 @@ exists H3.
 right.
 red; apply image_intro with x.
 split; [ assumption | apply app_trivial_property ].
+Qed.
+
+(* TODO: move this theorem somewhere in Bfunctions ? *)
+Theorem total_applicability: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S),
+  In s x -> In (total_function s t) f -> In (partial_function s t) f /\ In (domain f) x.
+Proof.
+intros S T s t f x H H0.
+split.
+induction H0; assumption.
+induction H0.
+rewrite H1; assumption.
+Qed.
+
+(* SC: I would have avoided the existential, but it makes too many terms dependent *)
+Theorem first_special_case_theorem: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (P: S -> Prop) (f: Ensemble (Ensemble S * Ensemble S)),
+  In s a -> In (total_function s s) g ->
+  f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
+  (P a) -> 
+  (forall (x:S), (In (Bfix s f) x /\ (P x)) -> exists appli_g:(In (partial_function s s) g /\ In (domain g) x), (P (app g x appli_g))) ->
+  (forall (x:S), (In (Bfix s f) x) -> (P x)).
+Proof.
+intros S s a g P f a_in_s total_g f_def base_case induction_hyp.
+generalize (first_special_case_is_total S s a g f a_in_s total_g f_def); intros H.
+intros.
+apply induction_principle with S s f; [ assumption | | assumption ].
+generalize (fix_applicability S s f H); intros.
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ (P x))))).
+split; [ intuition | ].
+induction H1.
+inversion H.
+rewrite H4.
+constructor.
+intros z H6.
+inversion H6.
+generalize (fix_included_in_its_base_set S s f H z); intuition.
+exists H2.
+(* SC:  Here you can find the proof of the BBook *)
+replace (app f (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))) H2) with (Union (Singleton a) (image g (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))))).
+assert (In (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))) a /\ Included (image g (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0))))) (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0))))).
+split.
+constructor.
+apply first_special_case_prop1 with g; assumption.
+assumption.
+(* At this step of the proof, we try to transform image application into functional application *)
+intros x0 H3.
+inversion H3.
+induction H4.
+generalize (induction_hyp x1 H4).
+intros.
+inversion H7.
+constructor.
+generalize (first_special_case_prop2 S s a g f a_in_s total_g f_def).
+intros.
+inversion H4.
+generalize (H9 x1 H10).
+intros.
+inversion H12.
+assert (x0 = (app g x1 x3)).
+induction total_g.
+induction H14.
+apply H16 with x1; [ assumption | apply app_trivial_property ].
+rewrite H14; assumption.
+assert (x0 = (app g x1 x2)).
+induction total_g.
+induction H9.
+apply H11 with x1; [ assumption | apply app_trivial_property ].
+rewrite H9; assumption.
+induction H3.
+intros z H5.
+induction H5.
+induction H5; assumption.
+apply H4; assumption.
+apply identifying_app.
+assert (In (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) ((Comprehension (fun x => In (Bfix s f) x /\ P x)), (Union (Singleton a) (image g (Comprehension (fun x => In (Bfix s f) x /\ P x)))))).
+constructor; [ | reflexivity ].
+constructor.
+intros z H3.
+induction H3.
+generalize (fix_included_in_its_base_set S s f H).
+intros H5; apply H5; assumption.
+rewrite f_def in H3 |- *; assumption.
 Qed.
 
