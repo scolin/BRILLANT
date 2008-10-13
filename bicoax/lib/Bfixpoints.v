@@ -243,58 +243,47 @@ apply Extensionality_Ensembles; unfold Same_set; split.
 
 apply fix_greatest_lower_bound.
 assumption.
-assert (In f ((Bfix s f), app f (Bfix s f) H1)).
-apply app_trivial_property.
-inversion H1.
-repeat (induction H3).
-generalize (H3 ((Bfix s X), app X (Bfix s X) H1) H2); intros.
-inversion H6.
-intuition.
-induction H10; assumption.
+assert (In (Power_set s) (app f (Bfix s f)H1)).
+apply application_in_codomain.
+induction H2; assumption.
 intros t H2.
 induction H2.
 apply inclusion_transitivity with (app f t x).
-assert (Included (Bfix s f) t).
-assert (Included t s).
-inversion x.
-induction H4.
-inversion H4.
-repeat (induction H3).
-generalize (H3 (a,x0) H5); intros.
-inversion H7.
-induction H10; assumption.
-apply fix_lower_bound with H H3.
-rewrite (irrelevant_applicability _ _ _ _ _ _ _ t (fixpoint_applicability S s t f H3 H) x).
-assumption.
-assert (In (times (Power_set s) (Power_set s)) ((Bfix s f), t)).
-induction H1.
-inversion x.
+assert (In (times (Power_set s) (Power_set s)) (Bfix s f, t) /\ Included (Bfix s f) t).
 inversion H.
-rewrite <- H8.
-constructor; intuition.
-assert (In (times (Power_set s) (Power_set s)) ((Bfix s f), t) /\ Included (Bfix s f) t); [ intuition | ].
-generalize (H0 (Bfix s f) t H5); intros.
-inversion H6.
-inversion H7.
+rewrite <- H4.
+split.
+inversion x; inversion H1; constructor; intuition.
+assert (Included t s).
+assert (In (Power_set s) t); inversion x; [ rewrite <- H4; intuition | ].
+induction H6; assumption.
+apply fix_lower_bound with H H6.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ t (fixpoint_applicability S s t f H6 H) x).
+assumption.
+generalize (H0 (Bfix s f) t H3); intros.
+inversion H4.
+inversion H5.
 rewrite (irrelevant_applicability _ _ _ _ _ _ _ (Bfix s f) H1 x0).
 rewrite (irrelevant_applicability _ _ _ _ _ _ _ t x x1).
 assumption.
 assumption.
-cut (Included (app f (Bfix s f) H1) s).
-intros.
+
+assert (Included (app f (Bfix s f) H1) s).
+inversion H; inversion H1.
+assert (In (Power_set s) (app f (Bfix s f) H1)).
+apply application_in_codomain.
+induction H7; assumption.
 apply fix_lower_bound with H H2.
 assert (In (times (Power_set s) (Power_set s)) (app f (Bfix s f) H1, Bfix s f) /\ Included (app f (Bfix s f) H1) (Bfix s f)).
 split.
 constructor.
 constructor; assumption.
-inversion H.
-inversion H1.
+inversion H; inversion H1.
 rewrite <- H4; intuition.
-(* TODO: Hmmm, optimize this part where we redo a previous proof step ? *)
 apply fix_greatest_lower_bound.
 assumption.
 assumption.
-intros.
+intros t H3.
 induction H3.
 apply inclusion_transitivity with (app f t x).
 assert (In (times (Power_set s) (Power_set s)) (Bfix s f, t) /\ Included (Bfix s f) t).
@@ -303,11 +292,10 @@ inversion H.
 rewrite <- H5.
 inversion x; inversion H1; constructor; assumption.
 assert (Included t s).
-inversion x.
+inversion H; inversion x.
 assert (In (Power_set s) t).
-inversion H.
-rewrite <- H7; assumption.
-induction H6; assumption.
+rewrite <- H5; assumption.
+induction H9; assumption.
 apply fix_lower_bound with H H4.
 rewrite (irrelevant_applicability _ _ _ _ _ _ _ t (fixpoint_applicability S s t f H4 H) x).
 assumption.
@@ -323,26 +311,113 @@ inversion H4; inversion H5.
 rewrite (irrelevant_applicability _ _ _ _ _ _ _ (app f (Bfix s f) H1)  (fixpoint_applicability S s (app f (Bfix s f) H1) f H2 H) x).
 rewrite (irrelevant_applicability _ _ _ _ _ _ _ (Bfix s f) H1 x0).
 assumption.
-assert (In f ((Bfix s f), app f (Bfix s f) H1)).
-apply app_trivial_property.
-inversion H1.
-repeat (induction H3).
-generalize (H3 ((Bfix s X), app X (Bfix s X) H1) H2); intros.
-inversion H6.
-induction H10; assumption.
-inversion H.
-split; [ assumption | ].
-rewrite H2.
-constructor.
+
+split.
+inversion H; assumption.
+inversion H; rewrite H2; constructor.
 assert (Included s s); [ intuition | ].
 apply fix_lower_bound with H H4.
-assert (In f (s, app f s(fixpoint_applicability S s s f H4 H))).
-apply app_trivial_property.
-inversion H1.
-repeat (induction H6).
-generalize (H6 (s, app X s (fixpoint_applicability S s s X H4 H)) H5); intros.
-inversion H9.
-induction H13; assumption.
+assert (In (Power_set s) (app f s (fixpoint_applicability S s s f H4 H))).
+apply application_in_codomain.
+induction H5; assumption.
+Qed.
+
+Theorem FIX_Knaster_Tarski: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)), 
+  In (total_function (Power_set s) (Power_set s)) f ->
+  (forall (x y: Ensemble S), In (times (Power_set s) (Power_set s)) (x,y) /\ Included x y -> exists appli_x:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), exists appli_y:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y), Included (app f x appli_x) (app f y appli_y)) ->
+  exists appli_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (BFIX s f)), (app f (BFIX s f) appli_f) = (BFIX s f).
+Proof.
+intros S s f H H0.
+cut (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (BFIX s f)); [ intros H1 | ].
+exists H1.
+apply Extensionality_Ensembles; unfold Same_set; split.
+
+assert (Included (app f (BFIX s f) H1) s).
+inversion H; inversion H1.
+assert (In (Power_set s) (app f (BFIX s f) H1)).
+apply application_in_codomain.
+induction H7; assumption.
+apply FIX_upper_bound with H H2.
+assert (In (times (Power_set s) (Power_set s)) (BFIX s f, app f (BFIX s f) H1) /\ Included (BFIX s f) (app f (BFIX s f) H1) ).
+split.
+constructor.
+inversion H; inversion H1.
+rewrite <- H4; intuition.
+constructor; assumption.
+apply FIX_least_upper_bound.
+assumption.
+assumption.
+intros t H3.
+induction H3.
+apply inclusion_transitivity with (app f t x).
+assumption.
+assert (In (times (Power_set s) (Power_set s)) (t, BFIX s f) /\ Included t (BFIX s f)).
+split.
+inversion H.
+rewrite <- H5.
+inversion x; inversion H1; constructor; assumption.
+assert (Included t s).
+inversion H; inversion x.
+assert (In (Power_set s) t).
+rewrite <- H5; assumption.
+induction H9; assumption.
+apply FIX_upper_bound with H H4.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ t (fixpoint_applicability S s t f H4 H) x).
+assumption.
+generalize (H0 t (BFIX s f) H4); intros.
+inversion H5.
+inversion H6.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ t x x0).
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ (BFIX s f) H1 x1).
+assumption.
+generalize (H0 (BFIX s f) (app f (BFIX s f) H1) H3); intros.
+inversion H4; inversion H5.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ (app f (BFIX s f) H1)  (fixpoint_applicability S s (app f (BFIX s f) H1) f H2 H) x0).
+(* SC: Coq has problems here with second-order unification. Weird *)
+intros z H7.
+apply H6.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ (BFIX s f) x H1).
+assumption.
+
+apply FIX_least_upper_bound.
+assumption.
+assert (In (Power_set s) (app f (BFIX s f)H1)).
+apply application_in_codomain.
+induction H2; assumption.
+intros t H2.
+induction H2.
+apply inclusion_transitivity with (app f t x).
+assumption.
+assert (In (times (Power_set s) (Power_set s)) (t, BFIX s f) /\ Included t (BFIX s f)).
+inversion H.
+rewrite <- H4.
+split.
+inversion x; inversion H1; constructor; assumption.
+assert (Included t s).
+assert (In (Power_set s) t); inversion x; [ rewrite <- H4; intuition | ].
+induction H6; assumption.
+apply FIX_upper_bound with H H6.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ t (fixpoint_applicability S s t f H6 H) x).
+assumption.
+generalize (H0 t (BFIX s f) H3); intros.
+inversion H4.
+inversion H5.
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ (BFIX s f) H1 x1).
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ t x x0).
+assumption.
+
+split.
+inversion H; assumption.
+inversion H; rewrite H2; constructor.
+apply FIX_least_upper_bound.
+assumption.
+intuition.
+intros t H4.
+inversion H4.
+inversion x.
+assert (In (Power_set s) t).
+rewrite <- H2; assumption.
+induction H8; assumption.
 Qed.
 
    
