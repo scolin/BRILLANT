@@ -463,6 +463,8 @@ intros.
 generalize (H1 x H2); intuition.
 Qed.
 
+(* First special case for having a simpler induction principle *)
+
 Theorem first_special_case_is_total: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function s s) g -> 
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
@@ -664,6 +666,210 @@ induction H5; assumption.
 apply H4; assumption.
 apply identifying_app.
 assert (In (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) ((Comprehension (fun x => In (Bfix s f) x /\ P x)), (Union (Singleton a) (image g (Comprehension (fun x => In (Bfix s f) x /\ P x)))))).
+constructor; [ | reflexivity ].
+constructor.
+intros z H3.
+induction H3.
+generalize (fix_included_in_its_base_set S s f H).
+intros H5; apply H5; assumption.
+rewrite f_def in H3 |- *; assumption.
+Qed.
+
+(* Second special case *)
+
+Theorem second_special_case_is_total: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
+In s a -> In (total_function (times t s) s) g -> 
+f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
+In (total_function (Power_set s) (Power_set s)) f.
+Proof.
+intros S T s t a g f H H0 H1.
+constructor.
+constructor.
+constructor.
+constructor.
+rewrite H1.
+intros x H2.
+induction H2.
+constructor; [ assumption | ].
+rewrite H3.
+constructor.
+intros z H4.
+induction H4.
+induction H4; assumption.
+induction H4.
+induction H4.
+repeat (induction H0).
+generalize (H0 (x0,y0) H5); intros.
+inversion H8; assumption.
+rewrite H1.
+intros.
+inversion H2.
+inversion H3.
+rewrite H7; rewrite H11; reflexivity.
+rewrite H1.
+apply Extensionality_Ensembles; unfold Same_set; split.
+constructor.
+inversion H2.
+inversion H3.
+inversion H5.
+induction H8; assumption.
+intros x H2.
+constructor.
+exists (Union (Singleton a) (image g (times t x))).
+constructor; [ assumption | reflexivity ].
+Qed.
+
+Theorem second_special_case: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
+In s a -> In (total_function (times t s) s) g -> 
+f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
+Bfix s f = Union (Singleton a) (image g (times t (Bfix s f))).
+Proof.
+intros S T s t a g f H H0 H1.
+generalize (second_special_case_is_total S T s t a g f H H0 H1); intros.
+assert (forall x y, In (times (Power_set s) (Power_set s)) (x,y) /\ Included x y -> (exists appli_x:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), exists appli_y:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y), Included (app f x appli_x) (app f y appli_y))).
+intros.
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x).
+induction H2.
+induction H3; inversion H3.
+split; [ assumption | rewrite H4; assumption ].
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y).
+induction H2.
+induction H3; inversion H3.
+split; [ assumption | rewrite H5; assumption ].
+rewrite H1.
+assert (In (partial_function (Power_set s) (Power_set s)) (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z))))) /\ In (domain (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))))) x).
+rewrite <- H1; assumption.
+assert (In (partial_function (Power_set s) (Power_set s)) (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z))))) /\ In (domain (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))))) y).
+rewrite <- H1; assumption.
+exists H6; exists H7.
+assert ( app (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z))))) x H6 = (Union (Singleton a) (image g (times t x)))).
+symmetry; apply identifying_app.
+constructor.
+induction H3; inversion H3; assumption.
+reflexivity.
+assert ( app (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z))))) y H7 = (Union (Singleton a) (image g (times t y)))).
+symmetry; apply identifying_app.
+constructor.
+induction H3; inversion H3; assumption.
+reflexivity.
+rewrite H8; rewrite H9.
+intros z H10.
+induction H10.
+left; induction H10; intuition.
+right.
+inversion H10.
+red; apply image_intro with x1.
+induction H3.
+split; [ induction H11; inversion H11; constructor ; [ assumption | apply H13 ] | ]; intuition.
+assert ((Union (Singleton a) (image g (times t (Bfix s f)))) = app f (Bfix s f) (fix_applicability S s f H2)).
+apply identifying_app.
+assert (In (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z))))) (Bfix s f, Union (Singleton a) (image g (times t (Bfix s f))))).
+constructor.
+constructor; apply fix_included_in_its_base_set; assumption.
+reflexivity.
+rewrite H1 in H4 |- *; assumption.
+rewrite H4.
+generalize (fix_Knaster_Tarski _ _ _ H2 H3).
+intros.
+symmetry; assumption.
+Qed.
+
+Theorem second_special_case_prop1: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
+In s a -> In (total_function (times t s) s) g -> 
+f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
+In (Bfix s f) a.
+Proof.
+intros S T s t a g f H H0 H1.
+rewrite (second_special_case _ _ _ _ _ _ _ H H0 H1).
+left; intuition.
+Qed.
+
+Theorem second_special_case_prop2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
+In s a -> In (total_function (times t s) s) g -> 
+f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
+(forall u x, In (times t (Bfix s f)) (u,x) -> exists appli_g:(In (partial_function (times t s ) s) g /\ In (domain g) (u,x)), In (Bfix s f) (app g (u,x) appli_g)).
+Proof.
+intros S T s t a g f H H0 H1.
+intros u x H2.
+rewrite (second_special_case _ _ _ _ _ _ _ H H0 H1).
+assert (In (partial_function (times t s) s) g /\ In (domain g) (u,x)).
+split.
+induction H0; assumption.
+assert (Included (Bfix s f) s).
+apply fix_included_in_its_base_set.
+apply second_special_case_is_total with T t a g; assumption.
+induction H0.
+rewrite H4.
+inversion H2; constructor; [ | apply H3 ]; assumption.
+exists H3.
+right.
+red; apply image_intro with (u,x).
+split; [ assumption | apply app_trivial_property ].
+Qed.
+
+(* SC: I would have avoided the existential, but it makes too many terms dependent *)
+Theorem second_special_case_theorem: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (P: S -> Prop) (f: Ensemble (Ensemble S * Ensemble S)),
+  In s a -> In (total_function (times t s) s) g ->
+  f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
+  (P a) -> 
+  (forall (x:S), (In (Bfix s f) x /\ (P x)) -> (forall (u:T), In t u -> exists appli_g:(In (partial_function (times t s) s) g /\ In (domain g) (u,x)), (P (app g (u,x) appli_g)))) ->
+  (forall (x:S), (In (Bfix s f) x) -> (P x)).
+Proof.
+intros S T s t a g P f a_in_s total_g f_def base_case induction_hyp.
+generalize (second_special_case_is_total S T s t a g f a_in_s total_g f_def); intros H.
+intros.
+apply induction_principle with S s f; [ assumption | | assumption ].
+generalize (fix_applicability S s f H); intros.
+assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ (P x))))).
+split; [ intuition | ].
+induction H1.
+inversion H.
+rewrite H4.
+constructor.
+intros z H6.
+inversion H6.
+generalize (fix_included_in_its_base_set S s f H z); intuition.
+exists H2.
+(* SC:  Here you can find the proof of the BBook *)
+replace (app f (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))) H2) with (Union (Singleton a) (image g (times t (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0))))))).
+assert (In (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))) a /\ Included (image g (times t (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))))) (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0))))).
+split.
+constructor.
+apply second_special_case_prop1 with T t g; assumption.
+assumption.
+(* At this step of the proof, we try to transform image application into functional application *)
+intros x0 H3.
+inversion H3.
+induction H4.
+inversion x1; inversion H4.
+generalize (induction_hyp b H8); intros.
+generalize (H10 a0 H7); intros.
+inversion H11.
+constructor.
+generalize (second_special_case_prop2 S T s t a g f a_in_s total_g f_def).
+intros.
+induction H8.
+assert (In (times t (Bfix s f)) (a0, b)); [ constructor; assumption | ].
+generalize (H13 a0 b H15).
+intros.
+inversion H16.
+assert (x0 = (app g (a0,b) x3)).
+induction total_g.
+induction H18.
+apply H20 with x1; [ assumption | rewrite <- H9; apply app_trivial_property ].
+rewrite H18; assumption.
+assert (x0 = (app g (a0,b) x2)).
+induction total_g.
+induction H13.
+apply H15 with x1; [ assumption | rewrite <- H9; apply app_trivial_property ].
+rewrite H13; assumption.
+induction H3.
+intros z H5.
+induction H5.
+induction H5; assumption.
+apply H4; assumption.
+apply identifying_app.
+assert (In (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z))))) ((Comprehension (fun x => In (Bfix s f) x /\ P x)), (Union (Singleton a) (image g (times t (Comprehension (fun x => In (Bfix s f) x /\ P x))))))).
 constructor; [ | reflexivity ].
 constructor.
 intros z H3.
