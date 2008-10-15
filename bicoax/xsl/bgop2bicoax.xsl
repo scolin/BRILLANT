@@ -445,16 +445,14 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="SetCompr">
-  <xsl:text>(</xsl:text>
+  <xsl:text>{= </xsl:text>
   <xsl:for-each select="*">
-    <xsl:text>(Singleton </xsl:text>
     <xsl:apply-templates select="."/>
-    <xsl:text>)</xsl:text>
     <xsl:if test="position()!=last()">
-      <xsl:text> union </xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
-  <xsl:text>)</xsl:text>
+  <xsl:text> =}</xsl:text>
 </xsl:template>
 
 <xsl:template match="SetEnum">
