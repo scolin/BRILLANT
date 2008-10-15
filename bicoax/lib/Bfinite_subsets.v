@@ -337,6 +337,228 @@ apply Bfinite_included_Power_finite; assumption.
 intuition.
 Qed.
 
+(* Properties *)
+
+(* SC: because we showed the equivalence between the Coq version and the B version,
+we use the Coq version from now on *)
+Theorem empty_in_finite_sets: forall (S: Type) (s: Ensemble S),
+  In (Power_finite s) (Empty_set S).
+Proof.
+intros S s.
+constructor.
+left.
+red; intros; contradiction.
+Qed.
+
+
+Theorem augmented_set_in_finite_sets: forall (S: Type) (s: Ensemble S),
+  forall (u: S) (x: Ensemble S), In (times s (Power_finite s)) (u,x) -> In (Power_finite s) (Union (Singleton u) x).
+Proof.
+intros S s u x H.
+constructor.
+assert (In x u \/ ~(In x u)); [ apply classic | ].
+induction H0.
+replace (Union (Singleton u) x) with x.
+inversion H; inversion H4; assumption.
+apply Extensionality_Ensembles; split.
+red; intros z H1; right; assumption.
+red; intros z H1.
+induction H1.
+induction H1; assumption.
+assumption.
+assert ( Union (Singleton u) x = Add S x u).
+apply Extensionality_Ensembles; split.
+red; intros z H1; induction H1.
+right; assumption.
+left; assumption.
+red; intros z H1; induction H1.
+right; assumption.
+left; assumption.
+rewrite H1; constructor.
+inversion H.
+inversion H5; assumption.
+assumption.
+red; intros z H0.
+inversion H.
+inversion H4.
+inversion H0.
+induction H7; assumption.
+apply H6; assumption.
+Qed.
+
+
+Theorem finite_sets_induction_principle: forall (S: Type) (s: Ensemble S) (P: Ensemble S -> Prop), 
+  P (Empty_set S) ->
+  (forall (x: Ensemble S), (In (Power_finite s) x /\ P x) ->  (forall (u:S), In s u -> P (Union (Singleton u) x))) ->
+  forall (x: Ensemble S), In (Power_finite s) x -> P x.
+Proof.
+intros S s P base_case ind_hyp.
+intros x H.
+induction H.
+induction H.
+assumption.
+assert ( Union (Singleton x) A = Add S A x).
+apply Extensionality_Ensembles; split.
+red; intros z H2; induction H2.
+right; assumption.
+left; assumption.
+red; intros z H2; induction H2.
+right; assumption.
+left; assumption.
+rewrite <- H2; apply ind_hyp.
+split.
+constructor.
+assumption.
+red; intros z H3; apply H0.
+left; assumption.
+apply IHFinite; red; intros z H3; apply H0.
+left; assumption.
+apply H0; right; intuition.
+Qed.
+
+Theorem finite_union: forall (S: Type) (s: Ensemble S),
+  forall (x y: Ensemble S), In (times (Power_finite s) (Power_finite s)) (x,y) -> In (Power_finite s) (Union x y).
+Proof.
+intros S s.
+intros x y H.
+inversion H.
+inversion H2; inversion H3.
+constructor.
+apply Union_preserves_Finite; assumption.
+red; intros z H8; induction H8.
+apply H5; assumption.
+apply H7; assumption.
+Qed.
+
+
+Theorem finite_intersection: forall (S: Type) (s: Ensemble S),
+  forall (x y: Ensemble S), In (times (Power_finite s) (Power_finite s)) (x,y) -> In (Power_finite s) (Intersection x y).
+Proof.
+intros S s.
+intros x y H.
+inversion H.
+inversion H2; inversion H3.
+constructor.
+apply Intersection_preserves_finite; assumption.
+red; intros z H8; induction H8.
+apply H5; assumption.
+Qed.
+
+Theorem finite_image: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)),
+  In (partial_function s t) f -> forall (x: Ensemble S), In (Power_finite s) x -> In (Power_finite t) (image f x).
+Proof.
+intros S T s t f H x H0.
+induction H0.
+induction H0.
+
+constructor.
+assert (image f (Empty_set _) = Empty_set _).
+apply Extensionality_Ensembles; split.
+red; intros z H2.
+induction H2.
+induction H0; contradiction.
+red; intros z H2; contradiction.
+rewrite H0; left.
+red; intros x H2.
+inversion H2.
+induction H0; contradiction.
+
+constructor.
+assert (In (domain f) x \/ ~(In (domain f) x)); [ apply classic | ].
+induction H3.
+(* x in (domain f) *)
+inversion H3.
+inversion H4.
+assert (In (image f A) x0 \/ ~(In (image f A) x0)); [ apply classic | ].
+induction H7.
+(* x in (domain f) and f(x) in f[A] *)
+assert (image f (Add S A x) = image f A).
+apply Extensionality_Ensembles; split.
+red; intros z H8.
+inversion H8.
+induction H9.
+inversion H9.
+red; apply image_intro with x1; intuition.
+induction H10.
+induction H12.
+assert (y = x0).
+induction H.
+apply H10 with x; assumption.
+rewrite H10; assumption.
+red; intros z H8.
+inversion H8.
+induction H9.
+red; apply image_intro with x1.
+split; [ left; assumption | assumption ].
+rewrite H8.
+assert (Included A s).
+red; intros z H9; apply H1.
+left; assumption.
+generalize (IHFinite H9); intros H10.
+induction H10; assumption.
+(* x in domain f and f(x) not in f[A] *)
+assert (image f (Add S A x) = Add T (image f A) x0).
+apply Extensionality_Ensembles; split.
+red; intros z H8.
+inversion H8.
+induction H9.
+inversion H9.
+left.
+red; apply image_intro with x1; intuition.
+induction H12.
+right.
+induction H.
+assert (z=x0).
+apply H12 with x; assumption.
+rewrite H14; intuition.
+red; intros z H8.
+inversion H8.
+inversion H9.
+red; apply image_intro with x2.
+split; [ left | ]; intuition.
+induction H9.
+red; apply image_intro with x.
+split; [ right; intuition | assumption ].
+rewrite H8.
+right.
+assert (Included A s).
+red; intros z H9; apply H1.
+left; assumption.
+generalize (IHFinite H9); intros H10.
+induction H10; assumption.
+assumption.
+(* x not in (domain f) *)
+assert (image f (Add S A x) = image f A).
+apply Extensionality_Ensembles; split.
+red; intros z H4.
+inversion H4.
+induction H5.
+inversion H5.
+red; apply image_intro with x0; intuition.
+induction H8.
+absurd (In (domain f) x).
+assumption.
+constructor; exists z; assumption.
+red; intros z H4.
+inversion H4.
+induction H5.
+red; apply image_intro with x0.
+split; [ left; assumption | assumption ].
+rewrite H4.
+assert (Included A s).
+red; intros z H5; apply H1.
+left; assumption.
+generalize (IHFinite H5); intros H6.
+induction H6; assumption.
+red; intros z H3.
+inversion H3.
+induction H4.
+repeat (induction H).
+generalize (H (x0,z) H6); intros H8.
+inversion H8; assumption.
+Qed.
+
+
 (* Union *)
 
 (* TODO Theorem Union001: forall (U: Type) (A: Ensemble U) (x: U), ((Union A) x) = (exists B:Ensemble U, B x). *)
