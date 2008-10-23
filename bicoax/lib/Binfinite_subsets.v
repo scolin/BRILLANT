@@ -66,8 +66,7 @@ induction H0; assumption.
 assumption.
 Qed.
 
-(* TODO *)
-
+(* TODO: this theorem 
 Theorem dedekind_half1: forall (S: Type) (s: Ensemble S),
   (exists f:(Ensemble (S*S)), In (total_injection s s) f /\ range f <> s) -> Infinite s.
 Proof.
@@ -120,9 +119,39 @@ left; red; apply image_intro with x0; intuition.
 right; red; apply image_intro with x0; intuition.
 induction H.
 induction H; induction H6.
+assert (In (image f (Full_set S)) z \/ ~(In (image f (Full_set S)) z)); [ apply classic | ].
+induction H9.
+induction H9.
+constructor; exists x0; intuition.
+
+
+
+
+
+assert (In (partial_function (Add S A x) (Add S A x)) (inverse f) /\ In (domain (inverse f)) z).
+split.
+apply Membership_laws_02.
+induction H; assumption.
+constructor.
+apply not_all_not_ex.
+intros H6.
+assert (forall n, ~(In f (n,z))).
+intros n; generalize (H6 n); intros H7.
+intros H8; apply H7; constructor; assumption.
+induction H.
+induction H; induction H8.
+induction H0.
+
+
+induction H2.
+
+
+
+
+induction H.
+induction H; induction H6.
 assert (In (image (domain_subtraction f (Add S A x)) (Full_set S)) z).
 red; apply image_intro with z.
-
 
 esplit.
 
@@ -133,3 +162,4 @@ esplit.
 
 
 Qed.
+*)
