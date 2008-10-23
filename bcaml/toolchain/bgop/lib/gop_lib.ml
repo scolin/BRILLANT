@@ -546,7 +546,7 @@ let decompose_operation (opname, parout, parin, subst)=
 (*Complete la trace d'une PO.*)
 let complete_po_with_trace op_id=
   match op_id with 
-      Blast.Id(_) -> ("Op-"^(Id_acc.name_of op_id)) 
+      Blast.Id(_) -> ("Op__"^(Id_acc.name_of op_id))
     | _ -> "Operations"
 
 (*Ajoute un prédicat aux hypotheses d'une PO*)	

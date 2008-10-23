@@ -66,7 +66,7 @@ let a_po destdir isProofTarget po =
     Bfile.mkpath mchdir ;
     let ponumber=Printf.sprintf "%05i" (get_number po.filename) in
       
-    let po_file_path = mchdir ^"/"^ po.trace ^ "-" ^ ponumber ^ ".xml" in
+    let po_file_path = mchdir ^"/"^ po.trace ^ "__" ^ ponumber ^ ".xml" in
     let cout = open_out po_file_path in
     let linelen = 80
     in
