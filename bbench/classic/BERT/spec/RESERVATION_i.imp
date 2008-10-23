@@ -1,0 +1,62 @@
+
+IMPLEMENTATION
+   RESERVATION_i (nb_max)
+REFINES
+   RESERVATION_r
+IMPORTS
+    BASIC_ARRAY_VAR(1..nb_max, BOOL)
+INVARIANT
+    etat = arr_vrb
+INITIALISATION
+    VAR ind IN
+    nb_free := nb_max;
+    ind := 1;
+    WHILE ind <= nb_max DO
+        STR_ARRAY(ind,FALSE);
+        ind := ind + 1
+    INVARIANT
+        ind : (1 .. nb_max+1) &
+        (1 < ind => arr_vrb[1.. ind -1] = {FALSE})
+    VARIANT nb_max + 1- ind
+    END
+    END
+
+
+OPERATIONS
+
+nb <-- free_place =
+    BEGIN
+        nb := nb_free
+    END;
+
+places <-- reservation =
+ VAR ind,bb IN
+     ind := 1;
+     bb <-- VAL_ARRAY (ind);
+     WHILE bb = TRUE DO
+         ASSERT ind < nb_max THEN
+             ind := ind + 1;
+             bb <-- VAL_ARRAY(ind)
+         END
+     INVARIANT
+         ind : (1..nb_max) &
+         bb = arr_vrb(ind) &
+         FALSE : arr_vrb[ind..nb_max]
+     VARIANT
+         nb_max - ind
+     END;
+     STR_ARRAY (ind, TRUE);
+     nb_free := nb_free - 1;
+     place := ind
+ END;
+
+ free(place) =
+ BEGIN
+     STR_ARRAY(place,FALSE);
+     nb_free := nb_free + 1
+ END
+
+END
+
+
+

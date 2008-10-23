@@ -1,0 +1,39 @@
+
+REFINEMENT
+   RESERVATION_r(nb_max)
+REFINES
+   RESERVATION
+DEFINITIONS
+    PLACES == (1..nb_max)
+VARIABLES
+    state, occupied
+CONCRETE_VARIABLES
+    nb_free
+INVARIANT
+    state : PLACES -> BOOL &
+    nb_free : (0 .. nb_max) &
+    occupied = state~[{TRUE}]&
+    nb_free = nb_max - card(occupied)
+INITIALISATION
+    state , nb_free := PLACES*{FALSE}, nb_max
+OPERATIONS
+   nb <-- free_place =
+   BEGIN
+       nb := nb_free
+   END;
+
+   places <-- reservation =
+   ANY pp1 WHERE
+       pp1 : state~[{FALSE}]
+   THEN
+       places, nb_free := pp1, nb_free -1 ; state(pp1) := TRUE
+   END;
+
+
+   free(place) =
+   BEGIN
+       nb_free := nb_free + 1 ; state(place) := FALSE
+   END
+
+END
+
