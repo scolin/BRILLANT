@@ -1,0 +1,7 @@
+Error while reading ./test.v :
+File "./test.v", line 81, characters 79-84
+Error: Cannot infer a term for this placeholder
+Command exited with non-zero status 1
+real 3.72
+user 3.58
+sys 0.09
