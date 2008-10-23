@@ -2,6 +2,7 @@
 Require Export Bchapter1.
 Require Export Ensembles.
 Require Export Classical_sets.
+Require Export Finite_sets.
 Require Export Powerset_facts.
 Require Export ClassicalEpsilon.
 
@@ -155,9 +156,13 @@ apply (epsilon_spec (inhabits x) (fun s0 => In s s0)).
 exists x; assumption.
 Qed.
 
-(* TODO: infinite is not defined at this stage and what BIG is is not clear
-Theorem SET_6: forall (BIG_T: Type), infinite BIG_T BIG.
-*)
+Variable BIG_type: Set.
+Definition BIG:= Full_set BIG_type.
+
+(* This axiom really is different, because it's about a specific set rather than
+a property of the introduced connectors *)
+Axiom SET_6: ~ (Finite _ BIG).
+
 
 (* Validity of Inclusion definition *)
 
