@@ -24,7 +24,6 @@ FILES=\
  Equalities_evaluation.v\
  Bcatalogue_props.v\
  Bchapter2.v\
- Bdatatypes.v\
  Bgeneralized_union_inter.v\
  Bfixpoints.v\
  Bfinite_subsets.v\

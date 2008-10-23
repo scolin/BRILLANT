@@ -1,5 +1,4 @@
 
-Require Export Bdatatypes.
 Require Export Binfinite_subsets.
 
 (* This library will just be used for BBook validation purposes: 
