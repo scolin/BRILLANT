@@ -20,7 +20,8 @@ Definition genfin (S: Type) (s: Ensemble S) :=
   lambda (Power_set (Power_set s)) (fun z => Union (Singleton (Empty_set S)) (image (add s) (times s z))).
 Implicit Arguments genfin [S].
 
-Theorem verif1: 
+(* SC: just a small verification to check how this definition is used *)
+Theorem verif1_chapter3_section3: 
 exists H:(In (partial_function (times {= 1, 2, 3 =} (Power_set {= 1, 2, 3 =})) (Power_set {= 1, 2, 3 =})) (add {= 1, 2, 3 =}) /\ 
                In (domain (add {= 1, 2, 3 =})) (3, {= 1 =})),
 app (add {= 1, 2, 3 =}) (3, {= 1 =}) H = {= 1, 3 =}.
@@ -87,39 +88,22 @@ Theorem Bfinite_is_total: forall (S: Type) (s: Ensemble S),
   (In (total_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s)).
 Proof.
 intros S s.
-repeat constructor.
-intros z H.
+unfold genfin; apply lambda_is_total.
+intros x.
+constructor; red; intros z H.
 induction H.
-constructor; [ assumption | ].
-rewrite H0.
-constructor; intros z H1.
-induction H1.
-induction H1.
-constructor; intros z H1.
-contradiction.
-inversion_clear H1.
-induction x1.
-induction H2.
-inversion_clear H2.
-rewrite H4; constructor; intros z H5.
-inversion H5.
-inversion H3; induction H2; assumption.
-inversion H3.
+induction H.
+constructor; intros z H; contradiction.
+induction H.
+inversion H.
+inversion H1.
+induction x0.
+constructor.
+rewrite H5; red; intros z H6.
+induction H6.
+induction H6; inversion H0; assumption.
+inversion H4.
 induction H10; apply H10; assumption.
-intros.
-inversion H; inversion H0.
-rewrite H4; rewrite H8; reflexivity.
-apply Extensionality_Ensembles; unfold Same_set; split.
-intros z H.
-induction H; inversion H.
-inversion H0.
-assumption.
-intros z H.
-constructor.
-exists (Union (Singleton (Empty_set S)) (image (add s) (times s z))).
-constructor.
-assumption.
-reflexivity.
 Qed.
 
 

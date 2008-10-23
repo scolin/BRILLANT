@@ -501,87 +501,72 @@ exists (app f x x0).
 split; [ apply app_trivial_property | intuition ].
 Qed.
 
-(* TODO: commented out because of changes in definitions. Plus, it would be better
-to use more basic theorems to prove this one
-Theorem fun_composition: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) f g x,
-(exists H_f: (In (partial_function A B) f /\ In (domain f) x), exists H_g:(In (partial_function B C) g /\ In (domain g) (app f x H_f)), True)
-->
-(exists H_f2: (In (partial_function A B) f /\ In (domain f) x), exists H_g:(In (partial_function B C) g /\ In (domain g) (app f x H_f2)),
- exists H_fg: (In (partial_function A C) (composition f g) /\ In (domain (composition f g)) x),
-app (composition f g) x H_fg = app g (app f x H_f2) H_g
-).
-intros.
-elim H; intros; clear H.
-elim H0; intros; clear H0.
-exists x0.
-exists x1.
-cut (In (partial_function A C) (composition f g) /\ In (domain (composition f g)) x); intros.
-exists H0.
-unfold app at 1; apply (iota_ind W (codomain_unique_inhabitation U W A C (composition f g) x H0) (fun y0:W => (composition f g) (x,y0))).
-intros.
-elim H1; intros.
-apply H3.
+Theorem lambda_is_total: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: S -> T), (forall (x:S), In t (f x)) -> In (total_function s t) (lambda s f).
+Proof.
+intros S T s t f H.
 constructor.
-exists (app f x x0); split; [unfold fst | unfold snd].
-apply app_trivial_property.
-apply app_trivial_property.
-exists (app g (app f x x0) x1).
-split.
 constructor.
-exists (app f x x0); unfold fst, snd; split.
-apply app_trivial_property.
-apply app_trivial_property.
+constructor.
+constructor.
+red; intros x H0.
+induction H0.
+constructor; [ assumption | rewrite H1; apply H; assumption ].
 intros.
-inversion H1.
-unfold app at 1; apply (iota_ind W (codomain_unique_inhabitation V W B C g (app f x x0) x1) (fun y : W => g (app f x x0, y))).
-intros.
-inversion H3.
-inversion H5.
-apply H8.
-replace (app f x x0) with x2.
-intuition.
-apply identifying_app; intuition.
-exists x'.
-split.
-inversion H3.
-replace (app f x x0) with x2.
-intuition.
-apply identifying_app; intuition.
-intros.
-elim x1; intros.
-inversion H6.
-apply H9 with (app f x x0).
-inversion H7.
-inversion H11.
-replace x' with x2; [ assumption | ].
-apply H9 with (app f x x0).
-assumption.
-
-
-inversion H7; intuition.
-
-induction H6.
-apply H8 with (app f x x0).
-inversion H7; inversion H9.
-replace x' with x2; [ assumption | ].
-
-intuition.
-
-inversion H6.
-inversion H7.
-
-intuition.
-apply identifying_app; assumption.
-apply identifying_app; assumption.
-split.
-elim x0; elim x1; intros.
-apply composition_is_partial with B; assumption.
-apply composition_domain with A B.
-assumption.
-exists x0.
-intuition.
+inversion H0; inversion H1.
+rewrite H5; rewrite H9; reflexivity.
+apply Extensionality_Ensembles; split; red; intros x H0.
+induction H0.
+induction H0.
+inversion H0; assumption.
+constructor.
+exists (f x).
+constructor; [ assumption | reflexivity ].
 Qed.
-*)
+
+Theorem abstract_lambda:  forall (S T: Type) (s: Ensemble S) (f: S -> T) (P: T -> Prop) (x: S)
+(appli_lambda: In (partial_function s (Full_set T)) (lambda s f) /\ In (domain (lambda s f)) x), 
+P (f x) -> P (app (lambda s f) x appli_lambda).
+Proof.
+intros S T s f P x appli_lambda H.
+replace (app (lambda s f) x appli_lambda) with (f x).
+assumption.
+apply identifying_app.
+constructor; [ | reflexivity ].
+induction appli_lambda.
+induction H1.
+induction H1.
+inversion H1; assumption.
+Qed.
+
+(* SC: a very interesting theorem showing that the behaviour of a function does not depend on its domain and codomain *)
+Theorem irrelevant_applicability: forall (S T: Type) (s s': Ensemble S) (t t': Ensemble T) (f: Ensemble (S*T)) (x: S)
+(appli0: In (partial_function s t) f /\ In (domain f) x) (appli1: In (partial_function s' t') f /\ In (domain f) x),
+ app f x appli0 = app f x appli1.
+Proof.
+intros S T s s' t t' f x appli0 appli1.
+unfold app.
+apply iota_ind.
+intros.
+apply iota_ind.
+intros.
+induction H.
+induction H0.
+apply H1; intuition.
+induction H.
+exists b.
+split.
+intuition.
+intuition.
+induction appli0; induction appli1.
+induction H; induction H1.
+induction H0.
+induction H0.
+exists x.
+split.
+intuition.
+intros.
+apply H4 with a; intuition.
+Qed.
 
 Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
  Included (total_bijection A B) (total_injection A B).

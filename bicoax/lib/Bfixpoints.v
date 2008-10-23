@@ -26,41 +26,6 @@ In (GenUnion (Comprehension (fun x =>
  -> BFIX S s f x.
 Implicit Arguments BFIX [S].
 
-(* Validity of definitions *)
-
-(* TODO: move this in Bfunctions
-SC: a very interesting theorem showing that the behaviour of a function does not depend on its domain and codomain *)
-Theorem irrelevant_applicability: forall (S T: Type) (s s': Ensemble S) (t t': Ensemble T) (f: Ensemble (S*T)) (x: S)
-(appli0: In (partial_function s t) f /\ In (domain f) x) (appli1: In (partial_function s' t') f /\ In (domain f) x),
- app f x appli0 = app f x appli1.
-Proof.
-intros S T s s' t t' f x appli0 appli1.
-unfold app.
-apply iota_ind.
-intros.
-apply iota_ind.
-intros.
-induction H.
-induction H0.
-apply H1; intuition.
-induction H.
-exists b.
-split.
-intuition.
-intuition.
-induction appli0; induction appli1.
-induction H; induction H1.
-induction H0.
-induction H0.
-exists x.
-split.
-intuition.
-intros.
-apply H4 with a; intuition.
-Qed.
-
-
-
 (* Validation of definitions *)
 
 Theorem valid_Bfix: forall (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
@@ -471,40 +436,19 @@ f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
 In (total_function (Power_set s) (Power_set s)) f.
 Proof.
 intros S s a g f H H0 H1.
-constructor.
-constructor.
-constructor.
-constructor.
 rewrite H1.
-intros x H2.
+apply lambda_is_total.
+intros x.
+constructor.
+red; intros z H2.
 induction H2.
-constructor; [ assumption | ].
-rewrite H3.
-constructor.
-intros z H4.
-induction H4.
-induction H4; assumption.
-induction H4.
-induction H4.
+induction H2; assumption.
+induction H2.
+induction H2.
+(* TODO: need a tactic for this... *)
 repeat (induction H0).
-generalize (H0 (x0,y0) H5); intros.
-inversion H8; assumption.
-rewrite H1.
-intros.
-inversion H2.
-inversion H3.
-rewrite H7; rewrite H11; reflexivity.
-rewrite H1.
-apply Extensionality_Ensembles; unfold Same_set; split.
-constructor.
-inversion H2.
-inversion H3.
-inversion H5.
-induction H8; assumption.
-intros x H2.
-constructor.
-exists (Union (Singleton a) (image g x)).
-constructor; [ assumption | reflexivity ].
+generalize (H0 (x0,y) H3); intros.
+inversion H6; assumption.
 Qed.
 
 Theorem first_special_case: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
@@ -683,40 +627,19 @@ f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) 
 In (total_function (Power_set s) (Power_set s)) f.
 Proof.
 intros S T s t a g f H H0 H1.
-constructor.
-constructor.
-constructor.
-constructor.
 rewrite H1.
-intros x H2.
+apply lambda_is_total.
+intros x.
+constructor.
+red; intros z H2.
 induction H2.
-constructor; [ assumption | ].
-rewrite H3.
-constructor.
-intros z H4.
-induction H4.
-induction H4; assumption.
-induction H4.
-induction H4.
+induction H2; assumption.
+induction H2.
+induction H2.
+(* TODO: need a tactic for this... *)
 repeat (induction H0).
-generalize (H0 (x0,y0) H5); intros.
-inversion H8; assumption.
-rewrite H1.
-intros.
-inversion H2.
-inversion H3.
-rewrite H7; rewrite H11; reflexivity.
-rewrite H1.
-apply Extensionality_Ensembles; unfold Same_set; split.
-constructor.
-inversion H2.
-inversion H3.
-inversion H5.
-induction H8; assumption.
-intros x H2.
-constructor.
-exists (Union (Singleton a) (image g (times t x))).
-constructor; [ assumption | reflexivity ].
+generalize (H0 (x0,y) H3); intros.
+inversion H6; assumption.
 Qed.
 
 Theorem second_special_case: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
