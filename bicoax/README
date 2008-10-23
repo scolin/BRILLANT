@@ -45,14 +45,12 @@ What is left to do in BiCoax ?
 - Show the equivalence for constructs between their Coq's expression and
   their BBook definition.
 
-- Prove the formulas marked "Axiom" in the theorems-heavy libraries.
-
 - If possible, show arguments that Coq's definition of datatypes (integers,
   mostly) are equivalent to the BBook definition (see one of the items
   above)
 
 - Some elaborated constructs that depend upon sets and datatypes (min, max,
-  card) or upon functions (fixpoints and such)
+  card)
 
 - Defining the sequences: as set constructs or coercions from Coq's
   lists to sets. The latter would be the preferred approach of BPhoX. Keep
