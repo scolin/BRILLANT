@@ -89,21 +89,21 @@ Theorem Bfinite_is_total: forall (S: Type) (s: Ensemble S),
 Proof.
 intros S s.
 unfold genfin; apply lambda_is_total.
-intros x.
-constructor; red; intros z H.
-induction H.
-induction H.
-constructor; intros z H; contradiction.
-induction H.
-inversion H.
-inversion H1.
+intros x H.
+constructor; red; intros z H0.
+induction H0.
+induction H0.
+constructor; intros z H0; contradiction.
+induction H0.
+inversion H0.
+inversion H2.
 induction x0.
 constructor.
-rewrite H5; red; intros z H6.
-induction H6.
-induction H6; inversion H0; assumption.
-inversion H4.
-induction H10; apply H10; assumption.
+rewrite H6; red; intros z H7.
+induction H7.
+induction H7; inversion H1; assumption.
+inversion H5.
+induction H11; apply H11; assumption.
 Qed.
 
 

@@ -438,17 +438,17 @@ Proof.
 intros S s a g f H H0 H1.
 rewrite H1.
 apply lambda_is_total.
-intros x.
+intros x H2.
 constructor.
-red; intros z H2.
-induction H2.
-induction H2; assumption.
-induction H2.
-induction H2.
+red; intros z H3.
+induction H3.
+induction H3; assumption.
+induction H3.
+induction H3.
 (* TODO: need a tactic for this... *)
 repeat (induction H0).
-generalize (H0 (x0,y) H3); intros.
-inversion H6; assumption.
+generalize (H0 (x0,y) H4); intros.
+inversion H7; assumption.
 Qed.
 
 Theorem first_special_case: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
@@ -629,17 +629,17 @@ Proof.
 intros S T s t a g f H H0 H1.
 rewrite H1.
 apply lambda_is_total.
-intros x.
+intros x H2.
 constructor.
-red; intros z H2.
-induction H2.
-induction H2; assumption.
-induction H2.
-induction H2.
+red; intros z H3.
+induction H3.
+induction H3; assumption.
+induction H3.
+induction H3.
 (* TODO: need a tactic for this... *)
 repeat (induction H0).
-generalize (H0 (x0,y) H3); intros.
-inversion H6; assumption.
+generalize (H0 (x0,y) H4); intros.
+inversion H7; assumption.
 Qed.
 
 Theorem second_special_case: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),

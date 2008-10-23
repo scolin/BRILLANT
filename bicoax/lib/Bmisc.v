@@ -5,7 +5,7 @@ Require Export Bchapter3.
 Theorem all_bN_positive: forall x, In BN x -> x >= 0.
 Proof.
 intros.
-exact H.
+induction H; assumption.
 Qed.
 
 (* Trying to see about empty datatypes *)

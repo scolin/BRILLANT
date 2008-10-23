@@ -501,7 +501,7 @@ exists (app f x x0).
 split; [ apply app_trivial_property | intuition ].
 Qed.
 
-Theorem lambda_is_total: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: S -> T), (forall (x:S), In t (f x)) -> In (total_function s t) (lambda s f).
+Theorem lambda_is_total: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: S -> T), (forall (x:S), In s x -> In t (f x)) -> In (total_function s t) (lambda s f).
 Proof.
 intros S T s t f H.
 constructor.
@@ -523,11 +523,11 @@ exists (f x).
 constructor; [ assumption | reflexivity ].
 Qed.
 
-Theorem abstract_lambda:  forall (S T: Type) (s: Ensemble S) (f: S -> T) (P: T -> Prop) (x: S)
-(appli_lambda: In (partial_function s (Full_set T)) (lambda s f) /\ In (domain (lambda s f)) x), 
+Theorem abstract_lambda:  forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: S -> T) (P: T -> Prop) (x: S)
+(appli_lambda: In (partial_function s t) (lambda s f) /\ In (domain (lambda s f)) x), 
 P (f x) -> P (app (lambda s f) x appli_lambda).
 Proof.
-intros S T s f P x appli_lambda H.
+intros S T s t f P x appli_lambda H.
 replace (app (lambda s f) x appli_lambda) with (f x).
 assumption.
 apply identifying_app.
