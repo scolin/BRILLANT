@@ -2,27 +2,14 @@
 Require Export Bdatatypes.
 Require Export Binfinite_subsets.
 
+(* This library will just be used for BBook validation purposes: 
+it does not make sense to use several numeric datatypes when one 
+is enough. Hence we check the BBook's theorems here but, normally, this library shall 
+never be used in production *)
+
 (* Natural numbers *)
 
-Inductive BN: Ensemble Z :=
-  NATURAL_intro: forall (x: Z), x >= 0 -> BN x.
-Notation "'ℕ'" := BN (at level 6): eB_scope.
-
-Inductive BN1: Ensemble Z :=
-  NATURAL1_intro: forall (x: Z), x > 0 -> BN1 x.
-Notation "'ℕ1'" := BN1 (at level 6): eB_scope. (* or ℕ₁ *)
-
-Inductive interval (x y:Z): Ensemble Z :=
-  interval_intro: forall (z: Z), x <= z -> z <= y -> interval x y z.
-Notation "x ‥ y" := (interval x y) (at level 41, no associativity): eB_scope.
-
-Inductive BConcreteNaturals: Ensemble Z :=
-  NAT_intro: forall (x: Z), 0 <= x -> x <= MAXINT -> BConcreteNaturals x.
-Notation "'NAT'" := BConcreteNaturals (at level 6): eB_scope.
-
-Inductive BConcreteNaturals1: Ensemble Z :=
-  NAT1_intro: forall (x: Z), 0 < x -> x <= MAXINT -> BConcreteNaturals1 x.
-Notation "'NAT1'" := BConcreteNaturals1 (at level 6): eB_scope.
+(* We will use Full_set nat *)
 
 (* B definitions of natural numbers *)
 
@@ -59,20 +46,8 @@ constructor.
 intros.
 induction H.
 apply H.
-unfold genat.
-(* TODO: a tactic for application of lambda *)
-replace (app (lambda (Power_set (Power_finite BIG))
-  (fun s => Union (Singleton BBook_zero) (image BBook_succ s))
-) y x) with (Union (Singleton BBook_zero) (image BBook_succ y)).
+unfold genat; apply abstract_lambda.
 left; intuition.
-apply identifying_app.
-constructor; [ | reflexivity ].
-inversion x.
-repeat (induction H0).
-induction H1.
-induction H1.
-generalize (H0 (a,x0) H1); intros.
-inversion H3; assumption.
 Qed.
 
 Theorem BBook_succ_applicable: forall (n: Ensemble BIG_type), In BBook_N n -> In (partial_function (Power_finite BIG) (Power_finite BIG)) BBook_succ /\ In (domain BBook_succ) n.
@@ -224,6 +199,54 @@ generalize (H0 x H3 H5); intros.
 exists (BBook_succ_applicable x H3); assumption.
 assumption.
 Qed.
+
+(* Coercions from BBook_N to nat and conversely *)
+
+Theorem inhabited_nat: inhabited nat.
+Proof.
+exact (inhabits 0%nat).
+Qed.
+
+Definition Bcardinal (S: Type) (s: Ensemble S) :=
+iota _ inhabited_nat (fun n => cardinal S s n).
+
+Definition nat_of_BBook_N (n: Ensemble BIG_type) := Bcardinal BIG_type n.
+
+Fixpoint BBook_N_of_nat (n: nat) :=
+match n with
+| 0%nat => Empty_set BIG_type
+| (S m) =>
+   let B_m := BBook_N_of_nat m in
+   Union B_m (Singleton (Bchoice _ inhabited_BIG (Setminus BIG B_m)))
+end.
+
+
+Theorem BBook_zero_nat_zero: BBook_zero = BBook_N_of_nat 0.
+Proof.
+unfold BBook_zero.
+apply (empty_set_1 _ BIG).
+Qed.
+
+Theorem nat_zero_BBook_zero: 0%nat = (nat_of_BBook_N BBook_zero).
+Proof.
+unfold BBook_zero; rewrite (empty_set_1 _ BIG).
+unfold nat_of_BBook_N.
+unfold Bcardinal.
+apply iota_ind.
+intros.
+induction H.
+symmetry; apply H0.
+left.
+exists 0%nat.
+split.
+left.
+intros.
+apply cardinal_unicity with BIG_type (Empty_set BIG_type).
+left.
+assumption.
+Qed.
+
+
 
 (* minimum *)
 (* maximum *)
