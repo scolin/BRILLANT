@@ -67,37 +67,69 @@ assumption.
 Qed.
 
 (* TODO *)
-(* 
+
 Theorem dedekind_half1: forall (S: Type) (s: Ensemble S),
   (exists f:(Ensemble (S*S)), In (total_injection s s) f /\ range f <> s) -> Infinite s.
 Proof.
 intros S s H.
 intros H0.
-generalize H.
+generalize H; clear H.
 apply all_not_not_ex.
 intros f.
 apply or_not_and.
 apply imply_to_or.
 intros.
-intros H2; apply H2; clear H2.
-induction H1.
-induction H1; induction H2.
+intros H1; apply H1; clear H1.
 induction H0.
 
 apply Extensionality_Ensembles; split.
 red; intros x H0.
 induction H0.
 inversion H0.
-repeat (induction H2).
-generalize (H2 (x,b) H5); intros.
-inversion H7; contradiction.
+repeat (induction H).
+generalize (H (x,b) H1); intros.
+inversion H5; contradiction.
 red; intros; contradiction.
 
 apply Extensionality_Ensembles; split.
-red; intros z H6.
+red; intros z H2.
+induction H2.
+inversion H2.
+repeat (induction H).
+generalize (H (x0,b) H3); intros.
+inversion H7; assumption.
+red; intros z H2.
+assert (In (image f A) z \/ ~(In (image f A) z)); [ apply classic | ].
+induction H3.
+inversion H3.
+constructor; exists x0; intuition.
+assert (In (image f (Singleton x)) z \/ ~(In (image f (Singleton x)) z)); [ apply classic | ].
+induction H4.
+constructor; exists x.
+induction H4.
+induction H4.
+induction H4; assumption.
+assert (~(In (image f (Add S A x)) z)).
+assert (~((In (image f A) z) \/ (In (image f (Singleton x)) z))).
+intuition.
+intros H6; apply H5.
 induction H6.
-inversion H6.
-left.
+induction H6.
+induction H6.
+left; red; apply image_intro with x0; intuition.
+right; red; apply image_intro with x0; intuition.
+induction H.
+induction H; induction H6.
+assert (In (image (domain_subtraction f (Add S A x)) (Full_set S)) z).
+red; apply image_intro with z.
+
+
+esplit.
+
+
+
+
+
+
 
 Qed.
-*)
