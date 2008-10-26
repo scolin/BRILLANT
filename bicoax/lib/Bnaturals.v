@@ -1,5 +1,6 @@
 
 Require Export Binfinite_subsets.
+Require Export Arith.
 
 (* This library will just be used for BBook validation purposes:
 it does not make sense to use several numeric datatypes when one
@@ -549,7 +550,10 @@ iota (Ensemble BIG_type) inhabited_Ensemble_BIG_type (fun s => In BBook_N s /\ c
 
 
 (* SC: left for reference, this definition does not work because the introduced "choice"
-is not necessarily the same as the choice done to build BBook_N
+is not necessarily the same as the choice done to build BBook_N. Which has me to a
+remark: the "choice" function works here because it chooses consistently, i.e. we can prove
+n = m -> Bchoice n = Bchoice m because the "choice" is done the same way on the
+two sides of the equality. Is this definition of choice more "valid" than a non-consistent choice ?
 
 Fixpoint BBook_N_of_nat (n: nat) :=
 match n with
@@ -604,48 +608,365 @@ left.
 assumption.
 Qed.
 
-Theorem Add_of_Union: forall (S: Type) (s: Ensemble S) (x: Ensemble S) (inhabited_s: inhabited S),
-Union x (Singleton (Bchoice S inhabited_s (Setminus s x))) = Add S x (Bchoice S inhabited_s (Setminus s x)).
+Theorem BBook_zero_cardinality: cardinal BIG_type BBook_zero (nat_of_BBook_N BBook_zero).
 Proof.
-intros S s x inhabited_s.
-apply Extensionality_Ensembles; split.
-
-intros z H.
-induction H.
-left; assumption.
-right; assumption.
-
-intros z H.
-induction H.
-left; assumption.
-right; assumption.
+rewrite <- nat_zero_BBook_zero.
+unfold BBook_zero; rewrite empty_set_1; left.
 Qed.
 
-Theorem BBook_nat_is_finite: forall (n: Ensemble BIG_type), In BBook_N n -> Finite n.
+Theorem BBook_succ_cardinality: forall (n: Ensemble BIG_type),
+  In BBook_N n ->
+  cardinal BIG_type n (nat_of_BBook_N n) ->
+  cardinal BIG_type (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n))) n) (S (nat_of_BBook_N n)).
 Proof.
-intros n H.
-apply BBook_principle_of_mathematical_induction.
-
-unfold BBook_zero; rewrite empty_set_1; left.
-intros n0 H0 H1.
-unfold BBook_succ; apply abstract_lambda.
-rewrite Union_commutative.
-rewrite Add_of_Union.
+intros n H H0.
+rewrite Union_commutative; rewrite Add_of_Union.
 right.
 assumption.
-unfold Bchoice; apply epsilon_ind.
+apply BIG_chosen_not_in_setminus.
+apply BBook_nat_is_finite.
+assumption.
+Qed.
+
+Theorem BBook_N_cardinal_matches_coercion: forall (n: Ensemble BIG_type),
+  In BBook_N n ->
+  cardinal BIG_type n (nat_of_BBook_N n).
+Proof.
+intros n H.
+pattern n.
+apply BBook_principle_of_mathematical_induction.
+
+apply BBook_zero_cardinality.
+intros n0 H0 H1.
+unfold BBook_succ; apply abstract_lambda.
+unfold nat_of_BBook_N; unfold Bcardinal; apply iota_ind.
+intros.
+induction H2.
+assumption.
+exists (S (nat_of_BBook_N n0)).
+split.
+apply BBook_succ_cardinality; assumption.
+intros.
+apply cardinal_unicity with BIG_type (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n0))) n0).
+apply BBook_succ_cardinality; assumption.
+assumption.
+assumption.
+Qed.
+
+Theorem BBook_natural_unicity: forall (n: Ensemble BIG_type), In BBook_N n ->
+forall (m: Ensemble BIG_type) (card: nat), In BBook_N m -> cardinal BIG_type n card ->cardinal BIG_type m card -> m = n.
+Proof.
+intros n H.
+pattern n.
+apply BBook_principle_of_mathematical_induction.
+
+intros m card H0 H1.
+pattern m.
+apply BBook_principle_of_mathematical_induction.
+reflexivity.
+unfold BBook_succ.
+intros n0 H2 H3.
+apply abstract_lambda.
+intros H4.
+assert (card > 0).
+apply inh_card_gt_O with BIG_type (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n0))) n0).
+rewrite Union_commutative; rewrite Add_of_Union.
+apply Inhabited_add.
+assumption.
+assert (card = 0).
+symmetry; apply cardinal_Empty with BIG_type.
+unfold BBook_zero in H1; rewrite empty_set_1 in H1; assumption.
+induction H5.
+assert (0 <> 1).
+apply O_S.
+assert (0 = 1); [ rewrite H6; reflexivity | contradiction ].
+assert (0 <> (S m0)); [ apply O_S | ].
+assert (0 = S m0); [ rewrite H6; reflexivity | contradiction ].
+assumption.
+
+intros n0 H0 H1.
+intros m card H2.
+unfold BBook_succ; apply abstract_lambda.
+intros H3.
+pattern m.
+apply BBook_principle_of_mathematical_induction.
+intros.
+assert (card > 0).
+apply inh_card_gt_O with BIG_type (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n0))) n0).
+rewrite Union_commutative; rewrite Add_of_Union.
+apply Inhabited_add.
+assumption.
+assert (card = 0).
+symmetry; apply cardinal_Empty with BIG_type.
+unfold BBook_zero in H4; rewrite empty_set_1 in H4; assumption.
+induction H5.
+assert (0 <> 1).
+apply O_S.
+assert (0 = 1); [ rewrite H6; reflexivity | contradiction ].
+assert (0 <> (S m0)); [ apply O_S | ].
+assert (0 = S m0); [ rewrite H6; reflexivity | contradiction ].
+intros n1 H4 H5.
+unfold BBook_succ; apply abstract_lambda.
+intros H6.
+assert (n1 = n0).
+apply H1 with (pred card).
+assumption.
+replace n0 with (Subtract _ (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n0))) n0) (Bchoice BIG_type inhabited_BIG (Setminus BIG n0))).
+apply card_soustr_1.
+assumption.
+intuition.
+unfold Subtract.
+apply Extensionality_Ensembles; split; red; intros.
+induction H7.
+induction H7.
+contradiction.
+assumption.
+red.
+constructor.
+right; assumption.
+unfold Bchoice.
+apply epsilon_ind.
 assert (Inhabited _ (Setminus BIG n0)).
 apply make_new_approximant.
 apply SET_6.
-constructor; [ assumption | red; intros; constructor].
-induction H2.
-exists x; assumption.
+constructor.
+apply BBook_nat_is_finite; assumption.
+red; intros; constructor.
+induction H8.
+exists x0; assumption.
 intros.
-induction H2; assumption.
+induction H8.
+intros H10; induction H10; contradiction.
+(* TODO: Hmmm, some copy/paste again ? *)
+replace n1 with (Subtract _ (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n1))) n1) (Bchoice BIG_type inhabited_BIG (Setminus BIG n1))).
+apply card_soustr_1.
+assumption.
+intuition.
+unfold Subtract.
+apply Extensionality_Ensembles; split; red; intros.
+induction H7.
+induction H7.
+contradiction.
+assumption.
+red.
+constructor.
+right; assumption.
+unfold Bchoice.
+apply epsilon_ind.
+assert (Inhabited _ (Setminus BIG n1)).
+apply make_new_approximant.
+apply SET_6.
+constructor.
+apply BBook_nat_is_finite; assumption.
+red; intros; constructor.
+induction H8.
+exists x0; assumption.
+intros.
+induction H8.
+intros H10; induction H10; contradiction.
+rewrite H7; reflexivity.
+assumption.
+
 assumption.
 Qed.
 
-Theorem cardinal_matches_coercion: forall (n:nat), cardinal BIG_type (BBook_N_of_nat n) n.
+Theorem BBook_succ_nat_S: forall (n: Ensemble BIG_type) (H:In BBook_N n), app BBook_succ n (BBook_succ_applicable n H) = BBook_N_of_nat (S (nat_of_BBook_N n)).
+Proof.
+intros n H.
+unfold BBook_succ.
+apply abstract_lambda.
+pattern n.
+apply BBook_principle_of_mathematical_induction.
+
+unfold BBook_N_of_nat.
+apply iota_ind.
+intros.
+induction H0.
+symmetry; apply H1.
+split.
+generalize (BBook_succ_in_N BBook_zero (BBook_zero_in_N)); intros.
+assert (
+  (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N))
+= (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG BBook_zero))) BBook_zero)).
+unfold BBook_succ; apply abstract_lambda; reflexivity.
+rewrite <- H3; assumption.
+apply BBook_succ_cardinality.
+apply BBook_zero_in_N.
+apply BBook_zero_cardinality.
+exists (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)).
+split.
+split.
+apply BBook_succ_in_N.
+unfold BBook_succ; apply abstract_lambda.
+apply BBook_succ_cardinality.
+apply BBook_zero_in_N.
+apply BBook_zero_cardinality.
+intros.
+generalize (BBook_N_inequality_trichotomy (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)) x').
+intros.
+assert (In (times BBook_N BBook_N) ((app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)),x')).
+split.
+apply BBook_succ_in_N; intuition.
+intuition.
+generalize (H1 H2); clear H1.
+intros.
+induction H1.
+apply BBook_natural_unicity with (S (nat_of_BBook_N BBook_zero)).
+intuition.
+apply BBook_succ_in_N.
+intuition.
+unfold BBook_succ; apply abstract_lambda.
+rewrite Union_commutative; rewrite Add_of_Union.
+right.
+apply BBook_zero_cardinality.
+apply BIG_chosen_not_in_setminus.
+apply BBook_nat_is_finite.
+apply BBook_zero_in_N.
+induction H1.
+rewrite H1; reflexivity.
+apply BBook_natural_unicity with (S (nat_of_BBook_N BBook_zero)).
+intuition.
+apply BBook_succ_in_N.
+intuition.
+unfold BBook_succ; apply abstract_lambda.
+rewrite Union_commutative; rewrite Add_of_Union.
+right.
+apply BBook_zero_cardinality.
+apply BIG_chosen_not_in_setminus.
+apply BBook_nat_is_finite.
+apply BBook_zero_in_N.
+
+intros n0 H0 H1.
+
+unfold BBook_N_of_nat.
+apply iota_ind.
+intros.
+induction H2.
+symmetry; apply H3.
+split.
+assert (In BBook_N (app BBook_succ n0 (BBook_succ_applicable n0 H0))).
+apply BBook_succ_in_N.
+generalize (BBook_succ_in_N (app BBook_succ n0 (BBook_succ_applicable n0 H0)) H4); intros.
+assert (
+  (app BBook_succ  (app BBook_succ n0 (BBook_succ_applicable n0 H0)) (BBook_succ_applicable (app BBook_succ n0 (BBook_succ_applicable n0 H0)) H4))
+= (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG (app BBook_succ n0 (BBook_succ_applicable n0 H0))))) (app BBook_succ n0 (BBook_succ_applicable n0 H0)))).
+unfold BBook_succ; apply abstract_lambda; reflexivity.
+rewrite <- H6; assumption.
+apply BBook_succ_cardinality.
+apply BBook_succ_in_N.
+apply BBook_N_cardinal_matches_coercion.
+apply BBook_succ_in_N.
+assert (In BBook_N (app BBook_succ n0 (BBook_succ_applicable n0 H0))).
+apply BBook_succ_in_N.
+exists (app BBook_succ  (app BBook_succ n0 (BBook_succ_applicable n0 H0)) (BBook_succ_applicable (app BBook_succ n0 (BBook_succ_applicable n0 H0)) H2)).
+split.
+split.
+apply BBook_succ_in_N.
+unfold BBook_succ; apply abstract_lambda.
+apply BBook_succ_cardinality.
+apply BBook_succ_in_N.
+apply BBook_N_cardinal_matches_coercion.
+apply BBook_succ_in_N.
+intros.
+generalize (BBook_N_inequality_trichotomy  (app BBook_succ  (app BBook_succ n0 (BBook_succ_applicable n0 H0)) (BBook_succ_applicable (app BBook_succ n0 (BBook_succ_applicable n0 H0)) H2)) x').
+intros.
+assert (In (times BBook_N BBook_N) ((app BBook_succ  (app BBook_succ n0 (BBook_succ_applicable n0 H0)) (BBook_succ_applicable (app BBook_succ n0 (BBook_succ_applicable n0 H0)) H2)),x')).
+split.
+apply BBook_succ_in_N; intuition.
+intuition.
+generalize (H4 H5); clear H4.
+intros.
+induction H4.
+apply BBook_natural_unicity with (S (nat_of_BBook_N (app BBook_succ n0 (BBook_succ_applicable n0 H0)) )).
+intuition.
+apply BBook_succ_in_N.
+intuition.
+unfold BBook_succ; apply abstract_lambda.
+rewrite Union_commutative; rewrite Add_of_Union.
+right.
+apply BBook_N_cardinal_matches_coercion.
+apply BBook_succ_in_N.
+apply BIG_chosen_not_in_setminus.
+apply BBook_nat_is_finite.
+apply BBook_succ_in_N.
+induction H4.
+rewrite H4; reflexivity.
+apply BBook_natural_unicity with (S (nat_of_BBook_N (app BBook_succ n0 (BBook_succ_applicable n0 H0)))).
+intuition.
+apply BBook_succ_in_N.
+intuition.
+unfold BBook_succ; apply abstract_lambda.
+rewrite Union_commutative; rewrite Add_of_Union.
+right.
+apply BBook_N_cardinal_matches_coercion.
+apply BBook_succ_in_N.
+apply BIG_chosen_not_in_setminus.
+apply BBook_nat_is_finite.
+apply BBook_succ_in_N.
+
+assumption.
+Qed.
+
+
+Theorem BBook_succ_nat_S: forall (n: Ensemble BIG_type) (H:In BBook_N n), app BBook_succ n (BBook_succ_applicable n H) = BBook_N_of_nat (S (nat_of_BBook_N n)).
+Proof.
+intros n H.
+unfold BBook_succ.
+apply abstract_lambda.
+unfold BBook_N_of_nat.
+apply iota_ind.
+intros.
+induction H0.
+symmetry; apply H1.
+split.
+do 2 constructor.
+intros.
+induction H2.
+apply H2.
+unfold genat; apply abstract_lambda.
+right.
+red; apply image_intro with n.
+split.
+do 2 induction H.
+apply H.
+exists x; assumption.
+unfold BBook_succ.
+constructor; [ | reflexivity ].
+constructor; [ | red; intros; constructor ].
+apply BBook_nat_is_finite; assumption.
+rewrite Union_commutative.
+rewrite Add_of_Union.
+right.
+
+
+
+
+left.
+
+
+
+apply Extensionality_Ensembles; split.
+
+
+
+intros x H0.
+induction H0.
+right.
+
+
+induction H0.
+
+left.
+
+induction H0.
+constructor.
+
+red.
+
+Qed.
+
+
+Theorem nat_cardinal_matches_coercion: forall (n:nat), cardinal BIG_type (BBook_N_of_nat n) n.
 Proof.
 intros n.
 induction n.
@@ -707,6 +1028,7 @@ exists H4.
 unfold genat; apply abstract_lambda.
 red; intros.
 induction H5.
+red; eapply image_intro.
 
 
 
@@ -749,62 +1071,6 @@ contradiction.
 Qed.
 
 
-Theorem BBook_succ_nat_S: forall (n: Ensemble BIG_type) (H:In BBook_N n), app BBook_succ n (BBook_succ_applicable n H) = BBook_N_of_nat (S (nat_of_BBook_N n)).
-Proof.
-intros n H.
-unfold BBook_succ.
-apply abstract_lambda.
-unfold BBook_N_of_nat.
-apply iota_ind.
-intros.
-induction H0.
-symmetry; apply H1.
-split.
-do 2 constructor.
-intros.
-induction H2.
-apply H2.
-unfold genat; apply abstract_lambda.
-right.
-red; apply image_intro with n.
-split.
-do 2 induction H.
-apply H.
-exists x; assumption.
-unfold BBook_succ.
-constructor; [ | reflexivity ].
-constructor; [ | red; intros; constructor ].
-apply BBook_nat_is_finite; assumption.
-rewrite Union_commutative.
-rewrite Add_of_Union.
-right.
-
-
-
-
-left.
-
-
-
-apply Extensionality_Ensembles; split.
-
-
-
-intros x H0.
-induction H0.
-right.
-
-
-induction H0.
-
-left.
-
-induction H0.
-constructor.
-
-red.
-
-Qed.
 
 Theorem nat_S_BBook_succ: forall (n: nat) (H: In BBook_N n),
 (S n) = (nat_of_BBook_N (app BBook_succ (nat_of_BBook_N n) (BBook_succ_applicable (nat_of_BBook_N n) H))).
