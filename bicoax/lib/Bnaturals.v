@@ -245,7 +245,188 @@ left.
 assumption.
 Qed.
 
+Theorem Add_of_succ: forall (S: Type) (s: Ensemble S) (x: Ensemble S) (inhabited_s: inhabited S),
+Union x (Singleton (Bchoice S inhabited_s (Setminus s x))) = Add S x (Bchoice S inhabited_s (Setminus s x)).
+Proof.
+intros S s x inhabited_s.
+apply Extensionality_Ensembles; split.
 
+intros z H.
+induction H.
+left; assumption.
+right; assumption.
+
+intros z H.
+induction H.
+left; assumption.
+right; assumption.
+Qed.
+
+Theorem cardinal_matches_coercion: forall (n:nat), cardinal BIG_type (BBook_N_of_nat n) n.
+Proof.
+intros n.
+induction n.
+simpl; left.
+simpl.
+rewrite (Add_of_succ _ BIG (BBook_N_of_nat n) inhabited_BIG).
+right.
+induction IHn.
+left.
+right; assumption.
+apply epsilon_ind.
+induction IHn.
+assert (Inhabited _ (Setminus BIG (Empty_set _))).
+apply make_new_approximant.
+apply SET_6.
+constructor.
+left.
+red; intros; contradiction.
+induction H.
+exists x; assumption.
+assert (Inhabited _ (Setminus BIG (Add BIG_type A x))).
+apply make_new_approximant.
+apply SET_6.
+constructor.
+right.
+apply cardinal_finite with n; assumption.
+assumption.
+red; intros.
+constructor.
+induction H0.
+exists x0; assumption.
+intros x H H0.
+induction H.
+contradiction.
+Qed.
+
+(* TODO: move this theorem elsewhere (where Setminus is, I think) *)
+Theorem chosen_not_in_setminus: forall (S: Type) (s: Ensemble S) (x: Ensemble S) (inhabited_S: inhabited S),
+~(Setminus s x = (Empty_set S)) -> ~(In x (Bchoice S inhabited_S (Setminus s x))).
+Proof.
+intros S s x inhabited_S H.
+unfold Bchoice; apply epsilon_ind.
+assert (Inhabited S (Setminus s x)).
+apply not_empty_Inhabited; assumption.
+induction H0.
+exists x0; assumption.
+intros x0 H0.
+induction H0; assumption.
+Qed.
+
+Theorem finite_BBook_N_of_nat: forall (n:nat), Finite (BBook_N_of_nat n).
+Proof.
+intros n.
+induction n.
+simpl; left.
+simpl.
+rewrite (Add_of_succ _ BIG (BBook_N_of_nat n) inhabited_BIG).
+right.
+assumption.
+apply chosen_not_in_setminus.
+apply Inhabited_not_empty.
+apply make_new_approximant.
+apply SET_6.
+constructor.
+assumption.
+red; intros.
+constructor.
+Qed.
+
+Theorem nat_coercion_bijective: forall (n: nat), n = (nat_of_BBook_N (BBook_N_of_nat n)).
+Proof.
+intros n.
+induction n.
+
+simpl.
+unfold nat_of_BBook_N; unfold Bcardinal.
+apply iota_ind.
+intros b H.
+induction H.
+symmetry; apply H0.
+left.
+exists 0%nat.
+split.
+left.
+intros.
+apply cardinal_unicity with BIG_type (Empty_set BIG_type).
+left.
+assumption.
+
+simpl.
+unfold nat_of_BBook_N; unfold Bcardinal.
+apply iota_ind.
+intros b H.
+induction H.
+symmetry; apply H0.
+rewrite (Add_of_succ _ BIG (BBook_N_of_nat n) inhabited_BIG).
+right.
+apply cardinal_matches_coercion.
+apply chosen_not_in_setminus.
+apply Inhabited_not_empty.
+apply make_new_approximant.
+apply SET_6.
+constructor.
+apply finite_BBook_N_of_nat.
+red; intros; constructor.
+exists (S n).
+split.
+rewrite (Add_of_succ _ BIG (BBook_N_of_nat n) inhabited_BIG).
+right.
+apply cardinal_matches_coercion.
+apply chosen_not_in_setminus.
+apply Inhabited_not_empty.
+apply make_new_approximant.
+apply SET_6.
+constructor.
+apply finite_BBook_N_of_nat.
+red; intros; constructor.
+rewrite (Add_of_succ _ BIG (BBook_N_of_nat n) inhabited_BIG).
+intros x H.
+apply cardinal_unicity with BIG_type (Add BIG_type (BBook_N_of_nat n) (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat n)))).
+right.
+apply cardinal_matches_coercion.
+apply chosen_not_in_setminus.
+apply Inhabited_not_empty.
+apply make_new_approximant.
+apply SET_6.
+constructor.
+apply finite_BBook_N_of_nat.
+red; intros; constructor.
+assumption.
+Qed.
+
+
+Theorem BBook_N_coercion_bijective: forall (n: Ensemble BIG_type), In BBook_N n -> n = (BBook_N_of_nat (nat_of_BBook_N n)).
+
+
+
+Theorem BBook_succ_nat_S: forall (n: Ensemble BIG_type) (H:In BBook_N n), app BBook_succ n (BBook_succ_applicable n H) = BBook_N_of_nat (S (nat_of_BBook_N n)).
+Proof.
+intros n H.
+unfold BBook_succ.
+apply abstract_lambda.
+apply Extensionality_Ensembles; split.
+
+intros x H0.
+induction H0.
+right.
+
+
+induction H0.
+
+left.
+
+induction H0.
+constructor.
+
+red.
+
+Qed.
+
+Theorem nat_S_BBook_succ: forall (n: nat) (H: In BBook_N n),
+(S n) = (nat_of_BBook_N (app BBook_succ (nat_of_BBook_N n) (BBook_succ_applicable (nat_of_BBook_N n) H))).
+Proof.
+Qed.
 
 (* minimum *)
 (* maximum *)
