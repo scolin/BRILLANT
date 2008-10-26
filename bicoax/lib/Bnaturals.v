@@ -525,9 +525,6 @@ apply BBook_nat_is_finite; assumption.
 Qed.
 
 
-(* TODO: pred N >->> N1 *)
-
-
 (* Coercions from BBook_N to nat and conversely *)
 
 Theorem inhabited_nat: inhabited nat.
@@ -1131,6 +1128,99 @@ rewrite <- IHn.
 reflexivity.
 apply In_BBook_nat_coercion.
 Qed.
+
+(* Properties over other constructions *)
+
+Theorem BBook_pred_partial_function: In (partial_function BBook_N1 BBook_N) BBook_pred.
+Proof.
+split.
+split.
+
+split.
+red; intros.
+induction H.
+inversion H.
+split.
+assert (x = app BBook_succ y (BBook_succ_applicable y H0)).
+apply identifying_app; assumption.
+rewrite H4.
+split.
+apply BBook_succ_in_N.
+intros H5.
+assert ((app BBook_succ y (BBook_succ_applicable y H0)) = BBook_zero).
+induction H5; reflexivity.
+generalize H6;apply BBook_succ_is_not_BBook_zero.
+assumption.
+
+intros.
+inversion H; inversion H0.
+inversion H3; inversion H7.
+inversion H10; inversion H13.
+apply BBook_succ_injective with H4 H8.
+unfold BBook_succ; do 2 (apply abstract_lambda).
+rewrite <- H18; rewrite <- H22; reflexivity.
+Qed.
+
+
+Theorem BBook_pred_total_bijection: In (total_bijection BBook_N1 BBook_N) BBook_pred.
+Proof.
+split.
+split.
+
+apply BBook_pred_partial_function.
+
+apply Extensionality_Ensembles; split.
+red; intros.
+induction H.
+induction H.
+inversion H.
+inversion H2.
+assert (a = app BBook_succ x (BBook_succ_applicable x H3)).
+apply identifying_app; assumption.
+rewrite H7.
+split.
+apply BBook_succ_in_N.
+intros H8.
+assert ((app BBook_succ x (BBook_succ_applicable x H3)) = BBook_zero).
+induction H8; reflexivity.
+generalize H9;apply BBook_succ_is_not_BBook_zero.
+
+red; intros.
+induction H.
+assert (~(In (Singleton BBook_zero) x) -> In (domain BBook_pred) x).
+pattern x.
+apply BBook_principle_of_mathematical_induction.
+intros.
+absurd (In (Singleton BBook_zero) BBook_zero); [ assumption | intuition ].
+intros.
+constructor.
+exists n.
+constructor.
+constructor.
+apply app_trivial_property.
+assumption.
+assumption.
+intuition.
+
+split.
+split.
+apply BBook_pred_partial_function.
+intros.
+inversion H; inversion H0.
+inversion H3; inversion H7.
+inversion H10; inversion H13.
+rewrite H18; rewrite H22; reflexivity.
+
+split.
+apply BBook_pred_partial_function.
+intros.
+exists (app BBook_succ y (BBook_succ_applicable y H)).
+constructor.
+constructor.
+apply app_trivial_property.
+assumption.
+Qed.
+
 
 (* minimum *)
 (* maximum *)
