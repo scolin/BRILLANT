@@ -907,6 +907,19 @@ apply BBook_succ_in_N.
 assumption.
 Qed.
 
+(*SC: The version type-dependent on the belonging of n in BBook_N 
+is hard on Coq's tactics :-/ *)
+Theorem BBook_succ_nat_S_nondependent: forall (n: Ensemble BIG_type), 
+  In BBook_N n ->
+  Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n))) n =
+  BBook_N_of_nat (S (nat_of_BBook_N n)).
+Proof.
+intros n H.
+generalize (BBook_succ_nat_S n H); intros.
+rewrite <- H0.
+unfold BBook_succ; apply abstract_lambda; reflexivity.
+Qed.
+
 Theorem In_BBook_nat_coercion: forall (n: nat), In BBook_N (BBook_N_of_nat n).
 Proof.
 intros n.
@@ -1073,328 +1086,50 @@ unfold BBook_succ; apply abstract_lambda.
 assumption.
 Qed.
 
-
-Theorem nat_coercion_bijective: forall (n: nat), n = (nat_of_BBook_N (BBook_N_of_nat n)).
+Theorem nat_S_BBook_succ_nondependent: forall (n: nat),
+  (S n) = 
+  (nat_of_BBook_N ((Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat n)))) (BBook_N_of_nat n)))).
 Proof.
 intros n.
-unfold BBook_N_of_nat; apply iota_ind.
-intros.
-induction H.
-unfold nat_of_BBook_N.
-unfold Bcardinal; apply iota_ind.
-intros.
-induction H1.
-symmetry; apply H2; intuition.
-exists n.
-split.
-intuition.
-intros.
-apply cardinal_unicity with BIG_type b; intuition.
-induction n.
-exists (Empty_set BIG_type).
-split.
-split.
-do 2 constructor.
-intros.
-induction H.
-apply H; unfold genat; apply abstract_lambda.
-left; unfold BBook_zero; rewrite empty_set_1; intuition.
-left.
-intros.
-symmetry; apply cardinalO_empty; intuition.
-induction IHn.
-induction H.
-
-
-unfold BBook_N_of_nat; apply iota_ind.
-intros.
-assumption.
-
-
-split.
-split.
-
-
-
+rewrite (nat_S_BBook_succ n).
+unfold BBook_succ; apply abstract_lambda; reflexivity.
 Qed.
 
-
-exists (BBook_N_of_nat n).
-split.
-split.
-unfold BBook_N_of_nat; apply iota_ind.
-intros.
-induction H; intuition.
-
-
-
-apply H0.
-
-
-
-Theorem cardinal_matches_coercion: forall (n:nat), cardinal BIG_type (BBook_N_of_nat n) n.
-Proof.
-intros n.
-induction n.
-simpl; left.
-simpl.
-rewrite (Add_of_Union _ BIG (BBook_N_of_nat n) inhabited_BIG).
-right.
-induction IHn.
-left.
-right; assumption.
-apply epsilon_ind.
-induction IHn.
-assert (Inhabited _ (Setminus BIG (Empty_set _))).
-apply make_new_approximant.
-apply SET_6.
-constructor.
-left.
-red; intros; contradiction.
-induction H.
-exists x; assumption.
-assert (Inhabited _ (Setminus BIG (Add BIG_type A x))).
-apply make_new_approximant.
-apply SET_6.
-constructor.
-right.
-apply cardinal_finite with n; assumption.
-assumption.
-red; intros.
-constructor.
-induction H0.
-exists x0; assumption.
-intros x H H0.
-induction H.
-contradiction.
-Qed.
-
-(* TODO: move this theorem elsewhere (where Setminus is, I think) *)
-Theorem chosen_not_in_setminus: forall (S: Type) (s: Ensemble S) (x: Ensemble S) (inhabited_S: inhabited S),
-~(Setminus s x = (Empty_set S)) -> ~(In x (Bchoice S inhabited_S (Setminus s x))).
-Proof.
-intros S s x inhabited_S H.
-unfold Bchoice; apply epsilon_ind.
-assert (Inhabited S (Setminus s x)).
-apply not_empty_Inhabited; assumption.
-induction H0.
-exists x0; assumption.
-intros x0 H0.
-induction H0; assumption.
-Qed.
-
-Theorem finite_BBook_N_of_nat: forall (n:nat), Finite (BBook_N_of_nat n).
-Proof.
-intros n.
-induction n.
-simpl; left.
-simpl.
-rewrite (Add_of_Union _ BIG (BBook_N_of_nat n) inhabited_BIG).
-right.
-assumption.
-apply chosen_not_in_setminus.
-apply Inhabited_not_empty.
-apply make_new_approximant.
-apply SET_6.
-constructor.
-assumption.
-red; intros.
-constructor.
-Qed.
-
-Theorem nat_coercion_bijective: forall (n: nat), n = (nat_of_BBook_N (BBook_N_of_nat n)).
-Proof.
-intros n.
-induction n.
-
-simpl.
-unfold nat_of_BBook_N; unfold Bcardinal.
-apply iota_ind.
-intros b H.
-induction H.
-symmetry; apply H0.
-left.
-exists 0%nat.
-split.
-left.
-intros.
-apply cardinal_unicity with BIG_type (Empty_set BIG_type).
-left.
-assumption.
-
-simpl.
-unfold nat_of_BBook_N; unfold Bcardinal.
-apply iota_ind.
-intros b H.
-induction H.
-symmetry; apply H0.
-rewrite (Add_of_Union _ BIG (BBook_N_of_nat n) inhabited_BIG).
-right.
-apply cardinal_matches_coercion.
-apply chosen_not_in_setminus.
-apply Inhabited_not_empty.
-apply make_new_approximant.
-apply SET_6.
-constructor.
-apply finite_BBook_N_of_nat.
-red; intros; constructor.
-exists (S n).
-split.
-rewrite (Add_of_Union _ BIG (BBook_N_of_nat n) inhabited_BIG).
-right.
-apply cardinal_matches_coercion.
-apply chosen_not_in_setminus.
-apply Inhabited_not_empty.
-apply make_new_approximant.
-apply SET_6.
-constructor.
-apply finite_BBook_N_of_nat.
-red; intros; constructor.
-rewrite (Add_of_Union _ BIG (BBook_N_of_nat n) inhabited_BIG).
-intros x H.
-apply cardinal_unicity with BIG_type (Add BIG_type (BBook_N_of_nat n) (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat n)))).
-right.
-apply cardinal_matches_coercion.
-apply chosen_not_in_setminus.
-apply Inhabited_not_empty.
-apply make_new_approximant.
-apply SET_6.
-constructor.
-apply finite_BBook_N_of_nat.
-red; intros; constructor.
-assumption.
-Qed.
-
-Theorem any_BBook_natural_in_FIN: forall (n: Ensemble BIG_type), In BBook_N n -> In (Power_finite BIG) n.
-Proof.
-intros n H.
-induction H.
-induction H.
-apply H.
-assert (In (partial_function (Power_set (Power_finite BIG)) (Power_set (Power_finite BIG))) genat /\ In (domain genat) (Power_finite BIG)).
-assert (In (total_function (Power_set (Power_finite BIG)) (Power_set (Power_finite BIG))) genat).
-unfold genat; apply lambda_is_total.
-intros.
-constructor.
-red; intros.
-induction H1.
-induction H1.
-constructor.
-unfold BBook_zero; rewrite empty_set_1; left.
-red; intros; constructor.
-induction H1.
-induction H1.
-inversion H2.
-rewrite H6; constructor.
-rewrite Union_commutative.
-rewrite (Add_of_Union _ BIG x1 inhabited_BIG).
-right.
-induction H5; assumption.
-apply chosen_not_in_setminus.
-apply Inhabited_not_empty.
-apply make_new_approximant.
-apply SET_6.
-constructor.
-induction H5; assumption.
-red; intros; constructor.
-red; intros; constructor.
-induction H0.
-split; [ assumption | ].
-rewrite H1; constructor; intuition.
-exists H0.
-unfold genat.
-apply abstract_lambda.
-intros z H1.
-induction H1.
-constructor.
-induction H1.
-unfold BBook_zero; rewrite empty_set_1; left.
-red; intros; constructor.
-induction H1.
-induction H1.
-inversion H2.
-rewrite H6; constructor.
-rewrite Union_commutative.
-rewrite (Add_of_Union _ BIG x0 inhabited_BIG).
-right.
-induction H5; assumption.
-apply chosen_not_in_setminus.
-apply Inhabited_not_empty.
-apply make_new_approximant.
-apply SET_6.
-constructor.
-induction H5; assumption.
-red; intros; constructor.
-red; intros; constructor.
-Qed.
-
-Theorem BBook_N_coercion_bijective: forall (n: Ensemble BIG_type), In BBook_N n -> n = (BBook_N_of_nat (nat_of_BBook_N n)).
+Theorem BBook_N_2coercion_identity: forall (n: Ensemble BIG_type), In BBook_N n -> n = (BBook_N_of_nat (nat_of_BBook_N n)).
 Proof.
 intros n H.
 pattern n.
 apply BBook_principle_of_mathematical_induction.
 
 rewrite <- nat_zero_BBook_zero.
-simpl.
-unfold BBook_zero; apply empty_set_1.
-intros n0 H0 H1.
-symmetry; apply identifying_app.
-constructor.
-apply any_BBook_natural_in_FIN; assumption.
-unfold BBook_succ.
-apply abstract_lambda.
-(*SC: oops, not necessarily true, nat_of_BBook_N might forget what choice had been made. Bummer. *)
+apply BBook_zero_nat_zero.
 
-unfold nat_of_BBook_N.
-unfold Bcardinal.
-apply iota_ind.
-intros.
-induction H2.
-induction H2.
-simpl; reflexivity.
-simpl.
-rewrite (Add_of_Union _ BIG (BBook_N_of_nat n1) inhabited_BIG).
-assert (BBook_N_of_nat n1 = A).
-apply IHcardinal.
-intros.
-apply cardinal_unicity with BIG_type A; assumption.
-rewrite H5.
-unfold Bchoice; apply epsilon_ind.
-exists x.
-split; [ constructor | assumption ].
-intros.
+intros N0 H0 H1.
+unfold BBook_succ; apply abstract_lambda.
+rewrite H1.
+rewrite <- nat_S_BBook_succ_nondependent.
+rewrite BBook_succ_nat_S_nondependent.
+rewrite <- H1.
+reflexivity.
+rewrite <- H1; assumption.
 
-
+assumption.
 Qed.
 
-
-
-Theorem BBook_succ_nat_S: forall (n: Ensemble BIG_type) (H:In BBook_N n), app BBook_succ n (BBook_succ_applicable n H) = BBook_N_of_nat (S (nat_of_BBook_N n)).
+Theorem nat_2coercion_identity: forall (n: nat), n = (nat_of_BBook_N (BBook_N_of_nat n)).
 Proof.
-intros n H.
-unfold BBook_succ.
-apply abstract_lambda.
-apply Extensionality_Ensembles; split.
+intros n.
+induction n.
 
-intros x H0.
-induction H0.
-right.
+rewrite <- BBook_zero_nat_zero.
+apply nat_zero_BBook_zero.
 
-
-induction H0.
-
-left.
-
-induction H0.
-constructor.
-
-red.
-
-Qed.
-
-Theorem nat_S_BBook_succ: forall (n: nat) (H: In BBook_N n),
-(S n) = (nat_of_BBook_N (app BBook_succ (nat_of_BBook_N n) (BBook_succ_applicable (nat_of_BBook_N n) H))).
-Proof.
+rewrite IHn.
+rewrite <- BBook_succ_nat_S_nondependent.
+rewrite nat_S_BBook_succ_nondependent.
+rewrite <- IHn.
+reflexivity.
+apply In_BBook_nat_coercion.
 Qed.
 
 (* minimum *)
