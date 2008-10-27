@@ -1,3 +1,9 @@
+brillant-core (0.51) intrepid; urgency=low
+
+  * Enhancement of 'boulinette' script
+
+ -- mariano <mariano@localhost>  Mon, 27 Oct 2008 13:45:17 +0100
+
 brillant-core (0.5-2) unstable; urgency=low
 
   * Adding LaTeX stuff (B2.sty), small boulinette improvement, and a test for updating a Debian package ;)
