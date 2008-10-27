@@ -28,6 +28,9 @@ FILES=\
  Bfixpoints.v\
  Bfinite_subsets.v\
  Binfinite_subsets.v\
+ Bnaturals_basics.v\
+ Bnaturals_operators.v\
+ Bnaturals_properties.v\
  Bnaturals.v\
  Bintegers.v\
  Bbools.v\
