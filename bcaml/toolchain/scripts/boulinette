@@ -24,35 +24,42 @@ MV=mv -u -v
 RM=@rm -f
 
 # BRILLANT tools & stuff
-XSLDIR=/usr/share/brillant/bcaml/bxml/xsl
+XSLDIR=/usr/share/brillant/
 # 
-xsldir=/usr/share/brillant/bcaml/bxml/xsl
+xsldir=/usr/share/brillant/
 
-BOULINETTE=/usr/local/bin/boulinette
+BOULINETTE=boulinette 
 
-BPARSER=-@bparser_nc
-BGOP=-@bgop_nc
+BPARSER=-@bparser
+BGOP=-@bgop --AB
 
-specdir=../spec
+XSLTPROC=xsltproc
 
-xmldir=../xml
 
-texdir=../tex
+specdir=./spec
 
-txtdir=../txt
+xmldir=./xml
 
-gopdir=../bgop
+texdir=./tex
+
+txtdir=./txt
+
+gopdir=./bgop
 
 # System level configuration (optional)
 #-include /etc/boulinette.conf
 
 # User level configuration (optional)
-#
--include $(HOME)/.boulinette.conf
+#-include $(HOME)/.boulinette.conf
 
 
 help:
-	@grep \#\# $(BOULINETTE)
+#	@grep \#\# $(BOULINETTE)
+
+autocheck: # check if everything is in place for boulinette to work.
+	$(BPARSER) --help 2>/dev/null ; echo "bparser ok" 
+	$(BGOP) --help 2>/dev/null ; echo "bgop ok" 
+	@echo "autocheck ok" 
 
 all: dirs parsing latex txt typing gop clean
 
@@ -61,33 +68,58 @@ dirs: ##
 	$(MKDIR)  $(xmldir)
 	$(MKDIR)  $(texdir)
 	$(MKDIR)  $(txtdir)
-	-chmod a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
+	-@chmod a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
 
+
+## Target template
+
+target: target-pre  target-run target-post
+
+target-pre:
+	@echo "Preparing for target"
+target-run:
+	@echo "Running for target"
+target-post:
+	@echo "Cleaning for target"
 
 ## Parsing 
-parsing: parsing-do parsing-post
+parsing-pre: #parsing-do parsing-post
+	@echo "Preparing for parsing"
+	@$(BOULINETTE) -C $(specdir)  parsing-do
 
 parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
-	$(MKDIR) $(xmldir) ; 
-	$(MV) *.xml $(xmldir)
 
-parsing-post: check
+bparser:parsing
+parser: parsing
+parsing: parsing-pre 
+	@mkdir -p $(xmldir)
+	@cd $(specdir) ; mv *.xml ../$(xmldir)
+	@ls -l $(xmldir)/*.xml
 
 
 check: ## XML checking with rxp
-	-$(BOULINETTE)  -C $(xmldir) xmlcheck
+	-$(BOULINETTE) -C $(xmldir) xmlcheck 
+#	cd $(xmldir) ; find *.rxp -size 0  | xargs rm 2>/dev/null
 
 xmlcheck: $(xmls:.xml=.rxp)
 
-preuve: bphox phox 
+
+preuve: preuve-clean bphox phox 
+
+preuve-clean:
+	-@find . -name *.ph* | xargs rm
 
 prove: preuve
 
-DIRS=$(shell find . -type d)
+DIRS=$(shell find . -type d | grep -v svn )
+
+proof:
+	$(BOULINETTE) -C $(gopdir) lapreuve
 
 lapreuve:
-	@for i in $(DIRS); \
+	-@for i in $(DIRS); \
 	do \
+	echo $$i; \
 	boulinette -s -C $$i phox  ; \
 	boulinette -s -C $$i bphox  ; \
 	done
@@ -110,10 +142,18 @@ bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
 
 phox:  $(phxs:.phx=.phi) ## Conversion XSLT po/xml->phx
 
+btyper: typing
+typer: typing
+
+retyping: typing-clean typing
+
 typing: typing-do ## Typing with btyper
+	@$(BOULINETTE) -C $(specdir) typing-do
 
 typing-do: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
 
+typing-clean:
+	@cd $(specdir) ; rm -rf *.?tc
 
 latex: latex-clean latex-do latex-post ## LaTeX 
 
@@ -121,14 +161,14 @@ latex-clean:
 	-$(RM) $(texdir)/$@ ; rm *.tex
 
 latex-do:
-	-$(BOULINETTE)  -C $(xmldir) latex-clean
-	-$(BOULINETTE)  -C $(xmldir) latex-run	
-	-$(BOULINETTE)  -C $(xmldir) latex-post
+	-@$(BOULINETTE)  -C $(xmldir) latex-clean
+	-@$(BOULINETTE)  -C $(xmldir) latex-run	
+	-@$(BOULINETTE)  -C $(xmldir) latex-post
 
 latex-run: $(xmls:.xml=.tex)
 
 latex-post:
-	$(MKDIR) $(texdir) ; $(MV) *.tex $(texdir)
+	$(MKDIR) ../$(texdir) ; $(MV) *.tex ../$(texdir)
 
 txt:  txt-clean txt-do txt-post
 
@@ -143,16 +183,23 @@ txt-do:
 txt-run: $(xmls:.xml=.txt)
 
 txt-post:
-	@$(MKDIR)  $(txtdir)
-#	@$(MV) *.txt $(txtdir)
+	@$(MKDIR)  ../$(txtdir) ; $(MV) *.txt ../$(txtdir)
 
 
 # Proof obligation generation
 
-gop: gop-pre gop-do gop-post
+bgop: gop
+
+regop: gop-clean gop
+
+gop-clean:
+	-@rm $(specdir)/*.gop ; 
+	-@rm $(gopdir)/*/*.xml ; 
+
+gop: gop-pre 
 
 gop-pre:
-	$(MKDIR)  $(gopdir)
+	$(BOULINETTE) -C $(specdir) gop-do
 
 gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 
@@ -165,7 +212,7 @@ clean:
 .SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho .phi
 
 .xml.txt:
-	xsltproc --novalid $(XSLDIR)/bxml2txt.xsl $< > $@ 
+	$(XSLTPROC) --novalid $(XSLDIR)/bxml2txt.xsl $< > $@ 
 #	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.tex: $<
@@ -176,13 +223,15 @@ clean:
 
 .xml.phx: $<
 #	@echo $<
-	-@xsltproc --novalid $(XSLDIR)/bgop2phox.xsl $< > $@ 2>/dev/null
+	$(XSLTPROC) --novalid $(XSLDIR)/bphox/bgop2phox.xsl $< > $@ 
 
 PHOXTIMEOUT=5
 
+PHOX=timeout  $(PHOXTIMEOUT) phox -c
+#PHOX=phox -c
 .phx.phi: $<
 	@echo $<
-	-timeout  $(PHOXTIMEOUT) phox -c $<
+	-$(PHOX) $<
 #	-phox -c $<  & sleep $(PHOXTIMEOUT) ; kill  $$!
 
 # %.gop == log of bgop run
@@ -198,21 +247,24 @@ PHOXTIMEOUT=5
 	@echo $<
 	-$(BGOP) --dest $(gopdir)  $<  2>$@
 
+# Type checking files
+
 .mch.mtc: $<
 	@echo $<
-	@btyper $< > $@ 2>$@.log
+	-@btyper $< > $@ 2>$@.log
 
 .ref.rtc: $<
 	@echo $<
-	@btyper $< > $@ 2>$@.log
+	-@btyper $< > $@ 2>$@.log
 
 .imp.itc: $<
 	@echo $<
-	@btyper $< > $@  2>$@.log
-#
+	-@btyper $< > $@  2>$@.log
+
+# Parsing files
 .mch.xml: $<
 	@echo $<
-	-$(BPARSER) $< > $@
+	-$(BPARSER) $<  > $@
 
 .ref.xml: $<
 	@echo $<
