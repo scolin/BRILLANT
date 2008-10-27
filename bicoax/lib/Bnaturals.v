@@ -1210,6 +1210,34 @@ reflexivity.
 apply BBook_pred_in_N.
 Qed.
 
+Theorem valid_nat_eq: forall (n m: nat),
+n = m <-> (BBook_N_of_nat n) = (BBook_N_of_nat m).
+Proof.
+intros; split.
+
+intros.
+rewrite H; reflexivity.
+
+intros.
+rewrite <- (nat_2coercions_identity n).
+rewrite <- (nat_2coercions_identity m).
+rewrite H; reflexivity.
+Qed.
+
+Theorem valid_BBook_eq: forall (n m: Ensemble BIG_type), In BBook_N n -> In BBook_N m ->
+((n = m) <-> (nat_of_BBook_N n) = (nat_of_BBook_N m)).
+Proof.
+intros; split.
+
+intros.
+rewrite H1; reflexivity.
+
+intros.
+rewrite <- (BBook_N_2coercions_identity n H).
+rewrite <- (BBook_N_2coercions_identity m H0).
+rewrite H1; reflexivity.
+Qed.
+
 Theorem valid_nat_le: forall (n m: nat),
 n <= m <-> (BBook_le (BBook_N_of_nat n) (BBook_N_of_nat m)).
 Proof.
