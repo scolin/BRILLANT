@@ -1279,6 +1279,127 @@ apply (proj1 (valid_nat_le (nat_of_BBook_N n) (nat_of_BBook_N m))).
 assumption.
 Qed.
 
+Theorem valid_nat_lt: forall (n m: nat),
+n < m <-> (BBook_lt (BBook_N_of_nat n) (BBook_N_of_nat m)).
+Proof.
+intros; split.
+
+intros.
+induction H.
+unfold BBook_lt.
+split.
+intros H.
+generalize (proj2 (valid_nat_eq _ _) H).
+apply n_Sn.
+red; intros; simpl; left; assumption.
+split.
+intros H0.
+rewrite H0 in IHle.
+induction IHle.
+generalize (proj2 (valid_nat_le (S m) m) H2).
+apply le_Sn_n.
+induction IHle.
+apply inclusion_transitivity with (BBook_N_of_nat m).
+assumption.
+red; intros; simpl; left; assumption.
+
+intros.
+induction H.
+assert (n <> m).
+intros H1; apply H; apply (proj1 (valid_nat_eq n m)); assumption.
+assert (n <= m).
+rewrite <- (nat_2coercions_identity n).
+rewrite <- (nat_2coercions_identity m).
+apply (proj1 (valid_BBook_le (BBook_N_of_nat n) (BBook_N_of_nat m) (In_BBook_nat_coercion n) (In_BBook_nat_coercion m))).
+assumption.
+generalize (nat_total_order _ _ H1); intros.
+induction H3.
+assumption.
+generalize (gt_not_le _ _ H3); intros.
+contradiction.
+Qed.
+
+Theorem valid_BBook_lt: forall (n m: Ensemble BIG_type), In BBook_N n -> In BBook_N m ->
+((BBook_lt n m) <-> (nat_of_BBook_N n) < (nat_of_BBook_N m)).
+Proof.
+intros; split.
+
+intros.
+rewrite <- (BBook_N_2coercions_identity n H) in H1.
+rewrite <- (BBook_N_2coercions_identity m H0) in H1.
+apply (proj2 (valid_nat_lt _ _) H1).
+
+intros.
+rewrite <- (BBook_N_2coercions_identity n H).
+rewrite <- (BBook_N_2coercions_identity m H0).
+apply (proj1 (valid_nat_lt _ _) H1).
+Qed.
+
+
+Theorem valid_nat_ge: forall (n m: nat),
+n >= m <-> (BBook_ge (BBook_N_of_nat n) (BBook_N_of_nat m)).
+Proof.
+intros; split.
+
+intros.
+unfold BBook_ge.
+assert (m <= n); [ intuition | ].
+apply (proj1 (valid_nat_le _ _) H0).
+
+intros.
+unfold BBook_ge in H.
+assert (m <= n).
+apply (proj2 (valid_nat_le _ _) H).
+intuition.
+Qed.
+
+Theorem valid_BBook_ge: forall (n m: Ensemble BIG_type), In BBook_N n -> In BBook_N m ->
+((BBook_ge n m) <-> (nat_of_BBook_N n) >= (nat_of_BBook_N m)).
+Proof.
+intros; split.
+
+unfold BBook_ge; intros.
+assert (nat_of_BBook_N m <= nat_of_BBook_N n).
+apply (proj1 (valid_BBook_le _ _ H0 H) H1).
+intuition.
+
+unfold BBook_ge; intros.
+assert (nat_of_BBook_N m <= nat_of_BBook_N n); [ intuition | ].
+apply (proj2 (valid_BBook_le _ _ H0 H) H2).
+Qed.
+
+Theorem valid_nat_gt: forall (n m: nat),
+n > m <-> (BBook_gt (BBook_N_of_nat n) (BBook_N_of_nat m)).
+Proof.
+intros; split.
+
+intros.
+unfold BBook_gt.
+assert (m < n); [ intuition | ].
+apply (proj1 (valid_nat_lt _ _) H0).
+
+intros.
+unfold BBook_gt in H.
+assert (m < n).
+apply (proj2 (valid_nat_lt _ _) H).
+intuition.
+Qed.
+
+Theorem valid_BBook_gt: forall (n m: Ensemble BIG_type), In BBook_N n -> In BBook_N m ->
+((BBook_gt n m) <-> (nat_of_BBook_N n) > (nat_of_BBook_N m)).
+Proof.
+intros; split.
+
+unfold BBook_gt; intros.
+assert (nat_of_BBook_N m < nat_of_BBook_N n).
+apply (proj1 (valid_BBook_lt _ _ H0 H) H1).
+intuition.
+
+unfold BBook_gt; intros.
+assert (nat_of_BBook_N m < nat_of_BBook_N n); [ intuition | ].
+apply (proj2 (valid_BBook_lt _ _ H0 H) H2).
+Qed.
+
 
 (* minimum *)
 (* maximum *)
