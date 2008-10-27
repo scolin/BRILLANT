@@ -237,15 +237,15 @@ PHOX=timeout  $(PHOXTIMEOUT) phox -c
 # %.gop == log of bgop run
 %.gop: %.mch
 	@echo $<
-	-$(BGOP) --dest $(gopdir)  $< 2>$@
+	-$(BGOP) --dest ../$(gopdir)  $< 2>$@
 
 %.gop: %.ref
 	@echo $<
-	-$(BGOP) --dest $(gopdir)  $<  2>$@
+	-$(BGOP) --dest ../$(gopdir)  $<  2>$@
 
 %.gop: %.imp
 	@echo $<
-	-$(BGOP) --dest $(gopdir)  $<  2>$@
+	-$(BGOP) --dest ../$(gopdir)  $<  2>$@
 
 # Type checking files
 
