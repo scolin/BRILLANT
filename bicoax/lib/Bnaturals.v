@@ -542,9 +542,9 @@ Proof.
 exact (inhabits (Empty_set BIG_type)).
 Qed.
 
-(* SC:This definition has me to do a remark: the "choice" function works here because it 
-chooses consistently, i.e. we can prove (n = m -> Bchoice n = Bchoice m) because 
-the "choice" is done the same way on the two sides of the equality. Is this definition of 
+(* SC:This definition has me to do a remark: the "choice" function works here because it
+chooses consistently, i.e. we can prove (n = m -> Bchoice n = Bchoice m) because
+the "choice" is done the same way on the two sides of the equality. Is this definition of
 choice more "valid" than a non-consistent choice ? More a philosophy question, but
 relevant nonetheless.
 *)
@@ -814,7 +814,7 @@ simpl; apply BBook_zero_in_N.
 
 simpl.
 replace (
-  Union (BBook_N_of_nat n) 
+  Union (BBook_N_of_nat n)
 (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat n)))))
 with
   (app BBook_succ (BBook_N_of_nat n) (BBook_succ_applicable (BBook_N_of_nat n) IHn)).
@@ -884,7 +884,7 @@ Qed.
 
 (*SC: The "type-dependent on the belonging of n in BBook_N" version
 is hard on Coq's tactics :-/ *)
-Theorem BBook_succ_nat_S_nondependent: forall (n: Ensemble BIG_type), 
+Theorem BBook_succ_nat_S_nondependent: forall (n: Ensemble BIG_type),
   In BBook_N n ->
   Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n))) n =
   BBook_N_of_nat (S (nat_of_BBook_N n)).
@@ -896,7 +896,7 @@ unfold BBook_succ; apply abstract_lambda; reflexivity.
 Qed.
 
 Theorem nat_S_BBook_succ: forall (n: nat),
-(S n) = 
+(S n) =
 (nat_of_BBook_N (app BBook_succ (BBook_N_of_nat n) (BBook_succ_applicable (BBook_N_of_nat n) (In_BBook_nat_coercion n)))).
 Proof.
 intros.
@@ -913,7 +913,7 @@ apply BBook_nat_is_finite.
 apply BBook_zero_in_N.
 unfold BBook_succ; apply abstract_lambda.
 apply BBook_N_cardinal_matches_coercion.
-replace (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG BBook_zero))) BBook_zero) with 
+replace (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG BBook_zero))) BBook_zero) with
 (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)).
 apply BBook_succ_in_N.
 unfold BBook_succ; apply abstract_lambda.
@@ -921,7 +921,7 @@ reflexivity.
 
 unfold BBook_succ; apply abstract_lambda.
 rewrite BBook_succ_nat_S_nondependent.
-apply cardinal_unicity with BIG_type 
+apply cardinal_unicity with BIG_type
 (app BBook_succ (BBook_N_of_nat (S n)) (BBook_succ_applicable (BBook_N_of_nat (S n)) (In_BBook_nat_coercion (S n)))).
 unfold BBook_succ; apply abstract_lambda.
 rewrite Union_commutative; rewrite Add_of_Union; right.
@@ -947,7 +947,7 @@ apply In_BBook_nat_coercion.
 Qed.
 
 Theorem nat_S_BBook_succ_nondependent: forall (n: nat),
-  (S n) = 
+  (S n) =
   (nat_of_BBook_N ((Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat n)))) (BBook_N_of_nat n)))).
 Proof.
 intros n.
@@ -955,14 +955,14 @@ rewrite (nat_S_BBook_succ n).
 unfold BBook_succ; apply abstract_lambda; reflexivity.
 Qed.
 
-(* 
+(*
 We just proved that there is an isomorphism wrt S (or BBook_succ), hence any proof
-involving BBook_succ can be made with S, and vice-versa (same for zero). We can go from 
-BBook naturals to Coq's nat, which means proofs easier and an access to the whole 
+involving BBook_succ can be made with S, and vice-versa (same for zero). We can go from
+BBook naturals to Coq's nat, which means proofs easier and an access to the whole
 corpus of theorems of Arith. But we must still prove that this isomorphism preserves the
 behaviour of the other mathematical constructs: pred, min, max, plus, etc...
 This is the goal of the next theorems: define the construct and show its Coq counterpart
-is equivalent modulo the "BBook_N to nat" morphism 
+is equivalent modulo the "BBook_N to nat" morphism
 *)
 
 
@@ -1056,6 +1056,158 @@ constructor.
 constructor.
 apply app_trivial_property.
 assumption.
+Qed.
+
+(* Validity of the Coq versions of natural relations and functions *)
+
+Definition valid_BBook_zero := BBook_zero_nat_zero.
+Definition valid_nat_O := nat_zero_BBook_zero.
+Definition valid_BBook_succ := BBook_succ_nat_S.
+Definition valid_nat_S :=nat_S_BBook_succ.
+
+Theorem BBook_pred_applicable: forall (n: Ensemble BIG_type), In BBook_N1 n ->
+In (partial_function BBook_N1 BBook_N) BBook_pred /\ In (domain BBook_pred) n.
+Proof.
+intros n H.
+split.
+apply BBook_pred_partial_function.
+generalize BBook_pred_total_bijection; intros.
+induction H0.
+induction H0.
+rewrite H2; assumption.
+Qed.
+
+Theorem In_BBook1_nat_coercion: forall (n: nat), n > 0 -> In BBook_N1 (BBook_N_of_nat n).
+Proof.
+intros.
+split.
+apply In_BBook_nat_coercion.
+intros H0.
+assert (BBook_N_of_nat n = BBook_zero).
+induction H0; reflexivity.
+assert (exists m, n = (S m)).
+exists (pred n).
+apply S_pred with 0.
+assumption.
+induction H2.
+rewrite H2 in H1.
+assert (Same_set _ (BBook_N_of_nat (S x)) BBook_zero).
+rewrite H1; intuition.
+induction H3.
+assert (In  (BBook_N_of_nat (S x)) (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat x)))).
+simpl; right; intuition.
+generalize (H3 (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat x))) H5).
+unfold BBook_zero; rewrite empty_set_1; intros; contradiction.
+Qed.
+
+Theorem BBook_succ_in_BBook_N1: forall (n: Ensemble BIG_type) (H: In BBook_N n),
+  In BBook_N1 (app BBook_succ n (BBook_succ_applicable n H)).
+Proof.
+intros n H.
+constructor.
+apply BBook_succ_in_N.
+intros H0.
+assert ((app BBook_succ n (BBook_succ_applicable n H)) = BBook_zero).
+induction H0; reflexivity.
+assert (Same_set _ (app BBook_succ n (BBook_succ_applicable n H)) BBook_zero).
+rewrite H1; intuition.
+induction H2.
+assert (In (app BBook_succ n (BBook_succ_applicable n H)) (Bchoice BIG_type inhabited_BIG (Setminus BIG n))).
+unfold BBook_succ; apply abstract_lambda; left; intuition.
+generalize (H2 _ H4).
+unfold BBook_zero; rewrite empty_set_1; intros; contradiction.
+Qed.
+
+Theorem BBook_pred_succ: forall (n: Ensemble BIG_type) (H: In BBook_N n),
+app BBook_pred
+(app BBook_succ n (BBook_succ_applicable n H))
+(BBook_pred_applicable
+     (app BBook_succ n (BBook_succ_applicable n H))
+     (BBook_succ_in_BBook_N1 n H))
+= n.
+Proof.
+intros n H.
+symmetry; apply identifying_app.
+constructor.
+constructor.
+apply app_trivial_property.
+assumption.
+Qed.
+
+Theorem valid_pred_nat: forall (n:nat) (H: n > 0), (pred n) = nat_of_BBook_N (app BBook_pred (BBook_N_of_nat n) (BBook_pred_applicable (BBook_N_of_nat n) (In_BBook1_nat_coercion n H))).
+Proof.
+intros n H.
+induction n.
+
+absurd (0 < 0).
+apply lt_irrefl.
+unfold gt in H; assumption.
+replace (app BBook_pred (BBook_N_of_nat (S n)) (BBook_pred_applicable (BBook_N_of_nat (S n)) (In_BBook1_nat_coercion (S n) H)))
+with (BBook_N_of_nat n).
+simpl.
+symmetry; apply nat_2coercions_identity.
+apply identifying_app.
+simpl.
+split.
+constructor.
+assert (In BBook_N (BBook_N_of_nat n)).
+apply In_BBook_nat_coercion.
+replace (Union (BBook_N_of_nat n) (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG (BBook_N_of_nat n)))))
+with
+  (app BBook_succ (BBook_N_of_nat n) (BBook_succ_applicable (BBook_N_of_nat n) H0))
+.
+apply app_trivial_property.
+unfold BBook_succ; apply abstract_lambda.
+rewrite Union_commutative; reflexivity.
+apply In_BBook_nat_coercion.
+Qed.
+
+Theorem BBook_pred_in_N: forall (n: Ensemble BIG_type) (H: In BBook_N1 n),
+  In BBook_N (app BBook_pred n (BBook_pred_applicable n H)).
+Proof.
+intros n H.
+assert (In BBook_pred (n, (app BBook_pred n (BBook_pred_applicable n H)))).
+apply app_trivial_property.
+inversion H0.
+assumption.
+Qed.
+
+Theorem valid_BBook_pred: forall (n: Ensemble BIG_type) (H: In BBook_N1 n), app BBook_pred n (BBook_pred_applicable n H) = BBook_N_of_nat (pred (nat_of_BBook_N n)).
+Proof.
+intros n H.
+assert ((nat_of_BBook_N n) > 0).
+unfold gt.
+induction H.
+generalize H0; pattern n.
+apply BBook_principle_of_mathematical_induction.
+intros.
+assert False; [ apply H1; intuition | contradiction ].
+intros.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+apply lt_O_Sn.
+assumption.
+assert (
+(nat_of_BBook_N (app BBook_pred n (BBook_pred_applicable n H))) =
+(nat_of_BBook_N (BBook_N_of_nat (pred (nat_of_BBook_N n))))
+).
+rewrite nat_2coercions_identity.
+symmetry.
+rewrite (valid_pred_nat (nat_of_BBook_N n) H0).
+assert ( ((app BBook_pred (BBook_N_of_nat (nat_of_BBook_N n))
+     (BBook_pred_applicable (BBook_N_of_nat (nat_of_BBook_N n))
+        (In_BBook1_nat_coercion (nat_of_BBook_N n) H0))))
+= (app BBook_pred n (BBook_pred_applicable n H))).
+symmetry; apply identifying_app.
+rewrite BBook_N_2coercions_identity.
+apply app_trivial_property.
+induction H; assumption.
+rewrite H1; reflexivity.
+rewrite nat_2coercions_identity in H1.
+rewrite <- H1.
+rewrite BBook_N_2coercions_identity.
+reflexivity.
+apply BBook_pred_in_N.
 Qed.
 
 
