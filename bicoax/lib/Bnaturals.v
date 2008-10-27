@@ -1210,6 +1210,47 @@ reflexivity.
 apply BBook_pred_in_N.
 Qed.
 
+Theorem valid_nat_le: forall (n m: nat),
+n <= m <-> (BBook_le (BBook_N_of_nat n) (BBook_N_of_nat m)).
+Proof.
+intros; split.
+
+intros.
+induction H.
+unfold BBook_le; intuition.
+unfold BBook_le in IHle |- *.
+apply inclusion_transitivity with (BBook_N_of_nat m).
+assumption.
+simpl; red; intros.
+left; assumption.
+
+unfold BBook_le.
+intros.
+apply incl_card_le with BIG_type (BBook_N_of_nat n) (BBook_N_of_nat m).
+apply nat_cardinal_matches_coercion.
+apply nat_cardinal_matches_coercion.
+assumption.
+Qed.
+
+Theorem valid_BBook_le: forall (n m: Ensemble BIG_type), In BBook_N n -> In BBook_N m ->
+((BBook_le n m) <-> (nat_of_BBook_N n) <= (nat_of_BBook_N m)).
+Proof.
+intros; split.
+
+intros.
+unfold BBook_le in H1.
+apply incl_card_le with BIG_type n m.
+apply BBook_N_cardinal_matches_coercion; assumption.
+apply BBook_N_cardinal_matches_coercion; assumption.
+assumption.
+
+intros.
+rewrite <- (BBook_N_2coercions_identity n H).
+rewrite <- (BBook_N_2coercions_identity m H0).
+apply (proj1 (valid_nat_le (nat_of_BBook_N n) (nat_of_BBook_N m))).
+assumption.
+Qed.
+
 
 (* minimum *)
 (* maximum *)
