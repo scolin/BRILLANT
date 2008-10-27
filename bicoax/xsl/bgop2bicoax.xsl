@@ -138,16 +138,15 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="Exists">
-  <xsl:text>Exists</xsl:text>
-  <xsl:apply-templates select="IdList"/>
-  <xsl:text> (</xsl:text>
+  <xsl:apply-templates select="IdList" mode="exists"/>
+  <xsl:text>, (</xsl:text>
   <xsl:apply-templates select="child::node()[position()=2]"/>
   <xsl:text>)</xsl:text>
 </xsl:template>
 
 <xsl:template match="ForAll">
   <xsl:text>forall </xsl:text>
-  <xsl:apply-templates select="IdList"/>
+  <xsl:apply-templates select="IdList" mode="forall"/>
   <xsl:text>, (</xsl:text>
   <xsl:apply-templates select="child::node()[position()=2]"/>
   <xsl:text>)</xsl:text>
@@ -1114,6 +1113,25 @@ struct(
 
 <xsl:template match="Id">
   <xsl:value-of select="self::node()" />
+</xsl:template>
+
+<xsl:template match="IdList" mode="exists">
+  <xsl:for-each select="child::Id">
+    <xsl:text>exists </xsl:text>
+    <xsl:value-of select="." />
+    <xsl:if test="position()!=last()">
+      <xsl:text>, </xsl:text>
+    </xsl:if>
+  </xsl:for-each>
+</xsl:template>
+
+<xsl:template match="IdList" mode="forall">
+  <xsl:for-each select="child::Id">
+    <xsl:value-of select="." />
+    <xsl:if test="position()!=last()">
+      <xsl:text> </xsl:text>
+    </xsl:if>
+  </xsl:for-each>
 </xsl:template>
 
 <xsl:template match="IdList">
