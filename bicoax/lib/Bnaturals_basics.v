@@ -1400,12 +1400,3 @@ assert (nat_of_BBook_N m < nat_of_BBook_N n); [ intuition | ].
 apply (proj2 (valid_BBook_lt _ _ H0 H) H2).
 Qed.
 
-
-(* minimum *)
-(* maximum *)
-(* Recursive functions *)
-(* natural arithmetics *)
-(* Iterate of a relation *)
-(* cardinal of a finite set *)
-(* transitive closure of a relation *)
-
