@@ -1,0 +1,600 @@
+%% $Id: B1.sty 64 2004-04-14 12:00:44Z gmariano $
+%% Bprime.sty
+%% Copyright 1999,2000,2001,2002,2003
+%% Mariano Georges (mailto:georges.mariano@inrets.fr)
+%% Mathon Sebastien
+%% INRETS--ESTAS
+
+
+\def\fileversion{$Revision: 64 $}
+\def\filedate{$Date: 2004-04-14 14:00:44 +0200 (mer, 14 avr 2004) $}
+\typeout{B1.sty INRETS-ESTAS -- \filedate -- v: \fileversion}
+
+\let\b@debug\@undefined
+%\let\b@debug\@defined
+
+%\def\docdate {19??/??/??}
+
+%%%%%%%%%%%
+%%%%%%%%%%% From others packages - Thanks for all
+%%%%%%%%%%%
+
+\usepackage{amssymb}
+
+%\parindent{0pt}
+
+%% OZ
+%% Picked out from the oz package version 2.42
+%\DeclareSymbolFont{AMSb}{U}{msb}{m}{n}
+%\DeclareMathSymbol\Bnothing{\mathord}{AMSb}{"3F}
+\let \rel   \leftrightarrow
+\def\p#1{\mathrel{\ooalign{\hfil$\mapstochar\mkern 5mu$\hfil\cr$#1$}}}
+\def\f#1{\mathrel{\ooalign{\hfil$\mapstochar\mkern 3mu\mapstochar\mkern 5mu$\hfil\cr$#1$}}}
+%\let \Btfun  {\rightarrow}
+\let \Btinj  \rightarrowtail
+\def \Btsur  {\mathrel{\ooalign{$\Btfun$\hfil\cr$\mkern4mu\Btfun$}}}
+\def \Bpfun  {\ensuremath{\p\Btfun}}
+\def \Bpinj  {\p\Btinj}
+\def \Bpsur  {\p\Btsur}
+\def \Bffun  {\ensuremath{\f\Btfun}}
+\def \Bfinj  {\f\Btinj}
+\def \Bbij   {\ensuremath{\mathrel{\ooalign{$\Btinj$\hfil\cr$\mkern5mu\Btfun$}}}}
+
+\def \nat   {{\mathbb N}}
+\def \integer   {{\mathbb Z}}
+\def \natone    {{\mathbb N}_1}
+\def \real  {{\mathbb R}}
+\def \bool  {{\mathbb B}}
+\let \divides   \div
+\def \div   {\z@bin{\mathrm{div}}}
+\def \mod   {\z@bin{\mathrm{mod}}}
+\def \succ  {\word{succ}}
+\def \expon {^}
+\let \num   \integer
+\let \nplus \natone
+\def \lnot  {\neg\;}
+\def \land  {\wedge}
+\def \lor   {\vee}
+\let \imp   \Rightarrow
+\let\iff    \Leftrightarrow
+%MG%\def \all   {\z@op{\xforall}}
+%MG%\def \exi   {\z@op{\xexists}}
+\def \exione    {\exists_1}
+
+\@ifpackageloaded{lucbr}{%
+\DeclareMathSymbol{\dres}{\mathbin}{letters}{"2F}
+\DeclareMathSymbol{\rres}{\mathbin}{letters}{"2E}
+}{%
+\DeclareMathSymbol{\dres}{\mathbin}{AMSa}{"43}
+\DeclareMathSymbol{\rres}{\mathbin}{AMSa}{"42}
+}
+\def \dsub  {\mathbin{\rlap{\raise.05ex\hbox{$-$}}{\dres}}}
+\def \rsub  {\mathbin{\rlap{\raise.05ex\hbox{$-$}}{\rres}}}
+
+%%%%%%%%%%%
+%%%%%%%%%%% Indentation units
+%%%%%%%%%%%
+
+\newlength{\Bmargin}
+\newlength{\Bnigram}
+\newlength{\Bunit}
+
+
+%% invariant :   Bmargin + Bnigram = \columnwidth
+\setlength{\Bmargin}{0cm}
+\setlength{\Bnigram}{\columnwidth}
+
+
+\settowidth{\Bunit}{\textbf{BE}}
+\setlength{\Bunit}{3mm}
+
+                                % increase B-margin
+\newcommand{\Bincr}{%
+\addtolength{\Bmargin}{\Bunit}
+\addtolength{\Bnigram}{-2.5\Bunit}
+%\addtolength{\Bnigram}{-\Bunit}
+}
+
+                                % decrease B-margin
+\newcommand{\Bdecr}{%
+\addtolength{\Bmargin}{-\Bunit}
+\addtolength{\Bnigram}{2.5\Bunit}
+%\addtolength{\Bnigram}{\Bunit}
+}
+
+                    
+\newcommand{\Bmarge}{
+\ifx\b@debug\@defined
+%\rule{\Bmargin}{1pt}
+\hspace*{\Bmargin}
+\else
+\hspace*{\Bmargin}
+\fi
+}
+
+                                % line Breaking
+%\newcommand{\BCarriage}{~\dotfill~\linebreak}
+\newcommand{\BCarriage}{%
+\ifx\b@debug\@defined
+%~\dotfill
+~\hfill
+\else
+~\hfill
+\fi
+~\linebreak
+}
+
+                                %
+\newcommand{\BReturn}{\BCarriage\Bmarge}
+                                % ¨positive¨ indentation
+\newcommand{\BReturnPlus}{\BCarriage\Bincr\Bmarge}
+                                % ¨negative¨ indentation
+\newcommand{\BReturnMinus}{\BCarriage\Bdecr\Bmarge}
+
+
+%%%%%%%%%%%
+%%%%%%%%%%% Typo
+%%%%%%%%%%%
+
+\newcommand{\BFontKw}[1]{\textbf{#1}}
+                                % MG ?????
+\newcommand{\Bindice}[2]{#1_#2}%\catcode`\_=8\ensuremath{#1_{#2}}\catcode`\_=11}
+
+%%%%%%%%%%%
+%%%%%%%%%%% Macros
+%%%%%%%%%%%
+
+                                % Block indentation
+
+
+\newcommand{\BlockOpen}{%
+\ifx\b@debug\@defined
+%\begin{boxedminipage}[t]{\Bnigram}%
+\begin{minipage}[t]{\Bnigram}%
+\else
+\begin{minipage}[t]{\Bnigram}%
+\fi
+\setlength{\Bmargin}{0cm}%
+}
+
+\newcommand{\BlockClose}{%
+\ifx\b@debug\@defined
+%\end{boxedminipage}%
+\end{minipage}%
+\else
+\end{minipage}%
+\fi
+%%\end{tabular}
+}
+
+%% BFormClause ne s'applique pas à MACHINE, REFINEMENT et IMPLEMENTATION
+\newcommand{\BFormClause}[1]{%
+%\BReturn
+%\smallskip%
+\BReturnMinus
+\textbf{#1}
+\nopagebreak[3]%
+\BReturnPlus
+}
+
+%MG +petit espace apres le mot-clé
+%\newcommand{\BFormKw}[1]{\BReturn\BFontKw{#1}\ }
+\newcommand{\BFormKw}[1]{\BFontKw{#1}\ }
+\newcommand{\BFormKwSimple}[1]{\BFontKw{#1}}
+%\newcommand{\BFormKwBlock}[1]{\BReturnMinus\BFontKw{#1}}
+\newcommand{\BFormKwBlock}[1]{\BFontKw{#1}}
+
+                                % Typesetting a kword &
+                                % Opening an indentation block
+\newcommand{\BKwPlus}[1]{\BFontKw{#1}\BReturnPlus}
+
+
+                                % Closing an indentation block
+                                % & Typesetting a kword 
+\newcommand{\BKwMinus}[1]{\BReturnMinus\BFontKw{#1}}
+
+                                % Typesetting predefined sets
+\newcommand{\BFormType}[1]{\emph{#1}}
+                                % Typesetting boolean values
+                                % i.e true false
+\newcommand{\BFormBool}[1]{\textbf{#1}}
+
+
+\newcommand{\BFormComposant}[1]{\noindent
+\setlength{\Bmargin}{0cm}%
+\setlength{\Bnigram}{\columnwidth}%
+\BFontKw{#1}%
+\BReturnPlus%
+}
+
+                                % %%%%%%%%%
+                                % %%%%%%%%% Leaves
+                                % %%%%%%%%%
+
+\newcommand{\BMACHINE}{%
+\BFormComposant{MACHINE}}
+\newcommand{\BREFINEMENT}{%
+\BFormComposant{REFINEMENT}}
+\newcommand{\BIMPLEMENTATION}{%
+\BFormComposant{IMPLEMENTATION}}
+
+
+                                % %% 
+                                % %% Clauses
+                                % %% Words starting  clauses
+                                % %% 
+
+\newcommand{\ClauseWord}[1]{%
+    \expandafter\def\csname #1\endcsname{%
+\vspace{1mm}%
+\BFormClause{#1}}%
+}
+
+\ClauseWord{SETS}
+\ClauseWord{CONSTRAINTS}
+\ClauseWord{INCLUDES}
+\ClauseWord{OPERATIONS}
+\ClauseWord{INITIALISATION}
+\ClauseWord{INVARIANT}
+\ClauseWord{VARIABLES}
+\ClauseWord{REFINES}
+\ClauseWord{PROMOTES}
+\ClauseWord{DEFINITIONS}
+\ClauseWord{EXTENDS}
+\ClauseWord{USES}
+\ClauseWord{SEES}
+\ClauseWord{IMPORTS}
+\ClauseWord{CONSTANTS}
+\ClauseWord{PROPERTIES}
+\ClauseWord{ASSERTIONS}
+\ClauseWord{VALUES}
+
+\newcommand{\ConstantsAbstract}{\BFormClause{ABSTRACT\_CONSTANTS}}
+\newcommand{\ABSTRACTCONSTANTS}{\BFormClause{ABSTRACT\_CONSTANTS}}
+\newcommand{\VariablesAbstract}{\BFormClause{ABSTRACT\_VARIABLES}}
+\newcommand{\CONCRETEVARIABLES}{\BFormClause{CONCRETE\_VARIABLES}}
+
+\newcommand{\CONCRETECONSTANTS}{\BFormClause{CONCRETE\_CONSTANTS}}
+\newcommand{\HIDDENCONSTANTS}{\BFormClause{HIDDEN\_CONSTANTS}}
+
+\newcommand{\VISIBLEVARIABLES}{\BFormClause{VISIBLE\_VARIABLES}}
+                               
+                                % %%
+                                % %% Keywords & Indentation
+                                % %% 
+
+
+                                %MG\let\BlockName \string{toto}
+
+
+\newcommand{\BClosingWord}[1]{%
+    \expandafter\def\csname B#1\endcsname{%%
+\BlockClose\BKwMinus{#1}%%
+%\fbox{\BlockName}
+}
+}%
+
+\newcommand{\BOpeningWord}[1]{%
+    \expandafter\def\csname B#1\endcsname{%
+\BKwPlus{#1}
+\BlockOpen
+                                %MG\let\BlockName\string{#1}
+}
+}%
+
+\newcommand{\BMiddleWord}[1]{%
+    \expandafter\def\csname B#1\endcsname{%
+      \BlockClose\BReturnMinus %% Closing previous block
+      \BKwPlus{#1}             %% Typesetting the keyword
+      \BlockOpen               %% Opening next block
+}
+}%
+
+                                % do avoid confusion with the INVARIANT clause
+\newcommand{\BINVARIANTW}{\BlockClose\BReturnMinus\BKwPlus{INVARIANT}\BlockOpen}
+
+                                % END od component
+\newcommand{\BENDC}{\BKwMinus{END}}
+
+                                % Opening Keywords
+\BOpeningWord{BEGIN}
+\BOpeningWord{IF}
+\BOpeningWord{LET}
+\BOpeningWord{ANY}
+\BOpeningWord{CASE}
+\BOpeningWord{ASSERT}
+\BOpeningWord{PRE}
+\BOpeningWord{VAR}
+\BOpeningWord{WHILE}
+\BOpeningWord{CHOICE}
+\BOpeningWord{SELECT}
+
+                                % Closing Keywords
+\BClosingWord{END}
+
+
+\BMiddleWord{WHEN}
+\BMiddleWord{THEN}
+\BMiddleWord{IN}
+\BMiddleWord{BE}
+\BMiddleWord{DO}
+\BMiddleWord{ELSE}
+\BMiddleWord{ELSIF}
+\BMiddleWord{VARIANT}
+\BMiddleWord{WHERE}
+\BMiddleWord{EITHER}
+\BMiddleWord{OR}
+
+
+
+\newcommand{\BOF}{\BFormKw{OF}}
+
+
+
+%%%%%%%%%%%
+%%%%%%%%%%% Types
+%%%%%%%%%%%
+
+\newcommand{\Bsetx}[1]{\ensuremath{\mathrm{I\!#1}}}
+\newcommand{\BsetxOne}[1]{\catcode`\_=8\ensuremath{\Bsetx{#1}_{1}}\catcode`\_=11}
+
+\newcommand{\BBOOL}{\ensuremath{\mathbb{B}}\,}
+\newcommand{\BSTRING}{\ensuremath{\mathbb{S}}\,}
+\newcommand{\BINT}{\Bsetx{INT}}
+\newcommand{\BINTEGER}{\Bsetx{Z}}
+%\newcommand{\BNAT}{\BFormType{NAT}}
+\newcommand{\BNAT}{\ensuremath{\nat}}
+\newcommand{\BNATONE}{\BFormType{NAT1}}
+\newcommand{\BNATURAL}{\Bsetx{N}}
+\newcommand{\BNATURALONE}{\BsetxOne{N}}
+
+
+%%%%%%%%%%%
+%%%%%%%%%%% ???
+%%%%%%%%%%%
+
+\newcommand{\Bcomma}{\BReturn,\hspace{2mm}}
+\newcommand{\Bsemicolon}{\BReturn{}\parbox{-13mm}{;;}}
+\newcommand{\B}[1]{\BReturn{}#1\hspace{2mm}}
+
+\newcommand{\Btilde}{\~}
+\newcommand{\Blambda}{\lambda\,}
+\newcommand{\Bdollars}{\$}
+\newcommand{\Bpoint}{\texttt{.}}
+\newcommand{\BDot}{.}
+
+%%%%%%%%%%%
+%%%%%%%%%%% Values
+%%%%%%%%%%%
+
+\newcommand{\BMININT}{MININT}
+\newcommand{\BMAXINT}{MAXINT}
+\newcommand{\Bfalse}{\BFormBool{false}}
+\newcommand{\Btrue}{\BFormBool{true}}
+
+%%%%%%%%%%%
+%%%%%%%%%%% Operators
+%%%%%%%%%%%
+
+\newcommand{\Bpi}{\ensuremath{\prod}}
+\newcommand{\Bsigma}{\ensuremath{\sum}}
+  
+
+\newcommand{\Bnot}{\ensuremath{\neg}}
+\newcommand{\Bneq}{\ensuremath{\neq}}
+\newcommand{\Bequal}{=}
+\newcommand{\Begal}{\Bequal}
+\newcommand{\Bdoubleegal}{\Begal\Begal}
+
+\newcommand{\Bland}{\ensuremath{\land}}
+\newcommand{\Blor}{\ensuremath{\lor}}
+\newcommand{\BLand}{\ensuremath{\land}}
+\newcommand{\BLor}{\ensuremath{\lor}}
+
+\newcommand{\Blesseq}{\ensuremath{\leq}}
+\newcommand{\Bless}{\ensuremath{<}}
+\newcommand{\Bgreateq}{\ensuremath{\geq}}
+\newcommand{\Bgreat}{\ensuremath{>}}
+\newcommand{\Bleq}{\ensuremath{\leqslant}}
+
+\newcommand{\Bforall}{\ensuremath{\forall}}
+\newcommand{\Bexists}{\ensuremath{\exists}}
+
+\newcommand{\Bpipe}{\texttt{|}}
+\newcommand{\BSuch}{\texttt{|}}
+\newcommand{\Bimplies}{\ensuremath{\Rightarrow{}}}
+\newcommand{\Bequivalence}{\ensuremath{\Leftrightarrow{}}}
+\newcommand{\Bequiv}{\ensuremath{\iff}}
+
+\newcommand{\Bin}{\ensuremath{\in{}}}
+\newcommand{\Bnotin}{\ensuremath{\notin{}}}
+\newcommand{\Bsetin}{\ensuremath{:\in{}}}
+\newcommand{\Bsubset}{\ensuremath{\subseteq{}}}
+\newcommand{\Bnsubset}{\ensuremath{\nsubseteq{}}}
+\newcommand{\Bstrictsubset}{\ensuremath{\subset{}}}
+\newcommand{\Bnstrictsubset}{\ensuremath{\nsubset{}}}
+
+\newcommand{\Bnatsetrange}{\texttt{..}}
+
+\newcommand{\BSeqEmpty}{\ensuremath{<>}}%xsl
+\newcommand{\SeqSuff}{\ensuremath{/|\backslash}}%xsl
+\newcommand{\SeqPref}{\ensuremath{\backslash|/}}%xsl
+
+\newcommand{\Bsubseteq}{\ensuremath{\subseteq}}
+\newcommand{\Bsubseteqnot}{\ensuremath{\subseteq}}
+\newcommand{\BToRel}{torel}
+\newcommand{\BToFun}{tofun}
+\newcommand{\BSeq}{seq}
+\newcommand{\BSeqOne}{seq1}
+\newcommand{\BISeq}{iseq}
+\newcommand{\BISeqOne}{iseq1}
+\newcommand{\BSons}{Sons} 
+\newcommand{\BSon}{Son} 
+\newcommand{\BTop}{top}   
+\newcommand{\BSeqPerm}{perm}                   
+\newcommand{\BBin}{bin}
+\newcommand{\BRight}{right}
+\newcommand{\BLeft}{left}
+\newcommand{\BPrefix}{prefix}
+%\newcommand{\Bstruct}{struct}
+\newcommand{\Brec}{rec}
+\newcommand{\BPostfix}{postfix}
+\newcommand{\BInfix}{infix}
+\newcommand{\BSizeT}{sizet}   
+\newcommand{\BInsQ}{BinsQ}
+\newcommand{\BInsH}{BinsH}
+\newcommand{\BFather}{father}
+\newcommand{\BMirror}{mirror}
+\newcommand{\BArity}{arity}
+\newcommand{\BRank}{rank} 
+\newcommand{\BConst}{const} 
+\newcommand{\BSize}{size}
+\newcommand{\BClosure}{closure}
+\newcommand{\BCod}{ran}
+\newcommand{\BIterate}{iterate}
+\newcommand{\BRan}{ran}
+\newcommand{\BFirst}{first}
+\newcommand{\BLast}{last}
+\newcommand{\BConc}{conc}                           
+\newcommand{\Bmax}{max}
+\newcommand{\Bmin}{min}
+\newcommand{\BPerm}{perm}
+\newcommand{\BBij}{Bij}
+\newcommand{\Bskip}{skip}
+\newcommand{\Bcard}{card}          
+\newcommand{\Bdom}{dom}
+\newcommand{\Bcirc}{circ}
+\newcommand{\BFront}{front}
+\newcommand{\BTail}{tail}
+
+%%%%%%
+%%%%%% functions
+%%%%%%
+
+\newcommand{\Bexpo}{\ensuremath{expon}}
+\newcommand{\BProd}{\ensuremath{*}}
+\newcommand{\BDiv}{\ensuremath{\div}}
+\newcommand{\BMod}{\ensuremath{mod}}
+\newcommand{\BSum}{\ensuremath{+}}
+\newcommand{\BDiff}{\ensuremath{\backslash}}
+\newcommand{\BMap}{\ensuremath{\mapsto}}
+\newcommand{\Minus}{\ensuremath{-}}
+\newcommand{\BSetEmpty}{\ensuremath{\Bnothing}}
+\newcommand{\BSetDiff}{\ensuremath{\backslash\backslash}}
+\newcommand{\BSetProd}{\bigotimes}
+\newcommand{\Union}{\ensuremath{\cup}}
+\newcommand{\BSetInter}{\ensuremath{\uparrow}}
+\newcommand{\BSetUnionQ}{\ensuremath{\bigcup}}
+\newcommand{\BSetInterQ}{\ensuremath{\bigcap}}
+\newcommand{\BSetInterGen}{inter}
+\newcommand{\BSetUnionGen}{union}
+\newcommand{\Bintersectionsets}{\ensuremath{\cap}}
+
+\newcommand{\BRelConverse}{\emsuremath{^\sim}}
+\newcommand{\BPrjOne}{\Bindice{prj}{1}}
+\newcommand{\BPrjTwo}{\Bindice{prj}{2}}
+\newcommand{\BRelSet}{\ensuremath{\rel}}
+\newcommand{\BRelProd}{\ensuremath{\otimes}}
+\newcommand{\BRelPara}{\ensuremath{//}}
+\newcommand{\BImage}{?image?}
+\newcommand{\BDomRest}{\ensuremath{\dres}}
+\newcommand{\BDomSubs}{\ensuremath{\dsub}}
+\newcommand{\BRanRest}{\ensuremath{\rres}}
+\newcommand{\BRanSubs}{\rsub}
+\newcommand{\BSurcharge}{<+}
+\newcommand{\funl}{\leftarrow}
+\newcommand{\funr}{\rightarrow}
+\newcommand{\funlr}{\leftrightarrow}
+\newcommand{\Btfun}{\ensuremath{\rightarrow}}
+\newcommand{\BInjPart}{\ensuremath{\Bpinj}}
+\newcommand{\BInjTotal}{\ensuremath{\Btinj}}
+\newcommand{\BSurjPart}{\ensuremath{\Bpsur}}
+\newcommand{\BSurjTotal}{\ensuremath{\Btsur}}
+
+\newcommand{\Baffect}{:=}
+\newcommand{\Bassign}{:=}
+\newcommand{\Bsimplesubs}{:=}
+\newcommand{\Bsubstopercall}{\ensuremath{\longleftarrow}}
+\newcommand{\Breturn}{\ensuremath{\longleftarrow}}
+
+\newcommand{\BSetPowF}{\ensuremath{\fset}}
+\newcommand{\BSetPowFOne}{\ensuremath{\fsetone}}
+\newcommand{\BFIN}{\Bsetx{F}}
+\newcommand{\BFINONE}{\BsetxOne{F}}
+\newcommand{\BSetPow}{\ensuremath{\pset}}
+\newcommand{\BSetPowOne}{\ensuremath{\psetone}}
+\newcommand{\Btimes}{\ensuremath{\times}}
+
+\newcommand{\BRestQ}{?RestQ?}
+\newcommand{\BRestT}{?RestT?} 
+
+%%%%%%%%%%%
+%%%%%%%%%%% Relations
+%%%%%%%%%%%
+
+\newcommand{\BRelStar}{\ensuremath{\star}}
+\newcommand{\BRev}{\ensuremath{~}}      
+\newcommand{\BRelInv}{\ensuremath{^\sim}} 
+\newcommand{\BRelComp}{;}
+\newcommand{\BRelIter}{RelIter}
+
+
+%%%%%%%%%%%
+%%%%%%%%%%% Utils
+%%%%%%%%%%%
+
+\newcommand{\Boperdef}{\Bequal\BReturnPlus}
+
+%% semicolon as sequencing separator
+\newcommand{\Bsemisep}{\BReturn \hspace{-2mm};\hspace{1.25mm}}
+
+\newcommand{\Band}{\BReturn \hspace{-4mm}\ensuremath{\land}\hspace{1.25mm}}
+\newcommand{\Bpara}{\BReturn \hspace{-4mm}\ensuremath{||}\hspace{1.25mm}}
+
+%% semicolon as operations separator
+\newcommand{\Bopersep}{\BReturn ;\BReturnMinus}
+
+%%%%%%%%%%%
+%%%%%%%%%%% Environnement
+%%%%%%%%%%%
+\newcommand{\myrule}{%
+\noindent\fbox{\centerline{~\hfill~}}
+}
+
+\newenvironment{AMN}{%
+  \noindent%
+  \catcode`\_=11
+  \catcode`\&=11 
+  \catcode`\$=11%
+  \catcode`\,=12%
+}{
+  \catcode`\_=8%
+  \catcode`\&=4%
+}
+
+\newenvironment{AMNtwo}%
+%% entree dans AMN
+{%
+%
+\begin{multicols}{2}%
+\multicolsep = 1pt
+\catcode`\_=11}%
+%% sortie de AMN
+{%
+\end{multicols}%
+\catcode`\_=8%
+}
+
+
+%\newcommand{\Bcomment}[1]{\fbox{\parbox[b]{0.8\linewidth}{\textsl{#1}}}}
+\newcommand{\Bcomment}[1]{%
+%~\hfill~\linebreak
+\BReturn
+\fbox{%
+\begin{minipage}{0.8\columnwidth}
+%\parbox[b]{0.8\linewidth}{
+      \textsl{#1}
+%}
+\end{minipage}
+}}
+
