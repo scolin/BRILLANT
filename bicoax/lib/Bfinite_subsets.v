@@ -4,7 +4,7 @@ Require Export Bfixpoints.
 Require Export Infinite_sets.
 
 (* Add an element to a subset *)
-Definition add (S: Type) (s: Ensemble S) := 
+Definition add (S: Type) (s: Ensemble S) :=
   lambda (times s (Power_set s)) (fun c => match c with | (u,x) => Union (Singleton u) x end).
 Implicit Arguments add [S].
 
@@ -21,12 +21,12 @@ Definition genfin (S: Type) (s: Ensemble S) :=
 Implicit Arguments genfin [S].
 
 (* SC: just a small verification to check how this definition is used *)
-Theorem verif1_chapter3_section3: 
-exists H:(In (partial_function (times {= 1, 2, 3 =} (Power_set {= 1, 2, 3 =})) (Power_set {= 1, 2, 3 =})) (add {= 1, 2, 3 =}) /\ 
+Theorem verif1_chapter3_section3:
+exists H:(In (partial_function (times {= 1, 2, 3 =} (Power_set {= 1, 2, 3 =})) (Power_set {= 1, 2, 3 =})) (add {= 1, 2, 3 =}) /\
                In (domain (add {= 1, 2, 3 =})) (3, {= 1 =})),
 app (add {= 1, 2, 3 =}) (3, {= 1 =}) H = {= 1, 3 =}.
 Proof.
-assert (In (partial_function (times {= 1, 2, 3 =} (Power_set {= 1, 2, 3 =})) (Power_set {= 1, 2, 3 =})) (add {= 1, 2, 3 =}) /\ 
+assert (In (partial_function (times {= 1, 2, 3 =} (Power_set {= 1, 2, 3 =})) (Power_set {= 1, 2, 3 =})) (add {= 1, 2, 3 =}) /\
                In (domain (add {= 1, 2, 3 =})) (3, {= 1 =})).
 split.
 repeat constructor.
@@ -371,7 +371,7 @@ apply H6; assumption.
 Qed.
 
 
-Theorem finite_sets_induction_principle: forall (S: Type) (s: Ensemble S) (P: Ensemble S -> Prop), 
+Theorem finite_sets_induction_principle: forall (S: Type) (s: Ensemble S) (P: Ensemble S -> Prop),
   P (Empty_set S) ->
   (forall (x: Ensemble S), (In (Power_finite s) x /\ P x) ->  (forall (u:S), In s u -> P (Union (Singleton u) x))) ->
   forall (x: Ensemble S), In (Power_finite s) x -> P x.

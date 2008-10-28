@@ -278,8 +278,8 @@ rewrite <- GenUnion_QuantifiedUnion.
 intuition.
 Qed.
 
-(* SC: this proof is oddly long and uses a lot of demorgan laws. It would be interesting to look into this 
-It looks like I forgot a non-emptiness hypothesis accidentally, but I could prove this theorem. This actually 
+(* SC: this proof is oddly long and uses a lot of demorgan laws. It would be interesting to look into this
+It looks like I forgot a non-emptiness hypothesis accidentally, but I could prove this theorem. This actually
 makes this theorem much more interesting.
 *)
 Theorem QuantifiedIntersection_Union_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),

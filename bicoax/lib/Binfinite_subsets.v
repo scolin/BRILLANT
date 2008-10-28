@@ -66,7 +66,7 @@ induction H0; assumption.
 assumption.
 Qed.
 
-(* TODO: this theorem 
+(* TODO: this theorem
 Theorem dedekind_half1: forall (S: Type) (s: Ensemble S),
   (exists f:(Ensemble (S*S)), In (total_injection s s) f /\ range f <> s) -> Infinite s.
 Proof.

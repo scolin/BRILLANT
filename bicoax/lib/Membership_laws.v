@@ -438,7 +438,7 @@ induction H5.
 inversion H0.
 induction H8.
 induction H2.
-apply H10 with y; intuition. 
+apply H10 with y; intuition.
 assert (Same_set T (Intersection (range g) (range (domain_subtraction f (domain g)))) (Empty_set T)).
 rewrite H1; intuition.
 induction H10.

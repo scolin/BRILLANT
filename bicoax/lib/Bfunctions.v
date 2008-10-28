@@ -524,7 +524,7 @@ constructor; [ assumption | reflexivity ].
 Qed.
 
 Theorem abstract_lambda:  forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: S -> T) (P: T -> Prop) (x: S)
-(appli_lambda: In (partial_function s t) (lambda s f) /\ In (domain (lambda s f)) x), 
+(appli_lambda: In (partial_function s t) (lambda s f) /\ In (domain (lambda s f)) x),
 P (f x) -> P (app (lambda s f) x appli_lambda).
 Proof.
 intros S T s t f P x appli_lambda H.

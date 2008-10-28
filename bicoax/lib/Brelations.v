@@ -12,7 +12,7 @@ general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance.
 
 (* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
 
-Inductive relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) := 
+Inductive relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) :=
   relation_intro: forall (r: Ensemble (U*V)), In (Power_set (times u v)) r -> relation U V u v r.
 Implicit Arguments relation [U V].
 Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scope.

@@ -49,7 +49,7 @@ Qed.
 (* Interesting fact: this theorem seems to require the excluded middle *)
 Theorem equiv_associativity: forall (P Q R: Prop),  ((P <-> Q) <-> R) <-> (P <-> (Q <-> R)).
 Proof.
-intros P Q R. 
+intros P Q R.
 split; intros H; induction H as [H H0].
 split; intros H1.
 intuition.

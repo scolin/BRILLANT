@@ -12,7 +12,7 @@ told, the fixpoint property over a set was not necessarily for another set of th
 *)
 Inductive Bfix (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)): Ensemble S :=
 Bfix_intro: forall (x:S),
-In (GenIntersection (Comprehension (fun x => 
+In (GenIntersection (Comprehension (fun x =>
 (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ (In (domain f) x)), Included (app f x applicable_f) x)))) x
  -> Bfix S s f x.
 Implicit Arguments Bfix [S].
@@ -21,7 +21,7 @@ Implicit Arguments Bfix [S].
 
 Inductive BFIX (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)): Ensemble S :=
 BFIX_intro: forall (x:S),
-In (GenUnion (Comprehension (fun x => 
+In (GenUnion (Comprehension (fun x =>
 (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ (In (domain f) x)), Included x (app f x applicable_f))))) x
  -> BFIX S s f x.
 Implicit Arguments BFIX [S].
@@ -30,7 +30,7 @@ Implicit Arguments BFIX [S].
 
 Theorem valid_Bfix: forall (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
   In (total_function (Power_set s) (Power_set s)) f ->
-  Bfix s f = 
+  Bfix s f =
   GenIntersection (Comprehension (fun x => In (Power_set s) x /\ (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applicable_f) x))).
 Proof.
 intros S s f H.
@@ -64,7 +64,7 @@ Qed.
 
 Theorem valid_BFIX: forall (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
   In (total_function (Power_set s) (Power_set s)) f ->
-  BFIX s f = 
+  BFIX s f =
   GenUnion (Comprehension (fun x => In (Power_set s) x /\ (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included x (app f x applicable_f)))).
 Proof.
 intros S s f H.
@@ -156,7 +156,7 @@ Qed.
 that our definition of fix removes the need for t to be in "Power_set s", hence we remove
 it also here in the transcription.  *)
 Theorem fix_greatest_lower_bound: forall (S:Type) (s v: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
-  (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (v_inc_s: (Included v s)), 
+  (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (v_inc_s: (Included v s)),
   (forall (t: Ensemble S), (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t), Included (app f t applicable_f) t) -> Included v t) ->
   Included v (Bfix s f).
 Proof.
@@ -196,7 +196,7 @@ apply H0; assumption.
 Qed.
 
 Theorem FIX_least_upper_bound: forall (S:Type) (s v: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
-  (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (v_inc_s: (Included v s)), 
+  (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (v_inc_s: (Included v s)),
   (forall (t: Ensemble S), (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t), Included t (app f t applicable_f)) -> Included t v) ->
   Included (BFIX s f) v.
 Proof.
@@ -431,7 +431,7 @@ Qed.
 (* First special case for having a simpler induction principle *)
 
 Theorem first_special_case_is_total: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function s s) g -> 
+In s a -> In (total_function s s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
 In (total_function (Power_set s) (Power_set s)) f.
 Proof.
@@ -452,7 +452,7 @@ inversion H7; assumption.
 Qed.
 
 Theorem first_special_case: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function s s) g -> 
+In s a -> In (total_function s s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
 Bfix s f = Union (Singleton a) (image g (Bfix s f)).
 Proof.
@@ -507,7 +507,7 @@ symmetry; assumption.
 Qed.
 
 Theorem first_special_case_prop1: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function s s) g -> 
+In s a -> In (total_function s s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
 In (Bfix s f) a.
 Proof.
@@ -517,7 +517,7 @@ left; intuition.
 Qed.
 
 Theorem first_special_case_prop2: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function s s) g -> 
+In s a -> In (total_function s s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
 (forall x, In (Bfix s f) x -> exists appli_g:(In (partial_function s s) g /\ In (domain g) x), In (Bfix s f) (app g x appli_g)).
 Proof.
@@ -553,7 +553,7 @@ Qed.
 Theorem first_special_case_theorem: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (P: S -> Prop) (f: Ensemble (Ensemble S * Ensemble S)),
   In s a -> In (total_function s s) g ->
   f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
-  (P a) -> 
+  (P a) ->
   (forall (x:S), (In (Bfix s f) x /\ (P x)) -> exists appli_g:(In (partial_function s s) g /\ In (domain g) x), (P (app g x appli_g))) ->
   (forall (x:S), (In (Bfix s f) x) -> (P x)).
 Proof.
@@ -622,7 +622,7 @@ Qed.
 (* Second special case *)
 
 Theorem second_special_case_is_total: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function (times t s) s) g -> 
+In s a -> In (total_function (times t s) s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
 In (total_function (Power_set s) (Power_set s)) f.
 Proof.
@@ -643,7 +643,7 @@ inversion H7; assumption.
 Qed.
 
 Theorem second_special_case: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function (times t s) s) g -> 
+In s a -> In (total_function (times t s) s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
 Bfix s f = Union (Singleton a) (image g (times t (Bfix s f))).
 Proof.
@@ -698,7 +698,7 @@ symmetry; assumption.
 Qed.
 
 Theorem second_special_case_prop1: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function (times t s) s) g -> 
+In s a -> In (total_function (times t s) s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
 In (Bfix s f) a.
 Proof.
@@ -708,7 +708,7 @@ left; intuition.
 Qed.
 
 Theorem second_special_case_prop2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
-In s a -> In (total_function (times t s) s) g -> 
+In s a -> In (total_function (times t s) s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
 (forall u x, In (times t (Bfix s f)) (u,x) -> exists appli_g:(In (partial_function (times t s ) s) g /\ In (domain g) (u,x)), In (Bfix s f) (app g (u,x) appli_g)).
 Proof.
@@ -734,7 +734,7 @@ Qed.
 Theorem second_special_case_theorem: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (P: S -> Prop) (f: Ensemble (Ensemble S * Ensemble S)),
   In s a -> In (total_function (times t s) s) g ->
   f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
-  (P a) -> 
+  (P a) ->
   (forall (x:S), (In (Bfix s f) x /\ (P x)) -> (forall (u:T), In t u -> exists appli_g:(In (partial_function (times t s) s) g /\ In (domain g) (u,x)), (P (app g (u,x) appli_g)))) ->
   (forall (x:S), (In (Bfix s f) x) -> (P x)).
 Proof.

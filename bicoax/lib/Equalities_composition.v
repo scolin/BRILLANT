@@ -804,7 +804,7 @@ inversion H0.
 induction H4; induction H5.
 constructor; exists a0.
 split.
-constructor. 
+constructor.
 constructor; [assumption | rewrite H2; assumption ].
 rewrite H2; reflexivity.
 constructor.
