@@ -8,10 +8,12 @@ open Blast
 open Blast_mk
 open Bbop 
 
+open Error
+
 exception End_expected of string
 
 
-let thisdebug s = (prerr_string s ; prerr_newline()) ;;
+let thisdebug s = (Error.debug s ) ;;
 
 let make_subst subst vend =
   match vend with
@@ -2170,8 +2172,7 @@ RecordField :
 /* Error processing (very primitive...) */
 
 End : 
-	 B_END 
-	 {thisdebug "END!" ; $1}
+	 B_END {$1}
      |  {parse_error  "END expected"} 
 	 ;
 
