@@ -13,15 +13,16 @@
 # i.e. son utilisation avec paramétrage est facultative
 
 
-TOPPATH = .
+TOPPATH = ../..
 
-include $(TOPPATH)/make/Make.gen
+#include $(TOPPATH)/make/Make.gen
+include $(TOPPATH)/make/Makefile.conf
 
 REALLY_QUIET=y
 export REALLY_QUIET
 
 # Silent make command
-MAKE=make -s
+MAKE=make 
 
 DIRS += lib
 DIRS += blast
@@ -29,6 +30,9 @@ DIRS += parser
 DIRS += txt
 DIRS += typing
 DIRS += tools
+
+all: byte native 
+
 
 
 byte:
@@ -43,32 +47,24 @@ native:
 	) || break ;\
 	done
 
-all: byte native
+ocamldoc:
+	-for i in $(DIRS); do \
+	($(MAKE) -C $$i  ocamldoc ;\
+	) || break ;\
+	done
 
+install:
+	$(INSTALL) tools/btyper-native $(bindir)/btyper
 
 clean: typ-clean
-	@for i in $(DIRS); do \
-	($(MAKE) -C $$i TOPPATH=../$(TOPPATH) ARCH=$(ARCH) clean ;\
+	for i in $(DIRS); do \
+	($(MAKE) -C $$i  clean ;\
 	) || break ;\
 	done
 
 typ-clean:
 	-@rm -f *.ty* *.env
 
-# MG test rapide -- pas beau...
-
-TEST = /usr/share/doc/bcaml/examples/BOILER/spec/
-TYPER = ./tools/$(TYPEREXEC)
-
-MCHS = $(wildcard $(TEST)/*.mch)
-
-localtest:
-	cp $(TYPER) /usr/local/bin/btyper
-
-tunit:
-	for m in $(MCHS); do\
-	$(TYPER) $$m;\
-	done
 
 # Last line...
 
