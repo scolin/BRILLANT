@@ -1,8 +1,14 @@
+brillant-core (0.52) intrepid; urgency=low
+
+  * Adding of 'bicoax'
+
+ -- mariano <mariano@localhost>  Wed, 29 Oct 2008 13:01:04 +0100
+
 brillant-core (0.51) intrepid; urgency=low
 
   * Enhancement of 'boulinette' script
 
- -- mariano <mariano@localhost>  Mon, 27 Oct 2008 13:45:17 +0100
+ -- mariano <mariano@localhost>  Wed, 29 Oct 2008 12:59:35 +0100
 
 brillant-core (0.5-2) unstable; urgency=low
 
