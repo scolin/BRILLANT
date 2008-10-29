@@ -1,0 +1,70 @@
+W: brillant-core: binary-without-manpage usr/bin/bgop
+N:
+N:   Each binary in /usr/bin, /usr/sbin, /bin, /sbin or /usr/games should
+N:   have a manual page
+N:   
+N:   Note that though the man program has the capability to check for
+N:   several program names in the NAMES section, each of these programs
+N:   should have its own manual page (a symbolic link to the appropriate
+N:   manual page is sufficient) because other manual page viewers such as
+N:   xman or tkman don't support this.
+N:   
+N:   If the man pages are provided by another package on which this package
+N:   depends, lintian may not be able to determine that man pages are
+N:   available. In this case, after confirming that all binaries do have
+N:   man pages after this package and its dependencies are installed,
+N:   please add a lintian override.
+N:   
+N:   Refer to Policy Manual, section 12.1 for details.
+N:
+W: brillant-core: binary-without-manpage usr/bin/bgop_bc
+W: brillant-core: binary-without-manpage usr/bin/bicoax
+W: brillant-core: binary-without-manpage usr/bin/boulinette
+W: brillant-core: binary-without-manpage usr/bin/bparser
+W: brillant-core: binary-without-manpage usr/bin/bparser_bc
+W: brillant-core: binary-without-manpage usr/bin/bphox
+W: brillant-core: binary-without-manpage usr/bin/btyper
+W: brillant-core: binary-without-manpage usr/bin/bunfold
+W: brillant-core: binary-without-manpage usr/bin/bunfold_bc
+W: brillant-core: binary-without-manpage usr/bin/bxml2b
+W: brillant-core: binary-without-manpage usr/bin/bxml2tex
+W: brillant-core: package-contains-empty-directory usr/share/brillant/bxml/xsl/
+N:
+N:   This package installs an empty directory. This might be intentional
+N:   but it's normally a mistake. If it is intentional, add a lintian
+N:   override.
+N:
+E: brillant-core: missing-dep-for-interpreter ocamlrun => ocaml-base-nox-3.10.0 | ocaml-base-3.10.0 | ocaml-nox-3.10.0 | ocaml-3.10.0 (./usr/bin/bgop_bc)
+N:
+N:   You used an interpreter for a script that is not in an essential
+N:   package. In most cases, you will need to add a Dependency on the
+N:   package that contains the interpreter. If the dependency is already
+N:   present, please file a bug against Lintian with the details of your
+N:   package so that its database can be updated.
+N:   
+N:   In some cases a weaker relationship, such as Suggests or Recommends,
+N:   will be more appropriate.
+N:
+E: brillant-core: missing-dep-for-interpreter ocamlrun => ocaml-base-nox-3.10.0 | ocaml-base-3.10.0 | ocaml-nox-3.10.0 | ocaml-3.10.0 (./usr/bin/bparser_bc)
+E: brillant-core: missing-dep-for-interpreter ocamlrun => ocaml-base-nox-3.10.0 | ocaml-base-3.10.0 | ocaml-nox-3.10.0 | ocaml-3.10.0 (./usr/bin/bunfold_bc)
+W: brillant-core: extended-description-line-too-long
+N:
+N:   One or more lines in the extended part of the "Description:" field
+N:   have been found to contain more than 80 characters. For the benefit of
+N:   users of 80x25 terminals, it is recommended that the lines do not
+N:   exceed 80 characters.
+N:   
+N:   Refer to Policy Manual, section 3.4.1 for details.
+N:
+E: brillant-core: debian-changelog-file-contains-invalid-email-address mariano@localhost
+N:
+N:   The changelog file contains an invalid email address: the domain needs
+N:   at least one dot. This is looks like a mistake.
+N:
+E: brillant-core: debian-changelog-file-contains-invalid-email-address mariano@localhost
+E: brillant-core: debian-changelog-file-contains-invalid-email-address mariano@pnix
+W: brillant-core: maintainer-not-full-name brillant-dev
+N:
+N:   The `name' part of this maintainer field is just one word, so it might
+N:   not be a full name.
+N:
