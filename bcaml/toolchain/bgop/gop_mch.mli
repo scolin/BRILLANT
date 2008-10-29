@@ -1,6 +1,7 @@
 (** Proof Obligation generation for MACHINE components
 @author Samuel Colin *)
 
+
 (** PO list basically required by any machine
 
 @param project the current project

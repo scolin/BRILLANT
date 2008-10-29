@@ -738,7 +738,8 @@ operation at last position *)
       filename=basepo.filename;
     } 
     
-(*Donne les propriétés des machines raffiné*)
+(* Properties of refined machines*)
+
 let retrieve_refined_properties project mchid=
   let machines=retrieve_all_refined_machines project mchid in
   let rec rrp machines=

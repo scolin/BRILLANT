@@ -1,30 +1,43 @@
+
 (* $Id$ *)
 
+(* 
+      Copyright (C) 2007-2008 INRETS-ESTAS,  Samuel Colin 
+*)
+
 (*\section{Global process}*)
-(*Cette section présente les fonctions d'interfaces, qui vont chercher les bonnes fonctions de création de PO *)
+
 
 (*i*)
 (* Variables that will change the nature of the generated proof obligations *)
 
-(*Ces variables dépendent des options de création des PO lors de l'invocation du bgop*)
 
-(*Cette option est là pour générer des PO sans les developper*)
+(* Generating POs without splitting the goal (i.e. a conjunction) *)
+
 let atelierB_generation = ref false 
-(*Cette option est là pour générer des PO au plus prés du modéle de l'atelier B*)
+
+(* Generating POs without applying the GSL calculus *)
+
 let bbook_generation = ref false 
 
+(* Like the '--AB' gop option *)
 let set_atelierB_generation () = atelierB_generation:=true
 
+(* Like the '--bbook' gop option *)
 let set_bbook_generation () = bbook_generation:=true
 
 (*i*)
 
-(*Applique la fonction po_gen, qui crée des PO, au projet, applique les post-traitements adaptés aux options et affiche la description du type de PO généré.*)
+(*
+ Applique la fonction po_gen, qui crée des PO, au projet, applique les post-traitements adaptés aux options et affiche la description du type de PO généré.
+
+*)
+
 let po_generate description po_gen project mchid output_directory=
   try
     begin
       let _ = Error.debug description in
-      let _ = Error.debug ("Treated machine:" ^ (Id_acc.name_of mchid)) in
+      let _ = Error.debug ("(gop.po_generate) Treated machine:" ^ (Id_acc.name_of mchid)) in
       let auxpos=po_gen project mchid in
       let calculatedpos=
 	
@@ -50,7 +63,8 @@ let po_generate description po_gen project mchid output_directory=
 	Error.not_implemented (description ^ ":" ^ msg)
     | Invalid_argument e -> Gop_lib.po_cant_generate (description ^ ":" ^ e)
     | Error.Error msg -> Error.error ("po_generate:" ^ description ^ ":" ^ msg)
-    | err -> (Error.warning description; raise err)
+    | err -> (Error.warning description; raise err) 
+
 
 (*
   une liste de couples où sont à droite toute les étapes de créations de PO (à partir des fonctions de gop_mch.ml) et à gauche une description de tout cela.
@@ -97,9 +111,12 @@ let implementation_pos=[
   (Gop_imp.operations, 
    "[??] Checking Operations of Implementation")]
 
-(*Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donner la bonne fonction de génération à po_generate*)
-let gop_machine project mchid output_directory=
-  let _ = Error.debug ("Entering gop_machine") in
+(*
+Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donner la bonne fonction de génération à po_generate
+*)
+
+let machine project mchid output_directory=
+  let _ = Error.debug ("(gop.gop_machine) Entering") in
   let generate description genfunction=
     try
       po_generate description genfunction project mchid output_directory
@@ -110,9 +127,10 @@ let gop_machine project mchid output_directory=
   let (mchfuns, descriptions)=List.split machine_pos in
     List.iter2 generate descriptions mchfuns
 
-(*idem avec les PO de raffinement*)
-let gop_refinement project mchid output_directory=
-  let _ = Error.debug ("Entering gop_refinement") in
+(* PO for refinement component *)
+
+let refinement project mchid output_directory=
+  let _ = Error.debug ("gop.gop_refinement Entering") in
   let generate description genfunction=
     try
       po_generate description genfunction project mchid output_directory
@@ -124,8 +142,8 @@ let gop_refinement project mchid output_directory=
     List.iter2 generate descriptions mchfuns
 
 (*idem avec les PO d'implementation*)
-let gop_implementation project mchid output_directory=
-  let _ = Error.debug ("Entering gop_implementation") in
+let implementation project mchid output_directory=
+  let _ = Error.debug ("(gop.gop_implementation) Entering ") in
   let generate description genfunction=
     try
       po_generate description genfunction project mchid output_directory

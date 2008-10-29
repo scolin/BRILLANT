@@ -1,7 +1,18 @@
 (* $Id$ *)
 
-(**Here are the interface function that call PO-generating function and post-proceeding function depending on options
-@author Samuel Colin*)
+(* 
+      Copyright (C) 2007-2008 INRETS-ESTAS,  Samuel Colin 
+*)
+
+
+(**
+
+Here are the interface function that call PO-generating function and post-proceeding function depending on options
+@author Samuel Colin
+
+*)
+
+
 
 (** Variables that will change the nature of the generated proof obligations 
 *)
@@ -54,18 +65,18 @@ val implementation_pos :
 @param project the active project
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
-val gop_machine : Project.t -> Blast.id -> string -> unit
+val machine : Project.t -> Blast.id -> string -> unit
 
 (**Create PO related with refinement by using po_generate with the PO-generating function stored in machine_pos
 
 @param project the active project
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
-val gop_refinement : Project.t -> Blast.id -> string -> unit
+val refinement : Project.t -> Blast.id -> string -> unit
 
 (**Create PO related with implementation by using po_generate with the PO-generating function stored in machine_pos
 
 @param project the active project
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
-val gop_implementation : Project.t -> Blast.id -> string -> unit
+val implementation : Project.t -> Blast.id -> string -> unit

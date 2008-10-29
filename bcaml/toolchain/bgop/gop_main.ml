@@ -1,4 +1,9 @@
-(* $Id$ *)
+ (* $Id$ *)
+
+(* 
+      Copyright (C) 2007-2008 INRETS-ESTAS,  Samuel Colin 
+*)
+
   
 (*Cette section regroupe les fonctions d'interfaces*)
 
@@ -57,7 +62,7 @@ let rec args =
     ;
     ("--AB",
      Arg.Unit(ab_like),
-     "\t\t\t compatibily mode <<à la Atelier B>> (default to false)")
+     "\t\t\t compatibily mode <<À la Atelier B>> (default to false)")
     ;
     ("--bbook",
      Arg.Unit(bbook_set),
@@ -74,9 +79,9 @@ let rec args =
     
 let treat_machine project mchid=
   begin
-    Gop.gop_machine project mchid !output_directory;
-    Gop.gop_refinement project mchid !output_directory;
-    Gop.gop_implementation project mchid !output_directory
+    Gop.machine project mchid !output_directory;
+    Gop.refinement project mchid !output_directory;
+    Gop.implementation project mchid !output_directory
   end
   
 

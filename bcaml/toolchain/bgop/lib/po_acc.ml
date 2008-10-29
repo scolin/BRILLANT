@@ -1,7 +1,15 @@
 (* $Id$ *)
 
-(*Regroupe les accesseurs necessaires au gop pour démonter les projets
-@author Samuel Colin*)
+(* 
+      Copyright (C) 2007-2008 INRETS-ESTAS,  Samuel Colin 
+*)
+
+
+(*
+   Accessors needed by the Proof Obligation Generator
+  @author Samuel Colin
+
+*)
 
 open Blast_mk
 open Po_adt
@@ -32,8 +40,8 @@ let setEnumDec_to_pred id idlist=
   let set_enum=mk_ExprSet (mk_SetEnum expridlist) in
   mk_PredAtom Bbop.Equal set_id set_enum
     
-(*Return predicates that ID are distinct
-@param idlist liste of IDs to be check*)
+(* Return predicates that ID are distinct
+@param idlist liste of IDs to be check *)
 let mkDistinctsIdsPred idlist=
   
   let diff_from_all oneid otherids=
@@ -80,14 +88,27 @@ let typings_of_setclause mchclauses=
 (*Dit si il y a correspondance machine/composante*)
 let correct_machine comp ast=
   match comp with
-    | Parameters(id) | Sets(id) | Constraints(id) | Properties(id) | Invariant(id) | Assertions(id) -> id=(Blast_acc.get_name ast)
+    | Parameters(id) 
+    | Sets(id) 
+    | Constraints(id) 
+    | Properties(id) 
+    | Invariant(id) 
+    | Assertions(id) 
+      -> id=(Blast_acc.get_name ast)
 
-(*Donne l'ID de la requête*)
+
+
 let get_id_from_request req=
   match req with
-    | Parameters(id) | Sets(id) | Constraints(id) | Properties(id) | Invariant(id) | Assertions(id) -> id
+    | Parameters(id) 
+    | Sets(id) 
+    | Constraints(id) 
+    | Properties(id) 
+    | Invariant(id) 
+    | Assertions(id) 
+      -> id
 	
- (*Donne le nom de la clause*)
+
 let name_of clause=
   match clause with
     | Parameters(id) -> "Parameters " ^ (Id_acc.debug_id id)
@@ -97,7 +118,8 @@ let name_of clause=
     | Invariant(id) -> "Invariant " ^ (Id_acc.debug_id id)
     | Assertions(id) -> "Assertions " ^ (Id_acc.debug_id id)
 
- (*Donne le nom du composant*)
+
+
 let get_component comp ast=
   if not(correct_machine comp ast) then invalid_arg ("get_component:" ^ (name_of comp));
   let mchhead = 
@@ -130,13 +152,14 @@ let get_component comp ast=
 	    mk_Conjunction (Clause_acc.get_Assertions mchclauses)
       with
 	  Invalid_argument _ -> raise Not_found
-	| err -> (Error.warning ("get_component:" ^ (name_of comp)); raise err) 
+	| err -> (Error.warning ("(po_acc.get_component):" ^ (name_of comp)); raise err) 
 
 
 (* Hypothesis : the root machine of the project is the machine for the PO of
    which the component is requested *)
 
  (*Donne le composant correspondantdu projet*)
+
 let get_component_from_graph comp project mchid=
   let compid=get_id_from_request comp in
   let machine=(snd (Project.find project mchid)).machine in
@@ -172,10 +195,13 @@ let get_component_from_graph comp project mchid=
 		      try List.assoc compid allinsts 
 		      with Not_found -> []
 		    in
-(* A machine can't include et use another machine at the same time, so *)
-(* if no instanciation is to be done, that means the machine is used, *)
-(* so we don't have to instanciate in the proof obligation *)
+(* 
+   A machine can't include and use another machine at the same time, so 
+   if no instanciation is to be done, that means the machine is used, 
+  so we don't have to instanciate in the proof obligation 
+*)
 		      if instanciations=[] then realcomp
+
 (* Instanciation concerns only the first four following clauses *)
 		      else match comp with
 			| Parameters(_) 
