@@ -31,6 +31,7 @@ FILES+= Binfinite_subsets.v
 FILES+= Bnaturals_basics.v
 FILES+= Bnaturals_ensembles.v
 FILES+= Bnaturals_min.v
+FILES+= Bnaturals_max.v
 FILES+= Bnaturals_operators.v
 FILES+= Bnaturals_properties.v
 FILES+= Bnaturals.v
