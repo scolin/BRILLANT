@@ -183,6 +183,10 @@ Qed.
 
 (* Properties of minimum *)
 
+(* SC: we use the translation to BBook_N to do the proofs, but thanks to the translation
+from nat to BBook_N, doing the proof in N would be as much valid. Bmin being a iota
+though, I preferred the BBook_min version. Thus TODO: try proofs purely in nat *)
+
 Theorem Bmin_singleton: forall (a: nat), Bmin (Singleton a) = a.
 Proof.
 intros.
@@ -321,4 +325,35 @@ apply H1; reflexivity.
 replace (Bmin (Singleton x)) with x.
 reflexivity.
 symmetry; apply Bmin_singleton.
+Qed.
+
+Require Export Wf_nat.
+
+(* SC: Now the strong induction principle is terribly easy to prove :-) *)
+Theorem strong_induction_principle: forall (P: nat -> Prop),
+  (forall (n:nat), (forall (m: nat), m < n -> (P m)) -> (P n)) -> (forall (n:nat), P n).
+Proof.
+intros.
+apply lt_wf_ind; assumption.
+Qed.
+
+Theorem strong_induction_principle_BBook: forall (P: Ensemble BIG_type -> Prop),
+  (forall (n:Ensemble BIG_type), In BBook_N n -> (forall (m: Ensemble BIG_type), In BBook_N m -> BBook_lt m n -> (P m)) -> (P n)) ->
+  (forall (n:Ensemble BIG_type), In BBook_N n -> P n).
+Proof.
+intros P H.
+intros n H0.
+assert (P (BBook_N_of_nat (nat_of_BBook_N n))).
+apply strong_induction_principle with (P := fun x => P (BBook_N_of_nat x)).
+intros.
+apply H.
+apply In_BBook_nat_coercion.
+intros.
+rewrite <- BBook_N_2coercions_identity; [ | assumption ].
+apply H1.
+rewrite <- nat_2coercions_identity.
+assert (In BBook_N (BBook_N_of_nat n0)); [ apply In_BBook_nat_coercion | ].
+apply (proj1 (valid_BBook_lt _ _ H2 H4)).
+assumption.
+rewrite <- BBook_N_2coercions_identity; assumption.
 Qed.
