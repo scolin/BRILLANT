@@ -14,18 +14,21 @@ DIRS=$(shell find . -maxdepth 1 -type d )
 
 XMLS=$(wildcard *.xml)
 
-XMLS=$(shell find . -name "*.xml")
+NAME=*
+
+XMLS=$(shell find . -name "$(NAME).xml")
 
 # COQ files
-COQS=$(wildcard *.v)
+COQS=$(wildcard $(NAME).v)
 
 # XSLT processor call (without xml/dtd validation)
 XSLTPROC=xsltproc --novalid
 
 # 
 BICOAXDIR=$(HOME)/MySVN/gna.org/brillant/bicoax
+BICOAXDIR=/usr/share/brillant/bicoax
 XSLDIR=$(BICOAXDIR)/xsl/
-BLIB=$(BICOAXDIR)/lib/
+BLIB=$(BICOAXDIR)
 
 BICOAX=/usr/bin/bicoax
 
@@ -95,6 +98,7 @@ clean:
 .v.vo: $<
 	@echo "proving $<" 
 	@touch $<.log ; rm $<.log 
-	-@time -p  coqc -I $(BLIB)  $< 1> $<.log 2>>$<.log 
+#	-@time -p  coqc -I $(BLIB)  $< 1> $<.log 2>>$<.log 
+	-@time -p  $(COQ_CALL)  $< 1> $<.log 2>>$<.log 
 
 
