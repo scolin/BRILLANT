@@ -1,0 +1,139 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of the automaton
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+IMPLEMENTATION
+        Controleur_imp
+
+REFINES
+        Controleur
+
+SEES
+        Etat
+
+
+CONCRETE_VARIABLES
+        etat_dab , courant , precedent , resultat , panne_dab , caisse_vde
+
+INVARIANT
+        etat_dab   : ETAT_DAB
+&       courant    : ETAT_AUTOMATE
+&       precedent  : ETAT_AUTOMATE
+&       resultat   : STATUT
+&       panne_dab  : BOOL
+&       caisse_vde : BOOL
+
+
+INITIALISATION
+        etat_dab   := Hors_service
+;        courant    := Veille
+;        precedent  := Veille
+;        resultat   := Incident
+;        panne_dab  := FALSE
+;        caisse_vde := TRUE
+
+OPERATIONS
+
+initialiser_etat =
+        BEGIN
+                etat_dab   := En_service
+        ;        courant    := Veille
+        ;        precedent  := Veille
+        ;        resultat   := Hors_delai
+        ;        panne_dab  := FALSE
+        ;        caisse_vde := FALSE
+        END
+;
+etat <-- etat_distributeur =
+        BEGIN
+                etat := etat_dab
+        END
+;
+eta_cour , eta_prec , rslt_prec <-- etat_automate =
+        BEGIN
+                eta_cour  := courant
+        ;        eta_prec  := precedent
+        ;        rslt_prec := resultat
+        END
+;
+mettre_hs ( tst_dab , cse_vde ) =
+        BEGIN
+                etat_dab   := Hors_service
+        ;        panne_dab  := tst_dab
+        ;        caisse_vde := cse_vde
+        END
+;
+
+mettre_en_veille =
+        BEGIN
+                precedent := courant
+        ;        courant          := Veille
+        END
+;
+
+determiner_nouvel_etat ( rslt ) =
+        BEGIN
+                precedent := courant
+        ;        resultat  := rslt
+        ;        CASE courant OF
+                        EITHER Veille THEN
+                                IF rslt = Valide THEN
+                                        courant := Traitement_carte
+                                END
+                        OR Confiscation_carte THEN
+                                courant := Veille
+                        OR Distribution_billets THEN
+                                courant := Restitution_carte
+                        OR Restitution_carte THEN
+                                IF rslt = Valide THEN
+                                        courant := Veille
+                                ELSE
+                                        courant := Confiscation_carte
+                                END
+                        OR Traitement_carte THEN
+                                CASE rslt OF
+                                        EITHER Valide THEN
+                                                courant := Traitement_code
+                                        OR Incident THEN
+                                                courant := Veille
+                                        OR Illisible , Perimee , Epuisee , Invalide THEN
+                                                courant := Restitution_carte
+                                        ELSE
+                                                courant := Confiscation_carte
+                                        END
+                                END
+                        OR Traitement_code THEN
+                                CASE rslt OF
+                                        EITHER Valide THEN
+                                                courant := Traitement_somme
+                                        OR Invalide THEN
+                                                courant := Confiscation_carte
+                                        OR Hors_delai , Incident THEN
+                                                courant := Restitution_carte
+                                        END
+                                END
+                        OR Traitement_somme THEN
+                                CASE rslt OF
+                                        EITHER Valide THEN
+                                                courant := Distribution_billets
+                                        ELSE
+                                                courant := Restitution_carte
+                                        END
+                                END
+                        END
+                END
+        END
+
+END

@@ -1,0 +1,127 @@
+
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of the keyboard for the sum
+ *          requested by custumers
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+IMPLEMENTATION
+        Clavier_somme_imp
+
+REFINES
+        Clavier_somme
+
+SEES
+        Etat
+
+IMPORTS
+        B_Clavier_somme , (csom.B_Delais)
+
+CONCRETE_VARIABLES
+        somme , somme_maximum
+
+INVARIANT
+        etat_cls = b_etat_cls
+&       somme              : 100 .. 900
+&       somme_maximum : 100 .. 900
+
+INITIALISATION
+        somme              := 100
+;        somme_maximum := 100
+
+OPERATIONS
+
+initialiser_clavier_somme =
+        BEGIN
+                somme        := 100
+        END
+;
+
+tst_cls <-- tester_clavier_somme =
+        BEGIN
+                tst_cls <-- b_tester_clavier_somme
+        END
+;
+
+demander_somme ( som_max ) =
+        BEGIN
+                b_demander_somme ( som_max )
+        ;        somme_maximum := som_max
+        END
+;
+
+desactiver_clavier_somme =
+        VAR ecs IN
+                ecs <-- b_lire_etat_cls
+        ;        IF ecs = TRUE THEN
+                        b_desactiver_clavier_somme
+                END
+        END
+;
+
+rslt <-- lecture_somme =
+        VAR val , som_brt , ii , fin_del IN
+                (csom.b_init_delai) ( 30 )
+        ;        val        := FALSE
+        ;           som_brt := 0
+        ;        ii        := FALSE
+        ;        fin_del <-- (csom.b_delai_ecoule)
+        ;        WHILE val = FALSE & ii = FALSE & fin_del = FALSE DO
+                        val , som_brt <-- b_somme_saisie
+                ;        ii <-- b_tester_clavier_somme
+                ;        fin_del <-- (csom.b_delai_ecoule)
+                ;        IF val = TRUE & som_brt > somme_maximum THEN
+                                val := FALSE
+                        END
+                INVARIANT
+                        val        : BOOL
+                &       ii        : BOOL
+                &        fin_del : BOOL
+                &        (csom.delai) : NATURAL
+                &       ( val = TRUE => som_brt : 100 .. somme_maximum )
+                &       fin_del = (csom.fin_delai)
+
+                &        ( (csom.fin_delai) = FALSE <=> ( 1 <= (csom.delai) ) )
+                VARIANT
+                        (csom.delai)
+                END
+        ;        (csom.b_stopper_delai)
+
+        ;        IF ii = TRUE THEN
+                        rslt := Incident
+                ELSIF val = FALSE THEN
+                        rslt := Hors_delai
+                ELSE
+                        rslt := Valide
+                ;        somme := som_brt
+                END
+        END
+;
+rslt <-- validation_somme ( cse ) =
+        BEGIN
+                IF
+                        somme <= cse
+                THEN
+                        rslt := Valide
+                ELSE
+                        rslt := Invalide
+                END
+        END
+;
+som <-- somme_retrait =
+        BEGIN
+                som := somme
+        END
+
+END

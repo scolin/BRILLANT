@@ -1,0 +1,125 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of code custumer keyboard
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+IMPLEMENTATION
+        Clavier_code_imp
+
+REFINES
+        Clavier_code
+
+SEES
+        Etat
+
+IMPORTS
+        B_Clavier_code , (ccod.B_Delais)
+
+CONCRETE_VARIABLES
+        code_saisi
+,       nbess                /*? number of attempts ?*/
+
+INVARIANT
+        nbess           : 0 .. 3
+&       code_saisi : 0 .. 9999
+&       etat_clc = b_etat_clc
+&       ( essai_possible = bool ( nbess < 3 ) )
+
+INITIALISATION
+        code_saisi := 0
+;        nbess           := 0
+
+OPERATIONS
+
+initialiser_clavier_code =
+        BEGIN
+                code_saisi := 0
+        ;        nbess           := 0
+        END
+;
+
+tst_clc <-- tester_clavier_code =
+        BEGIN
+                tst_clc <-- b_tester_clavier_code
+        END
+;
+
+demander_code =
+        BEGIN
+                b_demander_code
+        END
+;
+
+desactiver_clavier_code =
+        VAR ecc IN
+                ecc <-- b_lire_etat_clc
+        ;        IF ecc = TRUE THEN
+                        b_desactiver_clavier_code
+                END
+        END
+;
+
+
+rslt <-- lecture_code =
+        VAR val , code , ii , fin_del IN
+                (ccod.b_init_delai) ( 60 )
+        ;        val        := FALSE
+        ;        code        := 0
+        ;        ii        := FALSE
+        ;        fin_del <-- (ccod.b_delai_ecoule)
+        ;        WHILE val = FALSE & ii = FALSE & fin_del = FALSE DO
+                        val , code <-- b_code_saisi
+                ;        ii <-- b_tester_clavier_code
+                ;        fin_del <-- (ccod.b_delai_ecoule)
+                INVARIANT
+                        val : BOOL
+                &        ii  : BOOL
+                &       (ccod.delai) : NATURAL
+                &        fin_del : BOOL
+                &       ( val = TRUE => code : 0 .. 9999 )
+                &       fin_del = (ccod.fin_delai)
+
+                &        ( (ccod.fin_delai) = FALSE <=> ( 1 <= (ccod.delai) ) )
+                VARIANT
+                        (ccod.delai)
+                END
+        ;        (ccod.b_stopper_delai)
+        ;        IF ii = TRUE THEN
+                        rslt := Incident
+                ELSIF val = FALSE THEN
+                        rslt := Hors_delai
+                ELSE
+                        rslt := Valide
+                ;        code_saisi := code
+                END
+        END
+;
+
+
+rslt <-- validation_code ( cde_crt ) =
+                IF code_saisi = cde_crt THEN                                           /*? E17 ?*/
+                        rslt := Valide
+                ELSE
+                        nbess := nbess + 1
+                ;        IF nbess = 1 THEN
+                                rslt := Nouvel
+                        ELSIF nbess = 2 THEN
+                                rslt := Dernier
+                        ELSE
+                                rslt := Invalide                                   /*? E43 ?*/
+                        END
+                END
+
+END

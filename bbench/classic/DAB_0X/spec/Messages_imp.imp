@@ -1,0 +1,23 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Empty implementation. There is nothing new to say since
+ *          the abstract machine only defines enumerated sets
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+IMPLEMENTATION
+        Messages_imp
+REFINES
+        Messages
+END

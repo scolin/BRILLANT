@@ -1,0 +1,25 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation : there's nothing new to say since
+ *          each set defined in the abstract machine is an enumerated one
+ *          (and because only sets are defined in the abstract machine )
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+IMPLEMENTATION
+        Etat_imp
+REFINES
+        Etat
+
+END

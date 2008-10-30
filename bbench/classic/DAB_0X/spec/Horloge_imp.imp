@@ -1,0 +1,29 @@
+
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Valuation of temporal constants
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+IMPLEMENTATION
+        Horloge_imp
+
+REFINES
+        Horloge
+
+VALUES
+        D_min = 960926                /*? the 26th of September 1996 ?*/
+;        D_max = 991231                /*? the 31th of December 1999 ?*/
+;        DATE = 960926 .. 991231
+
+END

@@ -1,0 +1,53 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of the main entity responsable for the
+ *          recognition, authorization and balance of the account
+ *          for each card.
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+IMPLEMENTATION
+        Site_central_imp
+
+REFINES
+        Site_central
+
+SEES
+        Etat , Carte
+
+IMPORTS
+        B_Site_central
+
+INVARIANT
+        clients = b_no_clients
+&       comptes = b_solde
+&       interdits = b_interdits ~ [ { TRUE } ]
+
+OPERATIONS
+
+debiter_compte ( crt , som ) = b_debiter_carte ( crt , som )
+;
+
+crt_aut , sld_crt <-- carte_autorisee ( crt ) =
+        VAR val , itd IN
+                val , sld_crt , itd <-- b_interroger_carte ( crt )
+        ;        IF val = TRUE & itd = FALSE THEN
+                        crt_aut := Valide
+                ELSIF val = TRUE & itd = TRUE THEN
+                        crt_aut := Interdite
+                ELSE
+                        crt_aut := Invalide
+                END
+        END
+END

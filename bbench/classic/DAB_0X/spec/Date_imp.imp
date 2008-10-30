@@ -1,0 +1,47 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of a date
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+IMPLEMENTATION
+        Date_imp
+
+REFINES
+        Date
+
+SEES
+        Horloge
+
+CONCRETE_VARIABLES
+        date
+
+INVARIANT
+        date : DATE
+
+INITIALISATION
+        date := D_min
+
+OPERATIONS
+
+ /*?
+  * The date is not updated. This will have to be done...
+  ?*/
+actualiser_date = skip
+;
+dte <-- date_courante =
+        BEGIN
+                dte := date
+        END
+END

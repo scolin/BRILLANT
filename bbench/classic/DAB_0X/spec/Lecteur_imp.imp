@@ -1,0 +1,212 @@
+
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementstion of the sensor used to read cards informations
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+IMPLEMENTATION
+        Lecteur_imp
+
+REFINES
+        Lecteur
+
+SEES
+        Etat , Date , Horloge , Site_central , Carte
+
+IMPORTS
+        B_Lecteur , (lect.B_Delais)
+
+CONCRETE_VARIABLES
+         lisible , carte , cde_carte , date_validite
+
+INVARIANT
+        lisible              : BOOL
+&       carte              : CARTE
+&       cde_carte     : 0 .. 9999
+&       date_validite : DATE
+&       ( carte = K0 ) <=> ( b_carte = FALSE )
+
+INITIALISATION
+        carte              := K0
+;        cde_carte     := 0
+;        date_validite := D_min
+;        lisible       := FALSE
+
+OPERATIONS
+
+initialiser_lecteur =
+        BEGIN
+                carte              := K0
+        ;        cde_carte     := 0
+        ;        date_validite := D_min
+        ;         b_initialiser_lecteur
+        END
+;
+
+tst_lct <-- tester_lecteur =
+        BEGIN
+                tst_lct <-- b_tester_lecteur
+        END
+;
+
+ouvrir_lecteur = b_ouvrir_lecteur
+;
+
+fermer_lecteur = b_fermer_lecteur
+;
+
+condamner_lecteur =
+        BEGIN
+                carte := HS
+        ;        b_condamner_lecteur
+        END
+;
+
+rslt <-- scruter_lecteur =
+        VAR pre , ii , fin_del IN
+                (lect.b_init_delai) ( 5 )   /* short: normal Hors_Delai */
+        ;        pre := FALSE
+        ;        ii := FALSE
+        ;        fin_del <-- (lect.b_delai_ecoule)
+        ;        WHILE pre = FALSE & ii = FALSE & fin_del = FALSE DO
+                        pre <-- b_test_carte_presente
+                ;        ii <-- b_tester_lecteur
+                ;        fin_del <-- (lect.b_delai_ecoule)
+                INVARIANT
+                        (lect.delai) : NATURAL
+                &        fin_del : BOOL
+                &        pre : BOOL
+                &       ii : BOOL
+                &       fin_del = (lect.fin_delai)
+
+                &        ( (lect.fin_delai) = FALSE <=> ( 1 <= (lect.delai) ) )
+                VARIANT
+                        (lect.delai)
+                END
+        ;        (lect.b_stopper_delai)
+
+        ;        IF ii = TRUE THEN
+                        rslt  := Incident
+                ELSIF pre = FALSE THEN
+                        rslt := Hors_delai
+                ELSE
+                        rslt := Valide
+                END
+         END
+;
+
+charger_carte =
+        VAR chargee
+        IN
+                 chargee , lisible , carte , cde_carte , date_validite
+                  <-- b_charger_carte
+        ;         IF chargee = FALSE
+                 THEN
+                         carte := K0
+                 END
+        END
+;
+
+rslt <-- chargement_carte =
+        IF carte /= K0  & lisible = TRUE THEN
+                rslt := Valide
+        ELSIF carte /= K0 & lisible = FALSE THEN
+                rslt := Illisible
+        ELSE
+                rslt := Incident
+        END
+;
+
+rslt , solde <-- validation_infos_carte ( dte ) =
+        BEGIN
+                rslt , solde <-- carte_autorisee ( carte )
+        ;        IF rslt = Valide THEN
+                        IF date_validite < dte THEN                                   /*? E15 ?*/
+                                rslt := Perimee
+                        ELSIF solde < 100 THEN
+                                rslt := Epuisee
+                        END
+                END
+        END
+;
+
+crt <-- numero_carte =
+        BEGIN
+                crt := carte
+        END
+;
+
+cde <-- code_carte =
+        BEGIN
+                cde := cde_carte
+        END
+;
+
+rendre_carte =
+        BEGIN
+                b_rendre_carte
+        ;        carte := K0
+        END
+;
+
+rslt <-- restitution_carte =
+        VAR pre , ii , fin_del IN
+                (lect.b_init_delai) ( 10 )
+        ;        pre        := TRUE
+        ;        ii        := FALSE
+        ;        fin_del <-- (lect.b_delai_ecoule)
+        ;        WHILE pre = TRUE & ii = FALSE & fin_del = FALSE DO
+                        pre <-- b_test_carte_presente
+                ;        ii <-- b_tester_lecteur
+                ;        fin_del <-- (lect.b_delai_ecoule)
+                INVARIANT
+                        pre        : BOOL
+                &       ii        : BOOL
+                &        fin_del : BOOL
+                &       (lect.delai) : NATURAL
+                &        fin_del = (lect.fin_delai)
+
+                &        ( (lect.fin_delai) = FALSE <=> ( 1 <= (lect.delai) ) )
+                VARIANT
+                        (lect.delai)
+                END
+        ;        (lect.b_stopper_delai)
+
+        ;        IF ii = TRUE THEN
+                        rslt  := Incident
+                ELSIF pre = TRUE THEN
+                        rslt := Hors_delai
+                ELSE
+                               rslt := Valide
+                END
+         END
+;
+
+
+rslt <-- confiscation_carte =
+        VAR pre
+        IN
+                rslt := Invalide
+        ;        IF carte = K0 THEN
+                        pre <-- b_test_carte_presente
+                ELSE
+                        pre := TRUE
+                END
+        ;        IF pre = TRUE THEN
+                        b_confisquer_carte
+                ;        rslt  := Valide
+                ;        carte := K0
+                END
+        END
+
+END

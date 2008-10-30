@@ -1,0 +1,114 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of the cash register
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+IMPLEMENTATION
+        Distributeur_imp
+
+REFINES
+        Distributeur
+
+SEES
+        Etat
+
+IMPORTS
+        B_Distributeur , (dist.B_Delais)
+
+CONCRETE_VARIABLES
+         caisse
+
+INVARIANT
+         corbeille          = b_corbeille
+&        caisse                  = b_caisse
+&        somme_distribuee = b_presentoir
+
+
+INITIALISATION
+         caisse := 0
+
+
+OPERATIONS
+
+initialiser_distrib_mecanique ( avnc ) =
+        BEGIN
+                b_initialiser_distributeur ( avnc )
+        ;        caisse := avnc
+        END
+;
+
+tst_dst <-- tester_distributeur = tst_dst <-- b_tester_distributeur
+;
+
+cse_vde <-- tester_caisse_vide =
+        IF  caisse < 900 THEN
+                cse_vde := TRUE
+        ELSE
+                cse_vde := FALSE
+        END
+;
+
+
+distribuer_billets ( sld ) =
+        BEGIN
+                b_distribuer_billets ( sld )
+        ;        caisse :=  caisse - sld
+        END
+;
+
+sld <-- solde_caisse =
+        BEGIN
+                sld :=  caisse
+        END
+;
+
+rslt , somme_retiree <-- retrait_billets =
+        VAR pp , ii , fin_del IN
+                (dist.b_init_delai) ( 30 )
+        ;        pp        := FALSE
+        ;        ii        := FALSE
+        ;        fin_del <-- (dist.b_delai_ecoule)
+        ;        WHILE pp = FALSE & ii = FALSE & fin_del = FALSE DO
+                        pp <-- b_retrait_billets
+                ;        ii <-- b_tester_distributeur
+                ;        fin_del <-- (dist.b_delai_ecoule)
+                INVARIANT
+                        pp        : BOOL
+                &       ii        : BOOL
+                &        fin_del : BOOL
+                &       (dist.delai) : NATURAL
+                &       ( pp = FALSE => b_presentoir = somme_distribuee )
+                &       ( pp = TRUE ) <=> ( b_presentoir = 0 )
+                &       fin_del = (dist.fin_delai)
+
+                &        ( (dist.fin_delai) = FALSE <=> ( 1 <= (dist.delai) ) )
+                VARIANT
+                        (dist.delai)
+                END
+        ;        (dist.b_stopper_delai)
+
+        ;        IF ii = TRUE THEN
+                        rslt := Incident
+                ELSIF pp = TRUE THEN
+                        rslt := Valide
+                ELSE
+                        rslt := Hors_delai
+                END
+        ;        somme_retiree := pp
+        END
+;
+
+crediter_corbeille = b_jeter_billets
+
+
+END

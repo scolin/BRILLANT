@@ -1,0 +1,243 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation needed for the use of the cash dispenser
+ *          machine
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+
+IMPLEMENTATION
+        Fonctions_imp
+
+REFINES
+        Fonctions
+
+SEES
+        Etat , Date , Horloge
+
+IMPORTS
+        Lecteur , Distributeur , Site_central , Ecran ,
+        Clavier_code , Clavier_somme , Carte
+
+PROMOTES
+        initialiser_ecran ,
+        tester_caisse_vide
+
+CONCRETE_VARIABLES
+        date_mesure , solde , retraits
+
+INVARIANT
+        date_mesure : DATE
+&       solde : NAT
+&       retraits : NAT
+&       cde_carte = code_CB
+&       etat_clc  = code_demande
+&       etat_cls = somme_demandee
+  /*? if the card is not identified, then compte(carte) is not defined,
+   *  however solde has to be linked by an invariant
+  ?*/
+&       ( ( infos_lues = TRUE & carte : clients - interdits ) => ( comptes ( carte ) = solde ) )
+  /*? linking invariant between solde and the maximum authorized amount ?*/
+&       ( ( somme_demandee = TRUE & infos_lues = TRUE & carte : clients - interdits ) => ( somme_maximum <= solde ) )
+
+INITIALISATION
+        date_mesure    := D_min
+;        solde               := 0
+;        retraits       := 0
+;        infos_lues     := FALSE
+
+OPERATIONS
+
+initialiser_distributeur ( avnc ) =
+        BEGIN
+                initialiser_distrib_mecanique ( avnc )
+        ;        retraits := 0
+        END
+;
+initialiser_lecteur_dab =
+        BEGIN
+                initialiser_lecteur
+        ;        infos_lues := FALSE
+        END
+;
+initialiser_clavier_code_dab =
+        BEGIN
+                initialiser_clavier_code
+        ;        desactiver_clavier_code
+        END
+;
+initialiser_clavier_somme_dab =
+        BEGIN
+                initialiser_clavier_somme
+        ;        desactiver_clavier_somme
+        END
+;
+tst_dab <-- tester_dab =
+        VAR tst_clc , tst_cls , tst_lct , tst_dst IN
+                tst_clc <-- tester_clavier_code
+        ;        tst_cls <-- tester_clavier_somme
+        ;        tst_lct <-- tester_lecteur
+        ;        tst_dst <-- tester_distributeur
+        ;        tst_dab := bool ( tst_clc = TRUE
+                             or tst_cls = TRUE
+                             or tst_lct = TRUE
+                             or tst_dst = TRUE )
+        END
+;
+autoriser_entree_carte =
+        BEGIN
+                afficher ( Entrez_votre_carte )
+        ;        ouvrir_lecteur
+        END
+;
+rslt <-- surveiller =
+        BEGIN
+                rslt <-- scruter_lecteur
+        END
+;
+autoriser_chargement_carte =
+        BEGIN
+                afficher ( Veuillez_patienter )
+        ;        charger_carte
+        END
+;
+rslt <-- controler_carte =
+        VAR dte IN
+                rslt <-- chargement_carte
+        ;        dte  <-- date_courante
+        ;        date_mesure := dte
+        ;        IF rslt = Valide THEN
+                        fermer_lecteur
+                ;        rslt , solde <-- validation_infos_carte ( dte )
+                ;        infos_lues := TRUE
+                END
+        END
+;
+autoriser_saisie_code ( d_etat , d_rslt ) =
+        VAR msg IN
+                msg <-- message_controler_code ( d_etat , d_rslt )                       /*? E29 ?*/
+        ;        afficher ( msg )                                                        /*? E29 ?*/
+        ;        IF d_etat = Traitement_carte THEN
+                        initialiser_clavier_code
+                END
+        ;        demander_code
+        END
+;
+rslt <-- controler_code =
+        VAR cde_crt IN
+                rslt <-- lecture_code
+        ;        desactiver_clavier_code
+        ;        IF rslt = Valide THEN
+                        cde_crt <-- code_carte
+                ;        rslt <-- validation_code ( cde_crt )
+                END
+        END
+
+;
+autoriser_saisie_somme =
+        VAR sld IN
+                afficher ( Entrez_somme )
+        ;        IF solde < 900 THEN                                                   /*? E20 ?*/
+                        sld := solde                                                   /*? E20 ?*/
+                ELSE                                                                   /*? E20 ?*/
+                        sld := 900                                                   /*? E20 ?*/
+                END                                                                   /*? E20 ?*/
+        ;        demander_somme ( sld )
+        END
+;
+rslt <-- controler_somme =
+        VAR cse IN
+                rslt <-- lecture_somme
+        ;        desactiver_clavier_somme
+        ;        IF rslt = Valide THEN
+                        cse <-- solde_caisse
+                ;        rslt <-- validation_somme ( cse )
+                END
+        END
+;
+autoriser_distribution_billets = afficher ( Prenez_vos_billets )
+;
+
+rslt <-- controler_distribution_billets =
+        VAR crt , som , dte , somme_retiree IN
+                crt <-- numero_carte
+        ;        som <-- somme_retrait                                                   /*? E09 ?*/
+        ;        dte <-- date_courante
+        ;        infos_lues := FALSE
+        ;        debiter_compte ( crt , som )
+        ;        distribuer_billets ( som )                                                /*? E09 ?*/
+        ;        rslt , somme_retiree <-- retrait_billets
+        ;        IF somme_retiree = TRUE THEN
+                        retraits := retraits + som
+                ELSE
+                        crediter_corbeille                                           /*? E11 ?*/ /*? E12 ?*/
+                END
+        END
+;
+autoriser_restitution_carte ( d_etat , d_rslt ) =
+        VAR msg IN
+                msg <-- message_restitution_carte ( d_etat , d_rslt )               /*? E33 ?*/
+        ;        afficher ( msg )                                                        /*? E33 ?*/
+        ;        infos_lues := FALSE
+        ;        rendre_carte
+        END
+;
+rslt <-- controler_restitution_carte =
+        BEGIN
+                rslt <-- restitution_carte
+        ;        IF rslt = Valide THEN
+                        afficher_delai ( Merci_de_votre_visite , 1 )
+                END
+        END
+;
+autoriser_confiscation_carte ( d_etat , d_rslt ) =
+        VAR msg IN
+                msg <-- message_confiscation_carte ( d_etat , d_rslt )                /*? E34 ?*/
+        ;        afficher_delai ( msg , 1 )                                               /*? E34 ?*/
+        ;        infos_lues := FALSE
+        END
+;
+rslt <-- controler_confiscation_carte =
+        BEGIN
+                rslt <-- confiscation_carte
+        END
+;
+traiter_carte ( eta_cour ) =
+        VAR rslt IN
+                infos_lues := FALSE
+        ;        IF eta_cour = Confiscation_carte THEN
+                        afficher_delai ( Carte_confisquee , 1 )
+                ;         rslt <-- confiscation_carte
+                ELSE
+                        afficher ( Retirez_votre_carte )
+                ;        IF eta_cour /= Traitement_carte THEN
+                                rendre_carte
+                        END
+                ;        rslt <-- restitution_carte
+                ;        IF rslt /= Valide THEN
+                                afficher_delai ( Carte_confisquee , 1 )
+                        ;        rslt <-- confiscation_carte
+                        END
+                END
+         END
+;
+autoriser_mise_hors_service =
+        BEGIN
+                afficher ( En_panne )
+        ;        condamner_lecteur                                                   /*? E03 ?*/
+        ;        desactiver_clavier_somme
+        ;        desactiver_clavier_code
+        END
+
+END

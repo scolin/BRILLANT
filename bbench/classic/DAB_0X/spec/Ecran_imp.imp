@@ -1,0 +1,134 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of screen informations
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+IMPLEMENTATION
+        Ecran_imp
+
+
+REFINES
+        Ecran
+
+SEES
+        Etat
+
+IMPORTS
+        B_Messages , Messages , (ecra.B_Delais)
+
+CONCRETE_VARIABLES
+        message
+
+INVARIANT
+        message : MESSAGE
+
+INITIALISATION
+        message := Vide
+
+OPERATIONS
+
+initialiser_ecran =
+        BEGIN
+                message := Vide
+        ;        b_afficher ( message )
+        END
+;
+
+msg <-- message_controler_code ( etat , rslt ) =
+        BEGIN
+                msg := Vide
+        ;        IF etat = Traitement_carte THEN
+                        msg := Entrez_votre_code
+                ELSIF etat = Traitement_code THEN
+                        IF rslt = Nouvel THEN
+                                msg := Nouvel_essai
+                        ELSIF rslt = Dernier THEN
+                                msg := Dernier_essai
+                        END
+                END
+        END
+;
+msg <-- message_restitution_carte ( etat , rslt ) =
+        BEGIN
+                msg := Vide
+        ;        CASE etat OF
+                    EITHER Traitement_carte THEN
+                        IF rslt = Perimee THEN
+                                msg := Carte_perimee
+                        ELSIF rslt = Epuisee THEN
+                                msg := Carte_epuisee
+                        ELSE
+                                msg := Carte_invalide
+                        END
+                    OR Traitement_code THEN
+                        msg := Retirez_votre_carte
+                    OR Traitement_somme THEN
+                        IF rslt = Invalide THEN
+                                msg := Caisse_insuffisante
+                        ELSE
+                                msg := Retirez_votre_carte
+                        END
+                    OR Distribution_billets THEN
+                        IF rslt = Hors_delai THEN
+                                msg := Billets_confisques
+                        ELSE
+                                msg := Retirez_votre_carte
+                        END
+                    END
+                END
+        END
+;
+msg <-- message_confiscation_carte ( etat , rslt ) =
+        BEGIN
+                msg := Vide
+        ;        CASE etat OF
+                   EITHER Traitement_carte THEN
+                        msg :=         Carte_interdite
+                   OR Traitement_code THEN
+                        msg := Code_invalide
+                   OR Restitution_carte THEN
+                        msg := Carte_confisquee
+                   END
+                END
+        END
+;
+
+afficher ( msg ) =
+        BEGIN
+                b_afficher ( msg )
+        ;        message := msg
+        END
+
+;
+
+afficher_delai ( msg , del ) =
+        VAR fin_del IN
+                b_afficher ( msg )
+        ;        message := msg
+        ;        (ecra.b_init_delai) ( del )
+        ;        fin_del <-- (ecra.b_delai_ecoule)
+        ;        WHILE fin_del = FALSE DO
+                        fin_del <-- (ecra.b_delai_ecoule)
+                INVARIANT
+                        (ecra.delai) : NATURAL
+                &        fin_del : BOOL
+                &       fin_del = (ecra.fin_delai)
+
+                &        ( (ecra.fin_delai) = FALSE <=> ( 1 <= (ecra.delai) ) )
+                VARIANT
+                        (ecra.delai)
+                END
+        END
+END

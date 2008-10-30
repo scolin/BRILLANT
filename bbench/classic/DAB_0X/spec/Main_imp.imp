@@ -1,0 +1,77 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Implementation of the entry point.
+ *          Defines the cash dispenser machine functioning
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+
+IMPLEMENTATION
+        Main_imp
+
+REFINES
+        Main
+
+IMPORTS
+        Dab , B_Operateur , Date , Horloge
+
+OPERATIONS
+ /*?
+  * dab functioning: it stops when the cash register is empty or when an error occurs
+  * in this case, currents operations are interrupted and the card may be given back
+  * to its owner before the dab is turned down.
+  * Operator may as well turn down manually the dab, then everything is stopped
+  * (the card is not given back, the keyboards are not disabled, ...).
+  * This operation should be performed when the dab is disabled.
+  ?*/
+        main =
+        VAR etat , oper , avnc
+        IN
+                avnc <-- montant_avance                                                   /*? E04 ?*/ /*? E05 ?*/
+        ;        initialiser_dab ( avnc )                                                /*? E39 ?*/
+        ;        tester_dispositifs
+        ;        etat <-- etat_distributeur
+        ;        oper <-- ordre_operateur
+
+        ;        WHILE etat = En_service & oper = Marche DO
+                        actualiser_date
+                ;        traiter_operation
+                ;        tester_dispositifs                                           /*? E10 ?*/
+                ;        etat <-- etat_distributeur
+                ;        oper <-- ordre_operateur                                   /*? E38 ?*/
+
+                INVARIANT
+                        teda         : NATURAL
+                &       oper     : ORDRE_OPERATEUR
+                &       etat         : ETAT_DAB
+                &       caisse + retraits + corbeille = avance
+                &       etat = etat_dab
+                &       oper = ordre
+                /* respect of the invariant of B_Delais */
+                &       ( ordre = Marche <=> ( 1 <= teda ) )
+                /* respect of the invariant of B_Operateur */
+                &       ( etat_dab = Hors_service <=>
+                        ( panne_dab = TRUE or caisse < 900 ) )
+
+                VARIANT
+                        teda
+
+                END
+
+        ;        IF oper = Marche THEN
+                        fermer_dab
+                END
+
+        END
+
+END

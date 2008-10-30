@@ -1,0 +1,30 @@
+/*? **************************************************************
+ *
+ * File : $Id: $
+ *
+ *
+ * Object : Valuation of the set of cards
+ * 
+ * ---------------------------------------------------------------
+ * Copyright (c) 1996 - GEC ALSTHOM Transport and STERIA - 
+ * ---------------------------------------------------------------
+ *
+ * History : $Log: $
+ *
+ *****************************************************************?*/
+
+
+IMPLEMENTATION
+        Carte_imp
+
+REFINES
+        Carte
+
+VALUES
+/*? deterministic choice of the designer ?*/
+        CARTE = ( 0 .. 100 )
+/*? cards number 0 and 1 does not exist ?*/
+;        K0    = 1
+;        HS    = 0
+
+END
