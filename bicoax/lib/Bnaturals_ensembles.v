@@ -1,0 +1,296 @@
+
+Require Export Bnaturals_basics.
+
+(*
+*************************************************************************
+Transform a subset of BBook_N into a subset of Full_set nat and vice-versa
+*************************************************************************
+*)
+
+Definition Ensemble_BBook_N_of_nat (s: Ensemble nat) :=
+fun x => exists y, In s y /\ x = BBook_N_of_nat y.
+
+Definition Ensemble_nat_of_BBook_N (s: Ensemble (Ensemble BIG_type)) :=
+fun x => exists y, In s y /\ x = nat_of_BBook_N y.
+
+Theorem valid_Ensemble_BBook_N_of_nat: forall (s: Ensemble nat),
+s = Ensemble_nat_of_BBook_N (Ensemble_BBook_N_of_nat s).
+Proof.
+intros.
+apply Extensionality_Ensembles; split.
+
+red; intros.
+red; red.
+exists (BBook_N_of_nat x).
+split.
+red; red.
+exists (nat_of_BBook_N (BBook_N_of_nat x)).
+split.
+rewrite nat_2coercions_identity; assumption.
+rewrite BBook_N_2coercions_identity.
+reflexivity.
+apply In_BBook_nat_coercion.
+rewrite nat_2coercions_identity; reflexivity.
+
+red; intros.
+induction H.
+induction H.
+induction H.
+induction H.
+rewrite H1 in H0.
+rewrite nat_2coercions_identity in H0.
+rewrite H0; assumption.
+Qed.
+
+
+Theorem valid_Ensemble_nat_of_BBook_N: forall (s: Ensemble (Ensemble BIG_type)), In (Power_finite BBook_N) s ->
+s = Ensemble_BBook_N_of_nat (Ensemble_nat_of_BBook_N s).
+Proof.
+intros.
+apply Extensionality_Ensembles; split.
+
+red; intros.
+red; red.
+exists (nat_of_BBook_N x).
+split.
+red; red.
+exists (BBook_N_of_nat (nat_of_BBook_N x)).
+split.
+rewrite BBook_N_2coercions_identity.
+assumption.
+induction H.
+apply H1; assumption.
+rewrite nat_2coercions_identity.
+reflexivity.
+rewrite BBook_N_2coercions_identity.
+reflexivity.
+induction H.
+apply H1; assumption.
+
+red; intros.
+induction H0.
+induction H0.
+induction H0.
+induction H0.
+rewrite H2 in H1.
+rewrite BBook_N_2coercions_identity in H1.
+rewrite H1; assumption.
+induction H.
+apply H3; assumption.
+Qed.
+
+Theorem valid_Ensemble_nat_belonging: forall (s: Ensemble nat) (n:nat),
+  In s n <-> In (Ensemble_BBook_N_of_nat s) (BBook_N_of_nat n).
+Proof.
+intros s n.
+split.
+
+intros.
+red; red.
+exists n.
+intuition.
+
+intros.
+induction H.
+induction H.
+assert (n=x).
+apply (proj2 (valid_nat_eq n x)).
+assumption.
+rewrite H1; assumption.
+Qed.
+
+Theorem valid_Ensemble_BBook_N_belonging: forall (s: Ensemble (Ensemble BIG_type)) (n: Ensemble BIG_type),
+  In (Power_finite1 BBook_N) s -> In BBook_N n ->
+  (In s n <-> In (Ensemble_nat_of_BBook_N s) (nat_of_BBook_N n)).
+Proof.
+intros s n H H0.
+split.
+
+intros.
+red; red.
+exists n.
+intuition.
+
+intros.
+induction H1.
+induction H1.
+assert (n=x).
+assert (In BBook_N x).
+induction H; induction H; apply H4; assumption.
+apply (proj2 (valid_BBook_eq n x H0 H3)).
+assumption.
+rewrite H3; assumption.
+Qed.
+
+Theorem Ensemble_BBook_N_of_nat_empty_coercion:
+  Ensemble_BBook_N_of_nat (Empty_set nat) = Empty_set (Ensemble BIG_type).
+Proof.
+apply (Extensionality_Ensembles _
+  (Ensemble_BBook_N_of_nat (Empty_set nat)) (Empty_set (Ensemble BIG_type))).
+split; red; intros.
+induction H.
+induction H; contradiction.
+contradiction.
+Qed.
+
+Theorem Ensemble_BBook_N_of_nat_add_coercion: forall (s: Ensemble nat) (x: nat),
+  Ensemble_BBook_N_of_nat (Add nat s x) =
+  Add (Ensemble BIG_type) (Ensemble_BBook_N_of_nat s) (BBook_N_of_nat x).
+Proof.
+intros s x.
+apply (Extensionality_Ensembles _
+  (Ensemble_BBook_N_of_nat (Add nat s x)) (Add (Ensemble BIG_type) (Ensemble_BBook_N_of_nat s) (BBook_N_of_nat x))).
+split; red; intros.
+
+induction H.
+induction H.
+induction H.
+left.
+rewrite H0.
+apply (proj1 (valid_Ensemble_nat_belonging s x1)).
+assumption.
+right.
+induction H.
+intuition.
+
+induction H.
+induction H.
+induction H.
+rewrite H0.
+apply (proj1 (valid_Ensemble_nat_belonging (Add nat s x) x1)).
+left; assumption.
+induction H.
+apply (proj1 (valid_Ensemble_nat_belonging (Add nat s x) x)).
+right; intuition.
+Qed.
+
+Theorem finite_Ensemble_BBook_N_of_nat: forall (s: Ensemble nat), Finite s ->
+  Finite (Ensemble_BBook_N_of_nat s).
+Proof.
+intros s H.
+induction H.
+rewrite Ensemble_BBook_N_of_nat_empty_coercion.
+left.
+rewrite  Ensemble_BBook_N_of_nat_add_coercion.
+right.
+assumption.
+intros H1; apply H0.
+apply (proj2 (valid_Ensemble_nat_belonging A x)).
+assumption.
+Qed.
+
+Theorem Power_finite1_Ensemble_BBook_N_of_nat: forall (s: Ensemble nat), In (Power_finite1 (Full_set nat)) s ->
+  In (Power_finite1 BBook_N) (Ensemble_BBook_N_of_nat s).
+Proof.
+intros s H.
+induction H.
+induction H.
+constructor.
+constructor.
+apply finite_Ensemble_BBook_N_of_nat; assumption.
+red; intros.
+induction H2.
+induction H2.
+rewrite H3; apply In_BBook_nat_coercion.
+intros H2; apply H0.
+induction H.
+intuition.
+rewrite Ensemble_BBook_N_of_nat_add_coercion in H2.
+absurd (In (Singleton (Empty_set (Ensemble BIG_type))) (Add (Ensemble BIG_type) (Ensemble_BBook_N_of_nat A) (BBook_N_of_nat x))).
+assert ((Add (Ensemble BIG_type) (Ensemble_BBook_N_of_nat A) (BBook_N_of_nat x)) <> (Empty_set (Ensemble BIG_type))).
+apply Add_not_Empty.
+intros H5; apply H4.
+induction H5; reflexivity.
+assumption.
+Qed.
+
+Theorem Power_finite1_singleton_nat: forall (a: nat), In (Power_finite1 (Full_set nat)) (Singleton a).
+Proof.
+intros a.
+constructor.
+constructor.
+apply Singleton_is_finite.
+red; intros; constructor.
+intros H.
+generalize (Singleton_inv _ (Empty_set _) (Singleton a) H).
+intros.
+assert (Same_set _ (Empty_set nat) (Singleton a)).
+rewrite H0; intuition.
+induction H1.
+generalize (H2 a); intros.
+assert (In (Singleton a) a); [ intuition | ].
+generalize (H3 H4); intros; contradiction.
+Qed.
+
+Theorem valid_Ensemble_BBook_N_of_nat_singleton: forall (a: nat), Singleton (BBook_N_of_nat a) = Ensemble_BBook_N_of_nat (Singleton a).
+Proof.
+intros a.
+apply Extensionality_Ensembles.
+split; red; intros.
+
+induction H.
+apply (proj1 (valid_Ensemble_nat_belonging (Singleton a) a)).
+intuition.
+
+induction H.
+induction H.
+induction H.
+rewrite H0; intuition.
+Qed.
+
+
+Theorem Power_finite1_union_nat: forall (a b: Ensemble nat), In (Power_finite1 (Full_set nat)) a -> In (Power_finite1 (Full_set nat)) b -> 
+  In (Power_finite1 (Full_set nat)) (Union a b).
+Proof.
+intros a b H H0.
+constructor.
+constructor.
+apply Union_preserves_Finite.
+do 2 (induction H); assumption.
+do 2 (induction H0); assumption.
+red; intros; constructor.
+intros H1.
+induction H; induction H0.
+assert ((Union a b) = (Empty_set _)).
+induction H1; intuition.
+assert (Same_set _ (Union a b) (Empty_set _)).
+rewrite H4; intuition.
+induction H5.
+assert (Inhabited _ a); [ apply not_empty_Inhabited; intuition | ].
+induction H7.
+generalize (H5 x); intros.
+assert (In (Union a b) x); [ left; assumption | ].
+generalize (H8 H9); intros; contradiction.
+Qed.
+
+Theorem valid_Ensemble_BBook_N_of_nat_Union: forall (s t: Ensemble nat),
+  Ensemble_BBook_N_of_nat (Union s t) =
+  Union (Ensemble_BBook_N_of_nat s) (Ensemble_BBook_N_of_nat t).
+Proof.
+intros s t.
+apply (Extensionality_Ensembles _
+  (Ensemble_BBook_N_of_nat (Union s t)) (Union (Ensemble_BBook_N_of_nat s) (Ensemble_BBook_N_of_nat t))).
+split; red; intros.
+
+induction H.
+induction H.
+induction H.
+left.
+rewrite H0.
+apply (proj1 (valid_Ensemble_nat_belonging s x0)).
+assumption.
+right.
+rewrite H0.
+apply (proj1 (valid_Ensemble_nat_belonging t x0)).
+assumption.
+
+induction H; induction H; induction H.
+rewrite H0.
+apply (proj1 (valid_Ensemble_nat_belonging (Union s t) x0)).
+left; assumption.
+rewrite H0.
+apply (proj1 (valid_Ensemble_nat_belonging (Union s t) x0)).
+right; assumption.
+Qed.
+
+
