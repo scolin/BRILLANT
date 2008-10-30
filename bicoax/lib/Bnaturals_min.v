@@ -1,7 +1,7 @@
 
 Require Export Bnaturals_ensembles.
 
-(* 
+(*
 *********
 minimum
 *********
@@ -247,18 +247,78 @@ rewrite H0.
 apply Bmin_doubleton1; assumption.
 Qed.
 
-(*
-Theorem Bmin_union: forall (a b: Ensemble nat), Bmin (Union a b) = (Bmin {= (Bmin a), (Bmin b) =}).
+
+Theorem Bmin_union: forall (a b: Ensemble nat), In (Power_finite1 (Full_set nat)) a -> In (Power_finite1 (Full_set nat)) b ->
+Bmin (Union a b) = (Bmin {= (Bmin a), (Bmin b) =}).
 Proof.
-intros a b.
-assert (Bmin a <= Bmin b \/ Bmin b <= Bmin a).
-generalize (le_or_lt (Bmin a) (Bmin b)).
-intuition.
+intros a b H H0.
+rewrite (valid_nat_min (Union a b)).
+rewrite (valid_nat_min {= (Bmin a), (Bmin b) =}).
+assert (
+(BBook_min (Ensemble_BBook_N_of_nat (Union a b))) =
+(BBook_min (Ensemble_BBook_N_of_nat {=Bmin a, Bmin b=}))
+).
+rewrite valid_Ensemble_BBook_N_of_nat_Union.
+replace (Ensemble_BBook_N_of_nat {=Bmin a, Bmin b=})
+  with ({= BBook_min (Ensemble_BBook_N_of_nat a), BBook_min (Ensemble_BBook_N_of_nat b) =}).
+unfold BBook_min.
+apply GenIntersection_Union2 with BIG.
+constructor.
+constructor; red; intros; constructor; red; intros; constructor.
+assert (~((Ensemble_BBook_N_of_nat a) = (Empty_set _))).
+rewrite <- Ensemble_BBook_N_of_nat_empty_coercion.
 induction H.
-rewrite Bmin_doubleton1; [ | assumption ].
-assert (BBook_le (BBook_N_of_nat (Bmin a)) (BBook_N_of_nat (Bmin b))).
-apply (proj1 (valid_nat_le (Bmin a) (Bmin b))); assumption.
-apply (proj2 (valid_nat_eq (Bmin (Union a b)) (Bmin a))).
-replace (BBook_N_of_nat (Bmin a)) with (BBook_N_of_nat (Bmin (Ensemble_nat_of_BBook_N (Ensemble_BBook_N_of_nat a)))).
-rewrite <- valid_BBook_min.
-*)
+intros H2; apply H1.
+assert (a = (Empty_set nat)).
+apply Ensemble_BBook_N_of_nat_injective; assumption.
+intuition.
+intros H2; apply H1; induction H2; intuition.
+constructor.
+constructor; red; intros; constructor; red; intros; constructor.
+assert (~((Ensemble_BBook_N_of_nat b) = (Empty_set _))).
+rewrite <- Ensemble_BBook_N_of_nat_empty_coercion.
+induction H0.
+intros H2; apply H1.
+assert (b = (Empty_set nat)).
+apply Ensemble_BBook_N_of_nat_injective; assumption.
+intuition.
+intros H2; apply H1; induction H2; intuition.
+rewrite valid_Ensemble_BBook_N_of_nat_Union.
+rewrite <- valid_Ensemble_BBook_N_of_nat_singleton.
+rewrite <- valid_Ensemble_BBook_N_of_nat_singleton.
+rewrite valid_BBook_min.
+rewrite valid_BBook_min.
+rewrite <-  valid_Ensemble_BBook_N_of_nat.
+rewrite <-  valid_Ensemble_BBook_N_of_nat.
+reflexivity.
+apply Power_finite1_Ensemble_BBook_N_of_nat; assumption.
+apply Power_finite1_Ensemble_BBook_N_of_nat; assumption.
+rewrite H1; reflexivity.
+apply Power_finite1_union_nat.
+apply Power_finite1_singleton_nat.
+apply Power_finite1_singleton_nat.
+apply Power_finite1_union_nat; assumption.
+Qed.
+
+(* SC: this definition is similar to the definition of Add, too *)
+Theorem Bmin_union_singleton: forall (a: Ensemble nat) (x: nat), In (Power_finite1 (Full_set nat)) a ->
+Bmin (Union a (Singleton x)) = (Bmin {= (Bmin a), x =}).
+Proof.
+intros a x H.
+replace ({=Bmin a, x=}) with ({=Bmin a, (Bmin (Singleton x))=}).
+apply Bmin_union.
+assumption.
+constructor.
+constructor.
+apply Singleton_is_finite.
+red; intros; constructor.
+intros H0.
+assert ((Singleton x) <> (Empty_set nat)).
+apply Inhabited_not_empty.
+apply Inhabited_intro with (x := x); intuition.
+induction H0.
+apply H1; reflexivity.
+replace (Bmin (Singleton x)) with x.
+reflexivity.
+symmetry; apply Bmin_singleton.
+Qed.
