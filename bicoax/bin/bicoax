@@ -14,6 +14,8 @@ DIRS=$(shell find . -maxdepth 1 -type d )
 
 XMLS=$(wildcard *.xml)
 
+XMLS=$(shell find . -name "*.xml")
+
 # COQ files
 COQS=$(wildcard *.v)
 
@@ -25,44 +27,49 @@ BICOAXDIR=$(HOME)/MySVN/gna.org/brillant/bicoax
 XSLDIR=$(BICOAXDIR)/xsl/
 BLIB=$(BICOAXDIR)/lib/
 
+BICOAX=/usr/bin/bicoax
 
-MAKE=make -s -f /usr/local/bin/bicoax
+# !!!
+MAKE=make -s -f /usr/bin/bicoax
 
 COQ_CALL=
 COQ_CALL+=time -p
 COQ_CALL+=coqc
 COQ_CALL+=-I $(BLIB) 
 
+GOPDIR=bgop
+
+help:
+	@grep \#\# $(BICOAX)
 
 all: run stats
 
-# Proving with bicoax
-run: 
-	$(MAKE) -C bgop run1
+
+run:		## Proving with bicoax
+	@$(MAKE) -C $(GOPDIR) run1
 
 run1:
-	for d in $(DIRS); \
+	@for d in $(DIRS); \
 	do \
 	echo $$d ;\
 	$(MAKE)  -C $$d  preuve ; \
 	done
 
-# Only XSLT generation of .v from .xml
-gen:
-	$(MAKE) -C bgop gen1
+gen: 		## Only proof obligation translation from bgop (.xml) to bicoax (.v) 
+	@$(MAKE) -C $(GOPDIR) gen1
 
 gen1:
-	for d in $(DIRS); \
+	@for d in $(DIRS); \
 	do \
 	echo $$d ;\
 	$(MAKE)  -C $$d  xsltransform ; \
 	done
 
-# A few statistical datas...
-stats:
+
+stats: 		## A few statistical datas...
 	@echo "`find . -name "*.v" | wc -l` generated" 
 	@echo "`find . -name "*.vo" | wc -l` proved"
-	@cat bgop/*/*.log | grep -i Error: | sort | uniq -c | sort -n  > bicoax-$(TAG).err
+	@cat $(GOPDIR)/*/*.log | grep -i Error: | sort | uniq -c | sort -n  > bicoax-$(TAG).err
 	@cat  bicoax-$(TAG).err
 
 xsltransform : $(XMLS:.xml=.v)
@@ -83,10 +90,11 @@ clean:
 
 .xml.v: $<
 	@$(XSLTPROC) $(XSLDIR)/bgop2bicoax.xsl $< > $@
-	@echo $@
+
 
 .v.vo: $<
 	@echo "proving $<" 
-	-@time -p  coqc -I $(BLIB)  $< 1>> $<.log 2>>$<.log 
+	@touch $<.log ; rm $<.log 
+	-@time -p  coqc -I $(BLIB)  $< 1> $<.log 2>>$<.log 
 
 
