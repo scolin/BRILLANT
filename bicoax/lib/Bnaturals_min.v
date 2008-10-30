@@ -357,3 +357,77 @@ apply (proj1 (valid_BBook_lt _ _ H2 H4)).
 assumption.
 rewrite <- BBook_N_2coercions_identity; assumption.
 Qed.
+
+(* TODO: finish this one later
+Theorem strong_induction_principle_BBook_just_checking: forall (P: Ensemble BIG_type -> Prop),
+  (forall (n:Ensemble BIG_type), In BBook_N n -> (forall (m: Ensemble BIG_type), In BBook_N m -> BBook_lt m n -> (P m)) -> (P n)) ->
+  (forall (n:Ensemble BIG_type), In BBook_N n -> P n).
+Proof.
+intros P H.
+apply NNPP; intros H0.
+generalize (not_all_ex_not _ _ H0).
+intros.
+assert (exists n, In BBook_N n /\ ~(P n)).
+induction H1.
+exists x.
+apply imply_to_and; assumption.
+clear H0 H1.
+assert ((Comprehension (fun n => In BBook_N n /\ ~(P n))) <> (Empty_set (Ensemble BIG_type))).
+apply (Inhabited_not_empty _ (Comprehension (fun n => In BBook_N n /\ ~(P n)))).
+induction H2.
+apply Inhabited_intro with x.
+assumption.
+pose (z := (Comprehension (fun n => In BBook_N n /\ ~(P n)))).
+cut (In (Power_finite1 BBook_N) z); [ intros | ].
+assert (In BBook_N (BBook_min z)).
+*)
+(* TODO: hmmm, mistake here in the BBook, between the property used and the announced result *)
+(*
+apply In_BBook_N_BBook_min; assumption.
+generalize (H (BBook_min z) H3); intros.
+generalize (proj1 (contraposition_1 _ _) H4).
+intros.
+assert (~(P (BBook_min z)) -> (exists m, In z m /\ BBook_lt m (BBook_min z))).
+intros.
+generalize (H5 H6); intros.
+generalize (not_all_ex_not _ _ H7); intros.
+induction H8.
+exists x.
+generalize (proj1 (de_Morgan_not_implies_and _ _) H8); intros.
+induction H9.
+generalize (proj1 (de_Morgan_not_implies_and _ _) H10); intros.
+induction H11.
+split; [ | assumption ].
+red; red; red.
+split; assumption.
+assert (In z (BBook_min z)).
+apply BBook_min_in_its_argument; assumption.
+do 3 (red in H7).
+induction H7.
+generalize (H6 H8); intros.
+induction H9.
+induction H9.
+cut (forall n, In z n -> BBook_le (BBook_min z) n).
+apply ex_not_not_all.
+exists x.
+intros H11.
+generalize (H11 H9); intros.
+unfold BBook_lt in H10.
+induction H10.
+unfold BBook_le in H12.
+assert ((BBook_min z) = x).
+apply Extensionality_Ensembles; split; intuition.
+symmetry in H14; contradiction.
+intros.
+apply BBook_min_is_minimal; assumption.
+*)
+(* SC: This part is deemed trivial (even not really mentioned) in the BBook but it is actually
+  difficult *)
+(*
+constructor.
+constructor.
+
+
+
+Qed.
+*)
