@@ -3,14 +3,25 @@ TO BE COMPLETED
 
 (Alphabetical order)
 
-Bodeveix Jean-Pierre	(IRIT)		btyper
-Colin Samuel		[inrets]	gsl, bgop, bicoax
-Doniec Arnaud		[inrets]	scripts, xsl, xml
+BCAML
+=====
+
+Bodeveix Jean-Pierre	(IRIT)			btyper
+Colin Samuel		[inrets]		gsl, bgop, bicoax
+Doniec Arnaud		[inrets]	        scripts, xsl, xml
 Dubois David		[inrets]
-Filali Mamoun		(IRIT)		btyper
-Leitao-Louro Stéphane	[inrets]	bphox, scripts
-Mariano Georges		(INRETS)	general architecture, doc, scripts
-Petit Dorian		[inrets]	bparser, bhll
+Filali Mamoun		(IRIT)			btyper
+Leitao-Louro Stéphane	[inrets]		bphox, scripts
+Mariano Georges		(INRETS) 1998-2008	general architecture
+					        doc, scripts
+Petit Dorian		[inrets] 1998-2004	bparser, bhll
+
+
+ABTOOLS
+=======
+
+Jean-Louis Boulanger				abtools
+
 
 
 
