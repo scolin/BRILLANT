@@ -27,7 +27,7 @@ XSLTPROC=xsltproc --novalid
 # 
 BICOAXDIR=$(HOME)/MySVN/gna.org/brillant/bicoax
 BICOAXDIR=/usr/share/brillant/bicoax
-XSLDIR=$(BICOAXDIR)/xsl/
+XSLDIR=$(BICOAXDIR)
 BLIB=$(BICOAXDIR)
 
 BICOAX=/usr/bin/bicoax
