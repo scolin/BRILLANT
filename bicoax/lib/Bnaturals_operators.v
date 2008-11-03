@@ -339,9 +339,103 @@ do 2 (red in H10).
 split; assumption.
 Qed.
 
+Theorem In_BBook_N_s_Bon: forall (h: Ensemble (nat*S)), In (Power_set (times (Full_set nat) s)) h ->
+  In (Power_set (times BBook_N s)) (subgenf_BBook_N_of_nat h).
+Proof.
+intros h H.
+constructor; red; intros.
+induction x.
+do 2 (red in H0).
+induction H0.
+split.
+assumption.
+induction H.
+generalize (H _ H1); intros.
+inversion H2.
+assumption.
+Qed.
+
+Theorem valid_nat_genf:forall (h: Ensemble (nat*S)) (H: In (Power_set (times (Full_set nat) s)) h),
+  app nat_genf h (nat_genf_applicable h H) =
+  subgenf_nat_of_BBook_N (app BBook_genf (subgenf_BBook_N_of_nat h) (BBook_genf_applicable (subgenf_BBook_N_of_nat h) (In_BBook_N_s_Bon h H))).
+Proof.
+intros h H.
+unfold nat_genf; apply abstract_lambda.
+unfold BBook_genf; apply abstract_lambda.
+apply Extensionality_Ensembles; split; red; intros.
+
+induction H0.
+induction H0.
+do 2 red.
+left.
+rewrite BBook_zero_nat_zero; intuition.
+induction H0.
+induction H0.
+do 2 red.
+right.
+induction H0.
+constructor; exists (BBook_N_of_nat x).
+split.
+inversion H0.
+constructor.
+constructor.
+assert (In BBook_N (BBook_N_of_nat x)).
+apply In_BBook_nat_coercion.
+replace (BBook_N_of_nat (Datatypes.S x))
+  with (app BBook_succ (BBook_N_of_nat x) (BBook_succ_applicable (BBook_N_of_nat x) H3)).
+apply app_trivial_property.
+simpl.
+unfold BBook_succ; apply abstract_lambda.
+rewrite Union_commutative; reflexivity.
+apply In_BBook_nat_coercion.
+inversion H1.
+induction H3.
+induction H3.
+constructor; exists x0.
+split.
+do 2 red.
+split.
+apply In_BBook_nat_coercion.
+rewrite nat_2coercions_identity; assumption.
+assumption.
+
+induction x.
+inversion H0.
+left.
+inversion H1.
+replace a0 with 0; [ intuition | ].
+apply (proj2 (valid_nat_eq 0 a0)).
+rewrite  nat_zero_BBook_zero.
+rewrite BBook_N_2coercions_identity.
+assumption.
+apply BBook_zero_in_N.
+inversion H1.
+induction H4.
+induction H4.
+right.
+constructor; exists (nat_of_BBook_N x0).
+split.
+inversion H4.
+inversion H9.
+do 2 red.
+inversion H12.
+apply (proj2 (valid_nat_eq a0 (Datatypes.S (nat_of_BBook_N x0)))).
+simpl.
+rewrite BBook_N_2coercions_identity.
+rewrite Union_commutative; assumption.
+assumption.
+inversion H6.
+induction H8.
+induction H8.
+constructor; exists x1.
+split.
+inversion H8.
+assumption.
+assumption.
+Qed.
 
 
-End Section.
+End N_recursive_functions.
 
 
 (* natural arithmetics *)
