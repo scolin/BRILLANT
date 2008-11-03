@@ -849,9 +849,3 @@ Qed.
 
 End N_recursive_functions.
 
-
-(* natural arithmetics *)
-(* Iterate of a relation *)
-(* cardinal of a finite set *)
-(* transitive closure of a relation *)
-

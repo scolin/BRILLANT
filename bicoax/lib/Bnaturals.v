@@ -17,8 +17,12 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-
 Require Export Bnaturals_basics.
-Require Export Bnaturals_operators.
-Require Export Bnaturals_properties.
-
+Require Export Bnaturals_ensembles.
+Require Export Bnaturals_min.
+Require Export Bnaturals_max.
+Require Export Bnaturals_recfuns.
+Require Export Bnaturals_arithmetic.
+Require Export Bnaturals_iterate.
+Require Export Bnaturals_cardinal.
+Require Export Bnaturals_closure.
