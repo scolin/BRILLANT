@@ -33,48 +33,48 @@ val set_atelierB_generation : unit -> unit
 *)
 val set_bbook_generation : unit -> unit
 
-(**Apply the PO-generating function po_gen to the given machine, then post-proceed the POs depending on the options (see above) and finally write it
+(**Apply the PO-generating function gen_po to the given machine, then post-proceed the POs depending on the options (see above) and finally write it
 
 @param description  description of the PO-generating function
-@param po_gen the function that generate the POs
+@param gen_po the function that generate the POs
 @param project the active project
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
-val po_generate :
+val generate_po :
   string ->
-  (Project.t -> Blast.id -> Po_adt.t list) ->
+  (Project.t -> Blast.id -> Po.t list) ->
   Project.t -> Blast.id -> string -> unit
 
 (**list of PO-generating function related to machine along with the description of the function
 *)
 val machine_pos :
-  ((Project.t -> Blast.id -> Po_adt.t list) * string) list
+  ((Project.t -> Blast.id -> Po.t list) * string) list
 
 (**list of PO-generating function related to refinement along with the description of the function
 *)
 val refinement_pos :
-  ((Project.t -> Blast.id -> Po_adt.t list) * string) list
+  ((Project.t -> Blast.id -> Po.t list) * string) list
 
 (**list of PO-generating function related to implementation along with the description of the function
 *)
 val implementation_pos :
-  ((Project.t -> Blast.id -> Po_adt.t list) * string) list
+  ((Project.t -> Blast.id -> Po.t list) * string) list
 
-(**Create PO related with machine by using po_generate with the PO-generating function stored in machine_pos
+(**Create PO related with machine by using generate_po with the PO-generating function stored in machine_pos
 
 @param project the active project
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
 val machine : Project.t -> Blast.id -> string -> unit
 
-(**Create PO related with refinement by using po_generate with the PO-generating function stored in machine_pos
+(**Create PO related with refinement by using generate_po with the PO-generating function stored in machine_pos
 
 @param project the active project
 @param mchid the machine that is to be worked on
 @param output_directory the directory where PO should be written*)
 val refinement : Project.t -> Blast.id -> string -> unit
 
-(**Create PO related with implementation by using po_generate with the PO-generating function stored in machine_pos
+(**Create PO related with implementation by using generate_po with the PO-generating function stored in machine_pos
 
 @param project the active project
 @param mchid the machine that is to be worked on

@@ -4,7 +4,7 @@
 @author Samuel Colin*)
 
 (*i*)
-open Po_adt 
+open Po
 open Gop_lib
 open Project
 
@@ -23,7 +23,7 @@ let candidate_refines_po ast=
 *)
 
 (*Crée la PO requise pour le raffinement de paramétre, comme marqué sur le BBook.*)
-let params project mchid=
+let po_params project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_params_po machine) then raise No_po;
 
@@ -62,7 +62,7 @@ let params project mchid=
 (* \section{Assertions} *)
 (* \gopdoc{gop-ref-assertions} *)
 (*Crée la PO requise pour le raffinement d'assertion, comme marqué sur le BBook.*)
-let assertions project mchid=
+let po_assertions project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_po machine) then raise No_po;
     
@@ -110,8 +110,8 @@ let assertions project mchid=
 (* \section{Initialisation} 
 \gopdoc{gop-ref-initialisation}
 *)
-(*Crée la PO requise pour le raffinement d'assertion, comme marqué sur le BBook.*)
-let invariant project mchid=
+
+let po_initialization project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_po machine) then raise No_po;
 
@@ -180,7 +180,7 @@ let invariant project mchid=
 (* \section{Operations} *)
 
 (*Crée la PO requise pour le raffinement d'operation, comme marqué sur le BBook.*)
-let operations project mchid=
+let po_operations project mchid=
   let machine=(snd (Project.find project mchid)).machine in
     if not (candidate_refines_po machine) then raise No_po;
  

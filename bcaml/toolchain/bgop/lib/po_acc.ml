@@ -12,7 +12,7 @@
 *)
 
 open Blast_mk
-open Po_adt
+open Po
 open Bbop 
 open Project
 

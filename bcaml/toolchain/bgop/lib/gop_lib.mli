@@ -3,7 +3,7 @@
 
 (**Debug function
 @author Samuel Colin*)
-val debug_po : Po_adt.t -> string
+val debug_po : Po.t -> string
 
 (**Debug function
 @author Samuel Colin*)
@@ -74,12 +74,12 @@ val expand_predicate :
 @param project the current project
 @param mchid the head machine of the project
 @param po the Proof Obligation *)
-val expand_po : Project.t -> Blast.id -> Po_adt.t -> Po_adt.t
+val expand_po : Project.t -> Blast.id -> Po.t -> Po.t
 
 (** This function take a PO, calculate it hypotheses and goal, then return the PO with the calculated hypotheses and but
 @author Samuel Colin
 @param po the Proof Obligation *)
-val calculate : Po_adt.t -> Po_adt.t
+val calculate : Po.t -> Po.t
 
 (** this function was meant to determine if the goal of the PO was included in the hypothesis, but since the GOP does not more look for obvious PO it has never been coded, and the result is alway "false".
 @author Samuel Colin
@@ -89,25 +89,25 @@ val goal_in_hyp : 'a -> bool
 (** this function was meant to determine if the PO was obvious or not, but since the GOP does not more look for obvious PO it has never been coded, and the result is alway "false".
 @author Samuel Colin
 @param po the Proof Obligation *)
-val is_obvious : Po_adt.t -> bool
+val is_obvious : Po.t -> bool
 
 (** this function call the a_po function to save the PO and display message according to final result.
 @author Samuel Colin
 @param outdir the output directory
 @param isProofTarget true if the proof target is free
 @param po the Proof Obligation *)
-val display_or_save : string -> bool -> Po_adt.t -> unit
+val display_or_save : string -> bool -> Po.t -> unit
 
 (** explode the hypotheses and goal of the PO, that is to say to break them into simple predicat, then use the result to make multiples simpler POs
 @author Samuel Colin
 @param po the Proof Obligation *)
-val explode : Po_adt.t -> Po_adt.t list
+val explode : Po.t -> Po.t list
 
 (** give a list of all components seen by the machine, according to the B Book visibility rules.
 @author Samuel Colin
 @param project the current project
 @param mchid the target machine *)
-val seen_hypos : Project.t -> Blast.id -> Po_adt.components list
+val seen_hypos : Project.t -> Blast.id -> Po.components list
 
 (** give the parameter of the given machine 
 @author Samuel Colin
@@ -190,8 +190,8 @@ val add_to_po_goals :
 @param q one of the 3 part of the triplet that represent the operation
 @param v one of the 3 part of the triplet that represent the operation*)
 val complete_po_with_operation :
-  Po_adt.t ->
-  Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t
+  Po.t ->
+  Blast.id * Blast.predicate option * Blast.substitution -> Po.t
 
 (** Add the precondition of an operation to the PO.
 @author Tisserant Pierre
@@ -200,8 +200,8 @@ val complete_po_with_operation :
 @param q one of the 3 part of the triplet that represent the operation
 @param v one of the 3 part of the triplet that represent the operation*)
 val complete_goal_with_operation :
-  Po_adt.t ->
-  Blast.id * Blast.predicate option * Blast.substitution -> Po_adt.t
+  Po.t ->
+  Blast.id * Blast.predicate option * Blast.substitution -> Po.t
 
 (** Returns the refined asts in the reverse order (abstract machine is at the 
    last position)
@@ -224,7 +224,7 @@ val operations_sequence : Blast.id -> Blast.amn list -> Blast.operation list
 @param project the current project
 @param mchid the machine related to the PO*)
 val complete_po_with_refined_operation :
-  Po_adt.t -> Blast.id -> Project.t -> Blast.id -> Po_adt.t
+  Po.t -> Blast.id -> Project.t -> Blast.id -> Po.t
 
 (** Idem but take the hypothesis needed by the whole refinement sequence
 @author Samuel Colin
@@ -233,7 +233,7 @@ val complete_po_with_refined_operation :
 @param project the current project
 @param mchid the machine related to the PO*)
 val complete_po_with_implemented_operation :
-  Po_adt.t -> Blast.id -> Project.t -> Blast.id -> Po_adt.t
+  Po.t -> Blast.id -> Project.t -> Blast.id -> Po.t
 
 (** Give the propertie of the most refined machine of the refid sequence that included a given machine
 @author Samuel Colin

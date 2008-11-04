@@ -1,6 +1,6 @@
 
 open Project
-open Po_adt 
+open Po
 
   
 let mk_Idvar =

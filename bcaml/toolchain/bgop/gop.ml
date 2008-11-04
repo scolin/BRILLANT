@@ -29,19 +29,19 @@ let set_bbook_generation () = bbook_generation:=true
 (*i*)
 
 (*
- Applique la fonction po_gen, qui crée des PO, au projet, applique les post-traitements adaptés aux options et affiche la description du type de PO généré.
+ Applique la fonction gen_po, qui crée des PO, au projet, applique les post-traitements adaptés aux options et affiche la description du type de PO généré.
 
 *)
 
-let po_generate description po_gen project mchid output_directory=
+let generate_po description gen_po project mchid output_directory=
   try
     begin
       let _ = Error.debug description in
-      let _ = Error.debug ("(gop.po_generate) Treated machine:" ^ (Id_acc.name_of mchid)) in
-      let auxpos=po_gen project mchid in
+      let _ = Error.debug ("(gop.generate_po) Treated machine:" ^ (Id_acc.name_of mchid)) in
+      let auxpos=gen_po project mchid in
       let calculatedpos=
 	
-	(*Début du post-traitement des PO...*)
+	(* POs post-processing *)
 	if (not !bbook_generation) 
 	then 
 	  let expanded_pos=List.map (Gop_lib.expand_po project mchid) auxpos in
@@ -57,69 +57,70 @@ let po_generate description po_gen project mchid output_directory=
 	  explodedpos
     end
   with
-    | Po_adt.No_po -> 
+    | Po.No_po -> 
 	Gop_lib.no_po description
     | Error.Not_implemented msg -> 
 	Error.not_implemented (description ^ ":" ^ msg)
     | Invalid_argument e -> Gop_lib.po_cant_generate (description ^ ":" ^ e)
-    | Error.Error msg -> Error.error ("po_generate:" ^ description ^ ":" ^ msg)
+    | Error.Error msg -> Error.error ("generate_po:" ^ description ^ ":" ^ msg)
     | err -> (Error.warning description; raise err) 
 
 
-(*
-  une liste de couples où sont à droite toute les étapes de créations de PO (à partir des fonctions de gop_mch.ml) et à gauche une description de tout cela.
-*)
 let machine_pos=[
-  (Gop_mch.initialization, 
+  (Gop_mch.po_initialization, 
    "[3.1] Checking Initialization" );
-  (Gop_mch.assertions, 
+  (Gop_mch.po_assertions, 
    "[3.2] Checking Assertions" );
-  (Gop_mch.operations, 
+  (Gop_mch.po_operations, 
    "[3.3] Checking Operations" );
-  (Gop_mch.includes_invariant, 
+  (Gop_mch.po_includes_invariant, 
    "[?.?] Checking Initialisation for Included Components" );
-  (Gop_mch.includes_params, 
+  (Gop_mch.po_includes_params, 
    "[?.?] Checking Parameters for Included Components" );
-  (Gop_mch.includes_assertions, 
+  (Gop_mch.po_includes_assertions, 
    "[?.?] Checking Assertions of Included Components" );
-  (Gop_mch.includes_operations, 
+  (Gop_mch.po_includes_operations, 
    "[?.?] Checking Operations of Included Components" );
-  (Gop_mch.uses_invariant, 
+  (Gop_mch.po_uses_invariant, 
    "[?.?] Checking Initialisations of Used Components" );
-  (Gop_mch.uses_operations,
+  (Gop_mch.po_uses_operations,
    "[?.?] Checking Operations of Used Components");
-  (Gop_mch.uses_assertions, 
+  (Gop_mch.po_uses_assertions, 
    "[?.?] Checking Assertions of Used Components")]
 
 (*Idem avec les fonctions de créations de PO liées aux raffinements*)
 let refinement_pos=[
-  (Gop_ref.params, "[4.1] Checking Parameters refinement");
-  (Gop_ref.assertions, "[4.2] Checking Assertion refinement");
-  (Gop_ref.invariant, "[4.3] Checking Initialization refinement");
-  (Gop_ref.operations, "[4.4] Checking Operations refinement")]
+  (Gop_ref.po_params, 
+   "[4.1] Checking Parameters refinement");
+  (Gop_ref.po_assertions, 
+   "[4.2] Checking Assertion refinement");
+  (Gop_ref.po_initialization, 
+   "[4.3] Checking Initialization refinement");
+  (Gop_ref.po_operations, 
+   "[4.4] Checking Operations refinement")]
 
 (*Idem avec les fonctions de créations de PO liées aux implémentations*)
 let implementation_pos=[
-  (Gop_imp.params, 
+  (Gop_imp.po_params, 
    "[] Checking Parameters of Implementation");
-  (Gop_imp.values, 
+  (Gop_imp.po_values, 
    "[5.2] Checking Valuations of Implementation");
-  (Gop_imp.assertions, 
+  (Gop_imp.po_assertions, 
    "[5.3] Checking Assertions of Implementation");
-  (Gop_imp.initialization, 
+  (Gop_imp.po_initialization, 
    "[5.4] Checking Initialization of Implementation");
-  (Gop_imp.operations, 
+  (Gop_imp.po_operations, 
    "[??] Checking Operations of Implementation")]
 
 (*
-Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donner la bonne fonction de génération à po_generate
+Crée les PO liées à gop_mch en utilisant la liste machine_pos pour donner la bonne fonction de génération à generate_po
 *)
 
 let machine project mchid output_directory=
   let _ = Error.debug ("(gop.gop_machine) Entering") in
   let generate description genfunction=
     try
-      po_generate description genfunction project mchid output_directory
+      generate_po description genfunction project mchid output_directory
     with
       | Error.Error msg -> Error.debug ("gop_machine:" ^ msg)
       | err -> (Error.warning "gop_machine : unexpected error"; raise err)
@@ -133,7 +134,7 @@ let refinement project mchid output_directory=
   let _ = Error.debug ("gop.gop_refinement Entering") in
   let generate description genfunction=
     try
-      po_generate description genfunction project mchid output_directory
+      generate_po description genfunction project mchid output_directory
     with
       | Error.Error msg -> Error.debug ("gop_refinement:" ^ msg)
       | err -> (Error.warning "gop_refinement : unexpected error"; raise err)
@@ -146,7 +147,7 @@ let implementation project mchid output_directory=
   let _ = Error.debug ("(gop.gop_implementation) Entering ") in
   let generate description genfunction=
     try
-      po_generate description genfunction project mchid output_directory
+      generate_po description genfunction project mchid output_directory
     with
       | Error.Error msg -> Error.debug ("gop_implementation:" ^ msg)
       | err -> (Error.warning "gop_implementation : unexpected error"; raise err)

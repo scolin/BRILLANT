@@ -5,29 +5,28 @@
 
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val params : Project.t -> Blast.id -> Po_adt.t list
+val po_params : Project.t -> Blast.id -> Po.t list
 
 (**Create the PO required by assertions implements, as in B Book [5.3]
 
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val assertions : Project.t -> Blast.id -> Po_adt.t list
+val po_assertions : Project.t -> Blast.id -> Po.t list
 
 (**Create the PO required by initialization implements, as in B Book [5.4]
 
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val initialization :
-  Project.t -> Blast.id -> Po_adt.t list
+val po_initialization : Project.t -> Blast.id -> Po.t list
 
 (**Create the PO required by operation implements
 
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val operations : Project.t -> Blast.id -> Po_adt.t list
+val po_operations : Project.t -> Blast.id -> Po.t list
 
 (**Create the PO required by value implements, as in B Book [5.2]
 
 @param project the project corresponding to the machine
 @param mchid the machine that is to be parsed*)
-val values : Project.t -> Blast.id -> Po_adt.t list
+val po_values : Project.t -> Blast.id -> Po.t list

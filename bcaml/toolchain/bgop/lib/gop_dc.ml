@@ -4,7 +4,7 @@
 (*i*)
 
 
-open Po_adt
+open Po
 
 (*Fonction de passage vers du XML*)
 let xml isProofTarget po=

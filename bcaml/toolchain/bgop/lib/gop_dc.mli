@@ -4,7 +4,7 @@
 @author Samuel Colin
 @param is_proof_target if the PO is really a proof target
 @param po the PO to convert*)
-val xml : bool -> Po_adt.t -> Xml.element
+val xml : bool -> Po.t -> Xml.element
 
 (**Function that document the XML
 @author Samuel Colin
@@ -46,4 +46,4 @@ val get_number : StringMap.key -> int
 @param destdir the path where PO should be written
 @param isProofTarget if the PO is really a proof target
 @param po the PO to be exported*)
-val a_po : string -> bool -> Po_adt.t -> unit
+val a_po : string -> bool -> Po.t -> unit

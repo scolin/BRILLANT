@@ -2,7 +2,7 @@
   
 (*Librairie des fonctions utilitaires utilisé par le gop*)
   
-open Po_adt
+open Po
 open Expr_acc
 open Pred_acc
 open Bbop 
@@ -351,7 +351,7 @@ let is_obvious po =
   | _ ->   goal_in_hyp po
 	
 
-(*S'occupe de gérer les messages lié à l'utilisation de la fonction d'enregistrement a_po*)
+
 let display_or_save outdir isProofTarget po =
   Error.debug ("PO calculated : " ^ po.trace);
   Error.debug ("Saving in : " ^ outdir);
@@ -361,7 +361,7 @@ let display_or_save outdir isProofTarget po =
   with
       err -> (Error.warning "display_or_save:couldn't save PO"; raise err)
 
-(*Explose les prédicats, c'est à dire les décomposent pour qu'elles aient desen predicats simples*)
+
 let explode po=  
   let rec explode_pred blast_pred=
     match blast_pred with

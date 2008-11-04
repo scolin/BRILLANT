@@ -31,23 +31,23 @@ val typings_of_setclause : Blast.clause list -> Blast.predicate list
 @author Samuel Colin
 @param comp the comp to test
 @param ast the project*)
-val correct_machine : Po_adt.components -> Blast.amn -> bool
+val correct_machine : Po.components -> Blast.amn -> bool
 
 (**give the ID of the request
 @author Samuel Colin
 @param req the request*)
-val get_id_from_request : Po_adt.components -> Blast.id
+val get_id_from_request : Po.components -> Blast.id
 
 (**give the name of the component
 @author Samuel Colin
 @param clause the clause*)
-val name_of : Po_adt.components -> string 
+val name_of : Po.components -> string 
 
 (**Rebuild the component from the project 
 @author Samuel Colin
 @param comp the component
 @param ast the project*)
-val get_component : Po_adt.components -> Blast.amn -> Blast.predicate
+val get_component : Po.components -> Blast.amn -> Blast.predicate
 
 (**Rebuild the component from the graph 
 @author Samuel Colin
@@ -55,7 +55,7 @@ val get_component : Po_adt.components -> Blast.amn -> Blast.predicate
 @param project the project
 @param the machine where comp should be*)
 val get_component_from_graph :
-  Po_adt.components -> Project.t -> Blast.id -> Blast.predicate
+  Po.components -> Project.t -> Blast.id -> Blast.predicate
 
 (**List the component that are in the hypothesis
 @author Samuel Colin
@@ -64,7 +64,7 @@ val get_component_from_graph :
 @param mchid the current machine
 t*)
 val mkPoPredicate :
-  Po_adt.components list ->
+  Po.components list ->
   Project.t -> Blast.id -> Blast.predicate option
 
 (**Same program as above, but different name for the ease of reading. It work on hypothesis that has same type but different role.
@@ -73,7 +73,7 @@ val mkPoPredicate :
 @param project the current project
 @param mchid the current machine*)
 val mkHypothesis :
-  Po_adt.components list ->
+  Po.components list ->
   Project.t -> Blast.id -> Blast.predicate option
 
 (**Merge the two given hypotheses into one
