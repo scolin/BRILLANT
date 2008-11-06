@@ -25,12 +25,12 @@ Definition Bpred_nat (c: nat * nat) := match c with | (x,y) => x = (S y) end.
 
 Section N_recursive_functions.
 
-Parameter S: Type.
-Parameter s: Ensemble S.
-Parameter a: S.
-Parameter g: Ensemble (S*S).
-Parameter a_in_s: In s a.
-Parameter g_total: In (total_function s s) g.
+Variable S: Type.
+Variable s: Ensemble S.
+Variable a: S.
+Variable g: Ensemble (S*S).
+Variable a_in_s: In s a.
+Variable g_total: In (total_function s s) g.
 
 Definition BBook_genf :=
   lambda (Power_set (times BBook_N s))
@@ -50,16 +50,6 @@ Definition subgenf_nat_of_BBook_N (f: Ensemble (Ensemble BIG_type * S)) :=
 Definition subgenf_BBook_N_of_nat (f: Ensemble (nat * S)) :=
   fun cpl => match cpl with
   | (n, sub_n) => In BBook_N n /\ In f (nat_of_BBook_N n, sub_n)
-  end.
-
-Definition genf_nat_of_BBook_N (h: Ensemble ((Ensemble (Ensemble BIG_type * S)) * (Ensemble (Ensemble BIG_type * S)))) :=
-  fun cpl => match cpl with
-  | (f, hed_f) => In h (subgenf_BBook_N_of_nat f, subgenf_BBook_N_of_nat hed_f)
-  end.
-
-Definition genf_BBook_N_of_nat (h: Ensemble ((Ensemble (nat * S)) * (Ensemble (nat * S)))) :=
-  fun cpl => match cpl with
-  | (f, hed_f) => In h (subgenf_nat_of_BBook_N f, subgenf_nat_of_BBook_N hed_f)
   end.
 
 Theorem BBook_genf_is_total:
@@ -95,7 +85,8 @@ rewrite H13; unfold BBook_succ; apply abstract_lambda; reflexivity.
 inversion H2.
 induction H4.
 induction H4.
-induction g_total.
+assert (In (total_function s s) g).
+assumption.
 repeat (induction H7).
 generalize (H7 _ H6); intros.
 inversion H10; assumption.
@@ -179,7 +170,7 @@ constructor.
 inversion H2.
 induction H4.
 induction H4.
-induction g_total.
+assert (In (total_function s s) g); [ assumption | ].
 repeat (induction H7).
 generalize (H7 _ H6); intros.
 inversion H10; assumption.
@@ -503,7 +494,7 @@ induction H16; induction H19.
 induction H16; induction H19.
 generalize (IHx _ H16 _ H19); intros.
 rewrite H23 in H21.
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption  | ].
 induction H24.
 induction H24.
 apply H26 with x5; assumption.
@@ -538,7 +529,7 @@ induction H2.
 inversion H4.
 induction H6.
 induction H6.
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption | ].
 repeat (induction H9).
 generalize (H9 _ H8); intros.
 inversion H12; assumption.
@@ -562,7 +553,7 @@ induction H2.
 rewrite nat_f_lfp in H2.
 inversion H2.
 assert (In (partial_function s s) g /\ In (domain g) a).
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption | ].
 induction H6.
 split; [ assumption | rewrite H7; apply a_in_s ].
 constructor; exists (app g a H6).
@@ -585,7 +576,7 @@ left.
 inversion H4; intuition.
 apply app_trivial_property.
 assert (In (partial_function s s) g /\ In (domain g) x0).
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption | ].
 inversion H6.
 split; [ assumption | ].
 inversion H4.
@@ -683,7 +674,7 @@ intros n0 H0 H1.
 induction H1.
 decompose [and] H1.
 assert (In (partial_function s s) g /\ In (domain g) x).
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption | ].
 induction H3.
 split; [ assumption | rewrite H6; assumption ].
 exists (app g x H3).
@@ -725,7 +716,7 @@ assert (In s x2).
 rewrite BBook_N_f_lfp in H16.
 inversion H16.
 inversion H19.
-apply a_in_s.
+rewrite <- H23; apply a_in_s.
 inversion H19.
 induction H22; induction H22.
 inversion H24.
@@ -774,7 +765,7 @@ apply BBook_succ_in_N.
 unfold BBook_succ; apply abstract_lambda; rewrite H15; reflexivity.
 inversion H4.
 induction H6; induction H6.
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption | ].
 repeat (induction H9).
 generalize (H9 _ H8); intros.
 inversion H12; assumption.
@@ -801,12 +792,13 @@ assert (In s y /\ In BBook_N_f (x,y)).
 split; [ | assumption ].
 rewrite BBook_N_f_lfp in H.
 inversion H.
-inversion H4; apply a_in_s.
+inversion H4.
+rewrite <- H10; apply a_in_s.
 inversion H4.
 induction H9; induction H9.
 inversion H11.
 induction H13; induction H13.
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption | ].
 repeat (induction H16).
 generalize (H16 _ H15); intros.
 inversion H19; assumption.
@@ -816,12 +808,13 @@ apply H6.
 split; [ | assumption ].
 rewrite BBook_N_f_lfp in H2.
 inversion H2.
-inversion H8; apply a_in_s.
+inversion H8.
+rewrite <- H12; apply a_in_s.
 inversion H8.
 induction H11; induction H11.
 inversion H13.
 induction H15; induction H15.
-generalize g_total; intros.
+assert (In (total_function s s) g); [ assumption | ].
 repeat (induction H18).
 generalize (H18 _ H17); intros.
 inversion H21; assumption.
