@@ -621,7 +621,7 @@ assumption.
 apply app_trivial_property.
 Qed.
 
-(* SC: we could use the theorem above, but we want to check the proof from the 
+(* SC: we could use the theorem above, but we want to check the proof from the
   BBook *)
 Theorem BBook_f_is_total_BBook: forall (n: Ensemble BIG_type), In BBook_N n ->
   exists y, In s y /\ In BBook_N_f (n,y) /\ forall (z: S), (In s z /\ In BBook_N_f (n,z) -> z = y).

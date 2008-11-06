@@ -17,3 +17,221 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Export Bnaturals_recfuns.
+
+(* SC: this is not plus which is defined, but plus(m). Hence it is not exactly a triple but
+  rather a relation parameterized by a natural number. At least this modelization is easier *)
+
+(* Pure BBook version of arithmetic operations *)
+
+Theorem total_BBook_succ2: In (total_function BBook_N BBook_N) (domain_restriction BBook_succ BBook_N).
+Proof.
+constructor.
+constructor.
+
+do 2 constructor.
+red; intros.
+induction H.
+inversion H.
+split.
+assumption.
+do 2 constructor; intros.
+induction H5.
+apply H5.
+unfold genat; apply abstract_lambda.
+right.
+rewrite H4.
+red; apply image_intro with x.
+split.
+induction H0.
+induction H0.
+apply H0.
+exists x1; assumption.
+constructor; [ assumption | reflexivity ].
+
+intros.
+inversion H; inversion H0.
+inversion H3; inversion H7.
+rewrite H12; rewrite H16; reflexivity.
+apply Extensionality_Ensembles; split; red; intros.
+induction H.
+induction H.
+inversion H.
+assumption.
+constructor; exists (app BBook_succ x (BBook_succ_applicable x H)).
+constructor.
+apply app_trivial_property.
+assumption.
+Qed.
+
+(* Addition *)
+
+Section BBook_addition.
+(* a is m *)
+(* a_in_s is m_in_BBook_N *)
+(* g is BBook_succ with restricted to BBook_N (SC: this is a difference with the BBook ?)
+    Remember that BBook_succ is more than the sole successor over natural numbers.
+    It is also the function upon which natural numbers are built. *)
+(* g_total is total_BBook_succ2 *)
+Variable m: Ensemble BIG_type.
+Variable m_in_BBook_N: In BBook_N m.
+
+Definition BBook_plus := BBook_N_f (Ensemble BIG_type) BBook_N m (domain_restriction BBook_succ BBook_N).
+
+Theorem BBook_plus_total: In (total_function BBook_N BBook_N) BBook_plus.
+Proof.
+unfold BBook_plus.
+apply BBook_f_is_total.
+assumption.
+apply total_BBook_succ2.
+Qed.
+
+End BBook_addition.
+
+(* Multiplication *)
+
+Section BBook_multiplication.
+(* a is BBook_zero *)
+(* a_in_s in BBook_zero_in_N *)
+(* g is BBook_plus *)
+(* g_total is BBook_plus_total *)
+Variable m: Ensemble BIG_type.
+Variable m_in_BBook_N: In BBook_N m.
+
+Definition BBook_mult := BBook_N_f (Ensemble BIG_type) BBook_N BBook_zero (BBook_plus m).
+
+Theorem BBook_mult_total: In (total_function BBook_N BBook_N) BBook_mult.
+Proof.
+unfold BBook_mult.
+apply BBook_f_is_total.
+apply BBook_zero_in_N.
+apply BBook_plus_total.
+assumption.
+Qed.
+
+End BBook_multiplication.
+
+(* Exponentiation *)
+
+Section BBook_exponentiation.
+(* a is the successor of BBook_zero (BBook one) *)
+(* a_in_s in (BBook_succ_in_N BBook_zero_in_N) *)
+(* g is BBook_mult *)
+(* g_total is BBook_mult_total *)
+Variable m: Ensemble BIG_type.
+Variable m_in_BBook_N: In BBook_N m.
+
+Definition BBook_exp := BBook_N_f (Ensemble BIG_type) BBook_N (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)) (BBook_mult m).
+
+Theorem BBook_exp_total: In (total_function BBook_N BBook_N) BBook_exp.
+Proof.
+unfold BBook_exp.
+apply BBook_f_is_total.
+apply BBook_succ_in_N.
+apply BBook_mult_total.
+assumption.
+Qed.
+
+End BBook_exponentiation.
+
+(* The totally relational definitions of plus, mult and exp *)
+Definition BB_plus: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_type * Ensemble BIG_type))) :=
+   fun cpl => match cpl with | (m, plus_m_n) => (BBook_plus m) = plus_m_n end.
+
+Definition BB_mult: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_type * Ensemble BIG_type))) :=
+   fun cpl => match cpl with | (m, mult_m_n) => (BBook_mult m) = mult_m_n end.
+
+Definition BB_exp: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_type * Ensemble BIG_type))) :=
+   fun cpl => match cpl with | (m, exp_m_n) => (BBook_exp m) = exp_m_n end.
+
+(* The same, but with nat *)
+
+Section BBook_addition_nat.
+(* a is m *)
+(* a_in_s is (In (Full_set nat) m ) *)
+(* g is Bsucc_nat (see below) *)
+(* g_total is the totality of Bsucc_nat  (proved below) *)
+Variable m: nat.
+
+Definition Bsucc_nat (c: nat * nat) := match c with | (x,y) => y = (S x) end.
+Definition BBook_plus_nat := nat_f nat (Full_set nat) m Bsucc_nat.
+
+Theorem Bsucc_nat_total: In (total_function (Full_set nat) (Full_set nat)) Bsucc_nat.
+Proof.
+constructor.
+constructor.
+
+do 2 constructor.
+red; intros.
+induction x; inversion H.
+constructor; constructor.
+
+intros.
+inversion H; inversion H0.
+reflexivity.
+
+apply Extensionality_Ensembles; split; red; intros.
+constructor.
+constructor; exists (S x).
+constructor.
+Qed.
+
+Theorem BBook_plus_nat_total: In (total_function (Full_set nat) (Full_set nat)) BBook_plus_nat.
+Proof.
+unfold BBook_plus_nat.
+apply nat_f_is_total.
+constructor.
+apply Bsucc_nat_total.
+Qed.
+
+End BBook_addition_nat.
+
+Section BBook_multiplication_nat.
+(* a is 0 *)
+(* a_in_s is (In (Full_set nat) 0 ) *)
+(* g is BBook_plus_nat *)
+(* g_total is BBook_plus_nat_total *)
+Variable m: nat.
+
+Definition BBook_mult_nat := nat_f nat (Full_set nat) 0 (BBook_plus_nat m).
+
+Theorem BBook_mult_nat_total: In (total_function (Full_set nat) (Full_set nat)) BBook_mult_nat.
+Proof.
+unfold BBook_mult_nat.
+apply nat_f_is_total.
+constructor.
+apply BBook_plus_nat_total.
+Qed.
+
+End BBook_multiplication_nat.
+
+Section BBook_exponentiation_nat.
+(* a is 1 *)
+(* a_in_s is (In (Full_set nat) 1 ) *)
+(* g is BBook_mult_nat *)
+(* g_total is BBook_mult_nat_total *)
+Variable m: nat.
+
+Definition BBook_exp_nat := nat_f nat (Full_set nat) 1 (BBook_mult_nat m).
+
+Theorem BBook_exp_nat_total: In (total_function (Full_set nat) (Full_set nat)) BBook_exp_nat.
+Proof.
+unfold BBook_exp_nat.
+apply nat_f_is_total.
+constructor.
+apply BBook_mult_nat_total.
+Qed.
+
+End BBook_exponentiation_nat.
+
+(* The totally relational definitions of plus, mult and exp *)
+Definition Bnat_plus: Ensemble (nat * (Ensemble (nat * nat))) :=
+   fun cpl => match cpl with | (m, plus_m_n) => (BBook_plus_nat m) = plus_m_n end.
+
+Definition Bnat_mult: Ensemble (nat * (Ensemble (nat * nat))) :=
+   fun cpl => match cpl with | (m, mult_m_n) => (BBook_mult_nat m) = mult_m_n end.
+
+Definition Bnat_exp: Ensemble (nat * (Ensemble (nat * nat))) :=
+   fun cpl => match cpl with | (m, exp_m_n) => (BBook_exp_nat m) = exp_m_n end.
+
+(* Validity of the Coq definitions wrt the above definitions *)
