@@ -17,6 +17,9 @@ YFLAGS = -v
 
 RESULT= libBtyperparser
 
+TRASH=bparser.output
+
+
 all: $(ARCH)-code-library
 	@echo " ========================================================"
 	@echo " Library : OK for $(ARCH) $(RESULT)"	
@@ -41,3 +44,6 @@ LIBS+= libBtyperblast
 
 include $(TOPPATH)/make/make.dotty
 include $(TOPPATH)/make/OCamlMakefile
+
+TRASH=bparser.output
+
