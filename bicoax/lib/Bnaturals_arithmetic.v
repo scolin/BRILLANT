@@ -639,5 +639,202 @@ constructor.
 assumption.
 Qed.
 
+(* Multiplication *)
 
+Theorem BB_exp_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
+  In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_exp /\ In (domain BB_exp) m.
+Proof.
+intros.
+split.
+constructor.
 
+do 2 constructor.
+red; intros.
+induction x.
+inversion H0.
+split.
+assumption.
+inversion H3.
+generalize (BBook_exp_total a H4); intros.
+induction H6; assumption.
+
+intros.
+inversion H0; inversion H1.
+inversion H4; inversion H8.
+reflexivity.
+
+constructor; exists (BBook_exp m).
+constructor.
+constructor.
+assumption.
+Qed.
+
+Theorem BBook_exp_applicable: forall (m n: Ensemble BIG_type) (H: In BBook_N m), In BBook_N n ->
+  In (partial_function BBook_N BBook_N) (BBook_exp m)
+/\ In (domain (BBook_exp m)) n.
+Proof.
+intros.
+generalize (BBook_exp_total m H).
+intros.
+inversion H1.
+split; [ assumption | rewrite H3; assumption ].
+Qed.
+
+Theorem indirect_BBook_exp_applicable: forall (m n: Ensemble BIG_type) (H: In BBook_N m), In BBook_N n ->
+  In (partial_function BBook_N BBook_N) (app BB_exp m (BB_exp_applicable m H))
+/\ In (domain (app BB_exp m (BB_exp_applicable m H))) n.
+Proof.
+intros.
+replace (app BB_exp m (BB_exp_applicable m H)) with (BBook_exp m).
+apply BBook_exp_applicable; assumption.
+apply identifying_app.
+unfold BB_mult.
+constructor.
+constructor.
+assumption.
+Qed.
+
+(* No purely nat definition for exponentiation in Coq: we provide one *)
+Fixpoint exp (m n:nat) {struct n} : nat :=
+  match n with
+  | O => 1
+  | S p => m * (exp m p)
+  end.
+
+Theorem valid_BB_exp_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  (nat_of_BBook_N (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)))
+= (exp (nat_of_BBook_N m) (nat_of_BBook_N n)).
+Proof.
+intros m n H H0.
+replace (nat_of_BBook_N
+  (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)))
+with (nat_of_BBook_N (app (BBook_exp m) n (BBook_exp_applicable m n H H0))).
+symmetry.
+apply (proj2 (valid_nat_eq (exp (nat_of_BBook_N m) (nat_of_BBook_N n)) (nat_of_BBook_N (app (BBook_exp m) n (BBook_exp_applicable m n H H0))) )).
+rewrite BBook_N_2coercions_identity.
+apply identifying_app.
+pattern n.
+apply BBook_principle_of_mathematical_induction.
+rewrite <- nat_zero_BBook_zero.
+simpl exp.
+rewrite nat_S_BBook_succ.
+rewrite BBook_N_2coercions_identity.
+unfold BBook_exp.
+rewrite BBook_N_f_lfp.
+left.
+replace (app BBook_succ (BBook_N_of_nat 0) (BBook_succ_applicable (BBook_N_of_nat 0) (In_BBook_nat_coercion 0)))
+ with (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)).
+intuition.
+apply identifying_app.
+apply app_trivial_property.
+apply BBook_succ_in_N.
+apply BBook_mult_total; assumption.
+apply BBook_succ_in_N.
+intros.
+unfold BBook_exp.
+rewrite BBook_N_f_lfp.
+right.
+constructor.
+exists n0; split.
+constructor.
+constructor; apply app_trivial_property.
+assumption.
+constructor.
+exists (BBook_N_of_nat (exp (nat_of_BBook_N m) (nat_of_BBook_N n0))).
+split.
+assumption.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+simpl exp.
+replace (exp (nat_of_BBook_N m) (nat_of_BBook_N n0)) with
+  (nat_of_BBook_N (app (BBook_exp m) n0 (BBook_exp_applicable m n0 H H1))).
+assert (In BBook_N (app (BBook_exp m) n0 (BBook_exp_applicable m n0 H H1))).
+apply application_in_codomain.
+rewrite <- valid_BB_mult_nat with m (app (BBook_exp m) n0 (BBook_exp_applicable m n0 H H1)) H H3.
+rewrite BBook_N_2coercions_identity.
+rewrite BBook_N_2coercions_identity.
+apply BB_mult_in_BBook_mult.
+apply application_in_codomain.
+apply application_in_codomain.
+apply (proj2 (valid_nat_eq (nat_of_BBook_N (app (BBook_exp m) n0 (BBook_exp_applicable m n0 H H1))) (exp (nat_of_BBook_N m) (nat_of_BBook_N n0)))).
+rewrite BBook_N_2coercions_identity.
+symmetry.
+apply identifying_app.
+assumption.
+apply application_in_codomain.
+apply BBook_succ_in_N.
+apply BBook_mult_total; assumption.
+assumption.
+apply application_in_codomain.
+assert (In BBook_N (app (BBook_exp m) n (BBook_exp_applicable m n H H0))).
+apply application_in_codomain.
+assert (In BBook_N (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0))).
+apply application_in_codomain.
+apply (proj1 (valid_BBook_eq
+    (app (BBook_exp m) n (BBook_exp_applicable m n H H0))
+    (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0))
+    H1 H2)).
+apply identifying_app.
+replace (app BB_exp m (BB_exp_applicable m H)) with (BBook_exp m).
+apply app_trivial_property.
+apply identifying_app.
+constructor.
+constructor.
+assumption.
+Qed.
+
+Theorem valid_BB_exp_BBook: forall (m n: nat),
+  BBook_N_of_nat (exp m n) =
+(app
+  (app BB_exp (BBook_N_of_nat m) (BB_exp_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+   (BBook_N_of_nat n)
+   (indirect_BBook_exp_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n)
+)).
+Proof.
+intros m n.
+apply identifying_app.
+replace (app BB_exp (BBook_N_of_nat m) (BB_exp_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+with (BBook_exp (BBook_N_of_nat m)).
+induction n.
+unfold BBook_exp.
+rewrite BBook_N_f_lfp.
+left.
+rewrite <- BBook_zero_nat_zero.
+simpl exp.
+rewrite nat_S_BBook_succ.
+rewrite BBook_N_2coercions_identity.
+replace (app BBook_succ (BBook_N_of_nat 0) (BBook_succ_applicable (BBook_N_of_nat 0) (In_BBook_nat_coercion 0)))
+ with (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)).
+intuition.
+apply identifying_app.
+apply app_trivial_property.
+apply BBook_succ_in_N.
+apply BBook_succ_in_N.
+apply BBook_mult_total; apply In_BBook_nat_coercion.
+unfold BBook_exp.
+rewrite BBook_N_f_lfp.
+right.
+constructor.
+exists (BBook_N_of_nat n).
+split.
+constructor.
+constructor.
+rewrite nat_S_BBook_succ.
+rewrite BBook_N_2coercions_identity.
+apply app_trivial_property.
+apply BBook_succ_in_N.
+apply In_BBook_nat_coercion.
+constructor.
+exists (BBook_N_of_nat (exp m n)).
+split.
+assumption.
+simpl exp.
+rewrite valid_BB_mult_BBook.
+apply BB_mult_in_BBook_mult.
+apply BBook_succ_in_N.
+apply BBook_mult_total; apply In_BBook_nat_coercion.
+apply identifying_app.
+constructor.
+constructor.
+apply In_BBook_nat_coercion.
+Qed.
