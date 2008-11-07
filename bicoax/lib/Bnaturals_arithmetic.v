@@ -361,3 +361,56 @@ constructor.
 assumption.
 Qed.
 
+Theorem valid_BB_plus_BBook: forall (m n: nat),
+  BBook_N_of_nat (plus m n) =
+(app
+  (app BB_plus (BBook_N_of_nat m) (BB_plus_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+   (BBook_N_of_nat n)
+   (indirect_BBook_plus_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n)
+)).
+Proof.
+intros m n.
+apply identifying_app.
+replace (app BB_plus (BBook_N_of_nat m) (BB_plus_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+with (BBook_plus (BBook_N_of_nat m)).
+induction n.
+unfold BBook_plus.
+rewrite BBook_N_f_lfp.
+left.
+rewrite <- BBook_zero_nat_zero.
+rewrite plus_0_r.
+intuition.
+apply In_BBook_nat_coercion.
+apply total_BBook_succ2.
+unfold BBook_plus.
+rewrite BBook_N_f_lfp.
+right.
+constructor.
+exists (BBook_N_of_nat n).
+split.
+constructor.
+constructor.
+rewrite nat_S_BBook_succ.
+rewrite BBook_N_2coercions_identity.
+apply app_trivial_property.
+apply BBook_succ_in_N.
+apply In_BBook_nat_coercion.
+constructor.
+exists (BBook_N_of_nat (m+n)).
+split.
+assumption.
+rewrite <- plus_Snm_nSm.
+rewrite plus_Sn_m.
+rewrite nat_S_BBook_succ.
+rewrite BBook_N_2coercions_identity.
+constructor.
+apply app_trivial_property.
+apply In_BBook_nat_coercion.
+apply BBook_succ_in_N.
+apply In_BBook_nat_coercion.
+apply total_BBook_succ2.
+apply identifying_app.
+constructor.
+constructor.
+apply In_BBook_nat_coercion.
+Qed.
