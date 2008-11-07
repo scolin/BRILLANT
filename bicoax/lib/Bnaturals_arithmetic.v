@@ -242,6 +242,8 @@ Definition Bnat_exp: Ensemble (nat * (Ensemble (nat * nat))) :=
 
 (* Validity of the Coq definitions wrt the above definitions *)
 
+(* Addition *)
+
 Theorem BB_plus_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
   In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_plus /\ In (domain BB_plus) m.
 Proof.
@@ -414,3 +416,228 @@ constructor.
 constructor.
 apply In_BBook_nat_coercion.
 Qed.
+
+(* We need this later on for multiplication *)
+Theorem BB_plus_in_BBook_plus: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  In (BBook_plus m) (n, app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
+Proof.
+intros m n H H0.
+replace (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0))
+  with (app (BBook_plus m) n (BBook_plus_applicable m n H H0)).
+apply app_trivial_property.
+apply identifying_app.
+replace (app BB_plus m (BB_plus_applicable m H)) with (BBook_plus m).
+apply app_trivial_property.
+apply identifying_app.
+constructor.
+constructor.
+assumption.
+Qed.
+
+(* Multiplication *)
+
+Theorem BB_mult_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
+  In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_mult /\ In (domain BB_mult) m.
+Proof.
+intros.
+split.
+constructor.
+
+do 2 constructor.
+red; intros.
+induction x.
+inversion H0.
+split.
+assumption.
+inversion H3.
+generalize (BBook_mult_total a H4); intros.
+induction H6; assumption.
+
+intros.
+inversion H0; inversion H1.
+inversion H4; inversion H8.
+reflexivity.
+
+constructor; exists (BBook_mult m).
+constructor.
+constructor.
+assumption.
+Qed.
+
+Theorem BBook_mult_applicable: forall (m n: Ensemble BIG_type) (H: In BBook_N m), In BBook_N n ->
+  In (partial_function BBook_N BBook_N) (BBook_mult m)
+/\ In (domain (BBook_mult m)) n.
+Proof.
+intros.
+generalize (BBook_mult_total m H).
+intros.
+inversion H1.
+split; [ assumption | rewrite H3; assumption ].
+Qed.
+
+Theorem indirect_BBook_mult_applicable: forall (m n: Ensemble BIG_type) (H: In BBook_N m), In BBook_N n ->
+  In (partial_function BBook_N BBook_N) (app BB_mult m (BB_mult_applicable m H))
+/\ In (domain (app BB_mult m (BB_mult_applicable m H))) n.
+Proof.
+intros.
+replace (app BB_mult m (BB_mult_applicable m H)) with (BBook_mult m).
+apply BBook_mult_applicable; assumption.
+apply identifying_app.
+unfold BB_mult.
+constructor.
+constructor.
+assumption.
+Qed.
+
+
+
+(* We will use the more usual shape f(a ++ b) = f(a) + f(b), f being the homomorphism *)
+Theorem valid_BB_mult_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  (nat_of_BBook_N (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)))
+= (mult (nat_of_BBook_N m) (nat_of_BBook_N n)).
+Proof.
+intros m n H H0.
+replace (nat_of_BBook_N
+  (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)))
+with (nat_of_BBook_N (app (BBook_mult m) n (BBook_mult_applicable m n H H0))).
+symmetry.
+apply (proj2 (valid_nat_eq (nat_of_BBook_N m * nat_of_BBook_N n) (nat_of_BBook_N (app (BBook_mult m) n (BBook_mult_applicable m n H H0))) )).
+rewrite BBook_N_2coercions_identity.
+apply identifying_app.
+pattern n.
+apply BBook_principle_of_mathematical_induction.
+rewrite <- nat_zero_BBook_zero.
+replace (nat_of_BBook_N m * 0) with 0; [ | ring ].
+rewrite <- BBook_zero_nat_zero.
+unfold BBook_mult.
+rewrite BBook_N_f_lfp.
+left.
+intuition.
+apply BBook_zero_in_N.
+apply BBook_plus_total; assumption.
+intros.
+unfold BBook_mult.
+rewrite BBook_N_f_lfp.
+right.
+constructor.
+exists n0; split.
+constructor.
+constructor; apply app_trivial_property.
+assumption.
+constructor.
+exists (BBook_N_of_nat (nat_of_BBook_N m * nat_of_BBook_N n0)).
+split.
+assumption.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite <- mult_n_Sm.
+rewrite plus_comm.
+replace (nat_of_BBook_N m * nat_of_BBook_N n0) with
+  (nat_of_BBook_N (app (BBook_mult m) n0 (BBook_mult_applicable m n0 H H1))).
+assert (In BBook_N (app (BBook_mult m) n0 (BBook_mult_applicable m n0 H H1))).
+apply application_in_codomain.
+rewrite <- valid_BB_plus_nat with m (app (BBook_mult m) n0 (BBook_mult_applicable m n0 H H1)) H H3.
+rewrite BBook_N_2coercions_identity.
+rewrite BBook_N_2coercions_identity.
+apply BB_plus_in_BBook_plus.
+apply application_in_codomain.
+apply application_in_codomain.
+apply (proj2 (valid_nat_eq (nat_of_BBook_N (app (BBook_mult m) n0 (BBook_mult_applicable m n0 H H1))) (nat_of_BBook_N m * nat_of_BBook_N n0))).
+rewrite BBook_N_2coercions_identity.
+symmetry.
+apply identifying_app.
+assumption.
+apply application_in_codomain.
+apply BBook_zero_in_N.
+apply BBook_plus_total; assumption.
+assumption.
+apply application_in_codomain.
+assert (In BBook_N (app (BBook_mult m) n (BBook_mult_applicable m n H H0))).
+apply application_in_codomain.
+assert (In BBook_N (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0))).
+apply application_in_codomain.
+apply (proj1 (valid_BBook_eq
+    (app (BBook_mult m) n (BBook_mult_applicable m n H H0))
+    (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0))
+    H1 H2)).
+apply identifying_app.
+replace (app BB_mult m (BB_mult_applicable m H)) with (BBook_mult m).
+apply app_trivial_property.
+apply identifying_app.
+constructor.
+constructor.
+assumption.
+Qed.
+
+Theorem valid_BB_mult_BBook: forall (m n: nat),
+  BBook_N_of_nat (mult m n) =
+(app
+  (app BB_mult (BBook_N_of_nat m) (BB_mult_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+   (BBook_N_of_nat n)
+   (indirect_BBook_mult_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n)
+)).
+Proof.
+intros m n.
+apply identifying_app.
+replace (app BB_mult (BBook_N_of_nat m) (BB_mult_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+with (BBook_mult (BBook_N_of_nat m)).
+induction n.
+unfold BBook_mult.
+rewrite BBook_N_f_lfp.
+left.
+rewrite <- BBook_zero_nat_zero.
+rewrite mult_0_r.
+rewrite <- BBook_zero_nat_zero.
+intuition.
+apply BBook_zero_in_N.
+apply BBook_plus_total.
+apply In_BBook_nat_coercion.
+unfold BBook_mult.
+rewrite BBook_N_f_lfp.
+right.
+constructor.
+exists (BBook_N_of_nat n).
+split.
+constructor.
+constructor.
+rewrite nat_S_BBook_succ.
+rewrite BBook_N_2coercions_identity.
+apply app_trivial_property.
+apply BBook_succ_in_N.
+apply In_BBook_nat_coercion.
+constructor.
+exists (BBook_N_of_nat (m*n)).
+split.
+assumption.
+rewrite <- mult_n_Sm.
+rewrite plus_comm.
+rewrite valid_BB_plus_BBook.
+apply BB_plus_in_BBook_plus.
+apply BBook_zero_in_N.
+apply BBook_plus_total.
+apply In_BBook_nat_coercion.
+apply identifying_app.
+constructor.
+constructor.
+apply In_BBook_nat_coercion.
+Qed.
+
+(* We need this later on for exponentiation  *)
+Theorem BB_mult_in_BBook_mult: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  In (BBook_mult m) (n, app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
+Proof.
+intros m n H H0.
+replace (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0))
+  with (app (BBook_mult m) n (BBook_mult_applicable m n H H0)).
+apply app_trivial_property.
+apply identifying_app.
+replace (app BB_mult m (BB_mult_applicable m H)) with (BBook_mult m).
+apply app_trivial_property.
+apply identifying_app.
+constructor.
+constructor.
+assumption.
+Qed.
+
+
+
