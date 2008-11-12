@@ -32,7 +32,7 @@ OPERATIONS
         place: PLACES & place : occupied
     THEN
         occupied := occupied - {place}
-        END
+    END
 
 END
 

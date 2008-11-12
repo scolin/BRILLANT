@@ -1,12 +1,16 @@
 
 IMPLEMENTATION
    RESERVATION_i (nb_max)
+
 REFINES
    RESERVATION_r
+
 IMPORTS
     BASIC_ARRAY_VAR(1..nb_max, BOOL)
+
 INVARIANT
     etat = arr_vrb
+
 INITIALISATION
     VAR ind IN
     nb_free := nb_max;
@@ -17,7 +21,8 @@ INITIALISATION
     INVARIANT
         ind : (1 .. nb_max+1) &
         (1 < ind => arr_vrb[1.. ind -1] = {FALSE})
-    VARIANT nb_max + 1- ind
+    VARIANT 
+	nb_max + 1- ind
     END
     END
 
