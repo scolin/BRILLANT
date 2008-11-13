@@ -19,6 +19,8 @@
 
 Require Export Bnaturals_arithmetic.
 
+(* Subtraction *)
+
 Theorem BBook_plus_le: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   BBook_le m (app (BBook_plus m) n (BBook_plus_applicable m n H H0)).
 Proof.
@@ -39,8 +41,10 @@ constructor.
 assumption.
 Qed.
 
+Definition above_set (m: Ensemble BIG_type) := (Comprehension (fun n => In BBook_N n /\ BBook_le m n)).
+
 Theorem BBook_plus_total_function_le: forall (m: Ensemble BIG_type) (H: In BBook_N m),
-  In (total_function BBook_N (Comprehension (fun n => In BBook_N n /\ BBook_le m n))) (BBook_plus m).
+  In (total_function BBook_N (above_set m)) (BBook_plus m).
 Proof.
 intros m H.
 generalize (BBook_plus_total m H); intros.
@@ -68,8 +72,9 @@ inversion H1.
 assumption.
 Qed.
 
+(* TODO: try a "purely B" approach for the proof of this theorem *)
 Theorem BBook_plus_total_bijection_le: forall (m: Ensemble BIG_type) (H: In BBook_N m),
-  In (total_bijection BBook_N (Comprehension (fun n => In BBook_N n /\ BBook_le m n))) (BBook_plus m).
+  In (total_bijection BBook_N (above_set m)) (BBook_plus m).
 Proof.
 intros m H.
 generalize (BBook_plus_total_function_le m H); intros.
@@ -147,3 +152,152 @@ rewrite nat_2coercions_identity.
 apply le_plus_minus.
 apply valid_BBook_le_l; assumption.
 Qed.
+
+Section BBook_subtraction.
+Variable m: Ensemble BIG_type.
+Variable m_in_BBook_N: In BBook_N m.
+
+Definition BBook_minus := (domain_restriction (inverse (BBook_plus m)) (above_set m)).
+
+Theorem BBook_minus_total: In (total_function (above_set m) BBook_N) BBook_minus.
+Proof.
+generalize (BBook_plus_total_bijection_le m m_in_BBook_N); intros.
+unfold BBook_minus.
+constructor.
+constructor.
+constructor.
+constructor.
+intros x H0.
+inversion H0.
+inversion H1.
+repeat (induction H).
+generalize (H _ H5); intros.
+inversion H10; split; assumption.
+intros.
+inversion H0; inversion H1.
+inversion H4; inversion H8.
+inversion H.
+inversion H17.
+inversion H19.
+apply H23 with x; assumption.
+rewrite Equality_laws_dom_06 with
+  (Ensemble BIG_type) (Ensemble BIG_type) (above_set m) BBook_N (above_set m) (inverse (BBook_plus m)).
+rewrite Equality_laws_dom_02 with
+  (Ensemble BIG_type) (Ensemble BIG_type) BBook_N (above_set m) (BBook_plus m).
+rewrite Equality_laws_ran_01 with
+  (Ensemble BIG_type) (Ensemble BIG_type) BBook_N (above_set m) (BBook_plus m).
+rewrite neutral_element_2.
+reflexivity.
+intuition.
+inversion H.
+inversion H1; assumption.
+inversion H.
+inversion H0.
+inversion H3.
+assumption.
+split.
+intuition.
+do 2 constructor.
+intros x H0.
+inversion H0.
+repeat (induction H).
+generalize (H _ H1); intros.
+inversion H6; split; assumption.
+Qed.
+
+End BBook_subtraction.
+
+Definition BB_minus_B: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_type * Ensemble BIG_type))) :=
+   fun cpl => match cpl with | (m, invplus_m_n) => (BBook_minus m) = invplus_m_n end.
+Definition BB_minus := (domain_restriction BB_minus_B BBook_N).
+
+(* Validity and properties of minus *)
+
+Theorem BB_minus_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
+  In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_minus /\ In (domain BB_minus) m.
+Proof.
+intros.
+split.
+constructor.
+
+do 2 constructor.
+red; intros.
+induction x.
+inversion H0.
+split.
+assumption.
+inversion H3.
+generalize (BBook_minus_total a H4); intros.
+do 4 (induction H6).
+constructor.
+do 2 constructor.
+red; intros.
+generalize (H6 _ H9).
+intros.
+induction x0.
+inversion H10; induction H13; split; assumption.
+assumption.
+
+intros.
+inversion H0; inversion H1.
+inversion H4; inversion H8.
+reflexivity.
+
+constructor; exists (BBook_minus m).
+constructor.
+constructor.
+assumption.
+Qed.
+
+Theorem BBook_minus_applicable: forall (m n: Ensemble BIG_type) (H: In BBook_N m), In BBook_N n -> BBook_le m n ->
+  In (partial_function BBook_N BBook_N) (BBook_minus m)
+/\ In (domain (BBook_minus m)) n.
+Proof.
+intros.
+generalize (BBook_minus_total m H); intros.
+inversion H2.
+split.
+assert (Included (above_set m) BBook_N /\ Included BBook_N BBook_N).
+split.
+red; intros.
+induction H6; assumption.
+intuition.
+apply (Monotonicity_laws_02 (Ensemble BIG_type) (Ensemble BIG_type) BBook_N BBook_N (above_set m) BBook_N H6 _ H3).
+rewrite H4.
+split; assumption.
+Qed.
+
+Theorem indirect_BBook_minus_applicable: forall (m n: Ensemble BIG_type) (H: In BBook_N m), In BBook_N n -> BBook_le m n ->
+  In (partial_function BBook_N BBook_N) (app BB_minus m (BB_minus_applicable m H))
+/\ In (domain (app BB_minus m (BB_minus_applicable m H))) n.
+Proof.
+intros.
+replace (app BB_minus m (BB_minus_applicable m H)) with (BBook_minus m).
+apply BBook_minus_applicable; assumption.
+apply identifying_app.
+unfold BB_minus.
+constructor.
+constructor.
+assumption.
+Qed.
+
+(*
+Theorem valid_BB_plus_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  (nat_of_BBook_N (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)))
+= (plus (nat_of_BBook_N m) (nat_of_BBook_N n)).
+
+Theorem valid_BB_plus_BBook: forall (m n: nat),
+  BBook_N_of_nat (plus m n) =
+(app
+  (app BB_plus (BBook_N_of_nat m) (BB_plus_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+   (BBook_N_of_nat n)
+   (indirect_BBook_plus_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n)
+)).
+
+Definition BB_minus_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (application_in_codomain _ _ BBook_N BBook_N (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
+Hint Unfold BB_plus_in_N.
+Definition BB_plus_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
+Hint Unfold BB_plus_bin.
+*)
