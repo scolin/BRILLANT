@@ -745,11 +745,39 @@ Qed.
 
 (* Properties *)
 
-Theorem BBplus_BBzero_r: forall (m: Ensemble BIG_type) (H:In BBook_N m),
-  (app (app BB_plus m (BB_plus_applicable m H)) BBook_zero (indirect_BBook_plus_applicable m BBook_zero H BBook_zero_in_N))
+(* The following definitions in the hope that thay make the properties more readable *)
+Definition BBook_succ_unary (m: Ensemble BIG_type) (H:In BBook_N m) :=
+  (app BBook_succ m (BBook_succ_applicable m H)).
+Hint Unfold BBook_succ_unary.
+
+Definition BB_plus_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (application_in_codomain _ _ BBook_N BBook_N (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
+Hint Unfold BB_plus_in_N.
+Definition BB_plus_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
+Hint Unfold BB_plus_bin.
+
+Definition BB_mult_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (application_in_codomain _ _ BBook_N BBook_N (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
+Hint Unfold BB_mult_in_N.
+Definition BB_mult_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
+Hint Unfold BB_mult_bin.
+
+Definition BB_exp_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (application_in_codomain _ _ BBook_N BBook_N (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)).
+Hint Unfold BB_exp_in_N.
+Definition BB_exp_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
+  (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)).
+Hint Unfold BB_exp_bin.
+
+(* m + 0 = 0 *)
+Theorem BBplus_zero_r: forall (m: Ensemble BIG_type) (H:In BBook_N m),
+  BB_plus_bin m BBook_zero H BBook_zero_in_N
   = m.
 Proof.
 intros m H.
+unfold BB_plus_bin.
 apply valid_BBook_eq_r.
 apply application_in_codomain.
 assumption.
@@ -758,27 +786,13 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-
+(* m + succ(n) = succ(m+n) *)
 Theorem BBplus_succ_r: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
-  (app
-      (app BB_plus m (BB_plus_applicable m H))
-      (app BBook_succ n (BBook_succ_applicable n H0))
-      (indirect_BBook_plus_applicable m (app BBook_succ n (BBook_succ_applicable n H0)) H (BBook_succ_in_N n H0)))
-  =
-  (app BBook_succ
-      (app
-         (app BB_plus m (BB_plus_applicable m H))
-         n
-      (indirect_BBook_plus_applicable m n H H0))
-  (BBook_succ_applicable
-      (app
-         (app BB_plus m (BB_plus_applicable m H))
-         n
-         (indirect_BBook_plus_applicable m n H H0))
-    (application_in_codomain _ _ BBook_N BBook_N (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)))
- ).
+  BB_plus_bin m (BBook_succ_unary n H0) H (BBook_succ_in_N n H0)
+  = BBook_succ_unary (BB_plus_bin m n H H0) (BB_plus_in_N m n H H0).
 Proof.
 intros m n H H0.
+unfold BBook_succ_unary; unfold BB_plus_bin.
 apply valid_BBook_eq_r.
 apply application_in_codomain.
 apply BBook_succ_in_N.
@@ -789,4 +803,328 @@ rewrite BBook_succ_nat_S.
 rewrite nat_2coercions_identity.
 rewrite valid_BB_plus_nat.
 ring.
+Qed.
+
+(* m * 0 = 0 *)
+Theorem BBmult_zero_r: forall (m: Ensemble BIG_type) (H:In BBook_N m),
+  BB_mult_bin m BBook_zero H BBook_zero_in_N
+  = BBook_zero.
+Proof.
+intros m H.
+unfold BB_mult_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply BBook_zero_in_N.
+rewrite valid_BB_mult_nat.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(* m * succ(n) = m + ( m * n ) *)
+Theorem BBmult_succ_r: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  BB_mult_bin m (BBook_succ_unary n H0) H (BBook_succ_in_N n H0)
+  = BB_plus_bin m (BB_mult_bin m n H H0) H (BB_mult_in_N m n H H0).
+Proof.
+intros m n H H0.
+unfold BBook_succ_unary, BB_mult_bin, BB_plus_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_plus_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite valid_BB_mult_nat.
+ring.
+Qed.
+
+(* m + 1 = succ(m) *)
+Theorem BBplus_one_r: forall (m: Ensemble BIG_type) (H: In BBook_N m),
+  BB_plus_bin m (BBook_succ_unary BBook_zero BBook_zero_in_N) H (BBook_succ_in_N BBook_zero BBook_zero_in_N)
+  = BBook_succ_unary m H.
+Proof.
+intros m H.
+unfold BB_plus_bin, BBook_succ_unary.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply BBook_succ_in_N.
+rewrite valid_BB_plus_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(* 1 + m = succ(m) *)
+Theorem BBplus_one_l: forall (m: Ensemble BIG_type) (H: In BBook_N m),
+  BB_plus_bin (BBook_succ_unary BBook_zero BBook_zero_in_N) m (BBook_succ_in_N BBook_zero BBook_zero_in_N) H
+  = BBook_succ_unary m H.
+Proof.
+intros m H.
+unfold BB_plus_bin, BBook_succ_unary.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply BBook_succ_in_N.
+rewrite valid_BB_plus_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(* 0 + m = m *)
+Theorem BBplus_zero_l: forall (m: Ensemble BIG_type) (H:In BBook_N m),
+  BB_plus_bin BBook_zero m BBook_zero_in_N H
+  = m.
+Proof.
+intros m H.
+unfold BB_plus_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+assumption.
+rewrite valid_BB_plus_nat.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(* m + n = n + m*)
+Theorem BBplus_commutative: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  BB_plus_bin m n H H0
+  = BB_plus_bin n m H0 H.
+Proof.
+intros m n H H0.
+unfold BB_plus_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_plus_nat.
+rewrite valid_BB_plus_nat.
+ring.
+Qed.
+
+(* m + ( n + p ) = ( m + n ) + p *)
+Theorem BBplus_associative: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
+  BB_plus_bin m (BB_plus_bin n p H0 H1) H (BB_plus_in_N n p H0 H1)
+  = BB_plus_bin (BB_plus_bin m n H H0) p (BB_plus_in_N m n H H0) H1.
+Proof.
+intros m n p H H0 H1.
+unfold BB_plus_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_plus_nat.
+rewrite valid_BB_plus_nat.
+rewrite valid_BB_plus_nat.
+rewrite valid_BB_plus_nat.
+ring.
+Qed.
+
+(* 0 * m = 0 *)
+Theorem BBmult_zero_l: forall (m: Ensemble BIG_type) (H:In BBook_N m),
+  BB_mult_bin BBook_zero m BBook_zero_in_N H
+  = BBook_zero.
+Proof.
+intros m H.
+unfold BB_mult_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply BBook_zero_in_N.
+rewrite valid_BB_mult_nat.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(* m * 1 = m *)
+Theorem BBmult_one_r: forall (m: Ensemble BIG_type) (H: In BBook_N m),
+  BB_mult_bin m (BBook_succ_unary BBook_zero BBook_zero_in_N) H (BBook_succ_in_N BBook_zero BBook_zero_in_N)
+  = m.
+Proof.
+intros m H.
+unfold BB_mult_bin, BBook_succ_unary.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+assumption.
+rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(* 1 * m = m *)
+Theorem BBmult_one_l: forall (m: Ensemble BIG_type) (H: In BBook_N m),
+  BB_mult_bin (BBook_succ_unary BBook_zero BBook_zero_in_N) m (BBook_succ_in_N BBook_zero BBook_zero_in_N) H
+  = m.
+Proof.
+intros m H.
+unfold BB_mult_bin, BBook_succ_unary.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+assumption.
+rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(* m * n = n * m *)
+Theorem BBmult_commutative: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  BB_mult_bin m n H H0
+  = BB_mult_bin n m H0 H.
+Proof.
+intros m n H H0.
+unfold BB_mult_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_mult_nat.
+ring.
+Qed.
+
+(* m * ( n * p ) = ( m * n ) * p *)
+Theorem BBmult_associative: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
+  BB_mult_bin m (BB_mult_bin n p H0 H1) H (BB_mult_in_N n p H0 H1)
+  = BB_mult_bin (BB_mult_bin m n H H0) p (BB_mult_in_N m n H H0) H1.
+Proof.
+intros m n p H H0 H1.
+unfold BB_mult_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_mult_nat.
+ring.
+Qed.
+
+(* m * ( n + p ) = ( m * n ) + ( m * p ) *)
+Theorem BBmult_distributive: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
+  BB_mult_bin m (BB_plus_bin n p H0 H1) H (BB_plus_in_N n p H0 H1)
+  = BB_plus_bin (BB_mult_bin m n H H0) (BB_mult_bin m p H H1) (BB_mult_in_N m n H H0) (BB_mult_in_N m p H H1).
+Proof.
+intros m n p H H0 H1.
+unfold BB_mult_bin, BB_plus_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_plus_nat.
+rewrite valid_BB_plus_nat.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_mult_nat.
+ring.
+Qed.
+
+(* 0^m = 0 is false, we propose the following change *)
+Theorem BBexp_zero_l: forall (m: Ensemble BIG_type) (H: In BBook_N m), BBook_lt BBook_zero m ->
+  BB_exp_bin BBook_zero m BBook_zero_in_N H
+  = BBook_zero.
+Proof.
+intros m H H0.
+unfold BB_exp_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply BBook_zero_in_N.
+rewrite valid_BB_exp_nat.
+rewrite <- nat_zero_BBook_zero.
+apply exp_0_l.
+apply valid_nat_gt_r.
+unfold BBook_gt.
+rewrite BBook_N_2coercions_identity; [ | assumption ].
+rewrite <- BBook_zero_nat_zero; assumption.
+Qed.
+
+(* 1^m = 1 *)
+Theorem BBexp_one_l: forall (m: Ensemble BIG_type) (H: In BBook_N m),
+  BB_exp_bin (BBook_succ_unary BBook_zero BBook_zero_in_N) m (BBook_succ_in_N BBook_zero BBook_zero_in_N) H
+  = (BBook_succ_unary BBook_zero BBook_zero_in_N).
+Proof.
+intros m H.
+unfold BB_exp_bin, BBook_succ_unary.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply BBook_succ_in_N.
+rewrite valid_BB_exp_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite <- nat_zero_BBook_zero.
+apply exp_1_l.
+Qed.
+
+(* m^1 = m *)
+Theorem BBexp_one_r: forall (m: Ensemble BIG_type) (H: In BBook_N m),
+  BB_exp_bin m (BBook_succ_unary BBook_zero BBook_zero_in_N) H (BBook_succ_in_N BBook_zero BBook_zero_in_N)
+  = m.
+Proof.
+intros m H.
+unfold BB_exp_bin, BBook_succ_unary.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+assumption.
+rewrite valid_BB_exp_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite <- nat_zero_BBook_zero.
+apply exp_1_r.
+Qed.
+
+(* m^( n + p ) = m^n * m^p *)
+Theorem BBexp_distributive_l: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
+  BB_exp_bin m (BB_plus_bin n p H0 H1) H (BB_plus_in_N n p H0 H1)
+  = BB_mult_bin (BB_exp_bin m n H H0) (BB_exp_bin m p H H1) (BB_exp_in_N m n H H0) (BB_exp_in_N m p H H1).
+Proof.
+intros m n p H H0 H1.
+unfold BB_exp_bin, BB_mult_bin, BB_plus_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_exp_nat.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_plus_nat.
+rewrite valid_BB_exp_nat.
+rewrite valid_BB_exp_nat.
+apply exp_plus_distr_l.
+Qed.
+
+
+(* m^( n * p ) = (m^n)^p *)
+Theorem BBexp_assoc: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
+  BB_exp_bin m (BB_mult_bin n p H0 H1) H (BB_mult_in_N n p H0 H1)
+  = BB_exp_bin (BB_exp_bin m n H H0) p (BB_exp_in_N m n H H0) H1.
+Proof.
+intros m n p H H0 H1.
+unfold BB_exp_bin, BB_mult_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_exp_nat.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_exp_nat.
+rewrite valid_BB_exp_nat.
+apply exp_assoc.
+Qed.
+
+(* ( m * n )^p = m^p * n^p *)
+Theorem BBexp_distributive_r: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
+  BB_exp_bin (BB_mult_bin m n H H0) p (BB_mult_in_N m n H H0) H1
+  = BB_mult_bin (BB_exp_bin m p H H1) (BB_exp_bin n p H0 H1) (BB_exp_in_N m p H H1) (BB_exp_in_N n p H0 H1).
+Proof.
+intros m n p H H0 H1.
+unfold BB_exp_bin, BB_mult_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+apply application_in_codomain.
+rewrite valid_BB_exp_nat.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_mult_nat.
+rewrite valid_BB_exp_nat.
+rewrite valid_BB_exp_nat.
+apply exp_mult_distr_r.
 Qed.

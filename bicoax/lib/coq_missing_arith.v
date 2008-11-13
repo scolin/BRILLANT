@@ -83,7 +83,7 @@ Proof.
   simpl; rewrite IHm; auto with arith.
 Qed.
 
-Lemma exp_plus_distr_r : forall n m p, (n * m) ^ p = n ^ p * m ^ p.
+Lemma exp_mult_distr_r : forall n m p, (n * m) ^ p = n ^ p * m ^ p.
 Proof.
   intros n m p.
   induction p.
@@ -102,7 +102,7 @@ Lemma exp_assoc : forall n m p, n ^ (m * p) = (n ^ m) ^ p.
 Proof.
   intros; induction m; intros; simpl in |- *.
   symmetry; apply exp_1_l.
-  rewrite exp_plus_distr_r.
+  rewrite exp_mult_distr_r.
   rewrite exp_plus_distr_l.
   rewrite IHm.
   reflexivity.
