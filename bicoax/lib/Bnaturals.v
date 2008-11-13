@@ -25,6 +25,8 @@ Require Export Bnaturals_recfuns.
 Require Export coq_missing_arith.
 Require Export Bnaturals_arithmetic.
 Require Export Bnaturals_arithmetic_inv.
+Require Export Bnaturals_arithmetic_nat.
+Require Export Bnaturals_arithmetic_inv_nat.
 Require Export Bnaturals_iterate.
 Require Export Bnaturals_cardinal.
 Require Export Bnaturals_closure.
