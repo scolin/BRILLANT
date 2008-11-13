@@ -308,7 +308,7 @@ replace (nat_of_BBook_N
   (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)))
 with (nat_of_BBook_N (app (BBook_plus m) n (BBook_plus_applicable m n H H0))).
 symmetry.
-apply (proj2 (valid_nat_eq (nat_of_BBook_N m + nat_of_BBook_N n) (nat_of_BBook_N (app (BBook_plus m) n (BBook_plus_applicable m n H H0))) )).
+apply valid_nat_eq_r.
 rewrite BBook_N_2coercions_identity.
 apply identifying_app.
 pattern n.
@@ -354,7 +354,9 @@ apply application_in_codomain.
 assert (In BBook_N  (app (app BB_plus m (BB_plus_applicable m H)) n
      (indirect_BBook_plus_applicable m n H H0))).
 apply application_in_codomain.
-apply (proj1 (valid_BBook_eq _ _ H1 H2)).
+apply valid_BBook_eq_l.
+assumption.
+assumption.
 apply identifying_app.
 replace (app BB_plus m (BB_plus_applicable m H)) with (BBook_plus m).
 apply app_trivial_property.
@@ -502,7 +504,7 @@ replace (nat_of_BBook_N
   (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)))
 with (nat_of_BBook_N (app (BBook_mult m) n (BBook_mult_applicable m n H H0))).
 symmetry.
-apply (proj2 (valid_nat_eq (nat_of_BBook_N m * nat_of_BBook_N n) (nat_of_BBook_N (app (BBook_mult m) n (BBook_mult_applicable m n H H0))) )).
+apply valid_nat_eq_r.
 rewrite BBook_N_2coercions_identity.
 apply identifying_app.
 pattern n.
@@ -543,7 +545,7 @@ rewrite BBook_N_2coercions_identity.
 apply BB_plus_in_BBook_plus.
 apply application_in_codomain.
 apply application_in_codomain.
-apply (proj2 (valid_nat_eq (nat_of_BBook_N (app (BBook_mult m) n0 (BBook_mult_applicable m n0 H H1))) (nat_of_BBook_N m * nat_of_BBook_N n0))).
+apply valid_nat_eq_r.
 rewrite BBook_N_2coercions_identity.
 symmetry.
 apply identifying_app.
@@ -557,10 +559,9 @@ assert (In BBook_N (app (BBook_mult m) n (BBook_mult_applicable m n H H0))).
 apply application_in_codomain.
 assert (In BBook_N (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0))).
 apply application_in_codomain.
-apply (proj1 (valid_BBook_eq
-    (app (BBook_mult m) n (BBook_mult_applicable m n H H0))
-    (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0))
-    H1 H2)).
+apply valid_BBook_eq_l.
+assumption.
+assumption.
 apply identifying_app.
 replace (app BB_mult m (BB_mult_applicable m H)) with (BBook_mult m).
 apply app_trivial_property.
@@ -704,7 +705,7 @@ replace (nat_of_BBook_N
   (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)))
 with (nat_of_BBook_N (app (BBook_exp m) n (BBook_exp_applicable m n H H0))).
 symmetry.
-apply (proj2 (valid_nat_eq (exp (nat_of_BBook_N m) (nat_of_BBook_N n)) (nat_of_BBook_N (app (BBook_exp m) n (BBook_exp_applicable m n H H0))) )).
+apply valid_nat_eq_r.
 rewrite BBook_N_2coercions_identity.
 apply identifying_app.
 pattern n.
@@ -750,7 +751,7 @@ rewrite BBook_N_2coercions_identity.
 apply BB_mult_in_BBook_mult.
 apply application_in_codomain.
 apply application_in_codomain.
-apply (proj2 (valid_nat_eq (nat_of_BBook_N (app (BBook_exp m) n0 (BBook_exp_applicable m n0 H H1))) (exp (nat_of_BBook_N m) (nat_of_BBook_N n0)))).
+apply valid_nat_eq_r.
 rewrite BBook_N_2coercions_identity.
 symmetry.
 apply identifying_app.
@@ -764,10 +765,9 @@ assert (In BBook_N (app (BBook_exp m) n (BBook_exp_applicable m n H H0))).
 apply application_in_codomain.
 assert (In BBook_N (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0))).
 apply application_in_codomain.
-apply (proj1 (valid_BBook_eq
-    (app (BBook_exp m) n (BBook_exp_applicable m n H H0))
-    (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0))
-    H1 H2)).
+apply valid_BBook_eq_l.
+assumption.
+assumption.
 apply identifying_app.
 replace (app BB_exp m (BB_exp_applicable m H)) with (BBook_exp m).
 apply app_trivial_property.
@@ -1120,3 +1120,45 @@ apply app_trivial_property.
 apply identifying_app.
 constructor.
 Qed.
+
+(* Properties *)
+
+Theorem BBplus_BBzero_r: forall (m: Ensemble BIG_type) (H:In BBook_N m),
+  (app (app BB_plus m (BB_plus_applicable m H)) BBook_zero (indirect_BBook_plus_applicable m BBook_zero H BBook_zero_in_N))
+  = m.
+Proof.
+intros m H.
+assert (In BBook_N (app (app BB_plus m (BB_plus_applicable m H)) BBook_zero (indirect_BBook_plus_applicable m BBook_zero H BBook_zero_in_N))).
+apply application_in_codomain.
+apply valid_BBook_eq_r.
+assumption.
+assumption.
+rewrite valid_BB_plus_nat.
+rewrite <- nat_zero_BBook_zero.
+ring.
+Qed.
+
+(*
+Theorem BBplus_succ_r: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  (app
+      (app BB_plus m (BB_plus_applicable m H))
+      (app BBook_succ n (BBook_succ_applicable n H0))
+      (indirect_BBook_plus_applicable m (app BBook_succ n (BBook_succ_applicable n H0)) H (BBook_succ_in_N n H0)))
+  =
+  (app BBook_succ
+      (app
+         (app BB_plus m (BB_plus_applicable m H))
+         n
+      (indirect_BBook_plus_applicable m n H H0))
+  (BBook_succ_applicable
+      (app
+         (app BB_plus m (BB_plus_applicable m H))
+         n
+         (indirect_BBook_plus_applicable m n H H0))
+    (application_in_codomain _ _ BBook_N BBook_N (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)))
+ ).
+Proof.
+intros m n H H0.
+
+Qed.
+*)

@@ -292,7 +292,7 @@ inversion H1.
 left.
 inversion H2.
 assert (a0 = BBook_zero).
-generalize (proj1 (valid_nat_eq 0 (nat_of_BBook_N a0)) H5); intros.
+generalize (valid_nat_eq_l  _ _ H5); intros.
 rewrite BBook_N_2coercions_identity in H4.
 rewrite <- BBook_zero_nat_zero in H4.
 symmetry; assumption.
@@ -320,7 +320,9 @@ apply In_BBook_nat_coercion.
 symmetry.
 assert (In BBook_N (BBook_N_of_nat (Datatypes.S x0))).
 apply In_BBook_nat_coercion.
-apply (proj2 (valid_BBook_eq a0 (BBook_N_of_nat (Datatypes.S x0)) H0 H9)).
+apply valid_BBook_eq_r.
+assumption.
+assumption.
 rewrite nat_2coercions_identity; assumption.
 inversion H8.
 induction H10.
@@ -395,7 +397,7 @@ inversion H0.
 left.
 inversion H1.
 replace a0 with 0; [ intuition | ].
-apply (proj2 (valid_nat_eq 0 a0)).
+apply valid_nat_eq_r.
 rewrite  nat_zero_BBook_zero.
 rewrite BBook_N_2coercions_identity.
 assumption.
@@ -410,7 +412,7 @@ inversion H4.
 inversion H9.
 do 2 red.
 inversion H12.
-apply (proj2 (valid_nat_eq a0 (Datatypes.S (nat_of_BBook_N x0)))).
+apply valid_nat_eq_r.
 simpl.
 rewrite BBook_N_2coercions_identity.
 rewrite Union_commutative; assumption.

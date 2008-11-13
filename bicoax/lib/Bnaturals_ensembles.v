@@ -98,24 +98,34 @@ induction H.
 apply H3; assumption.
 Qed.
 
+Theorem valid_Ensemble_nat_belonging_l: forall (s: Ensemble nat) (n:nat),
+  In s n -> In (Ensemble_BBook_N_of_nat s) (BBook_N_of_nat n).
+Proof.
+intros s n H.
+red; red.
+exists n.
+intuition.
+Qed.
+
+Theorem valid_Ensemble_nat_belonging_r: forall (s: Ensemble nat) (n:nat),
+  In (Ensemble_BBook_N_of_nat s) (BBook_N_of_nat n) -> In s n.
+Proof.
+intros s n H.
+induction H.
+induction H.
+assert (n=x).
+apply valid_nat_eq_r; assumption.
+rewrite H1; assumption.
+Qed.
+
+
 Theorem valid_Ensemble_nat_belonging: forall (s: Ensemble nat) (n:nat),
   In s n <-> In (Ensemble_BBook_N_of_nat s) (BBook_N_of_nat n).
 Proof.
 intros s n.
 split.
-
-intros.
-red; red.
-exists n.
-intuition.
-
-intros.
-induction H.
-induction H.
-assert (n=x).
-apply (proj2 (valid_nat_eq n x)).
-assumption.
-rewrite H1; assumption.
+apply valid_Ensemble_nat_belonging_l.
+apply valid_Ensemble_nat_belonging_r.
 Qed.
 
 Theorem valid_Ensemble_BBook_N_belonging: forall (s: Ensemble (Ensemble BIG_type)) (n: Ensemble BIG_type),
@@ -136,8 +146,7 @@ induction H1.
 assert (n=x).
 assert (In BBook_N x).
 induction H; induction H; apply H4; assumption.
-apply (proj2 (valid_BBook_eq n x H0 H3)).
-assumption.
+apply valid_BBook_eq_r; assumption.
 rewrite H3; assumption.
 Qed.
 
@@ -166,8 +175,7 @@ induction H.
 induction H.
 left.
 rewrite H0.
-apply (proj1 (valid_Ensemble_nat_belonging s x1)).
-assumption.
+apply valid_Ensemble_nat_belonging_l; assumption.
 right.
 induction H.
 intuition.
@@ -176,10 +184,10 @@ induction H.
 induction H.
 induction H.
 rewrite H0.
-apply (proj1 (valid_Ensemble_nat_belonging (Add nat s x) x1)).
+apply valid_Ensemble_nat_belonging_l.
 left; assumption.
 induction H.
-apply (proj1 (valid_Ensemble_nat_belonging (Add nat s x) x)).
+apply valid_Ensemble_nat_belonging_l.
 right; intuition.
 Qed.
 
@@ -194,8 +202,7 @@ rewrite  Ensemble_BBook_N_of_nat_add_coercion.
 right.
 assumption.
 intros H1; apply H0.
-apply (proj2 (valid_Ensemble_nat_belonging A x)).
-assumption.
+apply valid_Ensemble_nat_belonging_r; assumption.
 Qed.
 
 Theorem Power_finite1_Ensemble_BBook_N_of_nat: forall (s: Ensemble nat), In (Power_finite1 (Full_set nat)) s ->
@@ -248,8 +255,7 @@ apply Extensionality_Ensembles.
 split; red; intros.
 
 induction H.
-apply (proj1 (valid_Ensemble_nat_belonging (Singleton a) a)).
-intuition.
+apply valid_Ensemble_nat_belonging_l; intuition.
 
 induction H.
 induction H.
@@ -295,19 +301,17 @@ induction H.
 induction H.
 left.
 rewrite H0.
-apply (proj1 (valid_Ensemble_nat_belonging s x0)).
-assumption.
+apply valid_Ensemble_nat_belonging_l; assumption.
 right.
 rewrite H0.
-apply (proj1 (valid_Ensemble_nat_belonging t x0)).
-assumption.
+apply valid_Ensemble_nat_belonging_l; assumption.
 
 induction H; induction H; induction H.
 rewrite H0.
-apply (proj1 (valid_Ensemble_nat_belonging (Union s t) x0)).
+apply valid_Ensemble_nat_belonging_l.
 left; assumption.
 rewrite H0.
-apply (proj1 (valid_Ensemble_nat_belonging (Union s t) x0)).
+apply valid_Ensemble_nat_belonging_l.
 right; assumption.
 Qed.
 
@@ -330,11 +334,11 @@ rewrite H; intuition.
 induction H0.
 apply Extensionality_Ensembles.
 split; red; intros.
-apply (proj2 (valid_Ensemble_nat_belonging t x)).
+apply valid_Ensemble_nat_belonging_r.
 apply H0.
-apply (proj1 (valid_Ensemble_nat_belonging s x)); assumption.
+apply valid_Ensemble_nat_belonging_l; assumption.
 
-apply (proj2 (valid_Ensemble_nat_belonging s x)).
+apply valid_Ensemble_nat_belonging_r.
 apply H1.
-apply (proj1 (valid_Ensemble_nat_belonging t x)); assumption.
+apply valid_Ensemble_nat_belonging_l; assumption.
 Qed.

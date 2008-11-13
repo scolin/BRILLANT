@@ -103,7 +103,7 @@ rewrite (BBook_succ_nat_S x (proj1 H0)) in H5.
 assert (BBook_le (BBook_N_of_nat (S (nat_of_BBook_N x))) (BBook_N_of_nat (nat_of_BBook_N x))).
 rewrite BBook_N_2coercions_identity; [ assumption | ].
 inversion H0; assumption.
-generalize (proj2 (valid_nat_le _ _) H6).
+generalize (valid_nat_le_r _ _ H6).
 apply le_Sn_n.
 Qed.
 
@@ -136,8 +136,9 @@ intros s H.
 intros.
 induction H0.
 rewrite <- nat_2coercions_identity.
-apply (proj1 (valid_BBook_le (BBook_min s) (BBook_N_of_nat y)
-(In_BBook_N_BBook_min s H) (In_BBook_nat_coercion y))).
+apply valid_BBook_le_l.
+apply In_BBook_N_BBook_min; assumption.
+apply In_BBook_nat_coercion.
 apply BBook_min_is_minimal.
 assumption.
 rewrite (proj2 H0).
@@ -154,9 +155,10 @@ unfold Bmin; apply iota_ind.
 
 intros.
 induction H0.
-rewrite (proj2 (valid_BBook_eq  (BBook_min s) (BBook_N_of_nat b)
-(In_BBook_N_BBook_min s H) (In_BBook_nat_coercion b) )).
+rewrite valid_BBook_eq_r with (BBook_min s) (BBook_N_of_nat b).
 reflexivity.
+apply In_BBook_N_BBook_min; assumption.
+apply In_BBook_nat_coercion.
 rewrite nat_2coercions_identity.
 symmetry; apply H1.
 split.
@@ -177,7 +179,9 @@ rewrite H2.
 assert (In BBook_N x).
 induction H; induction H.
 apply H4; assumption.
-apply (proj1 (valid_BBook_le (BBook_min s) x (In_BBook_N_BBook_min s H) H3)).
+apply valid_BBook_le_l.
+apply In_BBook_N_BBook_min; assumption.
+assumption.
 apply BBook_min_is_minimal; assumption.
 apply H1.
 apply BBook_min_in_its_argument_coerced; assumption.
@@ -187,10 +191,7 @@ Theorem valid_nat_min: forall (s: Ensemble nat), In (Power_finite1 (Full_set nat
   Bmin s = nat_of_BBook_N (BBook_min (Ensemble_BBook_N_of_nat s)).
 Proof.
 intros s H.
-apply (proj2 (valid_nat_eq
-  (Bmin s)
-  (nat_of_BBook_N (BBook_min (Ensemble_BBook_N_of_nat s)))
-)).
+apply valid_nat_eq_r.
 rewrite BBook_N_2coercions_identity.
 rewrite valid_BBook_min.
 rewrite <- valid_Ensemble_BBook_N_of_nat.
@@ -215,7 +216,9 @@ assert (In BBook_N (BBook_min (Ensemble_BBook_N_of_nat (Singleton a)))).
 apply In_BBook_N_BBook_min.
 apply Power_finite1_Ensemble_BBook_N_of_nat.
 apply Power_finite1_singleton_nat.
-apply (proj1 (valid_BBook_eq _ _ H (In_BBook_nat_coercion a))).
+apply valid_BBook_eq_l.
+assumption.
+apply In_BBook_nat_coercion.
 unfold BBook_min.
 replace (Ensemble_BBook_N_of_nat (Singleton a)) with (Singleton (BBook_N_of_nat a)).
 apply GenIntersection_Singleton.
@@ -236,7 +239,9 @@ apply Power_finite1_Ensemble_BBook_N_of_nat.
 apply Power_finite1_union_nat.
 apply Power_finite1_singleton_nat.
 apply Power_finite1_singleton_nat.
-apply (proj1 (valid_BBook_eq _ _ H0 (In_BBook_nat_coercion a))).
+apply valid_BBook_eq_l.
+assumption.
+apply In_BBook_nat_coercion.
 replace (BBook_N_of_nat a) with (Intersection (BBook_N_of_nat a) (BBook_N_of_nat b)).
 unfold BBook_min.
 replace (Ensemble_BBook_N_of_nat (Union (Singleton a) (Singleton b))) with (Union (Singleton (BBook_N_of_nat a)) (Singleton (BBook_N_of_nat b))).
@@ -244,15 +249,15 @@ apply GenIntersection_Doubleton.
 rewrite valid_Ensemble_BBook_N_of_nat_Union.
 apply Extensionality_Ensembles; split; red; intros.
 induction H1; induction H1.
-left; apply (proj1 (valid_Ensemble_nat_belonging (Singleton a) a)); intuition.
-right; apply (proj1 (valid_Ensemble_nat_belonging (Singleton b) b)); intuition.
+left; apply valid_Ensemble_nat_belonging_l; intuition.
+right; apply valid_Ensemble_nat_belonging_l; intuition.
 induction H1.
 left; rewrite valid_Ensemble_BBook_N_of_nat_singleton; assumption.
 right; rewrite valid_Ensemble_BBook_N_of_nat_singleton; assumption.
 apply Extensionality_Ensembles; split; red; intros.
 induction H1; assumption.
 assert (BBook_le (BBook_N_of_nat a) (BBook_N_of_nat b)).
-apply (proj1 (valid_nat_le a b)); assumption.
+apply valid_nat_le_l; assumption.
 split; [ | apply H2 ]; assumption.
 apply Power_finite1_union_nat.
 apply Power_finite1_singleton_nat.
@@ -372,8 +377,7 @@ rewrite <- BBook_N_2coercions_identity; [ | assumption ].
 apply H1.
 rewrite <- nat_2coercions_identity.
 assert (In BBook_N (BBook_N_of_nat n0)); [ apply In_BBook_nat_coercion | ].
-apply (proj1 (valid_BBook_lt _ _ H2 H4)).
-assumption.
+apply valid_BBook_lt_l; assumption.
 rewrite <- BBook_N_2coercions_identity; assumption.
 Qed.
 
