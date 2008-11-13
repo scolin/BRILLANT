@@ -22,7 +22,9 @@ Require Export Bnaturals_ensembles.
 Require Export Bnaturals_min.
 Require Export Bnaturals_max.
 Require Export Bnaturals_recfuns.
+Require Export coq_missing_arith.
 Require Export Bnaturals_arithmetic.
+Require Export Bnaturals_arithmetic_inv.
 Require Export Bnaturals_iterate.
 Require Export Bnaturals_cardinal.
 Require Export Bnaturals_closure.

@@ -18,6 +18,7 @@
 *)
 
 Require Export Bnaturals_recfuns.
+Require Export coq_missing_arith.
 
 (* SC: this is not plus which is defined, but plus(m). Hence it is not exactly a triple but
   rather a relation parameterized by a natural number. At least this modelization is easier *)
@@ -693,13 +694,6 @@ constructor.
 constructor.
 assumption.
 Qed.
-
-(* No purely nat definition for exponentiation in Coq: we provide one *)
-Fixpoint exp (m n:nat) {struct n} : nat :=
-  match n with
-  | O => 1
-  | S p => m * (exp m p)
-  end.
 
 Theorem valid_BB_exp_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   (nat_of_BBook_N (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)))
