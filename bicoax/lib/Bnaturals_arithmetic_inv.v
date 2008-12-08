@@ -18,6 +18,7 @@
 *)
 
 Require Export Bnaturals_arithmetic.
+Require Export Bnaturals_min.
 
 (* Subtraction *)
 
@@ -281,23 +282,155 @@ constructor.
 assumption.
 Qed.
 
-(*
-Theorem valid_BB_plus_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
-  (nat_of_BBook_N (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)))
-= (plus (nat_of_BBook_N m) (nat_of_BBook_N n)).
 
-Theorem valid_BB_plus_BBook: forall (m n: nat),
-  BBook_N_of_nat (plus m n) =
+Theorem valid_BB_minus_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: BBook_le m n),
+  (nat_of_BBook_N (app (app BB_minus m (BB_minus_applicable m H)) n (indirect_BBook_minus_applicable m n H H0 H1)))
+= (minus (nat_of_BBook_N n) (nat_of_BBook_N m)).
+Proof.
+intros m n H H0 H1.
+replace (nat_of_BBook_N
+  (app (app BB_minus m (BB_minus_applicable m H)) n (indirect_BBook_minus_applicable m n H H0 H1)))
+with (nat_of_BBook_N (app (BBook_minus m) n (BBook_minus_applicable m n H H0 H1))).
+symmetry.
+apply valid_nat_eq_r.
+rewrite BBook_N_2coercions_identity.
+apply identifying_app.
+constructor.
+constructor.
+replace ((BBook_N_of_nat (nat_of_BBook_N n - nat_of_BBook_N m), n))
+  with ((BBook_N_of_nat (nat_of_BBook_N n - nat_of_BBook_N m),
+    app (BBook_plus m)
+       (BBook_N_of_nat (nat_of_BBook_N n - nat_of_BBook_N m))
+       (BBook_plus_applicable m (BBook_N_of_nat (nat_of_BBook_N n - nat_of_BBook_N m)) H (In_BBook_nat_coercion (nat_of_BBook_N n - nat_of_BBook_N m))))
+    ).
+apply app_trivial_property.
+apply injective_projections.
+simpl; reflexivity.
+simpl.
+replace (app (BBook_plus m) (BBook_N_of_nat (nat_of_BBook_N n - nat_of_BBook_N m))
+  (BBook_plus_applicable m
+     (BBook_N_of_nat (nat_of_BBook_N n - nat_of_BBook_N m)) H
+     (In_BBook_nat_coercion (nat_of_BBook_N n - nat_of_BBook_N m))))
+ with (BB_plus_bin m (BBook_N_of_nat (nat_of_BBook_N n - nat_of_BBook_N m)) H (In_BBook_nat_coercion (nat_of_BBook_N n - nat_of_BBook_N m))).
+unfold BB_plus_bin.
+apply valid_BBook_eq_r.
+apply application_in_codomain.
+assumption.
+rewrite valid_BB_plus_nat.
+rewrite nat_2coercions_identity.
+apply le_plus_minus_r.
+apply valid_nat_le_r.
+rewrite BBook_N_2coercions_identity.
+rewrite BBook_N_2coercions_identity.
+assumption.
+assumption.
+assumption.
+unfold BB_plus_bin.
+symmetry; apply identifying_app.
+replace (app BB_plus m (BB_plus_applicable m H)) with (BBook_plus m).
+apply app_trivial_property.
+apply identifying_app.
+constructor; [ constructor | assumption ].
+split; assumption.
+apply application_in_codomain.
+apply valid_BBook_eq_l.
+apply application_in_codomain.
+apply application_in_codomain.
+apply identifying_app.
+replace (app BB_minus m (BB_minus_applicable m H)) with (BBook_minus m).
+apply app_trivial_property.
+apply identifying_app.
+constructor.
+constructor.
+assumption.
+Qed.
+
+Theorem valid_BB_minus_BBook: forall (m n: nat) (H: m <= n),
+  BBook_N_of_nat (minus n m) =
 (app
-  (app BB_plus (BBook_N_of_nat m) (BB_plus_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+  (app BB_minus (BBook_N_of_nat m) (BB_minus_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
    (BBook_N_of_nat n)
-   (indirect_BBook_plus_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n)
+   (indirect_BBook_minus_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n) (valid_nat_le_l m n H)
 )).
+Proof.
+intros m n H.
+apply valid_BBook_eq_r.
+apply In_BBook_nat_coercion.
+apply application_in_codomain.
+rewrite valid_BB_minus_nat.
+do 3 (rewrite  nat_2coercions_identity).
+reflexivity.
+Qed.
 
-Definition BB_minus_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
-  (application_in_codomain _ _ BBook_N BBook_N (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
-Hint Unfold BB_plus_in_N.
-Definition BB_plus_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
-  (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
-Hint Unfold BB_plus_bin.
-*)
+
+Definition BB_minus_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) (H1: BBook_le m n) :=
+  (application_in_codomain _ _ BBook_N BBook_N (app BB_minus m (BB_minus_applicable m H)) n (indirect_BBook_minus_applicable m n H H0 H1)).
+Hint Unfold BB_minus_in_N.
+(* Note: beware, now the order of the parameters is the "natural" order for subtraction *)
+Definition BB_minus_bin (n m: Ensemble BIG_type) (H:In BBook_N n) (H0:In BBook_N m) (H1: BBook_le m n) :=
+  (app (app BB_minus m (BB_minus_applicable m H0)) n (indirect_BBook_minus_applicable m n H0 H H1)).
+Hint Unfold BB_minus_bin.
+
+Theorem BBook_plus_minus_r: forall (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) (H1: BBook_le m n),
+  n = BB_plus_bin m (BB_minus_bin n m H0 H H1) H (BB_minus_in_N m n H H0 H1).
+Proof.
+intros m n H H0 H1.
+unfold BB_plus_bin.
+apply valid_BBook_eq_r.
+assumption.
+apply application_in_codomain.
+rewrite valid_BB_plus_nat.
+unfold BB_minus_bin.
+rewrite valid_BB_minus_nat.
+apply le_plus_minus.
+apply valid_nat_le_r.
+rewrite BBook_N_2coercions_identity.
+rewrite BBook_N_2coercions_identity.
+assumption.
+assumption.
+assumption.
+Qed.
+
+(* The BBook version of the proof, to check it *)
+Theorem BBook_plus_minus_r2: forall (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) (H1: BBook_le m n),
+  n = BB_plus_bin m (BB_minus_bin n m H0 H H1) H (BB_minus_in_N m n H H0 H1).
+Proof.
+intros m n H H0 H1.
+unfold BB_plus_bin.
+replace (app (app BB_plus m (BB_plus_applicable m H)) (BB_minus_bin n m H0 H H1)
+  (indirect_BBook_plus_applicable m (BB_minus_bin n m H0 H H1) H
+     (BB_minus_in_N m n H H0 H1)))
+  with (app (BBook_plus m) (BB_minus_bin n m H0 H H1) (BBook_plus_applicable m (BB_minus_bin n m H0 H H1) H (BB_minus_in_N m n H H0 H1))).
+apply identifying_app.
+unfold BB_minus_bin.
+cut (In (inverse (BBook_plus m)) (n, (app (app BB_minus m (BB_minus_applicable m H)) n (indirect_BBook_minus_applicable m n H H0 H1)))).
+intros.
+inversion H2; assumption.
+replace (app (app BB_minus m (BB_minus_applicable m H)) n (indirect_BBook_minus_applicable m n H H0 H1))
+  with (app (BBook_minus m) n (BBook_minus_applicable m n H H0 H1)).
+assert (Included (BBook_minus m) (inverse (BBook_plus m))).
+red; intros.
+induction H2; assumption.
+apply H2; apply app_trivial_property.
+apply identifying_app.
+replace (app BB_minus m (BB_minus_applicable m H)) with (BBook_minus m).
+apply app_trivial_property.
+apply identifying_app.
+constructor; [ constructor | assumption ].
+apply identifying_app.
+replace (app BB_plus m (BB_plus_applicable m H)) with (BBook_plus m).
+apply app_trivial_property.
+apply identifying_app.
+constructor; [ constructor | assumption ].
+Qed.
+
+(* Division *)
+
+Definition BBook_div_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m) :=
+  BBook_min (Comprehension (fun x =>
+         exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1)))
+  ).
+
+(* BBook_N1 *)
+
+(* Logarithms *)
