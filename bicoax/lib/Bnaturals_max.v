@@ -151,7 +151,11 @@ Theorem BBook_max_in_its_argument_coerced: forall (s: Ensemble (Ensemble BIG_typ
   In (Ensemble_nat_of_BBook_N s) (nat_of_BBook_N (BBook_max s)).
 Proof.
 intros s H.
-apply (proj1 (valid_Ensemble_BBook_N_belonging s (BBook_max s) H (In_BBook_N_BBook_max s H))).
+assert (In (Power_set BBook_N) s).
+induction H.
+induction H.
+constructor; assumption.
+apply (valid_Ensemble_BBook_N_belonging_l s (BBook_max s) H0 (In_BBook_N_BBook_max s H)).
 apply BBook_max_in_its_argument.
 assumption.
 Qed.
