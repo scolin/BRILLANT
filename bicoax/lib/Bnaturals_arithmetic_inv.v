@@ -431,6 +431,73 @@ Definition BBook_div_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBoo
          exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1)))
   ).
 
-(* BBook_N1 *)
+Theorem defining_set_of_div_not_empty: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
+  (Comprehension (fun x =>
+         exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1)))
+  ) <> (Empty_set (Ensemble BIG_type)).
+Proof.
+intros n m H H0.
+simpl.
+apply (Inhabited_not_empty _ (Comprehension (fun x =>
+         exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1)))
+  )).
+pattern n.
+apply BBook_principle_of_mathematical_induction.
+apply Inhabited_intro with BBook_zero.
+exists BBook_zero_in_N.
+rewrite BBmult_one_r.
+split.
+induction H0.
+intros H2; apply H1.
+rewrite H2; intuition.
+unfold BBook_zero; rewrite empty_set_1; intuition.
+intros.
+induction H2.
+induction H2.
+apply Inhabited_intro with (app BBook_succ x (BBook_succ_applicable x x0)).
+exists (BBook_succ_in_N x x0).
+(* SC: Once again I cheat by using Coq naturals, but at least one gets the idea of the proof more easily *)
+apply valid_BBook_lt_r.
+apply BBook_succ_in_N.
+unfold BB_mult_bin; apply application_in_codomain.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+unfold BB_mult_bin.
+rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+assert (In BBook_N  (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x x0))
+          (proj1 H0) (BBook_succ_in_N x x0))).
+unfold BB_mult_bin; apply application_in_codomain.
+generalize (valid_BBook_lt_l _ _ H1 H3 H2); intros.
+unfold BB_mult_bin in H4.
+rewrite valid_BB_mult_nat in H4.
+rewrite BBook_succ_nat_S in H4.
+rewrite nat_2coercions_identity in H4.
+assert (0 < nat_of_BBook_N m).
+apply valid_nat_lt_r.
+rewrite <- BBook_zero_nat_zero.
+rewrite BBook_N_2coercions_identity.
+split.
+inversion H0.
+intros H7; apply H6; intuition.
+unfold BBook_zero; rewrite empty_set_1; red; intros; contradiction.
+inversion H0; assumption.
+apply lt_le_trans with (S (nat_of_BBook_N m * S (nat_of_BBook_N x))).
+apply lt_n_S; assumption.
+rewrite <- mult_n_Sm.
+rewrite <- mult_n_Sm.
+rewrite mult_n_Sm.
+(* note: here the omega tactic finally works. I don't use it to avoid too much dependencies... *)
+replace (S (nat_of_BBook_N m * S (nat_of_BBook_N x))) with
+  (nat_of_BBook_N m * S (nat_of_BBook_N x) + 1).
+apply plus_le_compat.
+intuition.
+intuition.
+ring.
+assumption.
+Qed.
 
 (* Logarithms *)
