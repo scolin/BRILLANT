@@ -500,4 +500,210 @@ ring.
 assumption.
 Qed.
 
+Theorem BBook_div_bin_in_N: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
+  In BBook_N (BBook_div_bin n m H H0).
+Proof.
+intros n m H H0.
+unfold BBook_div_bin.
+apply In_BBook_N_BBook_min.
+split.
+constructor.
+red; intros.
+induction H1; assumption.
+intros H1.
+inversion H1.
+symmetry in H3; generalize H3.
+apply defining_set_of_div_not_empty; assumption.
+Qed.
+
+(* (2) n < m * succ(q)
+    or n < m * succ(n/m) *)
+Theorem BBook_div_property_2: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
+  BBook_lt n
+  (BB_mult_bin
+    m
+    (app BBook_succ (BBook_div_bin n m H H0) (BBook_succ_applicable (BBook_div_bin n m H H0) (BBook_div_bin_in_N n m H H0)))
+    (proj1 H0)
+    (BBook_succ_in_N (BBook_div_bin n m H H0) (BBook_div_bin_in_N n m H H0))
+  )
+.
+Proof.
+intros n m H H0.
+assert (In (Comprehension (fun x =>
+         exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1))))
+  (BBook_div_bin n m H H0)).
+unfold BBook_div_bin.
+apply BBook_min_in_its_argument.
+split.
+constructor.
+red; intros.
+induction H1; assumption.
+generalize (defining_set_of_div_not_empty n m H H0); intros.
+intros H2; apply H1.
+inversion H2; reflexivity.
+induction H1.
+(* SC: "cheating" by using nat terms rather than the more cumbersome BBook_N terms *)
+apply valid_BBook_lt_r.
+assumption.
+unfold BB_mult_bin; apply application_in_codomain.
+unfold BB_mult_bin.
+rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+assert (In BBook_N
+ (BB_mult_bin m
+          (app BBook_succ (BBook_div_bin n m H H0)
+             (BBook_succ_applicable (BBook_div_bin n m H H0) x)) (proj1 H0)
+          (BBook_succ_in_N (BBook_div_bin n m H H0) x))
+).
+unfold BB_mult_bin; apply application_in_codomain.
+generalize (valid_BBook_lt_l _ _ H H2 H1); intros.
+unfold BB_mult_bin in H3.
+rewrite valid_BB_mult_nat in H3.
+rewrite BBook_succ_nat_S in H3.
+rewrite nat_2coercions_identity in H3.
+assumption.
+Qed.
+
+(* (1) m*q <= n
+    or m * (n/m) <= n
+*)
+Theorem BBook_div_property_1: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
+  BBook_le
+  (BB_mult_bin
+    m
+    (BBook_div_bin n m H H0)
+    (proj1 H0)
+    (BBook_div_bin_in_N n m H H0)
+  )
+    n.
+Proof.
+intros n m H H0.
+assert ((BBook_div_bin n m H H0) = BBook_zero \/ (BBook_div_bin n m H H0) <> BBook_zero).
+apply classic.
+induction H1.
+unfold BB_mult_bin.
+apply valid_BBook_le_r.
+apply application_in_codomain.
+assumption.
+rewrite valid_BB_mult_nat.
+rewrite H1.
+rewrite <- nat_zero_BBook_zero.
+replace (nat_of_BBook_N m * 0) with 0.
+intuition.
+ring.
+unfold BB_mult_bin.
+apply valid_BBook_le_r.
+apply application_in_codomain.
+assumption.
+rewrite valid_BB_mult_nat.
+assert (In BBook_N1 (BBook_div_bin n m H H0)).
+split.
+apply BBook_div_bin_in_N.
+intros H2; apply H1.
+inversion H2; reflexivity.
+replace (nat_of_BBook_N (BBook_div_bin n m H H0)) with
+  (nat_of_BBook_N
+     (app BBook_succ
+         (app BBook_pred (BBook_div_bin n m H H0) (BBook_pred_applicable (BBook_div_bin n m H H0) H2))
+         (BBook_succ_applicable
+             (app BBook_pred (BBook_div_bin n m H H0) (BBook_pred_applicable (BBook_div_bin n m H H0) H2))
+             (BBook_pred_in_N (BBook_div_bin n m H H0) H2)
+         )
+     )
+  ).
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite valid_BBook_pred.
+rewrite nat_2coercions_identity.
+cut (pred (nat_of_BBook_N (BBook_div_bin n m H H0)) < (nat_of_BBook_N (BBook_div_bin n m H H0))).
+generalize (pred (nat_of_BBook_N (BBook_div_bin n m H H0))).
+intros x.
+apply (proj2 (contraposition_1 (x < nat_of_BBook_N (BBook_div_bin n m H H0))
+  (nat_of_BBook_N m * S x <= nat_of_BBook_N n)
+)).
+intros.
+apply le_not_lt.
+generalize (not_le _ _ H3); intros.
+unfold BBook_div_bin.
+apply valid_nat_le_r.
+rewrite BBook_N_2coercions_identity.
+apply BBook_min_is_minimal.
+split.
+constructor; red; intros.
+induction H5; assumption.
+intros H5.
+inversion H5.
+symmetry in H7; generalize H7.
+apply defining_set_of_div_not_empty; assumption.
+do 2 red.
+exists (In_BBook_nat_coercion x).
+apply valid_BBook_lt_r.
+assumption.
+unfold BB_mult_bin; apply application_in_codomain.
+unfold BB_mult_bin; rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite nat_2coercions_identity.
+intuition.
+apply In_BBook_N_BBook_min.
+(* TODO: theorem BBook_div_bin in Power_set1 N (copy/paste of above) *)
+split.
+constructor; red; intros.
+induction H5; assumption.
+intros H5.
+inversion H5.
+symmetry in H7; generalize H7.
+apply defining_set_of_div_not_empty; assumption.
+apply lt_pred_n_n.
+apply neq_O_lt.
+intros H3; apply H1.
+apply valid_BBook_eq_r.
+apply BBook_div_bin_in_N.
+apply BBook_zero_in_N.
+rewrite <- nat_zero_BBook_zero.
+rewrite H3; reflexivity.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite valid_BBook_pred.
+rewrite nat_2coercions_identity.
+rewrite <- S_pred with (nat_of_BBook_N (BBook_div_bin n m H H0)) 0.
+reflexivity.
+apply neq_O_lt.
+intros H3; apply H1.
+apply valid_BBook_eq_r.
+apply BBook_div_bin_in_N.
+apply BBook_zero_in_N.
+rewrite <- nat_zero_BBook_zero.
+rewrite H3; reflexivity.
+Qed.
+
+
+(*
+  mod : n - m*(n/m)
+
+*)
+
+
 (* Logarithms *)
+
+(* log m (n) :
+  min ({ x | x : N & n < exp m (succ x)})    m > 1
+with l = log m (n):
+l = 0 => n < m
+l > 0 => exp m l <= n < exp m (l+1)
+*)
+
+(* LOG m (n):
+  min ({x | x : N & n <= exp m x}) m > 1
+with L = LOG m (n)
+L = 0 => n <= 1
+L > 0 => exp m (L-1) < n <= exp m L
+*)
+
+(* Relations :
+ L = l = 0 when n = 0
+ L = l when exp m l = n
+ L = l + 1 when exp m l < n
+*)
+
