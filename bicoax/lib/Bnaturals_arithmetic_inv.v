@@ -678,12 +678,33 @@ rewrite <- nat_zero_BBook_zero.
 rewrite H3; reflexivity.
 Qed.
 
+Theorem greatest_lower_multiple_in_N: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
+  In BBook_N (BB_mult_bin m (BBook_div_bin n m H H0) (proj1 H0) (BBook_div_bin_in_N n m H H0)).
+Proof.
+intros n m H H0.
+unfold BB_mult_bin; apply application_in_codomain.
+Qed.
 
-(*
-  mod : n - m*(n/m)
+Definition BBook_mod_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m) :=
+  app
+    (BBook_minus (BB_mult_bin m (BBook_div_bin n m H H0) (proj1 H0) (BBook_div_bin_in_N n m H H0)))
+    n
+    (BBook_minus_applicable
+        (BB_mult_bin m (BBook_div_bin n m H H0) (proj1 H0) (BBook_div_bin_in_N n m H H0))
+        n
+        (greatest_lower_multiple_in_N n m H H0)
+        H
+        (BBook_div_property_1 n m H H0)
+    ).
 
-*)
-
+(* The following theorem is implicitly true by definition, but it does not hurt to express it.
+  Moreover it might be needed for to/from nat homomorphisms *)
+Theorem BBook_mod_bin_in_N: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
+  In BBook_N (BBook_mod_bin n m H H0).
+Proof.
+intros n m H H0.
+unfold BBook_mod_bin; apply application_in_codomain.
+Qed.
 
 (* Logarithms *)
 
