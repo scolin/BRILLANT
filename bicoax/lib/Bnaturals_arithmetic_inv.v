@@ -19,6 +19,8 @@
 
 Require Export Bnaturals_arithmetic.
 Require Export Bnaturals_min.
+Require Export Euclid.
+Require Export coq_missing_arith.
 
 (* Subtraction *)
 
@@ -705,6 +707,320 @@ Proof.
 intros n m H H0.
 unfold BBook_mod_bin; apply application_in_codomain.
 Qed.
+
+Theorem positive_nat_coercion: forall (n: Ensemble BIG_type), In BBook_N1 n ->
+  nat_of_BBook_N n > 0.
+Proof.
+intros n H.
+induction H.
+apply not_le.
+intros H1; apply H0.
+inversion H1.
+generalize (valid_nat_eq_l _ _ H3); intros.
+rewrite BBook_N_2coercions_identity in H2.
+rewrite <- BBook_zero_nat_zero in H2.
+rewrite H2; intuition.
+assumption.
+Qed.
+
+(* TODO: move these in coq_missing_arith *)
+
+Definition is_euclidian_division (n m q r: nat) := n = q * m + r /\ m > r.
+
+Theorem unique_quotient: forall (n m q1 r1 q2 r2: nat),
+  is_euclidian_division n m q1 r1 ->
+  is_euclidian_division n m q2 r2 ->
+  q1 = q2.
+Proof.
+intros n m q1 r1 q2 r2 H H0.
+induction H; induction H0.
+assert (q1 <= q2 \/ q2 < q1); [ apply le_or_lt | ].
+induction H3.
+assert (q2 <= q1 \/ q1 < q2); [ apply le_or_lt | ].
+induction H4.
+intuition.
+absurd (m > r1) ; [ apply le_not_gt | assumption ].
+apply plus_le_reg_l with (q1 * m).
+rewrite <- H; rewrite H0.
+apply le_trans with (q2 * m + 0).
+replace (q1 * m + m) with (S q1 * m).
+replace (q2 * m + 0) with (q2 * m).
+apply mult_le_compat_r.
+apply lt_le_S; assumption.
+intuition.
+replace (q1 * m) with (m * q1).
+rewrite mult_n_Sm.
+rewrite mult_comm; reflexivity.
+rewrite mult_comm; reflexivity.
+intuition.
+absurd (m > r2) ; [ apply le_not_gt | assumption ].
+apply plus_le_reg_l with (q2 * m).
+rewrite <- H0; rewrite H.
+apply le_trans with (q1 * m + 0).
+replace (q2 * m + m) with (S q2 * m).
+replace (q1 * m + 0) with (q1 * m).
+apply mult_le_compat_r.
+apply lt_le_S; assumption.
+intuition.
+replace (q2 * m) with (m * q2).
+rewrite mult_n_Sm.
+rewrite mult_comm; reflexivity.
+rewrite mult_comm; reflexivity.
+intuition.
+Qed.
+
+Theorem unique_modulo: forall (n m q1 r1 q2 r2: nat),
+  is_euclidian_division n m q1 r1 ->
+  is_euclidian_division n m q2 r2 ->
+  r1 = r2.
+Proof.
+intros n m q1 r1 q2 r2 H H0.
+generalize (unique_quotient n m q1 r1 q2 r2 H H0); intros.
+induction H; induction H0.
+apply plus_reg_l with (q2 * m).
+replace (q2 * m + r1) with (q1 * m + r1).
+rewrite <- H; rewrite <- H0; reflexivity.
+rewrite H1; reflexivity.
+Qed.
+
+Theorem exact_euclidian_division: forall (m q r: nat), m > r -> is_euclidian_division (q * m + r) m q r.
+Proof.
+intros m q r H.
+split; [ reflexivity | assumption ].
+Qed.
+
+Theorem explicit_euclidian: forall (m q r q0 r0: nat),
+  m > r ->
+  is_euclidian_division (q * m + r) m q0 r0 ->
+  q = q0 /\ r = r0.
+Proof.
+intros m q r q0 r0 H H0.
+generalize (exact_euclidian_division m q r H); intros.
+split.
+apply unique_quotient with (q*m+r) m r r0.
+apply exact_euclidian_division; assumption.
+assumption.
+apply unique_modulo with (q*m+r) m q q0.
+apply exact_euclidian_division; assumption.
+assumption.
+Qed.
+
+Theorem sigma_euclid: forall (n m: nat) (H: m > 0),
+  is_euclidian_division n m (proj1_sig (quotient m H n)) (proj1_sig (modulo m H n)).
+Proof.
+intros n m H.
+assert (exists r : nat, n = (proj1_sig (quotient m H n)) * m + r /\ m > r).
+apply  (proj2_sig (quotient m H n)).
+assert (exists q : nat, n = q * m + (proj1_sig (modulo m H n)) /\ m > (proj1_sig (modulo m H n))).
+apply  (proj2_sig (modulo m H n)).
+do 2 (induction H0).
+do 2 (induction H1).
+split.
+assert (is_euclidian_division n m (proj1_sig (quotient m H n)) x).
+split; assumption.
+assert (is_euclidian_division n m x0 (proj1_sig (modulo m H n))).
+split; assumption.
+assert ((proj1_sig (quotient m H n)) = x0).
+apply unique_quotient with n m x (proj1_sig (modulo m H n)); assumption.
+rewrite H6; assumption.
+assumption.
+Qed.
+
+Theorem multiples_higher_than_quotient_over_divided_value: forall (n m: nat) (H: m > 0),
+  n < m * (S (proj1_sig (quotient m H n))).
+Proof.
+intros n m H.
+generalize (sigma_euclid n m H); intros.
+induction H0.
+assert (proj1_sig (quotient m H n) * m + proj1_sig (modulo m H n) < m * S (proj1_sig (quotient m H n))).
+rewrite <- mult_n_Sm.
+rewrite mult_comm.
+apply plus_lt_compat_l.
+intuition.
+rewrite <- H0 in H2; assumption.
+Qed.
+
+Theorem quotient_has_min_multiple_property: forall (n m: nat) (H: m > 0),
+  (forall (p: nat), n < m * (S p) -> (proj1_sig (quotient m H n)) <= p).
+Proof.
+intros n m H p H0.
+case (le_or_lt p (proj1_sig (quotient m H n))); intros H1.
+case (le_lt_or_eq _ _ H1); intros H2; auto.
+absurd (m * (proj1_sig (quotient m H n)) <= n).
+apply lt_not_le.
+apply lt_le_trans with (m * S p); [ assumption | ].
+apply mult_le_compat_l.
+apply lt_le_S; assumption.
+generalize (sigma_euclid n m H); intros.
+induction H3.
+assert (m * proj1_sig (quotient m H n) <= proj1_sig (quotient m H n) * m + proj1_sig (modulo m H n)).
+rewrite mult_comm.
+apply le_plus_l.
+rewrite <- H3 in H5; assumption.
+rewrite H2; intuition.
+intuition.
+Qed.
+
+Theorem min_multiple_is_quotient: forall (n m q: nat) (H: m > 0),
+  n < m * (S q) ->
+  (forall (p: nat), n < m * (S p) -> q <= p) ->
+  q = (proj1_sig (quotient m H n)).
+Proof.
+intros n m q H H0 H1.
+apply le_antisym.
+apply H1.
+apply multiples_higher_than_quotient_over_divided_value.
+apply quotient_has_min_multiple_property.
+assumption.
+Qed.
+
+Theorem valid_BBook_div_bin_div_nat: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
+  nat_of_BBook_N (BBook_div_bin n m H H0) =
+  proj1_sig (quotient (nat_of_BBook_N m) (positive_nat_coercion m H0) (nat_of_BBook_N n)).
+Proof.
+intros n m H H0.
+unfold BBook_div_bin.
+rewrite valid_BBook_min.
+rewrite nat_2coercions_identity.
+unfold Bmin; apply iota_ind.
+intros.
+induction H1.
+induction H1.
+induction H1.
+induction H1.
+apply H2.
+split.
+do 2 red.
+induction H1.
+exists x.
+split.
+do 2 red.
+exists x0.
+apply valid_BBook_lt_r.
+assumption.
+unfold BB_mult_bin; apply application_in_codomain.
+unfold BB_mult_bin; rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+assert (In BBook_N (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x x0)) (proj1 H0) (BBook_succ_in_N x x0))).
+unfold BB_mult_bin; apply application_in_codomain.
+generalize (valid_BBook_lt_l _ _ H H5 H1); intros.
+unfold BB_mult_bin in H6; rewrite valid_BB_mult_nat in H6.
+rewrite BBook_succ_nat_S in H6.
+rewrite nat_2coercions_identity in H6.
+assumption.
+symmetry; apply min_multiple_is_quotient.
+assert (In BBook_N (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x x0)) (proj1 H0) (BBook_succ_in_N x x0))).
+unfold BB_mult_bin; apply application_in_codomain.
+generalize (valid_BBook_lt_l _ _ H H5 H1); intros.
+unfold BB_mult_bin in H6; rewrite valid_BB_mult_nat in H6.
+rewrite BBook_succ_nat_S in H6.
+rewrite nat_2coercions_identity in H6.
+assumption.
+intros.
+rewrite <- H4.
+apply H3.
+do 2 red.
+exists (BBook_N_of_nat p).
+split.
+do 2 red.
+exists (In_BBook_nat_coercion p).
+apply valid_BBook_lt_r.
+assumption.
+unfold BB_mult_bin; apply application_in_codomain.
+unfold BB_mult_bin; rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite nat_2coercions_identity.
+assumption.
+(* TODO: hmmm, to many repetitive steps, something is weird *)
+rewrite nat_2coercions_identity; reflexivity.
+intros.
+apply quotient_has_min_multiple_property.
+induction H5.
+induction H5.
+induction H5.
+assert (In BBook_N (BB_mult_bin m (app BBook_succ x0 (BBook_succ_applicable x0 x1)) (proj1 H0) (BBook_succ_in_N x0 x1))).
+unfold BB_mult_bin; apply application_in_codomain.
+generalize (valid_BBook_lt_l _ _ H H7 H5); intros.
+unfold BB_mult_bin in H8; rewrite valid_BB_mult_nat in H8.
+rewrite BBook_succ_nat_S in H8.
+rewrite nat_2coercions_identity in H8.
+rewrite <- H6 in H8; assumption.
+(* Now unique existence of the quotient *)
+exists (proj1_sig (quotient (nat_of_BBook_N m) (positive_nat_coercion m H0) (nat_of_BBook_N n))).
+split.
+split.
+do 2 red.
+exists (BBook_N_of_nat (proj1_sig (quotient (nat_of_BBook_N m) (positive_nat_coercion m H0) (nat_of_BBook_N n)))).
+split.
+do 2 red.
+exists (In_BBook_nat_coercion (proj1_sig (quotient (nat_of_BBook_N m) (positive_nat_coercion m H0) (nat_of_BBook_N n)))).
+apply valid_BBook_lt_r.
+assumption.
+unfold BB_mult_bin; apply application_in_codomain.
+unfold BB_mult_bin; rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite nat_2coercions_identity.
+apply multiples_higher_than_quotient_over_divided_value.
+rewrite nat_2coercions_identity; reflexivity.
+intros.
+apply quotient_has_min_multiple_property.
+induction H1.
+induction H1.
+induction H1.
+assert (In BBook_N (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x x0)) (proj1 H0) (BBook_succ_in_N x x0))).
+unfold BB_mult_bin; apply application_in_codomain.
+generalize (valid_BBook_lt_l _ _ H H3 H1); intros.
+unfold BB_mult_bin in H4; rewrite valid_BB_mult_nat in H4.
+rewrite BBook_succ_nat_S in H4.
+rewrite nat_2coercions_identity in H4.
+rewrite H2; assumption.
+intros.
+induction H1.
+induction H1.
+induction H1.
+induction H1.
+symmetry; apply min_multiple_is_quotient.
+assert (In BBook_N (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x x0)) (proj1 H0) (BBook_succ_in_N x x0))).
+unfold BB_mult_bin; apply application_in_codomain.
+generalize (valid_BBook_lt_l _ _ H H4 H1); intros.
+unfold BB_mult_bin in H5; rewrite valid_BB_mult_nat in H5.
+rewrite BBook_succ_nat_S in H5.
+rewrite nat_2coercions_identity in H5.
+rewrite H3; assumption.
+intros.
+apply H2.
+do 2 red.
+exists (BBook_N_of_nat p).
+split.
+do 2 red.
+exists (In_BBook_nat_coercion p).
+apply valid_BBook_lt_r.
+assumption.
+unfold BB_mult_bin; apply application_in_codomain.
+unfold BB_mult_bin; rewrite valid_BB_mult_nat.
+rewrite BBook_succ_nat_S.
+rewrite nat_2coercions_identity.
+rewrite nat_2coercions_identity.
+assumption.
+rewrite nat_2coercions_identity; reflexivity.
+split.
+constructor; red; intros.
+induction H1; assumption.
+generalize (defining_set_of_div_not_empty n m H H0).
+intros.
+intros H2; apply H1.
+inversion H2; intuition.
+Qed.
+
+
+(*
+Theorem valid_div_nat_BBook_div_bin
+Theorem valid_BBook_mod_bin_mod_nat
+Theorem valid_mod_nat_BBook_mod_bin
+*)
 
 (* Logarithms *)
 
