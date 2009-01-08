@@ -1015,6 +1015,112 @@ intros H2; apply H1.
 inversion H2; intuition.
 Qed.
 
+Theorem In_BBook1_nat_coercion: forall (m: nat) (H: m > 0),
+  In BBook_N1 (BBook_N_of_nat m).
+Proof.
+intros m H.
+split.
+apply In_BBook_nat_coercion.
+assert (m <> 0).
+intros H0.
+symmetry in H0.
+generalize H0; apply lt_O_neq.
+intuition.
+intros H1; apply H0.
+apply valid_nat_eq_r.
+rewrite <- BBook_zero_nat_zero.
+inversion H1; reflexivity.
+Qed.
+
+Lemma plus_reg_r : forall n m p, n + p = m + p -> n = m.
+Proof.
+  intros n m p H.
+  rewrite plus_comm in H; symmetry in H; rewrite plus_comm in H; symmetry in H.
+  apply plus_reg_l with p; assumption.
+Qed.
+
+Lemma mult_reg_l : forall n m p, p > 0 -> p * n = p * m -> n = m.
+Proof.
+  double induction n m.
+  reflexivity.
+  intros.
+  rewrite mult_0_r in H1.
+  rewrite mult_comm in H1.
+  simpl in H1.
+  symmetry in H1; generalize (plus_is_O _ _ H1); intros H2; induction H2.
+  absurd (p <= 0); [ apply gt_not_le; assumption | rewrite H2; intuition ].
+  intros.
+  rewrite mult_0_r in H1.
+  rewrite mult_comm in H1.
+  simpl in H1.
+  generalize (plus_is_O _ _ H1); intros H2; induction H2.
+  absurd (p <= 0); [ apply gt_not_le; assumption | rewrite H2; intuition ].
+  intros.
+  assert (n1 = n0).
+  apply H0 with p.
+  assumption.
+  apply plus_reg_l with p.
+  replace (p * S n0) with (p + p * n0) in H2.
+  rewrite mult_comm in H2; simpl in H2.
+  rewrite mult_comm in H2; assumption.
+  symmetry; rewrite mult_comm; simpl.
+  rewrite mult_comm; reflexivity.
+  rewrite H3; reflexivity.
+Qed.
+
+Lemma mult_reg_r : forall n m p, p > 0 -> n * p = m * p -> n = m.
+Proof.
+  intros n m p H H0.
+  rewrite mult_comm in H0; symmetry in H0; rewrite mult_comm in H0; symmetry in H0.
+  apply mult_reg_l with p; assumption.
+Qed.
+
+Theorem quotient_irrelevant_divisor_positivity: forall (n m1 m2: nat) (H: m1 > 0) (H0: m2 > 0),
+  m1 = m2 -> (proj1_sig (quotient m1 H n)) = (proj1_sig (quotient m2 H0 n)).
+Proof.
+intros n m1 m2 H H0 H1.
+assert (exists r : nat, n = (proj1_sig (quotient m1 H n)) * m1 + r /\ m1 > r).
+apply  (proj2_sig (quotient m1 H n)).
+induction H2; induction H2.
+assert (exists r : nat, n = (proj1_sig (quotient m2 H0 n)) * m2 + r /\ m2 > r).
+apply  (proj2_sig (quotient m2 H0 n)).
+induction H4; induction H4.
+assert (proj1_sig (quotient m1 H n) * m1 + x = proj1_sig (quotient m2 H0 n) * m2 + x0).
+rewrite <- H2; rewrite <- H4; reflexivity.
+assert (x = x0).
+apply unique_modulo with n m2 (proj1_sig (quotient m1 H n)) (proj1_sig (quotient m2 H0 n)).
+split.
+replace (proj1_sig (quotient m1 H n) * m1) with
+  (proj1_sig (quotient m1 H n) * m2) in H2.
+rewrite <- H2; reflexivity.
+intuition.
+rewrite <- H1; assumption.
+split.
+rewrite <- H4; reflexivity.
+assumption.
+rewrite H7 in H6.
+replace (proj1_sig (quotient m1 H n) * m1) with
+  (proj1_sig (quotient m1 H n) * m2) in H6.
+apply mult_reg_r with m2; [ assumption | ].
+apply plus_reg_r with x0; assumption.
+rewrite <- H1; reflexivity.
+Qed.
+
+Theorem valid_div_nat_BBook_div_bin: forall (n m: nat) (H: m > 0),
+  BBook_N_of_nat (proj1_sig (quotient m H n)) =
+  BBook_div_bin (BBook_N_of_nat n) (BBook_N_of_nat m) (In_BBook_nat_coercion n) (In_BBook1_nat_coercion m H).
+Proof.
+intros n m H.
+apply valid_BBook_eq_r.
+apply In_BBook_nat_coercion.
+apply BBook_div_bin_in_N.
+rewrite valid_BBook_div_bin_div_nat.
+rewrite nat_2coercions_identity.
+rewrite nat_2coercions_identity.
+apply quotient_irrelevant_divisor_positivity.
+rewrite nat_2coercions_identity.
+reflexivity.
+Qed.
 
 (*
 Theorem valid_div_nat_BBook_div_bin
