@@ -534,6 +534,54 @@ constructor.
 apply In_BBook_nat_coercion.
 Qed.
 
+Theorem valid_BBook_mult_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
+  (nat_of_BBook_N (app (BBook_mult m) n (BBook_mult_applicable m n H H0)))
+= (mult (nat_of_BBook_N m) (nat_of_BBook_N n)).
+Proof.
+intros m n H H0.
+replace (app (BBook_mult m) n (BBook_mult_applicable m n H H0)) with
+  (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
+rewrite valid_BB_mult_nat.
+reflexivity.
+symmetry.
+apply identifying_app.
+replace (app BB_mult m (BB_mult_applicable m H)) with (BBook_mult m).
+apply app_trivial_property.
+apply identifying_app.
+constructor.
+constructor.
+assumption.
+Qed.
+
+Theorem valid_BBook_mult_BBook: forall (m n: nat),
+  BBook_N_of_nat (mult m n) =
+(app (BBook_mult (BBook_N_of_nat m))
+   (BBook_N_of_nat n)
+   (BBook_mult_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n)
+)).
+Proof.
+intros m n.
+replace (app (BBook_mult (BBook_N_of_nat m)) (BBook_N_of_nat n)
+  (BBook_mult_applicable (BBook_N_of_nat m) (BBook_N_of_nat n)
+     (In_BBook_nat_coercion m) (In_BBook_nat_coercion n))) with
+  (app
+    (app BB_mult (BBook_N_of_nat m) (BB_mult_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m)))
+     (BBook_N_of_nat n)
+     (indirect_BBook_mult_applicable (BBook_N_of_nat m) (BBook_N_of_nat n) (In_BBook_nat_coercion m) (In_BBook_nat_coercion n)
+)).
+rewrite valid_BB_mult_BBook.
+reflexivity.
+symmetry.
+apply identifying_app.
+replace (app BB_mult (BBook_N_of_nat m) (BB_mult_applicable (BBook_N_of_nat m) (In_BBook_nat_coercion m))) with
+  (BBook_mult (BBook_N_of_nat m)).
+apply app_trivial_property.
+apply identifying_app.
+constructor.
+constructor.
+apply In_BBook_nat_coercion.
+Qed.
+
 (* We need this later on for exponentiation  *)
 Theorem BB_mult_in_BBook_mult: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   In (BBook_mult m) (n, app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
