@@ -461,6 +461,9 @@ Qed.
 
 (* Division *)
 
+
+(* TODO: change the H0 into "In BBook_N m" because the non-nullity matters only
+    in the theorems, not the definition *)
 Definition BBook_div_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m) :=
   BBook_min (Comprehension (fun x =>
          exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1)))
@@ -966,6 +969,16 @@ reflexivity.
 Qed.
 
 (* Logarithms *)
+
+Definition BBook_log_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N m) :=
+    BBook_min (Comprehension (fun x =>
+         exists H1:(In BBook_N x), BBook_lt n (BB_exp_bin m (app BBook_succ x (BBook_succ_applicable x H1)) H0 (BBook_succ_in_N x H1)))
+  ).
+
+Definition BBook_LOG_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N m) :=
+    BBook_min (Comprehension (fun x =>
+         exists H1:(In BBook_N x), BBook_le n (BB_exp_bin m x H0 H1))
+  ).
 
 (* log m (n) :
   min ({ x | x : N & n < exp m (succ x)})    m > 1

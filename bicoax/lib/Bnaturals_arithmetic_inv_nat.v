@@ -403,3 +403,9 @@ intuition.
 Qed.
 
 (* Logarithm *)
+
+Definition Bnat_log_bin (n m: nat) :=
+  Bmin (Comprehension (fun x => n < exp m (S x))).
+
+Definition Bnat_LOG_bin (n m: nat) :=
+  Bmin (Comprehension (fun x => n <= exp m x)).

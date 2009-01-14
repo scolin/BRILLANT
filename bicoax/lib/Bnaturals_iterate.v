@@ -17,3 +17,10 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Export Brelations.
+
+Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat) {struct n} :=
+  match n with
+  | O => id s
+  | (S m) => composition r (iter S s r m)
+  end.

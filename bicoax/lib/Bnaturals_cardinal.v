@@ -17,3 +17,10 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Export Bnaturals_basics.
+
+(*
+  The cardinal is defined as per Bcardinal in Bnaturals_basics. Reminder:
+  Definition Bcardinal (S: Type) (s: Ensemble S) :=
+    iota _ inhabited_nat (fun n => cardinal S s n).
+*)
