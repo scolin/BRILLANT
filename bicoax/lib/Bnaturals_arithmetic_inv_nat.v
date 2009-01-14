@@ -18,6 +18,8 @@
 *)
 
 Require Export Bnaturals_arithmetic_nat.
+Require Export Bnaturals_min.
+Require Export coq_missing_arith.
 
 (* Subtraction *)
 
@@ -255,5 +257,149 @@ intuition.
 Qed.
 
 (* Division *)
+
+Definition Bnat_div_bin (n m: nat) :=
+  Bmin (Comprehension (fun x => n < m * (S x))).
+
+Theorem defining_set_of_div_not_empty_nat: forall (n m: nat), m > 0 ->
+  (Comprehension (fun x => n < m * (S x))) <> (Empty_set nat).
+Proof.
+intros n m H.
+apply (Inhabited_not_empty _ (Comprehension (fun x => n < m * (S x)))).
+induction n.
+apply Inhabited_intro with 0.
+do 2 red.
+rewrite mult_comm; simpl.
+rewrite plus_0_r.
+induction H; apply lt_O_Sn.
+induction IHn.
+do 2 (red  in H0).
+apply Inhabited_intro with (S x).
+do 2 red.
+assert (0 < m).
+induction H; apply lt_O_Sn.
+apply lt_le_trans with (S (m * S x)).
+apply lt_n_S; assumption.
+rewrite <- mult_n_Sm.
+rewrite <- mult_n_Sm.
+rewrite mult_n_Sm.
+replace (S (m * S x)) with (m * S x + 1).
+apply plus_le_compat.
+intuition.
+intuition.
+ring.
+Qed.
+
+(* (2) n < m * succ(q)
+    or n < m * succ(n/m) *)
+Theorem Bnat_div_property_nat_2: forall (n m: nat) (H: m > 0),
+  n < m * (S (Bnat_div_bin n m)).
+Proof.
+intros n m H.
+assert (In (Power_set1 BBook_N) (Ensemble_BBook_N_of_nat (Comprehension (fun x => n < m * (S x))))).
+apply Power_set1_Ensemble_BBook_N_of_nat.
+split.
+constructor; red; intros; constructor.
+generalize (defining_set_of_div_not_empty_nat n m H); intros.
+intros H1; inversion H1.
+apply H0; rewrite H3; reflexivity.
+assert (In (Comprehension (fun x => n < m * (S x))) (Bnat_div_bin n m)).
+unfold Bnat_div_bin.
+apply valid_Ensemble_nat_belonging_r.
+rewrite valid_nat_min.
+rewrite BBook_N_2coercions_identity.
+apply BBook_min_in_its_argument.
+assumption.
+apply In_BBook_N_BBook_min.
+assumption.
+split.
+constructor; red; intros; constructor.
+generalize (defining_set_of_div_not_empty_nat n m H); intros.
+intros H2; inversion H2.
+apply H1; rewrite H4; reflexivity.
+do 2 (red in H1).
+assumption.
+Qed.
+
+Theorem Bnat_div_smallest_property: forall (n m: nat) (H: m > 0),
+  forall (p:nat), n < m * S p -> (Bnat_div_bin n m) <= p.
+Proof.
+intros n m H.
+assert (In (Power_set1 (Full_set nat)) (Comprehension (fun x => n < m * (S x)))).
+split.
+constructor; red; intros; constructor.
+generalize (defining_set_of_div_not_empty_nat n m H); intros.
+intros H1; inversion H1.
+apply H0; rewrite H3; reflexivity.
+assert (In (Power_set1 BBook_N) (Ensemble_BBook_N_of_nat (Comprehension (fun x => n < m * (S x))))).
+apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
+intros.
+unfold Bnat_div_bin.
+apply valid_nat_le_r.
+rewrite valid_nat_min.
+rewrite BBook_N_2coercions_identity.
+apply BBook_min_is_minimal.
+assumption.
+apply valid_Ensemble_nat_belonging_l.
+do 2 red; intuition.
+apply In_BBook_N_BBook_min.
+assumption.
+assumption.
+Qed.
+
+Theorem Bnat_div_property_nat_1: forall (n m: nat) (H: m > 0),
+  m * (Bnat_div_bin n m) <= n.
+Proof.
+intros n m H.
+assert (In (Power_set1 (Full_set nat)) (Comprehension (fun x => n < m * (S x)))).
+split.
+constructor; red; intros; constructor.
+generalize (defining_set_of_div_not_empty_nat n m H); intros.
+intros H1; inversion H1.
+apply H0; rewrite H3; reflexivity.
+assert (In (Power_set1 BBook_N) (Ensemble_BBook_N_of_nat (Comprehension (fun x => n < m * (S x))))).
+apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
+assert (Bnat_div_bin n m = 0 \/ ~(Bnat_div_bin n m = 0)); [ apply classic | ].
+induction H2.
+rewrite H2.
+rewrite mult_0_r.
+intuition.
+replace (Bnat_div_bin n m) with (S (pred (Bnat_div_bin n m))).
+cut ((pred (Bnat_div_bin n m)) < (Bnat_div_bin n m)).
+generalize (pred (Bnat_div_bin n m)).
+intros x.
+apply (proj2 (contraposition_1 (x < (Bnat_div_bin n m)) (m * S x <= n))).
+intros.
+apply le_not_lt.
+generalize (not_le _ _ H3); intros.
+apply Bnat_div_smallest_property; assumption.
+apply lt_pred_n_n.
+apply neq_O_lt; intuition.
+symmetry; apply S_pred with 0.
+apply neq_O_lt; intuition.
+Qed.
+
+Theorem valid_Bnat_div_bin: forall (n m: nat) (H: m > 0),
+  (proj1_sig (quotient m H n)) = Bnat_div_bin n m.
+Proof.
+intros n m H.
+symmetry; apply min_multiple_is_quotient.
+apply Bnat_div_property_nat_2; assumption.
+apply Bnat_div_smallest_property; assumption.
+Qed.
+
+Definition Bnat_mod_bin (n m: nat) := n - m * (Bnat_div_bin n m).
+
+Theorem valid_Bnat_mod_bin: forall (n m: nat) (H: m > 0),
+  (proj1_sig (modulo m H n)) = Bnat_mod_bin n m.
+Proof.
+intros n m H.
+unfold Bnat_mod_bin.
+rewrite <- valid_Bnat_div_bin with n m H.
+generalize (sigma_euclid n m H); intros.
+induction H0.
+rewrite mult_comm.
+intuition.
+Qed.
 
 (* Logarithm *)
