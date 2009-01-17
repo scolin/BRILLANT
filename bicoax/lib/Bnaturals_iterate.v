@@ -44,7 +44,7 @@ generalize (H8 _ H3); generalize (H10 _ H1); intros.
 inversion H12; inversion H13; split; assumption.
 Qed.
 
-Section BBook_iteration.
+Section BBook_iterations.
 
   Variable S: Type.
   Variable s: Ensemble S.
@@ -54,7 +54,6 @@ Section BBook_iteration.
   Definition compose_r :=
     lambda (relation s s) (fun t => composition r t).
 
-  Definition BBook_iter := BBook_N_f (Ensemble (S*S)) (relation s s) (id(s)) compose_r.
 
 Theorem compose_r_total: In (total_function (relation s s) (relation s s)) compose_r.
 Proof.
@@ -68,6 +67,8 @@ do 2 (induction H9).
 generalize (H7 _ H9); generalize (H5 _ H11); intros.
 inversion H12; inversion H13; split; assumption.
 Qed.
+
+  Definition BBook_iter := BBook_N_f (Ensemble (S*S)) (relation s s) (id(s)) compose_r.
 
 Theorem BBook_iter_total: In (total_function BBook_N (relation s s)) BBook_iter.
 Proof.
@@ -176,5 +177,58 @@ apply compose_r_total.
 apply In_BBook_nat_coercion.
 Qed.
 
+  Definition Bnat_iter := nat_f (Ensemble (S*S)) (relation s s) (id(s)) compose_r.
 
-End BBook_iteration.
+Theorem Bnat_iter_total: In (total_function (Full_set nat) (relation s s)) Bnat_iter.
+Proof.
+unfold Bnat_iter.
+apply nat_f_is_total.
+do 2 constructor; red; intros.
+induction H; assumption.
+apply compose_r_total.
+Qed.
+
+Theorem Bnat_iter_applicable: forall (n: nat),
+  In (partial_function (Full_set nat) (relation s s)) Bnat_iter /\ In (domain Bnat_iter) n.
+Proof.
+intros n.
+generalize (Bnat_iter_total); intros.
+induction H.
+split; [ assumption | rewrite H0; constructor ].
+Qed.
+
+Theorem valid_Bnat_iter: forall (n: nat),
+  iter S s r n =
+  app Bnat_iter n (Bnat_iter_applicable n).
+Proof.
+intros n.
+apply identifying_app.
+induction n.
+simpl.
+unfold Bnat_iter.
+rewrite nat_f_lfp.
+left; intuition.
+do 2 constructor; red; intros.
+inversion H; assumption.
+apply compose_r_total.
+intros.
+simpl.
+unfold Bnat_iter.
+rewrite nat_f_lfp.
+right.
+constructor.
+exists n; split.
+constructor.
+constructor.
+exists (iter S s r n).
+split.
+assumption.
+constructor.
+apply iter_is_a_relation; assumption.
+reflexivity.
+do 2 constructor; red; intros.
+induction H; assumption.
+apply compose_r_total.
+Qed.
+
+End BBook_iterations.
