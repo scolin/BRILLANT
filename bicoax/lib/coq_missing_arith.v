@@ -158,6 +158,17 @@ Proof.
 Qed.
 Hint Resolve exp_assoc: arith v62.
 
+Theorem positive_exp: forall n m, n > 0 -> 0 < exp n m.
+Proof.
+intros n m H.
+induction m.
+rewrite exp_0_r; intuition.
+simpl.
+replace 0 with (0 * (exp n m)).
+apply mult_lt_compat_r; intuition.
+intuition.
+Qed.
+
 
 (* This part shall go into Euclid.v *)
 
@@ -359,3 +370,119 @@ rewrite <- H2.
 rewrite <- H1.
 symmetry; assumption.
 Qed.
+
+Theorem quotient_lt_dividend: forall (n m: nat) (H: m > 0), n >= m -> m > 1 ->
+  (proj1_sig (quotient m H n)) < n.
+Proof.
+intros n m H H0 H1.
+generalize (sigma_euclid n m H); intros.
+induction H2.
+set (y := proj1_sig (quotient m H n)).
+replace n with (S (pred n)).
+apply le_lt_n_Sm.
+unfold y.
+apply quotient_has_min_multiple_property.
+rewrite <- S_pred with n 0.
+set (z := m * n).
+replace n with (1 * n).
+unfold z.
+apply mult_lt_compat_r.
+intuition.
+apply lt_le_trans with m; intuition.
+intuition.
+apply lt_le_trans with m; intuition.
+rewrite <- S_pred with n 0.
+reflexivity.
+apply lt_le_trans with m; intuition.
+Qed.
+
+Theorem quotient_gt_0: forall (n m: nat) (H: m > 0), n >= m ->
+  (proj1_sig (quotient m H n)) > 0.
+Proof.
+intros n m H H0.
+generalize (sigma_euclid n m H); intros.
+induction H1.
+rewrite H1 in H0.
+apply le_S_gt.
+apply lt_le_S.
+apply neq_O_lt.
+intros H3.
+rewrite <- H3 in H0.
+rewrite mult_0_l in H0.
+rewrite plus_0_l in H0.
+generalize (gt_not_le _ _ H2); intros.
+apply H4; intuition.
+Qed.
+
+
+(* Logarithms *)
+
+Require Export Wf_nat.
+
+Lemma nat_log_inf :
+  forall m, m > 1 ->
+  forall n:nat, n > 0 ->
+  {q : nat |  exists r : nat, n = exp m q + r /\ r < (exp m q) * (m - 1)}.
+Proof.
+intros m H n.
+pattern n in |- *.
+apply gt_wf_rec.
+intros k H0.
+elim (le_gt_dec m k).
+
+intros lemk H1.
+assert (m > 0).
+intuition.
+elim (H0 (proj1_sig (quotient m H2 k))).
+intros.
+exists (S x).
+elim p.
+intros r Hr.
+exists (r * m + (proj1_sig (modulo m H2 k))).
+induction Hr.
+generalize (sigma_euclid k m H2); intros.
+induction H5.
+split.
+set (y := proj1_sig (modulo m H2 k)).
+rewrite H5.
+unfold y.
+rewrite H3.
+simpl.
+ring.
+generalize (lt_le_S _ _ H4); intros.
+generalize (gt_le_S _ _ H6); intros.
+generalize (mult_le_compat_r _ _ m H7); intros.
+generalize (plus_le_compat _ _ _ _ H9 H8); intros.
+simpl in H10.
+apply lt_le_trans with (r * m + (S (proj1_sig (modulo m H2 k)))).
+intuition.
+apply plus_le_reg_l with m.
+rewrite plus_assoc.
+replace (m + (exp m (S x)) * (m - 1)) with ((exp m x) * (m - 1) * m + m).
+assumption.
+simpl; ring.
+generalize (sigma_euclid k m H2); intros.
+induction H3.
+apply le_S_gt.
+apply lt_n_Sm_le.
+apply lt_n_S.
+apply quotient_lt_dividend; intuition.
+apply quotient_gt_0.
+intuition.
+
+intros gtmk H1.
+exists 0.
+exists (k - 1).
+split.
+simpl.
+rewrite <- pred_of_minus.
+rewrite <- S_pred with k 0; intuition.
+simpl.
+rewrite plus_0_r.
+do 2 (rewrite <- pred_of_minus).
+apply lt_S_n.
+rewrite <- S_pred with k 0; intuition.
+rewrite <- S_pred with m 0; intuition.
+Qed.
+
+
