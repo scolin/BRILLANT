@@ -1,0 +1,18 @@
+# Generated automatically from Makefile.ocaml.new.in by configure.
+CURDIR=/home/scolin/tmp/test/cdk-3.02+1
+
+prefix=/usr/local/lib/cdk-3.02+1
+exec_prefix=${prefix}
+
+BINDIR=${exec_prefix}/bin
+LIBDIR=${exec_prefix}/lib
+MANDIR=${prefix}/man
+
+OCAMLLIB=$(LIBDIR)/ocaml-3.02+1
+
+WITH_PTHREAD=-with-pthread
+
+OCAML_SRC=$(CURDIR)/tools/ocaml
+CAMLP4_SRC=$(CURDIR)/tools/camlp4
+
+STATIC_CURSES=-static-curses /usr/lib/libcurses.a

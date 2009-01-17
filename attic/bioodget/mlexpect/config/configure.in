@@ -1,0 +1,936 @@
+AC_REVISION($Revision: 1.56 $)
+AC_PREREQ(2.0)
+AC_INIT(Makefile.config.new.in)
+AC_CONFIG_HEADER(config.h)
+
+touch install-sh
+
+AC_CANONICAL_HOST
+
+CDKVERSION=`sh ocaml.version`
+AC_PREFIX_DEFAULT(/usr/local/lib/cdk-`sh ocaml.version`)
+
+AC_PROG_AWK
+AC_SUBST(AR)
+AC_CHECK_PROGS(AR, ar aal, ar)
+AC_PROG_CC
+AC_EXEEXT
+AC_PROG_CPP
+
+AC_PROG_RANLIB
+
+# Sizes of various common basic types
+AC_CHECK_SIZEOF(int)
+AC_CHECK_SIZEOF(long)
+AC_CHECK_SIZEOF(void *)
+AC_CHECK_SIZEOF(char)
+AC_CHECK_SIZEOF(short)
+AC_CHECK_SIZEOF(float)
+AC_CHECK_SIZEOF(double)
+
+AC_PATH_XTRA
+ALL_X_LIBS="$X_LIBS  -lXaw -lXmu -lXt -lXext -lX11 $X_PRE_LIBS $X_EXTRA_LIBS"
+WITH_X="$X_LIBS $X_PRE_LIBS -lX11 $X_EXTRA_LIBS"
+
+########################################
+###############  dlopen stuff  #########
+########################################
+
+echo "******************* dlopen *************************"
+
+AC_LIBTOOL_DLOPEN
+AC_PROG_LIBTOOL
+
+AC_MSG_CHECKING(shared extension) 
+case $ac_sys_system in
+	hp*|HP*)   SHARED_EXT=.sl;;
+	CYGWIN*)   SHARED_EXT=.dll;;
+	*)	  SHARED_EXT=.so;; 
+esac
+AC_MSG_RESULT($SHARED_EXT)
+
+# Dynamic linking for SunOS/Solaris and SYSV
+AC_CHECK_LIB(dl, dlopen, [AC_DEFINE(WITH_LIBDL)
+     SHARED_LIBS="-ldl"]) 
+# Dynamic linking for HP-UX
+AC_CHECK_LIB(dld, shl_load, [AC_DEFINE(WITH_LIBDLD)
+     SHARED_LIBS="-ldld"])	
+
+COMPILE_DLOPEN=yes
+AC_CHECK_HEADERS(dlfcn.h,,[COMPILE_DLOPEN=no])
+
+AC_MSG_CHECKING(compile dlopen)
+if test "$COMPILE_DLOPEN" = "yes"; then
+  ALLLIBS="$ALLLIBS dlopen"
+  AC_MSG_RESULT(yes)
+else
+  BADLIBS="$BADLIBS dlopen"
+  AC_MSG_RESULT(no)
+fi
+
+
+########################################
+###############  mlexpect   stuff  #########
+########################################
+
+echo "******************* mlexpect *************************"
+COMPILE_EXPECT=yes
+
+AC_CHECK_HEADERS(sys/sysmacros.h)
+AC_CHECK_FUNCS(grantpt unlockpt ptsname)
+ITZ_SYS_PTY
+if test x${itz_cv_sys_pty} = xyes ; then
+    AC_DEFINE(HAVE_DEV_PTMX)
+else
+    ITZ_SYS_DEV_MAJOR(ptyp0)
+    if test x${itz_cv_sys_dev_major_ptyp0} = x ; then
+        AC_DEFINE(CONFIGURED_PTY_MAJOR,you lose)
+    else
+        AC_DEFINE_UNQUOTED(CONFIGURED_PTY_MAJOR,${itz_cv_sys_dev_major_ptyp0})
+    fi
+fi
+
+
+AC_MSG_CHECKING(need pt_chmod)
+
+if test x${ac_cv_func_grantpt} = xno && test x${itz_cv_sys_pty} = xno; then
+    PT_CHMOD=pt_chmod
+    AC_MSG_RESULT(yes)
+else
+    PT_CHMOD=
+    AC_MSG_RESULT(no)
+fi
+
+
+AC_MSG_CHECKING(compile mlexpect)
+
+if test "$COMPILE_EXPECT" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS mlexpect"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS mlexpect"
+fi
+
+
+########################################
+###############  unix2   stuff  #########
+########################################
+
+echo "******************* unix2 *************************"
+AC_CHECK_HEADER(fnmatch.h,[HAS_FNMATCH=yes])
+AC_CHECK_HEADER(wordexp.h,[HAS_WORDEXP=yes])
+AC_CHECK_HEADER(glob.h,[HAS_GLOB=yes])
+
+AC_SUBST(HAS_GLOB)
+AC_SUBST(HAS_WORDEXP)
+AC_SUBST(HAS_FNMATCH)
+
+########################################
+###############  mmap   stuff  #########
+########################################
+
+echo "******************* mmap *************************"
+COMPILE_MMAP=yes
+AC_CHECK_HEADERS(fcntl.h,,[COMPILE_MMAP=no])
+AC_CHECK_HEADERS(unistd.h,,[COMPILE_MMAP=no])
+AC_CHECK_HEADERS(sys/mman.h,,[COMPILE_MMAP=no])
+AC_CHECK_HEADERS(sys/types.h,,[COMPILE_MMAP=no])
+AC_CHECK_HEADERS(sys/stat.h,,[COMPILE_MMAP=no])
+
+AC_MSG_CHECKING(compile mmap)
+
+if test "$COMPILE_MMAP" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS mmap"
+else
+  AC_MSG_RESULT(yes)
+  HAS_MMAP=true
+  ALLLIBS="$ALLLIBS mmap"
+fi
+AC_SUBST(HAS_MMAP)
+
+########################################
+###############  zlib   stuff  #########
+########################################
+
+echo "******************* zlib *************************"
+COMPILE_ZLIB=yes
+AC_CHECK_HEADERS(zlib.h,,[COMPILE_ZLIB=no])
+AC_CHECK_LIB(z,gzopen,[ZLIBS=-lz])
+
+COMPILE_BZLIB=yes
+AC_CHECK_HEADERS(bzlib.h,,[COMPILE_BZLIB=no])
+AC_CHECK_LIB(bz2,bzReadOpen,[ZLIBS="$ZLIBS -lbz2"])
+
+AC_MSG_CHECKING(compile zlib)
+
+if test "$COMPILE_ZLIB" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS zlib"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS zlib"
+
+  if test "$COMPILE_BZLIB" = "yes"; then
+    SUPPORT_BZ=true
+  fi  
+fi
+
+AC_SUBST(SUPPORT_BZ)
+AC_SUBST(ZLIBS)
+
+########################################
+###############  plot   stuff  #########
+########################################
+
+echo "******************* plot *************************"
+COMPILE_PLOT=yes
+AC_CHECK_HEADERS(plot.h,,[COMPILE_PLOT=no])
+
+AC_MSG_CHECKING(compile plot)
+
+if test "$COMPILE_PLOT" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS plot"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS plot"
+fi
+
+########################################
+###############  libpq   stuff  #########
+########################################
+
+echo "******************* libpq *************************"
+COMPILE_LIBPQ=yes
+AC_CHECK_HEADERS(pgsql/libpq-fe.h,,[COMPILE_LIBPQ=no])
+AC_CHECK_HEADERS(pgsql/libpq/libpq-fs.h,,[COMPILE_LIBPQ=no])
+
+AC_MSG_CHECKING(compile libpq)
+
+if test "$COMPILE_LIBPQ" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS libpq"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS libpq"
+fi
+
+########################################
+###############  xlib   stuff  #########
+########################################
+
+echo "******************* xlib *************************"
+COMPILE_XLIB=yes
+AC_CHECK_HEADERS(sys/time.h,,[COMPILE_XLIB=no])
+AC_CHECK_HEADERS(sys/select.h,,[COMPILE_XLIB=no])
+AC_CHECK_HEADERS(sys/types.h,,[COMPILE_XLIB=no])
+
+AC_MSG_CHECKING(compile xlib)
+
+if test "$COMPILE_XLIB" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS xlib"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS xlib"
+fi
+
+
+#####################################################
+###############          lablgl             #########
+#####################################################
+
+echo "******************* lablgl *************************"
+
+OLDCPP=$CPPFLAGS
+CPPFLAGS="$CPPFLAGS -I /usr/X11R6/include"
+COMPILE_LABLGL=yes
+AC_CHECK_HEADERS(GL/gl.h,,[COMPILE_LABLGL=no])
+AC_CHECK_HEADERS(GL/glu.h,,[COMPILE_LABLGL=no])
+AC_CHECK_HEADERS(tcl.h,,[COMPILE_LABLGL=no])
+AC_CHECK_HEADERS(tk.h,,[COMPILE_LABLGL=no])
+AC_CHECK_HEADERS(GL/glx.h,,[COMPILE_LABLGL=no])
+CPPFLAGS=$OLDCPP
+
+AC_MSG_CHECKING(compile lablgl)
+
+if test "$COMPILE_LABLGL" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS lablgl"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS lablgl"
+  LABLGL=lablgl
+fi
+AC_SUBST(LABLGL)
+
+
+#####################################################
+###############          camltk            #########
+#####################################################
+
+echo "******************* camltk *************************"
+
+COMPILE_CAMLTK=yes
+
+dnl builtin rule for X
+TK_LIBS="$X_LIBS $X_PRE_LIBS -lX11 $X_EXTRA_LIBS"
+
+AC_CHECK_HEADERS(X11/Xlib.h,,[COMPILE_CAMLTK=no])
+AC_CHECK_HEADERS(tcl.h,,[COMPILE_CAMLTK=no])
+AC_CHECK_HEADERS(tk.h,,[COMPILE_CAMLTK=no])
+
+AC_CHECK_LIB(dl, dlopen, TK_LIBS="-ldl $TK_LIBS")
+
+AC_MSG_CHECKING(Tcl and Tk libraries)
+AC_MSG_RESULT()
+
+tclany="tcl$LIBEXT"
+tcl75="tcl75$LIBEXT"
+tcl75d="tcl7.5$LIBEXT"
+tcl76="tcl76$LIBEXT"
+tcl76d="tcl7.6$LIBEXT"
+tcl80="tcl80$LIBEXT"
+tcl80d="tcl8.0$LIBEXT"
+tcl81d="tcl8.1$LIBEXT"
+tcl82d="tcl8.2$LIBEXT"
+tcl83d="tcl8.3$LIBEXT"
+
+dnl We use Tcl_GetFile to be sure to get version >= 7.5
+dnl But for 8.0, it doesn't work anymore. Use Tcl_GetObjResult.
+dnl This still fails if tcl.so and tk.so are for 8.0.
+dnl use X_EXTRA_LIBS to get -lnsl and -lsocket on Solaris
+
+AC_CHECK_LIB($tclany, Tcl_GetObjResult, TK_LIBS="-l$tclany $TK_LIBS",
+AC_CHECK_LIB($tcl83d, Tcl_GetObjResult, TK_LIBS="-l$tcl83d $TK_LIBS",
+ AC_CHECK_LIB($tcl82d, Tcl_GetObjResult, TK_LIBS="-l$tcl82d $TK_LIBS",
+  AC_CHECK_LIB($tcl81d, Tcl_GetObjResult, TK_LIBS="-l$tcl81d $TK_LIBS",
+   AC_CHECK_LIB($tcl80, Tcl_GetObjResult, TK_LIBS="-l$tcl80 $TK_LIBS",
+    AC_CHECK_LIB($tcl80d, Tcl_GetObjResult, TK_LIBS="-l$tcl80d $TK_LIBS",
+     AC_CHECK_LIB($tcl76, Tcl_GetFile, TK_LIBS="-l$tcl76 $TK_LIBS",
+      AC_CHECK_LIB($tcl76d, Tcl_GetFile, TK_LIBS="-l$tcl76d $TK_LIBS",
+       AC_CHECK_LIB($tcl75, Tcl_GetFile, TK_LIBS="-l$tcl75 $TK_LIBS",
+        AC_CHECK_LIB($tcl75d, Tcl_GetFile, TK_LIBS="-l$tcl75d $TK_LIBS",
+         AC_CHECK_LIB(tcl$LIBEXT, Tcl_GetFile, TK_LIBS="-ltcl$LIBEXT $TK_LIBS",
+           [COMPILE_CAMLTK=no],
+          $X_EXTRA_LIBS -lm),
+         $X_EXTRA_LIBS -lm),
+        $X_EXTRA_LIBS -lm),
+       $X_EXTRA_LIBS -lm),
+      $X_EXTRA_LIBS -lm),
+     $X_EXTRA_LIBS -lm),
+    $X_EXTRA_LIBS -lm),
+   $X_EXTRA_LIBS -lm),
+  $X_EXTRA_LIBS -lm),
+$X_EXTRA_LIBS -lm),
+$X_EXTRA_LIBS -lm)
+
+tkany="tk$LIBEXT"
+tk83d="tk8.3$LIBEXT"
+tk82d="tk8.2$LIBEXT"
+tk81d="tk8.1$LIBEXT"
+tk80d="tk8.0$LIBEXT"
+tk80="tk80$LIBEXT"
+tk42="tk42$LIBEXT"
+tk42d="tk4.2$LIBEXT"
+tk41="tk41$LIBEXT"
+tk41d="tk4.1$LIBEXT"
+
+
+dnl We use Tk_SetGrid to be sure to get version >= 4.1
+dnl X_CFLAGS is need if includes are not in /usr/include/X11
+
+oldlibs=$LIBS
+LIBS=$TK_LIBS
+AC_CHECK_LIB($tkany, Tk_SetGrid, TK_LIBS="-l$tkany $TK_LIBS",
+AC_CHECK_LIB($tk83d, Tk_SetGrid, TK_LIBS="-l$tk83d $TK_LIBS",
+ AC_CHECK_LIB($tk82d, Tk_SetGrid, TK_LIBS="-l$tk82d $TK_LIBS",
+  AC_CHECK_LIB($tk81d, Tk_SetGrid, TK_LIBS="-l$tk81d $TK_LIBS",
+   AC_CHECK_LIB($tk80, Tk_SetGrid, TK_LIBS="-l$tk80 $TK_LIBS",
+    AC_CHECK_LIB($tk80d, Tk_SetGrid, TK_LIBS="-l$tk80d $TK_LIBS",
+     AC_CHECK_LIB($tk42, Tk_SetGrid, TK_LIBS="-l$tk42 $TK_LIBS",
+      AC_CHECK_LIB($tk42d, Tk_SetGrid, TK_LIBS="-l$tk42d $TK_LIBS",
+       AC_CHECK_LIB($tk41, Tk_SetGrid, TK_LIBS="-l$tk41 $TK_LIBS",
+        AC_CHECK_LIB($tk41d, Tk_SetGrid, TK_LIBS="-l$tk41d $TK_LIBS",
+         AC_CHECK_LIB(tk$LIBEXT, Tk_SetGrid, TK_LIBS="-ltk$LIBEXT $TK_LIBS",
+          [COMPILE_CAMLTK=no],
+          $X_CFLAGS $WITH_X -lm),
+         $X_CFLAGS $WITH_X -lm),
+        $X_CFLAGS $WITH_X -lm),
+       $X_CFLAGS $WITH_X -lm),
+      $X_CFLAGS $WITH_X -lm),
+     $X_CFLAGS $WITH_X -lm),
+    $X_CFLAGS $WITH_X -lm),
+   $X_CFLAGS $WITH_X -lm),
+  $X_CFLAGS $WITH_X -lm),
+  $X_CFLAGS $WITH_X -lm),
+ $X_CFLAGS $WITH_X -lm)
+LIBS=$oldlibs
+
+AC_MSG_CHECKING(compile camltk)
+
+if test "$COMPILE_CAMLTK" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS camlk"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS camltk"
+fi
+
+
+#####################################################
+###############          javatool           #########
+#####################################################
+
+echo "******************* javatool *************************"
+
+AC_CHECK_PROG(JAVA, java, java, )
+AC_CHECK_PROG(JAVAC, javac, javac, )
+
+#####################################################
+###############          lablgtk            #########
+#####################################################
+
+echo "******************* lablgtk *************************"
+
+AC_CHECK_PROG(GTK_CONFIG, gtk-config, gtk-config, no)
+AC_MSG_CHECKING(compile lablgtk)
+if test "$GTK_CONFIG" = "no"; then
+        HAS_GTK=
+        AC_MSG_RESULT(no)
+        BADLIBS="$BADLIBS lablgtk mlgtk"
+else
+        HAS_GTK=yes
+        GTK_LIBS=`$GTK_CONFIG --libs`
+        GTK_CFLAGS=`$GTK_CONFIG --cflags`
+        GTK_VERSION=`$GTK_CONFIG --version`
+        ALLLIBS="$ALLLIBS lablgtk mlgtk"
+        AC_MSG_RESULT(yes)
+ 
+  CPPFLAGS=$GTK_CFLAGS
+  LABLGTK_GL=yes
+  USE_GL=yes
+  AC_CHECK_HEADERS(gtkgl/gtkglarea.h,,[LABLGTK_GL=
+     USE_GL=no])
+  AC_MSG_CHECKING(lablgtk with GL)
+  AC_MSG_RESULT($USE_GL)
+
+  USE_GNOME=yes
+  LABLGTK_GNOME=yes
+  AC_CHECK_HEADERS(gtk-xmhtml/gtk-xmhtml.h,,[LABLGTK_GNOME=
+     USE_GNOME=no])
+  AC_MSG_CHECKING(lablgtk with Gnome)
+  AC_MSG_RESULT($USE_GNOME)
+
+  LABLGTK_GLADE=yes
+  USE_GLADE=yes
+  AC_CHECK_HEADERS(glade/glade.h,,[LABLGTK_GLADE=
+    USE_GLADE=no])
+  AC_MSG_CHECKING(lablgtk with Glade)
+  AC_MSG_RESULT($USE_GLADE)
+  CPPFLAGS=$OLDCPP
+fi
+
+########################################
+###############  camlimages   stuff  #########
+########################################
+
+echo "******************* camlimages *************************"
+
+dnl try to find your compiler package
+AC_MSG_CHECKING(your compiler package)
+
+NOLABEL=""
+WITHLABEL=-labels
+
+SUPPORTED="bmp"
+
+if test "$HAS_GTK" = "yes"; then
+    SUPPORT_LABLGTK="true"
+    SUPPORTED="$SUPPORTED img_gtk"
+fi
+
+dnl Checks word size
+AC_CHECK_SIZEOF(long)
+WORD_SIZE=$ac_cv_sizeof_long
+
+RGBTXT="not found"
+
+dnl Checking -lm
+AC_CHECK_LIB(m, floor)
+dnl Checking -lungif or -lgif
+AC_CHECK_LIB(gif, DGifOpenFileName, 
+	LIBGIF="-lgif";
+	SUPPORT_GIF="true", 
+  AC_CHECK_LIB(ungif, DGifOpenFileName, 
+	LIBGIF="-lungif";
+	SUPPORT_GIF="true", SUPPORT_GIF="false",
+	$WITH_X), $WITH_X)
+
+dnl Checking -lungif/-lgif bug is fixed
+
+if test $SUPPORT_GIF = "true" ; then
+  AC_MSG_CHECKING(-lungif/-lgif bug is fixed)
+
+  LDFLAGS="$LIBGIF $WITH_X"
+  AC_TRY_RUN(
+#include <stdio.h>
+#include <gif_lib.h>
+main()
+{
+  EGifSetGifVersion("89a");
+  return 0;
+}
+, AC_DEFINE(HAVE_GIF) SUPPORTED="$SUPPORTED gif"; AC_MSG_RESULT(ok)
+, [
+  AC_MSG_RESULT(with bug);
+  echo "**************** ERROR ******************"
+  echo "your libungif/libgif is too buggy; try to compile it";
+  echo " with a gcc option -fwritable-strings";
+  echo "*****************************************"; 
+  AC_ARG_WITH(gif, [  --with-gif	  force compilation of GIF library], 
+  [
+    if test "$with_gif" = "yes"; then 
+      echo "Compiling read-only gif support"
+      AC_DEFINE(HAVE_GIF) 
+      SUPPORTED="$SUPPORTED gif"
+      AC_DEFINE(BOGUS_LIBGIF)
+    else
+      SUPPORT_GIF="false"
+    fi
+  ])])
+fi 
+
+dnl Checking -lpng
+AC_CHECK_LIB(png, png_create_read_struct, 
+	AC_DEFINE(HAVE_PNG) LIBPNG="-lpng -lz"; SUPPORTED="$SUPPORTED png";
+	SUPPORT_PNG="true", SUPPORT_PNG="false", 
+	-lz )
+dnl Checking -ljpeg
+AC_CHECK_LIB(jpeg, jpeg_read_header, 
+	AC_DEFINE(HAVE_JPEG) LIBJPEG="-ljpeg"; SUPPORTED="$SUPPORTED jpeg";
+	SUPPORT_JPEG="true", SUPPORT_JPEG="false" )
+dnl Checking -ltiff
+AC_CHECK_LIB(tiff, TIFFOpen, 
+	AC_DEFINE(HAVE_TIFF) LIBTIFF="-ltiff"; SUPPORTED="$SUPPORTED tiff";
+	SUPPORT_TIFF="true", SUPPORT_TIFF="false" )
+dnl Checking xpm.h -lxpm
+AC_CHECK_HEADER(X11/xpm.h,
+        AC_CHECK_LIB(Xpm, XpmReadFileToXpmImage, 
+	        AC_DEFINE(HAVE_XPM) LIBXPM="-lXpm"; 
+	        SUPPORTED="$SUPPORTED xpm"; PATH_RGB_TXT="$x_libraries/X11/rgb.txt";
+	        SUPPORT_XPM="true", SUPPORT_XPM="false", 
+	        $X_CFLAGS $WITH_X ),
+        SUPPORT_XPM="false")
+
+FORCE_FREETYPE1="false"
+AC_ARG_WITH(freetype1, [  --with-freetype1	  create a library with freetype1],
+    if test "$with_freetype1" = "yes"; then 
+	  FORCE_FREETYPE1="true"
+    fi )
+
+SUPPORT_FREETYPE="false"
+
+dnl Checking Freetype2:
+AC_PATH_PROG(PATH_FREETYPE_CONFIG, freetype-config, "nope")
+if test "X$PATH_FREETYPE_CONFIG" != "Xnope" -a $FORCE_FREETYPE1 != "true"; then
+  AC_DEFINE(HAVE_FREETYPE)
+  AC_DEFINE(HAVE_FREETYPE2)
+  LIBFREETYPE=`freetype-config --libs`
+  INCLUDE_FREETYPE=`freetype-config --cflags`
+  SUPPORT_FREETYPE="true"
+  SUPPORT_FREETYPE2="true"
+else
+  SUPPORT_FREETYPE2="false"
+fi
+ 
+if test "X$SUPPORT_FREETYPE" = "Xfalse" ; then
+  dnl Checking Freetype1:
+  AC_CHECK_LIB(ttf, TT_Init_FreeType,
+  	  AC_CHECK_HEADER(freetype.h,
+  		  AC_DEFINE(HAVE_FREETYPE) LIBFREETYPE="-lttf"; 
+  		  SUPPORT_FREETYPE="true", 
+  	  AC_CHECK_HEADER(/usr/include/freetype/freetype.h,
+  		  AC_DEFINE(HAVE_FREETYPE) LIBFREETYPE="-lttf"; 
+  		  SUPPORT_FREETYPE="true";
+  		  INCLUDE_FREETYPE="-I /usr/include/freetype", 
+  	  AC_CHECK_HEADER(/usr/local/include/freetype.h,
+  		  AC_DEFINE(HAVE_FREETYPE) LIBFREETYPE="-lttf"; 
+  		  SUPPORT_FREETYPE="true";
+  		  INCLUDE_FREETYPE="-I /usr/local/include/", 
+  	  AC_CHECK_HEADER(/usr/local/include/freetype/freetype.h,
+  		  AC_DEFINE(HAVE_FREETYPE) LIBFREETYPE="-lttf"; 
+  		  SUPPORT_FREETYPE="true";
+  		  INCLUDE_FREETYPE="-I /usr/local/include/freetype", 
+  
+  		  SUPPORT_FREETYPE="false")))))
+fi
+
+
+dnl Creating freetype symlink
+rm -rf freetype
+if test "$SUPPORT_FREETYPE2" = "true"; then
+  SUPPORTED="$SUPPORTED freetype2";
+  FREETYPE=freetype2
+elif test "$SUPPORT_FREETYPE" = "true"; then
+  FREETYPE=freetype1
+  SUPPORTED="$SUPPORTED freetype1";
+fi
+
+
+dnl Checking gs:
+AC_PATH_PROG(PATH_GS, gs, "nope") 
+if test "X$PATH_GS" != "Xnope" ; then
+  SUPPORTED="$SUPPORTED ps"
+  SUPPORT_PS="true"
+fi
+
+dnl Checks for header files.
+AC_CHECK_HEADERS(fcntl.h sys/time.h)
+
+dnl Checks for typedefs, structures, and compiler characteristics.
+AC_TYPE_SIZE_T
+
+dnl Checks for library functions.
+AC_HEADER_STDC
+AC_TYPE_SIGNAL
+
+dnl Substitute variables
+
+AC_SUBST(SUPPORTED)
+AC_SUBST(LIBGIF)
+AC_SUBST(LIBBMP)
+AC_SUBST(LIBJPEG)
+AC_SUBST(LIBTIFF)
+AC_SUBST(LIBFREETYPE)
+AC_SUBST(LIBPNG)
+AC_SUBST(LIBXPM)
+AC_SUBST(LIBXVTHUMB)
+AC_SUBST(LIBPPM)
+AC_SUBST(LIBPS)
+
+AC_SUBST(SUPPORT_GIF)
+AC_SUBST(SUPPORT_PNG)
+AC_SUBST(SUPPORT_JPEG)
+AC_SUBST(SUPPORT_TIFF)
+AC_SUBST(SUPPORT_FREETYPE)
+AC_SUBST(SUPPORT_FREETYPE2)
+AC_SUBST(SUPPORT_PS)
+AC_SUBST(SUPPORT_LABLGTK)
+AC_SUBST(PATH_RGB_TXT)
+AC_SUBST(PATH_GS)
+AC_SUBST(WORD_SIZE)
+
+AC_SUBST(INCLUDE_FREETYPE)
+
+#####################################################
+###############          pthread            #########
+#####################################################
+
+echo "******************* pthread *************************"
+
+# It should be possible to compile with pthreads for native code, and
+# without for byte-code ...
+
+WITH_PTHREAD=
+CPPFLAGS=
+COMPILE_PTHREAD=yes
+AC_CHECK_HEADERS(pthread.h,,[COMPILE_PTHREAD=no])
+AC_CHECK_HEADERS(errno.h,,[COMPILE_PTHREAD=no])
+AC_CHECK_HEADERS(string.h,,[COMPILE_PTHREAD=no])
+AC_CHECK_HEADERS(signal.h,,[COMPILE_PTHREAD=no])
+AC_CHECK_HEADERS(sys/time.h,,[COMPILE_PTHREAD=no])
+CPPFLAGS=
+
+AC_ARG_WITH(pthread, --with-pthread, [
+  case $withval in
+    yes)  ;;
+    no) COMPILE_PTHREAD=no;;
+    *)  COMPILE_PTHREAD=no
+  esac
+    ])
+
+
+AC_MSG_CHECKING(compile with pthreads)
+
+if test "$COMPILE_PTHREAD" = "no"; then
+  AC_MSG_RESULT(no)
+else
+  AC_MSG_RESULT(yes)
+  WITH_PTHREAD="-with-pthread"
+fi
+
+
+#####################################################
+###############          ODBC               #########
+#####################################################
+
+echo "******************* odbc *************************"
+
+COMPILE_ODBC=no
+ODBC_TARGETS=
+
+MYSQL_ODBCINCLUDE=/export/GNU/mysql/include
+COMPILE_MYSQL=yes
+AC_CHECK_HEADER($MYSQL_ODBCINCLUDE/iodbc.h,,[COMPILE_MYSQL=no])
+AC_CHECK_HEADER($MYSQL_ODBCINCLUDE/isql.h,,[COMPILE_MYSQL=no])
+AC_CHECK_HEADER($MYSQL_ODBCINCLUDE/isqlext.h,,[COMPILE_MYSQL=no])
+
+AC_MSG_CHECKING(compile ODBC for MySQL)
+
+if test "$COMPILE_MYSQL" = "no"; then
+  AC_MSG_RESULT(no)
+else
+  AC_MSG_RESULT(yes)
+  COMPILE_ODBC=yes
+  ODBC_TARGETS=MYSQL
+fi
+
+
+POSTGRES_ODBCINCLUDE=/usr/include/pgsql/iodbc
+COMPILE_POSTGRES=yes
+AC_CHECK_HEADER($POSTGRES_ODBCINCLUDE/iodbc.h,,[COMPILE_POSTGRES=no])
+AC_CHECK_HEADER($POSTGRES_ODBCINCLUDE/isql.h,,[COMPILE_POSTGRES=no])
+AC_CHECK_HEADER($POSTGRES_ODBCINCLUDE/isqlext.h,,[COMPILE_POSTGRES=no])
+
+AC_MSG_CHECKING(compile ODBC for Postgres)
+
+if test "$COMPILE_POSTGRES" = "no"; then
+  AC_MSG_RESULT(no)
+else
+  AC_MSG_RESULT(yes)
+  COMPILE_ODBC=yes
+  ODBC_TARGETS=POSTGRES
+fi
+
+
+OPENINGRES_ODBCINCLUDE=/export/GNU/odbc/include
+COMPILE_OPENINGRES=yes
+AC_CHECK_HEADER($OPENINGRES_ODBCINCLUDE/sqlext.h,,[COMPILE_OPENINGRES=no])
+
+AC_MSG_CHECKING(compile ODBC for OpenIngres)
+
+if test "$COMPILE_OPENINGRES" = "no"; then
+  AC_MSG_RESULT(no)
+else
+  AC_MSG_RESULT(yes)
+  COMPILE_ODBC=yes
+  ODBC_TARGETS=OPENINGRES
+fi
+
+
+DB2_ODBCINCLUDE=/usr/IBMdb2/V7.1/include
+COMPILE_DB2=yes
+AC_CHECK_HEADER($DB2_ODBCINCLUDE/sqlcli1.h,,[COMPILE_DB2=no])
+
+AC_MSG_CHECKING(compile ODBC for DB2)
+
+if test "$COMPILE_DB2" = "no"; then
+  AC_MSG_RESULT(no)
+else
+  AC_MSG_RESULT(yes)
+  COMPILE_ODBC=yes
+  ODBC_TARGETS=DB2
+fi
+
+
+
+AC_MSG_CHECKING(compile ODBC)
+
+if test "$COMPILE_ODBC" = "no"; then
+  AC_MSG_RESULT(no)
+  BADLIBS="$BADLIBS odbc"
+else
+  AC_MSG_RESULT(yes)
+  ALLLIBS="$ALLLIBS odbc"
+fi
+
+
+
+###########################################################
+###############          documentation            #########
+###########################################################
+
+echo "******************* documentation tools ******************"
+
+AC_CHECK_PROG(MAKEINFO, makeinfo, makeinfo)
+
+# Why doesn't the texi2info command of emacs work ?
+#if test "X$MAKEINFO" = "X"; then
+#  AC_CHECK_PROG(MAKEINFO, emacs, emacs)
+#fi
+
+AC_CHECK_PROG(TEXIHTML, texi2html, texi2html)
+AC_CHECK_PROG(TEXIDVI, texi2dvi, texi2dvi)
+if test "X$TEXIDVI" = "X"; then
+  AC_CHECK_PROG(TEXIDVI, tex, tex)  
+  AC_CHECK_PROG(TEXIPDF, pdftex, pdftex)  
+fi
+AC_CHECK_PROG(DVIPS, dvips, dvips)
+AC_CHECK_PROG(TEXIPDF, texi2pdf, texi2pdf)
+
+AC_SUBST(MAKEINFO)
+AC_SUBST(TEXIHTML)
+AC_SUBST(TEXIDVI)
+AC_SUBST(DVIPS)
+AC_SUBST(TEXIPDF)
+
+################################################################
+###############    Objective-Caml install            ###########
+################################################################
+
+echo "******************* ocaml config *************************"
+
+CURDIR=`cd ..;pwd`
+
+AC_MSG_CHECKING(Ocaml version)
+AC_MSG_RESULT($CDKVERSION)
+
+CAMLP4_TGZ='$(CURDIR)/sources/camlp4.tar.gz'
+CAMLP4_SRC='$(CURDIR)/tools/camlp4'
+
+OCAML_TGZ='$(CURDIR)/sources/ocaml.tar.gz'
+OCAML_SRC='$(CURDIR)/tools/ocaml'
+
+AC_MSG_CHECKING(Use libcurses.a)
+OLD_LIBS="$LIBS"
+LIBS="/usr/lib/libcurses.a"
+AC_TRY_LINK(,
+  tgetent();
+  tgetstr();
+  tgetnum();
+  tputs();
+,[STATIC_CURSES="-static-curses /usr/lib/libcurses.a"
+   AC_MSG_RESULT(yes)
+], [
+AC_MSG_RESULT(no)
+STATIC_CURSES=])
+LIBS=$OLD_LIBS
+
+AC_SUBST(STATIC_CURSES)
+
+COMPILE_OPT=opt
+AC_ARG_WITH(opt, --without-opt, [
+  case $withval in
+    no) COMPILE_OPT="" ;;
+    *) ;;
+  esac
+  ])
+
+AC_MSG_CHECKING(compile native code)
+if test "$COMPILE_OPT" = "opt"; then
+  TOOL_START=
+  TOOL_EXT=opt
+  TOOL_EXE=exe
+  OCAMLC=ocamlc.opt
+  OCAMLOPT=ocamlopt.opt
+  OCAMLLEX=ocamllex.opt
+  AC_MSG_RESULT(yes)
+else
+  TOOL_START=ocamlrun
+  TOOL_EXT=byte
+  TOOL_EXE=out
+  OCAMLC='ocamlrun ocamlc'
+  OCAMLOPT='ocamlrun ocamlopt'
+  OCAMLLEX='ocamlrun ocamllex'
+  AC_MSG_RESULT(no)
+fi
+
+CAMLP4=camlp4
+CDK_CONFIG="$TOOL_START cdk_config"
+CDK_DOC="$TOOL_START cdk_doc"
+
+OCAMLRUN=ocamlrun
+OCAMLYACC=ocamlyacc
+OCAMLDEP='ocamlrun ocamldep'
+
+###########################################################
+###############          substitutions            #########
+###########################################################
+
+echo "******************* generating files ******************"
+
+# programs
+AC_SUBST(OCAMLRUN)
+AC_SUBST(OCAMLC)
+AC_SUBST(OCAMLOPT)
+AC_SUBST(OCAMLLEX)
+AC_SUBST(OCAMLYACC)
+AC_SUBST(OCAMLDEP)
+AC_SUBST(OCAMLMKTOP)
+
+#versions
+AC_SUBST(CDKVERSION)
+AC_SUBST(CVSROOT)
+
+AC_SUBST(RANLIB)
+
+AC_SUBST(CURDIR)
+AC_SUBST(CAMLP4)
+AC_SUBST(CAMLP4_TGZ)
+AC_SUBST(CAMLP4_SRC)
+AC_SUBST(OCAML_TGZ)
+AC_SUBST(OCAML_SRC)
+
+AC_SUBST(WITH_PTHREAD)
+
+AC_SUBST(CDK_CONFIG)
+AC_SUBST(CDK_DOC)
+
+AC_SUBST(GTK_LIBS)
+AC_SUBST(GTK_CFLAGS)
+
+AC_SUBST(ALLLIBS)
+AC_SUBST(BADLIBS)
+
+AC_SUBST(TOOL_EXT)
+AC_SUBST(TOOL_START)
+AC_SUBST(TOOL_EXE)
+
+AC_SUBST(ODBC_TARGETS)
+
+AC_SUBST(LABLGTK_GL)
+AC_SUBST(LABLGTK_GNOME)
+AC_SUBST(LABLGTK_GLADE)
+
+AC_SUBST(TK_LIBS)
+
+AC_SUBST(SHARED_LIBS)
+AC_SUBST(PT_CHMOD)
+AC_SUBST(CPP)
+
+AC_SUBST(HAS_GTK)
+
+if test "$SUPPORT_GIF" = "true"; then HAS_GIF=true; fi
+if test "$SUPPORT_JPEG" = "true"; then HAS_JPEG=true; fi
+if test "$SUPPORT_TIFF" = "true"; then HAS_TIFF=true; fi
+if test "$SUPPORT_FREETYPE" = "true"; then HAS_FREETYPE=true; fi
+if test "$SUPPORT_PNG" = "true"; then HAS_PNG=true; fi
+if test "$SUPPORT_XPM" = "true"; then HAS_XPM=true; fi
+AC_SUBST(HAS_GIF)
+AC_SUBST(HAS_JPEG)
+AC_SUBST(HAS_TIFF)
+AC_SUBST(HAS_FREETYPE)
+AC_SUBST(HAS_PNG)
+AC_SUBST(HAS_XPM)
+
+AC_SUBST(FREETYPE)
+
+
+AC_SUBST(ALL_X_LIBS)
+# generate output files
+AC_OUTPUT(Makefile.config.new 
+   Makefile.ocaml.new
+   ../tools/cdk_config.ml
+   ../camlimages/corelib/camlimages.ml)
+
+
+diff Makefile.config.new Makefile.config 2> /dev/null > /dev/null || cp -f Makefile.config.new Makefile.config
+
+diff Makefile.ocaml.new Makefile.ocaml 2> /dev/null > /dev/null || cp -f Makefile.ocaml.new Makefile.ocaml
+
+echo
+echo "Will not be compiled:"
+echo "$BADLIBS"

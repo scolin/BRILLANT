@@ -1,0 +1,491 @@
+Beginning interpretation ...
+bbatch>
+h
+
+General commands :
+(cd  ) change_directory  (h   ) help              
+(lrf ) load_res_file     (q   ) quit              
+(v   ) version_print     
+
+Project level commands :
+(arc ) archive             (crp ) create_project      
+(ip  ) infos_project       (op  ) open_project        
+(rp  ) remove_project      (res ) restore             
+(spl ) show_projects_list  
+
+Machine level commands (available after open_project) :
+(af  ) add_file            (b   ) browse              
+(clp ) close_project       (ic  ) infos_component     
+(po  ) pogenerate          (pr  ) prove               
+(rc  ) remove_component    (sml ) show_machines_list  
+(s   ) status              (sg  ) status_global       
+(t   ) typecheck           (u   ) unprove             
+
+bbatch>
+h   cd
+line 2 : missing argument number 1
+bbatch>
+h cd
+change_directory <path>       change current directory
+bbatch>
+cd /home/scolin/work/projets/Brillant/TestB
+bbatch>
+ip huh
+Name : huh
+Database path : /home/scolin/work/projets/Brillant/TestB/huh/bdp
+Translation path : /home/scolin/work/projets/Brillant/TestB/huh/exec
+Manager : scolin
+bbatch>
+ip huh2
+Name : huh2
+Database path : /home/scolin/work/projets/Brillant/TestB/huh2/bdp
+Translation path : /home/scolin/work/projets/Brillant/TestB/huh2/exec
+Manager : scolin
+bbatch>
+rp huh
+bbatch>
+h res
+restore <path_tar> <whole> <project> [<path_project>]     restore a project
+         <path_tar>    path of the archive file
+         <whole (0/1/2)> restore only B sources (0) or
+                       restore B sources and proof files (2)
+                       restore all the project (1)
+         <project>     name of the restored project
+         [<path_project>] path of the project if it does not exist
+bbatch>
+res /home/scolin/work/projets/Brillant/TestB/huh2/bdp     .tar 2 huh3
+/tmp/atelierb.tar
+sources/Bugs.mch
+bdp/Bugs.po
+bdp/Bugs.pmi
+bbatch>
+spl
+
+Printing Project list ...
+
+      huh2
+      huh3
+
+End of Project list
+
+bbatch>
+res /home/scolin/work/projets/Brillant/TestB/huh.tar 2 huh
+/tmp/atelierb.tar
+Cannot Attach project
+Directory /home/scolin/work/projets/Brillant/TestB/bdp is already used
+bbatch>
+rp hh uh3
+bbatch>
+res /home/scolin/work/projets/Brillant/TestB/huh.tar 2 huh
+/tmp/atelierb.tar
+sources/Bugs.mch
+bdp/Bugs.po
+bdp/Bugs.pmi
+bbatch>
+res /home/scolin/work/projets/Brillant/TestB/huh.tar 2 huh3 / /home/scolin/work/projets/Brillant/TestB/bdp   huh3
+/tmp/atelierb.tar
+sources/Bugs.mch
+bdp/Bugs.po
+bdp/Bugs.pmi
+bbatch>
+spl
+
+Printing Project list ...
+
+      huh
+      huh2
+      huh3
+
+End of Project list
+
+bbatch>
+ip huh3
+Name : huh3
+Database path : /home/scolin/work/projets/Brillant/TestB/huh3/bdp
+Translation path : /home/scolin/work/projets/Brillant/TestB/huh3/trad
+Manager : scolin
+bbatch>
+ip huh
+Name : huh
+Database path : /home/scolin/work/projets/Brillant/TestB/bdp
+Translation path : /home/scolin/work/projets/Brillant/TestB/trad
+Manager : scolin
+bbatch>
+h
+
+General commands :
+(cd  ) change_directory  (h   ) help              
+(lrf ) load_res_file     (q   ) quit              
+(v   ) version_print     
+
+Project level commands :
+(arc ) archive             (crp ) create_project      
+(ip  ) infos_project       (op  ) open_project        
+(rp  ) remove_project      (res ) restore             
+(spl ) show_projects_list  
+
+Machine level commands (available after open_project) :
+(af  ) add_file            (b   ) browse              
+(clp ) close_project       (ic  ) infos_component     
+(po  ) pogenerate          (pr  ) prove               
+(rc  ) remove_component    (sml ) show_machines_list  
+(s   ) status              (sg  ) status_global       
+(t   ) typecheck           (u   ) unprove             
+
+bbatch>
+ar  h arc
+archive <project> <path_tar> <whole>      archive a project
+         <project>     project to archive
+         <path_tar>    path of the archive file
+         <whole (0/1/2)> archive only source files (0) or
+                       archive source files and proof files (2)
+
+                       archive all the project (1)
+bbatch>
+arc huh3 /home/scolin/work/projets/Brillant/TestB/huh3.tar 1
+/tmp/atelierb.tar
+sources/Bugs.mch
+bdp/
+bdp/.lib
+bdp/.project
+bdp/Bugs.po
+bdp/Bugs.pmi
+bdp/huh3.db
+trad/
+trad/.project
+bbatch>
+h crp
+create_project <name> <pdb_directory> <lang_directory>
+	create a new project,
+	directories can be relative to current directory
+bbatch>
+crp mah chin /home/scolin/work/projets/Brillant/TestB/bdp   machin/bdp /home/scolin/work/projets/Brillant/TestB/machin/bdp    l /lang    trad
+Cannot Attach project
+Cannot access directory /home/scolin/work/projets/Brillant/TestB/machin/bdp
+bbatch>
+y'a u  n mkdir
+line 23 : unknown command 'y'a'
+bbatch>
+crp machin /home/scolin/work/projets/Brillant/TestB/machin/bdp /home/scolin/work/projets/Brillant/TestB/machin/trad
+Cannot Attach project
+Cannot access directory /home/scolin/work/projets/Brillant/TestB/machin/bdp
+bbatch>
+crp machin /home/scolin/work/projets/Brillant/TestB/machin/bdp /home/scolin/work/projets/Brillant/TestB/machin/trad
+bbatch>
+op huh
+bbatch>
+s
+line 27 : missing argument number 1
+bbatch>
+sml
+
+Printing machine list ...
+
+	Bugs
+
+End of machine list
+
+bbatch>
+s Bugs
+
+Printing the status of Bugs
+
+	Bugs Modified /home/scolin/work/projets/Brillant/TestB/sources/Bugs.mch
+
+End of Printing the status
+bbatch>
+sg
+
+Project status
++-----------+----+-----+-----+-----+-----+-----+
+| COMPONENT | TC | POG | nPO | nUn | %Pr | B0C |
++-----------+----+-----+-----+-----+-----+-----+
+| Bugs      |  - |  -  |     |     |     |  -  |
++-----------+----+-----+-----+-----+-----+-----+
+| TOTAL     |  - |  -  |   0 |   0 | 100 |  -  |
++-----------+----+-----+-----+-----+-----+-----+
+bbatch>
+t Bugs
+
+Type Checking machine Bugs
+
+	Loading referenced machines
+	Checking names clashes
+	Checking CONSTRAINTS clause
+	Checking SEES clause
+	Checking SETS clause
+	Checking PROPERTIES clause
+	Checking ABSTRACT_CONSTANTS clause
+	Checking VARIABLES clause
+	Checking CONCRETE_VARIABLES clause
+	Checking INCLUDES clause
+	Checking USES clause
+	Checking EXTENDS clause
+	Checking promotions 
+	Checking INVARIANT clause
+	Checking gluing invariant
+	Checking ASSERTIONS clause
+	Checking INITIALISATION clause
+	Normalizing Bugs
+	Saving data of component Bugs
+
+End of Type checking
+
+bbatch>
+s Bugs
+
+Printing the status of Bugs
+
+	Bugs TypeChecked /home/scolin/work/projets/Brillant/TestB/sources/Bugs.mch
+
+End of Printing the status
+bbatch>
+af  h af
+add_file <file1> [<file2>] ... [<file7>]  add files to current project
+bbatch>
+af Bugs
+File name Bugs does not have a suffix
+bbatch>
+af Bugs.mch
+File Bugs.mch can't be added, there is already a file with the same name in the project
+(/home/scolin/work/projets/Brillant/TestB/sources/Bugs.mch)
+bbatch>
+sg
+
+Project status
++-----------+----+-----+-----+-----+-----+-----+
+| COMPONENT | TC | POG | nPO | nUn | %Pr | B0C |
++-----------+----+-----+-----+-----+-----+-----+
+| Bugs      | OK |  -  |     |     |     |  -  |
++-----------+----+-----+-----+-----+-----+-----+
+| TOTAL     | OK |  -  |   0 |   0 | 100 |  -  |
++-----------+----+-----+-----+-----+-----+-----+
+bbatch>
+h
+
+General commands :
+(cd  ) change_directory  (h   ) help              
+(lrf ) load_res_file     (q   ) quit              
+(v   ) version_print     
+
+Project level commands :
+(arc ) archive             (crp ) create_project      
+(ip  ) infos_project       (op  ) open_project        
+(rp  ) remove_project      (res ) restore             
+(spl ) show_projects_list  
+
+Machine level commands (available after open_project) :
+(af  ) add_file            (b   ) browse              
+(clp ) close_project       (ic  ) infos_component     
+(po  ) pogenerate          (pr  ) prove               
+(rc  ) remove_component    (sml ) show_machines_list  
+(s   ) status              (sg  ) status_global       
+(t   ) typecheck           (u   ) unprove             
+
+bbatch>
+po Bugs
+pogenerate Bugs 1 ? (yes=return)
+POG##3##["Bugs"]@@Generating proof obligations of Machine Bugs
+POG##6##["AssertionLemmas"]@@\n    AssertionLemmas : 
+POG##8##["novar"]@@.
+POG##8##["novar"]@@.
+POG##8##["novar"]@@.
+POG##8##["novar"]@@.
+POG##8##["novar"]@@.
+POG##8##["novar"]@@.
+POG##8##["novar"]@@.
+
+POG##9##["7"]@@	proof obligations:          7
+POG##10##["0"]@@	obvious proof obligations:  0
+POG##6##["Initialisation"]@@\n    Initialisation : 
+POG##8##["novar"]@@.
+
+POG##9##["0"]@@	proof obligations:          0
+POG##10##["1"]@@	obvious proof obligations:  1
+POG##14##["7"]@@\n    7 proof obligations generated
+POG##15##["1"]@@\n    1 obvious proof obligations generated
+POG##16##["novar"]@@\nGeneration complete
+POG##24##["novar"]@@\nNormalizing...
+POG##17##["novar"]@@\nMerging...
+POG##21##["novar"]@@Done
+bbatch>
+ic Bugs
+SPECIFICATION  --> Bugs
+LOCATION       --> /home/scolin/work/projets/Brillant/TestB/sources/Bugs.mch
+OWNER          --> scolin
+
+bbatch>
+h pr
+prove <name> <force>     call automatic Prover for the component
+	<force> = -3, -2, -1 , 0, 1, 2 or 3 (-1 = Fast, -2 = Replay, -3=User)
+bbatch>
+pr 3   0 B   Bugs 0
+PRV##0##["Bugs"]@@\nProving Bugs
+PRV##1##["0","7"]@@\n  Proof pass 0, still 7 unproved PO
+PRV##6##["AssertionLemmas"]@@    clause AssertionLemmas 
+PRV##7##["1"]@@      PO 1 Proved
+PRV##8##["2"]@@      PO 2 Unproved
+PRV##7##["3"]@@      PO 3 Proved
+PRV##8##["4"]@@      PO 4 Unproved
+PRV##7##["5"]@@      PO 5 Proved
+PRV##7##["6"]@@      PO 6 Proved
+PRV##8##["7"]@@      PO 7 Unproved
+PRV##2##["novar"]@@\nEnd of Proof
+PRV##4##["AssertionLemmas","4","3"]@@  AssertionLemmas 	Proved 4 	Unproved 3
+PRV##4##["Initialisation","0","0"]@@  Initialisation 	Proved 0 	Unproved 0
+PRV##3##["Bugs","4","3"]@@TOTAL for Bugs 	Proved 4 	Unproved 3\n
+bbatch>
+pr Bugs 3
+PRV##0##["Bugs"]@@\nProving Bugs
+PRV##1##["0","3"]@@\n  Proof pass 0, still 3 unproved PO
+PRV##1##["1","3"]@@\n  Proof pass 1, still 3 unproved PO
+PRV##6##["AssertionLemmas"]@@    clause AssertionLemmas 
+PRV##8##["2"]@@      PO 2 Unproved
+PRV##8##["4"]@@      PO 4 Unproved
+PRV##8##["7"]@@      PO 7 Unproved
+PRV##1##["2","3"]@@\n  Proof pass 2, still 3 unproved PO
+PRV##6##["AssertionLemmas"]@@    clause AssertionLemmas 
+PRV##8##["2"]@@      PO 2 Unproved
+PRV##8##["4"]@@      PO 4 Unproved
+PRV##8##["7"]@@      PO 7 Unproved
+PRV##1##["3","3"]@@\n  Proof pass 3, still 3 unproved PO
+PRV##6##["AssertionLemmas"]@@    clause AssertionLemmas 
+int sequence id short
+reallocating 76500 int, waiting for system reply...
+OK, memory obtained, we continue.
+int sequence memory short
+reallocating 1650000 int, waiting for system reply...
+OK, memory obtained, we continue.
+PRV##8##["2"]@@      PO 2 Unproved
+PRV##8##["4"]@@      PO 4 Unproved
+PRV##8##["7"]@@      PO 7 Unproved
+PRV##2##["novar"]@@\nEnd of Proof
+PRV##4##["AssertionLemmas","4","3"]@@  AssertionLemmas 	Proved 4 	Unproved 3
+PRV##4##["Initialisation","0","0"]@@  Initialisation 	Proved 0 	Unproved 0
+PRV##3##["Bugs","4","3"]@@TOTAL for Bugs 	Proved 4 	Unproved 3\n
+bbatch>
+h
+
+General commands :
+(cd  ) change_directory  (h   ) help              
+(lrf ) load_res_file     (q   ) quit              
+(v   ) version_print     
+
+Project level commands :
+(arc ) archive             (crp ) create_project      
+(ip  ) infos_project       (op  ) open_project        
+(rp  ) remove_project      (res ) restore             
+(spl ) show_projects_list  
+
+Machine level commands (available after open_project) :
+(af  ) add_file            (b   ) browse              
+(clp ) close_project       (ic  ) infos_component     
+(po  ) pogenerate          (pr  ) prove               
+(rc  ) remove_component    (sml ) show_machines_list  
+(s   ) status              (sg  ) status_global       
+(t   ) typecheck           (u   ) unprove             
+
+bbatch>
+u Bugs
+Unproving successful
+bbatch>
+s Bugs
+
+Printing the status of Bugs
+
+	Bugs POGenerated /home/scolin/work/projets/Brillant/TestB/sources/Bugs.mch
++-------------------+-------+------+-------+-------+------+-----+
+|                   | NbObv | NbPO | NbPRi | NbPRa | NbUn | %Pr |
++-------------------+-------+------+-------+-------+------+-----+
+|   AssertionLemmas |     0 |    7 |     0 |     0 |    7 |   0 |
+|   Initialisation  |     1 |    0 |     0 |     0 |    0 | 100 |
++-------------------+-------+------+-------+-------+------+-----+
+| Bugs              |     1 |    7 |     0 |     0 |    7 |   0 |
++-------------------+-------+------+-------+-------+------+-----+
+
+End of Printing the status
+bbatch>
+pr Bugs 2
+PRV##0##["Bugs"]@@\nProving Bugs
+PRV##1##["0","7"]@@\n  Proof pass 0, still 7 unproved PO
+PRV##6##["AssertionLemmas"]@@    clause AssertionLemmas 
+PRV##7##["1"]@@      PO 1 Proved
+PRV##7##["3"]@@      PO 3 Proved
+PRV##7##["5"]@@      PO 5 Proved
+PRV##7##["6"]@@      PO 6 Proved
+PRV##1##["1","3"]@@\n  Proof pass 1, still 3 unproved PO
+PRV##1##["2","3"]@@\n  Proof pass 2, still 3 unproved PO
+PRV##2##["novar"]@@\nEnd of Proof
+PRV##4##["AssertionLemmas","4","3"]@@  AssertionLemmas 	Proved 4 	Unproved 3
+PRV##4##["Initialisation","0","0"]@@  Initialisation 	Proved 0 	Unproved 0
+PRV##3##["Bugs","4","3"]@@TOTAL for Bugs 	Proved 4 	Unproved 3\n
+bbatch>
+s Bugs
+
+Printing the status of Bugs
+
+	Bugs POGenerated /home/scolin/work/projets/Brillant/TestB/sources/Bugs.mch
++-------------------+-------+------+-------+-------+------+-----+
+|                   | NbObv | NbPO | NbPRi | NbPRa | NbUn | %Pr |
++-------------------+-------+------+-------+-------+------+-----+
+|   AssertionLemmas |     0 |    7 |     0 |     4 |    3 |  57 |
+|   Initialisation  |     1 |    0 |     0 |     0 |    0 | 100 |
++-------------------+-------+------+-------+-------+------+-----+
+| Bugs              |     1 |    7 |     0 |     4 |    3 |  57 |
++-------------------+-------+------+-------+-------+------+-----+
+
+End of Printing the status
+bbatch>
+sml
+
+Printing machine list ...
+
+	Bugs
+
+End of machine list
+
+bbatch>
+rc  h
+
+General commands :
+(cd  ) change_directory  (h   ) help              
+(lrf ) load_res_file     (q   ) quit              
+(v   ) version_print     
+
+Project level commands :
+(arc ) archive             (crp ) create_project      
+(ip  ) infos_project       (op  ) open_project        
+(rp  ) remove_project      (res ) restore             
+(spl ) show_projects_list  
+
+Machine level commands (available after open_project) :
+(af  ) add_file            (b   ) browse              
+(clp ) close_project       (ic  ) infos_component     
+(po  ) pogenerate          (pr  ) prove               
+(rc  ) remove_component    (sml ) show_machines_list  
+(s   ) status              (sg  ) status_global       
+(t   ) typecheck           (u   ) unprove             
+
+bbatch>
+rc Bugs
+bbatch>
+s Bugs
+Cannot find component Bugs in the project
+bbatch>
+clp
+bbatch>
+q
+End of interpretation (53 lines)
+
+
+bbatch>
+h sml
+show_machines_list [own] [machines] [refinements] [implementations] [name]
+	show the names of components of current project
+	if no parameter is given all components are listed.
+	[own] = 1 for users' components only, 0 for all components
+        [machines] = 0 if machines are not listed.
+        [refinements] = 0 if refinements are not listed.
+        [implementations] = 0 if implementations are not listed.
+	[name] name of component (Ex: MS_*)
+bbatch>

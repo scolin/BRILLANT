@@ -1,0 +1,43 @@
+! -------------------------------
+! Copyright (c) 1995-2004 ClearSy
+! ------------------------------- 
+
+!===========================================================================
+! 
+! TypeChecker Resource : Enable Local Operations
+!
+!===========================================================================
+ATB*TC*Enable_Local_Operations: TRUE
+
+
+!===========================================================================
+! 
+! B4free Global resources
+!
+!===========================================================================
+!
+! Tools resources
+!
+ATB*ATB*Logic_Solver_Command:  B4free_path/krt -a s51000m1100000c65000
+ATB*ATB*TypeChecker_Command: B4free_path/TC.kin
+ATB*ATB*Proof_Obligations_Generator_Command: B4free_path/PO.kin
+ATB*ATB*Prover_Command: B4free_path/MU_bbt.kin
+ATB*ATB*Predicate_Prover_Command: B4free_path/PP.kin
+ATB*ATB*Read_PMI_Command: B4free_path/READPMI.kin
+ATB*ATB*ML_Command: B4free_path/ML.kin
+
+!
+!  AtelierB Directory
+!
+ATB*ATB*AtelierB_Directory: B4free_path
+
+!
+!  Project Database
+!
+ATB*ATB*Atelier_Database_Directory: B4free_project_path/bdb
+
+!
+!  Obvious Proof Obligations Generation
+!
+ATB*POG*Generate_Obvious_PO: TRUE
+

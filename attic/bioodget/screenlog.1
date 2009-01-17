@@ -1,0 +1,199 @@
+Beginning interpretation ...
+bbatch>
+spl
+
+Printing Project list ...
+
+      Access_Control
+      Benchmark
+      Capturing_Timing
+      Database
+      Database2
+      Platooning
+      Roles
+      Test
+
+End of Project list
+
+bbatch>
+op Platooning
+bbatch>
+ip
+infos_project Platooning ? (yes=return)
+Name : Platooning
+Database path : /home/scolin/work/projets/B/Platooning/bdp
+Translation path : /home/scolin/work/projets/B/Platooning/exec
+Manager : scolin
+bbatch>
+sg
+
+Project status
++---------------+----+-----+-----+-----+-----+-----+-----+
+| COMPONENT     | TC | POG | Obv | nPO | nUn | %Pr | B0C |
++---------------+----+-----+-----+-----+-----+-----+-----+
+| Constantes    | OK | OK  |   1 |   0 |   0 | 100 |  -  |
+| Environnement | OK | OK  |  11 |  16 |   0 | 100 |  -  |
+| MultiAgents   | OK | OK  |  10 |   7 |   0 | 100 |  -  |
+| Platooning    | OK | OK  | 221 |  87 |  28 |  67 |  -  |
++---------------+----+-----+-----+-----+-----+-----+-----+
+| TOTAL         | OK | OK  | 243 | 110 |  28 |  74 |  -  |
++---------------+----+-----+-----+-----+-----+-----+-----+
+bbatch>
+u h
+
+General commands :
+(cd  ) change_directory  (h   ) help              
+(lrf ) load_res_file     (q   ) quit              
+(v   ) version_print     
+
+Project level commands :
+(arc ) archive             (crp ) create_project      
+(ip  ) infos_project       (op  ) open_project        
+(rp  ) remove_project      (res ) restore             
+(spl ) show_projects_list  
+
+Machine level commands (available after open_project) :
+(af  ) add_file            (b   ) browse              
+(clp ) close_project       (ic  ) infos_component     
+(po  ) pogenerate          (pr  ) prove               
+(rc  ) remove_component    (sml ) show_machines_list  
+(s   ) status              (sg  ) status_global       
+(t   ) typecheck           (u   ) unprove             
+
+bbatch>
+u Constantes
+Unproving successful
+bbatch>
+sg
+
+Project status
++---------------+----+-----+-----+-----+-----+-----+-----+
+| COMPONENT     | TC | POG | Obv | nPO | nUn | %Pr | B0C |
++---------------+----+-----+-----+-----+-----+-----+-----+
+| Constantes    | OK | OK  |   1 |   0 |   0 | 100 |  -  |
+| Environnement | OK | OK  |  11 |  16 |   0 | 100 |  -  |
+| MultiAgents   | OK | OK  |  10 |   7 |   0 | 100 |  -  |
+| Platooning    | OK | OK  | 221 |  87 |  28 |  67 |  -  |
++---------------+----+-----+-----+-----+-----+-----+-----+
+| TOTAL         | OK | OK  | 243 | 110 |  28 |  74 |  -  |
++---------------+----+-----+-----+-----+-----+-----+-----+
+bbatch>
+s Constantes
+
+Printing the status of Constantes
+
+	Constantes AutoProved /home/scolin/work/projets/B/Platooning/sources/Constantes.mch
++------------------+-------+------+-------+-------+------+-----+
+|                  | NbObv | NbPO | NbPRi | NbPRa | NbUn | %Pr |
++------------------+-------+------+-------+-------+------+-----+
+|   Initialisation |     1 |    0 |     0 |     0 |    0 | 100 |
++------------------+-------+------+-------+-------+------+-----+
+| Constantes       |     1 |    0 |     0 |     0 |    0 | 100 |
++------------------+-------+------+-------+-------+------+-----+
+
+End of Printing the status
+bbatch>
+u MultiAgesnts    nts
+Unproving successful
+bbatch>
+sg
+
+Project status
++---------------+----+-----+-----+-----+-----+-----+-----+
+| COMPONENT     | TC | POG | Obv | nPO | nUn | %Pr | B0C |
++---------------+----+-----+-----+-----+-----+-----+-----+
+| Constantes    | OK | OK  |   1 |   0 |   0 | 100 |  -  |
+| Environnement | OK | OK  |  11 |  16 |   0 | 100 |  -  |
+| MultiAgents   | OK | OK  |  10 |   7 |   7 |   0 |  -  |
+| Platooning    | OK | OK  | 221 |  87 |  28 |  67 |  -  |
++---------------+----+-----+-----+-----+-----+-----+-----+
+| TOTAL         | OK | OK  | 243 | 110 |  35 |  68 |  -  |
++---------------+----+-----+-----+-----+-----+-----+-----+
+bbatch>
+s Multiagents
+Cannot find component Multiagents in the project
+bbatch>
+s MultiAgents
+
+Printing the status of MultiAgents
+
+	MultiAgents POGenerated /home/scolin/work/projets/B/Platooning/sources/MultiAgents.mch
++------------------+-------+------+-------+-------+------+-----+
+|                  | NbObv | NbPO | NbPRi | NbPRa | NbUn | %Pr |
++------------------+-------+------+-------+-------+------+-----+
+|   Initialisation |     1 |    1 |     0 |     0 |    1 |   0 |
+|   perception     |     3 |    2 |     0 |     0 |    2 |   0 |
+|   decision       |     3 |    2 |     0 |     0 |    2 |   0 |
+|   action         |     3 |    2 |     0 |     0 |    2 |   0 |
++------------------+-------+------+-------+-------+------+-----+
+| MultiAgents      |    10 |    7 |     0 |     0 |    7 |   0 |
++------------------+-------+------+-------+-------+------+-----+
+
+End of Printing the status
+bbatch>
+pr    h pr
+prove <name> <force>     call automatic Prover for the component
+	<force> = -3, -2, -1 , 0, 1, 2 or 3 (-1 = Fast, -2 = Replay, -3=User)
+bbatch>
+pr MultiAgents 0
+PRV##76##["User_Pass"]@@Loading theory User_Pass
+PRV##0##["MultiAgents"]@@\nProving MultiAgents
+PRV##1##["0","7"]@@\n  Proof pass 0, still 7 unproved PO
+PRV##6##["Initialisation"]@@    clause Initialisation 
+PRV##7##["1"]@@      PO 1 Proved
+PRV##6##["perception"]@@    clause perception 
+PRV##7##["1"]@@      PO 1 Proved
+PRV##7##["2"]@@      PO 2 Proved
+PRV##6##["decision"]@@    clause decision 
+PRV##7##["1"]@@      PO 1 Proved
+PRV##7##["2"]@@      PO 2 Proved
+PRV##6##["action"]@@    clause action 
+PRV##7##["1"]@@      PO 1 Proved
+PRV##7##["2"]@@      PO 2 Proved
+PRV##2##["novar"]@@\nEnd of Proof
+PRV##4##["Initialisation","1","0"]@@  Initialisation 	Proved 1 	Unproved 0
+PRV##4##["perception","2","0"]@@  perception 	Proved 2 	Unproved 0
+PRV##4##["decision","2","0"]@@  decision 	Proved 2 	Unproved 0
+PRV##5##["action","2","0"]@@  action           	Proved 2 	Unproved 0
+PRV##3##["MultiAgents","7","0"]@@TOTAL for MultiAgents 	Proved 7 	Unproved 0\n
+bbatch>
+s Envri  ironnement
+
+Printing the status of Environnement
+
+	Environnement AutoProved /home/scolin/work/projets/B/Platooning/sources/Environnement.mch
++------------------+-------+------+-------+-------+------+-----+
+|                  | NbObv | NbPO | NbPRi | NbPRa | NbUn | %Pr |
++------------------+-------+------+-------+-------+------+-----+
+|   Initialisation |     0 |    4 |     2 |     2 |    0 | 100 |
+|   lit_vitesse    |     5 |    0 |     0 |     0 |    0 | 100 |
+|   lit_distance   |     5 |    0 |     0 |     0 |    0 | 100 |
+|   mise_a_jour    |     1 |   12 |     3 |     9 |    0 | 100 |
++------------------+-------+------+-------+-------+------+-----+
+| Environnement    |    11 |   16 |     5 |    11 |    0 | 100 |
++------------------+-------+------+-------+-------+------+-----+
+
+End of Printing the status
+bbatch>
+s Platonn  oning
+
+Printing the status of Platooning
+
+	Platooning POGenerated /home/scolin/work/projets/B/Platooning/sources/Platooning.ref
++---------------------------------+-------+------+-------+-------+------+-----+
+|                                 | NbObv | NbPO | NbPRi | NbPRa | NbUn | %Pr |
++---------------------------------+-------+------+-------+-------+------+-----+
+|   InstanciatedConstraintsLemmas |     0 |    0 |     0 |     0 |    0 | 100 |
+|   AssertionLemmas               |     0 |    1 |     0 |     0 |    1 |   0 |
+|   Initialisation                |     8 |    5 |     2 |     3 |    0 | 100 |
+|   perception                    |    41 |   32 |     0 |    29 |    3 |  90 |
+|   decision                      |    83 |   27 |     0 |    18 |    9 |  66 |
+|   action                        |    89 |   22 |     0 |     7 |   15 |  31 |
++---------------------------------+-------+------+-------+-------+------+-----+
+| Platooning                      |   221 |   87 |     2 |    57 |   28 |  67 |
++---------------------------------+-------+------+-------+-------+------+-----+
+
+End of Printing the status
+bbatch>
+quit
+nd of interpretation (17 lines)

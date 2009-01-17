@@ -1,0 +1,161 @@
+/* config.h.in.  Generated automatically from configure.in by autoheader.  */
+
+/* Define as the return type of signal handlers (int or void).  */
+#undef RETSIGTYPE
+
+/* Define to `unsigned' if <sys/types.h> doesn't define.  */
+#undef size_t
+
+/* Define if you have the ANSI C header files.  */
+#undef STDC_HEADERS
+
+/* Define if the X Window System is missing or not being used.  */
+#undef X_DISPLAY_MISSING
+
+#undef WITH_LIBDL
+#undef WITH_LIBDLD
+
+#undef CONFIGURED_PTY_MAJOR
+#undef HAVE_DEV_PTMX
+
+/* Leave that blank line there-- autoheader needs it! */
+
+#define HAVE_JPEG 0
+#define HAVE_TIFF 0
+#define HAVE_FREETYPE 0
+#define HAVE_FREETYPE2 0
+#define HAVE_GIF 0
+#define HAVE_PNG 0
+#define HAVE_XPM 0
+
+#undef BOGUS_LIBGIF
+
+/* The number of bytes in a char.  */
+#undef SIZEOF_CHAR
+
+/* The number of bytes in a double.  */
+#undef SIZEOF_DOUBLE
+
+/* The number of bytes in a float.  */
+#undef SIZEOF_FLOAT
+
+/* The number of bytes in a int.  */
+#undef SIZEOF_INT
+
+/* The number of bytes in a long.  */
+#undef SIZEOF_LONG
+
+/* The number of bytes in a short.  */
+#undef SIZEOF_SHORT
+
+/* The number of bytes in a void *.  */
+#undef SIZEOF_VOID_P
+
+/* Define if you have the grantpt function.  */
+#undef HAVE_GRANTPT
+
+/* Define if you have the ptsname function.  */
+#undef HAVE_PTSNAME
+
+/* Define if you have the unlockpt function.  */
+#undef HAVE_UNLOCKPT
+
+/* Define if you have the <GL/gl.h> header file.  */
+#undef HAVE_GL_GL_H
+
+/* Define if you have the <GL/glu.h> header file.  */
+#undef HAVE_GL_GLU_H
+
+/* Define if you have the <GL/glx.h> header file.  */
+#undef HAVE_GL_GLX_H
+
+/* Define if you have the <X11/Xlib.h> header file.  */
+#undef HAVE_X11_XLIB_H
+
+/* Define if you have the <bzlib.h> header file.  */
+#undef HAVE_BZLIB_H
+
+/* Define if you have the <dlfcn.h> header file.  */
+#undef HAVE_DLFCN_H
+
+/* Define if you have the <errno.h> header file.  */
+#undef HAVE_ERRNO_H
+
+/* Define if you have the <fcntl.h> header file.  */
+#undef HAVE_FCNTL_H
+
+/* Define if you have the <glade/glade.h> header file.  */
+#undef HAVE_GLADE_GLADE_H
+
+/* Define if you have the <gtk-xmhtml/gtk-xmhtml.h> header file.  */
+#undef HAVE_GTK_XMHTML_GTK_XMHTML_H
+
+/* Define if you have the <gtkgl/gtkglarea.h> header file.  */
+#undef HAVE_GTKGL_GTKGLAREA_H
+
+/* Define if you have the <pgsql/libpq-fe.h> header file.  */
+#undef HAVE_PGSQL_LIBPQ_FE_H
+
+/* Define if you have the <pgsql/libpq/libpq-fs.h> header file.  */
+#undef HAVE_PGSQL_LIBPQ_LIBPQ_FS_H
+
+/* Define if you have the <plot.h> header file.  */
+#undef HAVE_PLOT_H
+
+/* Define if you have the <pthread.h> header file.  */
+#undef HAVE_PTHREAD_H
+
+/* Define if you have the <signal.h> header file.  */
+#undef HAVE_SIGNAL_H
+
+/* Define if you have the <string.h> header file.  */
+#undef HAVE_STRING_H
+
+/* Define if you have the <sys/mman.h> header file.  */
+#undef HAVE_SYS_MMAN_H
+
+/* Define if you have the <sys/select.h> header file.  */
+#undef HAVE_SYS_SELECT_H
+
+/* Define if you have the <sys/stat.h> header file.  */
+#undef HAVE_SYS_STAT_H
+
+/* Define if you have the <sys/sysmacros.h> header file.  */
+#undef HAVE_SYS_SYSMACROS_H
+
+/* Define if you have the <sys/time.h> header file.  */
+#undef HAVE_SYS_TIME_H
+
+/* Define if you have the <sys/types.h> header file.  */
+#undef HAVE_SYS_TYPES_H
+
+/* Define if you have the <tcl.h> header file.  */
+#undef HAVE_TCL_H
+
+/* Define if you have the <tk.h> header file.  */
+#undef HAVE_TK_H
+
+/* Define if you have the <unistd.h> header file.  */
+#undef HAVE_UNISTD_H
+
+/* Define if you have the <zlib.h> header file.  */
+#undef HAVE_ZLIB_H
+
+/* Define if you have the bz2 library (-lbz2).  */
+#undef HAVE_LIBBZ2
+
+/* Define if you have the m library (-lm).  */
+#undef HAVE_LIBM
+
+/* Define if you have the z library (-lz).  */
+#undef HAVE_LIBZ
+
+#ifdef __CYGWIN__
+#ifdef USE_DL_IMPORT
+#define DL_IMPORT(RTYPE) __declspec(dllimport) RTYPE
+#define DL_EXPORT(RTYPE) __declspec(dllexport) RTYPE
+#else
+#define DL_IMPORT(RTYPE) __declspec(dllexport) RTYPE
+#define DL_EXPORT(RTYPE) __declspec(dllexport) RTYPE
+#endif
+#endif

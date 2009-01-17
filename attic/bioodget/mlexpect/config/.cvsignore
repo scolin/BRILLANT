@@ -1,0 +1,10 @@
+config.status
+Makefile.config
+config.cache
+config.log
+config.h
+Makefile.config.new
+libtool
+install-sh
+Makefile.ocaml
+Makefile.ocaml.new
