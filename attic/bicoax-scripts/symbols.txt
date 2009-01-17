@@ -1,0 +1,35 @@
+/\ Intersection ∩
+\/ Union ∪
+{} Empty_set ∅
+{x} Singleton x
+- Setminus ∖
+* cartesian_product (todo) ×
+<: Included ⊆ ⊂ ⊈ ⊄
+<=> <-> ⇔
+=> -> ⇒
+& /\ ∧
+or \/ ∨
+: In ∈ ∉
+<-> rel ↔
++-> partial_function ⇸
+>+> partial_injection ⤔
++->> partial_surjection ⤀
+>+>> partial_bijection ⤗
+--> total_function →
+>-> total_injection ↣
+-->> total_surjection ↠
+>->> total_bijection ⤖
+id id
+; composition ⨾ ou ; ou ∘
+<| domain_restriction ◁
+|> range_restriction ▷
+<<| domain_subtraction ⩤
+|>> range_subtraction ⩥
+<+ Override ⥷ (not official...)
+|-> , (todo?) ↦
+[] Image []
+~ inverse (todo) ∼
+|| parallel_product ∥
+>< direct_product 
+dom domain
+ran range
