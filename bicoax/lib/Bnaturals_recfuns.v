@@ -19,7 +19,9 @@
 
 Require Export Bnaturals_basics.
 
-(* Recursive functions *)
+(**
+  * Recursive functions: definitions
+  *)
 
 Definition Bpred_nat (c: nat * nat) := match c with | (x,y) => x = (S y) end.
 
@@ -32,12 +34,19 @@ Variable g: Ensemble (S*S).
 Variable a_in_s: In s a.
 Variable g_total: In (total_function s s) g.
 
+
+(**
+  genf, BBook: section 3.5.6, p.159, array 1
+  *)
 Definition BBook_genf :=
   lambda (Power_set (times BBook_N s))
   (fun h => (Union (Singleton (BBook_zero, a)) (composition BBook_pred (composition h g)))).
 
-(* The same definition using nat instead of BBook_N. This is more complicated because
-"pred" is not a function in the sense of the BBook *)
+(**
+  The same definition using nat instead of BBook_N. This is more
+  complicated because "pred" is not a function in the sense of the
+  BBook
+  *)
 Definition nat_genf :=
   lambda (Power_set (times (Full_set nat) s))
   (fun h => (Union (Singleton (0, a)) (composition Bpred_nat (composition h g)))).
@@ -241,6 +250,11 @@ inversion H1.
 assumption.
 Qed.
 
+
+(**
+  * Recursive functions: validity
+  *)
+
 Theorem valid_BBook_genf:forall (h: Ensemble ((Ensemble BIG_type)*S)) (H: In (Power_set (times BBook_N s)) h),
   app BBook_genf h (BBook_genf_applicable h H) =
   subgenf_BBook_N_of_nat (app nat_genf (subgenf_nat_of_BBook_N h) (nat_genf_applicable (subgenf_nat_of_BBook_N h) (In_nat_s_noB h H))).
@@ -427,9 +441,15 @@ assumption.
 assumption.
 Qed.
 
+(**
+  Definition of a recursive function over natural numbers, BBook: section 3.5.6, p.159
+  *)
 Definition nat_f := Bfix (times (Full_set nat) s) nat_genf.
 Definition BBook_N_f := Bfix (times BBook_N s) BBook_genf.
 
+(**
+  property 3.5.12, BBook: section 3.5.6, p.159
+  *)
 Theorem nat_f_lfp: nat_f = Union (Singleton (0,a)) (composition Bpred_nat (composition nat_f g)).
 Proof.
 unfold nat_f at 1.
@@ -446,6 +466,9 @@ exists (nat_genf_applicable y H5).
 apply nat_genf_is_monotonic; assumption.
 Qed.
 
+(**
+  property 3.5.12, BBook: section 3.5.6, p.159
+  *)
 Theorem BBook_N_f_lfp: BBook_N_f = Union (Singleton (BBook_zero,a)) (composition BBook_pred (composition BBook_N_f g)).
 Proof.
 unfold BBook_N_f at 1.
@@ -502,6 +525,12 @@ induction H24.
 apply H26 with x5; assumption.
 Qed.
 
+(**
+  Theorem 3.5.3, BBook: section 3.5.6, p.160
+
+  Note: this is another version of the expression that (nat_)f is total.
+  TODO: do the exact BBook version
+  *)
 Theorem nat_f_is_total: In (total_function (Full_set nat) s) nat_f.
 Proof.
 constructor.
@@ -623,8 +652,13 @@ assumption.
 apply app_trivial_property.
 Qed.
 
-(* SC: we could use the theorem above, but we want to check the proof from the
-  BBook *)
+(**
+  Theorem 3.5.3, BBook: section 3.5.6, p.160
+
+  Note: this is another version of the expression that f is total. The
+  proof is supposed to check an older version of the proof.
+  TODO: do the exact BBook version
+  *)
 Theorem BBook_f_is_total_BBook: forall (n: Ensemble BIG_type), In BBook_N n ->
   exists y, In s y /\ In BBook_N_f (n,y) /\ forall (z: S), (In s z /\ In BBook_N_f (n,z) -> z = y).
 Proof.
@@ -735,7 +769,12 @@ rewrite <- H21.
 assumption.
 Qed.
 
-(* Now a more streamlined version *)
+(**
+  Theorem 3.5.3, BBook: section 3.5.6, p.160
+
+  The streamlined (and more readable) version of the theorem, or at
+  least what it is supposed to be used for.
+  *)
 Theorem BBook_f_is_total: In (total_function BBook_N s) BBook_N_f.
 Proof.
 constructor.
