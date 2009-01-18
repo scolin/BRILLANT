@@ -20,6 +20,14 @@
 Require Export Brelations.
 Require Export Bnaturals_recfuns.
 
+(**
+  * Iterate of a relation
+  *)
+
+(**
+  ** Iterate: definitions
+  *)
+
 Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat) {struct n} :=
   match n with
   | O => id s
@@ -69,6 +77,12 @@ inversion H12; inversion H13; split; assumption.
 Qed.
 
   Definition BBook_iter := BBook_N_f (Ensemble (S*S)) (relation s s) (id(s)) compose_r.
+
+  Definition Bnat_iter := nat_f (Ensemble (S*S)) (relation s s) (id(s)) compose_r.
+
+(**
+  ** Iterate: validity
+  *)
 
 Theorem BBook_iter_total: In (total_function BBook_N (relation s s)) BBook_iter.
 Proof.
@@ -177,7 +191,6 @@ apply compose_r_total.
 apply In_BBook_nat_coercion.
 Qed.
 
-  Definition Bnat_iter := nat_f (Ensemble (S*S)) (relation s s) (id(s)) compose_r.
 
 Theorem Bnat_iter_total: In (total_function (Full_set nat) (relation s s)) Bnat_iter.
 Proof.
