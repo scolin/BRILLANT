@@ -19,21 +19,33 @@
 
 Require Export Bbasic.
 
+(**
+  reflexivity of inclusion, BBook: section 2.1.3, p.62, array 2, row 1
+  *)
 Theorem inclusion_reflexivity: forall (S: Type) (s: Ensemble S), Included s s.
 Proof.
 intuition.
 Qed.
 
+(**
+  transitivity of inclusion, BBook: section 2.1.3, p.62, array 2, row 2
+  *)
 Theorem inclusion_transitivity: forall (S: Type) (s t u: Ensemble S), Included s t -> Included t u -> Included s u.
 Proof.
 intuition.
 Qed.
 
+(**
+  anti-symmetry of inclusion, BBook: section 2.1.3, p.62, array 2, row 3
+  *)
 Theorem inclusion_antisymmetry: forall (S: Type) (s t: Ensemble S), Included s t -> Included t s -> s=t.
 Proof.
 intuition.
 Qed.
 
+(**
+  monotonicity of pair over inclusion, BBook: section 2.1.3, p.62, array 2, row 4, line 1
+  *)
 Theorem inclusion_monotonicity_pair: forall (S: Type) (s t u v: Ensemble S), Included u s -> Included v t -> Included (times u v) (times s t).
 Proof.
 intros S s t u v H0 H1.
@@ -43,6 +55,13 @@ induction H3.
 constructor; intuition.
 Qed.
 
+(**
+  monotonicity of powerset over inclusion, BBook: section 2.1.3, p.62, array 2, row 4, line 2
+
+  also:
+
+  property 2.1.1, BBook: section 2.1.3, p.63
+  *)
 Theorem inclusion_monotonicity_powerset: forall (S: Type) (s t: Ensemble S), Included s t -> Included (Power_set s) (Power_set t).
 Proof.
 unfold Included.
@@ -52,6 +71,9 @@ constructor.
 intuition.
 Qed.
 
+(**
+  monotonicity of set comprehension over inclusion, BBook: section 2.1.3, p.62, array 2, row 4, line 3
+  *)
 Theorem inclusion_monotonicity_comprehension: forall (S: Type) (s t: Ensemble S) (P: S -> Prop), Included s t -> Included (Comprehension (fun x => In s x /\ (P x))) (Comprehension (fun x => In t x /\ (P x))).
 Proof.
 unfold Included.
@@ -60,6 +82,9 @@ elim H1; intros H2 H3.
 split; [ apply H0; assumption | assumption ].
 Qed.
 
+(**
+  inclusion of powerset, BBook: section 2.1.3, p.62, array 2, row 5, line 1
+  *)
 Theorem inclusion_subproperty: forall (S: Type) (s: Ensemble S) (P: S -> Prop), Included (Comprehension (fun x => In s x /\ (P x))) s.
 Proof.
 unfold Included.
@@ -67,6 +92,9 @@ intros S s P x H0.
 elim H0; tauto.
 Qed.
 
+(**
+  inclusion and belonging element, BBook: section 2.1.3, p.62, array 2, row 5, line 2
+  *)
 Theorem inclusion_belonging_transitivity: forall (S: Type) (s t: Ensemble S) (E: S), In s E -> Included s t -> In t E.
 Proof.
 intuition.
