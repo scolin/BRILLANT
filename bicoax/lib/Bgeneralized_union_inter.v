@@ -20,37 +20,59 @@
 
 Require Export Bfunctions.
 
-(* Generalized Intersection *)
+(**
+  * Generalized intersection and union: definitions
+  *)
 
+(**
+  Generalized Intersection, BBook: section 3.1, p.124, array 1, row 1
+  *)
 Inductive GenIntersection (U:Type) (u: Ensemble (Ensemble U)): Ensemble U :=
   GenIntersection_intro: forall (x:U), (forall (y:Ensemble U), In u y -> In y x) -> GenIntersection U u x.
 Implicit Arguments GenIntersection [U].
 Notation "'inter' u" := (GenIntersection u) (at level 6, no associativity): eB_scope.
 
-(* Quantified Intersection *)
-
-Inductive QuantifiedIntersection (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)): Ensemble T :=
-  QuantifiedIntersection_intro: forall (y: T),  (forall (x:S), In s x -> In (f x) y) -> QuantifiedIntersection S T s f y.
-Implicit Arguments QuantifiedIntersection [S T].
-Notation "⋂ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
-
-(* Generalized Union *)
-
+(**
+  Generalized Union, BBook: section 3.1, p.124, array 1, row 2
+  *)
 Inductive GenUnion (U:Type) (u: Ensemble (Ensemble U)): Ensemble U :=
   GenUnion_intro: forall (x: U), (exists y, In u y /\ In y x) -> GenUnion U u x.
 Implicit Arguments GenUnion [U].
 Notation "'union' u" := (GenUnion u) (at level 6, no associativity): eB_scope.
 
-(* Quantified Union *)
+(**
+  Quantified Intersection, BBook: section 3.1, p.124, array 2, row 1, line 1
+
+  also:
+
+  Quantified Intersection with restricting property, BBook: section 3.1, p.124, array 2, row 1, line 2
+
+  (the reason is the same as for the lambda abstraction)
+  *)
+Inductive QuantifiedIntersection (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)): Ensemble T :=
+  QuantifiedIntersection_intro: forall (y: T),  (forall (x:S), In s x -> In (f x) y) -> QuantifiedIntersection S T s f y.
+Implicit Arguments QuantifiedIntersection [S T].
+Notation "⋂ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
+
+(**
+  Quantified Union, BBook: section 3.1, p.124, array 2, row 2, line 1
+
+  also:
+
+  Quantified Union with restricting property, BBook: section 3.1, p.124, array 2, row 2, line 2
+
+  (the reason is the same as for the lambda abstraction)
+  *)
 Inductive QuantifiedUnion (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)): Ensemble T :=
   QuantifiedUnion_intro: forall (y: T),  (exists x, In s x /\ In (f x) y) -> QuantifiedUnion S T s f y.
 Implicit Arguments QuantifiedUnion [S T].
 Notation "⋃ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
 
-(* Validity of generalized intersection and union *)
+(**
+  * Generalized intersection and union: validation
+  *)
 
-(* TODO: move this theorem somewhere in chapter 2 *)
-
+(** TODO: move this theorem somewhere in chapter 2 *)
 Theorem not_in_emptyset_singleton_inhabited: forall (U: Type) (X: Ensemble U), ~ (In (Singleton (Empty_set U)) X) -> Inhabited U X.
 Proof.
 intros.
@@ -62,6 +84,9 @@ intros H0; apply H.
 intuition.
 Qed.
 
+(**
+  Generalized Intersection, BBook: section 3.1, p.124, array 1, row 1
+  *)
 Theorem valid_GenIntersection: forall (U: Type) (s: Ensemble U) (u: Ensemble (Ensemble U)),
 In (Power_set1 (Power_set s)) u ->
 GenIntersection u = (Comprehension (fun x => In s x /\ (forall (y:Ensemble U), In u y -> In y x))).
@@ -85,24 +110,9 @@ constructor.
 intuition.
 Qed.
 
-(* TODO: check that these hypotheses match the BBook *)
-Theorem valid_QuantifiedIntersection: forall (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)) (t: Ensemble T),
-(forall (x: S), In s x -> Included (f x) t) -> (exists x, In s x) ->
-QuantifiedIntersection s f = (Comprehension (fun y => In t y /\ (forall (x:S), In s x -> In (f x) y))).
-Proof.
-intros S T s f t H H0.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction H1.
-constructor; [ | intuition ].
-induction H0.
-generalize (H x H0); intros H2.
-generalize (H1 x H0); intros H3.
-generalize (H2 y H3); intuition.
-induction H1.
-constructor.
-intuition.
-Qed.
-
+(**
+  Generalized Union, BBook: section 3.1, p.124, array 1, row 2
+  *)
 Theorem valid_GenUnion: forall (U: Type) (s: Ensemble U) (u: Ensemble (Ensemble U)),
 In (Power_set (Power_set s)) u ->
 GenUnion u = (Comprehension (fun x => In s x /\ (exists y:(Ensemble U), In u y /\ In y x))).
@@ -122,6 +132,35 @@ constructor.
 intuition.
 Qed.
 
+(**
+  Quantified Intersection, BBook: section 3.1, p.124, array 2, row 1, line 1
+
+  TODO: ensure that these hypotheses match the BBook (f corresponds to E, but...)
+  TODO: Quantified Intersection with restricting property
+  *)
+Theorem valid_QuantifiedIntersection: forall (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)) (t: Ensemble T),
+(forall (x: S), In s x -> Included (f x) t) -> (exists x, In s x) ->
+QuantifiedIntersection s f = (Comprehension (fun y => In t y /\ (forall (x:S), In s x -> In (f x) y))).
+Proof.
+intros S T s f t H H0.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+induction H1.
+constructor; [ | intuition ].
+induction H0.
+generalize (H x H0); intros H2.
+generalize (H1 x H0); intros H3.
+generalize (H2 y H3); intuition.
+induction H1.
+constructor.
+intuition.
+Qed.
+
+(**
+  Quantified Union, BBook: section 3.1, p.124, array 2, row 2, line 1
+
+  TODO: ensure that these hypotheses match the BBook (f corresponds to E, but...)
+  TODO: Quantified Union with restricting property
+  *)
 Theorem valid_QuantifiedUnion: forall (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)) (t: Ensemble T),
 (forall (x: S), In s x -> Included (f x) t) ->
 QuantifiedUnion s f = (Comprehension (fun y => In t y /\ (exists x:S, In s x /\ In (f x) y))).
@@ -138,8 +177,14 @@ constructor.
 intuition.
 Qed.
 
-(* The theorems of the section *)
+(**
+  * Generalized intersection and union: theorems
+  *)
 
+
+(**
+  Generalized Intersection as a Quantified Intersection, BBook: section 3.1, p.126, array 1, row 1
+*)
 Theorem  GenIntersection_QuantifiedIntersection: forall (U: Type) (u: Ensemble (Ensemble U)), GenIntersection u = QuantifiedIntersection u (fun y => y).
 Proof.
 intros U u.
@@ -154,6 +199,26 @@ intros y0 H0.
 apply H; intuition.
 Qed.
 
+(**
+  Generalized Intersection as a Quantified Union, BBook: section 3.1, p.126, array 1, row 2
+*)
+Theorem GenUnion_QuantifiedUnion: forall (U: Type) (u: Ensemble (Ensemble U)), GenUnion u = QuantifiedUnion u (fun y => y).
+Proof.
+intros U u.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
+constructor.
+induction H.
+induction H.
+exists x0; intuition.
+induction H.
+induction H.
+constructor.
+exists x; intuition.
+Qed.
+
+(**
+  Quantified Intersection as a Generalized Intersection, BBook: section 3.1, p.126, array 1, row 3
+*)
 Theorem QuantifiedIntersection_GenIntersection: forall (S T: Type) (s:Ensemble S) (f: S -> Ensemble T), QuantifiedIntersection s f = GenIntersection (range (lambda  s f)).
 Proof.
 intros S T s f.
@@ -174,20 +239,9 @@ exists x0.
 constructor; intuition.
 Qed.
 
-Theorem GenUnion_QuantifiedUnion: forall (U: Type) (u: Ensemble (Ensemble U)), GenUnion u = QuantifiedUnion u (fun y => y).
-Proof.
-intros U u.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-constructor.
-induction H.
-induction H.
-exists x0; intuition.
-induction H.
-induction H.
-constructor.
-exists x; intuition.
-Qed.
-
+(**
+  Quantified Union as a Generalized Union, BBook: section 3.1, p.126, array 1, row 4
+*)
 Theorem QuantifiedUnion_GenUnion: forall (S T: Type) (s: Ensemble S) (f: S -> Ensemble T), QuantifiedUnion s f = GenUnion (range (lambda  s f)).
 Proof.
 intros S T s f.
@@ -208,6 +262,57 @@ inversion H0.
 split; [ intuition | rewrite <- H5; intuition].
 Qed.
 
+(**
+  associativity of Generalized Intersection and Quantified Union, BBook: section 3.1, p.126, array 2, row 1
+*)
+Theorem GenIntersection_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+  (GenIntersection (QuantifiedUnion s E)) = QuantifiedIntersection s (fun x => GenIntersection (E x)).
+Proof.
+intros S T s E.
+rewrite GenIntersection_QuantifiedIntersection.
+rewrite QuantifiedIntersection_QuantifiedUnion_assoc.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+intros.
+rewrite GenIntersection_QuantifiedIntersection.
+apply H; intuition.
+induction H0.
+constructor.
+intros.
+rewrite <- GenIntersection_QuantifiedIntersection.
+apply H; intuition.
+Qed.
+
+(**
+  associativity of Generalized Union and Quantified Union, BBook: section 3.1, p.126, array 2, row 2
+*)
+Theorem GenUnion_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+  (GenUnion (QuantifiedUnion s E)) = QuantifiedUnion s (fun x => GenUnion (E x)).
+Proof.
+intros S T s E.
+rewrite GenUnion_QuantifiedUnion.
+rewrite QuantifiedUnion_QuantifiedUnion_assoc.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+induction H.
+exists x.
+split; [ intuition | ].
+rewrite GenUnion_QuantifiedUnion.
+apply (proj2 H); intuition.
+induction H0.
+constructor.
+induction H.
+exists x.
+split; [ intuition | ].
+rewrite <- GenUnion_QuantifiedUnion.
+intuition.
+Qed.
+
+(**
+  associativity of Quantified Intersection and Quantified Union, BBook: section 3.1, p.126, array 2, row 3
+*)
 Theorem QuantifiedIntersection_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
  (QuantifiedIntersection (QuantifiedUnion s E) F) =
  (QuantifiedIntersection s (fun x => (QuantifiedIntersection (E x) F))).
@@ -232,6 +337,9 @@ induction H1.
 apply H1; intuition.
 Qed.
 
+(**
+  associativity of Quantified Union and Quantified Union, BBook: section 3.1, p.126, array 2, row 3
+*)
 Theorem QuantifiedUnion_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
  (QuantifiedUnion (QuantifiedUnion s E) F) =
  (QuantifiedUnion s (fun x => (QuantifiedUnion (E x) F))).
@@ -255,52 +363,14 @@ exists x0.
 split; [ constructor; exists x; intuition | intuition ].
 Qed.
 
-Theorem GenIntersection_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
-  (GenIntersection (QuantifiedUnion s E)) = QuantifiedIntersection s (fun x => GenIntersection (E x)).
-Proof.
-intros S T s E.
-rewrite GenIntersection_QuantifiedIntersection.
-rewrite QuantifiedIntersection_QuantifiedUnion_assoc.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
-induction H0.
-constructor.
-intros.
-rewrite GenIntersection_QuantifiedIntersection.
-apply H; intuition.
-induction H0.
-constructor.
-intros.
-rewrite <- GenIntersection_QuantifiedIntersection.
-apply H; intuition.
-Qed.
+(**
+  distributivity of Quantified Intersection over union, BBook: section 3.1, p.127, array 1, row 1
 
-Theorem GenUnion_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
-  (GenUnion (QuantifiedUnion s E)) = QuantifiedUnion s (fun x => GenUnion (E x)).
-Proof.
-intros S T s E.
-rewrite GenUnion_QuantifiedUnion.
-rewrite QuantifiedUnion_QuantifiedUnion_assoc.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
-induction H0.
-constructor.
-induction H.
-exists x.
-split; [ intuition | ].
-rewrite GenUnion_QuantifiedUnion.
-apply (proj2 H); intuition.
-induction H0.
-constructor.
-induction H.
-exists x.
-split; [ intuition | ].
-rewrite <- GenUnion_QuantifiedUnion.
-intuition.
-Qed.
-
-(* SC: this proof is oddly long and uses a lot of demorgan laws. It would be interesting to look into this
-It looks like I forgot a non-emptiness hypothesis accidentally, but I could prove this theorem. This actually
-makes this theorem much more interesting.
-*)
+  Note: this proof is oddly long and uses a lot of demorgan laws. It
+  would be interesting to look into this It looks like I forgot a
+  non-emptiness hypothesis accidentally, but I could prove this
+  theorem. This actually makes this theorem much more interesting.
+  *)
 Theorem QuantifiedIntersection_Union_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   Union (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
   QuantifiedIntersection (times s t) (fun c => match c with | (x,y) => Union (E x) (F y) end).
@@ -402,7 +472,9 @@ generalize (H x H0); intros.
 induction H0; induction H1; intuition.
 Qed.
 
-
+(**
+  distributivity of Quantified Union over intersection, BBook: section 3.1, p.127, array 1, row 2
+  *)
 Theorem QuantifiedUnion_Intersection_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   Intersection (QuantifiedUnion s E) (QuantifiedUnion t F) =
   QuantifiedUnion (times s t) (fun c => match c with | (x,y) => Intersection (E x) (F y) end).
@@ -425,8 +497,13 @@ constructor; exists a; intuition.
 constructor; exists b; intuition.
 Qed.
 
-(* SC: oddly enough, this theorem seem to require a non-emptiness hypothesis, while the other
-distributivity theorem about quantified intersection does not. *)
+(**
+  distributivity of Quantified Intersection over cartesian product, BBook: section 3.1, p.127, array 1, row 3
+
+  Note: oddly enough, this theorem seem to require a non-emptiness
+  hypothesis, while the other distributivity theorem about quantified
+  intersection does not.
+  *)
 Theorem QuantifiedIntersection_times_distr: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble V) (times_non_empty: (times s t) <> (Empty_set (S*T))),
   times (QuantifiedIntersection s E) (QuantifiedIntersection t F) =
   QuantifiedIntersection (times s t) (fun c => match c with | (x,y) => times (E x) (F y) end).
@@ -459,6 +536,9 @@ generalize (H (a1,x) H3); intros.
 inversion H4; intuition.
 Qed.
 
+(**
+  distributivity of Quantified Union over cartesian product, BBook: section 3.1, p.127, array 1, row 4
+  *)
 Theorem QuantifiedUnion_times_distr: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> Ensemble U) (F: T -> Ensemble U),
   times (QuantifiedUnion s E) (QuantifiedUnion t F) =
   QuantifiedUnion (times s t) (fun c => match c with | (x,y) => times (E x) (F y) end).
@@ -481,6 +561,13 @@ constructor; exists a; intuition.
 constructor; exists b; intuition.
 Qed.
 
+(**
+  * Generalized intersection and union: various properties
+  *)
+
+(**
+  Generalized Intersection of a singleton, BBook: section 3.1, p.127, array 2, row 1
+ *)
 Theorem GenIntersection_Singleton: forall (S: Type) (a: Ensemble S), GenIntersection (Singleton a) = a.
 Proof.
 intros S a.
@@ -493,6 +580,9 @@ induction H0.
 intuition.
 Qed.
 
+(**
+  Generalized Union of a singleton, BBook: section 3.1, p.127, array 2, row 2
+ *)
 Theorem GenUnion_Singleton: forall (S: Type) (a: Ensemble S), GenUnion (Singleton a) = a.
 Proof.
 intros S a.
@@ -504,6 +594,9 @@ exists a.
 intuition.
 Qed.
 
+(**
+  Generalized Intersection of a doubleton, BBook: section 3.1, p.127, array 2, row 3
+ *)
 Theorem GenIntersection_Doubleton: forall (S: Type) (a b: Ensemble S), GenIntersection (Union (Singleton a) (Singleton b)) = Intersection a b.
 Proof.
 intros S a b.
@@ -515,6 +608,9 @@ constructor.
 intros y H1; repeat (induction H1); intuition.
 Qed.
 
+(**
+  Generalized Union of a doubleton, BBook: section 3.1, p.127, array 2, row 4
+ *)
 Theorem GenUnion_Doubleton: forall (S: Type) (a b: Ensemble S), GenUnion (Union (Singleton a) (Singleton b)) = Union a b.
 Proof.
 intros S a b.
@@ -528,6 +624,9 @@ exists a; intuition.
 exists b; intuition.
 Qed.
 
+(**
+  Generalized Intersection of a union, BBook: section 3.1, p.127, array 2, row 5
+ *)
 Theorem GenIntersection_Union: forall (S: Type) (s: Ensemble S) (a b: Ensemble (Ensemble S)), In (Power_set1 (Power_set s)) a -> In (Power_set1 (Power_set s)) b -> GenIntersection (Union a b) = Intersection (GenIntersection a) (GenIntersection b).
 Proof.
 intros S s a b H H0.
@@ -551,6 +650,9 @@ intros; apply H2; intuition.
 Qed.
 
 
+(**
+  Generalized Union of a union, BBook: section 3.1, p.127, array 2, row 6
+ *)
 Theorem GenUnion_Union: forall (S: Type) (a b: Ensemble (Ensemble S)), GenUnion (Union a b) = Union (GenUnion a) (GenUnion b).
 Proof.
 intros S a b.
@@ -564,6 +666,9 @@ constructor; exists x0; split ; [ right; intuition | intuition ].
 Qed.
 
 
+(**
+  Generalized Intersection of a union as a doubleton, BBook: section 3.1, p.127, array 2, row 7
+ *)
 Theorem GenIntersection_Union2: forall (S: Type) (s: Ensemble S) (a b: Ensemble (Ensemble S)), In (Power_set1 (Power_set s)) a -> In (Power_set1 (Power_set s)) b -> GenIntersection (Union a b) = GenIntersection (Union (Singleton (GenIntersection a)) (Singleton (GenIntersection b))).
 Proof.
 intros S s a b H H0.
@@ -571,6 +676,9 @@ rewrite GenIntersection_Doubleton.
 rewrite (GenIntersection_Union S s a b); intuition.
 Qed.
 
+(**
+  Generalized Union of a union as a doubleton, BBook: section 3.1, p.127, array 2, row 8
+ *)
 Theorem GenUnion_Union2: forall (S: Type) (a b: Ensemble (Ensemble S)), GenUnion (Union a b) = GenUnion (Union (Singleton (GenUnion a)) (Singleton (GenUnion b))).
 Proof.
 intros S a b.
@@ -579,7 +687,15 @@ rewrite GenUnion_Union.
 reflexivity.
 Qed.
 
-(* SC: u can contain the empty set only apparently *)
+(**
+  * Generalized intersection and union: bound properties
+  *)
+
+(**
+  Generalized Intersection is a lower bound (theorem 3.1.1), BBook: section 3.1, p.127
+
+  [u] can contain the empty set only apparently, probably an artifact of our definition
+  *)
 Theorem GenIntersection_lower_bound: forall (S: Type) (t: Ensemble S) (u: Ensemble (Ensemble S)), In u t -> Included (GenIntersection u) t.
 Proof.
 intros S t u H0.
@@ -587,7 +703,11 @@ intros x H.
 induction H; apply H; intuition.
 Qed.
 
-(* SC: finally this theorem stays true even if the set of sets contains only the empty set *)
+(**
+  Generalized Intersection is the greatest lower bound (theorem 3.1.2), BBook: section 3.1, p.128
+
+  finally this theorem stays true even if the set of sets contains only the empty set *)
+  *)
 Theorem GenIntersection_greatest_lower_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S), Included v s -> (forall (t: Ensemble S), In u t -> Included v t) -> Included v (GenIntersection u).
 Proof.
 intros S u s v H H0.
@@ -598,6 +718,9 @@ apply (H0 y H2).
 intuition.
 Qed.
 
+(**
+  Generalized Union is an upper bound (theorem 3.1.3), BBook: section 3.1, p.129
+  *)
 Theorem GenUnion_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (t: Ensemble S), In u t -> Included t (GenUnion u).
 Proof.
 intros S u t H.
@@ -605,6 +728,9 @@ intros x H1.
 constructor; exists t; intuition.
 Qed.
 
+(**
+  Generalized Intersection is the least upper bound (theorem 3.1.4), BBook: section 3.1, p.130
+  *)
 Theorem GenUnion_least_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (v s: Ensemble S), Included v s -> (forall (t: Ensemble S), In u t -> Included t v) -> Included (GenUnion u) v.
 Proof.
 intros S u v s H H0.
