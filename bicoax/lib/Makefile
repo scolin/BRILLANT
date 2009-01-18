@@ -54,6 +54,8 @@ FILES+= Bmisc.v
 FILES+= Blib.v
 
 #all: $(FILES:.v=.vo)
+BASEFILES=$(FILES:.v=)
+
 all: Blib.vo
 
 -include Blib.depend
@@ -63,6 +65,30 @@ all: Blib.vo
 
 Blib.depend: $(FILES)
 	coqdep $^ >$@
+
+doc: html latex
+
+html: $(FILES)
+	if [ ! -d doc/html ]; then mkdir -p doc/html; fi
+	coqdoc --table-of-contents --utf8 --html -d doc/html $^
+
+latex: $(FILES)
+	if [ ! -d doc/latex ]; then mkdir -p doc/latex; fi
+	coqdoc --body-only --utf8 --latex -d doc/latex $^
+	echo >doc/latex/list-of-files.tex
+	for file in $(BASEFILES); \
+	do \
+	  echo \\input{$$file} >>doc/latex/list-of-files.tex; \
+	done
+	cp doc/index.tex doc/latex/
+
+clean-doc: clean-html clean-latex
+
+clean-html:
+	rm -rf doc/html
+
+clean-latex:
+	rm -rf doc/latex
 
 clean:
 	-rm -f $(FILES:.v=.vo) Blib.depend
