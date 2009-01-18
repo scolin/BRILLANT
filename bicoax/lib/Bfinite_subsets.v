@@ -22,24 +22,32 @@ Require Export Bfunctions.
 Require Export Bfixpoints.
 Require Export Infinite_sets.
 
-(* Add an element to a subset *)
+(**
+  * Finite subsets: definitions
+  *)
+
+(**
+  Add an element to a subset, BBook: section 3.3, p.141, array 2, row 1
+
+  I used the lambda notation because:
+  - add is supposed to be functional
+  - It makes sense for the lambda definitions to be defined with our lambda
+  This remark is also valid for genfin
+  *)
 Definition add (S: Type) (s: Ensemble S) :=
   lambda (times s (Power_set s)) (fun c => match c with | (u,x) => Union (Singleton u) x end).
 Implicit Arguments add [S].
 
-(* SC: I used the lambda notation because:
-- add is supposed to be functional
-- It makes sense for the lambda definitions to be defined with our lambda
-This remark is also valid for genfin
-*)
-
 (* Genfin *)
 
+(**
+  Genfin, BBook: section 3.3, p.141, array 2, row 2
+  *)
 Definition genfin (S: Type) (s: Ensemble S) :=
   lambda (Power_set (Power_set s)) (fun z => Union (Singleton (Empty_set S)) (image (add s) (times s z))).
 Implicit Arguments genfin [S].
 
-(* SC: just a small verification to check how this definition is used *)
+(** Just a small verification to check how this definition is used *)
 Theorem verif1_chapter3_section3:
 exists H:(In (partial_function (times {= 1, 2, 3 =} (Power_set {= 1, 2, 3 =})) (Power_set {= 1, 2, 3 =})) (add {= 1, 2, 3 =}) /\
                In (domain (add {= 1, 2, 3 =})) (3, {= 1 =})),
@@ -83,25 +91,30 @@ constructor; intuition.
 intuition.
 Qed.
 
-(* TODO: do some tactics for exists, app and lambda *)
+(** Note/TODO: do some tactics for exists, app and lambda *)
 
-(* finite *)
-
+(**
+  Finite, BBook: section 3.3, p.141, array 3, row 1
+  *)
 Definition Power_finite (S:Type) (s: Ensemble S) := Approximant S s.
 Implicit Arguments Power_finite [S].
 Notation "'FIN' ( x )" := (Power_finite x) (at level 6, no associativity): eB_scope.
 
-(* finite1 *)
-
+(**
+  Finite1, BBook: section 3.3, p.141, array 3, row 2
+  *)
 Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Power_finite A) (Empty_set U).
 Implicit Arguments Power_finite1 [U].
 Notation "'FIN1' ( x )" := (Power_finite1 x) (at level 6, no associativity): eB_scope.
 
-(* Shorthand notation *)
+(**
+  * Finite subsets: validity
+  *)
+
+(** Shorthand notation *)
 Definition Bfinite (S:Type) (s: Ensemble S) := Bfix (Power_set s) (genfin s).
 Definition Bfinite1 (S:Type) (s: Ensemble S) := Setminus (Bfinite S s) (Singleton (Empty_set S)).
 
-(* Validity theorems *)
 
 Theorem Bfinite_is_total: forall (S: Type) (s: Ensemble S),
   (In (total_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s)).
@@ -248,8 +261,10 @@ induction H.
 assumption.
 Qed.
 
-(* SC: This proof alone show how much the Coq inductive definition of finite sets is easier
-to manipulate than the B inductive definition *)
+(**
+  This proof alone show how much the Coq inductive definition of finite sets is easier
+  to manipulate than the B inductive definition
+  *)
 Theorem Power_finite_included_Bfinite: forall (S: Type) (s: Ensemble S),
 Included (Power_finite s) (Bfinite S s).
 Proof.
@@ -312,6 +327,9 @@ right; assumption.
 left; assumption.
 Qed.
 
+(**
+  Finite, BBook: section 3.3, p.141, array 3, row 1
+  *)
 Theorem valid_Power_finite: forall (S: Type) (s: Ensemble S),
 Power_finite s = Bfinite S s.
 Proof.
@@ -321,6 +339,9 @@ apply Power_finite_included_Bfinite.
 apply Bfinite_included_Power_finite.
 Qed.
 
+(**
+  Finite1, BBook: section 3.3, p.141, array 3, row 2
+  *)
 Theorem valid_Power_finite1: forall (S: Type) (s: Ensemble S),
 Power_finite1 s = Bfinite1 S s.
 Proof.
@@ -340,10 +361,18 @@ apply Bfinite_included_Power_finite; assumption.
 intuition.
 Qed.
 
-(* Properties *)
+(**
+  * Finite subsets: properties
+  *)
 
-(* SC: because we showed the equivalence between the Coq version and the B version,
-we use the Coq version from now on *)
+(**
+  Because we showed the equivalence between the Coq version and the B version,
+  we use the Coq version from now on
+  *)
+
+(**
+  property 3.3.1, BBook: section 3.3, p.142
+  *)
 Theorem empty_in_finite_sets: forall (S: Type) (s: Ensemble S),
   In (Power_finite s) (Empty_set S).
 Proof.
@@ -354,6 +383,9 @@ red; intros; contradiction.
 Qed.
 
 
+(**
+  property 3.3.2, BBook: section 3.3, p.142
+  *)
 Theorem augmented_set_in_finite_sets: forall (S: Type) (s: Ensemble S),
   forall (u: S) (x: Ensemble S), In (times s (Power_finite s)) (u,x) -> In (Power_finite s) (Union (Singleton u) x).
 Proof.
@@ -390,6 +422,9 @@ apply H6; assumption.
 Qed.
 
 
+(**
+  theorem 3.3.1, BBook: section 3.3, p.142
+  *)
 Theorem finite_sets_induction_principle: forall (S: Type) (s: Ensemble S) (P: Ensemble S -> Prop),
   P (Empty_set S) ->
   (forall (x: Ensemble S), (In (Power_finite s) x /\ P x) ->  (forall (u:S), In s u -> P (Union (Singleton u) x))) ->
@@ -419,6 +454,9 @@ left; assumption.
 apply H0; right; intuition.
 Qed.
 
+(**
+  property 3.3.3, BBook: section 3.3, p.142
+  *)
 Theorem finite_union: forall (S: Type) (s: Ensemble S),
   forall (x y: Ensemble S), In (times (Power_finite s) (Power_finite s)) (x,y) -> In (Power_finite s) (Union x y).
 Proof.
@@ -434,6 +472,9 @@ apply H7; assumption.
 Qed.
 
 
+(**
+  property 3.3.4, BBook: section 3.3, p.142
+  *)
 Theorem finite_intersection: forall (S: Type) (s: Ensemble S),
   forall (x y: Ensemble S), In (times (Power_finite s) (Power_finite s)) (x,y) -> In (Power_finite s) (Intersection x y).
 Proof.
@@ -447,6 +488,9 @@ red; intros z H8; induction H8.
 apply H5; assumption.
 Qed.
 
+(**
+  property 3.3.5, BBook: section 3.3, p.142
+  *)
 Theorem finite_image: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)),
   In (partial_function s t) f -> forall (x: Ensemble S), In (Power_finite s) x -> In (Power_finite t) (image f x).
 Proof.
@@ -561,6 +605,11 @@ generalize (H (x0,z) H6); intros H8.
 inversion H8; assumption.
 Qed.
 
+(**
+  * Finite subsets: old theorems inherited from BPhoX
+  *)
+
+(* TODO: move, remove or rename these in the relevant files *)
 
 (* Union *)
 
