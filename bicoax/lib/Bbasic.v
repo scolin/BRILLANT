@@ -25,6 +25,10 @@ Require Export Finite_sets.
 Require Export Powerset_facts.
 Require Export ClassicalEpsilon.
 
+(**
+  * Definition of basic notations
+  *)
+
 (* in: see In *)
 Implicit Arguments In [U].
 Notation "x ∈ y" := (In y x) (at level 11, no associativity): eB_scope.
@@ -110,10 +114,15 @@ Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V)
 Implicit Arguments times [U V].
 Notation "x × y" := (times x y) (at level 61, right associativity): eB_scope.
 
-(* Proving the axioms *)
-(* BBook 2.1.2 Axioms  p.61 *)
+(**
+  * Axioms of the BBook
+  *)
 
-(* (E,F) : (s x t) <=> (E : s /\ F : t) *)
+(**
+  axiom SET 1, BBook: section 2.1.2, p.61, array 1, row 1
+
+  (E,F) : (s x t) <=> (E : s /\ F : t)
+  *)
 Theorem SET_1:
   forall (S T: Type)
   (s: Ensemble S) (t: Ensemble T)
@@ -126,8 +135,11 @@ inversion H; intuition.
 constructor; intuition.
 Qed.
 
-(* s : IP(t) <=> !x . (x : s => x : t) *)
+(**
+  axiom SET 2, BBook: section 2.1.2, p.61, array 1, row 2
 
+  s : IP(t) <=> !x . (x : s => x : t)
+  *)
 Theorem SET_2: forall (T: Type)
   (t: Ensemble T) (s: Ensemble T),
   In (Power_set t) s <-> forall (x:T), (In s x -> In t x).
@@ -140,7 +152,11 @@ Qed.
 
 (* TODO: will require a definition of substitution to be really accurate *)
 
-(* E : {x | x : s /\ P } <=> (E : s /\ [x:=E]P) *)
+(**
+  axiom SET 3, BBook: section 2.1.2, p.61, array 1, row 3
+
+  E : {x | x : s /\ P } <=> (E : s /\ [x:=E]P)
+  *)
 Theorem SET_3: forall (S: Type)
   (s: Ensemble S) (P: S -> Prop) (E: S),
   In (Comprehension (fun x => In s x /\ (P x))) E <-> (In s E /\ P E).
@@ -151,7 +167,11 @@ compute in H; intuition.
 compute; intuition.
 Qed.
 
-(* !x . (x : s <=> x : t) => s = t *)
+(**
+  axiom SET 4, BBook: section 2.1.2, p.61, array 1, row 4
+
+  !x . (x : s <=> x : t) => s = t
+  *)
 Theorem SET_4: forall (S: Type)
   (s t: Ensemble S),
   (forall (x: S), (In s x <-> In t x)) -> s=t.
@@ -162,7 +182,11 @@ unfold Same_set; unfold Included.
 split; intros x H0; elim (H x); intuition.
 Qed.
 
-(* #x . (x : s) => choice(s) : s  *)
+(**
+  axiom SET 5, BBook: section 2.1.2, p.61, array 1, row 5
+
+  ##x . (x : s) => choice(s) : s
+  *)
 Theorem SET_5: forall (S: Type)
   (s: Ensemble S),
   (exists x:S, In s x) -> exists inh_s, In s (Bchoice S inh_s s).
@@ -178,13 +202,23 @@ Qed.
 Variable BIG_type: Set.
 Definition BIG:= Full_set BIG_type.
 
-(* This axiom really is different, because it's about a specific set rather than
-a property of the introduced connectors *)
+(**
+  axiom SET 6, BBook: section 2.1.2, p.61, array 1, row 6
+
+  This axiom really is different, because it's about a specific set rather than
+  a property of the introduced connectors
+  *)
 Axiom SET_6: ~ (Finite _ BIG).
 
 
-(* Validity of Inclusion definition *)
+(**
+  * Validity of Inclusion definition
+  *)
 
+
+(**
+  Checking definition of inclusion, BBook: section 2.1.2, p.62, array 1, row 1
+  *)
 Theorem valid_inclusion: forall (S: Type)
   (s t: Ensemble S),
   Included s t <-> In (Power_set t) s.
@@ -195,6 +229,9 @@ constructor;intuition.
 elim H; intuition.
 Qed.
 
+(**
+  Checking definition of strict inclusion, BBook: section 2.1.2, p.62, array 1, row 2
+  *)
 Theorem valid_strict_inclusion: forall (S: Type)
   (s t: Ensemble S),
   Strict_Included s t <-> (Included s t /\ s <>t).
@@ -205,41 +242,9 @@ elim H; intuition.
 intuition.
 Qed.
 
-(* injective couple *)
-
-Theorem prod001: forall (U V: Type)
-  (x a: U) (y b: V), (x,y)= (a,b) -> x=a /\ y=b.
-Proof.
-intros.
-injection H.
-intuition.
-Qed.
-
-(* Library of theorems about set theory *)
-
-
-(* comprehension schema *)
-
-Theorem cs001: forall (U: Type)
-  (F: U -> Prop) (x: U), (In (Comprehension F) x) = F x.
-Proof.
-intros.
-auto with sets.
-Qed.
-
-Theorem part001: forall (U: Type)
-  (A X: Ensemble U), In (Power_set A) X <-> (Included X A).
-Proof.
-intros.
-unfold Included.
-split.
-intros.
-induction H.
-intuition.
-intros.
-constructor.
-intuition.
-Qed.
+(**
+  * Manipulation of the choice operator
+  *)
 
 (*
 Here follow some theorems for easier manipulation of the axiom of choice/definite description.
@@ -299,6 +304,49 @@ Proof.
  apply H.
  apply iota_e_weak.
  auto.
+Qed.
+
+
+(**
+  * Old theorems inherited from BPhox
+  *)
+
+(* TODO: move, remove or rename these in the relevant files *)
+
+(* injective couple *)
+
+Theorem prod001: forall (U V: Type)
+  (x a: U) (y b: V), (x,y)= (a,b) -> x=a /\ y=b.
+Proof.
+intros.
+injection H.
+intuition.
+Qed.
+
+(* Library of theorems about set theory *)
+
+
+(* comprehension schema *)
+
+Theorem cs001: forall (U: Type)
+  (F: U -> Prop) (x: U), (In (Comprehension F) x) = F x.
+Proof.
+intros.
+auto with sets.
+Qed.
+
+Theorem part001: forall (U: Type)
+  (A X: Ensemble U), In (Power_set A) X <-> (Included X A).
+Proof.
+intros.
+unfold Included.
+split.
+intros.
+induction H.
+intuition.
+intros.
+constructor.
+intuition.
 Qed.
 
 
