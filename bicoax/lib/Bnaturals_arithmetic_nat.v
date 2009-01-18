@@ -20,6 +20,10 @@
 Require Export Bnaturals_recfuns.
 Require Export coq_missing_arith.
 
+(**
+  * nat version of arithmetic operations: definitions
+  *)
+
 Definition BBook_succ_nat (c: nat * nat) := match c with | (x,y) => y = (S x) end.
 
 Theorem BBook_succ_nat_total: In (total_function (Full_set nat) (Full_set nat)) BBook_succ_nat.
@@ -59,6 +63,10 @@ symmetry; apply identifying_app.
 constructor.
 Qed.
 
+(**
+  ** Addition
+  *)
+
 Section BBook_addition_nat.
 (* a is m *)
 (* a_in_s is (In (Full_set nat) m ) *)
@@ -66,6 +74,9 @@ Section BBook_addition_nat.
 (* g_total is the totality of BBook_succ_nat  (proved below) *)
 Variable m: nat.
 
+(**
+  definition of plus(m), BBook: section 3.5.7, p.161, array 1, row 1
+  *)
 Definition BBook_plus_nat := nat_f nat (Full_set nat) m BBook_succ_nat.
 
 Theorem BBook_plus_nat_total: In (total_function (Full_set nat) (Full_set nat)) BBook_plus_nat.
@@ -78,6 +89,10 @@ Qed.
 
 End BBook_addition_nat.
 
+(**
+  ** Multiplication
+  *)
+
 Section BBook_multiplication_nat.
 (* a is 0 *)
 (* a_in_s is (In (Full_set nat) 0 ) *)
@@ -85,6 +100,9 @@ Section BBook_multiplication_nat.
 (* g_total is BBook_plus_nat_total *)
 Variable m: nat.
 
+(**
+  definition of mult(m), BBook: section 3.5.7, p.161, array 1, row 2
+  *)
 Definition BBook_mult_nat := nat_f nat (Full_set nat) 0 (BBook_plus_nat m).
 
 Theorem BBook_mult_nat_total: In (total_function (Full_set nat) (Full_set nat)) BBook_mult_nat.
@@ -97,6 +115,10 @@ Qed.
 
 End BBook_multiplication_nat.
 
+(**
+  ** Exponentiation
+  *)
+
 Section BBook_exponentiation_nat.
 (* a is 1 *)
 (* a_in_s is (In (Full_set nat) 1 ) *)
@@ -104,6 +126,9 @@ Section BBook_exponentiation_nat.
 (* g_total is BBook_mult_nat_total *)
 Variable m: nat.
 
+(**
+  definition of exp(m), BBook: section 3.5.7, p.161, array 1, row 3
+  *)
 Definition BBook_exp_nat := nat_f nat (Full_set nat) 1 (BBook_mult_nat m).
 
 Theorem BBook_exp_nat_total: In (total_function (Full_set nat) (Full_set nat)) BBook_exp_nat.
@@ -116,20 +141,32 @@ Qed.
 
 End BBook_exponentiation_nat.
 
-(* The totally relational definitions of plus, mult and exp *)
+(**
+  relational definition of plus, BBook: section 3.5.7, p.161
+  *)
 Definition Bnat_plus: Ensemble (nat * (Ensemble (nat * nat))) :=
    fun cpl => match cpl with | (m, plus_m_n) => (BBook_plus_nat m) = plus_m_n end.
 
+(**
+  relational definition of mult, BBook: section 3.5.7, p.161
+  *)
 Definition Bnat_mult: Ensemble (nat * (Ensemble (nat * nat))) :=
    fun cpl => match cpl with | (m, mult_m_n) => (BBook_mult_nat m) = mult_m_n end.
 
+(**
+  relational definition of exp, BBook: section 3.5.7, p.161
+  *)
 Definition Bnat_exp: Ensemble (nat * (Ensemble (nat * nat))) :=
    fun cpl => match cpl with | (m, exp_m_n) => (BBook_exp_nat m) = exp_m_n end.
 
 
-(* Validity of the Coq definitions wrt the above definitions *)
+(**
+  * nat version of arithmetic operations: validity
+  *)
 
-(* Addition *)
+(**
+  ** Addition
+  *)
 
 Theorem Bnat_plus_applicable: forall (m: nat),
   In (partial_function (Full_set nat) (partial_function (Full_set nat) (Full_set nat))) Bnat_plus /\ In (domain Bnat_plus) m.
@@ -223,7 +260,9 @@ apply identifying_app.
 constructor.
 Qed.
 
-(* Multiplication *)
+(**
+  ** Multiplication
+  *)
 
 Theorem Bnat_mult_applicable: forall (m: nat),
   In (partial_function (Full_set nat) (partial_function (Full_set nat) (Full_set nat))) Bnat_mult /\ In (domain Bnat_mult) m.
@@ -319,7 +358,9 @@ apply identifying_app.
 constructor.
 Qed.
 
-(* Exponentiation *)
+(**
+  ** Exponentiation
+  *)
 
 Theorem Bnat_exp_applicable: forall (m: nat),
   In (partial_function (Full_set nat) (partial_function (Full_set nat) (Full_set nat))) Bnat_exp /\ In (domain Bnat_exp) m.
@@ -415,26 +456,41 @@ apply identifying_app.
 constructor.
 Qed.
 
-(* Properties *)
-
-(* The following definitions in the hope that thay make the properties more readable *)
 Definition BBook_succ_nat_unary (m: nat) :=
   (app BBook_succ_nat m (BBook_succ_nat_applicable m)).
 Hint Unfold BBook_succ_nat_unary.
 
+(**
+  definition of +, BBook: section 3.5.7, p.162, array 1, row 1
+  *)
 Definition Bnat_plus_bin (m n: nat) :=
   (app (app Bnat_plus m (Bnat_plus_applicable m )) n (indirect_BBook_plus_nat_applicable m n)).
 Hint Unfold Bnat_plus_bin.
 
+(**
+  definition of *, BBook: section 3.5.7, p.162, array 1, row 2
+  *)
 Definition Bnat_mult_bin (m n: nat) :=
   (app (app Bnat_mult m (Bnat_mult_applicable m)) n (indirect_BBook_mult_nat_applicable m n)).
 Hint Unfold Bnat_mult_bin.
 
+(**
+  definition of ^, BBook: section 3.5.7, p.162, array 1, row 3
+  *)
 Definition Bnat_exp_bin (m n: nat) :=
   (app (app Bnat_exp m (Bnat_exp_applicable m)) n (indirect_BBook_exp_nat_applicable m n)).
 Hint Unfold Bnat_exp_bin.
 
-(* m + 0 = 0 *)
+(**
+  Note/TODO: show that +,*,^ are total functions under the shape of
+  BBook p.161 (should be easy with the previous theorems)
+*)
+
+(**
+  * nat version of arithmetic operations: properties
+  *)
+
+(** m + 0 = 0, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatplus_zero_r: forall (m: nat),
   Bnat_plus_bin m 0 = m.
 Proof.
@@ -444,7 +500,7 @@ rewrite valid_Bnat_plus_nat.
 ring.
 Qed.
 
-(* m + succ(n) = succ(m+n) *)
+(** m + succ(n) = succ(m+n), BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatplus_succ_r: forall (m n: nat),
   Bnat_plus_bin m (BBook_succ_nat_unary n) = BBook_succ_nat_unary (Bnat_plus_bin m n).
 Proof.
@@ -457,7 +513,7 @@ rewrite valid_Bnat_plus_nat.
 ring.
 Qed.
 
-(* m * 0 = 0 *)
+(** m * 0 = 0, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_zero_r: forall (m: nat),
   Bnat_mult_bin m 0 = 0.
 Proof.
@@ -467,7 +523,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* m * succ(n) = m + ( m * n ) *)
+(** m * succ(n) = m + ( m * n ), BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_succ_r: forall (m n: nat),
   Bnat_mult_bin m (BBook_succ_nat_unary n) = Bnat_plus_bin m (Bnat_mult_bin m n).
 Proof.
@@ -480,7 +536,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* m + 1 = succ(m) *)
+(** m + 1 = succ(m), BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatplus_one_r: forall (m: nat),
   Bnat_plus_bin m 1 = BBook_succ_nat_unary m.
 Proof.
@@ -491,7 +547,7 @@ rewrite BBook_succ_nat_nat_S.
 ring.
 Qed.
 
-(* 1 + m = succ(m) *)
+(** 1 + m = succ(m), BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatplus_one_l: forall (m: nat),
   Bnat_plus_bin 1 m = BBook_succ_nat_unary m.
 Proof.
@@ -502,7 +558,7 @@ rewrite BBook_succ_nat_nat_S.
 ring.
 Qed.
 
-(* 0 + m = m *)
+(** 0 + m = m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatplus_zero_l: forall (m: nat),
   Bnat_plus_bin 0 m = m.
 Proof.
@@ -512,7 +568,7 @@ rewrite valid_Bnat_plus_nat.
 ring.
 Qed.
 
-(* m + n = n + m*)
+(** m + n = n + m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatplus_commutative: forall (m n: nat),
   Bnat_plus_bin m n = Bnat_plus_bin n m.
 Proof.
@@ -523,7 +579,7 @@ rewrite valid_Bnat_plus_nat.
 ring.
 Qed.
 
-(* m + ( n + p ) = ( m + n ) + p *)
+(** m + ( n + p ) = ( m + n ) + p, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatplus_associative: forall (m n p: nat),
   Bnat_plus_bin m (Bnat_plus_bin n p) = Bnat_plus_bin (Bnat_plus_bin m n) p.
 Proof.
@@ -536,7 +592,7 @@ rewrite valid_Bnat_plus_nat.
 ring.
 Qed.
 
-(* 0 * m = 0 *)
+(** 0 * m = 0, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_zero_l: forall (m: nat),
   Bnat_mult_bin 0 m = 0.
 Proof.
@@ -546,7 +602,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* m * 1 = m *)
+(** m * 1 = m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_one_r: forall (m: nat),
   Bnat_mult_bin m 1 = m.
 Proof.
@@ -556,7 +612,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* 1 * m = m *)
+(** 1 * m = m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_one_l: forall (m: nat),
   Bnat_mult_bin 1 m = m.
 Proof.
@@ -566,7 +622,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* m * n = n * m *)
+(** m * n = n * m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_commutative: forall (m n: nat),
   Bnat_mult_bin m n = Bnat_mult_bin n m.
 Proof.
@@ -577,7 +633,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* m * ( n * p ) = ( m * n ) * p *)
+(** m * ( n * p ) = ( m * n ) * p, BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_associative: forall (m n p: nat),
   Bnat_mult_bin m (Bnat_mult_bin n p) = Bnat_mult_bin (Bnat_mult_bin m n) p.
 Proof.
@@ -590,7 +646,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* m * ( n + p ) = ( m * n ) + ( m * p ) *)
+(** m * ( n + p ) = ( m * n ) + ( m * p ), BBook: section 3.5.7, p.162, array 2 *)
 Theorem Bnatmult_distributive: forall (m n p: nat),
   Bnat_mult_bin m (Bnat_plus_bin n p) = Bnat_plus_bin (Bnat_mult_bin m n) (Bnat_mult_bin m p).
 Proof.
@@ -604,7 +660,7 @@ rewrite valid_Bnat_mult_nat.
 ring.
 Qed.
 
-(* 0^m = 0 is false, we propose the following change *)
+(** n <> 0 -> 0^n = 0, BBook: section 3.5.7, p.163, array 1 *)
 Theorem Bnatexp_zero_l: forall (m: nat), 0 < m ->
   Bnat_exp_bin 0 m = 0.
 Proof.
@@ -615,7 +671,7 @@ apply exp_0_l.
 assumption.
 Qed.
 
-(* 1^m = 1 *)
+(** 1^m = 1, BBook: section 3.5.7, p.163, array 1 *)
 Theorem Bnatexp_one_l: forall (m: nat),
   Bnat_exp_bin 1 m = 1.
 Proof.
@@ -625,7 +681,7 @@ rewrite valid_Bnat_exp_nat.
 apply exp_1_l.
 Qed.
 
-(* m^1 = m *)
+(** m^1 = m, BBook: section 3.5.7, p.163, array 1 *)
 Theorem Bnatexp_one_r: forall (m: nat),
   Bnat_exp_bin m 1 = m.
 Proof.
@@ -635,7 +691,7 @@ rewrite valid_Bnat_exp_nat.
 apply exp_1_r.
 Qed.
 
-(* m^( n + p ) = m^n * m^p *)
+(** m^( n + p ) = m^n * m^p, BBook: section 3.5.7, p.163, array 1 *)
 Theorem Bnatexp_distributive_l: forall (m n p: nat),
   Bnat_exp_bin m (Bnat_plus_bin n p) = Bnat_mult_bin (Bnat_exp_bin m n) (Bnat_exp_bin m p).
 Proof.
@@ -650,7 +706,7 @@ apply exp_plus_distr_l.
 Qed.
 
 
-(* m^( n * p ) = (m^n)^p *)
+(** m^( n * p ) = (m^n)^p, BBook: section 3.5.7, p.163, array 1 *)
 Theorem Bnatexp_assoc: forall (m n p: nat),
   Bnat_exp_bin m (Bnat_mult_bin n p) = Bnat_exp_bin (Bnat_exp_bin m n) p.
 Proof.
@@ -663,7 +719,7 @@ rewrite valid_Bnat_exp_nat.
 apply exp_assoc.
 Qed.
 
-(* ( m * n )^p = m^p * n^p *)
+(** ( m * n )^p = m^p * n^p, BBook: section 3.5.7, p.163, array 1 *)
 Theorem Bnatexp_distributive_r: forall (m n p: nat),
   Bnat_exp_bin (Bnat_mult_bin m n) p = Bnat_mult_bin (Bnat_exp_bin m p) (Bnat_exp_bin n p).
 Proof.

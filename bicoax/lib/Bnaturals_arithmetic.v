@@ -20,10 +20,15 @@
 Require Export Bnaturals_recfuns.
 Require Export coq_missing_arith.
 
-(* SC: this is not plus which is defined, but plus(m). Hence it is not exactly a triple but
-  rather a relation parameterized by a natural number. At least this modelization is easier *)
+(**
+  * Pure BBook version of arithmetic operations: definitions
+  *)
 
-(* Pure BBook version of arithmetic operations *)
+(**
+  This is not plus which is defined, but plus(m). Hence it is not
+  exactly a triple but rather a relation parameterized by a natural
+  number. At least this modelization is easier
+  *)
 
 Theorem total_BBook_succ2: In (total_function BBook_N BBook_N) (domain_restriction BBook_succ BBook_N).
 Proof.
@@ -65,7 +70,9 @@ apply app_trivial_property.
 assumption.
 Qed.
 
-(* Addition *)
+(**
+  ** Addition
+  *)
 
 Section BBook_addition.
 (* a is m *)
@@ -77,6 +84,9 @@ Section BBook_addition.
 Variable m: Ensemble BIG_type.
 Variable m_in_BBook_N: In BBook_N m.
 
+(**
+  definition of plus(m), BBook: section 3.5.7, p.161, array 1, row 1
+  *)
 Definition BBook_plus := BBook_N_f (Ensemble BIG_type) BBook_N m (domain_restriction BBook_succ BBook_N).
 
 Theorem BBook_plus_total: In (total_function BBook_N BBook_N) BBook_plus.
@@ -89,7 +99,9 @@ Qed.
 
 End BBook_addition.
 
-(* Multiplication *)
+(**
+  ** Multiplication
+  *)
 
 Section BBook_multiplication.
 (* a is BBook_zero *)
@@ -99,6 +111,9 @@ Section BBook_multiplication.
 Variable m: Ensemble BIG_type.
 Variable m_in_BBook_N: In BBook_N m.
 
+(**
+  definition of mult(m), BBook: section 3.5.7, p.161, array 1, row 2
+  *)
 Definition BBook_mult := BBook_N_f (Ensemble BIG_type) BBook_N BBook_zero (BBook_plus m).
 
 Theorem BBook_mult_total: In (total_function BBook_N BBook_N) BBook_mult.
@@ -112,7 +127,9 @@ Qed.
 
 End BBook_multiplication.
 
-(* Exponentiation *)
+(**
+  ** Exponentiation
+  *)
 
 Section BBook_exponentiation.
 (* a is the successor of BBook_zero (BBook one) *)
@@ -122,6 +139,9 @@ Section BBook_exponentiation.
 Variable m: Ensemble BIG_type.
 Variable m_in_BBook_N: In BBook_N m.
 
+(**
+  definition of exp(m), BBook: section 3.5.7, p.161, array 1, row 3
+  *)
 Definition BBook_exp := BBook_N_f (Ensemble BIG_type) BBook_N (app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N)) (BBook_mult m).
 
 Theorem BBook_exp_total: In (total_function BBook_N BBook_N) BBook_exp.
@@ -135,25 +155,51 @@ Qed.
 
 End BBook_exponentiation.
 
-(* The totally relational definitions of plus, mult and exp *)
+(**
+  relational definition of plus, BBook: section 3.5.7, p.161
+  *)
 Definition BB_plus_B: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_type * Ensemble BIG_type))) :=
    fun cpl => match cpl with | (m, plus_m_n) => (BBook_plus m) = plus_m_n end.
 
 Definition BB_plus := (domain_restriction BB_plus_B BBook_N).
 
+(**
+  relational definition of mult, BBook: section 3.5.7, p.161
+  *)
 Definition BB_mult_B: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_type * Ensemble BIG_type))) :=
    fun cpl => match cpl with | (m, mult_m_n) => (BBook_mult m) = mult_m_n end.
 
 Definition BB_mult := (domain_restriction BB_mult_B BBook_N).
 
+(**
+  relational definition of exp, BBook: section 3.5.7, p.161
+  *)
 Definition BB_exp_B: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_type * Ensemble BIG_type))) :=
    fun cpl => match cpl with | (m, exp_m_n) => (BBook_exp m) = exp_m_n end.
 
 Definition BB_exp := (domain_restriction BB_exp_B BBook_N).
 
-(* Validity of the Coq definitions wrt the above definitions *)
+(**
+  Note: the above definitions are slightly different from the BBook
+  because there is an additional domain restriction to BBook_N. Why ?
+  Because actually the [m] might actually not be a natural at all,
+  just any set of BIG elements. Remember that succ is defined for any
+  set of BIG elements, not oney the ones produced through the use of
+  the choice operator to create BBook_N. I don't know if it can be
+  seen as a shortcoming of the definitions of natural numbers in the
+  BBook, but not constraining the domain to BBook_N has the
+  consequence that plus is not a total function over BBook_N but
+  rather over (Full_set BIG_type).
+*)
 
-(* Addition *)
+
+(**
+  * Pure BBook version of arithmetic operations: validity
+  *)
+
+(**
+  ** Addition
+  *)
 
 Theorem BB_plus_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
   In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_plus /\ In (domain BB_plus) m.
@@ -208,7 +254,9 @@ constructor.
 assumption.
 Qed.
 
-(* We will use the more usual shape f(a ++ b) = f(a) + f(b), f being the homomorphism *)
+(**
+  We will use the more usual shape f(a ++ b) = f(a) + f(b), f being the homomorphism
+  *)
 Theorem valid_BB_plus_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   (nat_of_BBook_N (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)))
 = (plus (nat_of_BBook_N m) (nat_of_BBook_N n)).
@@ -330,7 +378,7 @@ constructor.
 apply In_BBook_nat_coercion.
 Qed.
 
-(* We need this later on for multiplication *)
+(** We need this later on for multiplication *)
 Theorem BB_plus_in_BBook_plus: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   In (BBook_plus m) (n, app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
 Proof.
@@ -347,7 +395,9 @@ constructor.
 assumption.
 Qed.
 
-(* Multiplication *)
+(**
+  ** Multiplication
+  *)
 
 Theorem BB_mult_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
   In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_mult /\ In (domain BB_mult) m.
@@ -404,7 +454,7 @@ Qed.
 
 
 
-(* We will use the more usual shape f(a ++ b) = f(a) + f(b), f being the homomorphism *)
+(** We will use the more usual shape f(a ++ b) = f(a) + f(b), f being the homomorphism *)
 Theorem valid_BB_mult_nat: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   (nat_of_BBook_N (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)))
 = (mult (nat_of_BBook_N m) (nat_of_BBook_N n)).
@@ -582,7 +632,7 @@ constructor.
 apply In_BBook_nat_coercion.
 Qed.
 
-(* We need this later on for exponentiation  *)
+(** We need this later on for exponentiation  *)
 Theorem BB_mult_in_BBook_mult: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   In (BBook_mult m) (n, app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
 Proof.
@@ -599,7 +649,9 @@ constructor.
 assumption.
 Qed.
 
-(* Multiplication *)
+(**
+  ** Exponentiation
+  *)
 
 Theorem BB_exp_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
   In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_exp /\ In (domain BB_exp) m.
@@ -791,9 +843,7 @@ constructor.
 apply In_BBook_nat_coercion.
 Qed.
 
-(* Properties *)
 
-(* The following definitions in the hope that thay make the properties more readable *)
 Definition BBook_succ_unary (m: Ensemble BIG_type) (H:In BBook_N m) :=
   (app BBook_succ m (BBook_succ_applicable m H)).
 Hint Unfold BBook_succ_unary.
@@ -801,6 +851,10 @@ Hint Unfold BBook_succ_unary.
 Definition BB_plus_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
   (application_in_codomain _ _ BBook_N BBook_N (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
 Hint Unfold BB_plus_in_N.
+
+(**
+  definition of +, BBook: section 3.5.7, p.162, array 1, row 1
+  *)
 Definition BB_plus_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
   (app (app BB_plus m (BB_plus_applicable m H)) n (indirect_BBook_plus_applicable m n H H0)).
 Hint Unfold BB_plus_bin.
@@ -808,6 +862,10 @@ Hint Unfold BB_plus_bin.
 Definition BB_mult_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
   (application_in_codomain _ _ BBook_N BBook_N (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
 Hint Unfold BB_mult_in_N.
+
+(**
+  definition of *, BBook: section 3.5.7, p.162, array 1, row 2
+  *)
 Definition BB_mult_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
   (app (app BB_mult m (BB_mult_applicable m H)) n (indirect_BBook_mult_applicable m n H H0)).
 Hint Unfold BB_mult_bin.
@@ -815,11 +873,30 @@ Hint Unfold BB_mult_bin.
 Definition BB_exp_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
   (application_in_codomain _ _ BBook_N BBook_N (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)).
 Hint Unfold BB_exp_in_N.
+
+(**
+  definition of ^, BBook: section 3.5.7, p.162, array 1, row 3
+  *)
 Definition BB_exp_bin (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) :=
   (app (app BB_exp m (BB_exp_applicable m H)) n (indirect_BBook_exp_applicable m n H H0)).
 Hint Unfold BB_exp_bin.
 
-(* m + 0 = 0 *)
+(**
+  Note/TODO: show that +,*,^ are total functions under the shape of
+  BBook p.161 (should be easy with the previous theorems)
+*)
+
+
+(**
+  * Pure BBook version of arithmetic operations: properties
+  *)
+
+(**
+  Some, if not most of the following proofs, exploit the transcription
+  to Coq's nat because it makes things much easier
+  *)
+
+(** m + 0 = 0, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBplus_zero_r: forall (m: Ensemble BIG_type) (H:In BBook_N m),
   BB_plus_bin m BBook_zero H BBook_zero_in_N
   = m.
@@ -834,7 +911,7 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-(* m + succ(n) = succ(m+n) *)
+(** m + succ(n) = succ(m+n), BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBplus_succ_r: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   BB_plus_bin m (BBook_succ_unary n H0) H (BBook_succ_in_N n H0)
   = BBook_succ_unary (BB_plus_bin m n H H0) (BB_plus_in_N m n H H0).
@@ -853,7 +930,7 @@ rewrite valid_BB_plus_nat.
 ring.
 Qed.
 
-(* m * 0 = 0 *)
+(** m * 0 = 0, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_zero_r: forall (m: Ensemble BIG_type) (H:In BBook_N m),
   BB_mult_bin m BBook_zero H BBook_zero_in_N
   = BBook_zero.
@@ -868,7 +945,7 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-(* m * succ(n) = m + ( m * n ) *)
+(** m * succ(n) = m + ( m * n ), BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_succ_r: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   BB_mult_bin m (BBook_succ_unary n H0) H (BBook_succ_in_N n H0)
   = BB_plus_bin m (BB_mult_bin m n H H0) H (BB_mult_in_N m n H H0).
@@ -886,7 +963,7 @@ rewrite valid_BB_mult_nat.
 ring.
 Qed.
 
-(* m + 1 = succ(m) *)
+(** m + 1 = succ(m), BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBplus_one_r: forall (m: Ensemble BIG_type) (H: In BBook_N m),
   BB_plus_bin m (BBook_succ_unary BBook_zero BBook_zero_in_N) H (BBook_succ_in_N BBook_zero BBook_zero_in_N)
   = BBook_succ_unary m H.
@@ -905,7 +982,7 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-(* 1 + m = succ(m) *)
+(** 1 + m = succ(m), BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBplus_one_l: forall (m: Ensemble BIG_type) (H: In BBook_N m),
   BB_plus_bin (BBook_succ_unary BBook_zero BBook_zero_in_N) m (BBook_succ_in_N BBook_zero BBook_zero_in_N) H
   = BBook_succ_unary m H.
@@ -924,7 +1001,7 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-(* 0 + m = m *)
+(** 0 + m = m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBplus_zero_l: forall (m: Ensemble BIG_type) (H:In BBook_N m),
   BB_plus_bin BBook_zero m BBook_zero_in_N H
   = m.
@@ -954,7 +1031,7 @@ rewrite valid_BB_plus_nat.
 ring.
 Qed.
 
-(* m + ( n + p ) = ( m + n ) + p *)
+(** m + ( n + p ) = ( m + n ) + p, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBplus_associative: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
   BB_plus_bin m (BB_plus_bin n p H0 H1) H (BB_plus_in_N n p H0 H1)
   = BB_plus_bin (BB_plus_bin m n H H0) p (BB_plus_in_N m n H H0) H1.
@@ -971,7 +1048,7 @@ rewrite valid_BB_plus_nat.
 ring.
 Qed.
 
-(* 0 * m = 0 *)
+(** 0 * m = 0, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_zero_l: forall (m: Ensemble BIG_type) (H:In BBook_N m),
   BB_mult_bin BBook_zero m BBook_zero_in_N H
   = BBook_zero.
@@ -986,7 +1063,7 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-(* m * 1 = m *)
+(** m * 1 = m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_one_r: forall (m: Ensemble BIG_type) (H: In BBook_N m),
   BB_mult_bin m (BBook_succ_unary BBook_zero BBook_zero_in_N) H (BBook_succ_in_N BBook_zero BBook_zero_in_N)
   = m.
@@ -1003,7 +1080,7 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-(* 1 * m = m *)
+(** 1 * m = m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_one_l: forall (m: Ensemble BIG_type) (H: In BBook_N m),
   BB_mult_bin (BBook_succ_unary BBook_zero BBook_zero_in_N) m (BBook_succ_in_N BBook_zero BBook_zero_in_N) H
   = m.
@@ -1020,7 +1097,7 @@ rewrite <- nat_zero_BBook_zero.
 ring.
 Qed.
 
-(* m * n = n * m *)
+(** m * n = n * m, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_commutative: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   BB_mult_bin m n H H0
   = BB_mult_bin n m H0 H.
@@ -1035,7 +1112,7 @@ rewrite valid_BB_mult_nat.
 ring.
 Qed.
 
-(* m * ( n * p ) = ( m * n ) * p *)
+(** m * ( n * p ) = ( m * n ) * p, BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_associative: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
   BB_mult_bin m (BB_mult_bin n p H0 H1) H (BB_mult_in_N n p H0 H1)
   = BB_mult_bin (BB_mult_bin m n H H0) p (BB_mult_in_N m n H H0) H1.
@@ -1052,7 +1129,7 @@ rewrite valid_BB_mult_nat.
 ring.
 Qed.
 
-(* m * ( n + p ) = ( m * n ) + ( m * p ) *)
+(** m * ( n + p ) = ( m * n ) + ( m * p ), BBook: section 3.5.7, p.162, array 2 *)
 Theorem BBmult_distributive: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
   BB_mult_bin m (BB_plus_bin n p H0 H1) H (BB_plus_in_N n p H0 H1)
   = BB_plus_bin (BB_mult_bin m n H H0) (BB_mult_bin m p H H1) (BB_mult_in_N m n H H0) (BB_mult_in_N m p H H1).
@@ -1070,7 +1147,7 @@ rewrite valid_BB_mult_nat.
 ring.
 Qed.
 
-(* 0^m = 0 is false, we propose the following change *)
+(** n <> 0 -> 0^n = 0, BBook: section 3.5.7, p.163, array 1 *)
 Theorem BBexp_zero_l: forall (m: Ensemble BIG_type) (H: In BBook_N m), BBook_lt BBook_zero m ->
   BB_exp_bin BBook_zero m BBook_zero_in_N H
   = BBook_zero.
@@ -1089,7 +1166,7 @@ rewrite BBook_N_2coercions_identity; [ | assumption ].
 rewrite <- BBook_zero_nat_zero; assumption.
 Qed.
 
-(* 1^m = 1 *)
+(** 1^m = 1, BBook: section 3.5.7, p.163, array 1 *)
 Theorem BBexp_one_l: forall (m: Ensemble BIG_type) (H: In BBook_N m),
   BB_exp_bin (BBook_succ_unary BBook_zero BBook_zero_in_N) m (BBook_succ_in_N BBook_zero BBook_zero_in_N) H
   = (BBook_succ_unary BBook_zero BBook_zero_in_N).
@@ -1106,7 +1183,7 @@ rewrite <- nat_zero_BBook_zero.
 apply exp_1_l.
 Qed.
 
-(* m^1 = m *)
+(** m^1 = m, BBook: section 3.5.7, p.163, array 1 *)
 Theorem BBexp_one_r: forall (m: Ensemble BIG_type) (H: In BBook_N m),
   BB_exp_bin m (BBook_succ_unary BBook_zero BBook_zero_in_N) H (BBook_succ_in_N BBook_zero BBook_zero_in_N)
   = m.
@@ -1123,7 +1200,7 @@ rewrite <- nat_zero_BBook_zero.
 apply exp_1_r.
 Qed.
 
-(* m^( n + p ) = m^n * m^p *)
+(** m^( n + p ) = m^n * m^p, BBook: section 3.5.7, p.163, array 1 *)
 Theorem BBexp_distributive_l: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
   BB_exp_bin m (BB_plus_bin n p H0 H1) H (BB_plus_in_N n p H0 H1)
   = BB_mult_bin (BB_exp_bin m n H H0) (BB_exp_bin m p H H1) (BB_exp_in_N m n H H0) (BB_exp_in_N m p H H1).
@@ -1142,7 +1219,7 @@ apply exp_plus_distr_l.
 Qed.
 
 
-(* m^( n * p ) = (m^n)^p *)
+(** m^( n * p ) = (m^n)^p, BBook: section 3.5.7, p.163, array 1 *)
 Theorem BBexp_assoc: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
   BB_exp_bin m (BB_mult_bin n p H0 H1) H (BB_mult_in_N n p H0 H1)
   = BB_exp_bin (BB_exp_bin m n H H0) p (BB_exp_in_N m n H H0) H1.
@@ -1159,7 +1236,7 @@ rewrite valid_BB_exp_nat.
 apply exp_assoc.
 Qed.
 
-(* ( m * n )^p = m^p * n^p *)
+(** ( m * n )^p = m^p * n^p, BBook: section 3.5.7, p.163, array 1 *)
 Theorem BBexp_distributive_r: forall (m n p: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n) (H1: In BBook_N p),
   BB_exp_bin (BB_mult_bin m n H H0) p (BB_mult_in_N m n H H0) H1
   = BB_mult_bin (BB_exp_bin m p H H1) (BB_exp_bin n p H0 H1) (BB_exp_in_N m p H H1) (BB_exp_in_N n p H0 H1).
