@@ -41,7 +41,7 @@ Notation "x ↦ y" := (pair x y) (at level 71, right associativity): eB_scope.
 (* Now theorems for traceability *)
 
 (**
-  commutativity of disjunction, BBook: p.28, array 1, row 1, line 1
+  commutativity of disjunction, BBook: section 1.2.6, p.28, array 1, row 1, line 1
   *)
 Theorem or_commutativity: forall (P Q: Prop), P \/ Q <-> Q \/ P.
 Proof.
@@ -49,7 +49,7 @@ intuition.
 Qed.
 
 (**
-  commutativity of conjunction, BBook: p.28, array 1, row 1, line 2
+  commutativity of conjunction, BBook: section 1.2.6, p.28, array 1, row 1, line 2
   *)
 Theorem and_commutativity: forall (P Q: Prop), P /\ Q <-> Q /\ P.
 Proof.
@@ -57,7 +57,7 @@ intuition.
 Qed.
 
 (**
-  commutativity of equivalence, BBook: p.28, array 1, row 1, line 3
+  commutativity of equivalence, BBook: section 1.2.6, p.28, array 1, row 1, line 3
   *)
 Theorem equiv_commutativity: forall (P Q: Prop), (P <-> Q) <-> (Q <-> P).
 Proof.
@@ -65,7 +65,7 @@ intuition.
 Qed.
 
 (**
-  associativity of disjunction, BBook: p.28, array 1, row 2, line 1
+  associativity of disjunction, BBook: section 1.2.6, p.28, array 1, row 2, line 1
   *)
 Theorem or_associativity: forall (P Q R: Prop),  (P \/ Q) \/ R<-> P \/ (Q \/ R).
 Proof.
@@ -73,7 +73,7 @@ intuition.
 Qed.
 
 (**
-  associativity of conjunction, BBook: p.28, array 1, row 2, line 2
+  associativity of conjunction, BBook: section 1.2.6, p.28, array 1, row 2, line 2
   *)
 Theorem and_associativity: forall (P Q R: Prop),  (P /\ Q) /\ R<-> P /\ (Q /\ R).
 Proof.
@@ -81,7 +81,7 @@ intuition.
 Qed.
 
 (**
-  associativity of equivalence, BBook: p.28, array 1, row 2, line 3
+  associativity of equivalence, BBook: section 1.2.6, p.28, array 1, row 2, line 3
 
   Interesting fact: this theorem seems to require the excluded middle
   *)
@@ -98,7 +98,7 @@ intuition.
 Qed.
 
 (**
-  distributivity of conjunction over disjunction, BBook: p.28, array 1, row 3, line 1
+  distributivity of conjunction over disjunction, BBook: section 1.2.6, p.28, array 1, row 3, line 1
   *)
 Theorem or_distributivity: forall (P Q R: Prop),  R /\ (P \/ Q) <-> (R /\ P) \/ (R /\ Q).
 Proof.
@@ -106,7 +106,7 @@ intuition.
 Qed.
 
 (**
-  distributivity of disjunction over conjunction, BBook: p.28, array 1, row 3, line 2
+  distributivity of disjunction over conjunction, BBook: section 1.2.6, p.28, array 1, row 3, line 2
   *)
 Theorem and_distributivity: forall (P Q R: Prop),  R \/ (P /\ Q) <-> (R \/ P) /\ (R \/ Q).
 Proof.
@@ -114,7 +114,7 @@ intuition.
 Qed.
 
 (**
-  distributivity of implication over conjunction, BBook: p.28, array 1, row 3, line 3
+  distributivity of implication over conjunction, BBook: section 1.2.6, p.28, array 1, row 3, line 3
   *)
 Theorem equiv_distributivity: forall (P Q R: Prop), (R -> (P /\ Q)) <-> (R -> P) /\ (R -> Q).
 Proof.
@@ -122,7 +122,7 @@ intuition.
 Qed.
 
 (**
-  law of excluded middle, BBook: p.28, array 1, row 4, line 1
+  law of excluded middle, BBook: section 1.2.6, p.28, array 1, row 4, line 1
   *)
 Theorem excluded_middle: forall (P: Prop), P \/ ~P.
 Proof.
@@ -130,7 +130,7 @@ apply classic.
 Qed.
 
 (**
-  idempotence of disjunction, BBook: p.28, array 1, row 5, line 1
+  idempotence of disjunction, BBook: section 1.2.6, p.28, array 1, row 5, line 1
   *)
 Theorem or_idempotence: forall (P: Prop), P \/ P <-> P.
 Proof.
@@ -138,7 +138,7 @@ intuition.
 Qed.
 
 (**
-  idempotence of conjunction, BBook: p.28, array 1, row 5, line 2
+  idempotence of conjunction, BBook: section 1.2.6, p.28, array 1, row 5, line 2
   *)
 Theorem and_idempotence: forall (P: Prop), P /\ P <-> P.
 Proof.
@@ -146,7 +146,7 @@ intuition.
 Qed.
 
 (**
-  absorption of disjunction, BBook: p.28, array 1, row 6, line 1
+  absorption of disjunction, BBook: section 1.2.6, p.28, array 1, row 6, line 1
   *)
 Theorem or_absorption:forall (P Q: Prop), (P \/ Q) /\ P <-> P.
 Proof.
@@ -154,7 +154,7 @@ intuition.
 Qed.
 
 (**
-  absorption of conjunction, BBook: p.28, array 1, row 6, line 2
+  absorption of conjunction, BBook: section 1.2.6, p.28, array 1, row 6, line 2
   *)
 Theorem and_absorption: forall (P Q: Prop), (P /\ Q) \/ P <-> P.
 Proof.
@@ -162,7 +162,7 @@ intuition.
 Qed.
 
 (**
-  de Morgan laws (disjunction and conjunction), BBook: p.28, array 1, row 7, line 1
+  de Morgan laws (disjunction and conjunction), BBook: section 1.2.6, p.28, array 1, row 7, line 1
   *)
 Theorem de_Morgan_not_or_and: forall (P Q: Prop), ~(P \/ Q) <-> ~P /\ ~Q.
 Proof.
@@ -170,7 +170,7 @@ intuition.
 Qed.
 
 (**
-  de Morgan laws (conjunction and disjunction), BBook: p.28, array 1, row 7, line 2
+  de Morgan laws (conjunction and disjunction), BBook: section 1.2.6, p.28, array 1, row 7, line 2
   *)
 Theorem de_Morgan_not_and_or: forall (P Q: Prop), ~(P /\ Q) <-> ~P \/ ~Q.
 Proof.
@@ -181,7 +181,7 @@ apply or_not_and; assumption.
 Qed.
 
 (**
-  de Morgan laws (conjunction and implication), BBook: p.28, array 1, row 7, line 3
+  de Morgan laws (conjunction and implication), BBook: section 1.2.6, p.28, array 1, row 7, line 3
   *)
 Theorem de_Morgan_not_and_implies: forall (P Q: Prop), ~(P /\ Q) <-> (P -> ~Q).
 Proof.
@@ -189,7 +189,7 @@ intuition.
 Qed.
 
 (**
-  de Morgan laws (implication and conjuction), BBook: p.28, array 1, row 7, line 4
+  de Morgan laws (implication and conjuction), BBook: section 1.2.6, p.28, array 1, row 7, line 4
   *)
 Theorem de_Morgan_not_implies_and: forall (P Q: Prop), ~(P -> Q) <-> P /\ ~Q.
 Proof.
@@ -200,7 +200,7 @@ intuition.
 Qed.
 
 (**
-  contraposition 1, BBook: p.28, array 1, row 8, line 1
+  contraposition 1, BBook: section 1.2.6, p.28, array 1, row 8, line 1
   *)
 Theorem contraposition_1: forall (P Q: Prop), (P -> Q) <-> (~Q -> ~P).
 Proof.
@@ -211,7 +211,7 @@ apply Peirce; intuition.
 Qed.
 
 (**
-  contraposition 2, BBook: p.28, array 1, row 8, line 2
+  contraposition 2, BBook: section 1.2.6, p.28, array 1, row 8, line 2
   *)
 Theorem contraposition_2: forall (P Q: Prop), (~P -> Q) <-> (~Q -> P).
 Proof.
@@ -219,7 +219,7 @@ intros P Q; split; intros H H0; apply Peirce; intuition.
 Qed.
 
 (**
-  contraposition 3, BBook: p.28, array 1, row 8, line 3
+  contraposition 3, BBook: section 1.2.6, p.28, array 1, row 8, line 3
   *)
 Theorem contraposition_3: forall (P Q: Prop), (P -> ~Q) <-> (Q -> ~P).
 Proof.
@@ -227,7 +227,7 @@ intuition.
 Qed.
 
 (**
-  double negation, BBook: p.28, array 1, row 9, line 1
+  double negation, BBook: section 1.2.6, p.28, array 1, row 9, line 1
   *)
 Theorem double_negation: forall (P: Prop), P <-> ~~P.
 Proof.
@@ -237,7 +237,7 @@ apply NNPP; assumption.
 Qed.
 
 (**
-  transitivity of implication, BBook: p.28, array 1, row 10, line 1
+  transitivity of implication, BBook: section 1.2.6, p.28, array 1, row 10, line 1
   *)
 Theorem implies_transitivity: forall (P Q R: Prop), (P -> Q) /\ (Q -> R) -> (P -> R).
 Proof.
@@ -245,7 +245,7 @@ intuition.
 Qed.
 
 (**
-  monotonicity of conjunction, BBook: p.29, array 1, row 1, line 1
+  monotonicity of conjunction, BBook: section 1.2.6, p.29, array 1, row 1, line 1
   *)
 Theorem implies_monotonicity_and: forall (P Q R: Prop), (P -> Q) -> (P /\ R -> Q /\ R).
 Proof.
@@ -253,7 +253,7 @@ intuition.
 Qed.
 
 (**
-  monotonicity of disjunction, BBook: p.29, array 1, row 1, line 2
+  monotonicity of disjunction, BBook: section 1.2.6, p.29, array 1, row 1, line 2
   *)
 Theorem implies_monotonicity_or: forall (P Q R: Prop), (P -> Q) -> (P \/ R -> Q \/ R).
 Proof.
@@ -261,7 +261,7 @@ intuition.
 Qed.
 
 (**
-  monotonicity of implication (left), BBook: p.29, array 1, row 1, line 3
+  monotonicity of implication (left), BBook: section 1.2.6, p.29, array 1, row 1, line 3
   *)
 Theorem implies_monotonicity_implies_left: forall (P Q R: Prop), (P -> Q) -> ((R -> P) -> (R -> Q)).
 Proof.
@@ -269,7 +269,7 @@ intuition.
 Qed.
 
 (**
-  monotonicity of implication (right), BBook: p.29, array 1, row 1, line 4
+  monotonicity of implication (right), BBook: section 1.2.6, p.29, array 1, row 1, line 4
   *)
 Theorem implies_monotonicity_implies_right: forall (P Q R: Prop), (P -> Q) -> ((Q -> R) -> (P -> R)).
 Proof.
@@ -277,7 +277,7 @@ intuition.
 Qed.
 
 (**
-  monotonicity of negation, BBook: p.29, array 1, row 1, line 5
+  monotonicity of negation, BBook: section 1.2.6, p.29, array 1, row 1, line 5
   *)
 Theorem implies_monotonicity_not: forall (P Q: Prop), (P -> Q) -> (~Q -> ~P).
 Proof.
@@ -285,7 +285,7 @@ intuition.
 Qed.
 
 (**
-  equivalence of conjuctions, BBook: p.29, array 1, row 2, line 1
+  equivalence of conjuctions, BBook: section 1.2.6, p.29, array 1, row 2, line 1
   *)
 Theorem equivalence_and: forall (P Q R: Prop), (P <-> Q) -> (P /\ R <-> Q /\ R).
 Proof.
@@ -293,7 +293,7 @@ intuition.
 Qed.
 
 (**
-  equivalence of disjunctions, BBook: p.29, array 1, row 2, line 2
+  equivalence of disjunctions, BBook: section 1.2.6, p.29, array 1, row 2, line 2
   *)
 Theorem equivalence_or: forall (P Q R: Prop), (P <-> Q) -> (P \/ R <-> Q \/ R).
 Proof.
@@ -301,7 +301,7 @@ intuition.
 Qed.
 
 (**
-  equivalence of implications (left), BBook: p.29, array 1, row 2, line 3
+  equivalence of implications (left), BBook: section 1.2.6, p.29, array 1, row 2, line 3
   *)
 Theorem equivalence_implies_left: forall (P Q R: Prop), (P <-> Q) -> ((R ->P) <-> (R -> Q)).
 Proof.
@@ -309,7 +309,7 @@ intuition.
 Qed.
 
 (**
-  equivalence of implication (right), BBook: p.29, array 1, row 2, line 4
+  equivalence of implication (right), BBook: section 1.2.6, p.29, array 1, row 2, line 4
   *)
 Theorem equivalence_implies_right: forall (P Q R: Prop), (P <-> Q) -> ((P -> R) <-> (Q -> R)).
 Proof.
@@ -317,7 +317,7 @@ intuition.
 Qed.
 
 (**
-  equivalence of negations, BBook: p.29, array 1, row 2, line 5
+  equivalence of negations, BBook: section 1.2.6, p.29, array 1, row 2, line 5
   *)
 Theorem equivalence_not: forall (P Q R: Prop), (P <-> Q) -> (~P <-> ~Q).
 Proof.
@@ -326,7 +326,7 @@ Qed.
 
 
 (**
-  commutativity of universal quantification, BBook: p41, array 1, row 1, line 1
+  commutativity of universal quantification, BBook: section 1.3.9, p.41, array 1, row 1, line 1
   *)
 Theorem forall_commutativity: forall (T U: Type) (P: T -> U -> Prop), (forall (x: T), forall (y: U), P x y) <-> (forall (y: U), forall (x: T), P x y).
 Proof.
@@ -334,7 +334,7 @@ intuition.
 Qed.
 
 (**
-  commutativity of existential quantification, BBook: p41, array 1, row 1, line 2
+  commutativity of existential quantification, BBook: section 1.3.9, p.41, array 1, row 1, line 2
   *)
 Theorem exists_commutativity: forall (T U: Type) (P: T -> U -> Prop), (exists x: T, exists y: U, P x y) <-> (exists y: U, exists x: T, P x y).
 Proof.
@@ -342,7 +342,7 @@ intros T U P; split; intros H; elim H; intros x H0; elim H0; intros y H1; exists
 Qed.
 
 (**
-  associativity of universal quantification, BBook: p41, array 1, row 2, line 1
+  associativity of universal quantification, BBook: section 1.3.9, p.41, array 1, row 2, line 1
   *)
 Theorem forall_associativity: forall (T: Type) (P Q: T -> Prop), (forall (x:T), P x /\ Q x) <-> ((forall (x:T), P x) /\ (forall (x:T), Q x)).
 Proof.
@@ -352,7 +352,7 @@ intuition.
 Qed.
 
 (**
-  associativity of existential quantification, BBook: p41, array 1, row 2, line 2
+  associativity of existential quantification, BBook: section 1.3.9, p.41, array 1, row 2, line 2
   *)
 Theorem exists_associativity: forall (T: Type) (P Q: T -> Prop), (exists x:T, P x \/ Q x) <-> ((exists x:T, P x) \/ (exists x:T, Q x)).
 Proof.
@@ -366,7 +366,7 @@ exists x; right; assumption.
 Qed.
 
 (**
-  distributivity of univ. quantification over disjunction, BBook: p42, array 1, row 1, line 1
+  distributivity of univ. quantification over disjunction, BBook: section 1.3.9, p.42, array 1, row 1, line 1
 
   Interesting fact: this theorem seems to require the excluded middle
   *)
@@ -398,7 +398,7 @@ elim (H x); intuition.
 Qed.
 
 (**
-  distributivity of exist. quantification over disjunction, BBook: p42, array 1, row 1, line 2
+  distributivity of exist. quantification over disjunction, BBook: section 1.3.9, p.42, array 1, row 1, line 2
   *)
 Theorem exists_distributivity: forall (T: Type) (P: Prop) (Q: T -> Prop), (P /\ (exists x:T, Q x)) <-> (exists x:T, P /\ Q x).
 Proof.
@@ -410,7 +410,7 @@ elim H; intros x H1; split; [ intuition | exists x; intuition].
 Qed.
 
 (**
-  distributivity of univ. quantification over implication, BBook: p42, array 1, row 1, line 3
+  distributivity of univ. quantification over implication, BBook: section 1.3.9, p.42, array 1, row 1, line 3
   *)
 Theorem forall_distributivity_implies: forall (T: Type) (P: Prop) (Q: T -> Prop), (P -> (forall (x:T), Q x)) <-> (forall (x:T), P -> Q x).
 Proof.
@@ -418,7 +418,7 @@ intuition.
 Qed.
 
 (**
-  de Morgan laws (univ. quantification and exist. quantification), BBook: p42, array 1, row 2, line 1
+  de Morgan laws (univ. quantification and exist. quantification), BBook: section 1.3.9, p.42, array 1, row 2, line 1
   *)
 Theorem de_Morgan_not_forall_exists: forall (T: Type) (P: T-> Prop), ~(forall (x:T), P x) <-> (exists x:T, ~(P x)).
 Proof.
@@ -428,7 +428,7 @@ apply ex_not_not_all; intuition.
 Qed.
 
 (**
-  de Morgan laws (exist. quantification and univ. quantification), BBook: p42, array 1, row 2, line 2
+  de Morgan laws (exist. quantification and univ. quantification), BBook: section 1.3.9, p.42, array 1, row 2, line 2
   *)
 Theorem de_Morgan_not_exists_forall: forall (T: Type) (P: T -> Prop), ~(exists x:T, P x) <-> (forall (x:T), ~(P x)).
 Proof.
@@ -438,7 +438,7 @@ apply all_not_not_ex; assumption.
 Qed.
 
 (**
-  de Morgan laws (univ. quantification+implication and exist. quantification+conjunction), BBook: p42, array 1, row 2, line 3
+  de Morgan laws (univ. quantification+implication and exist. quantification+conjunction), BBook: section 1.3.9, p.42, array 1, row 2, line 3
   *)
 Theorem de_Morgan_not_forall_implies_exists_and: forall (T: Type) (P Q: T -> Prop), ~(forall (x:T), P x -> Q x) <-> (exists x:T, P x /\ ~(Q x)).
 Proof.
@@ -460,7 +460,7 @@ intuition.
 Qed.
 
 (**
-  de Morgan laws (exist. quantification+conjunction and univ. quantification+implication), BBook: p42, array 1, row 2, line 4
+  de Morgan laws (exist. quantification+conjunction and univ. quantification+implication), BBook: section 1.3.9, p.42, array 1, row 2, line 4
   *)
 Theorem de_Morgan_not_exists_and_forall_implies: forall (T: Type) (P Q: T -> Prop), ~(exists x:T, P x /\ Q x) <-> (forall (x:T), P x -> ~(Q x)).
 Proof.
@@ -477,7 +477,7 @@ apply (H x); intuition.
 Qed.
 
 (**
-  monotonicity of univ. quantification, BBook: p42, array 1, row 3, line 1
+  monotonicity of univ. quantification, BBook: section 1.3.9, p.42, array 1, row 3, line 1
   *)
 Theorem implies_monotonicity_forall: forall (T: Type) (P Q: T -> Prop), (forall (x:T), P x -> Q x) -> ((forall (x:T), P x) -> (forall (x:T), Q x)).
 Proof.
@@ -485,7 +485,7 @@ intuition.
 Qed.
 
 (**
-  monotonicity of exist. quantification, BBook: p42, array 1, row 3, line 2
+  monotonicity of exist. quantification, BBook: section 1.3.9, p.42, array 1, row 3, line 2
   *)
 Theorem implies_monotonicity_exists: forall (T: Type) (P Q: T -> Prop), (forall (x:T), P x -> Q x) -> ((exists x:T, P x) -> (exists x:T, Q x)).
 Proof.
@@ -495,7 +495,7 @@ exists x; intuition.
 Qed.
 
 (**
-  equivalence of univ. quantification, BBook: p42, array 1, row 4, line 1
+  equivalence of univ. quantification, BBook: section 1.3.9, p.42, array 1, row 4, line 1
   *)
 Theorem equivalence_forall: forall (T: Type) (P Q: T -> Prop), (forall (x:T), P x <-> Q x) -> ((forall (x:T), P x) <-> (forall (x:T), Q x)).
 Proof.
@@ -506,7 +506,7 @@ apply (proj2 (H x)); apply H0.
 Qed.
 
 (**
-  equivalence of exist. quantification, BBook: p42, array 1, row 4, line 2
+  equivalence of exist. quantification, BBook: section 1.3.9, p.42, array 1, row 4, line 2
   *)
 Theorem equivalence_exists: forall (T: Type) (P Q: T -> Prop), (forall (x:T), P x <-> Q x) -> ((exists x:T, P x) <-> (exists x:T, Q x)).
 Proof.
