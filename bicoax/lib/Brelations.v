@@ -25,118 +25,151 @@ Require Export Bderived_constructs.
 in Relations_1, Relation is defined upon two arguments of the same datatype, while in
 general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance. *)
 
-(* First series *)
+(**
+  * Binary relations constructs: first series definitions
+  *)
 
-(* relation *)
+(**
+  relation, BBook: section 2.4.1, p.78, array 1, row 1
 
-(* We *must* keep the form "one argument -> Prop" because in B, Relations are sets too *)
-
+  We *must* keep the form "one argument -> Prop" because in B, Relations are sets too
+  *)
 Inductive relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) :=
   relation_intro: forall (r: Ensemble (U*V)), In (Power_set (times u v)) r -> relation U V u v r.
 Implicit Arguments relation [U V].
 Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scope.
 
-(* inverse *)
+(**
+  inverse, BBook: section 2.4.1, p.78, array 1, row 2
+  *)
 Inductive inverse (U V: Type) (p: Ensemble (U*V)): Ensemble (V*U) :=
   inverse_intro: forall (a: U) (b: V), In p (a,b) -> inverse U V p (b,a).
 Implicit Arguments inverse [U V].
 Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
 
-(* domain *)
+(**
+  domain, BBook: section 2.4.1, p.78, array 1, row 3
+  *)
 Inductive domain (U V: Type) (p: Ensemble (U*V)): Ensemble U :=
   domain_intro: forall (a: U), (exists b:V, In p (a,b)) -> domain U V p a.
 Implicit Arguments domain [U V].
 
-(* range *)
+(**
+  range, BBook: section 2.4.1, p.78, array 1, row 4
+  *)
 Inductive range (U V: Type) (p: Ensemble (U*V)): Ensemble V :=
   range_intro: forall (b: V), (exists a:U, In p (a,b)) -> range U V p b.
 Implicit Arguments range [U V].
 
-(* composition *)
+(**
+  composition, BBook: section 2.4.1, p.78, array 1, row 5-6
+  *)
 Inductive composition (U V W: Type) (p: Ensemble (U * V)) (q: Ensemble (V * W)): Ensemble (U*W) :=
   composition_intro: forall (a: U) (c: W), (exists b:V, In p (a,b) /\ In q (b,c)) -> composition U V W p q (a,c).
 Implicit Arguments composition [U V W].
 Notation "x ; y" := (composition x y) (at level 51, right associativity): eB_scope.
 Notation "x ∘ y" := (composition y x) (at level 61, right associativity): eB_scope.
 
-(* identity *)
-
+(**
+  identity, BBook: section 2.4.1, p.78, array 1, row 7
+  *)
 Inductive id (U: Type) (u: Ensemble U): Ensemble (prod U U) :=
   id_intro: forall (a b: U), In (times u u) (a,b) -> a=b -> id U u (pair a b).
 Implicit Arguments id [U].
 
-(* domain restriction *)
-
+(**
+  domain restriction, BBook: section 2.4.1, p.78, array 1, row 8
+  *)
 Inductive domain_restriction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
   domain_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In u x -> domain_restriction U V r u (x,y).
 Implicit Arguments domain_restriction [U V].
 Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity): eB_scope.
 
-(* range restriction *)
-
+(**
+  range restriction, BBook: section 2.4.1, p.78, array 1, row 9
+  *)
 Inductive range_restriction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
   range_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In v y -> range_restriction U V r v (x,y).
 Implicit Arguments range_restriction [U V].
 Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity): eB_scope.
 
-(* domain subtraction *)
-
+(**
+  domain subtraction, BBook: section 2.4.1, p.78, array 1, row 10
+  *)
 Inductive domain_subtraction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
   domain_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn u x -> domain_subtraction U V r u (x,y).
 Implicit Arguments domain_subtraction [U V].
 Notation "x ⩤ y" := (domain_subtraction y x) (at level 56, right associativity): eB_scope.
 
-(* range subtraction *)
-
+(**
+  range subtraction, BBook: section 2.4.1, p.78, array 1, row 11
+  *)
 Inductive range_subtraction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
   range_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn v y -> range_subtraction U V r v (x,y).
 Implicit Arguments range_subtraction [U V].
 Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity): eB_scope.
 
 
-(* Second series *)
+(**
+  * Binary relations: second series definitions
+  *)
 
-(* image *)
-
+(**
+  image, BBook: section 2.4.2, p.80, array 1, row 1
+  *)
 Inductive image (U V: Type) (r: Ensemble (U * V)) (w: Ensemble U) : Ensemble V :=
   image_intro: forall (x: U) (y: V), In w x /\ In r (x,y) -> image U V r w y.
 Implicit Arguments image [U V].
 Notation "x [ y ]" := (image x y) (at level 21, right associativity): eB_scope.
 
-(* overriding *)
+(**
+  overriding, BBook: section 2.4.2, p.80, array 1, row 2
 
+  Small typo in the BBook.
+  *)
 Inductive override (U V: Type) (q: Ensemble (U*V)) (r: Ensemble (U*V)) : Ensemble (U*V) :=
   override_intro: forall (x: U) (y: V), (In q (x,y) /\ NotIn (domain r) x) \/ In r (x,y) -> override U V q r (x,y).
 Implicit Arguments override [U V].
 Notation "x ⥷ y" := (override x y) (at level 61, right associativity): eB_scope.
 
-(* direct product *)
-
+(**
+  direct product, BBook: section 2.4.2, p.80, array 1, row 3
+  *)
 Inductive direct_product (S U V: Type) (f: Ensemble (S*U)) (g: Ensemble (S*V)): Ensemble (S*(U*V)) :=
   direct_product_intro: forall (x:S) (y: U) (z: V), In f (x,y) -> In g (x,z) -> direct_product S U V f g (x,(y,z)).
 Implicit Arguments direct_product [S U V].
 Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
 
-(* prj1 *)
+(**
+  left projection, BBook: section 2.4.2, p.80, array 1, row 4
+  *)
 Inductive prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*S) :=
   prj1_intro: forall (x: S) (y: T) (z: S), In (times (times (fst C) (snd C)) (fst C)) ((x,y),z) -> z=x -> prj1 S T C ((x,y),z).
 Implicit Arguments prj1 [S T].
 
-(* prj2 *)
-
+(**
+  right projection, BBook: section 2.4.2, p.80, array 1, row 5
+  *)
 Inductive prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*T) :=
   prj2_intro: forall (x: S) (y: T) (z: T), In (times (times (fst C) (snd C)) (snd C)) ((x,y),z) -> z=y -> prj2 S T C ((x,y),z).
 Implicit Arguments prj2 [S T].
 
-(* parallel product *)
-
+(**
+  parallel product, BBook: section 2.4.2, p.80, array 1, row 6
+  *)
 Inductive parallel_product (S T U V: Type) (h: Ensemble (S*U)) (k: Ensemble (T*V)): Ensemble ((S*T)*(U*V)) :=
   parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V), In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y),(z,w)).
 Implicit Arguments parallel_product [S T U V].
 Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
 
-(* Validity of first series *)
 
+(**
+  * Binary relations: first series validation
+  *)
+
+(**
+  relation, BBook: section 2.4.1, p.78, array 1, row 1
+  *)
 Theorem valid_relation: forall (U V: Type) (u: Ensemble U) (v: Ensemble V), (relation u v) = Power_set (times u v).
 Proof.
 intros U V u v.
@@ -145,6 +178,9 @@ induction H1; intuition.
 constructor; assumption.
 Qed.
 
+(**
+  inverse, BBook: section 2.4.1, p.78, array 1, row 2
+  *)
 Theorem valid_inverse: forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> (inverse p) = (Comprehension (fun C => match C with | (b,a) => (In (times v u) (b,a) /\ In p (a,b)) end)).
 Proof.
 intros U V u v p H.
@@ -160,6 +196,9 @@ assumption.
 induction x; induction H1; constructor; intuition.
 Qed.
 
+(**
+  domain, BBook: section 2.4.1, p.78, array 1, row 3
+  *)
 Theorem valid_domain: forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> domain p = (Comprehension (fun a:U => In u a /\ exists b, (In v b /\ In p (a,b)))).
 Proof.
 intros U V u v p H.
@@ -180,6 +219,9 @@ constructor.
 exists x0; intuition.
 Qed.
 
+(**
+  range, BBook: section 2.4.1, p.78, array 1, row 4
+  *)
 Theorem valid_range:forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> range p = domain (inverse p).
 Proof.
 intros U V u v p H.
@@ -199,6 +241,9 @@ exists x0.
 intuition.
 Qed.
 
+(**
+  composition, BBook: section 2.4.1, p.78, array 1, row 5-6
+  *)
 Theorem valid_composition: forall (U V W: Type) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (p: Ensemble (U*V)) (q: Ensemble (V*W)), In (relation u v) p -> In (relation v w) q -> composition p q = (Comprehension (fun C => match C with | (a,c) => In (times u w) (a,c) /\ (exists b, In v b /\ In p (a,b) /\ In q (b,c)) end )).
 Proof.
 intros U V W u v w p q H H0.
@@ -219,6 +264,9 @@ constructor.
 exists x; intuition.
 Qed.
 
+(**
+  identity, BBook: section 2.4.1, p.78, array 1, row 7
+  *)
 Theorem valid_id: forall (U: Type) (u: Ensemble U), id u = (Comprehension (fun C => match C with | (a,b) => In (times u u) (a,b) /\ a=b end)).
 Proof.
 intros U u.
@@ -231,6 +279,9 @@ constructor; intuition.
 Qed.
 
 
+(**
+  domain restriction, BBook: section 2.4.1, p.78, array 1, row 8
+  *)
 Theorem valid_domain_restriction: forall (U V: Type) (r: Ensemble (U*V)) (s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_restriction r u = composition (id u) r.
 Proof.
 intros U V r s u t H H0.
@@ -252,6 +303,9 @@ intuition.
 inversion H3; intuition.
 Qed.
 
+(**
+  range restriction, BBook: section 2.4.1, p.78, array 1, row 9
+  *)
 Theorem valid_range_restriction: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_restriction r v = composition r (id v).
 Proof.
 intros U V r s u t H H0.
@@ -273,6 +327,9 @@ intuition.
 inversion H4; intuition.
 Qed.
 
+(**
+  domain subtraction, BBook: section 2.4.1, p.78, array 1, row 10
+  *)
 Theorem valid_domain_subtraction: forall (U V: Type) (r: Ensemble (U*V))(s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_subtraction r u = domain_restriction r (Setminus (domain r) u).
 Proof.
 intros U V r s u t H H0.
@@ -291,6 +348,9 @@ assumption.
 intuition.
 Qed.
 
+(**
+  range subtraction, BBook: section 2.4.1, p.78, array 1, row 11
+  *)
 Theorem valid_range_subtraction: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_subtraction r v = range_restriction r (Setminus (range r) v).
 Proof.
 intros U V r s u t H H0.
@@ -309,6 +369,9 @@ assumption.
 intuition.
 Qed.
 
+(**
+  range, BBook: section 2.4.1, p.78, array 2, row 1
+  *)
 Theorem valid_range2:forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> range p = (Comprehension (fun b:V => In v b /\ exists a, (In u a /\ In p (a,b)))).
 Proof.
 intros U V u v p H.
@@ -330,6 +393,9 @@ exists x0; intuition.
 Qed.
 
 
+(**
+  domain restriction, BBook: section 2.4.1, p.78, array 2, row 2
+  *)
 Theorem valid_domain_restriction2: forall (U V: Type) (r: Ensemble (U*V)) (s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_restriction r u = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ In u a end)).
 Proof.
 intros U V r s u t H H0.
@@ -341,6 +407,9 @@ induction x; induction H1.
 constructor; intuition.
 Qed.
 
+(**
+  range restriction, BBook: section 2.4.1, p.78, array 2, row 3
+  *)
 Theorem valid_range_restriction2: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_restriction r v = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ In v b end)).
 Proof.
 intros U V r s u t H H0.
@@ -352,6 +421,9 @@ induction x; induction H1.
 constructor; intuition.
 Qed.
 
+(**
+  domain subtraction, BBook: section 2.4.1, p.78, array 2, row 4
+  *)
 Theorem valid_domain_subtraction2: forall (U V: Type) (r: Ensemble (U*V))(s u: Ensemble U) (t: Ensemble V), In (relation s t) r -> Included u s -> domain_subtraction r u = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ NotIn u a end)).
 Proof.
 intros U V r s u t H H0.
@@ -363,6 +435,9 @@ induction x; induction H1.
 constructor; intuition.
 Qed.
 
+(**
+  range subtraction, BBook: section 2.4.1, p.79, array 1, row 1
+  *)
 Theorem valid_range_subtraction2: forall (U V: Type) (r: Ensemble (U*V))(s: Ensemble U) (t v: Ensemble V), In (relation s t) r -> Included v t -> range_subtraction r v = (Comprehension (fun C:U*V => match C with | (a,b) => In r (a,b) /\ NotIn v b end)).
 Proof.
 intros U V r s u t H H0.
@@ -374,8 +449,13 @@ induction x; induction H1.
 constructor; intuition.
 Qed.
 
-(* Validity of second series *)
+(**
+  * Binary relations: second series validation
+  *)
 
+(**
+  image, BBook: section 2.4.2, p.80, array 1, row 1
+  *)
 Theorem valid_image: forall (S T: Type) (s w: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), In (relation s t) r -> Included w s -> image r w = range (domain_restriction r w).
 Proof.
 intros S T s w t r H H0.
@@ -391,6 +471,9 @@ constructor 1 with (x0); intuition.
 Qed.
 
 
+(**
+  overriding, BBook: section 2.4.2, p.80, array 1, row 2
+  *)
 Theorem valid_override: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (q r: Ensemble (S*T)), In (relation s t) q -> In (relation s t) r -> override q r = (Union (domain_subtraction q (domain r)) r).
 Proof.
 intros S T s t q r H H0.
@@ -406,6 +489,9 @@ induction x.
 constructor; right; intuition.
 Qed.
 
+(**
+  direct product, BBook: section 2.4.2, p.80, array 1, row 3
+  *)
 Theorem valid_direct_product: forall (S U V: Type) (s: Ensemble S) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*U)) (g: Ensemble (S*V)), In (relation s u) f -> In (relation s v) g -> direct_product f g = (Comprehension (fun C => match C with | (x,(y,z)) => In (times s (times u v)) (x,(y,z)) /\ In f (x,y) /\ In g (x,z) end)).
 Proof.
 intros S U V s u v f g  H H0.
@@ -424,6 +510,9 @@ induction H1.
 constructor; intuition.
 Qed.
 
+(**
+  left projection, BBook: section 2.4.2, p.80, array 1, row 4
+  *)
 Theorem valid_prj1: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj1(s,t) = (inverse (direct_product (id s) (times s t))).
 Proof.
 intros S T s t .
@@ -456,6 +545,9 @@ inversion H5.
 intuition.
 Qed.
 
+(**
+  right projection, BBook: section 2.4.2, p.80, array 1, row 5
+  *)
 Theorem valid_prj2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj2(s,t) = (inverse (direct_product (times t s) (id t))).
 Proof.
 intros S T s t .
@@ -489,6 +581,9 @@ inversion H7.
 intuition.
 Qed.
 
+(**
+  parallel product, BBook: section 2.4.2, p.80, array 1, row 6
+  *)
 Theorem valid_parallel_product: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (h: Ensemble (S*U)) (k: Ensemble (T*V)), In (relation s u) h -> In (relation t v) k -> parallel_product h k = (direct_product (composition (prj1(s,t)) h) (composition (prj2(s,t)) k)).
 Proof.
 intros S T U V s t u v h k H H0.
@@ -535,6 +630,9 @@ elim H10; intros H11.
 inversion H11; intuition.
 Qed.
 
+(**
+  image, BBook: section 2.4.2, p.80, array 2, row 1
+  *)
 Theorem valid_image2: forall (S T: Type) (s w: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), In (relation s t) r -> Included w s -> image r w = (Comprehension (fun y:T => In t y /\ exists x, In w x /\ In r (x,y))).
 Proof.
 intros S T s w t r H H0.
@@ -550,6 +648,9 @@ constructor 1 with (x0).
 intuition.
 Qed.
 
+(**
+  overriding, BBook: section 2.4.2, p.80, array 2, row 2
+  *)
 Theorem valid_override2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (q r: Ensemble (S*T)), In (relation s t) q -> In (relation s t) r -> override q r = (Comprehension (fun C => match C with | (x,y) => In (times s t) (x,y) /\ ((In q (x,y) /\ NotIn (domain r) x) \/ In r (x,y)) end)).
 Proof.
 intros S T s t q r H H0.
@@ -569,6 +670,9 @@ constructor; left; intuition.
 constructor; right; intuition.
 Qed.
 
+(**
+  left projection, BBook: section 2.4.2, p.80, array 2, row 3
+  *)
 Theorem valid_prj1_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj1(s,t) = (Comprehension (fun C => match C with | ((x,y),z) => In (times (times s t) s)  ((x,y),z)/\ z=x end)).
 intros S T s t .
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
@@ -580,6 +684,9 @@ induction H1.
 constructor; intuition.
 Qed.
 
+(**
+  right projection, BBook: section 2.4.2, p.80, array 2, row 4
+  *)
 Theorem valid_prj2_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj2(s,t) = (Comprehension (fun C => match C with | ((x,y),z) => In (times (times s t) t)  ((x,y),z)/\ z=y end)).
 intros S T s t .
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
@@ -591,6 +698,9 @@ induction H1.
 constructor; intuition.
 Qed.
 
+(**
+  parallel product, BBook: section 2.4.2, p.80, array 2, row 5
+  *)
 Theorem valid_parallel_product2: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (h: Ensemble (S*U)) (k: Ensemble (T*V)), In (relation s u) h -> In (relation t v) k -> parallel_product h k = (Comprehension (fun C => match C with | ((x,y),(z,w)) => In (times (times s t) (times u v)) ((x,y),(z,w))/\ In h (x,z) /\ In k (y,w) end )).
 Proof.
 intros S T U V s t u v h k H H0.
@@ -609,7 +719,11 @@ induction H1.
 constructor; intuition.
 Qed.
 
-(* Library of theorems about set relations *)
+(**
+  * Binary relations: old theorems inherited from BPhoX
+  *)
+
+(* TODO: move, remove or rename these in the relevant files *)
 
 Theorem rel001: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> In (relation B A) (inverse R).
 Proof.

@@ -308,7 +308,7 @@ Qed.
 
 
 (**
-  * Old theorems inherited from BPhox
+  * Basic constructs: old theorems inherited from BPhoX
   *)
 
 (* TODO: move, remove or rename these in the relevant files *)
