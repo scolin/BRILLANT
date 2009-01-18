@@ -263,54 +263,6 @@ split; [ intuition | rewrite <- H5; intuition].
 Qed.
 
 (**
-  associativity of Generalized Intersection and Quantified Union, BBook: section 3.1, p.126, array 2, row 1
-*)
-Theorem GenIntersection_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
-  (GenIntersection (QuantifiedUnion s E)) = QuantifiedIntersection s (fun x => GenIntersection (E x)).
-Proof.
-intros S T s E.
-rewrite GenIntersection_QuantifiedIntersection.
-rewrite QuantifiedIntersection_QuantifiedUnion_assoc.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
-induction H0.
-constructor.
-intros.
-rewrite GenIntersection_QuantifiedIntersection.
-apply H; intuition.
-induction H0.
-constructor.
-intros.
-rewrite <- GenIntersection_QuantifiedIntersection.
-apply H; intuition.
-Qed.
-
-(**
-  associativity of Generalized Union and Quantified Union, BBook: section 3.1, p.126, array 2, row 2
-*)
-Theorem GenUnion_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
-  (GenUnion (QuantifiedUnion s E)) = QuantifiedUnion s (fun x => GenUnion (E x)).
-Proof.
-intros S T s E.
-rewrite GenUnion_QuantifiedUnion.
-rewrite QuantifiedUnion_QuantifiedUnion_assoc.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
-induction H0.
-constructor.
-induction H.
-exists x.
-split; [ intuition | ].
-rewrite GenUnion_QuantifiedUnion.
-apply (proj2 H); intuition.
-induction H0.
-constructor.
-induction H.
-exists x.
-split; [ intuition | ].
-rewrite <- GenUnion_QuantifiedUnion.
-intuition.
-Qed.
-
-(**
   associativity of Quantified Intersection and Quantified Union, BBook: section 3.1, p.126, array 2, row 3
 *)
 Theorem QuantifiedIntersection_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
@@ -338,6 +290,28 @@ apply H1; intuition.
 Qed.
 
 (**
+  associativity of Generalized Intersection and Quantified Union, BBook: section 3.1, p.126, array 2, row 1
+*)
+Theorem GenIntersection_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+  (GenIntersection (QuantifiedUnion s E)) = QuantifiedIntersection s (fun x => GenIntersection (E x)).
+Proof.
+intros S T s E.
+rewrite GenIntersection_QuantifiedIntersection.
+rewrite QuantifiedIntersection_QuantifiedUnion_assoc.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+intros.
+rewrite GenIntersection_QuantifiedIntersection.
+apply H; intuition.
+induction H0.
+constructor.
+intros.
+rewrite <- GenIntersection_QuantifiedIntersection.
+apply H; intuition.
+Qed.
+
+(**
   associativity of Quantified Union and Quantified Union, BBook: section 3.1, p.126, array 2, row 3
 *)
 Theorem QuantifiedUnion_QuantifiedUnion_assoc: forall (S T U: Type) (s: Ensemble S) (E: S -> Ensemble T) (F: T -> Ensemble U),
@@ -361,6 +335,32 @@ induction H1.
 constructor.
 exists x0.
 split; [ constructor; exists x; intuition | intuition ].
+Qed.
+
+(**
+  associativity of Generalized Union and Quantified Union, BBook: section 3.1, p.126, array 2, row 2
+*)
+Theorem GenUnion_QuantifiedUnion_assoc: forall (S T: Type) (s: Ensemble S) (E: S -> Ensemble (Ensemble T)),
+  (GenUnion (QuantifiedUnion s E)) = QuantifiedUnion s (fun x => GenUnion (E x)).
+Proof.
+intros S T s E.
+rewrite GenUnion_QuantifiedUnion.
+rewrite QuantifiedUnion_QuantifiedUnion_assoc.
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
+induction H0.
+constructor.
+induction H.
+exists x.
+split; [ intuition | ].
+rewrite GenUnion_QuantifiedUnion.
+apply (proj2 H); intuition.
+induction H0.
+constructor.
+induction H.
+exists x.
+split; [ intuition | ].
+rewrite <- GenUnion_QuantifiedUnion.
+intuition.
 Qed.
 
 (**
@@ -706,7 +706,7 @@ Qed.
 (**
   Generalized Intersection is the greatest lower bound (theorem 3.1.2), BBook: section 3.1, p.128
 
-  finally this theorem stays true even if the set of sets contains only the empty set *)
+  finally this theorem stays true even if the set of sets contains only the empty set
   *)
 Theorem GenIntersection_greatest_lower_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (s v: Ensemble S), Included v s -> (forall (t: Ensemble S), In u t -> Included v t) -> Included v (GenIntersection u).
 Proof.
