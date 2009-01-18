@@ -20,21 +20,34 @@
 
 Require Export Bfinite_subsets.
 
-(* "Finitude" of a set *)
+(**
+  * Infinite and finite sets: definitions
+  *)
 
-(* We will use "Finite" *)
+(**
+  Finite set, BBook: section 3.4, p.144, array 1, row 1
+
+  To tell if a set is finite or infinite
+
+  Note/TODO: check the priority of these notations
+  *)
 Implicit Arguments Finite [U].
-(* TODO: check the priority of these notations *)
 Notation "'finite' s" := (Finite s) (at level 6, no associativity): eB_scope.
 
-(* "Infinitude" of a set *)
-
+(**
+  Infinite set, BBook: section 3.4, p.144, array 1, row 2
+*)
 Definition Infinite (S: Type) (s: Ensemble S) := ~(Finite s).
 Implicit Arguments Infinite [S].
 Notation "'infinite' s" := (Infinite s) (at level 6, no associativity): eB_scope.
 
-(* Validity *)
+(**
+  * Infinite and finite sets: validity
+  *)
 
+(**
+  Finite set, BBook: section 3.4, p.144, array 1, row 1
+  *)
 Theorem valid_finite: forall (S: Type) (s: Ensemble S), Finite s <-> In (Power_finite s) s.
 Proof.
 intros S s.
@@ -47,7 +60,11 @@ intros.
 induction H; assumption.
 Qed.
 
-(* SC: the notations here make things more confusing than necessary, I would say *)
+(**
+  Infinite set, BBook: section 3.4, p.144, array 1, row 2
+
+  The notations here make things more confusing than necessary, IMHO(SC)
+*)
 Theorem valid_infinite: forall (S: Type) (s: Ensemble S), Infinite s <-> ~(Finite s).
 Proof.
 intros S s.
@@ -60,8 +77,13 @@ intros.
 assumption.
 Qed.
 
-(* Properties *)
+(**
+  * Infinite and finite sets: properties
+  *)
 
+(**
+  property 3.4.1, BBook: section 3.4, p.144
+  *)
 Theorem inexhaustible_infinite_sets: forall (S: Type) (s t: Ensemble S),
   Infinite s /\ In (Power_finite s) t -> Setminus s t <> (Empty_set S).
 Proof.
@@ -85,7 +107,7 @@ induction H0; assumption.
 assumption.
 Qed.
 
-(* TODO: this theorem
+(** TODO: this theorem (theorem 3.4.1)
 Theorem dedekind_half1: forall (S: Type) (s: Ensemble S),
   (exists f:(Ensemble (S*S)), In (total_injection s s) f /\ range f <> s) -> Infinite s.
 Proof.
