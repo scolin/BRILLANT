@@ -10,7 +10,8 @@
 
 * Chapter 1
 All objects defined (they are those of Coq)
-All Bbook theorems proved.
+A lot of Bbook theorems proved (missing the beginning of the chapter, I
+guess)
 TODO: 
 - Substitutions (left to the very long term for now)
 
@@ -24,14 +25,10 @@ TODO:
 - Tactics for functional application
 
 * Chapter 3
-Quantified and generalized unions and intersections seem OK
-Fixpoints seem ok
-Addition to set and genfin seem ok (useful for BBook checking)
 TODO:
-- min, max, card
-- recursive functions (useful for BBook checking)
-- Natural/integer arithmetics (needed for BBook checking)
-- Iterate and closure of a relation
+- card
+- Natural logarithms + integer arithmetics (needed for BBook checking)
+- Iterate (properties) and closure of a relation
 - Sequences & theorems
 - Trees (general, labelled and binary) & theorems
 - Well-foundation of relations
