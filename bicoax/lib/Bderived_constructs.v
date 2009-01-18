@@ -97,7 +97,7 @@ Qed.
 *)
 
 (**
-  * Validity of the various definitions
+  * Validity of the derived constructs definitions
   *)
 
 Theorem valid_union: forall (S: Type) (s t u: Ensemble S), Included s u -> Included t u -> (Union s t) = (Comprehension (fun a => In u a /\ (In s a \/ In t a))).
