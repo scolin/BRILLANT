@@ -21,6 +21,9 @@ Require Export Bfunctions.
 
 Open Scope eB_scope.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 1
+  *)
 Theorem Membership_laws_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒(r∼ ∈ (t ↔ s)).
 Proof.
 intros S T s t r H.
@@ -34,6 +37,9 @@ intros.
 inversion H1; constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 2
+  *)
 Theorem Membership_laws_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ⤔ t)) ⇒(f∼ ∈ (t ⇸ s)).
 Proof.
 intros S T s t r H.
@@ -46,6 +52,9 @@ inversion H2; inversion H3.
 apply H0 with x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 3
+  *)
 Theorem Membership_laws_03: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ⤔ t)) ⇒(f∼ ∈ (t ⤔ s)).
 Proof.
 intros S T s t f H.
@@ -58,6 +67,9 @@ inversion H2; inversion H3.
 apply H1 with y; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 4
+  *)
 Theorem Membership_laws_04: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ⤖ t)) ⇒(f∼ ∈ (t ⤖ s)).
 Proof.
 intros S T s t f H.
@@ -101,6 +113,9 @@ induction H1.
 exists x; constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 5
+  *)
 Theorem Membership_laws_05: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒(domain(r) ⊆ s).
 Proof.
 intros S T s t r H.
@@ -112,6 +127,9 @@ generalize (H (a,x) H0); intros H1.
 inversion H1; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 6
+  *)
 Theorem Membership_laws_06: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒(range(r) ⊆ t).
 Proof.
 intros S T s t r H.
@@ -123,6 +141,9 @@ generalize (H (x,b) H0); intros H1.
 inversion H1; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 7
+  *)
 Theorem Membership_laws_07: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ u)) ⇒((p;q) ∈ (s ↔ u)).
 Proof.
 intros S T U s t u p q H.
@@ -140,6 +161,9 @@ inversion H3; inversion H4.
 constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 8
+  *)
 Theorem Membership_laws_08: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ⇸ t) ∧ g ∈ (t ⇸ u)) ⇒((f;g) ∈ (s ⇸ u)).
 Proof.
 intros S T U s t u f g H.
@@ -159,6 +183,9 @@ intuition.
 rewrite H13; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 9
+  *)
 Theorem Membership_laws_09: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ⤔ t) ∧ g ∈ (t ⤔ u)) ⇒((f;g) ∈ (s ⤔ u)).
 Proof.
 intros S T U s t u f g H.
@@ -177,6 +204,9 @@ intuition.
 rewrite H13; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 10
+  *)
 Theorem Membership_laws_10: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ⤀ t) ∧ g ∈ (t ⤀ u)) ⇒((f;g) ∈ (s ⤀ u)).
 Proof.
 intros S T U s t u f g H.
@@ -199,7 +229,11 @@ exists x.
 intuition.
 Qed.
 
-(* SC: see if it is possible not to use app *)
+(**
+  BBook: section 2.6.1, p.95, array 1, row 11
+
+  TODO: see if it is possible *not* to use app in this proof
+  *)
 Theorem Membership_laws_11: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ↠ t) ∧ g ∈ (t → u)) ⇒((f;g) ∈ (s → u)).
 Proof.
 intros S T U s t u f g H.
@@ -237,6 +271,9 @@ apply app_trivial_property.
 apply app_trivial_property.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 12
+  *)
 Theorem Membership_laws_12: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ⤖ t) ∧ g ∈ (t ↣ u)) ⇒((f;g) ∈ (s ↣ u)).
 Proof.
 intros S T U s t u f g H.
@@ -254,6 +291,9 @@ induction H1.
 intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 13
+  *)
 Theorem Membership_laws_13: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ↠ t) ∧ g ∈ (t ↠ u)) ⇒((f;g) ∈ (s ↠ u)).
 Proof.
 intros S T U s t u f g H.
@@ -266,6 +306,9 @@ apply Membership_laws_10 with t.
 induction H; induction H0; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 14
+  *)
 Theorem Membership_laws_14: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (T*U)), (f ∈ (s ⤖ t) ∧ g ∈ (t ⤖ u)) ⇒((f;g) ∈ (s ⤖ u)).
 Proof.
 intros S T U s t u f g H.
@@ -286,6 +329,9 @@ induction H1; induction H2.
 intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 15
+  *)
 Theorem Membership_laws_15: forall (S: Type) (s: Ensemble S), (id(s) ∈ (s ⤖ s)).
 Proof.
 intros S s.
@@ -330,6 +376,9 @@ constructor; intuition.
 reflexivity.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 16
+  *)
 Theorem Membership_laws_16: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t)) ⇒((u ◁ r) ∈ (u ↔ t)).
 Proof.
 intros S T s t u r H.
@@ -345,6 +394,9 @@ generalize (H1 (x,y) H0).
 intros H3; inversion H3; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 17
+  *)
 Theorem Membership_laws_17: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (v: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ v ⊆ t) ⇒((r ▷ v) ∈ (s ↔ v)).
 Proof.
 intros S T s t v r H.
@@ -360,6 +412,9 @@ generalize (H (x,y) H0).
 intros H3; inversion H3; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 18
+  *)
 Theorem Membership_laws_18: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t)) ⇒((u ⩤ r) ∈ ((s ∖ u) ↔ t)).
 Proof.
 intros S T s t u r H.
@@ -375,6 +430,9 @@ intros H3; inversion H3.
 constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 19
+  *)
 Theorem Membership_laws_19: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (v: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ v ⊆ t) ⇒((r ⩥ v) ∈ (s ↔ (t ∖ v))).
 Proof.
 intros S T s t v r H.
@@ -390,6 +448,9 @@ intros H3; inversion H3.
 constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 20
+  *)
 Theorem Membership_laws_20: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ u ⊆ s) ⇒(r[u] ⊆ t).
 Proof.
 intros S T s t u r H.
@@ -401,6 +462,9 @@ repeat (induction H).
 generalize (H (x,y) H2); intros H3; inversion H3; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 21
+  *)
 Theorem Membership_laws_21: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒((p⥷q) ∈ (s ↔ t)).
 Proof.
 intros S T s t p q H.
@@ -417,6 +481,9 @@ repeat (induction H0).
 apply H0; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 22
+  *)
 Theorem Membership_laws_22: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s ⇸ t)) ⇒((f⥷g) ∈ (s ⇸ t)).
 Proof.
 intros S T s t f g H.
@@ -444,6 +511,9 @@ induction H0.
 apply H9 with x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 23
+  *)
 Theorem Membership_laws_23: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⤔ t) ∧ g ∈ (s ⤔ t) ∧  range(g) ∩ range(domain(g)⩤f) = ∅) ⇒((f⥷g) ∈ (s ⤔ t)).
 Proof.
 intros S T s t f g H.
@@ -488,6 +558,9 @@ induction H3.
 apply H10 with y; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 24
+  *)
 Theorem Membership_laws_24: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s ⤀ t)) ⇒((f⥷g) ∈ (s ⤀ t)).
 Proof.
 intros S T s t f g H.
@@ -504,6 +577,9 @@ constructor.
 right; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 25
+  *)
 Theorem Membership_laws_25: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s → t) ) ⇒((f⥷g) ∈ (s → t)).
 Proof.
 intros S T s t f g H.
@@ -533,7 +609,11 @@ constructor.
 right; intuition.
 Qed.
 
-(* SC: see if it is possible not to use app *)
+(**
+  BBook: section 2.6.1, p.95, array 1, row 26
+
+  TODO: see if it is possible not to use app
+  *)
 Theorem Membership_laws_26: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s → t) ∧ g ∈ (s ⇸ t)) ⇒((f⥷g) ∈ (s → t)).
 Proof.
 intros S T s t f g H.
@@ -573,6 +653,9 @@ constructor.
 left; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 27
+  *)
 Theorem Membership_laws_27: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s ↠ t)) ⇒((f⥷g) ∈ (s ↠ t)).
 Proof.
 intros S T s t f g H.
@@ -584,6 +667,9 @@ apply Membership_laws_24.
 induction H0; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.95, array 1, row 28
+  *)
 Theorem Membership_laws_28: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ u)) ⇒((p⊗q) ∈ (s ↔ (t×u))).
 Proof.
 intros S T U s t u p q H.
@@ -601,6 +687,9 @@ inversion H3; inversion H4.
 constructor; [ intuition | constructor; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 1
+  *)
 Theorem Membership_laws_29: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⇸ t) ∧ g ∈ (s ⇸ u)) ⇒((f⊗g) ∈ (s ⇸ (t×u))).
 Proof.
 intros S T U s t u p q H.
@@ -620,6 +709,9 @@ compute.
 apply H2 with x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 2
+  *)
 Theorem Membership_laws_30: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⤔ t) ∧ g ∈ (s ⤔ u)) ⇒((f⊗g) ∈ (s ⤔ (t×u))).
 Proof.
 intros S T U s t u p q H.
@@ -641,6 +733,9 @@ rewrite <- (proj2 H14); intuition.
 intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 3
+  *)
 Theorem Membership_laws_31: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s → t) ∧ g ∈ (s → u)) ⇒((f⊗g) ∈ (s → (t×u))).
 Proof.
 intros S T U s t u p q H.
@@ -667,6 +762,9 @@ exists (x, x0).
 constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 4
+  *)
 Theorem Membership_laws_32: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ↣ t) ∧ g ∈ (s ↣ u)) ⇒((f⊗g) ∈ (s ↣ (t×u))).
 Proof.
 intros S T U s t u p q H.
@@ -679,7 +777,10 @@ induction H; induction H0.
 apply Membership_laws_30; intuition.
 Qed.
 
-(* TODO: this theorem is likely to be false.
+(**
+  BBook: section 2.6.1, p.96, array 1, row 5
+
+TODO: this theorem is likely to be false.
 Counterexample (to be checked):
 f={(1,a), (2,b), (3, c), (4,c)}
 g={{(1,alpha), (2,alpha), (3, beta), (4,gamma)}
@@ -710,7 +811,11 @@ induction H; induction H0.
 Qed.
 *)
 
-(* TODO: this theorem is likely to be false.
+
+(**
+  BBook: section 2.6.1, p.96, array 1, row 6
+
+TODO: this theorem is likely to be false.
 See Membership_laws_33 for an explanation, which would be similar here
 
 Theorem Membership_laws_34: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⤖ t) ∧ g ∈ (s ⤖ u)) ⇒((f⊗g) ∈ (s ⤖ (t×u))).
@@ -719,6 +824,9 @@ intros; constructor; intuition.
 Qed.
 *)
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 7
+  *)
 Theorem Membership_laws_35: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (prj1(s,t) ∈ ((s×t) → s)).
 Proof.
 intros S T s t.
@@ -748,6 +856,9 @@ constructor; [ | reflexivity ].
 constructor; [ constructor; intuition | intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 8
+  *)
 Theorem Membership_laws_36: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (prj2(s,t) ∈ ((s×t) → t)).
 Proof.
 intros S T s t.
@@ -777,6 +888,9 @@ constructor; [ | reflexivity ].
 constructor; [ constructor; intuition | intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 9
+  *)
 Theorem Membership_laws_37: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (S*T)) (q: Ensemble (U*V)), (p ∈ (s ↔ t) ∧ q ∈ (u ↔ v)) ⇒((p∥q) ∈ ((s×u) ↔ (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -795,6 +909,9 @@ inversion H3; inversion H4.
 constructor; [ constructor; intuition | constructor; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 10
+  *)
 Theorem Membership_laws_38: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*T)) (g: Ensemble (U*V)), (f ∈ (s ⇸ t) ∧ g ∈ (u ⇸ v)) ⇒((f∥g) ∈ ((s×u) ⇸ (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -815,6 +932,9 @@ apply H1 with a; intuition.
 apply H2 with b; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 11
+  *)
 Theorem Membership_laws_39: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*T)) (g: Ensemble (U*V)), (f ∈ (s ⤔ t) ∧ g ∈ (u ⤔ v)) ⇒((f∥g) ∈ ((s×u) ⤔ (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -833,6 +953,9 @@ apply H1 with a0; intuition.
 apply H2 with b0; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 12
+  *)
 Theorem Membership_laws_40: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*T)) (g: Ensemble (U*V)), (f ∈ (s ⤀ t) ∧ g ∈ (u ⤀ v)) ⇒((f∥g) ∈ ((s×u) ⤀ (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -852,6 +975,9 @@ exists (x,x0).
 constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 13
+  *)
 Theorem Membership_laws_41: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*T)) (g: Ensemble (U*V)), (f ∈ (s → t) ∧ g ∈ (u → v)) ⇒((f∥g) ∈ ((s×u) → (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -881,6 +1007,9 @@ induction H1; induction H2.
 exists (x,x0); constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 14
+  *)
 Theorem Membership_laws_42: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*T)) (g: Ensemble (U*V)), (f ∈ (s ↣ t) ∧ g ∈ (u ↣ v)) ⇒((f∥g) ∈ ((s×u) ↣ (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -893,6 +1022,9 @@ induction H; induction H0.
 apply Membership_laws_39; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 15
+  *)
 Theorem Membership_laws_43: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*T)) (g: Ensemble (U*V)), (f ∈ (s ↠ t) ∧ g ∈ (u ↠ v)) ⇒((f∥g) ∈ ((s×u) ↠ (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -905,6 +1037,9 @@ induction H; induction H0.
 apply Membership_laws_40; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 16
+  *)
 Theorem Membership_laws_44: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (f: Ensemble (S*T)) (g: Ensemble (U*V)), (f ∈ (s ⤖ t) ∧ g ∈ (u ⤖ v)) ⇒((f∥g) ∈ ((s×u) ⤖ (t×v))).
 Proof.
 intros S T U V s t u v p q H.
@@ -920,6 +1055,9 @@ apply Membership_laws_39; intuition.
 apply Membership_laws_40; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 17
+  *)
 Theorem Membership_laws_45: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s ⇸ t) ∧ (domain(g)◁ f) = (domain(f)◁ g)) ⇒((f ∪ g) ∈ (s ⇸ t)).
 Proof.
 intros S T s t f g H.
@@ -962,6 +1100,9 @@ induction H3.
 apply H11 with x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 18
+  *)
 Theorem Membership_laws_46: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⤔ t) ∧ g ∈ (s ⤔ t) ∧ (domain(g)◁ f) = (domain(f)◁ g) ∧ (f ▷ range(g)) = (g ▷ range(f))) ⇒((f ∪ g) ∈ (s ⤔ t)).
 Proof.
 intros S T s t f g H.
@@ -998,6 +1139,9 @@ induction H4.
 apply H12 with y; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 19
+  *)
 Theorem Membership_laws_47: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s ↔ t)) ⇒((f ∩ g) ∈ (s ⇸ t)).
 Proof.
 intros S T s t f g H.
@@ -1015,6 +1159,9 @@ induction H0.
 apply H10 with x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 20
+  *)
 Theorem Membership_laws_48: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⤔ t) ∧ g ∈ (s ↔ t)) ⇒((f ∩ g) ∈ (s ⤔ t)).
 Proof.
 intros S T s t f g H.
@@ -1028,6 +1175,9 @@ induction H0.
 eapply H10 with y; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 21
+  *)
 Theorem Membership_laws_49: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⤔ t) ∧ g ∈ (s ↔ t)) ⇒((f ∖ g) ∈ (s ⤔ t)).
 Proof.
 intros S T s t f g H.
@@ -1051,6 +1201,9 @@ induction H0.
 apply H8 with y; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 22
+  *)
 Theorem Membership_laws_50: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒((Singleton (x↦y)) ∈ (s ⇸ t)).
 Proof.
 intros S T s t x y H.
@@ -1067,6 +1220,9 @@ inversion H2.
 rewrite <- H5; rewrite <- H7; reflexivity.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 23
+  *)
 Theorem Membership_laws_51: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), ((s×t) ∈ (s ↔ t)).
 Proof.
 intros S T s t.
@@ -1076,6 +1232,9 @@ intros x H.
 assumption.
 Qed.
 
+(**
+  BBook: section 2.6.1, p.96, array 1, row 24
+  *)
 Theorem Membership_laws_52: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S), (f ∈ (s ⇸ t) ∧ x ∈ domain(f)) ⇒(exists applicable_f:(In (partial_function s t) f /\ In (domain f) x), app f x applicable_f ∈ t).
 Proof.
 intros S T s t f x H.
