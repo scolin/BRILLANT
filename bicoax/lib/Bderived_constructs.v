@@ -21,44 +21,65 @@
 
 Require Export Bbasic.
 
-(* union: see Union *)
+(**
+  * Definition of derived constructs (mostly notations)
+  *)
+
+(**
+  union, BBook: section 2.3.1, p.72, array 1, row 1
+  *)
 Implicit Arguments Union [U].
 Notation "x ∪ y" := (Union x y) (at level 61, right associativity): eB_scope.
 
-(* inter: see Intersection *)
+(**
+  intersection, BBook: section 2.3.1, p.72, array 1, row 2
+  *)
 Implicit Arguments Intersection [U].
 Notation "x ∩ y" := (Intersection x y) (at level 51, right associativity): eB_scope.
 
-(* minus: see Setminus *)
+(**
+  set difference, BBook: section 2.3.1, p.72, array 1, row 3
+  *)
 Implicit Arguments Setminus [U].
 Notation "x ∖ y" := (Setminus x y) (at level 51, right associativity): eB_scope.
 
-(*
-Implicit arguments can not be set for the empty set because the type inference algorithm
-has no basis for finding the correct type it is based upon.
-
-It illustrates another interesting property of the empty set has denoted in the BBook, that
-the empty set must be the empty set of a type. This gives way to the following remarks:
-- The proof obligation generator will require the type of each empty set to generate the
-"correct" empty set here. For instance (Empty_set Z) will correspond to all numeric sets.
-- This will also require tricky definitions for abstract sets, whether they are defined in extension,
-such as A= {elt1, etl2} or kept abstract. See the part about those sets below.
-*)
-
-(* singleton: see Singleton *)
+(**
+  singleton notation, BBook: section 2.3.1, p.72, array 1, row 4
+  *)
 Implicit Arguments Singleton [U].
 Notation "{= x =}" := (Singleton x)  (at level 6, no associativity).
 
-(* Set defined in extension *)
+(**
+  set defined in extension, BBook: section 2.3.1, p.72, array 1, row 5
+  *)
 Notation "{= x , y , .. , z =}" := (Union .. (Union (Singleton x) (Singleton y)) .. (Singleton z)) (at level 6, no associativity).
 
-(* Abstract sets: TODO ? *)
+(* TODO: abstract sets, maybe ? *)
 
-(* emptyset: see Empty_set *)
+(**
+  set difference, BBook: section 2.3.1, p.72, array 1, row 6
+
+Implicit arguments can not be set for the empty set because the type
+inference algorithm has no basis for finding the correct type it is
+based upon.
+
+It illustrates another interesting property of the empty set has denoted in the BBook, that
+the empty set must be the empty set of a type. This gives way to the following remarks:
+
+  - The proof obligation generator will require the type of each empty
+    set to generate the "correct" empty set here. For instance
+    [Empty_set Z] will correspond to all numeric sets.
+
+  - This will also require tricky definitions for abstract sets,
+    whether they are defined in extension, such as A= {elt1, etl2} or
+    kept abstract. See the part about those sets below.
+  *)
 Notation "∅" := (Empty_set _) (at level 10, no associativity): eB_scope.
 
-(* part1 *)
 
+(**
+  power set excluding the empty set, BBook: section 2.3.1, p.72, array 1, row 7
+  *)
 Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_set A) (Empty_set U).
 Implicit Arguments Power_set1 [U].
 Notation "ℙ1( x )" := (Power_set1 x) (at level 6, no associativity): eB_scope.
@@ -75,7 +96,9 @@ intuition.
 Qed.
 *)
 
-(* Validity of the various definitions *)
+(**
+  * Validity of the various definitions
+  *)
 
 Theorem valid_union: forall (S: Type) (s t u: Ensemble S), Included s u -> Included t u -> (Union s t) = (Comprehension (fun a => In u a /\ (In s a \/ In t a))).
 Proof.
@@ -112,8 +135,11 @@ induction H1; compute; split; [ intuition | reflexivity].
 elim H1; intuition.
 Qed.
 
-(* The definition of a set in extension is more a syntactic construct. Putting it together with more
-semantic constructs in the same table in the BBook does not make much sense *)
+(**
+  The definition of a set in extension is more a syntactic
+  construct. Putting it together with more semantic constructs in the
+  same table in the BBook does not make much sense
+  *)
 Theorem valid_set_in_extension: forall (S: Type) (u: Ensemble S) (L E: S), {= L, E =} = (Union {= L =} {= E =}).
 Proof.
 reflexivity.
@@ -127,14 +153,18 @@ contradiction.
 elim H1; intuition.
 Qed.
 
-Theorem valid_finite_powerset: forall (S: Type) (s: Ensemble S), Power_set1 s = (Setminus (Power_set s) (Singleton (Empty_set _))).
+Theorem valid_powerset1: forall (S: Type) (s: Ensemble S), Power_set1 s = (Setminus (Power_set s) (Singleton (Empty_set _))).
 intros S s.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 elim H1; intuition.
 intuition.
 Qed.
 
-(* Theorems *)
+(**
+  * Old theorems inherited from BPhox
+  *)
+
+(* TODO: move, remove or rename these in the relevant files *)
 
 (* emptyset *)
 
@@ -635,10 +665,14 @@ reflexivity.
 Qed.
 
 
-(* SC: the BPhoX (unsolved) version had Setminus (Power_set A) (Empty_set (Ensemble U)).
-It was wrong because of a subtlety: in the solved case it tried to remove nothing, while in the correct case below,
-it removes the element that is the empty_set over elements of U. Subtle, I told you.
-*)
+(**
+  The BPhoX (unsolved) version had [Setminus (Power_set A) (Empty_set (Ensemble U))].
+
+  It was wrong because of a subtlety: in the solved case it tried to
+  remove nothing, while in the correct case below, it removes the
+  element that is the empty_set over elements of U. Subtle, I told
+  you.
+  *)
 Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 A) = Setminus (Power_set A) (Singleton (Empty_set U)).
 Proof.
 intuition.
