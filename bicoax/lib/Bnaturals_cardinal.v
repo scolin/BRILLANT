@@ -19,8 +19,13 @@
 
 Require Export Bnaturals_basics.
 
-(*
+(**
+  ** Cardinal
+  *)
+
+(**
   The cardinal is defined as per Bcardinal in Bnaturals_basics. Reminder:
-  Definition Bcardinal (S: Type) (s: Ensemble S) :=
-    iota _ inhabited_nat (fun n => cardinal S s n).
+
+  [Definition Bcardinal (S: Type) (s: Ensemble S) :=
+    iota _ inhabited_nat (fun n => cardinal S s n).]
 *)
