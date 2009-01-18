@@ -21,20 +21,26 @@
 Require Export Binfinite_subsets.
 Require Export Arith.
 
-(* This library will just be used for BBook validation purposes:
-it does not make sense to use several numeric datatypes when one
-is enough. Hence we check the BBook's theorems here but, normally, this library shall
-never be used in production *)
+(**
+  This library will just be used for BBook validation purposes: it
+  does not make sense to use several numeric datatypes when one is
+  enough. Hence we check the BBook's theorems here but, normally, this
+  library shall never be used in production.
 
-(* Natural numbers *)
+  We shall use [Full_set nat] for describing sets of natural numbers.
 
-(* We will use Full_set nat *)
+*)
 
-(* B definitions of natural numbers *)
+(**
+  * Natural numbers: definitions and "axioms"
+  *)
 
+(**
+  Zero, BBook: section 3.5.1, p.146, array 1, row 1
+  *)
 Definition BBook_zero := Setminus BIG BIG.
 
-(* TODO: move this theorem in Bbasic ? *)
+(** Note/TODO: move this theorem in Bbasic ? *)
 Theorem inhabited_BIG: inhabited BIG_type.
 Proof.
 assert (Inhabited _ (Setminus BIG (Empty_set _))).
@@ -48,17 +54,30 @@ induction H.
 exact (inhabits x).
 Qed.
 
+(**
+  succ, BBook: section 3.5.1, p.146, array 1, row 2
+  *)
 Definition BBook_succ :=
   lambda (Power_finite BIG)
     (fun n => Union (Singleton (Bchoice _ inhabited_BIG (Setminus BIG n))) n).
 
+(**
+  genat, BBook: section 3.5.1, p.146, array 2, row 1
+  *)
 Definition genat :=
   lambda (Power_set (Power_finite BIG))
   (fun s => Union (Singleton BBook_zero) (image BBook_succ s)).
 
+(**
+  Set of natural numbers, BBook: section 3.5.1, p.146, array 2, row 2
+  *)
 Definition BBook_N := Bfix (Power_finite BIG) genat.
 
-(* Peano 1*)
+(**
+  property 3.5.1, BBook: section 3.5.1, p.146
+  also:
+  Peano 1, BBook: section 3.5.2, p.148, array 1, row 1
+  *)
 Theorem BBook_zero_in_N: In BBook_N BBook_zero.
 Proof.
 constructor.
@@ -152,7 +171,11 @@ red; intros z H8; constructor.
 assumption.
 Qed.
 
-(* Peano 2*)
+(**
+  property 3.5.2, BBook: section 3.5.1, p.146
+  also:
+  Peano 2, BBook: section 3.5.2, p.148, array 1, row 2
+  *)
 Theorem BBook_succ_in_N: forall (n: Ensemble BIG_type) (H:In BBook_N n), In BBook_N (app BBook_succ n (BBook_succ_applicable n H)).
 Proof.
 intros n H.
@@ -189,7 +212,11 @@ apply application_in_codomain.
 induction H2; assumption.
 Qed.
 
-(* Peano 5*)
+(**
+  theorem 3.5.1, BBook: section 3.5.1, p.146
+  also:
+  Peano 5, BBook: section 3.5.2, p.148, array 1, row 5
+  *)
 Theorem BBook_principle_of_mathematical_induction: forall (P: (Ensemble BIG_type) -> Prop),
   P (BBook_zero) ->
   (forall (n: Ensemble BIG_type) (H: (In BBook_N n)), (P n) -> (P (app BBook_succ n (BBook_succ_applicable _ H)))) ->
@@ -222,11 +249,31 @@ exists (BBook_succ_applicable x H3); assumption.
 assumption.
 Qed.
 
+(**
+  One, BBook: section 3.5.1, p.147, array 1, row 1
+  *)
 Definition BBook_one:= app BBook_succ BBook_zero (BBook_succ_applicable BBook_zero BBook_zero_in_N).
 
+(**
+  Set of natural numbers without zero, BBook: section 3.5.1, p.147, array 1, row 2
+  *)
 Definition BBook_N1:= Setminus BBook_N (Singleton BBook_zero).
 
+(**
+  Predecessor, BBook: section 3.5.1, p.147, array 1, row 3
+  *)
 Definition BBook_pred := range_restriction (inverse BBook_succ) BBook_N.
+
+(**
+  Inequalities over natural numbers, BBook: section 3.5.1, p.147, array 2
+  *)
+Definition BBook_le (n: Ensemble BIG_type) (m: Ensemble BIG_type) := Included n m.
+Definition BBook_lt (n: Ensemble BIG_type) (m: Ensemble BIG_type) := n <> m /\ Included n m.
+Definition BBook_ge (n: Ensemble BIG_type) (m: Ensemble BIG_type) := BBook_le m n.
+Definition BBook_gt (n: Ensemble BIG_type) (m: Ensemble BIG_type) := BBook_lt m n.
+
+(** Note/TODO: binary relations defined upon inequalities: gtr, geq, lss, leq *)
+
 
 Theorem Add_of_Union: forall (S: Type) (s: Ensemble S) (x: Ensemble S) (inhabited_s: inhabited S),
 Union x (Singleton (Bchoice S inhabited_s (Setminus s x))) = Add S x (Bchoice S inhabited_s (Setminus s x)).
@@ -245,7 +292,9 @@ left; assumption.
 right; assumption.
 Qed.
 
-(* Peano 3 *)
+(**
+  Peano 3, BBook: section 3.5.2, p.148, array 1, row 3
+  *)
 Theorem BBook_succ_is_not_BBook_zero: forall (n: Ensemble BIG_type) (H: In BBook_N n), app BBook_succ n (BBook_succ_applicable n H) <> BBook_zero.
 Proof.
 intros n H.
@@ -257,14 +306,7 @@ apply Add_not_Empty.
 Qed.
 
 
-(* Definition of inequalities over natural numbers *)
-
-Definition BBook_le (n: Ensemble BIG_type) (m: Ensemble BIG_type) := Included n m.
-Definition BBook_lt (n: Ensemble BIG_type) (m: Ensemble BIG_type) := n <> m /\ Included n m.
-Definition BBook_ge (n: Ensemble BIG_type) (m: Ensemble BIG_type) := BBook_le m n.
-Definition BBook_gt (n: Ensemble BIG_type) (m: Ensemble BIG_type) := BBook_lt m n.
-
-(* TODO: move this theorem elsewhere (where Setminus is, I think) *)
+(** Note/TODO: move this theorem elsewhere (where Setminus is, I think) *)
 Theorem chosen_not_in_setminus: forall (S: Type) (s: Ensemble S) (x: Ensemble S) (inhabited_S: inhabited S),
 ~(Setminus s x = (Empty_set S)) -> ~(In x (Bchoice S inhabited_S (Setminus s x))).
 Proof.
@@ -339,7 +381,9 @@ intuition.
 red; intros; left; assumption.
 Qed.
 
-
+(**
+  property 3.5.6, BBook: section 3.5.2, p.149
+  *)
 Theorem preliminary_to_trichotomy1: forall (m: Ensemble BIG_type)
   (in_N_m: In BBook_N m),
   (forall (n: Ensemble BIG_type) (in_N_n:In BBook_N n), BBook_lt n m -> BBook_le (app BBook_succ n (BBook_succ_applicable n in_N_n)) m) ->
@@ -385,6 +429,9 @@ apply inclusion_transitivity with n0; assumption.
 assumption.
 Qed.
 
+(**
+  property 3.5.5, BBook: section 3.5.2, p.149
+  *)
 Theorem preliminary_to_trichotomy2: forall (m: Ensemble BIG_type),
   In BBook_N m ->
   (forall (n: Ensemble BIG_type) (in_N_n:In BBook_N n), BBook_lt n m -> BBook_le (app BBook_succ n (BBook_succ_applicable n in_N_n)) m).
@@ -444,6 +491,9 @@ contradiction.
 assumption.
 Qed.
 
+(**
+  property 3.5.4, BBook: section 3.5.2, p.149
+  *)
 Theorem BBook_N_inequality_trichotomy: forall (m n: Ensemble BIG_type), In (times BBook_N BBook_N) (m,n) -> (BBook_lt n m \/ n = m \/ BBook_lt m n).
 intros m n H.
 assert (~(n<>m) \/ (BBook_lt n m) \/ BBook_lt m n).
@@ -473,8 +523,11 @@ left; assumption.
 right; right; assumption.
 Qed.
 
-(* Peano 4 *)
-(* SC: error - typo for peano 4 ? m is missing in the forall *)
+(**
+  Peano 4, BBook: section 3.5.2, p.148, array 1, row 4
+
+  Note/TODO: error - typo for peano 4 ? m is missing in the forall
+  *)
 Theorem BBook_succ_injective: forall (n m: Ensemble BIG_type)
   (in_N_n: In BBook_N n) (in_N_m: In BBook_N m),
   (app BBook_succ n (BBook_succ_applicable n in_N_n) = app BBook_succ m (BBook_succ_applicable m in_N_m)) ->
@@ -543,8 +596,9 @@ apply BIG_chosen_not_in_setminus.
 apply BBook_nat_is_finite; assumption.
 Qed.
 
-
-(* Coercions from BBook_N to nat and conversely *)
+(**
+  * Natural numbers: validity and morphisms to Coq's nat
+  *)
 
 Theorem inhabited_nat: inhabited nat.
 Proof.
@@ -561,11 +615,13 @@ Proof.
 exact (inhabits (Empty_set BIG_type)).
 Qed.
 
-(* SC:This definition has me to do a remark: the "choice" function works here because it
-chooses consistently, i.e. we can prove (n = m -> Bchoice n = Bchoice m) because
-the "choice" is done the same way on the two sides of the equality. Is this definition of
-choice more "valid" than a non-consistent choice ? More a philosophy question, but
-relevant nonetheless.
+(**
+  This definition has me to do a remark: the "choice" function works
+  here because it chooses consistently, i.e. we can prove (n = m ->
+  Bchoice n = Bchoice m) because the "choice" is done the same way on
+  the two sides of the equality. Is this definition of choice more
+  "valid" than an unstable choice ? More a philosophy question,
+  but relevant nonetheless.
 *)
 
 Fixpoint BBook_N_of_nat (n: nat) :=
@@ -901,8 +957,10 @@ apply BBook_succ_in_N.
 assumption.
 Qed.
 
-(*SC: The "type-dependent on the belonging of n in BBook_N" version
-is hard on Coq's tactics :-/ *)
+(**
+  The "type-dependent on the belonging of n in BBook_N" version is
+  hard on Coq's tactics :-/
+*)
 Theorem BBook_succ_nat_S_nondependent: forall (n: Ensemble BIG_type),
   In BBook_N n ->
   Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n))) n =
@@ -974,18 +1032,22 @@ rewrite (nat_S_BBook_succ n).
 unfold BBook_succ; apply abstract_lambda; reflexivity.
 Qed.
 
-(*
-We just proved that there is an isomorphism wrt S (or BBook_succ), hence any proof
-involving BBook_succ can be made with S, and vice-versa (same for zero). We can go from
-BBook naturals to Coq's nat, which means proofs easier and an access to the whole
-corpus of theorems of Arith. But we must still prove that this isomorphism preserves the
-behaviour of the other mathematical constructs: pred, min, max, plus, etc...
-This is the goal of the next theorems: define the construct and show its Coq counterpart
-is equivalent modulo the "BBook_N to nat" morphism
+(**
+  We just proved that there is an isomorphism wrt S (or BBook_succ),
+  hence any proof involving BBook_succ can be made with S, and
+  vice-versa (same for zero). We can go from BBook naturals to Coq's
+  nat, which means proofs easier and an access to the whole corpus of
+  theorems of Arith. But we must still prove that this isomorphism
+  preserves the behaviour of the other mathematical constructs: pred,
+  min, max, plus, etc...  This is the goal of the next theorems:
+  define the construct and show its Coq counterpart is equivalent
+  modulo the "BBook_N to nat" morphism
 *)
 
 
-(* Properties over other constructions *)
+(**
+  * Natural numbers: properties over other constructions
+  *)
 
 Theorem BBook_pred_partial_function: In (partial_function BBook_N1 BBook_N) BBook_pred.
 Proof.
@@ -1018,6 +1080,9 @@ rewrite <- H18; rewrite <- H22; reflexivity.
 Qed.
 
 
+(**
+  property 3.5.3, BBook: section 3.5.2, p.148
+  *)
 Theorem BBook_pred_total_bijection: In (total_bijection BBook_N1 BBook_N) BBook_pred.
 Proof.
 split.
@@ -1077,7 +1142,9 @@ apply app_trivial_property.
 assumption.
 Qed.
 
-(* Validity of the Coq versions of natural relations and functions *)
+(**
+  * Natural numbers: validity
+  *)
 
 Definition valid_BBook_zero := BBook_zero_nat_zero.
 Definition valid_nat_O := nat_zero_BBook_zero.
