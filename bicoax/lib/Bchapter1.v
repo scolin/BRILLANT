@@ -40,6 +40,8 @@ Notation "x ↦ y" := (pair x y) (at level 71, right associativity): eB_scope.
 
 (* Now theorems for traceability *)
 
+(* TODO: tidy up this file and add missing theorems of the BBook *)
+
 (**
   commutativity of disjunction, BBook: section 1.2.6, p.28, array 1, row 1, line 1
   *)
