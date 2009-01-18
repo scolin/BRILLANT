@@ -33,7 +33,7 @@ Definition BBook_min (s: Ensemble (Ensemble BIG_type)) := GenIntersection s.
 Definition Bmin (s: Ensemble nat) := iota _ inhabited_nat (fun x => In s x /\ (forall y, In s y -> x <= y)).
 
 (**
-  * Minimum: properties
+  * Minimum: theorems
   *)
 
 (**

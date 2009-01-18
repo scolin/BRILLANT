@@ -20,18 +20,24 @@
 
 Require Export Bnaturals_ensembles.
 
-(*
-*********
-maximum
-*********
-*)
+(**
+  * Maximum: definitions
+  *)
 
+(**
+  max, BBook: section 3.5.5, p.158, array 1
+  *)
 Definition BBook_max (s: Ensemble (Ensemble BIG_type)) := GenUnion s.
 
 Definition Bmax (s: Ensemble nat) := iota _ inhabited_nat (fun x => In s x /\ (forall y, In s y -> y <= x)).
 
-(* The theorems of the BBook related to BBook_min *)
+(**
+  * Maximum: theorems
+  *)
 
+(**
+  property 3.5.10, BBook: section 3.5.5, p.158
+  *)
 Theorem BBook_max_is_maximal: forall (s: Ensemble (Ensemble BIG_type)), In (Power_finite1 BBook_N) s ->
   forall (n: Ensemble BIG_type), In s n -> BBook_le n (BBook_max s).
 Proof.
@@ -85,6 +91,9 @@ rewrite absorption_4; assumption.
 assumption.
 Qed.
 
+(**
+  property 3.5.11, BBook: section 3.5.5, p.158
+  *)
 Theorem BBook_max_in_its_argument: forall (s: Ensemble (Ensemble BIG_type)),
   In (Power_finite1 BBook_N) s -> In s (BBook_max s).
 Proof.
@@ -144,8 +153,9 @@ assumption.
 assumption.
 Qed.
 
-(* Validity of max *)
-
+(**
+  * Maximum: validity
+  *)
 
 Theorem BBook_max_in_its_argument_coerced: forall (s: Ensemble (Ensemble BIG_type)), In (Power_finite1 BBook_N) s ->
   In (Ensemble_nat_of_BBook_N s) (nat_of_BBook_N (BBook_max s)).
@@ -233,11 +243,15 @@ apply In_BBook_N_BBook_max.
 apply Power_finite1_Ensemble_BBook_N_of_nat; assumption.
 Qed.
 
+(**
+  * Maximum: properties
+  *)
 
-(* Properties of maximum *)
+(** Note/TODO: same remark as for the minimum at the same place in the module *)
 
-(* TODO: same remark as for the minimum at the same place in the module *)
-
+(**
+  BBook: section 3.5.5, p.158, array 1, row 1
+  *)
 Theorem Bmax_singleton: forall (a: nat), Bmax (Singleton a) = a.
 Proof.
 intros.
@@ -259,6 +273,9 @@ rewrite H.
 rewrite nat_2coercions_identity; reflexivity.
 Qed.
 
+(**
+  BBook: section 3.5.5, p.158, array 1, row 2
+  *)
 Theorem Bmax_doubleton1: forall (a b:nat), b <= a -> Bmax {= a, b =} = a.
 Proof.
 intros a b H.
@@ -299,6 +316,9 @@ rewrite nat_2coercions_identity in H0.
 assumption.
 Qed.
 
+(**
+  BBook: section 3.5.5, p.158, array 1, row 3
+  *)
 Theorem Bmax_doubleton2: forall (a b:nat), a <= b -> Bmax {= a, b =} = b.
 Proof.
 intros a b H.
@@ -308,6 +328,9 @@ rewrite H0.
 apply Bmax_doubleton1; assumption.
 Qed.
 
+(**
+  BBook: section 3.5.5, p.158, array 1, row 4
+  *)
 Theorem Bmax_union: forall (a b: Ensemble nat), In (Power_finite1 (Full_set nat)) a -> In (Power_finite1 (Full_set nat)) b ->
 Bmax (Union a b) = (Bmax {= (Bmax a), (Bmax b) =}).
 Proof.
@@ -340,6 +363,9 @@ apply Power_finite1_singleton_nat.
 apply Power_finite1_union_nat; assumption.
 Qed.
 
+(**
+  BBook: section 3.5.5, p.158, array 1, row 5
+  *)
 Theorem Bmax_union_singleton: forall (a: Ensemble nat) (x: nat), In (Power_finite1 (Full_set nat)) a ->
 Bmax (Union a (Singleton x)) = (Bmax {= (Bmax a), x =}).
 Proof.
