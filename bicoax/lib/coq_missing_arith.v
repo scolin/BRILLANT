@@ -8,11 +8,17 @@
     be integrated into Coq.
 *)
 
-(* Note: all modules loaded do not appear in the header of this file but are put
-   throughout it, grep for "Require" *)
+(**
+  Note: all modules loaded do not appear in the header of this file but are put
+  throughout it, grep for "Require"
+  *)
 Require Export Arith.
 
-(* This part shall go into Plus.v *)
+(**
+  * Addition
+  *)
+
+(** This part shall go into Arith/Plus.v *)
 
 Lemma plus_reg_r : forall n m p, n + p = m + p -> n = m.
 Proof.
@@ -21,7 +27,11 @@ Proof.
   apply plus_reg_l with p; assumption.
 Qed.
 
-(* This part shall go into Mult.v *)
+(**
+  * Multiplication
+  *)
+
+(** This part shall go into Arith/Mult.v *)
 
 Lemma mult_reg_l : forall n m p, p > 0 -> p * n = p * m -> n = m.
 Proof.
@@ -59,9 +69,12 @@ Proof.
   apply mult_reg_l with p; assumption.
 Qed.
 
-(* This part shall go into Peano.v *)
 
-(** Exponentiation *)
+(**
+  * Exponentiation
+  *)
+
+(** This part shall go into Init/Peano.v *)
 
 Fixpoint exp (m n:nat) {struct n} : nat :=
   match n with
@@ -86,7 +99,7 @@ Proof.
 Qed.
 Hint Resolve exp_n_Sm: core v62.
 
-(* This part shall go into Arith/Exp.v *)
+(** This part shall go into Arith/Exp.v *)
 
 Open Local Scope nat_scope.
 
@@ -170,11 +183,13 @@ intuition.
 Qed.
 
 
-(* This part shall go into Euclid.v *)
+(** This part shall go into Euclid.v *)
 
 Require Export Euclid.
 
-(** Division *)
+(**
+  * Division
+  *)
 
 Definition is_euclidian_division (n m q r: nat) := n = q * m + r /\ m > r.
 
@@ -415,7 +430,11 @@ apply H4; intuition.
 Qed.
 
 
-(* Logarithms *)
+(**
+  * Logarithms
+  *)
+
+(** This part should go into Arith/Log.v *)
 
 Require Export Wf_nat.
 
