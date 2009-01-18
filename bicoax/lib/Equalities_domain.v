@@ -21,6 +21,9 @@ Require Export Bfunctions.
 
 Open Scope eB_scope.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 1
+  *)
 Theorem Equality_laws_dom_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s → t)) ⇒(domain(f) = s).
 Proof.
 intros S T s t f H.
@@ -36,6 +39,9 @@ induction H.
 induction H1; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 2
+  *)
 Theorem Equality_laws_dom_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒(domain(r∼) = range(r)).
 Proof.
 intros S T s t r H.
@@ -50,6 +56,9 @@ induction H0; induction H0.
 constructor; exists x; constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 3
+  *)
 Theorem Equality_laws_dom_03: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ u)) ⇒(domain(p;q) = p∼[domain(q)]).
 Proof.
 intros S T U s t u p q H.
@@ -71,6 +80,9 @@ constructor; exists x.
 constructor; exists a0; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 4
+  *)
 Theorem Equality_laws_dom_04: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ u) ∧ range(p) ⊆ domain(q)) ⇒(domain(p;q) = domain(p)).
 Proof.
 intros S T U s t u p q H.
@@ -95,6 +107,9 @@ exists x.
 constructor; exists a0; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 5
+  *)
 Theorem Equality_laws_dom_05: forall (S: Type) (s: Ensemble S), (domain(id(s)) = s).
 Proof.
 intros S s.
@@ -109,6 +124,9 @@ intuition.
 constructor; exists x; constructor; [ constructor; assumption | reflexivity ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 6
+  *)
 Theorem Equality_laws_dom_06: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t)) ⇒(domain(u ◁ r) = (u ∩ domain(r))).
 Proof.
 intros S T s t u r H.
@@ -127,6 +145,9 @@ induction H.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 7
+  *)
 Theorem Equality_laws_dom_07: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (v: Ensemble T), (r ∈ (s ↔ t) ∧ v ⊆ t) ⇒(domain(r ▷ v) = r∼[v]).
 Proof.
 intros S T s t r v H.
@@ -146,6 +167,9 @@ constructor; exists x.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 8
+  *)
 Theorem Equality_laws_dom_08: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t)) ⇒(domain(u ⩤ r) = (domain(r) ∖ u)).
 Proof.
 intros S T s t u r H.
@@ -164,6 +188,9 @@ induction H.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 9
+  *)
 Theorem Equality_laws_dom_09: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (v: Ensemble T), (f ∈ (s ⇸ t) ∧ v ⊆ t) ⇒(domain(f ⩥ v) = (domain(f) ∖ (f∼[v]))).
 Proof.
 intros S T s t f v H.
@@ -195,6 +222,9 @@ compute; apply image_intro with x.
 split; [ assumption | constructor; assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 10
+  *)
 Theorem Equality_laws_dom_10: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(domain(p ⥷ q) = domain(p) ∪ domain(q)).
 Proof.
 intros S T s t p q H.
@@ -219,6 +249,9 @@ induction H3; inversion H3.
 constructor; exists x; constructor; left; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 11
+  *)
 Theorem Equality_laws_dom_11: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ u)) ⇒(domain(p ⊗ q) = domain(p) ∩ domain(q)).
 Proof.
 intros S T U s t u p q H.
@@ -236,6 +269,9 @@ constructor; exists (x,x0).
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 12
+  *)
 Theorem Equality_laws_dom_12: forall (S T U V: Type)(s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V)(p: Ensemble (S*T)) (q: Ensemble (U*V)), (p ∈ (s ↔ t) ∧ q ∈ (u ↔ v)) ⇒(domain(p ∥ q) = domain(p) × domain(q)).
 Proof.
 intros S T U V s t u v p q H.
@@ -253,6 +289,9 @@ constructor; exists (x,x0).
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 13
+  *)
 Theorem Equality_laws_dom_13: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(domain(p ∪ q) = domain(p) ∪ domain(q)).
 Proof.
 intros S T s t p q H.
@@ -269,6 +308,9 @@ constructor; exists x; left; assumption.
 constructor; exists x; right; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.100, array 2, row 14
+  *)
 Theorem Equality_laws_dom_14: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s ⇸ t) ∧ domain(f) ◁ g = domain(g) ◁ f) ⇒(domain(f ∩ g) = domain(f) ∩ domain(g)).
 Proof.
 intros S T s t f g H.
@@ -298,6 +340,9 @@ assumption.
 constructor; exists x; split; [ assumption | rewrite H4; assumption ].
 Qed.
 
+(**
+  property 2.6.2, BBook: section 2.6.4, p.101, array 1, row 1
+  *)
 Theorem Equality_laws_dom_15: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (g: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ g ∈ (s ⇸ t) ∧ domain(f) ◁ g = domain(g) ◁ f) ⇒(domain(f ∖ g) = domain(f) ∖ domain(g)).
 Proof.
 intros S T s t f g H.
@@ -327,6 +372,9 @@ intros H3; apply H1.
 constructor; exists x; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.101, array 1, row 2
+  *)
 Theorem Equality_laws_dom_16: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒(domain((Singleton (x ↦ y))) = (Singleton (x))).
 Proof.
 intros S T s t x y H.
@@ -343,6 +391,9 @@ induction H0.
 intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.101, array 1, row 3
+  *)
 Theorem Equality_laws_dom_17: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ r = ∅) ⇒(domain(r) = ∅).
 Proof.
 intros S T s t r H.
@@ -357,6 +408,9 @@ contradiction.
 contradiction.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.101, array 1, row 4
+  *)
 Theorem Equality_laws_dom_18: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (t <> ∅) ⇒(domain(s × t) = s).
 Proof.
 intros S T s t H.

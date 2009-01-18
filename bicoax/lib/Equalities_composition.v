@@ -21,7 +21,14 @@ Require Export Bfunctions.
 
 Open Scope eB_scope.
 
-(* SC: it would be more interesting to have weaker versions of 01 and 02 *)
+(**
+  SC: it would be more interesting to have weaker versions of 01 and 02
+  *)
+
+
+(**
+  BBook: section 2.6.4, p.104, array 1, row 1
+  *)
 Theorem Equality_laws_compose_01: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U)(p: Ensemble (T*U)) (q: Ensemble (T*U)) (r: Ensemble (S*T)), (p ∈ (t ↔ u) ∧ q ∈ (t ↔ u) ∧  r ∈ (s ⤀ t) ∧ (r;p) = (r;q)) ⇒(p = q).
 Proof.
 intros S T U s t u p q r H.
@@ -66,6 +73,9 @@ apply H20 with x; intuition.
 rewrite <- H20; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 2
+  *)
 Theorem Equality_laws_compose_02: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U)(p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ r∼ ∈ (u ⤀ t) ∧ (p;r) = (q;r)) ⇒(p = q).
 Proof.
 intros S T U s t u p q r H.
@@ -110,6 +120,9 @@ apply H22 with x; [ constructor; intuition | intuition ].
 rewrite <- H21; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 3
+  *)
 Theorem Equality_laws_compose_03: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (T*U)) (q: Ensemble (U*V)) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (u ↔ v)) ⇒((r;(p;q)) = ((r;p);q)).
 Proof.
 intros S T U V s t u v p q r H.
@@ -130,7 +143,11 @@ inversion H4.
 constructor; exists x0; split; [ intuition | constructor; exists x; intuition ].
 Qed.
 
-(* TODO: I weakened the hypotheses here and it still works *)
+(**
+  BBook: section 2.6.4, p.104, array 1, row 4
+
+  Note/TODO: I (SC) weakened the hypotheses here and it still works
+  *)
 Theorem Equality_laws_compose_04: forall (S T: Type) (v: Ensemble T) (r: Ensemble (S*T)),((r;id(v)) = r ▷ v).
 Proof.
 intros S T v r.
@@ -148,7 +165,11 @@ constructor; exists y.
 split; [ assumption | constructor; [ constructor; assumption | reflexivity ]].
 Qed.
 
-(* TODO: same as above *)
+(**
+  BBook: section 2.6.4, p.104, array 1, row 5
+
+  Note/TODO: same as above
+  *)
 Theorem Equality_laws_compose_05: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ⇒ (r;id(t)) = r).
 Proof.
 intros S T s t r H.
@@ -169,6 +190,9 @@ generalize (H (a,b) H0); intros H1; inversion H1; constructor; assumption.
 reflexivity.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 6
+  *)
 Theorem Equality_laws_compose_06: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (T*U)) (r: Ensemble (S*T)) (v: Ensemble T), (r ∈ (s ↔ t) ∧ v ⊆ t ∧ p ∈ (t ↔ u)) ⇒((r;(v ◁ p)) = ((r ▷ v);p )).
 Proof.
 intros S T U s t u p r v H.
@@ -189,6 +213,9 @@ constructor; exists x.
 split; [ assumption | constructor; assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 7
+  *)
 Theorem Equality_laws_compose_07: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (r: Ensemble (S*T)) (p: Ensemble (T*U)) (w: Ensemble U), (r ∈ (s ↔ t) ∧ p ∈ (t ↔ u) ∧ w ⊆ u) ⇒((r;(p ▷ w)) = (r;p) ▷ w ).
 Proof.
 intros S T U s t u r p w H.
@@ -207,6 +234,9 @@ constructor; exists x0.
 split; [ intuition | constructor; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 8
+  *)
 Theorem Equality_laws_compose_08: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (T*U)) (r: Ensemble (S*T)) (v: Ensemble T), (r ∈ (s ↔ t) ∧ v ⊆ t ∧ p ∈ (t ↔ u)) ⇒(r;(v ⩤ p)) = ((r ⩥ v);p).
 Proof.
 intros S T U s t u p r v H.
@@ -227,6 +257,9 @@ constructor; exists x.
 split; [ assumption | constructor; assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 9
+  *)
 Theorem Equality_laws_compose_09: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (r: Ensemble (S*T)) (p: Ensemble (T*U)) (w: Ensemble U), (r ∈ (s ↔ t) ∧ p ∈ (t ↔ u) ∧ w ⊆ u) ⇒((r;(p ⩥ w)) = (r;p) ⩥ w ).
 Proof.
 intros S T U s t u r p w H.
@@ -245,6 +278,9 @@ constructor; exists x0.
 split; [ intuition | constructor; intuition ].
 Qed.
 
+(**
+  property 2.6.4, BBook: section 2.6.4, p.104, array 1, row 10
+  *)
 Theorem Equality_laws_compose_10: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (p: Ensemble (T*U)) (q: Ensemble (T*U)), (f ∈ (s ⇸ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (t ↔ u)) ⇒((f;(p ⥷ q)) = (f;p) ⥷ (f;q) ).
 Proof.
 intros S T U s t u f p q H.
@@ -299,6 +335,9 @@ constructor; exists x0.
 split; [ intuition | constructor; right; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 11
+  *)
 Theorem Equality_laws_compose_11: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (r: Ensemble (S*T)) (p: Ensemble (T*U)) (q: Ensemble (T*U)), (r ∈ (s ↔ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (t ↔ u)) ⇒((r;(p ∪ q)) = (r;p) ∪ (r;q) ).
 Proof.
 intros S T U s t u r p q H.
@@ -316,6 +355,9 @@ split; [ intuition | left; intuition ].
 split; [ intuition | right; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 12
+  *)
 Theorem Equality_laws_compose_12: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (p: Ensemble (T*U)) (q: Ensemble (T*U)), (f ∈ (s ⇸ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (t ↔ u)) ⇒((f;(p ∩ q)) = (f;p) ∩ (f;q) ).
 Proof.
 intros S T U s t u f p q H.
@@ -344,6 +386,9 @@ split; [ intuition | ].
 split; [ intuition | rewrite H15; rewrite H13; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 13
+  *)
 Theorem Equality_laws_compose_13: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (p: Ensemble (T*U)) (q: Ensemble (T*U)), (f ∈ (s ⇸ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (t ↔ u)) ⇒((f;(p ∖ q)) = (f;p) ∖ (f;q) ).
 Proof.
 intros S T U s t u f p q H.
@@ -375,7 +420,11 @@ intros H3; apply H1.
 constructor; exists x; intuition.
 Qed.
 
-(* TODO: probably a few typing errors in the BBook (type of x  *)
+(**
+  BBook: section 2.6.4, p.104, array 1, row 14
+
+  TODO:  probably a few typing errors in the BBook (type of x)
+  *)
 Theorem Equality_laws_compose_14: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (x: T) (y: U) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ x ∈ t ∧ y ∈ u) ⇒((composition r (Singleton (x↦y)) = r∼[(Singleton x)] × (Singleton y))).
 Proof.
 intros S T U s t u x y r H.
@@ -400,6 +449,9 @@ constructor; exists x0.
 intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 15
+  *)
 Theorem Equality_laws_compose_15: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (T*U)) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ p ∈ (t ↔ u) ∧ p = ∅) ⇒((r;p) = ∅).
 Proof.
 intros S T U s t u p r H.
@@ -415,6 +467,9 @@ contradiction.
 contradiction.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 16
+  *)
 Theorem Equality_laws_compose_16: forall (S T V: Type) (s: Ensemble S) (t: Ensemble T) (v: Ensemble V) (r: Ensemble (S*T)) (u: Ensemble T), (r ∈ (s ↔ t) ∧ u ⊆ t) ⇒((r;(u × v)) = r∼[u] × v ).
 Proof.
 intros S T V s t v r u H.
@@ -435,6 +490,9 @@ constructor; exists x.
 split; [ assumption | constructor; assumption ].
 Qed.
 
+(**
+  property 2.6.5, BBook: section 2.6.4, p.104, array 1, row 17
+  *)
 Theorem Equality_laws_compose_17: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V)(p: Ensemble (T*U)) (q: Ensemble (T*V)) (f: Ensemble (S*T)), (f ∈ (s ⇸ t) ∧ p ∈ (t ↔ u) ∧ q ∈ (t ↔ v) ) ⇒((f;(p ⊗ q)) = (f;p) ⊗ (f;q) ).
 Proof.
 intros S T U V s t u v p q f H.
@@ -457,6 +515,9 @@ split; [ intuition | ].
 constructor; [ intuition | rewrite H14; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 18
+  *)
 Theorem Equality_laws_compose_18: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble S), (u ⊆ s ∧ r ∈ (s ↔ t) ) ⇒((id(u);r) = u ◁ r).
 Proof.
 intros S T s t r u H.
@@ -474,6 +535,9 @@ constructor; exists x.
 split; [ constructor; [ constructor; assumption | reflexivity ] | assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 19
+  *)
 Theorem Equality_laws_compose_19: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒((id(s);r) = r).
 Proof.
 intros S T s t r H.
@@ -494,6 +558,9 @@ generalize (H (a,b) H0); intros H1; inversion H1; constructor; assumption.
 reflexivity.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 20
+  *)
 Theorem Equality_laws_compose_20: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (r: Ensemble (T*S)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ) ⇒(((u ◁ p);r) = u ◁ (p;r)).
 Proof.
 intros S T s t p r u H.
@@ -512,6 +579,9 @@ constructor; exists x0.
 split; [ constructor; intuition | intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.104, array 1, row 21
+  *)
 Theorem Equality_laws_compose_21: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (r: Ensemble (T*U)) (v: Ensemble T), (p ∈ (s ↔ t) ∧ v ⊆ t ∧ r ∈ (t ↔ u) ) ⇒(((p ▷ v);r) = (p;(v ◁ r))).
 Proof.
 intros S T U s t u p r v H.
@@ -532,6 +602,9 @@ constructor; exists x.
 split; [ constructor; assumption | assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 1
+  *)
 Theorem Equality_laws_compose_22: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (r: Ensemble (T*S)) (u: Ensemble S), (u ⊆ s ∧ p ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ) ⇒(((u ⩤ p);r) = u ⩤ (p;r)).
 Proof.
 intros S T s t p r u H.
@@ -550,6 +623,9 @@ constructor; exists x0.
 split; [ constructor; intuition | intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 2
+  *)
 Theorem Equality_laws_compose_23: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (r: Ensemble (T*U)) (v: Ensemble T), (p ∈ (s ↔ t) ∧ v ⊆ t ∧ r ∈ (t ↔ u) ) ⇒(((p ⩥ v);r) = (p;(v ⩤ r))).
 Proof.
 intros S T U s t u p r v H.
@@ -570,6 +646,9 @@ constructor; exists x.
 split; [ constructor; assumption | assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 3
+  *)
 Theorem Equality_laws_compose_24: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ range(q) ⊆ domain(r)) ⇒(((p ⥷ q);r) = (p;r) ⥷ (q;r)).
 Proof.
 intros S T U s t u p q r H.
@@ -619,6 +698,9 @@ split; [ | intuition ].
 constructor; right; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 4
+  *)
 Theorem Equality_laws_compose_25: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u)) ⇒(((p ∪ q);r) = (p;r) ∪ (q;r)).
 Proof.
 intros S T U s t u r p q H.
@@ -636,6 +718,9 @@ split; [ left; intuition | intuition ].
 split; [ right; intuition | intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 5
+  *)
 Theorem Equality_laws_compose_26: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ r∼ ∈ (u ⇸ t)) ⇒(((p ∩ q);r) = (p;r) ∩ (q;r)).
 Proof.
 intros S T U s t u p q r H.
@@ -665,6 +750,9 @@ split; [ | intuition ].
 split; [ intuition | rewrite H17; rewrite H18; intuition ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 6
+  *)
 Theorem Equality_laws_compose_27: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ r∼ ∈ (u ⇸ t)) ⇒(((p ∖ q);r) = (p;r) ∖ (q;r)).
 Proof.
 intros S T U s t u p q r H.
@@ -698,6 +786,9 @@ intros H3; apply H1.
 constructor; exists x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 7
+  *)
 Theorem Equality_laws_compose_28: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (x: S) (y: T) (r: Ensemble (T*U)), (x ∈ s ∧ y ∈ t ∧ r ∈ (t ↔ u)) ⇒(((Singleton (x↦y));r )= ((Singleton x) × r[(Singleton y)])).
 Proof.
 intros S T U s t u x y r H.
@@ -721,6 +812,9 @@ constructor; exists x0.
 split; [ intuition | assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 8
+  *)
 Theorem Equality_laws_compose_29: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (r: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ r ∈ (t ↔ u) ∧ p = ∅) ⇒((p;r) = ∅).
 Proof.
 intros S T U s t u p r H.
@@ -736,6 +830,9 @@ contradiction.
 contradiction.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 9
+  *)
 Theorem Equality_laws_compose_30: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble U) (v: Ensemble S), (v ⊆ s ∧ r ∈ (s ↔ t) ) ⇒(((u × v);r) = u × r[v]).
 Proof.
 intros S T V s t r u v H.
@@ -755,6 +852,9 @@ constructor; exists x.
 split; [ constructor; assumption | assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 10
+  *)
 Theorem Equality_laws_compose_31: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ⇸ t)) ⇒((f∼;f) = id(range(f)) ).
 Proof.
 intros S T s t f H.
@@ -777,6 +877,9 @@ constructor; exists x.
 split; [ constructor; assumption | assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 11
+  *)
 Theorem Equality_laws_compose_32: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ r∼ ∈ (t ⇸ s)) ⇒((r;r∼) = id(domain(r))).
 Proof.
 intros S T s t r H.
@@ -802,6 +905,9 @@ constructor; exists x.
 split; [ assumption | constructor; assumption ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 12
+  *)
 Theorem Equality_laws_compose_33: forall (S: Type) (s: Ensemble S)(u: Ensemble S) (v: Ensemble S), (u ⊆ s ∧ v ⊆ s) ⇒((id(u);id(v)) =  id(u ∩ v)).
 Proof.
 intros S s u v H.
@@ -831,6 +937,9 @@ constructor; [ rewrite H2; assumption | assumption ].
 rewrite H2; rewrite <- H1; reflexivity.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 13
+  *)
 Theorem Equality_laws_compose_34: forall (S T U V W Z: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (z: Ensemble Z) (p: Ensemble (S*T)) (q: Ensemble (U*V)) (h: Ensemble (T*W)) (k: Ensemble (V*Z)), (p ∈ (s ↔ t) ∧ q ∈ (u ↔ v) ∧ h ∈ (t ↔ w) ∧ k ∈ (v ↔ z) ) ⇒(((p ∥ q);(h ∥ k)) = ((p;h) ∥ (q;k))).
 Proof.
 intros S T U V W Z s t u v w z p q h k H.
@@ -860,6 +969,9 @@ constructor; assumption.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.105, array 1, row 14
+  *)
 Theorem Equality_laws_compose_35: forall (S T U V W: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (w: Ensemble W) (p: Ensemble (S*T)) (q: Ensemble (S*U)) (h: Ensemble (T*V)) (k: Ensemble (U*W)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ u) ∧ h ∈ (t ↔ v) ∧ k ∈ (u ↔ w)) ⇒(((p ⊗ q);(h ∥ k)) = (p;h) ⊗ (q;k)).
 Proof.
 intros S T U V W s t u v w p q h k H.

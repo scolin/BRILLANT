@@ -21,6 +21,9 @@ Require Export Bfunctions.
 
 Open Scope eB_scope.
 
+(**
+  property 2.6.10, BBook: section 2.6.4, p.114, array 1, row 1
+  *)
 Theorem Equality_laws_override_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)) (r: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ r ∈ (s ↔ t) ) ⇒(p ⥷ (q ⥷ r) = (p ⥷ q) ⥷ r).
 Proof.
 intros S T s t p q r H.
@@ -84,6 +87,9 @@ constructor; right.
 constructor; right; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.114, array 1, row 2
+  *)
 Theorem Equality_laws_override_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t) ∧ domain(q) ◁ p = domain(p) ◁ q) ⇒(p ⥷ q = p ∪ q).
 Proof.
 intros S T s t p q H.
@@ -117,6 +123,9 @@ intros H6; apply H1; assumption.
 contradiction.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.114, array 1, row 3
+  *)
 Theorem Equality_laws_override_03: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒(∅ ⥷ r = r).
 Proof.
 intros S T s t r H.
@@ -131,6 +140,9 @@ induction x.
 constructor; right; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.114, array 1, row 4
+  *)
 Theorem Equality_laws_override_04: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ) ⇒(r ⥷ ∅ = r).
 Proof.
 intros S T s t r H.
@@ -146,6 +158,9 @@ intros H1; induction H1.
 induction H1; contradiction.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.114, array 1, row 5
+  *)
 Theorem Equality_laws_override_05: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T) (v: Ensemble T), (x ∈ s ∧ v ⊆ t ∧ y ∈ t) ⇒(((Singleton (x))×v) ⥷ (Singleton (x↦y)) = (Singleton (x↦y))).
 Proof.
 intros S T s t x y v H.
@@ -166,6 +181,9 @@ constructor; right.
 intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.114, array 1, row 6
+  *)
 Theorem Equality_laws_override_06: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T) (u: Ensemble S), (u ⊆ s ∧ y ∈ t ∧ x ∈ s) ⇒((u × (Singleton (y))) ⥷ (Singleton (x↦y)) = (u ∪ (Singleton (x))) × (Singleton (y))).
 Proof.
 intros S T s t x y u H.

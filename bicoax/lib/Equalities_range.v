@@ -21,6 +21,9 @@ Require Export Bfunctions.
 
 Open Scope eB_scope.
 
+(**
+  BBook: section 2.6.4, p.102, array 1, row 1
+  *)
 Theorem Equality_laws_ran_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ⤀ t)) ⇒(range(f) = t).
 Proof.
 intros S T s t f H.
@@ -36,6 +39,9 @@ induction H.
 constructor; apply H1; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.102, array 1, row 2
+  *)
 Theorem Equality_laws_ran_02: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t)) ⇒(range(r∼) = domain(r)).
 Proof.
 intros S T s t r H.
@@ -50,6 +56,9 @@ induction H0; induction H0.
 constructor; exists x; constructor; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.102, array 1, row 3
+  *)
 Theorem Equality_laws_ran_03: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ u)) ⇒(range(p;q) = q[range(p)]).
 Proof.
 intros S T U s t u p q H.
@@ -70,6 +79,9 @@ constructor; exists x0.
 constructor; exists x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.102, array 1, row 4
+  *)
 Theorem Equality_laws_ran_04: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (T*U)), (p ∈ (s ↔ t) ∧ q ∈ (t ↔ u) ∧ domain(q) ⊆ range(p)) ⇒(range(p;q) = range(q)).
 Proof.
 intros S T U s t u p q H.
@@ -94,6 +106,9 @@ exists x.
 constructor; exists b0; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.102, array 1, row 5
+  *)
 Theorem Equality_laws_ran_05: forall (S: Type) (s: Ensemble S), (range(id(s)) = s).
 Proof.
 intros S s.
@@ -108,6 +123,9 @@ intuition.
 constructor; exists x; constructor; [ constructor; assumption | reflexivity ].
 Qed.
 
+(**
+  BBook: section 2.6.4, p.102, array 1, row 6
+  *)
 Theorem Equality_laws_ran_06: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t)) ⇒(range(u ◁ r) = r[u]).
 Proof.
 intros S T s t u r H.
@@ -126,6 +144,9 @@ exists x.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 1
+  *)
 Theorem Equality_laws_ran_07: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (v: Ensemble T), (r ∈ (s ↔ t) ∧ v ⊆ t) ⇒(range(r ▷ v) = range(r) ∩ v).
 Proof.
 intros S T s t r v H.
@@ -143,6 +164,9 @@ constructor; exists x.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 2
+  *)
 Theorem Equality_laws_ran_08: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble S) (r: Ensemble (S*T)), (u ⊆ s ∧ r ∈ (s ↔ t) ∧ r∼ ∈ (t ⇸ s)) ⇒(range(u ⩤ r) = range(r) ∖ (r[u])).
 Proof.
 intros S T s t u r H.
@@ -173,6 +197,9 @@ intros H3; apply H1.
 compute; apply image_intro with x; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 3
+  *)
 Theorem Equality_laws_ran_09: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (v: Ensemble T), (r ∈ (s ↔ t) ∧ v ⊆ t) ⇒(range(r ⩥ v) = range(r) ∖ v).
 Proof.
 intros S T s t r v H.
@@ -190,6 +217,9 @@ constructor; exists x.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 4
+  *)
 Theorem Equality_laws_ran_10: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(range(p ⥷ q) = range(domain(q) ⩤ p) ∪ range(q)).
 Proof.
 intros S T s t p q H.
@@ -215,6 +245,9 @@ inversion H4.
 constructor; exists x; constructor; left; intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 5
+  *)
 Theorem Equality_laws_ran_11: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (p: Ensemble (S*T)) (q: Ensemble (S*U)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ u)) ⇒(range(p ⊗ q) = p∼ ; q).
 Proof.
 intros S T U s t u p q H.
@@ -234,6 +267,9 @@ constructor; exists x.
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 6
+  *)
 Theorem Equality_laws_ran_12: forall (S T U V: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (S*T)) (q: Ensemble (U*V)), (p ∈ (s ↔ t) ∧ q ∈ (u ↔ v)) ⇒(range(p ∥ q) = range(p) × range(q)).
 Proof.
 intros S T U V s t u v p q H.
@@ -251,6 +287,9 @@ constructor; exists (x,x0).
 constructor; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 7
+  *)
 Theorem Equality_laws_ran_13: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p ∈ (s ↔ t) ∧ q ∈ (s ↔ t)) ⇒(range(p ∪ q) = range(p) ∪ range(q)).
 Proof.
 intros S T s t p q H.
@@ -267,6 +306,9 @@ constructor; exists x; left; assumption.
 constructor; exists x; right; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 8
+  *)
 Theorem Equality_laws_ran_14: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p∼ ∈ (t ⇸ s) ∧ q∼ ∈ (t ⇸ s) ∧ q ▷ range(p) = p ▷ range(q)) ⇒(range(p ∩ q) = range(p) ∩ range(q)).
 Proof.
 intros S T s t p q H.
@@ -296,6 +338,9 @@ constructor; assumption.
 constructor; exists x; split; [ assumption | rewrite H4; assumption ].
 Qed.
 
+(**
+  property 2.6.3, BBook: section 2.6.4, p.103, array 1, row 9
+  *)
 Theorem Equality_laws_ran_15: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (p: Ensemble (S*T)) (q: Ensemble (S*T)), (p∼ ∈ (t ⇸ s) ∧ q∼ ∈ (t ⇸ s) ∧ q ▷ range(p) = p ▷ range(q)) ⇒(range(p ∖ q) = range(p) ∖ range(q)).
 Proof.
 intros S T s t f g H.
@@ -325,6 +370,9 @@ intros H3; apply H1.
 constructor; exists x; assumption.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 10
+  *)
 Theorem Equality_laws_ran_16: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒(range((Singleton (x ↦ y))) = (Singleton (y))).
 Proof.
 intros S T s t x y H.
@@ -341,6 +389,9 @@ induction H0.
 intuition.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 11
+  *)
 Theorem Equality_laws_ran_17: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ r = ∅) ⇒(range(r) = ∅).
 Proof.
 intros S T s t r H.
@@ -355,6 +406,9 @@ contradiction.
 contradiction.
 Qed.
 
+(**
+  BBook: section 2.6.4, p.103, array 1, row 12
+  *)
 Theorem Equality_laws_ran_18: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (s <> ∅) ⇒(range(s × t) = t).
 Proof.
 intros S T s t H.
