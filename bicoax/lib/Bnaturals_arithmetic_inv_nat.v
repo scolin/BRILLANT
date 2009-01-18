@@ -21,7 +21,13 @@ Require Export Bnaturals_arithmetic_nat.
 Require Export Bnaturals_min.
 Require Export coq_missing_arith.
 
-(* Subtraction *)
+(**
+  * nat version of inverse arithmetic operations
+  *)
+
+(**
+  ** Subtraction
+  *)
 
 Definition above_set_nat (m: nat) := (Comprehension (fun n => m <= n)).
 
@@ -53,6 +59,9 @@ induction H; induction H; assumption.
 induction H; assumption.
 Qed.
 
+(**
+  property 3.5.13, BBook: section 3.5.7, p.163
+  *)
 Theorem BBook_plus_nat_total_bijection_le: forall (m: nat),
   In (total_bijection (Full_set nat) (above_set_nat m)) (BBook_plus_nat m).
 Proof.
@@ -90,6 +99,9 @@ Qed.
 Section BBook_subtraction_nat.
 Variable m: nat.
 
+(**
+  definition of subtraction, BBook: section 3.5.7, p.163, array 2
+  *)
 Definition BBook_minus_nat := (domain_restriction (inverse (BBook_plus_nat m)) (above_set_nat m)).
 
 Theorem BBook_minus_nat_total: In (total_function (above_set_nat m) (Full_set nat)) BBook_minus_nat.
@@ -139,7 +151,9 @@ End BBook_subtraction_nat.
 Definition Bnat_minus: Ensemble (nat * (Ensemble (nat * nat))) :=
    fun cpl => match cpl with | (m, invplus_m_n) => (BBook_minus_nat m) = invplus_m_n end.
 
-(* Validity and properties of minus *)
+(**
+  ** Subtraction: Validity and properties
+  *)
 
 Theorem Bnat_minus_applicable: forall (m: nat),
   In (partial_function (Full_set nat) (partial_function (Full_set nat) (Full_set nat))) Bnat_minus /\ In (domain Bnat_minus) m.
@@ -240,11 +254,14 @@ apply identifying_app.
 constructor.
 Qed.
 
+(** Note: beware, now the order of the parameters is the "natural" order for subtraction *)
 Definition Bnat_minus_bin (n m: nat) (H: m <= n) :=
   (app (app Bnat_minus m (Bnat_minus_applicable m)) n (indirect_BBook_minus_nat_applicable m n H)).
+Hint Unfold Bnat_minus_bin.
 
-(*TODO: doesn't work ? : Hint Unfold Bnat_minus_bin. *)
-
+(**
+  proof at the bottom of the page, BBook: section 3.5.7, p.163
+  *)
 Theorem BBook_plus_minus_nat_r: forall (m n: nat) (H: m <= n),
   n = Bnat_plus_bin m (Bnat_minus_bin n m H).
 Proof.
@@ -256,11 +273,19 @@ rewrite valid_Bnat_plus_nat.
 intuition.
 Qed.
 
-(* Division *)
+(**
+  ** Division
+  *)
 
+(**
+  definition of division, BBook: section 3.5.7, p.164, array 2, row 1
+  *)
 Definition Bnat_div_bin (n m: nat) :=
   Bmin (Comprehension (fun x => n < m * (S x))).
 
+(**
+  proof left to the reader, BBook: section 3.5.7, p.164
+  *)
 Theorem defining_set_of_div_not_empty_nat: forall (n m: nat), m > 0 ->
   (Comprehension (fun x => n < m * (S x))) <> (Empty_set nat).
 Proof.
@@ -290,8 +315,11 @@ intuition.
 ring.
 Qed.
 
-(* (2) n < m * succ(q)
-    or n < m * succ(n/m) *)
+(**
+  property (2), BBook: section 3.5.7, p.163, array 1, row 2
+
+  n < m * succ(n/m)
+  *)
 Theorem Bnat_div_property_nat_2: forall (n m: nat) (H: m > 0),
   n < m * (S (Bnat_div_bin n m)).
 Proof.
@@ -347,6 +375,11 @@ assumption.
 assumption.
 Qed.
 
+(**
+  property (1), BBook: section 3.5.7, p.163, array 1, row 1
+
+  m * (n/m) <= n
+  *)
 Theorem Bnat_div_property_nat_1: forall (n m: nat) (H: m > 0),
   m * (Bnat_div_bin n m) <= n.
 Proof.
@@ -379,6 +412,15 @@ symmetry; apply S_pred with 0.
 apply neq_O_lt; intuition.
 Qed.
 
+(**
+  definition of modulo, BBook: section 3.5.7, p.164, array 2, row 2
+  *)
+Definition Bnat_mod_bin (n m: nat) := n - m * (Bnat_div_bin n m).
+
+(**
+  ** Division: validity
+  *)
+
 Theorem valid_Bnat_div_bin: forall (n m: nat) (H: m > 0),
   (proj1_sig (quotient m H n)) = Bnat_div_bin n m.
 Proof.
@@ -387,8 +429,6 @@ symmetry; apply min_multiple_is_quotient.
 apply Bnat_div_property_nat_2; assumption.
 apply Bnat_div_smallest_property; assumption.
 Qed.
-
-Definition Bnat_mod_bin (n m: nat) := n - m * (Bnat_div_bin n m).
 
 Theorem valid_Bnat_mod_bin: forall (n m: nat) (H: m > 0),
   (proj1_sig (modulo m H n)) = Bnat_mod_bin n m.
@@ -402,10 +442,38 @@ rewrite mult_comm.
 intuition.
 Qed.
 
-(* Logarithm *)
+(**
+  ** Logarithms
+  *)
 
+(**
+  definition of log, BBook: section 3.5.7, p.165, array 1
+  *)
 Definition Bnat_log_bin (n m: nat) :=
   Bmin (Comprehension (fun x => n < exp m (S x))).
 
+(**
+  definition of LOG, BBook: section 3.5.7, p.165, array 3
+  *)
 Definition Bnat_LOG_bin (n m: nat) :=
   Bmin (Comprehension (fun x => n <= exp m x)).
+
+(** log m (n) :
+  min ({ x | x : N & n < exp m (succ x)})    m > 1
+with l = log m (n):
+TODO  l = 0 => n < m
+TODO  l > 0 => exp m l <= n < exp m (l+1)
+*)
+
+(** LOG m (n):
+  min ({x | x : N & n <= exp m x}) m > 1
+with L = LOG m (n)
+TODO  L = 0 => n <= 1
+TODO  L > 0 => exp m (L-1) < n <= exp m L
+*)
+
+(** Relations :
+TODO  L = l = 0 when n = 0
+TODO  L = l when exp m l = n
+TODO  L = l + 1 when exp m l < n
+*)

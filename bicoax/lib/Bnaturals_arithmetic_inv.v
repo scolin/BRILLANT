@@ -21,7 +21,13 @@ Require Export Bnaturals_arithmetic.
 Require Export Bnaturals_min.
 Require Export coq_missing_arith.
 
-(* Subtraction *)
+(**
+  * Pure BBook version of inverse arithmetic operations
+  *)
+
+(**
+  ** Subtraction
+  *)
 
 Theorem BBook_plus_le: forall (m n: Ensemble BIG_type) (H: In BBook_N m) (H0: In BBook_N n),
   BBook_le m (app (BBook_plus m) n (BBook_plus_applicable m n H H0)).
@@ -74,7 +80,11 @@ inversion H1.
 assumption.
 Qed.
 
-(* TODO: try a "purely B" approach for the proof of this theorem *)
+(**
+  property 3.5.13, BBook: section 3.5.7, p.163
+
+  Note/TODO: try a "purely B" approach for the proof of this theorem
+  *)
 Theorem BBook_plus_total_bijection_le: forall (m: Ensemble BIG_type) (H: In BBook_N m),
   In (total_bijection BBook_N (above_set m)) (BBook_plus m).
 Proof.
@@ -159,6 +169,9 @@ Section BBook_subtraction.
 Variable m: Ensemble BIG_type.
 Variable m_in_BBook_N: In BBook_N m.
 
+(**
+  definition of subtraction, BBook: section 3.5.7, p.163, array 2
+  *)
 Definition BBook_minus := (domain_restriction (inverse (BBook_plus m)) (above_set m)).
 
 Theorem BBook_minus_total: In (total_function (above_set m) BBook_N) BBook_minus.
@@ -213,7 +226,9 @@ Definition BB_minus_B: Ensemble (Ensemble BIG_type * (Ensemble (Ensemble BIG_typ
    fun cpl => match cpl with | (m, invplus_m_n) => (BBook_minus m) = invplus_m_n end.
 Definition BB_minus := (domain_restriction BB_minus_B BBook_N).
 
-(* Validity and properties of minus *)
+(**
+  ** Subtraction: Validity and properties
+  *)
 
 Theorem BB_minus_applicable: forall (m: Ensemble BIG_type), In BBook_N m ->
   In (partial_function BBook_N (partial_function BBook_N BBook_N)) BB_minus /\ In (domain BB_minus) m.
@@ -401,11 +416,15 @@ Qed.
 Definition BB_minus_in_N (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) (H1: BBook_le m n) :=
   (application_in_codomain _ _ BBook_N BBook_N (app BB_minus m (BB_minus_applicable m H)) n (indirect_BBook_minus_applicable m n H H0 H1)).
 Hint Unfold BB_minus_in_N.
-(* Note: beware, now the order of the parameters is the "natural" order for subtraction *)
+
+(** Note: beware, now the order of the parameters is the "natural" order for subtraction *)
 Definition BB_minus_bin (n m: Ensemble BIG_type) (H:In BBook_N n) (H0:In BBook_N m) (H1: BBook_le m n) :=
   (app (app BB_minus m (BB_minus_applicable m H0)) n (indirect_BBook_minus_applicable m n H0 H H1)).
 Hint Unfold BB_minus_bin.
 
+(**
+  proof at the bottom of the page, BBook: section 3.5.7, p.163
+  *)
 Theorem BBook_plus_minus_r: forall (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) (H1: BBook_le m n),
   n = BB_plus_bin m (BB_minus_bin n m H0 H H1) H (BB_minus_in_N m n H H0 H1).
 Proof.
@@ -426,7 +445,10 @@ assumption.
 assumption.
 Qed.
 
-(* The BBook version of the proof, to check it *)
+(**
+  proof at the bottom of the page, BBook: section 3.5.7, p.163
+  The BBook version of the proof, to check it
+  *)
 Theorem BBook_plus_minus_r2: forall (m n: Ensemble BIG_type) (H:In BBook_N m) (H0:In BBook_N n) (H1: BBook_le m n),
   n = BB_plus_bin m (BB_minus_bin n m H0 H H1) H (BB_minus_in_N m n H H0 H1).
 Proof.
@@ -459,16 +481,25 @@ apply identifying_app.
 constructor; [ constructor | assumption ].
 Qed.
 
-(* Division *)
+(**
+  ** Division
+  *)
 
+(**
+  definition of division, BBook: section 3.5.7, p.164, array 2, row 1
 
-(* TODO: change the H0 into "In BBook_N m" because the non-nullity matters only
-    in the theorems, not the definition *)
+  Note/TODO: change the H0 into "In BBook_N m" because the non-nullity
+  matters only in the theorems, not the definition
+  *)
 Definition BBook_div_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m) :=
   BBook_min (Comprehension (fun x =>
          exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1)))
   ).
 
+
+(**
+  proof left to the reader, BBook: section 3.5.7, p.164
+  *)
 Theorem defining_set_of_div_not_empty: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
   (Comprehension (fun x =>
          exists H1:(In BBook_N x), BBook_lt n (BB_mult_bin m (app BBook_succ x (BBook_succ_applicable x H1)) (proj1 H0) (BBook_succ_in_N x H1)))
@@ -554,8 +585,11 @@ symmetry in H3; generalize H3.
 apply defining_set_of_div_not_empty; assumption.
 Qed.
 
-(* (2) n < m * succ(q)
-    or n < m * succ(n/m) *)
+(**
+  property (2), BBook: section 3.5.7, p.163, array 1, row 2
+
+  n < m * succ(n/m)
+  *)
 Theorem BBook_div_property_2: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
   BBook_lt n
   (BB_mult_bin
@@ -603,9 +637,11 @@ rewrite nat_2coercions_identity in H3.
 assumption.
 Qed.
 
-(* (1) m*q <= n
-    or m * (n/m) <= n
-*)
+(**
+  property (1), BBook: section 3.5.7, p.163, array 1, row 1
+
+  m * (n/m) <= n
+  *)
 Theorem BBook_div_property_1: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
   BBook_le
   (BB_mult_bin
@@ -723,6 +759,9 @@ intros n m H H0.
 unfold BB_mult_bin; apply application_in_codomain.
 Qed.
 
+(**
+  definition of modulo, BBook: section 3.5.7, p.164, array 2, row 2
+  *)
 Definition BBook_mod_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m) :=
   app
     (BBook_minus (BB_mult_bin m (BBook_div_bin n m H H0) (proj1 H0) (BBook_div_bin_in_N n m H H0)))
@@ -735,8 +774,11 @@ Definition BBook_mod_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBoo
         (BBook_div_property_1 n m H H0)
     ).
 
-(* The following theorem is implicitly true by definition, but it does not hurt to express it.
-  Moreover it might be needed for to/from nat homomorphisms *)
+(**
+  The following theorem is implicitly true by definition, but it does
+  not hurt to express it.  Moreover it might be needed for to/from nat
+  homomorphisms
+  *)
 Theorem BBook_mod_bin_in_N: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
   In BBook_N (BBook_mod_bin n m H H0).
 Proof.
@@ -758,6 +800,10 @@ rewrite <- BBook_zero_nat_zero in H2.
 rewrite H2; intuition.
 assumption.
 Qed.
+
+(**
+  ** Division: validity
+  *)
 
 Theorem valid_BBook_div_bin_div_nat: forall (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N1 m),
   nat_of_BBook_N (BBook_div_bin n m H H0) =
@@ -968,35 +1014,43 @@ rewrite nat_2coercions_identity.
 reflexivity.
 Qed.
 
-(* Logarithms *)
+(**
+  ** Logarithms
+  *)
 
+
+(**
+  definition of log, BBook: section 3.5.7, p.165, array 1
+  *)
 Definition BBook_log_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N m) :=
     BBook_min (Comprehension (fun x =>
          exists H1:(In BBook_N x), BBook_lt n (BB_exp_bin m (app BBook_succ x (BBook_succ_applicable x H1)) H0 (BBook_succ_in_N x H1)))
   ).
 
+(**
+  definition of LOG, BBook: section 3.5.7, p.165, array 3
+  *)
 Definition BBook_LOG_bin (n m: Ensemble BIG_type) (H: In BBook_N n) (H0: In BBook_N m) :=
     BBook_min (Comprehension (fun x =>
          exists H1:(In BBook_N x), BBook_le n (BB_exp_bin m x H0 H1))
   ).
 
-(* log m (n) :
+(** log m (n) :
   min ({ x | x : N & n < exp m (succ x)})    m > 1
 with l = log m (n):
-l = 0 => n < m
-l > 0 => exp m l <= n < exp m (l+1)
+TODO  l = 0 => n < m
+TODO  l > 0 => exp m l <= n < exp m (l+1)
 *)
 
-(* LOG m (n):
+(** LOG m (n):
   min ({x | x : N & n <= exp m x}) m > 1
 with L = LOG m (n)
-L = 0 => n <= 1
-L > 0 => exp m (L-1) < n <= exp m L
+TODO  L = 0 => n <= 1
+TODO  L > 0 => exp m (L-1) < n <= exp m L
 *)
 
-(* Relations :
- L = l = 0 when n = 0
- L = l when exp m l = n
- L = l + 1 when exp m l < n
+(** Relations :
+TODO  L = l = 0 when n = 0
+TODO  L = l when exp m l = n
+TODO  L = l + 1 when exp m l < n
 *)
-
