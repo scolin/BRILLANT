@@ -18,17 +18,26 @@
 *)
 
 
-Require Export Bgeneralized_union_inter.
 Require Export Bchapter2.
+Require Export Bgeneralized_union_inter.
 
-(* Least fixpoint *)
+(**
+  * Fixpoints: definitions
+  *)
 
-(* SC: Contrary to earlier constructs, we specify here the set over which the fixpoint is applied.
-In earlier constructs, the property of the construct was independent enough from a given set that
-it could be supplied in theorems' hypotheses. Here the fixpoint construction seem way more dependent
-on it. Earlier tests of proving the validity of the definitions without this set failed because, roughly
-told, the fixpoint property over a set was not necessarily for another set of the same datatype.
-*)
+
+(**
+  Least fixpoint, BBook: section 3.2.2, p.133, array 1, row 1
+
+  Contrary to earlier constructs, we specify here the set over which
+  the fixpoint is applied.  In earlier constructs, the property of the
+  construct was independent enough from a given set that it could be
+  supplied in theorems' hypotheses. Here the fixpoint construction
+  seem way more dependent on it. Earlier tests of proving the validity
+  of the definitions without this set failed because, roughly told,
+  the fixpoint property over a set was not necessarily for another set
+  of the same datatype.
+  *)
 Inductive Bfix (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)): Ensemble S :=
 Bfix_intro: forall (x:S),
 In (GenIntersection (Comprehension (fun x =>
@@ -36,8 +45,9 @@ In (GenIntersection (Comprehension (fun x =>
  -> Bfix S s f x.
 Implicit Arguments Bfix [S].
 
-(* Greatest fixpoint *)
-
+(**
+  Greatest fixpoint, BBook: section 3.2.2, p.133, array 1, row 2
+  *)
 Inductive BFIX (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)): Ensemble S :=
 BFIX_intro: forall (x:S),
 In (GenUnion (Comprehension (fun x =>
@@ -45,8 +55,13 @@ In (GenUnion (Comprehension (fun x =>
  -> BFIX S s f x.
 Implicit Arguments BFIX [S].
 
-(* Validation of definitions *)
+(**
+  * Fixpoints: validity
+  *)
 
+(**
+  Least fixpoint, BBook: section 3.2.2, p.133, array 1, row 1
+  *)
 Theorem valid_Bfix: forall (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
   In (total_function (Power_set s) (Power_set s)) f ->
   Bfix s f =
@@ -81,6 +96,9 @@ intros x1 H2.
 apply H1; assumption.
 Qed.
 
+(**
+  Greatest fixpoint, BBook: section 3.2.2, p.133, array 1, row 2
+  *)
 Theorem valid_BFIX: forall (S: Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
   In (total_function (Power_set s) (Power_set s)) f ->
   BFIX s f =
@@ -117,7 +135,9 @@ exists x1.
 intuition.
 Qed.
 
-(* Theorems *)
+(**
+  * Fixpoints: theorems
+  *)
 
 Theorem fixpoint_applicability: forall (S:Type) (s t: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
 Included t s -> In (total_function (Power_set s) (Power_set s)) f -> In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t.
@@ -131,6 +151,9 @@ assumption.
 Qed.
 
 
+(**
+  fix is a lower bound (theorem 3.2.1), BBook: section 3.2.2, p.133
+  *)
 Theorem fix_lower_bound: forall (S:Type) (s t: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (t_inc_s: (Included t s)), Included (app f t (fixpoint_applicability S s t f t_inc_s total_f)) t ->
   Included (Bfix s f) t.
@@ -158,7 +181,7 @@ inversion H1.
 assumption.
 Qed.
 
-(* SC: This goal is needed often in the next theorems *)
+(** This goal is needed often in the next theorems *)
 Theorem fix_included_in_its_base_set: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)), Included (Bfix s f) s.
 Proof.
@@ -171,9 +194,13 @@ induction H1; assumption.
 Qed.
 
 
-(* SC: This definition is a transcription of the same theorem for "inter", but remember
-that our definition of fix removes the need for t to be in "Power_set s", hence we remove
-it also here in the transcription.  *)
+(**
+  fix is the greatest lower bound (theorem 3.2.2), BBook: section 3.2.2, p.133
+
+  This definition is a transcription of the same theorem for "inter",
+  but remember that our definition of fix removes the need for t to be
+  in "Power_set s", hence we remove it also here in the transcription.
+  *)
 Theorem fix_greatest_lower_bound: forall (S:Type) (s v: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (v_inc_s: (Included v s)),
   (forall (t: Ensemble S), (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t), Included (app f t applicable_f) t) -> Included v t) ->
@@ -188,6 +215,9 @@ constructor; intuition.
 apply (GenIntersection_greatest_lower_bound _ _ _ _ v_inc_s H0).
 Qed.
 
+(**
+  FIX is an upper bound (theorem 3.2.3), BBook: section 3.2.2, p.134
+  *)
 Theorem FIX_upper_bound: forall (S:Type) (s t: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (t_inc_s: (Included t s)), Included t (app f t (fixpoint_applicability S s t f t_inc_s total_f)) ->
   Included t (BFIX s f).
@@ -214,6 +244,9 @@ intros z H1; constructor.
 apply H0; assumption.
 Qed.
 
+(**
+  FIX is the least upper bound (theorem 3.2.4), BBook: section 3.2.2, p.134
+  *)
 Theorem FIX_least_upper_bound: forall (S:Type) (s v: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)) (v_inc_s: (Included v s)),
   (forall (t: Ensemble S), (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t), Included t (app f t applicable_f)) -> Included t v) ->
@@ -228,7 +261,7 @@ apply H1; induction H2; intuition.
 apply (GenUnion_least_upper_bound _ _ _ _ v_inc_s H0).
 Qed.
 
-(* SC: This goal is needed often in the next theorems *)
+(** This goal is needed often in the next theorems *)
 Theorem FIX_included_in_its_base_set: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)), Included (BFIX s f) s.
 Proof.
@@ -246,7 +279,7 @@ induction H4; assumption.
 Qed.
 
 
-(* SC: We need this to avoid having an "exists" in Knaster-Tarski's theorem *)
+(** We need this to avoid having an "exists" in Knaster-Tarski's theorem *)
 Theorem fix_applicability: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
  In (total_function (Power_set s) (Power_set s)) f -> In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Bfix s f).
 Proof.
@@ -256,7 +289,7 @@ split; [ intuition | rewrite H0; constructor; apply fix_included_in_its_base_set
 constructor; assumption.
 Qed.
 
-(* SC: same as above *)
+(** same as above *)
 Theorem FIX_applicability: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)),
  In (total_function (Power_set s) (Power_set s)) f -> In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (BFIX s f).
 Proof.
@@ -266,6 +299,10 @@ split; [ intuition | rewrite H0; constructor; apply FIX_included_in_its_base_set
 constructor; assumption.
 Qed.
 
+
+(**
+  Knaster-Tarski theorem for fix (theorem 3.2.5), BBook: section 3.2.2, p.134
+  *)
 Theorem fix_Knaster_Tarski: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: In (total_function (Power_set s) (Power_set s)) f),
   (forall (x y: Ensemble S), In (times (Power_set s) (Power_set s)) (x,y) /\ Included x y -> exists appli_x:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), exists appli_y:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y), Included (app f x appli_x) (app f y appli_y)) ->
@@ -344,6 +381,9 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ (Bfix s f) (fix_applicability S 
 assumption.
 Qed.
 
+(**
+  Knaster-Tarski theorem for FIX (theorem 3.2.6), BBook: section 3.2.2, p.136
+  *)
 Theorem FIX_Knaster_Tarski: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S))
   (total_f: In (total_function (Power_set s) (Power_set s)) f),
   (forall (x y: Ensemble S), In (times (Power_set s) (Power_set s)) (x,y) /\ Included x y -> exists appli_x:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), exists appli_y:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) y), Included (app f x appli_x) (app f y appli_y)) ->
@@ -424,7 +464,13 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ t x x0).
 assumption.
 Qed.
 
+(**
+  * Fixpoints: introduction of the induction principle
+  *)
 
+(**
+  General induction principle (theorem 3.2.7), BBook: section 3.2.3, p.137
+  *)
 Theorem induction_principle: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensemble S * Ensemble S)) (P: S -> Prop),   In (total_function (Power_set s) (Power_set s)) f ->
   (exists appli_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ P x)))), Included (app f (Comprehension (fun x => (In (Bfix s f) x /\ P x))) appli_f) (Comprehension (fun x => (In (Bfix s f) x /\ P x)))) ->
   forall (x: S), In (Bfix s f) x -> P x.
@@ -447,7 +493,9 @@ intros.
 generalize (H1 x H2); intuition.
 Qed.
 
-(* First special case for having a simpler induction principle *)
+(**
+  ** First special case for having a simpler induction principle
+  *)
 
 Theorem first_special_case_is_total: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function s s) g ->
@@ -470,6 +518,9 @@ generalize (H0 (x0,y) H4); intros.
 inversion H7; assumption.
 Qed.
 
+(**
+  Description of the first special case, BBook: section 3.2.3, p.137
+  *)
 Theorem first_special_case: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function s s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
@@ -525,6 +576,9 @@ intros.
 symmetry; assumption.
 Qed.
 
+(**
+  Property 3.2.1, BBook: section 3.2.3, p.137
+  *)
 Theorem first_special_case_prop1: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function s s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
@@ -535,6 +589,9 @@ rewrite (first_special_case _ _ _ _ _ H H0 H1).
 left; intuition.
 Qed.
 
+(**
+  Property 3.2.2, BBook: section 3.2.3, p.137
+  *)
 Theorem first_special_case_prop2: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function s s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
@@ -557,7 +614,7 @@ red; apply image_intro with x.
 split; [ assumption | apply app_trivial_property ].
 Qed.
 
-(* TODO: move this theorem somewhere in Bfunctions ? *)
+(** Note/TODO: move this theorem somewhere in Bfunctions ? *)
 Theorem total_applicability: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S),
   In s x -> In (total_function s t) f -> In (partial_function s t) f /\ In (domain f) x.
 Proof.
@@ -568,7 +625,11 @@ induction H0.
 rewrite H1; assumption.
 Qed.
 
-(* SC: I would have avoided the existential, but it makes too many terms dependent *)
+(**
+  Theorem 3.2.8, BBook: section 3.2.3, p.138
+
+  I would have avoided the existential, but it makes too many terms dependent
+  *)
 Theorem first_special_case_theorem: forall (S: Type) (s: Ensemble S) (a: S) (g: Ensemble (S*S)) (P: S -> Prop) (f: Ensemble (Ensemble S * Ensemble S)),
   In s a -> In (total_function s s) g ->
   f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g z))) ->
@@ -638,7 +699,9 @@ intros H5; apply H5; assumption.
 rewrite f_def in H3 |- *; assumption.
 Qed.
 
-(* Second special case *)
+(**
+  ** Second special case for having a simpler induction principle
+  *)
 
 Theorem second_special_case_is_total: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function (times t s) s) g ->
@@ -661,6 +724,9 @@ generalize (H0 (x0,y) H4); intros.
 inversion H7; assumption.
 Qed.
 
+(**
+  Description of the second special case, BBook: section 3.2.3, p.139
+  *)
 Theorem second_special_case: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function (times t s) s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
@@ -716,6 +782,9 @@ intros.
 symmetry; assumption.
 Qed.
 
+(**
+  Property 3.2.3, BBook: section 3.2.3, p.139
+  *)
 Theorem second_special_case_prop1: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function (times t s) s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
@@ -726,6 +795,9 @@ rewrite (second_special_case _ _ _ _ _ _ _ H H0 H1).
 left; intuition.
 Qed.
 
+(**
+  Property 3.2.4, BBook: section 3.2.3, p.139
+  *)
 Theorem second_special_case_prop2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (f: Ensemble (Ensemble S * Ensemble S)),
 In s a -> In (total_function (times t s) s) g ->
 f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
@@ -749,7 +821,11 @@ red; apply image_intro with (u,x).
 split; [ assumption | apply app_trivial_property ].
 Qed.
 
-(* SC: I would have avoided the existential, but it makes too many terms dependent *)
+(**
+  Theorem 3.2.9, BBook: section 3.2.3, p.140
+
+  I would have avoided the existential, but it makes too many terms dependent
+  *)
 Theorem second_special_case_theorem: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (a: S) (g: Ensemble ((T*S)*S)) (P: S -> Prop) (f: Ensemble (Ensemble S * Ensemble S)),
   In s a -> In (total_function (times t s) s) g ->
   f = lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z)))) ->
@@ -820,4 +896,3 @@ generalize (fix_included_in_its_base_set S s f H).
 intros H5; apply H5; assumption.
 rewrite f_def in H3 |- *; assumption.
 Qed.
-
