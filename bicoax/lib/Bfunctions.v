@@ -17,12 +17,15 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-(* Library about definitions for functions *)
-
 Require Export Brelations.
 
-(* First series: function definitions *)
+(**
+  * Functions: first series definitions
+  *)
 
+(**
+  partial function, BBook: section 2.5.1, p.86, array 1, row 1
+  *)
 Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   pfun_intro : forall (f: Ensemble (U*V)),
     In (relation A B) f
@@ -31,29 +34,9 @@ Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble
 Implicit Arguments partial_function [U V].
 Notation "x ⇸ y" := (partial_function x y) (at level 66, right associativity): eB_scope.
 
-Inductive partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  pinj_intro: forall (f: Ensemble (U*V)),
-    In (partial_function A B) f
-  -> (forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z)
-  -> partial_injection U V A B f.
-Implicit Arguments partial_injection [U V].
-Notation "x ⤔ y" := (partial_injection x y) (at level 66, right associativity): eB_scope.
-
-Inductive partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  psurj_intro: forall (f: Ensemble (U*V)),
-    In (partial_function A B) f
-  -> (forall (y:V), (In B y -> exists x:U, In f (x,y)))
-  -> partial_surjection U V A B f.
-Implicit Arguments partial_surjection [U V].
-Notation "x ⤀ y" := (partial_surjection x y) (at level 66, right associativity): eB_scope.
-
-Inductive partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
-  pbij_intro: forall (f: Ensemble (U*V)),
-    In (partial_injection A B) f -> In (partial_surjection A B) f ->
-    partial_bijection U V A B f.
-Implicit Arguments partial_bijection [U V].
-Notation "x ⤗ y" := (partial_bijection x y) (at level 66, right associativity): eB_scope.
-
+(**
+  total function, BBook: section 2.5.1, p.86, array 1, row 2
+  *)
 Inductive total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   tfun_intro: forall (f: Ensemble (U*V)),
     In (partial_function A B) f
@@ -62,6 +45,20 @@ Inductive total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (
 Implicit Arguments total_function [U V].
 Notation "x → y" := (total_function x y) (at level 66, right associativity): eB_scope.
 
+(**
+  partial injection, BBook: section 2.5.1, p.86, array 1, row 3
+  *)
+Inductive partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  pinj_intro: forall (f: Ensemble (U*V)),
+    In (partial_function A B) f
+  -> (forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z)
+  -> partial_injection U V A B f.
+Implicit Arguments partial_injection [U V].
+Notation "x ⤔ y" := (partial_injection x y) (at level 66, right associativity): eB_scope.
+
+(**
+  total injection, BBook: section 2.5.1, p.86, array 1, row 4
+  *)
 Inductive total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   tinj_intro: forall (f: Ensemble (U*V)),
     In (total_function A B) f
@@ -70,6 +67,20 @@ Inductive total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble 
 Implicit Arguments total_injection [U V].
 Notation "x ↣ y" := (total_injection x y) (at level 66, right associativity): eB_scope.
 
+(**
+  partial surjection, BBook: section 2.5.1, p.86, array 1, row 5
+  *)
+Inductive partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  psurj_intro: forall (f: Ensemble (U*V)),
+    In (partial_function A B) f
+  -> (forall (y:V), (In B y -> exists x:U, In f (x,y)))
+  -> partial_surjection U V A B f.
+Implicit Arguments partial_surjection [U V].
+Notation "x ⤀ y" := (partial_surjection x y) (at level 66, right associativity): eB_scope.
+
+(**
+  total surjection, BBook: section 2.5.1, p.86, array 1, row 6
+  *)
 Inductive total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   tsurj_intro: forall (f: Ensemble (U*V)),
     In (total_function A B) f
@@ -78,6 +89,19 @@ Inductive total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble
 Implicit Arguments total_surjection [U V].
 Notation "x ↠ y" := (total_surjection x y) (at level 66, right associativity): eB_scope.
 
+(**
+  partial bijection, BBook: section 2.5.1, p.86, array 1, row 7
+  *)
+Inductive partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  pbij_intro: forall (f: Ensemble (U*V)),
+    In (partial_injection A B) f -> In (partial_surjection A B) f ->
+    partial_bijection U V A B f.
+Implicit Arguments partial_bijection [U V].
+Notation "x ⤗ y" := (partial_bijection x y) (at level 66, right associativity): eB_scope.
+
+(**
+  total bijection, BBook: section 2.5.1, p.86, array 1, row 8
+  *)
 Inductive total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (Ensemble (U*V)) :=
   tbij_intro: forall (f: Ensemble (U*V)),
     In (total_function A B) f
@@ -86,8 +110,20 @@ Inductive total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble 
 Implicit Arguments total_bijection [U V].
 Notation "x ⤖ y" := (total_bijection x y) (at level 66, right associativity): eB_scope.
 
-(* Second series *)
+(**
+  * Functions: second series definitions
+  *)
 
+
+(**
+  lambda abstraction, BBook: section 2.5.2, p.89, array 1, row 1
+
+  also:
+
+  lambda abstraction with restricting property, BBook: section 2.5.2, p.89, array 1, row 2
+
+  Set belonging is just a particular predicate, hence we can have a general form such as below.
+  *)
 Inductive lambda (S T: Type) (s: Ensemble S) (f: S -> T): Ensemble (S*T) :=
   lambda_intro: forall (x: S) (y: T), In s x -> y = (f x) -> lambda S T s f (x,y).
 Implicit Arguments lambda [S T].
@@ -108,6 +144,9 @@ intuition.
 Qed.
 *)
 
+(**
+  The following theorems are required for the definition of function application
+  *)
 Theorem non_empty_partial_function_is_uniquely_inhabited: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
   In (partial_function A B) f -> In (domain f) x ->
@@ -151,14 +190,22 @@ apply Inhabitation with (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y
 apply non_empty_partial_function_is_uniquely_inhabited with A B; intuition.
 Qed.
 
-(* This definition of app is more restrictive than the "app" of bphox:
-  - You must give a proof that the given relation is a partial function
-  - You must give a proof that the given element inhabits the domain (implying that the domain is non-empty, btw)
-  This corresponds exactly to the definition of function application of the BBook.
-  It will probably be a bit more cumbersome to use but the right theorems and a few tactics should alleviate
-  this problem elegantly.
-*)
+(**
+  function application, BBook: section 2.5.2, p.89, array 1, row 3
 
+  This definition of app is more restrictive than the "app" of BPhoX:
+
+  - You must give a proof that the given relation is a partial
+    function
+
+  - You must give a proof that the given element inhabits the domain
+    (implying that the domain is non-empty, btw)
+
+  This corresponds exactly to the definition of function application
+  of the BBook.  It will probably be a bit more cumbersome to use but
+  the right theorems and a few tactics should alleviate this problem
+  elegantly.
+  *)
 Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U)
   (applicability: In (partial_function A B) f /\ In (domain f) x) :=
   iota V
@@ -172,8 +219,13 @@ Inductive app_property (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U
    (P (@app U V A B f x applicability)) ->
    app_property U V A B f x P.
 
-(* Validity of first series *)
+(**
+  * Functions: first series validation
+  *)
 
+(**
+  partial function, BBook: section 2.5.1, p.86, array 1, row 1
+  *)
 Theorem valid_partial_function: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_function s t = (Comprehension (fun r => In (relation s t) r /\ Included (composition (inverse r) r) (id t))).
 Proof.
 intros S T s t.
@@ -208,6 +260,9 @@ split; [ | intuition ].
 constructor; intuition.
 Qed.
 
+(**
+  total function, BBook: section 2.5.1, p.86, array 1, row 2
+  *)
 Theorem valid_total_function: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_function s t = (Comprehension (fun r => In (partial_function s t) r /\ (domain r) = s)).
 Proof.
 intros S T s t.
@@ -218,6 +273,9 @@ induction H.
 constructor; intuition.
 Qed.
 
+(**
+  partial injection, BBook: section 2.5.1, p.86, array 1, row 3
+  *)
 Theorem valid_partial_injection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_injection s t = (Comprehension (fun r => In (partial_function s t) r /\ In (partial_function t s) (inverse r))).
 Proof.
 intros S T s t.
@@ -242,6 +300,9 @@ constructor; intuition.
 constructor; intuition.
 Qed.
 
+(**
+  total injection, BBook: section 2.5.1, p.86, array 1, row 4
+  *)
 Theorem valid_total_injection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_injection s t = (Intersection (partial_injection s t) (total_function s t)).
 Proof.
 intros S T s t.
@@ -252,6 +313,9 @@ induction H.
 constructor; intuition.
 Qed.
 
+(**
+  partial surjection, BBook: section 2.5.1, p.86, array 1, row 5
+  *)
 Theorem valid_partial_surjection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_surjection s t = (Comprehension (fun r => In (partial_function s t) r /\ (range r) = t)).
 Proof.
 intros S T s t.
@@ -275,6 +339,9 @@ induction H0.
 exists x; intuition.
 Qed.
 
+(**
+  total surjection, BBook: section 2.5.1, p.86, array 1, row 6
+  *)
 Theorem valid_total_surjection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_surjection s t = (Intersection (partial_surjection s t) (total_function s t)).
 Proof.
 intros S T s t.
@@ -285,7 +352,9 @@ induction H.
 constructor; intuition.
 Qed.
 
-(* Not in the BBook, but the equality itself might be useful *)
+(**
+  partial bijection, BBook: section 2.5.1, p.86, array 1, row 7
+  *)
 Theorem valid_partial_bijection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), partial_bijection s t = (Intersection (partial_injection s t) (partial_surjection s t)).
 Proof.
 intros S T s t.
@@ -296,6 +365,9 @@ induction H.
 constructor; intuition.
 Qed.
 
+(**
+  total bijection, BBook: section 2.5.1, p.86, array 1, row 8
+  *)
 Theorem valid_total_bijection: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), total_bijection s t = (Intersection (total_injection s t) (total_surjection s t)).
 Proof.
 intros S T s t.
@@ -308,8 +380,14 @@ induction H; induction H0.
 constructor; [ intuition | constructor; intuition ].
 Qed.
 
-(* Validity of second series *)
+(**
+  * Functions: second series validation
+  *)
 
+
+(**
+  lambda abstraction, BBook: section 2.5.2, p.89, array 1, row 1
+  *)
 Theorem valid_lambda: forall (S T: Type) (f: S -> T) (s: Ensemble S) (t: Ensemble T),
 (forall (x:S), In s x -> (In t (f x))) ->
 lambda s f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ y = (f x) end)).
@@ -331,6 +409,9 @@ inversion H2; intuition.
 intuition.
 Qed.
 
+(**
+  lambda abstraction with restricting property, BBook: section 2.5.2, p.89, array 1, row 2
+  *)
 Theorem valid_lambda2: forall (S T: Type) (f: S -> T) (s: Ensemble S) (t: Ensemble T) (P: Prop),
 (forall (x:S), In s x -> P -> (In t (f x))) ->
 lambda (fun x => In s x /\ P) f = (Comprehension (fun C => match C with | (x,y) => (exists t:(Ensemble T), In (times s t) (x,y)) /\ P /\ y = (f x) end)).
@@ -354,6 +435,9 @@ inversion H2; intuition.
 intuition.
 Qed.
 
+(**
+  function application, BBook: section 2.5.2, p.89, array 1, row 3
+  *)
 Theorem valid_app: forall (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (E:U),
   In (partial_function A B) f /\ In (domain f) E -> exists applicability:(In (partial_function A B) f /\ In (domain f) E), app f E applicability = Bchoice V (codomain_unique_inhabitation U V A B f E applicability) (image f (Singleton E)).
 Proof.
@@ -382,7 +466,9 @@ exists x.
 split; [ intuition | intros x' H3; apply H2 with a; intuition].
 Qed.
 
-(* Useful theorems *)
+(**
+  Useful theorems for manipulating functions and function application
+  *)
 
 Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
   forall (f: Ensemble (U*V)) (x: U),
@@ -413,41 +499,6 @@ split.
 intuition.
 firstorder.
 Qed.
-
-Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V)) (x: U)
-  (applicable: In (partial_function A B) f /\ In (domain f) x),
-  exists! y, In B y /\ y = (app f x applicable).
-Proof.
-intros.
-exists (app f x applicable).
-split.
- split; [ | reflexivity ].
- unfold app.
- apply (iota_ind V (codomain_unique_inhabitation U V A B f x applicable) (fun y0:V => f (x,y0))).
- induction applicable.
- repeat (induction H).
- intros.
- induction H2.
- generalize (H (x,b) H2).
- intros.
- inversion H4; intuition.
- induction applicable.
- induction H.
- induction H.
- compute in H.
- repeat (induction H0).
- exists x.
- apply unique_image with A B.
- constructor.
- constructor.
- exact H.
- exact H1.
- constructor; exists x; assumption.
- intuition.
- firstorder.
-Qed.
-
-(* Library about theorems for functions *)
 
 Theorem application_in_codomain: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x: U)
 (applicable: In (partial_function A B) f /\ In (domain f) x),
@@ -557,7 +608,9 @@ induction H1.
 inversion H1; assumption.
 Qed.
 
-(* SC: a very interesting theorem showing that the behaviour of a function does not depend on its domain and codomain *)
+(**
+  A very interesting theorem showing that the behaviour of a function does not depend on its domain and codomain
+  *)
 Theorem irrelevant_applicability: forall (S T: Type) (s s': Ensemble S) (t t': Ensemble T) (f: Ensemble (S*T)) (x: S)
 (appli0: In (partial_function s t) f /\ In (domain f) x) (appli1: In (partial_function s' t') f /\ In (domain f) x),
  app f x appli0 = app f x appli1.
@@ -585,6 +638,51 @@ split.
 intuition.
 intros.
 apply H4 with a; intuition.
+Qed.
+
+(**
+  TODO: property 2.5.1, property 2.5.2 (done partially somewhere here), property 2.5.3, theorem 2.5.1,
+        theorem 2.5.2, property 2.5.4
+  *)
+
+
+(**
+  * Functions: old theorems inherited from BPhoX
+  *)
+
+(* TODO: move, remove or rename these in the relevant files *)
+
+Theorem fun001: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (f: Ensemble (U*V)) (x: U)
+  (applicable: In (partial_function A B) f /\ In (domain f) x),
+  exists! y, In B y /\ y = (app f x applicable).
+Proof.
+intros.
+exists (app f x applicable).
+split.
+ split; [ | reflexivity ].
+ unfold app.
+ apply (iota_ind V (codomain_unique_inhabitation U V A B f x applicable) (fun y0:V => f (x,y0))).
+ induction applicable.
+ repeat (induction H).
+ intros.
+ induction H2.
+ generalize (H (x,b) H2).
+ intros.
+ inversion H4; intuition.
+ induction applicable.
+ induction H.
+ induction H.
+ compute in H.
+ repeat (induction H0).
+ exists x.
+ apply unique_image with A B.
+ constructor.
+ constructor.
+ exact H.
+ exact H1.
+ constructor; exists x; assumption.
+ intuition.
+ firstorder.
 Qed.
 
 Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),

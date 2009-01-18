@@ -17,16 +17,23 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-(* Library of definitions about set relations *)
-
 Require Export Bderived_constructs.
 
-(* Here we depart from Coq's definitions in Relations_1, because it is not general enough:
-in Relations_1, Relation is defined upon two arguments of the same datatype, while in
-general it is not the case (see {0 -> true, 1 -> false, 2 -> true} for instance. *)
 
 (**
   * Binary relations constructs: first series definitions
+  *)
+
+(**
+  Here we depart from Coq's definitions in Relations_1, because it is
+  not general enough: in Relations_1, Relation is defined upon two
+  arguments of the same datatype, while in general it is not the case
+  (see {0 -> true, 1 -> false, 2 -> true} for instance.
+  *)
+
+(**
+  TODO: definitions of injective and surjective relations here, for eventB
+  compatibility ?
   *)
 
 (**
