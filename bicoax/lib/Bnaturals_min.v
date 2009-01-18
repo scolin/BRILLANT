@@ -20,18 +20,25 @@
 
 Require Export Bnaturals_ensembles.
 
-(*
-*********
-minimum
-*********
-*)
+(**
+  * Minimum: definitions
+  *)
 
+
+(**
+  min, BBook: section 3.5.3, p.153, array 1
+  *)
 Definition BBook_min (s: Ensemble (Ensemble BIG_type)) := GenIntersection s.
 
 Definition Bmin (s: Ensemble nat) := iota _ inhabited_nat (fun x => In s x /\ (forall y, In s y -> x <= y)).
 
-(* The theorems of the BBook related to BBook_min *)
+(**
+  * Minimum: properties
+  *)
 
+(**
+  property 3.5.7, BBook: section 3.5.3, p.153
+  *)
 Theorem BBook_min_is_minimal: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 BBook_N) s ->
   forall (n: Ensemble BIG_type), In s n -> BBook_le (BBook_min s) n.
 Proof.
@@ -41,7 +48,7 @@ apply GenIntersection_lower_bound.
 assumption.
 Qed.
 
-(* Version without the useless hypotheses *)
+(** Version without the useless hypotheses *)
 Theorem BBook_min_is_minimal2: forall (s: Ensemble (Ensemble BIG_type)),
   forall (n: Ensemble BIG_type), In s n -> BBook_le (BBook_min s) n.
 Proof.
@@ -51,6 +58,9 @@ apply GenIntersection_lower_bound.
 assumption.
 Qed.
 
+(**
+  property 3.5.8, BBook: section 3.5.3, p.153
+  *)
 Theorem paradoxical_BBook_min: forall (s: Ensemble (Ensemble BIG_type)),
   In (Power_set1 BBook_N) s ->
   NotIn s (BBook_min s) ->
@@ -87,6 +97,9 @@ exact H6.
 assumption.
 Qed.
 
+(**
+  property 3.5.9, BBook: section 3.5.3, p.155
+  *)
 Theorem BBook_min_in_its_argument: forall (s: Ensemble (Ensemble BIG_type)),
   In (Power_set1 BBook_N) s -> In s (BBook_min s).
 Proof.
@@ -117,7 +130,9 @@ generalize (valid_nat_le_r _ _ H6).
 apply le_Sn_n.
 Qed.
 
-(* Validity of min *)
+(**
+  * Minimum: validity
+  *)
 
 Theorem In_BBook_N_BBook_min: forall (s: Ensemble (Ensemble BIG_type)),
   In (Power_set1 BBook_N) s -> In BBook_N (BBook_min s).
@@ -212,12 +227,23 @@ apply In_BBook_N_BBook_min.
 apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
 Qed.
 
-(* Properties of minimum *)
+(**
+  * Minimum: miscellaneous properties
+  *)
 
-(* SC: we use the translation to BBook_N to do the proofs, but thanks to the translation
-from nat to BBook_N, doing the proof in N would be as much valid. Bmin being a iota
-though, I preferred the BBook_min version. Thus TODO: try proofs purely in nat *)
+(**
+  We use the translation to BBook_N to do the proofs, but thanks to
+  the translation from nat to BBook_N, doing the proof in N would be
+  as much valid. Bmin being a iota though, I preferred the BBook_min
+  version.
 
+  Note/TODO: try proofs purely in nat
+*)
+
+
+(**
+  BBook: section 3.5.3, p.156, array 1, row 1
+  *)
 Theorem Bmin_singleton: forall (a: nat), Bmin (Singleton a) = a.
 Proof.
 intros.
@@ -239,6 +265,9 @@ rewrite H.
 rewrite nat_2coercions_identity; reflexivity.
 Qed.
 
+(**
+  BBook: section 3.5.3, p.156, array 1, row 2
+  *)
 Theorem Bmin_doubleton1: forall (a b:nat), a <= b -> Bmin {= a, b =} = a.
 Proof.
 intros a b H.
@@ -277,6 +306,9 @@ rewrite nat_2coercions_identity in H0.
 assumption.
 Qed.
 
+(**
+  BBook: section 3.5.3, p.156, array 1, row 3
+  *)
 Theorem Bmin_doubleton2: forall (a b:nat), b <= a -> Bmin {= a, b =} = b.
 Proof.
 intros a b H.
@@ -287,6 +319,9 @@ apply Bmin_doubleton1; assumption.
 Qed.
 
 
+(**
+  BBook: section 3.5.3, p.156, array 1, row 4
+  *)
 Theorem Bmin_union: forall (a b: Ensemble nat), In (Power_set1 (Full_set nat)) a -> In (Power_set1 (Full_set nat)) b ->
 Bmin (Union a b) = (Bmin {= (Bmin a), (Bmin b) =}).
 Proof.
@@ -339,7 +374,11 @@ apply Power_set1_singleton_nat.
 apply Power_set1_union_nat; assumption.
 Qed.
 
-(* SC: this definition is similar to the definition of Add, too *)
+(**
+  BBook: section 3.5.3, p.156, array 1, row 5
+
+  This definition is similar to the definition of Add, too
+  *)
 Theorem Bmin_union_singleton: forall (a: Ensemble nat) (x: nat), In (Power_set1 (Full_set nat)) a ->
 Bmin (Union a (Singleton x)) = (Bmin {= (Bmin a), x =}).
 Proof.
@@ -361,9 +400,19 @@ reflexivity.
 symmetry; apply Bmin_singleton.
 Qed.
 
+(**
+  * Strong induction principle
+  *)
+
 Require Export Wf_nat.
 
-(* SC: Now the strong induction principle is terribly easy to prove :-) *)
+(** Now the strong induction principle is terribly easy to prove :-) *)
+
+(**
+  theorem 3.5.2, BBook: section 3.5.4, p.156
+
+  Super-easy version
+  *)
 Theorem strong_induction_principle: forall (P: nat -> Prop),
   (forall (n:nat), (forall (m: nat), m < n -> (P m)) -> (P n)) -> (forall (n:nat), P n).
 Proof.
@@ -371,6 +420,11 @@ intros.
 apply lt_wf_ind; assumption.
 Qed.
 
+(**
+  theorem 3.5.2, BBook: section 3.5.4, p.156
+
+  BBook version but using translation to nat
+  *)
 Theorem strong_induction_principle_BBook: forall (P: Ensemble BIG_type -> Prop),
   (forall (n:Ensemble BIG_type), In BBook_N n -> (forall (m: Ensemble BIG_type), In BBook_N m -> BBook_lt m n -> (P m)) -> (P n)) ->
   (forall (n:Ensemble BIG_type), In BBook_N n -> P n).
@@ -391,7 +445,11 @@ apply valid_BBook_lt_l; assumption.
 rewrite <- BBook_N_2coercions_identity; assumption.
 Qed.
 
-(* TODO: finish this one later *)
+(**
+  theorem 3.5.2, BBook: section 3.5.4, p.156
+
+  BBook version (for checking the proof)
+  *)
 Theorem strong_induction_principle_BBook_just_checking: forall (P: Ensemble BIG_type -> Prop),
   (forall (n:Ensemble BIG_type), In BBook_N n -> (forall (m: Ensemble BIG_type), In BBook_N m -> BBook_lt m n -> (P m)) -> (P n)) ->
   (forall (n:Ensemble BIG_type), In BBook_N n -> P n).

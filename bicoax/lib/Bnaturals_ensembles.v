@@ -20,11 +20,9 @@
 
 Require Export Bnaturals_basics.
 
-(*
-*************************************************************************
-Transform a subset of BBook_N into a subset of Full_set nat and vice-versa
-*************************************************************************
-*)
+(**
+  * Sets of natural numbers: from pure BBook representation to Coq's nat representation
+  *)
 
 Definition Ensemble_BBook_N_of_nat (s: Ensemble nat) :=
 fun x => exists y, In s y /\ x = BBook_N_of_nat y.
