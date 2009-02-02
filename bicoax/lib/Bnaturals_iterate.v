@@ -33,9 +33,10 @@ Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat) {struct n} 
   | O => id s
   | (S m) => composition r (iter S s r m)
   end.
+Implicit Arguments iter [S].
 
 Theorem iter_is_a_relation: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat),
-  In (relation s s) r -> In (relation s s) (iter S s r n).
+  In (relation s s) r -> In (relation s s) (iter s r n).
 Proof.
 intros S s r n H.
 induction n.
@@ -103,7 +104,7 @@ split; [ assumption | rewrite H1; assumption ].
 Qed.
 
 Theorem valid_iter_from_BBook: forall (n: Ensemble BIG_type) (H: In BBook_N n),
-  iter S s r (nat_of_BBook_N n) =
+  iter s r (nat_of_BBook_N n) =
   app BBook_iter n (BBook_iter_applicable n H).
 Proof.
 intros n H.
@@ -131,7 +132,7 @@ constructor.
 constructor; apply app_trivial_property.
 assumption.
 constructor.
-exists (iter S s r (nat_of_BBook_N n0)).
+exists (iter s r (nat_of_BBook_N n0)).
 split.
 assumption.
 constructor.
@@ -146,7 +147,7 @@ assumption.
 Qed.
 
 Theorem valid_iter_from_nat: forall (n: nat),
-  iter S s r n =
+  iter s r n =
   app BBook_iter (BBook_N_of_nat n) (BBook_iter_applicable (BBook_N_of_nat n) (In_BBook_nat_coercion n)).
 Proof.
 intros n.
@@ -178,7 +179,7 @@ constructor; apply app_trivial_property.
 apply In_BBook_nat_coercion.
 apply BBook_succ_in_N.
 constructor.
-exists (iter S s r n).
+exists (iter s r n).
 split.
 rewrite IHn.
 apply app_trivial_property.
@@ -211,7 +212,7 @@ split; [ assumption | rewrite H0; constructor ].
 Qed.
 
 Theorem valid_Bnat_iter: forall (n: nat),
-  iter S s r n =
+  iter s r n =
   app Bnat_iter n (Bnat_iter_applicable n).
 Proof.
 intros n.
@@ -233,7 +234,7 @@ constructor.
 exists n; split.
 constructor.
 constructor.
-exists (iter S s r n).
+exists (iter s r n).
 split.
 assumption.
 constructor.
