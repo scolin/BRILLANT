@@ -20,6 +20,7 @@
 Require Export Bfinite_subsets.
 Require Export Bgeneralized_union_inter.
 Require Export Bnaturals_basics.
+Require Export Bnaturals_min.
 Require Export Bnaturals_iterate.
 
 (**
@@ -415,3 +416,282 @@ apply finite_subsets_QuantifiedUnion_left; assumption.
 apply finite_subsets_QuantifiedUnion_right; assumption.
 Qed.
 
+(**
+  consequence of property 3.5.14, BBook: section 3.5.9, p.168
+  *)
+Theorem genfin_iterations_not_empty_for_given_finite_set: forall (S: Type) (s t: Ensemble S),
+  In (Power_finite s) t
+  <->
+  (Comprehension (fun n => In (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s))) t))
+  <> (Empty_set nat).
+Proof.
+intros S s.
+split.
+intros.
+rewrite finite_subsets_QuantifiedUnion in H.
+do 3 (induction H).
+apply (Inhabited_not_empty nat).
+apply Inhabited_intro with x.
+assumption.
+intros.
+rewrite finite_subsets_QuantifiedUnion.
+constructor.
+generalize (not_empty_Inhabited nat _ H); intros.
+induction H0.
+exists x.
+split.
+constructor.
+assumption.
+Qed.
+
+(**
+  ** Cardinal: validity
+  *)
+
+Theorem Bcardinal_cardinal: forall (S: Type) (s t: Ensemble S),
+  In (Power_finite s) t -> cardinal S t (Bcardinal S t).
+Proof.
+intros S s t H.
+induction H.
+induction H.
+replace (Bcardinal S (Empty_set S)) with O.
+left.
+unfold Bcardinal; apply iota_ind.
+intros.
+induction H.
+symmetry; apply H1.
+left.
+exists O.
+split.
+left.
+intros.
+apply cardinal_Empty with S; assumption.
+replace (Bcardinal S (Add S A x)) with (Datatypes.S (Bcardinal S A)).
+right.
+apply IHFinite.
+red; intros; apply H0.
+left; assumption.
+assumption.
+unfold Bcardinal at 2; apply iota_ind.
+intros.
+induction H2.
+symmetry; apply H3.
+right.
+apply IHFinite.
+red; intros; apply H0.
+left; assumption.
+assumption.
+exists (Datatypes.S (Bcardinal S A)).
+split.
+right.
+apply IHFinite.
+red; intros; apply H0.
+left; assumption.
+assumption.
+intros.
+apply cardinal_unicity with S (Add S A x).
+right.
+apply IHFinite.
+red; intros; apply H0.
+left; assumption.
+assumption.
+assumption.
+Qed.
+
+Theorem Bcardinal_implies_cardinal: forall (S: Type) (s t: Ensemble S) (n: nat),
+  In (Power_finite s) t -> Bcardinal S t = n -> cardinal S t n.
+Proof.
+intros S s t n H H0.
+rewrite <- H0; apply Bcardinal_cardinal with s.
+assumption.
+Qed.
+
+Theorem cardinal_implies_Bcardinal: forall (S: Type) (s t: Ensemble S) (n: nat),
+  In (Power_finite s) t -> cardinal S t n -> Bcardinal S t = n.
+Proof.
+intros S s t n H H0.
+apply cardinal_unicity with S t.
+apply Bcardinal_cardinal with s; assumption.
+assumption.
+Qed.
+
+(**
+  Note/TODO: the following theorems about Bmin should rather appear in
+  Bnaturals_min.
+  *)
+
+Theorem minimum_property_implies_is_minimum: forall (s: Ensemble nat) (x: nat),
+  In s x -> (forall (n: nat), In s n -> x <= n) -> x = Bmin s.
+Proof.
+intros s x H H0.
+unfold Bmin; apply iota_ind.
+intros.
+induction H1.
+symmetry; apply H2; intuition.
+exists x.
+split.
+intuition.
+intros.
+induction H1.
+apply le_antisym.
+apply H0; assumption.
+apply H2; assumption.
+Qed.
+
+
+(**
+  Note: this theorem depends on the dec_inh_nat_subset_has_unique_least_element
+  lemma introduced in Arith/Wf_nat as of coq 8.2 rc2
+  *)
+Theorem minimum_implies_minimum_property: forall (s: Ensemble nat) (x: nat),
+  In s x -> x = Bmin s -> (forall (n: nat), In s n -> x <= n).
+Proof.
+intros s x H H0.
+assert (forall (z: nat), In s z \/ ~(In s z)); [ intros z; apply classic | ].
+assert (exists x, In s x); [ exists x; assumption | ].
+generalize (dec_inh_nat_subset_has_unique_least_element s H1 H2); intros.
+assert (In s (Bmin s) /\ (forall (y: nat), In s y -> Bmin s <= y)).
+pattern (Bmin s).
+unfold Bmin; apply iota_ind.
+intros.
+induction H5.
+assumption.
+unfold has_unique_least_element in H3.
+exact H3.
+induction H5.
+rewrite H0; apply H6.
+assumption.
+Qed.
+
+
+(**
+  BBook: section 3.5.9, p.168, array 1
+
+Theorem valid_cardinal: forall (S: Type) (s t: Ensemble S), In (Power_finite s) t ->
+  Bcardinal S t = Bmin (Comprehension (fun n => In (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s))) t)).
+Proof.
+intros S s t H.
+rewrite finite_subsets_QuantifiedUnion in H.
+do 3 (induction H).
+induction x.
+simpl in H0.
+assert ((app (id (Power_set (Power_set s))) (Singleton (Empty_set S))
+                  (iterated_genfin_applicable S s (Singleton (Empty_set S)) 0 (empty_set_singleton_in_genfin_domain S s))
+              )
+  = (Singleton (Empty_set S))).
+symmetry; apply identifying_app.
+constructor.
+constructor; constructor; red; intros; inversion H1; constructor; intuition.
+reflexivity.
+rewrite H1 in H0.
+inversion H0.
+replace (Bcardinal S (Empty_set S)) with O.
+apply minimum_property_implies_is_minimum.
+do 2 red.
+simpl; rewrite H1; intuition.
+intros; intuition.
+apply cardinal_Empty with S.
+apply Bcardinal_cardinal with s.
+constructor.
+left.
+red; intros; contradiction.
+generalize (Bfinite_is_total S s); intros.
+inversion H1.
+assert (
+  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
+    (iter (Power_set (Power_set s)) (genfin s) x)
+/\ In (domain (iter (Power_set (Power_set s)) (genfin s) x)) (Singleton (Empty_set S))).
+split.
+apply iterate_partial_function; intuition.
+generalize (iterate_total_function _ (Power_set (Power_set s)) (genfin s) H1 x); intros.
+inversion H5.
+rewrite H7.
+constructor; red; intros.
+inversion H9.
+constructor; red; intros; contradiction.
+assert (
+  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
+    (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s))
+/\ In (domain (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s))) (Singleton (Empty_set S))).
+split.
+apply Membership_laws_08 with (Power_set (Power_set s)).
+split.
+apply iterate_partial_function; assumption.
+assumption.
+assert (domain (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s)) = domain (iter (Power_set (Power_set s)) (genfin s) x)).
+apply Equality_laws_dom_04 with (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s)).
+split.
+split.
+inversion H5.
+inversion H6; assumption.
+inversion H2; assumption.
+rewrite H3.
+red; intros.
+inversion H6.
+induction H7.
+inversion H5.
+inversion H9.
+inversion H11.
+inversion H14.
+generalize (H16 (x1, x0) H7); intros.
+inversion H18.
+assumption.
+rewrite H6.
+intuition.
+replace
+  (app (iter (Power_set (Power_set s)) (genfin s) (Datatypes.S x)) (Singleton (Empty_set S))
+     (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Datatypes.S x) (empty_set_singleton_in_genfin_domain S s)))
+  with
+  (app (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s)) (Singleton (Empty_set S)) H6)
+in H0.
+assert (
+  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s)
+/\ In (domain (genfin s)) (app (iter (Power_set (Power_set s)) (genfin s) x) (Singleton (Empty_set S)) H5)).
+split; [ exact H2 | ].
+rewrite H3; apply application_in_codomain.
+rewrite (Easy_laws_funct_02
+  (Ensemble (Ensemble S)) (Ensemble (Ensemble S)) (Ensemble (Ensemble S))
+  (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s))
+  (iter (Power_set (Power_set s)) (genfin s) x)
+  (genfin s)
+  (Singleton (Empty_set S))
+  (proj1 H5)
+  H2
+  (proj2 H6)
+  H6
+  H5
+  H7)
+in H0.
+*)
+(* TODO: the inverse of abstract_lambda *)
+(**
+replace (app (genfin s) (app (iter (Power_set (Power_set s)) (genfin s) x) (Singleton (Empty_set S)) H5) H7)
+with
+   (Union (Singleton (Empty_set S)) (image (add s) (times s (app (iter (Power_set (Power_set s)) (genfin s) x) (Singleton (Empty_set S)) H5))))
+in H0.
+inversion H0.
+inversion H8.
+replace (Bcardinal S (Empty_set S)) with O.
+apply minimum_property_implies_is_minimum.
+do 2 red.
+assert ((app (id (Power_set (Power_set s))) (Singleton (Empty_set S))
+                  (iterated_genfin_applicable S s (Singleton (Empty_set S)) 0 (empty_set_singleton_in_genfin_domain S s))
+              )
+  = (Singleton (Empty_set S))).
+symmetry; apply identifying_app.
+constructor.
+constructor; constructor; red; intros; inversion H11; constructor; intuition.
+reflexivity.
+simpl; rewrite H11; intuition.
+intros; intuition.
+apply cardinal_Empty with S.
+apply Bcardinal_cardinal with s.
+constructor.
+left.
+red; intros; contradiction.
+inversion H8.
+induction x1.
+
+
+Qed.
+*)
