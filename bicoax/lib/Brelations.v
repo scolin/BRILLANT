@@ -75,7 +75,15 @@ Inductive composition (U V W: Type) (p: Ensemble (U * V)) (q: Ensemble (V * W)):
   composition_intro: forall (a: U) (c: W), (exists b:V, In p (a,b) /\ In q (b,c)) -> composition U V W p q (a,c).
 Implicit Arguments composition [U V W].
 Notation "x ; y" := (composition x y) (at level 51, right associativity): eB_scope.
-Notation "x ∘ y" := (composition y x) (at level 61, right associativity): eB_scope.
+(**
+  This notation is now reserved by Coq (as of 8.2rc2 in Coq.Program.Basics), for
+  composition also. Hence we use the reverse semicolon, which should make sense
+  for someone with a "classical B" background. We keep the priority and the associativity
+  of the corresponding event-B symbol.
+
+  Notation "x ∘ y" := (composition y x) (at level 61, right associativity): eB_scope.
+  *)
+Notation "x ⁏ y" := (composition y x) (at level 61, right associativity): eB_scope.
 
 (**
   identity, BBook: section 2.4.1, p.78, array 1, row 7

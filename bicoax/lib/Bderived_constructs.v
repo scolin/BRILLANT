@@ -660,8 +660,6 @@ red.
 split; [ intuition | ].
 compute.
 intros H2; apply H0; intuition.
-elim H2.
-reflexivity.
 Qed.
 
 

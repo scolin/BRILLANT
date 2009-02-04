@@ -162,7 +162,7 @@ apply (Pind (fun p:_ => X (Zpos p))).
 apply (H0 (Z0)).
 assumption.
 intros.
-replace (Zpos (Psucc n)) with (Zsucc (Zpos n)).
+replace (Zpos (Psucc p0)) with (Zsucc (Zpos p0)).
 apply H0; assumption.
 symmetry; apply Zpos_succ_morphism.
 apply (Pind (fun p:_ => X (Zneg p))).
@@ -171,10 +171,10 @@ replace (-1) with (0 + Zneg 1).
 apply H1; assumption.
 ring.
 intros.
-replace (Zneg (Psucc n)) with (Zpred (Zneg n)).
+replace (Zneg (Psucc p0)) with (Zpred (Zneg p0)).
 apply H1; assumption.
 simpl.
-replace (Pplus n 1) with (Psucc n).
+replace (Pplus p0 1) with (Psucc p0).
 reflexivity.
 apply Pplus_one_succ_r.
 Qed.
@@ -206,11 +206,9 @@ theorem recint004 /\X,Y /\f,g:(Z => X => X) /\c:X /\n:Z X (recint c f g n).
 Theorem succpred001: forall (n:Z), Zsucc (Zpred n) = Zpred (Zsucc n).
 Proof.
 intros.
-replace (Zsucc (Zpred n)) with n by Zsucc_pred.
-replace (Zpred (Zsucc n)) with n by Zpred_succ.
+rewrite <- Zsucc_pred.
+rewrite <- Zpred_succ.
 reflexivity.
-apply Zpred_succ.
-apply Zsucc_pred.
 Qed.
 
 Theorem succpred002: forall (n:Z), Zsucc n <> n.

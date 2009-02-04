@@ -60,21 +60,21 @@ all: Blib.vo
 
 -include Blib.depend
 
-%.vo: %.v
-	coqc $<
+%.vo %.glob: %.v
+	coqc -I . $<
 
 Blib.depend: $(FILES)
-	coqdep $^ >$@
+	coqdep -I . $^ >$@
 
 doc: html latex
 
-html: $(FILES)
+html: $(FILES:.v=.glob)
 	if [ ! -d doc/html ]; then mkdir -p doc/html; fi
-	coqdoc --table-of-contents --utf8 --html -d doc/html $^
+	coqdoc --table-of-contents --utf8 --html -d doc/html $(FILES)
 
-latex: $(FILES)
+latex: $(FILES:.v=.glob)
 	if [ ! -d doc/latex ]; then mkdir -p doc/latex; fi
-	coqdoc --body-only --utf8 --latex -d doc/latex $^
+	coqdoc --body-only --utf8 --latex -d doc/latex $(FILES)
 	echo >doc/latex/list-of-files.tex
 	for file in $(BASEFILES); \
 	do \
@@ -91,5 +91,5 @@ clean-latex:
 	rm -rf doc/latex
 
 clean:
-	-rm -f $(FILES:.v=.vo) Blib.depend
+	-rm -f $(FILES:.v=.vo) $(FILES:.v=.glob) Blib.depend
 
