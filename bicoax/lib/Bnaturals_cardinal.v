@@ -541,7 +541,9 @@ Qed.
 
 (**
   Note: this theorem depends on the dec_inh_nat_subset_has_unique_least_element
-  lemma introduced in Arith/Wf_nat as of coq 8.2 rc2
+  lemma put in Arith/Wf_nat as of coq 8.2 rc2. Use with coq 8.1 will probably
+  require the inclusion of the Logic/ChoiceFacts module, where this lemma
+  was defined initially.
   *)
 Theorem minimum_implies_minimum_property: forall (s: Ensemble nat) (x: nat),
   In s x -> x = Bmin s -> (forall (n: nat), In s n -> x <= n).
