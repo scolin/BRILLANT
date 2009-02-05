@@ -138,6 +138,114 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ r H x0).
 assumption.
 Qed.
 
+Theorem genfin_iterated_zero: forall (S: Type) (s: Ensemble S),
+   app (iter (Power_set (Power_set s)) (genfin s) 0) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) 0 (empty_set_singleton_in_genfin_domain S s))
+  = (Singleton (Empty_set S)).
+Proof.
+intros S s.
+simpl.
+rewrite Easy_laws_funct_03.
+reflexivity.
+constructor; red; intros.
+inversion H.
+constructor; red; intros; contradiction.
+Qed.
+
+Theorem genfin_iterated_succ_end: forall (S: Type) (s: Ensemble S) (n: nat),
+   app (iter (Power_set (Power_set s)) (genfin s) (Datatypes.S n)) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Datatypes.S n) (empty_set_singleton_in_genfin_domain S s))
+  =
+  Union (Singleton (Empty_set S))
+    (image (add s) (times s (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s)))))
+.
+Proof.
+intros S s n.
+generalize (Bfinite_is_total S s); intros.
+assert (In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s) /\ In (domain (genfin s)) (Singleton (Empty_set S))).
+inversion H.
+rewrite H1.
+split; [ assumption | ].
+constructor; red; intros.
+inversion H3.
+constructor; red; intros; contradiction.
+assert (
+  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
+    (iter (Power_set (Power_set s)) (genfin s) n)
+/\ In (domain (iter (Power_set (Power_set s)) (genfin s) n)) (Singleton (Empty_set S))).
+split.
+apply iterate_partial_function; intuition.
+generalize (iterate_total_function _ (Power_set (Power_set s)) (genfin s) H n); intros.
+inversion H1.
+rewrite H3.
+constructor; red; intros.
+inversion H5.
+constructor; red; intros; contradiction.
+assert (
+  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s)
+/\ In (domain (genfin s)) (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) H1)).
+split.
+exact (proj1 H0).
+inversion H; rewrite H3.
+apply application_in_codomain.
+assert (
+  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
+    (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s))
+/\ In (domain (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s))) (Singleton (Empty_set S))).
+split.
+apply Membership_laws_08 with (Power_set (Power_set s)).
+split.
+apply iterate_partial_function.
+exact (proj1 H0).
+exact (proj1 H0).
+assert (domain (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s)) = domain (iter (Power_set (Power_set s)) (genfin s) n)).
+apply Equality_laws_dom_04 with (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s)).
+split.
+split.
+inversion H1.
+inversion H3; assumption.
+inversion H0.
+inversion H3; assumption.
+inversion H.
+rewrite H4.
+red; intros.
+inversion H6.
+induction H7.
+inversion H1.
+inversion H9.
+inversion H11.
+inversion H14.
+generalize (H16 (x0, x) H7); intros.
+inversion H18.
+assumption.
+rewrite H3.
+exact (proj2 H1).
+replace
+  (app (iter (Power_set (Power_set s)) (genfin s) (Datatypes.S n)) (Singleton (Empty_set S))
+     (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Datatypes.S n) (empty_set_singleton_in_genfin_domain S s)))
+  with
+  (app (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s)) (Singleton (Empty_set S)) H3)
+.
+rewrite Easy_laws_funct_02 with
+  (Ensemble (Ensemble S)) (Ensemble (Ensemble S)) (Ensemble (Ensemble S))
+  (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s))
+  (iter (Power_set (Power_set s)) (genfin s) n)
+  (genfin s)
+  (Singleton (Empty_set S))
+  H3
+  H1
+  H2.
+unfold genfin at 1; apply abstract_lambda.
+rewrite (irrelevant_applicability  _ _ _ _ _ _ _ (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s)) H1).
+reflexivity.
+exact (proj1 H1).
+exact (proj1 H0).
+exact (proj2 H3).
+apply identifying_app.
+rewrite iterate_successor.
+apply app_trivial_property.
+inversion H0.
+inversion H4; assumption.
+Qed.
+
 Theorem finite_subsets_QuantifiedUnion_left: forall (S: Type) (s: Ensemble S),
   Included (Power_finite s)
   (QuantifiedUnion (Full_set nat)
@@ -152,108 +260,21 @@ constructor.
 exists 0.
 split.
 constructor.
-assert (In (Power_set (Power_set s)) (Singleton (Empty_set S))).
-constructor; red; intros.
-inversion H.
-constructor; red; intros; contradiction.
-simpl.
-rewrite Easy_laws_funct_03; [ intuition | assumption ].
+rewrite genfin_iterated_zero; intuition.
 assert (Included A s); [ intuition | ].
 generalize (IHFinite H2); intros.
 constructor.
 do 3 (induction H3).
 exists (Datatypes.S x0).
 split; [ constructor | ].
-generalize (Bfinite_is_total S s); intros.
-assert (In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s) /\ In (domain (genfin s)) (Singleton (Empty_set S))).
-inversion H5.
-rewrite H7.
-split; [ assumption | ].
-constructor; red; intros.
-inversion H9.
-constructor; red; intros; contradiction.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
-    (iter (Power_set (Power_set s)) (genfin s) x0)
-/\ In (domain (iter (Power_set (Power_set s)) (genfin s) x0)) (Singleton (Empty_set S))).
+rewrite genfin_iterated_succ_end.
+right.
+apply image_intro with (x, y).
 split.
-apply iterate_partial_function; intuition.
-generalize (iterate_total_function _ (Power_set (Power_set s)) (genfin s) H5 x0); intros.
-inversion H7.
-rewrite H9.
-constructor; red; intros.
-inversion H11.
-constructor; red; intros; contradiction.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s)
-/\ In (domain (genfin s)) (app (iter (Power_set (Power_set s)) (genfin s) x0) (Singleton (Empty_set S)) H7)).
-split.
-exact (proj1 H6).
-inversion H5; rewrite H9.
-apply application_in_codomain.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
-    (composition (iter (Power_set (Power_set s)) (genfin s) x0) (genfin s))
-/\ In (domain (composition (iter (Power_set (Power_set s)) (genfin s) x0) (genfin s))) (Singleton (Empty_set S))).
-split.
-apply Membership_laws_08 with (Power_set (Power_set s)).
-split.
-apply iterate_partial_function.
-exact (proj1 H6).
-exact (proj1 H6).
-assert (domain (composition (iter (Power_set (Power_set s)) (genfin s) x0) (genfin s)) = domain (iter (Power_set (Power_set s)) (genfin s) x0)).
-apply Equality_laws_dom_04 with (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s)).
-split.
-split.
-inversion H7.
-inversion H9; assumption.
-inversion H6.
-inversion H9; assumption.
-inversion H5.
-rewrite H10.
-red; intros.
-inversion H12.
-induction H13.
-inversion H7.
-inversion H15.
-inversion H17.
-inversion H20.
-generalize (H22 (x2, x1) H13); intros.
-inversion H24.
-assumption.
-rewrite H9.
-exact (proj2 H7).
-replace
-  (app (iter (Power_set (Power_set s)) (genfin s) (Datatypes.S x0)) (Singleton (Empty_set S))
-     (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Datatypes.S x0) (empty_set_singleton_in_genfin_domain S s)))
-  with
-  (app (composition (iter (Power_set (Power_set s)) (genfin s) x0) (genfin s)) (Singleton (Empty_set S)) H9)
-.
-rewrite Easy_laws_funct_02 with
-  (Ensemble (Ensemble S)) (Ensemble (Ensemble S)) (Ensemble (Ensemble S))
-  (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s))
-  (iter (Power_set (Power_set s)) (genfin s) x0)
-  (genfin s)
-  (Singleton (Empty_set S))
-  H9
-  H7
-  H8.
-(* TODO: maybe H7 is actually not needed, iterated_genfin_applicable... should suffice *)
-apply genfin_application_adds_elements_noex.
-assert (In (Power_set (Power_set s)) (app (iter (Power_set (Power_set s)) (genfin s) x0) (Singleton (Empty_set S)) H7)).
-apply application_in_codomain.
-induction H10; assumption.
-rewrite (irrelevant_applicability  _ _ _ _ _ _ _ (Singleton (Empty_set S)) H7 (iterated_genfin_applicable S s (Singleton (Empty_set S)) x0 (empty_set_singleton_in_genfin_domain S s))).
-assumption.
-assumption.
-exact (proj1 H7).
-exact (proj1 H6).
-exact (proj2 H9).
-apply identifying_app.
-rewrite iterate_successor.
-apply app_trivial_property.
-inversion H6.
-inversion H10; assumption.
+constructor; intuition.
+constructor.
+constructor; [ | constructor ]; intuition.
+unfold Add; rewrite commutativity_1; reflexivity.
 Qed.
 
 Theorem any_iteration_of_genfin_is_finite: forall (S: Type) (s: Ensemble S) (n: nat),
@@ -265,121 +286,49 @@ Theorem any_iteration_of_genfin_is_finite: forall (S: Type) (s: Ensemble S) (n: 
 Proof.
 intros S s n.
 induction n.
-simpl.
-intros.
-assert (Included (Singleton (Empty_set S)) (Power_finite s)).
-red; intros.
-inversion H0.
-constructor.
-left.
-intuition.
-apply H0.
-replace (app (id (Power_set (Power_set s))) (Singleton (Empty_set S))
-                  (iterated_genfin_applicable S s (Singleton (Empty_set S)) 0 (empty_set_singleton_in_genfin_domain S s))
-              )
-with
-  (Singleton (Empty_set S)) in H.
-assumption.
-apply identifying_app.
-constructor.
-constructor; constructor; red; intros; inversion H1; constructor; intuition.
-reflexivity.
-intros.
-generalize (Bfinite_is_total S s); intros.
-inversion H0.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
-    (iter (Power_set (Power_set s)) (genfin s) n)
-/\ In (domain (iter (Power_set (Power_set s)) (genfin s) n)) (Singleton (Empty_set S))).
-split.
-apply iterate_partial_function; intuition.
-generalize (iterate_total_function _ (Power_set (Power_set s)) (genfin s) H0 n); intros.
-inversion H4.
-rewrite H6.
-constructor; red; intros.
-inversion H8.
-constructor; red; intros; contradiction.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
-    (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s))
-/\ In (domain (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s))) (Singleton (Empty_set S))).
-split.
-apply Membership_laws_08 with (Power_set (Power_set s)).
-split.
-apply iterate_partial_function; assumption.
-assumption.
-assert (domain (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s)) = domain (iter (Power_set (Power_set s)) (genfin s) n)).
-apply Equality_laws_dom_04 with (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s)).
-split.
-split.
-inversion H4.
-inversion H5; assumption.
-inversion H1; assumption.
-rewrite H2.
-red; intros.
-inversion H5.
-induction H6.
-inversion H4.
-inversion H8.
-inversion H10.
-inversion H13.
-generalize (H15 (x0, x) H6); intros.
-inversion H17.
-assumption.
-rewrite H5.
-intuition.
-replace
-  (app (iter (Power_set (Power_set s)) (genfin s) (Datatypes.S n)) (Singleton (Empty_set S))
-     (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Datatypes.S n) (empty_set_singleton_in_genfin_domain S s)))
-  with
-  (app (composition (iter (Power_set (Power_set s)) (genfin s) n) (genfin s)) (Singleton (Empty_set S)) H5)
-in H.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s)
-/\ In (domain (genfin s)) (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) H4)).
-split; [ exact H1 | ].
-rewrite H2; apply application_in_codomain.
-rewrite (Easy_laws_funct_02
-  (Ensemble (Ensemble S)) (Ensemble (Ensemble S)) (Ensemble (Ensemble S))
-  (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s))
-  (iter (Power_set (Power_set s)) (genfin s) n)
-  (genfin s)
-  (Singleton (Empty_set S))
-  (proj1 H4)
-  H1
-  (proj2 H5)
-  H5
-  H4
-  H6)
-in H.
-(* TODO: the inverse of abstract_lambda *)
-replace (app (genfin s) (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) H4) H6)
-with
-   (Union (Singleton (Empty_set S)) (image (add s) (times s (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) H4))))
-in H.
+rewrite genfin_iterated_zero; intuition.
 inversion H.
-inversion H7.
 constructor.
 left.
 intuition.
-inversion H7.
+intros y H; rewrite genfin_iterated_succ_end in H.
+constructor.
+induction H.
+inversion H; left.
+induction H.
+inversion H.
+inversion H1.
+inversion H0.
+assert (In b a \/ ~(In b a)); [ apply classic | ].
 induction H9.
-inversion H11.
-inversion H9.
-rewrite H15.
-rewrite <- H18; simpl.
-apply augmented_set_in_finite_sets.
-constructor; [ assumption | ].
-apply IHn.
-rewrite (irrelevant_applicability  _ _ _ _ _ _ _ (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s)) H4).
+replace y with b.
+generalize (IHn b H7); intros.
+induction H10; assumption.
+rewrite H5.
+rewrite <- H8; simpl.
+symmetry; rewrite commutativity_1.
+apply absorption_4.
+red; intros.
+inversion H10.
+rewrite <- H11; assumption.
+replace y with (Add S b a).
+right.
+generalize (IHn b H7); intros.
+induction H10; assumption.
 assumption.
-unfold genfin.
-apply abstract_lambda.
-reflexivity.
-apply identifying_app.
-rewrite iterate_successor.
-apply app_trivial_property.
-inversion H1; assumption.
+rewrite H5; unfold Add; rewrite commutativity_1.
+rewrite <- H8; simpl; reflexivity.
+induction H.
+inversion H; red; intros; contradiction.
+induction H.
+induction H.
+inversion H0.
+inversion H3.
+rewrite <- H7 in H4; simpl in H4.
+rewrite H4; red; intros.
+induction H8.
+inversion H8; rewrite <- H9; assumption.
+induction H6; apply H6; assumption.
 Qed.
 
 
@@ -565,135 +514,204 @@ rewrite H0; apply H6.
 assumption.
 Qed.
 
+Theorem valid_cardinal_aux1: forall (S: Type) (s t: Ensemble S), In (Power_finite s) t ->
+  In (app (iter (Power_set (Power_set s)) (genfin s) (Bcardinal S t)) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Bcardinal S t) (empty_set_singleton_in_genfin_domain S s))) t.
+Proof.
+intros S s t H.
+induction H.
+induction H.
+replace (Bcardinal S (Empty_set S)) with O.
+rewrite genfin_iterated_zero; intuition.
+apply cardinal_Empty with S.
+apply Bcardinal_cardinal with s.
+constructor.
+left.
+red; intros; intuition.
+replace (Bcardinal S (Add S A x)) with (Datatypes.S (Bcardinal S A)).
+rewrite genfin_iterated_succ_end.
+right.
+apply image_intro with (x, A).
+constructor.
+constructor.
+intuition.
+apply IHFinite.
+intuition.
+constructor.
+constructor; [ | constructor ]; intuition.
+unfold Add; rewrite commutativity_1; reflexivity.
+symmetry; apply cardinal_implies_Bcardinal with s.
+constructor.
+right; assumption.
+intuition.
+right.
+apply Bcardinal_cardinal with s.
+constructor.
+assumption.
+intuition.
+assumption.
+Qed.
+
+Theorem valid_cardinal_aux2: forall (S: Type) (s t: Ensemble S) (n: nat),
+  In (Power_finite s) t ->
+  Included
+    (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s)))
+    (app (iter (Power_set (Power_set s)) (genfin s) (Datatypes.S n)) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Datatypes.S n) (empty_set_singleton_in_genfin_domain S s)))
+.
+Proof.
+intros S s t n H.
+induction n.
+rewrite genfin_iterated_succ_end.
+rewrite genfin_iterated_zero.
+intuition.
+red; intros.
+rewrite genfin_iterated_succ_end in H0.
+induction H0.
+rewrite genfin_iterated_succ_end.
+left.
+assumption.
+induction H0.
+induction H0.
+induction H0.
+generalize (IHn b H2); intros.
+rewrite genfin_iterated_succ_end.
+right.
+apply image_intro with (a, b).
+split ; [ | assumption ].
+constructor; assumption.
+Qed.
+
+Theorem valid_cardinal_aux3: forall (S: Type) (s t: Ensemble S) (n m: nat),
+  In (Power_finite s) t ->
+  n <= m ->
+  Included
+    (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s)))
+    (app (iter (Power_set (Power_set s)) (genfin s) m) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) m (empty_set_singleton_in_genfin_domain S s)))
+.
+Proof.
+intros S s t n m H H0.
+induction H0.
+intuition.
+red; intros.
+generalize (IHle _ H1); intros.
+generalize (valid_cardinal_aux2 S s t m H _ H2).
+intuition.
+Qed.
+
+Theorem valid_cardinal_aux4: forall (S: Type) (s: Ensemble S) (n: nat),
+  (forall (t: Ensemble S),
+  In (Power_finite s) t ->
+  In (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s))) t
+  -> Bcardinal S t <= n).
+Proof.
+intros S s n.
+induction n.
+rewrite genfin_iterated_zero.
+intros.
+inversion H0.
+replace (Bcardinal S (Empty_set S)) with O.
+intuition.
+apply cardinal_Empty with S.
+apply Bcardinal_cardinal with s.
+constructor.
+left.
+red; intros; contradiction.
+rewrite genfin_iterated_succ_end; intros.
+inversion H0.
+inversion H1.
+replace (Bcardinal S (Empty_set S)) with O.
+intuition.
+apply cardinal_Empty with S.
+apply Bcardinal_cardinal with s.
+constructor.
+left.
+red; intros; contradiction.
+inversion H1.
+induction H3.
+induction H3.
+assert (Bcardinal S b <= n).
+apply IHn.
+apply any_iteration_of_genfin_is_finite with n.
+assumption.
+assumption.
+inversion H5.
+assert (In b a \/ ~(In b a)); [ apply classic | ].
+induction H12.
+replace t with b.
+apply le_trans with n; intuition.
+rewrite H11; symmetry; rewrite commutativity_1.
+apply absorption_4.
+red; intros; inversion H13.
+rewrite <- H14; assumption.
+replace (Bcardinal S t) with (Datatypes.S (Bcardinal S b)).
+intuition.
+symmetry; apply cardinal_implies_Bcardinal with s.
+assumption.
+replace t with (Add S b a).
+right.
+apply Bcardinal_cardinal with s.
+apply any_iteration_of_genfin_is_finite with n.
+assumption.
+assumption.
+unfold Add; rewrite H11; rewrite commutativity_1; reflexivity.
+Qed.
 
 (**
   BBook: section 3.5.9, p.168, array 1
 
+  Note/TODO: I am not that much happy with this proof, I might have built too much
+  helping theorems, or there is a more elegant proof using them (exploiting
+  "n=m <-> (n <= m /\ n >=m)" or something along those lines).
+*)
 Theorem valid_cardinal: forall (S: Type) (s t: Ensemble S), In (Power_finite s) t ->
   Bcardinal S t = Bmin (Comprehension (fun n => In (app (iter (Power_set (Power_set s)) (genfin s) n) (Singleton (Empty_set S)) (iterated_genfin_applicable S s (Singleton (Empty_set S)) n (empty_set_singleton_in_genfin_domain S s))) t)).
 Proof.
 intros S s t H.
-rewrite finite_subsets_QuantifiedUnion in H.
-do 3 (induction H).
-induction x.
-simpl in H0.
-assert ((app (id (Power_set (Power_set s))) (Singleton (Empty_set S))
-                  (iterated_genfin_applicable S s (Singleton (Empty_set S)) 0 (empty_set_singleton_in_genfin_domain S s))
-              )
-  = (Singleton (Empty_set S))).
-symmetry; apply identifying_app.
-constructor.
-constructor; constructor; red; intros; inversion H1; constructor; intuition.
-reflexivity.
-rewrite H1 in H0.
-inversion H0.
+induction H.
+induction H.
 replace (Bcardinal S (Empty_set S)) with O.
 apply minimum_property_implies_is_minimum.
 do 2 red.
-simpl; rewrite H1; intuition.
+rewrite genfin_iterated_zero; intuition.
 intros; intuition.
 apply cardinal_Empty with S.
 apply Bcardinal_cardinal with s.
 constructor.
 left.
-red; intros; contradiction.
-generalize (Bfinite_is_total S s); intros.
-inversion H1.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
-    (iter (Power_set (Power_set s)) (genfin s) x)
-/\ In (domain (iter (Power_set (Power_set s)) (genfin s) x)) (Singleton (Empty_set S))).
-split.
-apply iterate_partial_function; intuition.
-generalize (iterate_total_function _ (Power_set (Power_set s)) (genfin s) H1 x); intros.
-inversion H5.
-rewrite H7.
-constructor; red; intros.
-inversion H9.
-constructor; red; intros; contradiction.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s)))
-    (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s))
-/\ In (domain (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s))) (Singleton (Empty_set S))).
-split.
-apply Membership_laws_08 with (Power_set (Power_set s)).
-split.
-apply iterate_partial_function; assumption.
 assumption.
-assert (domain (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s)) = domain (iter (Power_set (Power_set s)) (genfin s) x)).
-apply Equality_laws_dom_04 with (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s)).
-split.
-split.
-inversion H5.
-inversion H6; assumption.
-inversion H2; assumption.
+assert (Included A s); [ intuition | ].
+generalize (IHFinite H2); intros; clear IHFinite.
+assert ((Bcardinal S (Add S A x)) = (Datatypes.S (Bcardinal S A))).
+apply cardinal_implies_Bcardinal with s.
+constructor.
+right; assumption.
+assumption.
+right; [ | assumption ].
+apply Bcardinal_cardinal with s.
+constructor; assumption.
+rewrite H4.
 rewrite H3.
-red; intros.
-inversion H6.
-induction H7.
-inversion H5.
-inversion H9.
-inversion H11.
-inversion H14.
-generalize (H16 (x1, x0) H7); intros.
-inversion H18.
-assumption.
-rewrite H6.
-intuition.
-replace
-  (app (iter (Power_set (Power_set s)) (genfin s) (Datatypes.S x)) (Singleton (Empty_set S))
-     (iterated_genfin_applicable S s (Singleton (Empty_set S)) (Datatypes.S x) (empty_set_singleton_in_genfin_domain S s)))
-  with
-  (app (composition (iter (Power_set (Power_set s)) (genfin s) x) (genfin s)) (Singleton (Empty_set S)) H6)
-in H0.
-assert (
-  In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s)
-/\ In (domain (genfin s)) (app (iter (Power_set (Power_set s)) (genfin s) x) (Singleton (Empty_set S)) H5)).
-split; [ exact H2 | ].
-rewrite H3; apply application_in_codomain.
-rewrite (Easy_laws_funct_02
-  (Ensemble (Ensemble S)) (Ensemble (Ensemble S)) (Ensemble (Ensemble S))
-  (Power_set (Power_set s)) (Power_set (Power_set s)) (Power_set (Power_set s))
-  (iter (Power_set (Power_set s)) (genfin s) x)
-  (genfin s)
-  (Singleton (Empty_set S))
-  (proj1 H5)
-  H2
-  (proj2 H6)
-  H6
-  H5
-  H7)
-in H0.
-*)
-(* TODO: the inverse of abstract_lambda *)
-(**
-replace (app (genfin s) (app (iter (Power_set (Power_set s)) (genfin s) x) (Singleton (Empty_set S)) H5) H7)
-with
-   (Union (Singleton (Empty_set S)) (image (add s) (times s (app (iter (Power_set (Power_set s)) (genfin s) x) (Singleton (Empty_set S)) H5))))
-in H0.
-inversion H0.
-inversion H8.
-replace (Bcardinal S (Empty_set S)) with O.
 apply minimum_property_implies_is_minimum.
 do 2 red.
-assert ((app (id (Power_set (Power_set s))) (Singleton (Empty_set S))
-                  (iterated_genfin_applicable S s (Singleton (Empty_set S)) 0 (empty_set_singleton_in_genfin_domain S s))
-              )
-  = (Singleton (Empty_set S))).
-symmetry; apply identifying_app.
+rewrite genfin_iterated_succ_end.
+right.
+apply image_intro with (x, A).
 constructor.
-constructor; constructor; red; intros; inversion H11; constructor; intuition.
-reflexivity.
-simpl; rewrite H11; intuition.
-intros; intuition.
-apply cardinal_Empty with S.
-apply Bcardinal_cardinal with s.
 constructor.
-left.
-red; intros; contradiction.
-inversion H8.
-induction x1.
-
-
+intuition.
+rewrite <- H3.
+apply valid_cardinal_aux1.
+constructor; intuition.
+constructor.
+constructor; [ | constructor ]; intuition.
+unfold Add; rewrite commutativity_1; reflexivity.
+intros.
+do 2 (red in H5).
+rewrite <- H3.
+rewrite <- H4.
+apply valid_cardinal_aux4 with s.
+constructor.
+right; assumption.
+assumption.
+assumption.
 Qed.
-*)
+
