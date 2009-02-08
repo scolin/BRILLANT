@@ -29,6 +29,8 @@ Require Export Bnaturals_iterate.
   *)
 
 (**
+  definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 1
+
   Note/TODO: these definitions may not be easiest definitions to handle. To confront
   with practice, I guess
   *)
@@ -37,15 +39,24 @@ Inductive closure (S: Type) (s: Ensemble S) (r: Ensemble (S*S)): Ensemble (S*S) 
   | rtc_comp: forall (x y z:S), In r (x,z) -> In (closure S s r) (z,y) -> closure S s r (x,y).
 Implicit Arguments closure [S].
 
+(**
+  definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 3
+  *)
 Inductive closure1 (S: Type) (s: Ensemble S) (r: Ensemble (S*S)): Ensemble (S*S) :=
   | tc_init: forall (x y: S), In r (x,y) -> closure1 S s r (x, y)
   | tc_comp: forall (x y z:S),  In r (x,z) -> In (closure1 S s r) (z,y) -> closure1 S s r (x,y).
 Implicit Arguments closure1 [S].
 
+(**
+  definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 1
+  *)
 Definition genr (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):=
   lambda (Power_set (times s s)) (fun h => Union (id s) (composition r h)).
 Definition BBook_rstar (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):= Bfix (times s s) (genr S s r).
 
+(**
+  definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 3
+  *)
 Definition genrp (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):=
   lambda (Power_set (times s s)) (fun h => Union r (composition r h)).
 Definition BBook_rplus (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):= Bfix (times s s) (genrp S s r).
