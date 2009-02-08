@@ -19,10 +19,9 @@ very "alpha" at the moment).
 What is the status of BiCoax ?
 ==============================
 
-If we except a few inductions schematas not verified through theorems,
-BiCoax contains more theorems than BPhoX. Indeed some formulas stated
-as "claim" in BPhoX (mostly because a lack of time to prove them) are
-theorems in BiCoax.
+Without being especially precise, it can be said that all properties in the
+BBook, from the beginning of chapter 1 to the middle of chapter (transitive
+closures of a relation) inclusively, are implemented.
 
 See the STATUS file to get more details.
 
@@ -44,28 +43,16 @@ See what is left to be done in the STATUS file.
 What is left to do in BiCoax ?
 ==============================
 
-- B ASCII notation
-
-- Show the equivalence for constructs between their Coq's expression and
-  their BBook definition.
-
-- If possible, show arguments that Coq's definition of datatypes (integers,
-  mostly) are equivalent to the BBook definition (see one of the items
-  above)
-
-- Some elaborated constructs that depend upon sets and datatypes (min, max,
-  card)
+Same as above. Additional notes:
 
 - Defining the sequences: as set constructs or coercions from Coq's
   lists to sets. The latter would be the preferred approach of BPhoX. Keep
   in mind that at the moment we preferred avoiding coercions to have a
   direct set-equivalence of definitions
 
-- Defining the various flavours of trees
-
 - Automated tactics: these will become more crucial as the number of
   theorems increase. They also might be necessary to make handling
-  function application easier.
+  function application easier in day-to-day proving.
 
 
 Speaking of proof obligations...

@@ -1,11 +1,11 @@
 * Global TODO:
 - B ASCII notation
 - Equivalence between BBook definition and Coq declaration (ok for chapter
-  2)
+  2 and parts of chapter 3 already done)
 - Choose the "Definition" versions (i.e. not the "Inductive" ones) versions
   of the Coq declarations. Finally the Inductive version is easier to
   handle.
-- Most chapter 3 constructs
+- About half of chapter 3 constructs (see below)
 - Inspect the proposed proofs for existing theorems
 
 * Chapter 1
@@ -26,9 +26,8 @@ TODO:
 
 * Chapter 3
 TODO:
-- card
-- Natural logarithms + integer arithmetics (needed for BBook checking)
-- Iterate (properties) and closure of a relation
+- Natural logarithms (equivalence with the BBook, mostly)
+- Integer arithmetics (needed for BBook checking)
 - Sequences & theorems
 - Trees (general, labelled and binary) & theorems
 - Well-foundation of relations
