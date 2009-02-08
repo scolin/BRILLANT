@@ -41,16 +41,10 @@ Proof.
 intros S s r n H.
 induction n.
 simpl.
-do 2 constructor; red; intros.
-induction H0; assumption.
+generalize (Membership_laws_15 _ s); intros.
+do 3 (induction H0); assumption.
 simpl.
-do 2 constructor; red; intros.
-inversion H0.
-do 2 (induction H1).
-inversion IHn; inversion H.
-inversion H4; inversion H6.
-generalize (H8 _ H3); generalize (H10 _ H1); intros.
-inversion H12; inversion H13; split; assumption.
+apply Membership_laws_07 with s; intuition.
 Qed.
 
 Section BBook_iterations.
@@ -251,6 +245,8 @@ End BBook_iterations.
   ** Iterate: properties
   *)
 
+Definition iterate_relation := iter_is_a_relation.
+
 (**
   BBook: section 3.5.8, p.167, array 2, row 1
   *)
@@ -424,73 +420,17 @@ Qed.
 
 (**
   BBook: section 3.5.8, p.167, array 2, row 7
-
-  Note/TODO: there seems to be a mistake in the BBook, the formula is
-  (r^n)^-1 = (r^-1)^n but negative iteration does not exist. Hence we
-  replace -1 with m, which seems to be the correct formula.
   *)
-Theorem iterate_commutative: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (m n: nat),
-  (iter s (iter s r n) m) = (iter s (iter s r m) n).
+Theorem iterate_inverse: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (n: nat),
+  (inverse (iter s r n)) = (iter s (inverse r) n).
 Proof.
-double induction m n.
-simpl; reflexivity.
-intros.
-simpl in H0 |- *.
-rewrite <- H0.
-symmetry.
-apply Equality_laws_compose_19 with s.
-generalize (Membership_laws_15 _ s); intros.
-do 3 (induction H1); assumption.
-intros.
-generalize (H0 0); intros.
-simpl in H1 |- *.
-rewrite H1.
-apply Equality_laws_compose_19 with s.
-generalize (Membership_laws_15 _ s); intros.
-do 3 (induction H2); assumption.
-intros.
-generalize (H0 n1 H1); intros.
-simpl (iter s r (Datatypes.S n)).
-replace (iter s (iter s r (Datatypes.S n1)) (Datatypes.S n)) with
-  (composition (iter s r (Datatypes.S n1)) (iter s (iter s r (Datatypes.S n1)) n)).
-rewrite <- H2.
-rewrite H0.
-simpl in H2 |- *.
-rewrite <- H2.
-generalize (H1 (Datatypes.S n)); intros.
-simpl in H3.
-rewrite H3.
-generalize (H1 n); intros.
-rewrite H4.
-generalize (iter_is_a_relation S s r n H); intros.
-generalize (iter_is_a_relation S s r n1 H); intros.
-assert (In (relation s s) (composition r (iter s r n))).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition r (iter s r n1))).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition (iter s r n) r)).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition (iter s r n1) r)).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (iter s (iter s r n1) n)).
-apply iter_is_a_relation; assumption.
-assert (In (relation s s) (composition (iter s r n1) (iter s (iter s r n1) n))).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition (iter s r n) (iter s (iter s r n1) n))).
-apply Membership_laws_07 with s; intuition.
-rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) (composition (iter s r n1) (iter s (iter s r n1) n)) r; [ | intuition ].
-rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (iter s (iter s r n1) n) (iter s r n); [ | intuition ].
-rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (composition (iter s r n) (iter s (iter s r n1) n)) r; [ | intuition ].
-rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) (iter s (iter s r n1) n) (iter s r n1); [ | intuition ].
-rewrite iterate_composition_commutative with S s r n n1.
-reflexivity.
-assumption.
-exact H1.
-reflexivity.
+induction n.
+simpl.
+rewrite Equality_laws_inverse_03; reflexivity.
+rewrite iterate_successor; [ | assumption ].
+rewrite Equality_laws_inverse_02 with S S S s s s (iter s r n) r; [ | split; [ apply iterate_relation; assumption | assumption ]].
+simpl.
+rewrite IHn; reflexivity.
 Qed.
 
 (**
