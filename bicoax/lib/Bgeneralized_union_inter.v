@@ -17,8 +17,9 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-
-Require Export Bfunctions.
+Require Import Bchapter1.
+Require Import Bchapter2.
+Require Import Classical_sets.
 
 (**
   * Generalized intersection and union: definitions

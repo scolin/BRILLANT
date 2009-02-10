@@ -18,8 +18,8 @@
 *)
 
 
-Require Export Bool.
-Require Export Bbasic.
+Require Import Bool.
+Require Import Bchapter2.
 	
 (* Wrt to the bphox library, "TRUE" is noted "true" (all lowercase), same goes for "false" *)
 

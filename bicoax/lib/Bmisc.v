@@ -19,7 +19,12 @@
 
 (* Library of misc. theorems, at the moment to test the integrability of libraries *)
 
-Require Export Bchapter3.
+Require Import Bchapter2.
+Require Import Constructive_sets.
+Require Import Bchapter3.
+Require Import ZArith.
+
+Open Local Scope Z_scope.
 
 Theorem all_bN_positive: forall x, In BN x -> x >= 0.
 Proof.

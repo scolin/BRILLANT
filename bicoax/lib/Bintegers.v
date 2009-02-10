@@ -17,19 +17,31 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Import Bchapter2.
+Require Import Bnaturals.
+Require Import ZArith.
 
+Open Local Scope Z_scope.
 
-(* We define the basic sets of B *)
-Require Export Bnaturals.
-Require Export ZArith.
+(**
+  * Integers: introduction
+  *)
 
-Open Scope Z_scope.
+(**
+  The atelierB manual introduces concrete naturals and integers. Moreover, the BBook
+  considers naturals as a subset of integers, while all numerical sets in the atelierB manual
+  are considered subsets of integers. In Coq, natural numbers and integers are different
+  constructed types. Hence we need to provide two things: all previous definitions defined
+  upon BBook_N or Bnat redefined upon BBook_Z or BZ, and provided morphisms between
+  these types.
+  *)
 
-(* We redefine naturals upon integers for usability purposes *)
+(**
+  ** Integers: definitions
+  *)
 
 Definition MAXINT := 2147483647.
 Definition MININT := -2147483648.
-
 
 Inductive BN: Ensemble Z :=
   NATURAL_intro: forall (x: Z), x >= 0 -> BN x.
@@ -57,12 +69,30 @@ Notation "'ℤ'" := BZ (at level 6): eB_scope.
 Definition BConcreteIntegers: Ensemble Z:=interval MININT MAXINT.
 Notation "'INT'" := BConcreteIntegers (at level 6): eB_scope.
 
+(**
+  Recapitulating the existing morphisms so far:
+  BBook_N -> nat : nat_of_BBook_N  (as Bcardinal)
+  nat -> BBook_N : BBook_N_of_nat  (as a fixpoint building upon Bchoice)
 
-(*
-We use the definitions of integers of Coq. B natural numbers are a subset of
-integers hence the focus on integers. *)
+  nat -> Z : Z_of_nat
+  Z -> nat : nat_of_P (x:Z == Zpos(p) or Zneg(p), nat_of_P applying to p)
 
-(* We demonstrate some of the axioms of the Bnum_def PhoX library to illustrate *)
+  Hence we need:
+  BBook_N -> BBook_Z
+  BBook_Z -> BBook_N (the purpose of section 3.6 of the BBook)
+  and:
+  BBook_Z -> Z
+  Z -> BBook_Z (it should be easy with the above definitions)
+  *)
+
+(**
+  ** Integers: validity
+  *)
+
+
+(**
+  * Integers: old theorems inherited from BPhoX
+  *)
 
 (* The Z version involves more complicated stuff *)
 Theorem nat001: forall n: N, N0 <> (Nsucc n).

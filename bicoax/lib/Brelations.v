@@ -17,7 +17,8 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bderived_constructs.
+Require Import Bbasic.
+Require Import Bderived_constructs.
 
 
 (**

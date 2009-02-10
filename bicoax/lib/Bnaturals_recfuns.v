@@ -17,7 +17,12 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bnaturals_basics.
+Require Import Bchapter2.
+Require Import Powerset_facts.
+Require Import Bfixpoints.
+Require Import Bnaturals_basics.
+
+Open Local Scope nat_scope.
 
 (**
   * Recursive functions: definitions

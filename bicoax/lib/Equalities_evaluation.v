@@ -17,9 +17,14 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bfunctions.
-Require Export Membership_laws.
-Require Export Monotonicity_laws.
+Require Import Bchapter1.
+Require Import Bbasic.
+Require Import Bderived_constructs.
+Require Import Brelations.
+Require Import Bfunctions.
+Require Import Membership_laws.
+Require Import Monotonicity_laws.
+
 Open Scope eB_scope.
 
 (**

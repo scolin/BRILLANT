@@ -17,8 +17,13 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Brelations.
-Require Export Bnaturals_recfuns.
+Require Import Bchapter2.
+Require Import Powerset_facts.
+Require Import Bnaturals_basics.
+Require Import Bnaturals_recfuns.
+Require Import Arith.
+
+Open Local Scope nat_scope.
 
 (**
   * Iterate of a relation

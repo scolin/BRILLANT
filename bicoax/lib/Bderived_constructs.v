@@ -19,7 +19,10 @@
 
 (* Library of definitions for set theory *)
 
-Require Export Bbasic.
+Require Import Bchapter1.
+Require Import Bbasic.
+Require Import Constructive_sets.
+Require Import Powerset_facts.
 
 (**
   * Definition of derived constructs (mostly notations)

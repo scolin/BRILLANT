@@ -17,8 +17,13 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Brelations.
-Require Export Bnaturals_iterate.
+Require Import Bchapter2.
+Require Import Bgeneralized_union_inter.
+Require Import Bfixpoints.
+Require Import Bnaturals_iterate.
+Require Import Arith.
+
+Open Local Scope nat_scope.
 
 (**
   * Transitive closures (reflexive and not) of a relation

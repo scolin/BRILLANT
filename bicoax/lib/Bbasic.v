@@ -17,13 +17,13 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-
-Require Export Bchapter1.
 Require Export Ensembles.
-Require Export Classical_sets.
 Require Export Finite_sets.
-Require Export Powerset_facts.
-Require Export ClassicalEpsilon.
+Require Export Powerset.
+Require Import Classical_sets.
+Require Import Powerset_facts.
+Require Import ClassicalEpsilon.
+Require Import Bchapter1.
 
 (**
   * Definition of basic notations

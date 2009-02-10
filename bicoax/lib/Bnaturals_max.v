@@ -18,7 +18,17 @@
 *)
 
 
-Require Export Bnaturals_ensembles.
+Require Import Bchapter1.
+Require Import Bchapter2.
+Require Import Powerset_facts.
+Require Import Bgeneralized_union_inter.
+Require Import Bfinite_subsets.
+Require Import Finite_sets_facts.
+Require Import Bnaturals_basics.
+Require Import Bnaturals_ensembles.
+Require Import Arith.
+
+Open Local Scope nat_scope.
 
 (**
   * Maximum: definitions

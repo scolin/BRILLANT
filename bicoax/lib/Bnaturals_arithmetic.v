@@ -17,8 +17,13 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bnaturals_recfuns.
-Require Export coq_missing_arith.
+Require Import Bchapter2.
+Require Import Bnaturals_basics.
+Require Import Bnaturals_recfuns.
+Require Import Arith.
+Require Import coq_missing_arith.
+
+Open Local Scope nat_scope.
 
 (**
   * Pure BBook version of arithmetic operations: definitions

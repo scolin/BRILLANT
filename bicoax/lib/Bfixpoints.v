@@ -18,8 +18,8 @@
 *)
 
 
-Require Export Bchapter2.
-Require Export Bgeneralized_union_inter.
+Require Import Bchapter2.
+Require Import Bgeneralized_union_inter.
 
 (**
   * Fixpoints: definitions

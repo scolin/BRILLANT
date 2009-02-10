@@ -17,9 +17,17 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bnaturals_arithmetic.
-Require Export Bnaturals_min.
-Require Export coq_missing_arith.
+Require Import Bchapter1.
+Require Import Bchapter2.
+Require Import Constructive_sets.
+Require Import Bnaturals_basics.
+Require Import Bnaturals_min.
+Require Import Arith.
+Require Import Euclid.
+Require Import coq_missing_arith.
+Require Import Bnaturals_arithmetic.
+
+Open Local Scope nat_scope.
 
 (**
   * Pure BBook version of inverse arithmetic operations

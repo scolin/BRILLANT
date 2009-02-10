@@ -12,7 +12,7 @@
   Note: all modules loaded do not appear in the header of this file but are put
   throughout it, grep for "Require"
   *)
-Require Export Arith.
+Require Import Arith.
 
 (**
   * Addition
@@ -185,7 +185,7 @@ Qed.
 
 (** This part shall go into Euclid.v *)
 
-Require Export Euclid.
+Require Import Euclid.
 
 (**
   * Division
@@ -435,8 +435,6 @@ Qed.
   *)
 
 (** This part should go into Arith/Log.v *)
-
-Require Export Wf_nat.
 
 Lemma nat_log_inf :
   forall m, m > 1 ->

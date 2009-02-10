@@ -17,11 +17,19 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bfinite_subsets.
-Require Export Bgeneralized_union_inter.
-Require Export Bnaturals_basics.
-Require Export Bnaturals_min.
-Require Export Bnaturals_iterate.
+Require Import Bchapter1.
+Require Import Bchapter2.
+Require Import Constructive_sets.
+Require Import Classical_sets.
+Require Import Bgeneralized_union_inter.
+Require Import Bfinite_subsets.
+Require Import Finite_sets_facts.
+Require Import Bnaturals_basics.
+Require Import Bnaturals_min.
+Require Import Bnaturals_iterate.
+Require Import Arith.
+
+Open Local Scope nat_scope.
 
 (**
   * Cardinal

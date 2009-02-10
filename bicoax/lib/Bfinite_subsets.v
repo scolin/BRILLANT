@@ -17,10 +17,9 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-
-Require Export Bfunctions.
-Require Export Bfixpoints.
-Require Export Infinite_sets.
+Require Import Bchapter2.
+Require Import Bfixpoints.
+Require Import Infinite_sets.
 
 (**
   * Finite subsets: definitions

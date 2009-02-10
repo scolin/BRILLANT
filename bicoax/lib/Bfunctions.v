@@ -17,7 +17,8 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Brelations.
+Require Import Bbasic.
+Require Import Brelations.
 
 (**
   * Functions: first series definitions

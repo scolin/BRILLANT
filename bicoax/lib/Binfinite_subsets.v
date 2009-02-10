@@ -17,8 +17,10 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-
-Require Export Bfinite_subsets.
+Require Import Bchapter1.
+Require Import Bchapter2.
+Require Import Bfinite_subsets.
+Require Import Finite_sets_facts.
 
 (**
   * Infinite and finite sets: definitions

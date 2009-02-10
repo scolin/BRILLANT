@@ -17,7 +17,7 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bbasic.
+Require Import Bbasic.
 
 (**
   reflexivity of inclusion, BBook: section 2.1.3, p.62, array 2, row 1

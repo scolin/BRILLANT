@@ -17,9 +17,15 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Import Bchapter1.
+Require Import Bchapter2.
+Require Import Bfinite_subsets.
+Require Import Binfinite_subsets.
+Require Import Infinite_sets.
+Require Import Bfixpoints.
+Require Import Arith.
 
-Require Export Binfinite_subsets.
-Require Export Arith.
+Open Local Scope nat_scope.
 
 (**
   This library will just be used for BBook validation purposes: it

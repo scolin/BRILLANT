@@ -17,7 +17,11 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bfunctions.
+Require Import Bchapter1.
+Require Import Bbasic.
+Require Import Bderived_constructs.
+Require Import Brelations.
+Require Import Bfunctions.
 
 Open Scope eB_scope.
 

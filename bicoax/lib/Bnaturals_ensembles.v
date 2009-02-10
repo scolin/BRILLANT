@@ -17,8 +17,13 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Import Bchapter2.
+Require Import Bfinite_subsets.
+Require Import Constructive_sets.
+Require Import Finite_sets_facts.
+Require Import Bnaturals_basics.
 
-Require Export Bnaturals_basics.
+Open Local Scope nat_scope.
 
 (**
   * Sets of natural numbers: from pure BBook representation to Coq's nat representation

@@ -17,8 +17,15 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Import Bchapter1.
+Require Import Bchapter2.
+Require Import Classical_sets.
+Require Import Bgeneralized_union_inter.
+Require Import Bnaturals_basics.
+Require Import Bnaturals_ensembles.
+Require Import Arith.
 
-Require Export Bnaturals_ensembles.
+Open Local Scope nat_scope.
 
 (**
   * Minimum: definitions
@@ -404,7 +411,7 @@ Qed.
   * Strong induction principle
   *)
 
-Require Export Wf_nat.
+Require Import Wf_nat.
 
 (** Now the strong induction principle is terribly easy to prove :-) *)
 
