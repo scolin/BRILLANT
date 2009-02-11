@@ -124,6 +124,14 @@ red; intros x H.
 inversion H; exact BBook_zero_in_N.
 Qed.
 
+Theorem BBook_Z_decomposition_simple: BBook_Z = Union BBook_Z1 BBook_N.
+Proof.
+unfold BBook_Z1.
+rewrite commutativity_1.
+symmetry; apply excluded_middle_1.
+exact BBook_N_included_in_BBook_Z.
+Qed.
+
 Lemma BBook_Z1_included_in_BBook_Z: Included BBook_Z1 BBook_Z.
 Proof.
 red; intros x H; induction H; assumption.
@@ -398,17 +406,145 @@ destruct H0.
 destruct s.
 refine Z0.
 refine (Zopp (Z_of_nat (nat_of_BBook_N (uminus_un x H)))).
-refine (Z_of_nat (nat_of_BBook_N (uminus_un x H))).
+refine (Z_of_nat (nat_of_BBook_N x)).
 Defined.
 
-(*
-Theorem valid_uminus:forall (x: Ensemble BIG_type) (H: In BBook_Z x),
+Theorem valid_uminus_BBook:forall (x: Ensemble BIG_type) (H: In BBook_Z x),
   Z_of_BBook_Z (uminus_un x H) (uminus_in_Z x H) = Zopp (Z_of_BBook_Z x H).
 Proof.
 intros x H.
 assert (In BBook_Z x); [ assumption | intros ].
-rewrite BBook_Z_decomposition in H0.
-induction H0.
-
+unfold Z_of_BBook_Z.
+destruct (BBook_Z_dec x H).
+destruct (BBook_Z_dec (uminus_un x H) (uminus_in_Z x H)).
+destruct s.
+simpl.
+destruct s0.
+reflexivity.
+assert ((uminus_un x H)  = BBook_zero).
+unfold uminus_un.
+symmetry; apply identifying_app.
+rewrite e.
+exact uminus_zero.
+rewrite H1 in i; destruct i.
+generalize BBook_zero_in_N; intros; contradiction.
+destruct s0.
+assert (x = BBook_zero).
+generalize uminus_total_bijection; intros.
+inversion H1.
+inversion H3.
+inversion H5.
+apply H9 with BBook_zero.
+rewrite <- e; apply app_trivial_property.
+exact uminus_zero.
+destruct i.
+rewrite H1 in H3.
+generalize BBook_zero_in_N; intros; contradiction.
+generalize (uminus_in_N1 x i); intros.
+assert (uminus_un x H = uminus_un x (BZ_of_Z1 x i)).
+generalize uminus_total_bijection; intros.
+inversion H2.
+inversion H3.
+inversion H6.
+apply H10 with x; apply app_trivial_property.
+rewrite <- H2 in H1.
+destruct i0; destruct H1; contradiction.
+destruct s.
+assert ((uminus_un x H)  = BBook_zero).
+unfold uminus_un.
+symmetry; apply identifying_app.
+rewrite e.
+exact uminus_zero.
+rewrite H1 in i; destruct i.
+absurd (In (Singleton BBook_zero) BBook_zero); intuition.
+rewrite Zopp_involutive; reflexivity.
+destruct (BBook_Z_dec (uminus_un x H) (uminus_in_Z x H)).
+destruct s.
+assert (x = BBook_zero).
+generalize uminus_total_bijection; intros.
+inversion H1.
+inversion H3.
+inversion H5.
+apply H9 with BBook_zero.
+rewrite <- e; apply app_trivial_property.
+exact uminus_zero.
+rewrite H1 in i; destruct i.
+absurd (In (Singleton BBook_zero) BBook_zero); intuition.
+assert (In BBook_N x); [ destruct i; assumption | ].
+generalize (double_uminus x H1); intros.
+simpl in H2.
+replace (uminus_un (uminus_un x H) (uminus_in_Z x H)) with
+  (uminus_un (uminus_un x (BZ_of_N x H1)) (uminus_in_Z x (BZ_of_N x H1))).
+rewrite H2; reflexivity.
+unfold uminus_un in H2 |- *.
+symmetry; apply identifying_app.
+replace (app uminus x (app_uminus_Z x (BZ_of_N x H1))) with
+  (app uminus x (app_uminus_Z x H)).
+apply app_trivial_property.
+apply irrelevant_applicability.
+generalize (uminus_in_Z1 x i); intros.
+assert (uminus_un x H = uminus_un x (BZ_of_N1 x i)).
+generalize uminus_total_bijection; intros.
+inversion H2.
+inversion H3.
+inversion H6.
+apply H10 with x; apply app_trivial_property.
+rewrite <- H2 in H1.
+destruct i0; destruct H1; contradiction.
 Qed.
-*)
+
+Theorem positive_in_BBook_N1: forall (p: positive), In BBook_N1 (BBook_N_of_nat (nat_of_P p)).
+Proof.
+intros p.
+constructor; [ apply In_BBook_nat_coercion | ].
+assert (nat_of_P p <> 0%nat).
+destruct (ZL4 p).
+rewrite H; discriminate.
+intros H0; apply H.
+inversion H0.
+apply valid_nat_eq_r.
+rewrite <- BBook_zero_nat_zero; symmetry; assumption.
+Qed.
+
+Theorem Zcoercion_in_BBook_Z: forall (x:Z), In BBook_Z (BBook_Z_of_Z x).
+Proof.
+intros x.
+rewrite BBook_Z_decomposition_simple.
+induction x; simpl.
+right; apply BBook_zero_in_N.
+right; apply In_BBook_nat_coercion.
+left.
+generalize (positive_in_BBook_N1 p); intros.
+generalize (uminus_in_Z1 (BBook_N_of_nat (nat_of_P p)) H); intros.
+assert (
+  (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N1 (BBook_N_of_nat (nat_of_P p)) H))
+  = (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N (BBook_N_of_nat (nat_of_P p)) (In_BBook_nat_coercion (nat_of_P p))))
+).
+apply irrelevant_applicability.
+rewrite <- H1; assumption.
+Qed.
+
+Theorem valid_uminus_Z:forall (x: Z),
+  BBook_Z_of_Z (Zopp x) = uminus_un (BBook_Z_of_Z x) (Zcoercion_in_BBook_Z x).
+Proof.
+intros x.
+induction x.
+simpl.
+unfold uminus_un; apply identifying_app; exact uminus_zero.
+simpl.
+unfold uminus_un; apply identifying_app; apply app_trivial_property.
+simpl.
+generalize (positive_in_BBook_N1 p); intros H.
+assert (In BBook_N (BBook_N_of_nat (nat_of_P p))); [ destruct H; assumption | ].
+generalize (double_uminus (BBook_N_of_nat (nat_of_P p)) H0); intros H1.
+simpl in H1.
+rewrite <- H1 at 1.
+unfold uminus_un at 3; apply identifying_app.
+assert (
+  (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N (BBook_N_of_nat (nat_of_P p)) (In_BBook_nat_coercion (nat_of_P p))))
+  = (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N (BBook_N_of_nat (nat_of_P p)) H0))
+).
+unfold uminus_un at 2; apply identifying_app.
+apply app_trivial_property.
+rewrite H2; apply app_trivial_property.
+Qed.
