@@ -28,6 +28,9 @@ TODO:
 TODO:
 - Natural logarithms (equivalence with the BBook, mostly)
 - Integer arithmetics (needed for BBook checking)
+- Redo natural-dependent definitions (iterate, cardinal, etc)
+  using integers (the BN construct corresponding to positive or null
+  integers)
 - Sequences & theorems
 - Trees (general, labelled and binary) & theorems
 - Well-foundation of relations
