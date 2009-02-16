@@ -50,24 +50,24 @@ Open Scope Z_scope.
 Definition MAXINT := 2147483647.
 Definition MININT := -2147483648.
 
-Inductive BN: Ensemble Z :=
-  NATURAL_intro: forall (x: Z), x >= 0 -> BN x.
+Definition BN: Ensemble Z := Comprehension (fun x => x >= 0).
+Transparent BN.
 Notation "'ℕ'" := BN (at level 6): eB_scope.
 
-Inductive BN1: Ensemble Z :=
-  NATURAL1_intro: forall (x: Z), x > 0 -> BN1 x.
+Definition BN1: Ensemble Z := Comprehension (fun x => x > 0).
+Transparent BN1.
 Notation "'ℕ1'" := BN1 (at level 6): eB_scope. (* or ℕ₁ *)
 
-Inductive interval (x y:Z): Ensemble Z :=
-  interval_intro: forall (z: Z), x <= z -> z <= y -> interval x y z.
+Definition interval (x y:Z) := Comprehension (fun z => x <= z /\ z <= y).
+Transparent interval.
 Notation "x ‥ y" := (interval x y) (at level 41, no associativity): eB_scope.
 
-Inductive BConcreteNaturals: Ensemble Z :=
-  NAT_intro: forall (x: Z), 0 <= x -> x <= MAXINT -> BConcreteNaturals x.
+Definition BConcreteNaturals := interval 0 MAXINT.
+Transparent BConcreteNaturals.
 Notation "'NAT'" := BConcreteNaturals (at level 6): eB_scope.
 
-Inductive BConcreteNaturals1: Ensemble Z :=
-  NAT1_intro: forall (x: Z), 0 < x -> x <= MAXINT -> BConcreteNaturals1 x.
+Definition BConcreteNaturals1 := interval 1 MAXINT.
+Transparent BConcreteNaturals1.
 Notation "'NAT1'" := BConcreteNaturals1 (at level 6): eB_scope.
 
 Definition BZ:=Full_set Z.
@@ -75,6 +75,11 @@ Notation "'ℤ'" := BZ (at level 6): eB_scope.
 
 Definition BConcreteIntegers: Ensemble Z:=interval MININT MAXINT.
 Notation "'INT'" := BConcreteIntegers (at level 6): eB_scope.
+
+Theorem inhabited_Z: inhabited Z.
+Proof.
+exact (inhabits Z0).
+Qed.
 
 (**
   *** Integers: uminus definition
