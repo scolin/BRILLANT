@@ -1,0 +1,15 @@
+
+Requirements:
+- make
+- coq 8.2 rc2
+
+Installing:
+- If you read this file, it means you downloaded it and decompressed it, so
+  this step is done
+- cd lib
+- make
+- To build the doc, "make html" (it will do the previous step if not done)
+
+There is no command to install the compiled files in Coq-reachable
+directories at the moment.
+
