@@ -70,6 +70,39 @@ Inductive range (U V: Type) (p: Ensemble (U*V)): Ensemble V :=
 Implicit Arguments range [U V].
 
 (**
+  total relation, Rodin D7: section 5.6, p.94(19), array 1, row 4
+  *)
+Inductive total_relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  total_rel_intro: forall (r: Ensemble (U*V)),
+    In (relation u v) r ->
+    (forall (x: U), In u x -> (exists y, In r (x,y))) ->
+    total_relation U V u v r.
+Implicit Arguments total_relation [U V].
+Notation "x ⇤ y" := (total_relation x y) (at level 66, right associativity): eB_scope.
+
+(**
+  surjective relation, Rodin D7: section 5.6, p.94(19), array 1, row 5
+  *)
+Inductive surjective_relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  surjective_rel_intro: forall (r: Ensemble (U*V)),
+    In (relation u v) r ->
+    (forall (y: V), In v y -> (exists x, In r (x,y))) ->
+    surjective_relation U V u v r.
+Implicit Arguments surjective_relation [U V].
+Notation "x ⇥ y" := (surjective_relation x y) (at level 66, right associativity): eB_scope.
+
+(**
+  total surjective relation, Rodin D7: section 5.6, p.94(19), array 1, row 6
+  *)
+Inductive total_surjective_relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) :=
+  total_surj_rel_intro: forall (r: Ensemble (U*V)),
+    In (total_relation u v) r ->
+    In (surjective_relation u v) r ->
+    total_surjective_relation U V u v r.
+Implicit Arguments total_surjective_relation [U V].
+Notation "x ↹ y" := (total_surjective_relation x y) (at level 66, right associativity): eB_scope.
+
+(**
   composition, BBook: section 2.4.1, p.78, array 1, row 5-6
   *)
 Inductive composition (U V W: Type) (p: Ensemble (U * V)) (q: Ensemble (V * W)): Ensemble (U*W) :=
@@ -255,6 +288,58 @@ inversion H3.
 constructor.
 exists x0.
 intuition.
+Qed.
+
+(**
+  total relation, Rodin D7: section 5.6, p.94(19), array 1, row 4
+  *)
+Theorem valid_total_relation:  forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (r: Ensemble (U*V)),
+  In (total_relation u v) r <-> In (relation u v) r /\ domain r = u.
+Proof.
+intros U V u v r.
+split; intros.
+induction H as [ r H H0 ].
+split; [ intuition | ].
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+destruct H1 as [ x H1 ].
+destruct H1 as [ b H1 ].
+do 2 (induction H); specialize (H (x,b) H1); inversion H; assumption.
+specialize (H0 x H1); constructor; assumption.
+constructor; [ intuition | ].
+destruct H as [ H H0 ].
+rewrite <- H0; intros x H1; destruct H1; assumption.
+Qed.
+
+(**
+  surjective relation, Rodin D7: section 5.6, p.94(19), array 1, row 5
+  *)
+Theorem valid_surjective_relation:  forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (r: Ensemble (U*V)),
+  In (surjective_relation u v) r <-> In (relation u v) r /\ range r = v.
+Proof.
+intros U V u v r.
+split; intros.
+induction H as [ r H H0 ].
+split; [ intuition | ].
+apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
+destruct H1 as [ x H1 ].
+destruct H1 as [ a H1 ].
+do 2 (induction H); specialize (H (a,x) H1); inversion H; assumption.
+specialize (H0 x H1); constructor; assumption.
+constructor; [ intuition | ].
+destruct H as [ H H0 ].
+rewrite <- H0; intros x H1; destruct H1; assumption.
+Qed.
+
+(**
+  total surjective relation, Rodin D7: section 5.6, p.94(19), array 1, row 6
+  *)
+Theorem valid_total_surjective_relation:  forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (r: Ensemble (U*V)),
+  In (total_surjective_relation u v) r <-> In (total_relation u v) r /\ In (surjective_relation u v) r.
+Proof.
+intros U V u v r.
+split.
+intros H; destruct H; intuition.
+intros; constructor; intuition.
 Qed.
 
 (**
