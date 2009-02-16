@@ -59,7 +59,7 @@ Qed.
 (**
   An example of proof obligations resolutions for the following well-known "toy" B
   project (displayed here with a mix of Unicode and ASCII characters):
-
+<<
 MACHINE LittleExample
 VARIABLES y
 INVARIANT y ∈  FIN1(ℕ1)
@@ -88,6 +88,10 @@ m <-- maximum =
      PRE z /= 0
      THEN m :=z
      END
+>>
+
+Granted, the proof is not especially top-notch but it shows it is feasible and it gives
+an idea of what theorems or tactics might be needed.
   *)
 
 Theorem LittleExample_init: In (Power_finite BN1) (Empty_set _).
@@ -280,4 +284,257 @@ left.
 intros H5; contradiction.
 unfold Add; rewrite commutativity_1; apply neutral_element_1.
 red; intros x H1; destruct H1; do 3 red; intuition.
+Qed.
+
+(** Another example, a stack:
+<<
+MACHINE stack(stack_size)
+DEFINITIONS empty == stack_top = 0
+CONSTRAINTS
+  stack_size : NAT & stack_size >= 1 & stack_size <= MAXINT
+VISIBLE_VARIABLES
+  the_stack, stack_top
+INVARIANT
+  the_stack : (1..stack_size)-->NAT &
+  stack_top : NAT & stack_top >= 0 & stack_top <= stack_size
+INITIALISATION
+  the_stack :: (1..stack_size) --> NAT || stack_top := 0
+OPERATIONS
+  flag <-- is_empty = flag := bool(empty);
+
+  push(addval) =
+  PRE stack_top < stack_size & addval : NAT
+  THEN
+  stack_top := stack_top + 1 ||
+  the_stack(stack_top + 1) := addval
+  END;
+
+  pop =
+  PRE not (empty)
+  THEN
+  stack_top := stack_top -1
+  END;
+
+  result <-- top =
+  PRE not (empty)
+  THEN
+  result := the_stack(stack_top)
+  END
+END
+
+IMPLEMENTATION stack_1(stack_size)
+DEFINITIONS empty == stack_top = 0
+REFINES stack
+INITIALISATION
+  the_stack := (1..stack_size)*{0};
+  stack_top := 0
+OPERATIONS
+  flag <-- is_empty = flag := bool(empty);
+
+  push(addval) =
+  BEGIN
+  stack_top := stack_top + 1 ;
+  the_stack(stack_top) := addval
+  END;
+
+  pop =
+  BEGIN
+  stack_top := stack_top -1
+  END;
+  result <-- top =
+  BEGIN
+  result := the_stack(stack_top )
+  END
+>>
+  *)
+
+Theorem stack_init: forall stack_size,
+  (In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT) ->
+  (forall the_stack', In (total_function (interval 1 stack_size) BN) the_stack' ->
+  In (total_function (interval 1 stack_size) BN) the_stack' /\
+  In BN 0 /\ 0 >= 0 /\ 0 <= stack_size).
+Proof.
+intros.
+intuition.
+do 3 red; intuition.
+Qed.
+
+Theorem stack_Op_is_empty: forall stack_size the_stack stack_top,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+->
+In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size.
+Proof.
+intuition.
+Qed.
+
+Theorem stack_Op_push: forall stack_size the_stack stack_top addval,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ stack_top < stack_size /\ In BN addval
+->
+  In (total_function (interval 1 stack_size) BN) (override the_stack (Singleton (stack_top+1, addval)))
+/\ In BN (stack_top + 1) /\ (stack_top + 1) >= 0 /\ (stack_top + 1) <= stack_size.
+Proof.
+intros.
+decompose [and] H.
+split.
+apply Membership_laws_26.
+split; [ assumption | ].
+apply Membership_laws_50.
+split; [ | assumption ].
+do 3 red; intuition.
+split.
+do 3 red; intuition.
+intuition.
+Qed.
+
+Theorem stack_Op_pop: forall stack_size the_stack stack_top,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ ~(stack_top = 0)
+->In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN (stack_top-1) /\ (stack_top-1) >= 0 /\ (stack_top-1) <= stack_size.
+Proof.
+intros.
+decompose [and] H.
+split; [ intuition | ].
+split; [ | intuition ].
+do 3 red; intuition.
+Qed.
+
+
+Theorem stack_Op_result: forall stack_size the_stack stack_top,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ ~(stack_top = 0)
+->In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size.
+Proof.
+intuition.
+Qed.
+
+(** Here I assumed the unmentioned invariant is equivalent to TRUE *)
+Theorem stack_1_init: forall stack_size,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+->
+  ~
+  (forall the_stack', In (total_function (interval 1 stack_size) BN) the_stack' ->
+  (~True)).
+Proof.
+intros.
+apply ex_not_not_all.
+exists (times (interval 1 stack_size) (Singleton 0)).
+intros H0; apply H0.
+constructor.
+constructor.
+do 2 constructor.
+red; intros x H1; induction H1.
+constructor; [ assumption | ].
+destruct H2; do 3 red; intuition.
+intros.
+inversion H1; inversion H2.
+destruct H6; destruct H10; reflexivity.
+apply Equality_laws_dom_18.
+intros H1.
+assert (Same_set Z (Singleton 0) (Empty_set Z)); [ rewrite H1; intuition | ].
+destruct H2.
+assert (In (Singleton 0) 0); [ intuition | ].
+specialize (H2 0 H4); contradiction.
+tauto.
+Qed.
+
+(*
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ True
+/\
+->
+...
+/\
+[Vn']
+~[Vn-1]
+(~(True /\ u = u'))
+*)
+
+Theorem stack_1_Op_is_empty: forall stack_size the_stack stack_top,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ True (* absent In *)
+/\ True (* absent Q1 *)
+->
+True (* absent Qn *)
+/\ (
+  stack_top = 0 ->
+  ~(stack_top = 0 -> (~(True /\ true = true)) /\ ~(stack_top = 0) -> (~(True /\ false = true)))
+/\
+  ~(stack_top = 0) ->
+  ~(stack_top = 0 -> (~(True /\ true = false)) /\ ~(stack_top = 0) -> (~(True /\ false = false)))
+).
+Proof.
+intuition.
+Qed.
+
+Theorem stack_1_Op_push: forall stack_size the_stack stack_top addval,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ True
+/\ stack_top < stack_size /\ In BN addval
+->
+True
+/\ ~~True.
+Proof.
+intros.
+intuition.
+Qed.
+
+Theorem stack_1_Op_pop: forall stack_size the_stack stack_top,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ True
+/\ ~(stack_top = 0)
+->
+True
+/\ ~~True.
+Proof.
+intros.
+intuition.
+Qed.
+
+(**
+  This PO, although simple, illustrates the modification brought by our definition
+  of functional application. Here the domain and codomain of H are exactly the ones
+  we need, but it remains to see if typechecking and proof obligations generation will
+  allow us to be as precise. For instance, (In (partial_function BZ BZ) the_stack) could
+  have been generated. It would have been correct, but a bit more difficult to prove. Tactics
+  for functional application would help in this context.
+  *)
+Theorem stack_1_Op_result: forall stack_size the_stack stack_top,
+  In BN stack_size /\ stack_size >= 1 /\ stack_size <= MAXINT
+/\ In (total_function (interval 1 stack_size) BN) the_stack
+/\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size
+/\ True
+/\ ~(stack_top = 0)
+->
+exists H:(In (partial_function (interval 1 stack_size) BN) the_stack /\ In (domain the_stack) stack_top),
+( True
+/\ ~(~(True /\ app the_stack stack_top H = app the_stack stack_top H))).
+Proof.
+intros.
+assert (In (partial_function (interval 1 stack_size) BN) the_stack /\ In (domain the_stack) stack_top).
+decompose [and] H.
+destruct H3.
+split; [ assumption | ].
+rewrite H8; do 3 red; intuition.
+exists H0.
+intuition.
 Qed.
