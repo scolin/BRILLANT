@@ -18,7 +18,7 @@
 *)
 
 Require Import ZArith.
-Require Import Bintegers_definitions.
+Require Import Bintegers_basics.
 
 (**
   * Integers: old theorems inherited from BPhoX

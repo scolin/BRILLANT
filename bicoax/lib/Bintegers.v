@@ -17,5 +17,27 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Bintegers_definitions.
+Require Export Bintegers_basics.
+Require Export Bintegers_ensembles.
+Require Export Bintegers_min.
+Require Export Bintegers_max.
+Require Export Bintegers_arithmetic.
+Require Export Bintegers_arithmetic_inv.
+Require Export Bintegers_arithmetic_Z.
+Require Export Bintegers_arithmetic_inv_Z.
+Require Export Bintegers_iterate.
+Require Export Bintegers_cardinal.
 Require Export Bintegers_props.
+
+(* 
+  List of operators to convert from N to Z (also in the BBook):
+  N elements
+  comparisons (<=, <, >=, >)
+  ensembles
+  min & max
+  plus, mult, exp
+  minus, div (mod ?)
+List of operators to convert from nat to BN:
+  iterate (note: it could be made that iterate (-n) is ~(iterate n), it seems natural
+  Bcardinal
+*)
