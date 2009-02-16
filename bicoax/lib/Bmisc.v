@@ -54,3 +54,65 @@ split.
 apply empty_datatype; intuition.
 apply Included_Empty.
 Qed.
+
+(**
+  An example of proof obligations resolutions for the following well-known "toy" B
+  project (displayed here with a mix of Unicode and ASCII characters):
+
+MACHINE LittleExample
+VARIABLES y
+INVARIANT y ∈  FIN1(ℕ1)
+INITIALISATION y := ∅
+OPERATIONS
+  read(n) =
+     PRE n  ∈ ℕ1
+     THEN y :=y ∪{n}
+     END;
+m <-- maximum =
+     PRE  y /= ∅
+     THEN m :=max(y)
+     END
+
+REFINEMENT LittleExample1
+REFINES LittleExample
+VARIABLES z
+INVARIANT z = max(y ∪ {0})
+INITIALISATION z :=0
+OPERATIONS
+  read(n) =
+     PRE n  ∈ ℕ1
+     THEN z :=max({z,n})
+     END;
+m <-- maximum =
+     PRE z /= 0
+     THEN m :=z
+     END
+  *)
+
+(*
+Theorem LittleExample_init: In (Power_Finite BN1) (Empty_set _).
+
+Theorem LittleExample_Op_read: forall n y,
+  In (Power_Finite BN1) y /\ In BN1 n -> In (Power_Finite BN1) (Union y (Singleton n)).
+
+Theorem LittleExample_Op_maximum: forall y,
+  In (Power_Finite BN1) y /\ y <> (Empty_set _) -> In (Power_Finite BN1) y.
+
+Theorem LittleExample1_init: ~~(0 = Bmax (Union (Empty_set _) (Singleton 0))).
+
+Theorem LittleExample1_Op_read: forall y z n,
+  In (Power_Finite BN1) y /\ z = Bmax (Union y (Singleton 0))
+  /\ In BN1 n
+->
+  In BN1 n /\
+  ~~((Bmax ({= z, n =})) = Bmax (Union (Union y (Singleton n)) (Singleton 0))).
+
+Theorem LittleExample1_Op_maximum: forall y z m,
+  In (Power_Finite BN1) y /\ z = Bmax (Union y (Singleton 0))
+  /\ y <> (Empty_set _)
+-> z <> 0 /\
+  ~~(z = Bmax (Union y (Singleton 0)) /\ Bmax y = z).
+*)
+
+
+
