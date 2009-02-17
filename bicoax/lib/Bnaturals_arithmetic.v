@@ -18,6 +18,7 @@
 *)
 
 Require Import Bchapter2.
+Require Import Bfinite_subsets.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_recfuns.
 Require Import Arith.
@@ -34,6 +35,17 @@ Open Local Scope nat_scope.
   exactly a triple but rather a relation parameterized by a natural
   number. At least this modelization is easier
   *)
+
+Theorem total_BBook_succ: In (total_function (Power_finite BIG) (Power_finite BIG)) BBook_succ.
+Proof.
+unfold BBook_succ.
+apply lambda_is_total.
+intros.
+apply augmented_set_in_finite_sets.
+constructor.
+constructor.
+assumption.
+Qed.
 
 Theorem total_BBook_succ2: In (total_function BBook_N BBook_N) (domain_restriction BBook_succ BBook_N).
 Proof.

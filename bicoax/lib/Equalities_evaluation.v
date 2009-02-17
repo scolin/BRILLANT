@@ -373,7 +373,7 @@ Qed.
 (**
   BBook: section 2.6.4, p.115, array 1, row 12
 
-  Note/TODO: typo in the BBook (prj1 is printed, instead of prj2)
+  error: in the BBook, replace prj1 with prj2
   *)
 Theorem Equality_laws_funct_12: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (x: S) (y: T), (x ∈ s ∧ y ∈ t) ⇒(exists applicable_prj2:(In (partial_function (times s t) t) (prj2(s,t)) /\ In (domain (prj2(s,t))) (x,y)), app (prj2(s,t)) (x,y) applicable_prj2 = y).
 Proof.

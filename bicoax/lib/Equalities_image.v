@@ -142,7 +142,7 @@ Qed.
 (**
   BBook: section 2.6.4, p.111, array 1, row 6
 
-  Note/TODO: typo in the BBook, r[u \ v] is actually r[v \ u]
+  error: in the BBook, replace r[u \ v] with r[v \ u]
   *)
 Theorem Equality_laws_image_06: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)) (u: Ensemble S) (v: Ensemble S), (u ⊆ s ∧ r ∈ (s ↔ t) ∧ v ⊆ s) ⇒((u ⩤ r)[v] = r[v ∖ u]).
 Proof.

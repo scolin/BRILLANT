@@ -1,0 +1,51 @@
+This file gathers the BBook errors we are aware of:
+
+- overriding, BBook: section 2.4.2, p.80, array 1, row 2
+
+  Replace "p" with "r" or replace all "r" with "p"
+
+- image, BBook: section 2.4.2, p.80, array 2, row 1
+
+  replace "x" with "a" and "y" with "b", or "a" with "x" and "b" with "y" 
+
+- direct product of total surjections, section 2.6.1, p.96, array 1, row 5
+
+  this theorem is false.
+
+  Counterexample:
+
+  f={(1,a), (2,b), (3, c), (4,c)}
+  g={{(1,alpha), (2,alpha), (3, beta), (4,gamma)}
+  f is a total surjection of 1..4 -> a..c
+  g is a total surjection of 1..4 -> alpha..gamma
+  Their direct product:
+  {1 |-> (a,alpha), 2 |-> (b,alpha), 3 |-> (c,beta), 4 |-> (c,gamma) }
+  is not a surjection over a..c >< alpha..gamma.
+  Indeed, for instance the couple (a,gamma) is in the aforementioned product set,
+  but has no antecedent in 1..4.
+
+  This error looks like a copy/paste mistake.
+
+- direct product of total bijections, section 2.6.1, p.96, array 1, row 6
+
+  error: this theorem is false.
+ 
+  See the point above, the counterexample would be similar
+  This error looks like a copy/paste mistake
+
+- equality law for right composition with a singleton, section 2.6.4, p.104, array 1, row 14
+
+  replace "x ∈ s" with "x ∈ t"
+
+- equality law for image by a domain subtraction, section 2.6.4, p.111, array 1, row 6
+
+  replace "r[u \ v]" with "r[v \ u]"
+
+- equality law for evaluation of what is actually prj2, section 2.6.4, p.115, array 1, row 12
+
+  replace "prj1" with "prj2"
+
+- Peano 4, section 3.5.2, p.148, array 1, row 4
+
+  a universal quantification for m is missing
+

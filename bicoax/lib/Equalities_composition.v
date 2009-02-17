@@ -427,7 +427,7 @@ Qed.
 (**
   BBook: section 2.6.4, p.104, array 1, row 14
 
-  TODO:  probably a few typing errors in the BBook (type of x)
+  error: in the BBook, replace x ∈ s with x ∈ t
   *)
 Theorem Equality_laws_compose_14: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (x: T) (y: U) (r: Ensemble (S*T)), (r ∈ (s ↔ t) ∧ x ∈ t ∧ y ∈ u) ⇒((composition r (Singleton (x↦y)) = r∼[(Singleton x)] × (Singleton y))).
 Proof.

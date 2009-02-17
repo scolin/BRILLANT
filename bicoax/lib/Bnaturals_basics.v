@@ -532,7 +532,7 @@ Qed.
 (**
   Peano 4, BBook: section 3.5.2, p.148, array 1, row 4
 
-  Note/TODO: error - typo for peano 4 ? m is missing in the forall
+  error: in the BBook, a universal quantification for m is missing
   *)
 Theorem BBook_succ_injective: forall (n m: Ensemble BIG_type)
   (in_N_n: In BBook_N n) (in_N_m: In BBook_N m),

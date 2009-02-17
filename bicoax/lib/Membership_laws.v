@@ -784,8 +784,10 @@ Qed.
 (**
   BBook: section 2.6.1, p.96, array 1, row 5
 
-TODO: this theorem is likely to be false.
-Counterexample (to be checked):
+  error: this theorem is false.
+
+  Counterexample:
+
 f={(1,a), (2,b), (3, c), (4,c)}
 g={{(1,alpha), (2,alpha), (3, beta), (4,gamma)}
 f is a total surjection of 1..4 -> a..c
@@ -797,35 +799,17 @@ Indeed, for instance the couple (a,gamma) is in the aforementioned product set,
 but has no antecedent in 1..4.
 
 Theorem Membership_laws_33: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ↠ t) ∧ g ∈ (s ↠ u)) ⇒((f⊗g) ∈ (s ↠ (t×u))).
-Proof.
-intros S T U s t u p q H.
-constructor.
-induction H.
-induction H; induction H0.
-apply Membership_laws_31; intuition.
-constructor.
-induction H.
-induction H; induction H0.
-induction H1; induction H2.
-apply Membership_laws_29; intuition.
-induction H.
-induction H; induction H0.
-induction H1; induction H2.
-induction H; induction H0.
-Qed.
 *)
 
 
 (**
   BBook: section 2.6.1, p.96, array 1, row 6
 
-TODO: this theorem is likely to be false.
-See Membership_laws_33 for an explanation, which would be similar here
+  error: this theorem is false.
+  
+  See Membership_laws_33 for an explanation, which would be similar here
 
 Theorem Membership_laws_34: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⤖ t) ∧ g ∈ (s ⤖ u)) ⇒((f⊗g) ∈ (s ⤖ (t×u))).
-Proof.
-intros; constructor; intuition.
-Qed.
 *)
 
 (**

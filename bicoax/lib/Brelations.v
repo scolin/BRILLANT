@@ -574,6 +574,8 @@ Qed.
 
 (**
   overriding, BBook: section 2.4.2, p.80, array 1, row 2
+
+  error: in the BBook, replace p with r or replace all r with p
   *)
 Theorem valid_override: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (q r: Ensemble (S*T)), In (relation s t) q -> In (relation s t) r -> override q r = (Union (domain_subtraction q (domain r)) r).
 Proof.
@@ -733,6 +735,8 @@ Qed.
 
 (**
   image, BBook: section 2.4.2, p.80, array 2, row 1
+
+  error: in the BBook, replace x with a and y with b, or a with x and b with y (as below)
   *)
 Theorem valid_image2: forall (S T: Type) (s w: Ensemble S) (t: Ensemble T) (r: Ensemble (S*T)), In (relation s t) r -> Included w s -> image r w = (Comprehension (fun y:T => In t y /\ exists x, In w x /\ In r (x,y))).
 Proof.
