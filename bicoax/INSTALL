@@ -1,7 +1,7 @@
 
 Requirements:
 - make
-- coq 8.2 rc2
+- coq 8.2
 
 Installing:
 - If you read this file, it means you downloaded it and decompressed it, so
