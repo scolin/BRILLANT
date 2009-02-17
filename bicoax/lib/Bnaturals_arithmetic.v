@@ -103,6 +103,19 @@ Variable m_in_BBook_N: In BBook_N m.
 
 (**
   definition of plus(m), BBook: section 3.5.7, p.161, array 1, row 1
+
+  This definition is different. Let Bigs be the set of finite subsets of BIG. By definition,
+  succ ∈ Bigs → Bigs (and *not* ℕ → ℕ). This means that the "g" (see section 3.5.6) is a
+  total function Bigs → Bigs. We have "a" (i.e. m in this case) ∈ ℕ but also a ∈ Bigs.
+  Hence the built "f" function is: f ∈ ℕ → Bigs. Hence plus(m) ∈ ℕ → Bigs, hence
+  plus ∈ ℕ →(ℕ → Bigs), at best, which contradicts the desired property for "plus".
+
+  There are two possible fixes for this:
+  - Assess that the codomain of "f" is actually a subset of the definition set of "g", but I
+    think the section 3.5.6 is too general for that. An alternative would be to realize this
+    proof for plus only and from there it should be okay.
+  - Build "plus" upon "ℕ ◁ succ", which is what we did here, hence we can reuse directly
+    the results of section 3.5.6.
   *)
 Definition BBook_plus := BBook_N_f (Ensemble BIG_type) BBook_N m (domain_restriction BBook_succ BBook_N).
 

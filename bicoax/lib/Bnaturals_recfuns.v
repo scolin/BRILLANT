@@ -50,7 +50,7 @@ Definition BBook_genf :=
 (**
   The same definition using nat instead of BBook_N. This is more
   complicated because "pred" is not a function in the sense of the
-  BBook
+  BBook (pred(0) = 0, while in the BBook pred(0) is not defined).
   *)
 Definition nat_genf :=
   lambda (Power_set (times (Full_set nat) s))
@@ -533,8 +533,9 @@ Qed.
 (**
   Theorem 3.5.3, BBook: section 3.5.6, p.160
 
-  Note: this is another version of the expression that (nat_)f is total.
-  TODO: do the exact BBook version
+  Note: this is another version of the expression that (nat_)f is total. The true
+  theorem 3.5.3 relies on a property that is false, hence we do the full proof of
+  totality.
   *)
 Theorem nat_f_is_total: In (total_function (Full_set nat) s) nat_f.
 Proof.
@@ -660,9 +661,9 @@ Qed.
 (**
   Theorem 3.5.3, BBook: section 3.5.6, p.160
 
-  Note: this is another version of the expression that f is total. The
-  proof is supposed to check an older version of the proof.
-  TODO: do the exact BBook version
+  Note: this is another version of the expression that f is total. The true
+  theorem 3.5.3 relies on a property that is false, hence we do the full proof of
+  totality.
   *)
 Theorem BBook_f_is_total_BBook: forall (n: Ensemble BIG_type), In BBook_N n ->
   exists y, In s y /\ In BBook_N_f (n,y) /\ forall (z: S), (In s z /\ In BBook_N_f (n,z) -> z = y).

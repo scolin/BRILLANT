@@ -641,8 +641,86 @@ intros.
 apply H4 with a; intuition.
 Qed.
 
+Theorem total_function_domres_singleton_left: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)),
+  In (total_function s t) f ->
+  (forall (x:S), In s x -> In (total_function (Singleton x) t) (domain_restriction f (Singleton x))).
+Proof.
+intros S T s t f Htotf x Hxs.
+rewrite valid_total_function in Htotf.
+do 2 (red in Htotf).
+destruct Htotf as [ Hpartf Hdomf ].
+rewrite valid_partial_function in Hpartf.
+do 2 (red in Hpartf).
+destruct Hpartf as [ Hrelf Hidf ].
+rewrite valid_total_function; do 2 red.
+split.
+rewrite valid_partial_function; do 2 red.
+split.
+do 2 constructor; red; intros.
+destruct H as [ y z H0 H1 ].
+split; [ assumption | ].
+do 2 (induction Hrelf as [ f Hrelf ]).
+specialize (Hrelf (y,z) H0); inversion Hrelf; assumption.
+red; intros x0 Hcompx.
+destruct Hcompx as [ a b Hcompx ].
+destruct Hcompx as [ b0 Hcompx ].
+destruct Hcompx as [ Hinvfx Hfx ].
+apply Hidf.
+inversion Hinvfx as [ c d Hdomresfx (H0, H1) ].
+inversion Hdomresfx as [ c0 d0 Hf Hsingx (H2, H3) ].
+constructor; exists x.
+destruct Hsingx.
+split; [ constructor; assumption | ].
+destruct Hfx; assumption.
+apply Extensionality_Ensembles; split; red; intros.
+destruct H as [ a H ].
+destruct H as [ b H ].
+inversion H; assumption.
+destruct H.
+rewrite <- Hdomf in Hxs.
+destruct Hxs as [ a Hxs ].
+destruct Hxs as [ b Hxs ].
+constructor; exists b.
+constructor; intuition.
+Qed.
+
 (**
-  TODO: property 2.5.1, property 2.5.2 (done partially somewhere here), property 2.5.3, theorem 2.5.1,
+  error: in the BBook, this implication is likely to be false.
+
+  Counterexample:
+  Let f = {0|-1, 0|-2, 1|-2} and s = {1} and t = {0, 1, 2, ...}.
+  The hypothesis is true:
+  1 ∈ s. {1}◁f ∈ {1} → t ?
+  dom({1}◁f) = {1} hence it is total.
+  ({1}◁f)~; {1}◁f = {2|-1};{1|-2} = {2|-2} ⊆ (id t) hence it is functional
+  {1}◁f ∈ {1} ↔ t ? i.e.
+  {1}◁f ⊆ {1}×t ? {1|-2} ⊆ {1|-0, 1|-1, 1|-2,...} ? Yes
+  Hence we proved that the hypothesis is true. Now, do we have:
+  f ∈ s→ t ?
+  dom(f) = {0,1} ≠ {1} = s. First problem.
+  f~;f = {1|-0, 2|-0, 2|-1};f = {1|-1, 1|-2, 2|-1, 2|-2} ⊈ (id t). Second problem.
+  f ∈ s↔ t ? i.e.
+  {0|-1, 0|-2, 1|-2} ⊆ {1|-0, 1|-1,...} ? No, third problem.
+
+Theorem total_function_domres_singleton_right: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)),
+  (forall (x:S), In s x -> In (total_function (Singleton x) t) (domain_restriction f (Singleton x))) ->
+  In (total_function s t) f.
+  *)
+
+(**
+  property 2.5.1, BBook: section 2.5.1, p.87
+
+  error: likely not true, one implication (right to left, see above) can not be proved
+  Note/TODO: get confirmation from someone else
+
+ Theorem total_function_domres_singleton_left: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)),
+  In (total_function s t) f <->
+  (forall (x:S), In s x -> In (total_function (Singleton x) t) (domain_restriction f (Singleton x))).
+ *)
+
+
+(**
+  TODO: property 2.5.2 (done partially somewhere here), property 2.5.3, theorem 2.5.1,
         theorem 2.5.2, property 2.5.4
   *)
 
