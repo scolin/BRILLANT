@@ -720,7 +720,7 @@ Theorem total_function_domres_singleton_right: forall (S T: Type) (s: Ensemble S
  *)
 
 (**
-  property 2.5.2, BBook: section , p.
+  property 2.5.2, BBook: section 2.5.4, p.91
 
   This illustrates how function application should appear in proof obligations. Other than
   that it was already proved in app_trivial_property
@@ -734,7 +734,7 @@ exists H; apply app_trivial_property.
 Qed.
 
 (**
-  property 2.5.3, BBook: section , p.
+  property 2.5.3, BBook: section 2.5.4, p.92
   *)
 Theorem lambda_is_total_BBook: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> T),
   (forall (x:S), In s x -> In t (E x)) ->
@@ -747,7 +747,7 @@ apply Extensionality_Ensembles; split; red; intros; assumption.
 Qed.
 
 (**
-  theorem 2.5.1, BBook: section , p.
+  theorem 2.5.1, BBook: section 2.5.4, p.92
   *)
 Theorem calculate_lambda: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> T) (V: S),
   (forall (x:S), In s x -> In t (E x)) /\ In s V ->
@@ -768,7 +768,7 @@ Qed.
 
 
 (**
-  Theorem 2.5.2, BBook: section , p.
+  Theorem 2.5.2, BBook: section 2.5.4, p.93
   *)
 Theorem calculate_predicative_lambda: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (P: S -> Prop) (E: S -> T) (V: S),
   (forall (x:S), In s x -> In t (E x)) /\ In s V /\ P V ->
@@ -803,7 +803,7 @@ constructor; [ intuition | reflexivity ].
 Qed.
 
 (**
-  property 2.5.4, BBook: section , p.
+  property 2.5.4, BBook: section 2.5.4, p.93
   *)
 Theorem functional_element_characterisation: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S) (y: T),
   In (partial_function s t) f ->
@@ -822,11 +822,6 @@ destruct H0 as [ H0 H1 ].
 destruct H1 as [ Happ H1 ].
 rewrite H1; apply app_trivial_property.
 Qed.
-
-(**
-  TODO:  refs of the above theorems
-  *)
-
 
 (**
   * Functions: old theorems inherited from BPhoX
