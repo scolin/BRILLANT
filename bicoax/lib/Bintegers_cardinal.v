@@ -17,3 +17,10 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Import Bchapter2.
+Require Import Bnaturals_basics.
+Require Import Bnaturals_cardinal.
+Require Import ZArith.
+
+Definition card (S: Type) (s: Ensemble S) := Z_of_nat (Bcardinal S s).
+

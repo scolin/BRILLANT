@@ -17,3 +17,26 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
+Require Import Bchapter2.
+Require Import Bnaturals_iterate.
+Require Import Bintegers_basics.
+Require Import ZArith.
+
+Open Local Scope nat_scope.
+
+(**
+  * Iterate of a relation
+  *)
+
+(**
+  ** Iterate: definitions
+  *)
+
+Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: Z) {struct n} :=
+  match n with
+  | Z0 => id s
+  | Zpos p => Bnaturals_iterate.iter s r (nat_of_P p)
+  | Zneg p => Brelations.inverse (Bnaturals_iterate.iter s r (nat_of_P p))
+  end.
+Implicit Arguments iter [S].
+
