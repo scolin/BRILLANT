@@ -19,6 +19,7 @@
 
 Require Import Bbasic.
 Require Import Brelations.
+Require Import Binclusion_props.
 
 (**
   * Functions: first series definitions
@@ -718,10 +719,112 @@ Theorem total_function_domres_singleton_right: forall (S T: Type) (s: Ensemble S
   (forall (x:S), In s x -> In (total_function (Singleton x) t) (domain_restriction f (Singleton x))).
  *)
 
+(**
+  property 2.5.2, BBook: section , p.
+
+  This illustrates how function application should appear in proof obligations. Other than
+  that it was already proved in app_trivial_property
+  *)
+Theorem app_trivial_property_BBook: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S),
+  In (partial_function s t) f /\ In (domain f) x ->
+  exists H:(In (partial_function s t) f /\ In (domain f) x), In f (x, app f x H).
+Proof.
+intros S T s t f x H.
+exists H; apply app_trivial_property.
+Qed.
 
 (**
-  TODO: property 2.5.2 (done partially somewhere here), property 2.5.3, theorem 2.5.1,
-        theorem 2.5.2, property 2.5.4
+  property 2.5.3, BBook: section , p.
+  *)
+Theorem lambda_is_total_BBook: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> T),
+  (forall (x:S), In s x -> In t (E x)) ->
+  In (total_function s t) (lambda (fun x => In s x) (fun x => E x)).
+Proof.
+intros S T s t E H.
+replace (fun x => In s x) with s.
+apply lambda_is_total; assumption.
+apply Extensionality_Ensembles; split; red; intros; assumption.
+Qed.
+
+(**
+  theorem 2.5.1, BBook: section , p.
+  *)
+Theorem calculate_lambda: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (E: S -> T) (V: S),
+  (forall (x:S), In s x -> In t (E x)) /\ In s V ->
+  exists H:(In (partial_function s t) (lambda (fun x => In s x) (fun x => E x)) /\ In (domain (lambda (fun x => In s x) (fun x => E x))) V),
+    app (lambda (fun x => In s x) (fun x => E x)) V H = (E V).
+Proof.
+intros S T s t E V H.
+destruct H as [ H H0 ].
+specialize (lambda_is_total_BBook S T s t E H); intros H1.
+inversion H1 as [ f H2 H3 H4 ].
+assert (In (partial_function s t) (lambda (fun x : S => In s x) (fun x : S => E x)) /\
+  In (domain (lambda (fun x : S => In s x) (fun x : S => E x))) V).
+rewrite H3; intuition.
+exists H5.
+symmetry; apply identifying_app.
+constructor; [ assumption | reflexivity ].
+Qed.
+
+
+(**
+  Theorem 2.5.2, BBook: section , p.
+  *)
+Theorem calculate_predicative_lambda: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (P: S -> Prop) (E: S -> T) (V: S),
+  (forall (x:S), In s x -> In t (E x)) /\ In s V /\ P V ->
+  exists H:(In (partial_function s t) (lambda (fun x => In s x /\ P x) (fun x => E x)) /\ In (domain (lambda (fun x => In s x /\ P x) (fun x => E x))) V),
+    app (lambda (fun x => In s x /\ P x) (fun x => E x)) V H = (E V).
+Proof.
+intros S T s t P E V H.
+destruct H as [ H (H0, H1)].
+assert (forall (x:S), In (fun x0 => In s x0 /\ P x0) x -> In t (E x)) as H2.
+intros x H2; red in H2; intuition.
+specialize (lambda_is_total_BBook S T (fun x => In s x /\ P x) t E H2); intros H3.
+inversion H3 as [ f H4 H5 H6 ].
+assert ((fun x => In s x /\ P x) = (fun x => In (fun x0 => In s x0 /\ P x0) x)) as H7.
+apply Extensionality_Ensembles; split; red; intros; assumption.
+assert (In (partial_function s t) (lambda (fun x : S => In s x /\ P x) (fun x : S => E x)) /\
+  In (domain (lambda (fun x : S => In s x /\ P x) (fun x : S => E x))) V)
+  as H8.
+split.
+rewrite <- H7 in H4.
+inversion H4 as [ g H8 H9 H10 ].
+constructor; [ | assumption ].
+do 2 (induction H8).
+do 2 constructor.
+apply inclusion_transitivity with (times (fun x => In s x /\ P x) t).
+assumption.
+red; intros y H11.
+destruct H11 as [ a b H11 H12 ]; red in H11; constructor; intuition.
+rewrite H7; rewrite H5; intuition.
+exists H8.
+symmetry; apply identifying_app.
+constructor; [ intuition | reflexivity ].
+Qed.
+
+(**
+  property 2.5.4, BBook: section , p.
+  *)
+Theorem functional_element_characterisation: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)) (x: S) (y: T),
+  In (partial_function s t) f ->
+  (In f (x,y) <-> (In (domain f) x /\ exists H:(In (partial_function s t) f /\ In (domain f) x), y = app f x H)).
+Proof.
+intros S T s t f x y H.
+split; intros H0.
+
+split; [ constructor; exists y; assumption | ].
+assert (In (partial_function s t) f /\ In (domain f) x) as H1.
+split; [ exact H | constructor; exists y; assumption ].
+exists H1.
+apply identifying_app; assumption.
+
+destruct H0 as [ H0 H1 ].
+destruct H1 as [ Happ H1 ].
+rewrite H1; apply app_trivial_property.
+Qed.
+
+(**
+  TODO:  refs of the above theorems
   *)
 
 
