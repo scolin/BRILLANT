@@ -71,6 +71,22 @@ inversion H2; inversion H3.
 apply H1 with y; intuition.
 Qed.
 
+Theorem Membership_laws_04_bis: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ↣ t)) ⇒(f∼ ∈ (t ⤗ s)).
+Proof.
+intros S T s t f H.
+constructor.
+induction H.
+apply Membership_laws_03; assumption.     
+constructor.
+apply Membership_laws_02; induction H; intuition.
+intros y H0.
+induction H as [ f H H1 ].
+induction H as [ f H H2 ].
+induction H2.
+destruct H0 as [ a H0 ].
+destruct H0 as [ b H0 ]; exists b; constructor; assumption.
+Qed.
+
 (**
   BBook: section 2.6.1, p.95, array 1, row 4
   *)
@@ -97,24 +113,11 @@ constructor.
 generalize (H2 x H3); intros H4.
 induction H4.
 exists x0; constructor; intuition.
+apply Membership_laws_04_bis.
 constructor.
-apply Membership_laws_03.
-constructor.
-induction H; induction H; intuition.
-induction H; induction H0; induction H0; intuition.
-constructor.
-apply Membership_laws_02.
-induction H; induction H0; intuition.
-induction H.
-induction H.
-induction H0.
-induction H0.
-induction H2.
-induction H1.
-intros.
-induction H1.
-induction H1.
-exists x; constructor; intuition.
+destruct H; assumption.
+destruct H as [ f H H0 ].
+destruct H0; assumption.
 Qed.
 
 (**
