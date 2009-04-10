@@ -405,71 +405,93 @@ Qed.
   ** Cardinal: validity
   *)
 
-Theorem Bcardinal_cardinal: forall (S: Type) (s t: Ensemble S),
-  In (Power_finite s) t -> cardinal S t (Bcardinal S t).
+Theorem Bcardinal_cardinal: forall (S: Type) (s: Ensemble S),
+  Finite s -> cardinal S s (Bcardinal S s).
 Proof.
-intros S s t H.
-induction H.
+intros S s H.
 induction H.
 replace (Bcardinal S (Empty_set S)) with O.
 left.
 unfold Bcardinal; apply iota_ind.
-intros.
-induction H.
-symmetry; apply H1.
+intros b H.
+induction H as [ H H0 ].
+symmetry; apply H0.
 left.
 exists O.
 split.
 left.
-intros.
+intros x' H.
 apply cardinal_Empty with S; assumption.
 replace (Bcardinal S (Add S A x)) with (Datatypes.S (Bcardinal S A)).
-right.
-apply IHFinite.
-red; intros; apply H0.
-left; assumption.
-assumption.
+right; assumption.
 unfold Bcardinal at 2; apply iota_ind.
-intros.
-induction H2.
-symmetry; apply H3.
-right.
-apply IHFinite.
-red; intros; apply H0.
-left; assumption.
-assumption.
+intros b H1.
+induction H1 as [ H1 H2 ].
+symmetry; apply H2.
+right; assumption.
 exists (Datatypes.S (Bcardinal S A)).
 split.
-right.
-apply IHFinite.
-red; intros; apply H0.
-left; assumption.
-assumption.
-intros.
+right; assumption.
+intros x' H1.
 apply cardinal_unicity with S (Add S A x).
-right.
-apply IHFinite.
-red; intros; apply H0.
-left; assumption.
-assumption.
+right; assumption.
 assumption.
 Qed.
 
-Theorem Bcardinal_implies_cardinal: forall (S: Type) (s t: Ensemble S) (n: nat),
+Theorem Bcardinal_cardinal_B: forall (S: Type) (s t: Ensemble S),
+  In (Power_finite s) t -> cardinal S t (Bcardinal S t).
+Proof.
+intros S s t H.
+destruct H.
+apply Bcardinal_cardinal; assumption.
+Qed.
+
+Theorem Bcardinal_implies_cardinal: forall (S: Type) (s: Ensemble S) (n: nat),
+  Finite s -> Bcardinal S s = n -> cardinal S s n.
+Proof.
+intros S s n H H0.
+rewrite <- H0; apply Bcardinal_cardinal.
+assumption.
+Qed.
+
+Theorem Bcardinal_implies_cardinal_B: forall (S: Type) (s t: Ensemble S) (n: nat),
   In (Power_finite s) t -> Bcardinal S t = n -> cardinal S t n.
 Proof.
 intros S s t n H H0.
-rewrite <- H0; apply Bcardinal_cardinal with s.
+destruct H; apply Bcardinal_implies_cardinal; assumption.
+Qed.
+
+Theorem cardinal_implies_Bcardinal: forall (S: Type) (s: Ensemble S) (n: nat),
+  Finite s -> cardinal S s n -> Bcardinal S s = n.
+Proof.
+intros S s n H H0.
+apply cardinal_unicity with S s.
+apply Bcardinal_cardinal; assumption.
 assumption.
 Qed.
 
-Theorem cardinal_implies_Bcardinal: forall (S: Type) (s t: Ensemble S) (n: nat),
+Theorem cardinal_implies_Bcardinal_B: forall (S: Type) (s t: Ensemble S) (n: nat),
   In (Power_finite s) t -> cardinal S t n -> Bcardinal S t = n.
 Proof.
 intros S s t n H H0.
-apply cardinal_unicity with S t.
-apply Bcardinal_cardinal with s; assumption.
-assumption.
+destruct H.
+apply cardinal_implies_Bcardinal; assumption.
+Qed.
+
+Theorem Bcardinal_O: forall (U: Type), Bcardinal U (Empty_set U) = 0%nat.
+Proof.
+intros U.
+apply cardinal_implies_Bcardinal; left.
+Qed.
+
+Theorem Bcardinal_S: forall (U: Type) (u: Ensemble U) (n: nat),
+  Finite u -> Bcardinal U u = n -> forall (x: U), ~(In u x) -> Bcardinal U (Add U u x) = (S n).
+Proof.
+intros U u n H H0 x H1.
+apply cardinal_implies_Bcardinal.
+right; assumption.
+right; [ | assumption ].
+apply Bcardinal_implies_cardinal; assumption.
 Qed.
 
 (**
@@ -531,10 +553,8 @@ induction H.
 replace (Bcardinal S (Empty_set S)) with O.
 rewrite genfin_iterated_zero; intuition.
 apply cardinal_Empty with S.
-apply Bcardinal_cardinal with s.
-constructor.
+apply Bcardinal_cardinal.
 left.
-red; intros; intuition.
 replace (Bcardinal S (Add S A x)) with (Datatypes.S (Bcardinal S A)).
 rewrite genfin_iterated_succ_end.
 right.
@@ -547,15 +567,11 @@ intuition.
 constructor.
 constructor; [ | constructor ]; intuition.
 unfold Add; rewrite commutativity_1; reflexivity.
-symmetry; apply cardinal_implies_Bcardinal with s.
-constructor.
+symmetry; apply cardinal_implies_Bcardinal.
 right; assumption.
-intuition.
 right.
-apply Bcardinal_cardinal with s.
-constructor.
+apply Bcardinal_cardinal.
 assumption.
-intuition.
 assumption.
 Qed.
 
@@ -619,20 +635,16 @@ inversion H0.
 replace (Bcardinal S (Empty_set S)) with O.
 intuition.
 apply cardinal_Empty with S.
-apply Bcardinal_cardinal with s.
-constructor.
+apply Bcardinal_cardinal.
 left.
-red; intros; contradiction.
 rewrite genfin_iterated_succ_end; intros.
 inversion H0.
 inversion H1.
 replace (Bcardinal S (Empty_set S)) with O.
 intuition.
 apply cardinal_Empty with S.
-apply Bcardinal_cardinal with s.
-constructor.
+apply Bcardinal_cardinal.
 left.
-red; intros; contradiction.
 inversion H1.
 induction H3.
 induction H3.
@@ -652,13 +664,12 @@ red; intros; inversion H13.
 rewrite <- H14; assumption.
 replace (Bcardinal S t) with (Datatypes.S (Bcardinal S b)).
 intuition.
-symmetry; apply cardinal_implies_Bcardinal with s.
-assumption.
+symmetry; apply cardinal_implies_Bcardinal.
+destruct H; assumption.
 replace t with (Add S b a).
 right.
-apply Bcardinal_cardinal with s.
-apply any_iteration_of_genfin_is_finite with n.
-assumption.
+apply Bcardinal_cardinal.
+specialize (any_iteration_of_genfin_is_finite S s n b H6); intros H13; destruct H13; assumption.
 assumption.
 unfold Add; rewrite H11; rewrite commutativity_1; reflexivity.
 Qed.
@@ -682,20 +693,15 @@ do 2 red.
 rewrite genfin_iterated_zero; intuition.
 intros; intuition.
 apply cardinal_Empty with S.
-apply Bcardinal_cardinal with s.
-constructor.
+apply Bcardinal_cardinal.
 left.
-assumption.
 assert (Included A s); [ intuition | ].
 generalize (IHFinite H2); intros; clear IHFinite.
 assert ((Bcardinal S (Add S A x)) = (Datatypes.S (Bcardinal S A))).
-apply cardinal_implies_Bcardinal with s.
-constructor.
+apply cardinal_implies_Bcardinal.
 right; assumption.
-assumption.
 right; [ | assumption ].
-apply Bcardinal_cardinal with s.
-constructor; assumption.
+apply Bcardinal_cardinal; assumption.
 rewrite H4.
 rewrite H3.
 apply minimum_property_implies_is_minimum.
