@@ -1,7 +1,22 @@
+IoXML version 0.8
+-----------------
+
+- [14 Nov 07] Updated for Camlp5 (transitional and strict).
+
+IoXML version 0.7
+-----------------
+
+- [05 Jul 07] Updated for OCaml 3.10 and Camlp4s.
+- [14 Nov 02] Added ifdef to allow compiling with new format type.
+- [29 Oct 02] Changed IoXML.xprint_string and IoXML.xparse_string:
+  the characters < > & " ' of the string are converted according to
+  the XML rules: &gt; &lt; and so on.
+- [17 Jul 02] Added IoXML.xparse_nativeint and xprint_nativeint.
+
 IoXML version 0.6
 -----------------
 
-- [24 Apr 02] Changed generation of parsing and printing function of
+- [24 Apr 02] Changed generation of parsing and printing functions of
   "types manifest", e.g.:
        type t = A.t = A | B
   In this case, now generates the functions from the type definition A | B,

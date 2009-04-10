@@ -1,5 +1,5 @@
-(* camlp4r *)
-(* $Id$ *)
+(* camlp5r *)
+(* $Id: ioXML.ml,v 1.21 2007/11/14 09:11:59 deraugla Exp $ *)
 (* Copyright (c) 2002 INRIA *)
 
 #load "pa_extend.cmo";
@@ -32,7 +32,7 @@ value store len c =
 ;
 value get_buff len = if len = 0 then "" else Buffer.contents buff;
 
-(* eval_char and eval_string borrowed to Camlp4 library to avoid having
+(* eval_char and eval_string borrowed to Camlp5 library to avoid having
    to link with it *)
 
 value valch x = Char.code x - Char.code '0';
@@ -62,18 +62,6 @@ and backslash2 cod s i =
     | _ -> ('\\', i - 2) ]
 ;
 
-value rec skip_indent s i =
-  if i = String.length s then i
-  else
-    match s.[i] with
-    [ ' ' | '\t' -> skip_indent s (i + 1)
-    | _ -> i ]
-;
-
-value skip_opt_linefeed s i =
-  if i = String.length s then i else if s.[i] = '\010' then i + 1 else i
-;
-
 value token_eval_char s =
   if String.length s = 1 then s.[0]
   else if String.length s = 0 then failwith "invalid char token"
@@ -88,26 +76,29 @@ value token_eval_char s =
   else failwith "invalid char token"
 ;
 
-value token_eval_string s =
+value special =
+  [('<', "&lt;"); ('>', "&gt;"); ('&', "&amp;"); ('"', "&quot;");
+   (''', "&apos;")]
+;
+
+value xparse_escape s =
   loop 0 0 where rec loop len i =
     if i = String.length s then get_buff len
     else
       let (len, i) =
-        if s.[i] = '\\' then
-          let i = i + 1 in
-          if i = String.length s then failwith "invalid string token"
-          else if s.[i] = '"' then (store len '"', i + 1)
-          else
-            match s.[i] with
-            [ '\010' -> (len, skip_indent s (i + 1))
-            | '\013' -> (len, skip_indent s (skip_opt_linefeed s (i + 1)))
-            | c ->
-                try
-                  let (c, i) = backslash s i in
-                  (store len c, i)
-                with
-                [ Not_found -> (store (store len '\\') c, i + 1) ] ]
-        else (store len s.[i], i + 1)
+        match s.[i] with
+        [ '&' ->
+            loop special where rec loop =
+              fun
+              [ [(u, t) :: sl] ->
+                  let tlen = String.length t in
+                  if i + tlen <= String.length s &&
+                     String.sub s i tlen = t
+                  then
+                    (store len u, i + tlen)
+                  else loop sl
+              | [] -> (store len '&', i + 1) ]
+        | c -> (store len c, i + 1) ]
       in
       loop len i
 ;
@@ -180,30 +171,6 @@ value xpa_tup5 (pa1, pa2, pa3, pa4, pa5) =
   | Tag loc _ _ | Str loc _ -> error loc "tuple with 5 params" ]
 ;
 
-value xpa_tup6 (pa1, pa2, pa3, pa4, pa5, pa6) =
-  fun
-  [ Tag _ "tuple" [x1; x2; x3; x4; x5; x6] ->
-      (xpa_ti pa1 x1, xpa_ti pa2 x2, xpa_ti pa3 x3, xpa_ti pa4 x4,
-       xpa_ti pa5 x5, xpa_ti pa6 x6)
-  | Tag loc _ _ | Str loc _ -> error loc "tuple with 6 params" ]
-;
-
-value xpa_tup7 (pa1, pa2, pa3, pa4, pa5, pa6, pa7) =
-  fun
-  [ Tag _ "tuple" [x1; x2; x3; x4; x5; x6; x7] ->
-      (xpa_ti pa1 x1, xpa_ti pa2 x2, xpa_ti pa3 x3, xpa_ti pa4 x4,
-       xpa_ti pa5 x5, xpa_ti pa6 x6, xpa_ti pa7 x7)
-  | Tag loc _ _ | Str loc _ -> error loc "tuple with 7 params" ]
-;
-
-value xpa_tup8 (pa1, pa2, pa3, pa4, pa5, pa6, pa7, pa8) =
-  fun
-  [ Tag _ "tuple" [x1; x2; x3; x4; x5; x6; x7; x8] ->
-      (xpa_ti pa1 x1, xpa_ti pa2 x2, xpa_ti pa3 x3, xpa_ti pa4 x4,
-       xpa_ti pa5 x5, xpa_ti pa6 x6, xpa_ti pa7 x7, xpa_ti pa8 x8)
-  | Tag loc _ _ | Str loc _ -> error loc "tuple with 8 params" ]
-;
-
 value xparse_array pa_a =
   fun
   [ Tag _ "array" xl -> Array.of_list (map (xpa_ai pa_a) xl)
@@ -241,6 +208,13 @@ value xparse_list pa_a =
   | Tag loc _ _ | Str loc _ -> error loc "list" ]
 ;
 
+value xparse_nativeint =
+  fun
+  [ Str loc s ->
+      try Nativeint.of_string s with [ Failure _ -> error loc "nativeint" ]
+  | Tag loc _ _ -> error loc "nativeint" ]
+;
+
 value xparse_option pa_a =
   fun
   [ Tag _ "Some" [x1] -> Some (pa_a x1)
@@ -256,7 +230,7 @@ value rec xparse_ref pa_a =
 
 value xparse_string =
   fun
-  [ Str _ s -> token_eval_string s
+  [ Str _ s -> xparse_escape s
   | Tag loc _ _ -> error loc "string" ]
 ;
 
@@ -332,29 +306,6 @@ value xpr_tup5 (pr1, pr2, pr3, pr4, pr5) ppf (x1, x2, x3, x4, x5) =
     (xpr_ti pr5) x5 xpr_econs "tuple"
 ;
 
-value xpr_tup6 (pr1, pr2, pr3, pr4, pr5, pr6) ppf (x1, x2, x3, x4, x5, x6) =
-  xprint ppf "%a%a%t%a%t%a%t%a%t%a%t%a%a"
-    xpr_bcons "tuple" (xpr_ti pr1) x1 xpr_scons (xpr_ti pr2) x2
-    xpr_scons (xpr_ti pr3) x3 xpr_scons (xpr_ti pr4) x4 xpr_scons
-    (xpr_ti pr5) x5 xpr_scons (xpr_ti pr6) x6 xpr_econs "tuple"
-;
-
-value xpr_tup7 (pr1, pr2, pr3, pr4, pr5, pr6, pr7) ppf (x1, x2, x3, x4, x5, x6, x7) =
-  xprint ppf "%a%a%t%a%t%a%t%a%t%a%t%a%t%a%a"
-    xpr_bcons "tuple" (xpr_ti pr1) x1 xpr_scons (xpr_ti pr2) x2
-    xpr_scons (xpr_ti pr3) x3 xpr_scons (xpr_ti pr4) x4 xpr_scons
-    (xpr_ti pr5) x5 xpr_scons (xpr_ti pr6) x6 xpr_scons (xpr_ti pr7)
-    x7 xpr_econs "tuple"
-;
-
-value xpr_tup8 (pr1, pr2, pr3, pr4, pr5, pr6, pr7, pr8) ppf (x1, x2, x3, x4, x5, x6, x7, x8) =
-  xprint ppf "%a%a%t%a%t%a%t%a%t%a%t%a%t%a%t%a%a"
-    xpr_bcons "tuple" (xpr_ti pr1) x1 xpr_scons (xpr_ti pr2) x2
-    xpr_scons (xpr_ti pr3) x3 xpr_scons (xpr_ti pr4) x4 xpr_scons
-    (xpr_ti pr5) x5 xpr_scons (xpr_ti pr6) x6 xpr_scons (xpr_ti pr7)
-    x7 xpr_scons (xpr_ti pr8) x8 xpr_econs "tuple"
-;
-
 value xprint_array pr_a ppf array =
   do {
     xpr_bcons ppf "array";
@@ -387,6 +338,7 @@ value xprint_bool ppf b = xpr_acons ppf (if b then "True" else "False");
 value xprint_char ppf c = xprint ppf "\"%s\"" (Char.escaped c);
 value xprint_int ppf i = xprint ppf "%d" i;
 value xprint_float ppf f = xprint ppf "\"%s\"" (string_of_float f);
+value xprint_nativeint ppf n = xprint ppf "\"%s\"" (Nativeint.to_string n);
 
 value xprint_option pr_a ppf =
   fun
@@ -399,7 +351,19 @@ value rec xprint_ref pr_a ppf x =
     xpr_econs "contents" xpr_econs "ref"
 ;
 
-value xprint_string ppf s = xprint ppf "\"%s\"" (String.escaped s);
+value xprint_escape ppf s =
+  for i = 0 to String.length s -1 do {
+    match s.[i] with
+    [ '<' -> xprint ppf "&lt;"
+    | '>' -> xprint ppf "&gt;"
+    | '&' -> xprint ppf "&amp;"
+    | '"' -> xprint ppf "&quot;"
+    | ''' -> xprint ppf "&apos;"
+    | c -> xprint ppf "%c" c ]
+  }
+;
+
+value xprint_string ppf s = xprint ppf "\"%a\"" xprint_escape s;
 
 (* parsing from stream to ast *)
 
@@ -464,7 +428,7 @@ value rec xml_list rev_list =
 and xml =
   parser
   [ [: `Tless (bp, _); `Tident _ bt  ? "identifier expected";
-       attr = attr_list [];
+       _ = attr_list [];
        t =
          parser
          [ [: `Tslash _; `Tgreater (_, ep) ? "'>' expected" :] ->

@@ -121,7 +121,7 @@ let attrib_inv attribs class_name =
 	      let gen_att_type =
 		match att_type with
 		    Uml.Integer -> B.Nat
-		  | Uml.Str -> B.String
+		  | Uml.Striing -> B.String
 		  | Uml.Char -> B.String
 		  | Uml.Real -> B.Var2 "Undefined"
 		  | Uml.Boolean -> B.Bool
@@ -293,7 +293,7 @@ let class_oper oper =
     and gen_att_type att_type =
       match att_type with
 	  Uml.Integer -> B.Entier
-	| Uml.Str -> B.String
+	| Uml.Striing -> B.String
 	| Uml.Char -> B.String
 	| Uml.Real -> B.Var2 "Undefined"
 	| Uml.Boolean -> B.Bool

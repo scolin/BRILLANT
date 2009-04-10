@@ -32,14 +32,14 @@ all: 				# Build all tools
 	done
 
 clean:				# Cleaning
-	@for i in $(DIRS); do\
+	@for i in $(DIRS); do \
 	echo "cleaning	[$$i]" ;\
 	$(MAKE) -C $$i TOPPATH=.. ARCH=byte clean ;\
 	$(MAKE) -C $$i TOPPATH=.. ARCH=native clean ;\
 	done
 
 veryclean: clean		# Cleaning and purging
-	cd bin && rm -rf */*
+	if [ -d bin ]; then cd bin && rm -rf */*; fi
 	-find . -name "*.output" | xargs rm -rf
 	-find . -name "*~" | xargs rm -rf
 	-find . -name "#*#" | xargs rm -rf

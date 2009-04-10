@@ -82,8 +82,8 @@ and ee_classes = [
 	 Attribute("isUnemployed",Multiplicity(Range("1","")),Att_type "Date","");
 	 Attribute("birthDate",Multiplicity(Range("1","")),Att_type "Date","");
 	 Attribute("sex",Multiplicity(Range("1","")),Att_type "Sex","");
-	 Attribute("lastName",Multiplicity(Range("1","")),Str,"");
-	 Attribute("firstName",Multiplicity(Range("1","")),Str,"");
+	 Attribute("lastName",Multiplicity(Range("1","")),Striing,"");
+	 Attribute("firstName",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("age",Multiplicity(Range("1","")),Integer,"")],
 	[],
 	[],
@@ -92,7 +92,7 @@ and ee_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("name",Multiplicity(Range("1","")),Str,"");
+	[Attribute("name",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("numberOfEmployees",Multiplicity(Range("1","")),Integer,"");
 	 Attribute("stockPrice",Multiplicity(Range("1","")),Real,"")],
 	[],
@@ -102,7 +102,7 @@ and ee_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("title",Multiplicity(Range("1","")),Str,"");
+	[Attribute("title",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("startDate",Multiplicity(Range("1","")),Att_type "Date","");
 	 Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
 	[],
@@ -149,8 +149,8 @@ and rl_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("name",Multiplicity(Range("1","")),Str,"");
-	 Attribute("title",Multiplicity(Range("1","")),Str,"");
+	[Attribute("name",Multiplicity(Range("1","")),Striing,"");
+	 Attribute("title",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("isMale",Multiplicity(Range("1","")),Boolean,"");
 	 Attribute("dateOfBirth",Multiplicity(Range("1","")),Att_type "Date","");
 	 Attribute("age",Multiplicity(Range("1","")),Integer,"")],
@@ -181,7 +181,7 @@ and rl_classes = [
 	 Attribute("validFrom",Multiplicity(Range("1","")),Att_type "Date","");
 	 Attribute("goodThru",Multiplicity(Range("1","")),Att_type "Date","");
 	 Attribute("color",Multiplicity(Range("1","")),Att_type "enum{silver,gold}","");
-	 Attribute("printedName",Multiplicity(Range("1","")),Str,"")],
+	 Attribute("printedName",Multiplicity(Range("1","")),Striing,"")],
 	[],
 	[],
 	[]);
@@ -270,7 +270,7 @@ and co_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("eName",Multiplicity(Range("1","")),Str,"");
+	[Attribute("eName",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
 	[],
 	[],
@@ -279,8 +279,8 @@ and co_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("dName",Multiplicity(Range("1","")),Str,"");
-	 Attribute("location",Multiplicity(Range("1","")),Str,"");
+	[Attribute("dName",Multiplicity(Range("1","")),Striing,"");
+	 Attribute("location",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("dBudget",Multiplicity(Range("1","")),Integer,"")],
 	[],
 	[],
@@ -289,7 +289,7 @@ and co_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("pName",Multiplicity(Range("1","")),Str,"");
+	[Attribute("pName",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("pBudget",Multiplicity(Range("1","")),Integer,"")],
 	[],
 	[],
@@ -298,7 +298,7 @@ and co_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("cName",Multiplicity(Range("1","")),Str,"");
+	[Attribute("cName",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("numberEmployees",Multiplicity(Range("1","")),Integer,"");
 	 Attribute("stockPrice",Multiplicity(Range("1","")),Integer,"")],
 	[],
@@ -308,7 +308,7 @@ and co_classes = [
 	Multiplicity(Range("0","50")),
 	[],
 	[],
-	[Attribute("title",Multiplicity(Range("1","")),Str,"");
+	[Attribute("title",Multiplicity(Range("1","")),Striing,"");
 	 Attribute("startDate",Multiplicity(Range("1","")),Att_type "Date","");
 	 Attribute("salary",Multiplicity(Range("1","")),Integer,"")],
 	[],

@@ -1,6 +1,6 @@
 OVERVIEW:
 
-IoXML is a Camlp4 syntax extension for OCaml mli and ml files which
+IoXML is a Camlp5 syntax extension for OCaml mli and ml files which
 generates XML parsers and printers for all types you define.
 
 Usage:
@@ -8,16 +8,15 @@ Usage:
   If we have two files "foo.mli" and "foo.ml":
 
      Compilation:
-        ocamlc -pp "camlp4o pa_ioXML.cmo" -c foo.mli
-        ocamlc -pp "camlp4o pa_ioXML.cmo" -c foo.ml
+        ocamlc -pp "camlp5o pa_ioXML.cmo" -I +camlp5 -c foo.mli
+        ocamlc -pp "camlp5o pa_ioXML.cmo" -I +camlp5 -c foo.ml
 
      Pretty print (for info):
-        camlp4o pa_ioXML.cmo pr_o.cmo foo.mli
-        camlp4o pa_ioXML.cmo pr_o.cmo foo.ml
-
+        camlp5o pa_ioXML.cmo pr_o.cmo -sep "\n\n" foo.mli
+        camlp5o pa_ioXML.cmo pr_o.cmo -sep "\n\n" foo.ml
 
      Linking:
-        ocamlc -I +camlp4 ioXML.cmo ...files...
+        ocamlc -I +camlp5 ioXML.cmo ...files...
 
 Details:
 
@@ -71,7 +70,7 @@ Example:
 
 VERSION
 
-  The latest version is 0.6. Type camlp4o pa_ioXML.cmo -ioxml_v
+  The latest version is 0.8. Type camlp5o pa_ioXML.cmo -ioxml_v
   (once installed) to display the version number.
 
 KNOWN BUGS:
@@ -82,11 +81,11 @@ KNOWN BUGS:
   It is preferable not to load pa_ioXML by writting #load "pa_ioXML.cmo"
   in the source files, because in this case, it does not add the necessary
   "open IoXML" in the module. Rather put pa_ioXML.cmo as parameter in the
-  the "camlp4" command.
+  the "camlp5" command.
 
 CONTENTS:
 
-	pa_ioXML.ml	camlp4 syntax extension
+	pa_ioXML.ml	camlp5 syntax extension
 	ioXML.mli	library interface
 	ioXML.ml	library implementation
 	Makefile	makefile
@@ -96,12 +95,12 @@ CONTENTS:
 
 COPYRIGHT:
 
-  All files are Copyright (c) 2002 INRIA
+  All files are Copyright (c) 2007 INRIA
   See the file LICENSE
 
 INSTALLATION:
 
-  You need OCaml 3.04 installed
+  You need OCaml and Camlp5 to compile
   - Do:
        make 
   - if the native OCaml compiler is installed:

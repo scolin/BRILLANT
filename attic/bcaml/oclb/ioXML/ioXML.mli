@@ -1,5 +1,5 @@
-(* camlp4r *)
-(* $Id$ *)
+(* camlp5r *)
+(* $Id: ioXML.mli,v 1.17 2007/11/14 09:11:59 deraugla Exp $ *)
 (* Copyright (c) 2002 INRIA *)
 
 open Format;
@@ -28,6 +28,7 @@ value xparse_char : ast -> char;
 value xparse_int : ast -> int;
 value xparse_float : ast -> float;
 value xparse_list : (ast -> 'a) -> ast -> list 'a;
+value xparse_nativeint : ast -> nativeint;
 value xparse_option : (ast -> 'a) -> ast -> option 'a;
 value xparse_ref : (ast -> 'a) -> ast -> ref 'a;
 value xparse_string : ast -> string;
@@ -40,6 +41,7 @@ value xprint_int : formatter -> int -> unit;
 value xprint_float : formatter -> float -> unit;
 value xprint_list :
   (formatter -> 'a -> unit) -> formatter -> list 'a -> unit;
+value xprint_nativeint : formatter -> nativeint -> unit;
 value xprint_option :
   (formatter -> 'a -> unit) -> formatter -> option 'a -> unit;
 value xprint_ref :
@@ -61,17 +63,7 @@ value xpa_tup4 :
     ('a * 'b * 'c * 'd);
 value xpa_tup5 :
   (ast -> 'a * ast -> 'b * ast -> 'c * ast -> 'd * ast -> 'e) -> ast ->
-    ('a * 'b * 'c * 'd * 'e);
-value xpa_tup6 :
-  (ast -> 'a * ast -> 'b * ast -> 'c * ast -> 'd * ast -> 'e * ast -> 'f) ->
-    ast -> ('a * 'b * 'c * 'd * 'e * 'f);
-value xpa_tup7 :
-  (ast -> 'a * ast -> 'b * ast -> 'c * ast -> 'd * ast -> 'e * ast -> 'f
-    * ast -> 'g) -> ast -> ('a * 'b * 'c * 'd * 'e * 'f * 'g);
-value xpa_tup8 :
-  (ast -> 'a * ast -> 'b * ast -> 'c * ast -> 'd * ast -> 'e * ast -> 'f
-    * ast -> 'g * ast -> 'h) -> ast -> ('a * 'b * 'c * 'd * 'e * 'f * 'g * 'h);
-
+     ('a * 'b * 'c * 'd * 'e);
 value xpa_ti : (ast -> 'a) -> ast -> 'a;
 value xpa_ci : (ast -> 'a) -> ast -> 'a;
 
@@ -92,24 +84,6 @@ value xpr_tup5 :
    formatter -> 'c -> unit * formatter -> 'd -> unit *
    formatter -> 'e -> unit) -> formatter ->
      ('a * 'b * 'c * 'd * 'e) -> unit;
-value xpr_tup6 :
-  (formatter -> 'a -> unit * formatter -> 'b -> unit *
-   formatter -> 'c -> unit * formatter -> 'd -> unit *
-   formatter -> 'e -> unit * formatter -> 'f -> unit) -> formatter ->
-     ('a * 'b * 'c * 'd * 'e * 'f) -> unit;
-value xpr_tup7 :
-  (formatter -> 'a -> unit * formatter -> 'b -> unit *
-   formatter -> 'c -> unit * formatter -> 'd -> unit *
-   formatter -> 'e -> unit * formatter -> 'f -> unit *
-   formatter -> 'g -> unit) -> formatter ->
-     ('a * 'b * 'c * 'd * 'e * 'f * 'g) -> unit;
-value xpr_tup8 :
-  (formatter -> 'a -> unit * formatter -> 'b -> unit *
-   formatter -> 'c -> unit * formatter -> 'd -> unit *
-   formatter -> 'e -> unit * formatter -> 'f -> unit *
-   formatter -> 'g -> unit * formatter -> 'h -> unit) -> formatter ->
-     ('a * 'b * 'c * 'd * 'e * 'f * 'g * 'h) -> unit;
-
 value xpr_ti : (formatter -> 'a -> unit) -> formatter -> 'a -> unit;
 value xpr_ci : (formatter -> 'a -> unit) -> formatter -> 'a -> unit;
 

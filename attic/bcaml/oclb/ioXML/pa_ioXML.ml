@@ -1,13 +1,11 @@
-(* camlp4r *)
-(* $Id$ *)
+(* camlp5r *)
+(* $Id: pa_ioXML.ml,v 1.26 2007/11/14 09:11:59 deraugla Exp $ *)
 (* Copyright (c) 2002 INRIA *)
 
 #load "pa_extend.cmo";
 #load "q_MLast.cmo";
-#load "pa_ifdef.cmo";
-#load "pa_macro.cmo";
 
-value version = "0.6";
+value version = "0.8";
 
 value unit = ref False;
 Pcaml.add_option "-unit" (Arg.Set unit)
@@ -37,8 +35,7 @@ value fun_name meta_name type_name = meta_name ^ "_" ^ type_name;
 
 value error loc s = <:expr< IoXML.error loc $str:s$ >>;
 
-(*MG exception NotImpl of (int * int); *)
- exception NotImpl of (Lexing.position  * Lexing.position);
+exception NotImpl of MLast.loc;
 
 value gen_xprint_format loc c xpri el =
   let str =
@@ -105,11 +102,10 @@ value expr_of_type is_parser name sname =
     | <:ctyp< ($list:tl$) >> ->
         let el = List.map eot tl in
         let tname = "x" ^ sname ^ "_tup" ^ string_of_int (List.length tl) in
-        if List.length el <= 8 then <:expr< $lid:tname$ ($list:el$) >>
+        if List.length el <= 5 then <:expr< $lid:tname$ ($list:el$) >>
         else if is_parser then gen_pa_tup loc tname el
         else gen_pr_tup loc tname el
     | _ -> raise (NotImpl loc) ]
-
 ;
 
 value xparse_of_type = expr_of_type True "xparse" "pa";
@@ -157,7 +153,11 @@ value gen_xprint_cons loc c tl =
           <:expr< do { $list:el$ } >> ]
 ;
 
+value unvala x = IFDEF CAMLP5 THEN Pcaml.unvala x ELSE x END;
+
 value gen_output_cons (loc, c, tl) =
+  let c = unvala c in
+  let tl = unvala tl in
   let p =
     let p = <:patt< $uid:c$ >> in
     let (p, _) =
@@ -170,10 +170,11 @@ value gen_output_cons (loc, c, tl) =
     p
   in
   let e = gen_xprint_cons loc c tl in
-  (p, None, e)
+  (p, <:vala< None >>, e)
 ;
 
 value gen_output_record loc n lbl =
+  let n = unvala n in
   if onepr.val then
     let str =
       loop lbl where rec loop =
@@ -225,6 +226,7 @@ value gen_output_record loc n lbl =
 ;
 
 value gen_output_abstract loc n =
+  let n = unvala n in
   let txt = fun_name "xprint" n ^ ": abstract type" in
   <:expr< fun ppf -> failwith $str:txt$ >>
 ;
@@ -232,7 +234,12 @@ value gen_output_abstract loc n =
 value gen_output_funs loc tdl sil =
   let pel =
     List.fold_right
-      (fun ((loc, n), tpl, tk, cl) pel ->
+      (fun td pel ->
+         let ((loc, n), tpl, tk, cl) =
+           IFDEF CAMLP5 THEN
+             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
+           ELSE td END
+         in
          let body =
            loop tk where rec loop =
              fun
@@ -248,9 +255,12 @@ value gen_output_funs loc tdl sil =
          in
          let body =
            List.fold_right
-             (fun (v, _) e -> <:expr< fun $lid:"pr_" ^ v$ -> $e$ >>)
-             tpl body
+             (fun (v, _) e ->
+                let v = unvala v in
+                <:expr< fun $lid:"pr_" ^ v$ -> $e$ >>)
+             (unvala tpl) body
          in
+         let n = unvala n in
          [(<:patt< $lid:fun_name "xprint" n$ >>, body) :: pel])
     tdl []
   in
@@ -260,6 +270,8 @@ value gen_output_funs loc tdl sil =
 (* xparse type *)
 
 value gen_input_cons (loc, c, tl) =
+  let c = unvala c in
+  let tl = unvala tl in
   let p =
     let p = <:patt< IoXML.Tag _ $str:c$ >> in
     let (pl, _) =
@@ -286,7 +298,7 @@ value gen_input_cons (loc, c, tl) =
          (<:expr< $f$ $e$ >>, cnt + 1))
       (<:expr< $uid:c$ >>, 1) tl
   in
-  (p, None, e)
+  (p, <:vala< None >>, e)
 ;
 
 value gen_input_labels loc lbl =
@@ -307,7 +319,8 @@ value gen_input_labels loc lbl =
 value gen_input_sum loc n cdl =
   let pel =
     List.map gen_input_cons cdl @
-    [(<:patt< IoXML.Tag loc _ _ | IoXML.Str loc _ >>, None, error loc n)] 
+    [(<:patt< IoXML.Tag loc _ _ | IoXML.Str loc _ >>, <:vala< None >>,
+      error loc n)] 
   in
   <:expr< fun [ $list:pel$ ] >>
 ;
@@ -333,7 +346,13 @@ value gen_input_abstract loc n =
 value gen_input_funs loc tdl sil =
   let pel =
     List.fold_right
-      (fun ((loc, n), tpl, tk, cl) pel ->
+      (fun td pel ->
+         let ((loc, n), tpl, tk, cl) =
+           IFDEF CAMLP5 THEN
+             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
+           ELSE td END
+         in
+         let n = unvala n in
          let body =
            loop tk where rec loop =
              fun
@@ -349,8 +368,10 @@ value gen_input_funs loc tdl sil =
          in
          let body =
            List.fold_right
-             (fun (v, _) e -> <:expr< fun $lid:"pa_" ^ v$ -> $e$ >>)
-             tpl body
+             (fun (v, _) e ->
+                let v = unvala v in
+                <:expr< fun $lid:"pa_" ^ v$ -> $e$ >>)
+             (unvala tpl) body
          in
          [(<:patt< $lid:fun_name "xparse" n$ >>, body) :: pel])
     tdl []
@@ -377,19 +398,27 @@ value gen_ioxml_impl loc tdl =
 (* Interface *)
 
 value make_type_with_params loc n tpl =
-  List.fold_left (fun t (tp, _) -> <:ctyp< $t$ '$tp$ >>)
+  List.fold_left (fun t (tp, _) -> <:ctyp< $t$ '$unvala tp$ >>)
     <:ctyp< $lid:n$ >> tpl
 ;
 
 value gen_output_funs_intf loc tdl sil =
   let itl =
     List.fold_right
-      (fun ((loc, n), tpl, tk, cl) itl ->
+      (fun td itl ->
+         let ((loc, n), tpl, tk, cl) =
+           IFDEF CAMLP5 THEN
+             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
+           ELSE td END
+         in
+         let n = unvala n in
+         let tpl = unvala tpl in
          let t = make_type_with_params loc n tpl in
          let t = <:ctyp< Format.formatter -> $t$ -> unit >> in
          let t =
            List.fold_right
              (fun (tp, _) t ->
+                let tp = unvala tp in
                 <:ctyp< (Format.formatter -> '$tp$ -> unit) -> $t$ >>)
              tpl t
          in
@@ -404,12 +433,20 @@ value gen_output_funs_intf loc tdl sil =
 value gen_input_funs_intf loc tdl sil =
   let itl =
     List.fold_right
-      (fun ((loc, n), tpl, tk, cl) itl ->
+      (fun td itl ->
+         let ((loc, n), tpl, tk, cl) =
+           IFDEF CAMLP5 THEN
+             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
+           ELSE td END
+         in
+         let n = unvala n in
+         let tpl = unvala tpl in
          let t = make_type_with_params loc n tpl in
          let t = <:ctyp< IoXML.ast -> $t$ >> in
          let t =
            List.fold_right
              (fun (tp, _) t ->
+                let tp = unvala tp in
                 <:ctyp< (IoXML.ast -> '$tp$) -> $t$ >>)
              tpl t
          in
@@ -435,18 +472,12 @@ value gen_ioxml_intf loc tdl =
       } ]
 ;
 
-value type_declaration : Grammar.Entry.e 'a =
-  Obj.magic (Grammar.Entry.find Pcaml.str_item "type_declaration")
-;
-
-DELETE_RULE Pcaml.str_item: "type"; LIST1 type_declaration SEP "and" END;
-DELETE_RULE Pcaml.sig_item: "type"; LIST1 type_declaration SEP "and" END;
-
 EXTEND
   Pcaml.str_item:
-    [ [ "type"; LIDENT "nogen"; tdl = LIST1 type_declaration SEP "and" ->
+    [ [ "type"; LIDENT "nogen";
+        tdl = LIST1 Pcaml.type_declaration SEP "and" ->
           <:str_item< type $list:tdl$ >>
-      | "type"; tdl = LIST1 type_declaration SEP "and" ->
+      | "type"; tdl = LIST1 Pcaml.type_declaration SEP "and" ->
           let sil = gen_ioxml_impl loc tdl in
           let sil =
             if notyp.val then sil
@@ -455,9 +486,10 @@ EXTEND
           <:str_item< declare $list:sil$ end >> ] ]
   ;
   Pcaml.sig_item:
-    [ [ "type"; LIDENT "nogen"; tdl = LIST1 type_declaration SEP "and" ->
+    [ [ "type"; LIDENT "nogen";
+        tdl = LIST1 Pcaml.type_declaration SEP "and" ->
           <:sig_item< type $list:tdl$ >>
-      | "type"; tdl = LIST1 type_declaration SEP "and" ->
+      | "type"; tdl = LIST1 Pcaml.type_declaration SEP "and" ->
           let sil = gen_ioxml_intf loc tdl in
           let sil = [<:sig_item< type $list:tdl$ >> :: sil] in
           <:sig_item< declare $list:sil$ end >> ] ]
@@ -472,8 +504,7 @@ Pcaml.parse_implem.val :=
     let sil =
       if first.val then
         let _ = do { first.val := False } in
-(*MG        let loc = (0, 0) in *)
-        let loc = (Lexing.dummy_pos, Lexing.dummy_pos) in 
+        let loc = Stdpp.dummy_loc in
         [(<:str_item< open IoXML >>, loc) :: sil]
       else sil
     in
@@ -486,12 +517,13 @@ Pcaml.parse_interf.val :=
     let sil =
       if first.val then
         let _ = do { first.val := False } in
-        let loc = (Lexing.dummy_pos, Lexing.dummy_pos) in
+        let loc = Stdpp.dummy_loc in
         [(<:sig_item< open IoXML >>, loc) :: sil]
       else sil
     in
     (sil, stopped)
 ;
 
-ifdef OCAML_305 then
-Pcaml.inter_phrases.val := Some "\n\n";
+IFDEF OCAML_305 THEN
+  Pcaml.inter_phrases.val := Some "\n\n"
+END;

@@ -936,7 +936,7 @@ RECUPERATION DU TYPE D'UN ATTRIBUT OU D'UN PARAMETRE D'OPERATION
             <Real/>
           </xsl:when>
           <xsl:when test="$xmiType='String'">
-            <Str/>
+            <Striing/>
           </xsl:when>
           <xsl:otherwise>
             <Undefined/>

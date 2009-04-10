@@ -1027,7 +1027,7 @@ and assoc (Uml.Association(a,b)) =
 and attrib (v,w) =
   let attribute_type t =
     match t with
-	Uml.Str -> "String"
+	Uml.Striing -> "String"
       | Uml.Char -> "Char"
       | Uml.Integer -> "Integer"
       | Uml.Real -> "Real"           (* ??? (rajouté) ??? *)

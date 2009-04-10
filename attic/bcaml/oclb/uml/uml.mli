@@ -51,7 +51,7 @@ and attribute = Attribute of
 
 (** type d'un attribut *)
 and attribute_type =
-    Str
+    Striing
   | Char
   | Integer
   | Real
