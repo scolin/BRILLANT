@@ -76,7 +76,7 @@ Proof.
 intros S T s t f H.
 constructor.
 induction H.
-apply Membership_laws_03; assumption.     
+apply Membership_laws_03; assumption.
 constructor.
 apply Membership_laws_02; induction H; intuition.
 intros y H0.
@@ -809,7 +809,7 @@ Theorem Membership_laws_33: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T)
   BBook: section 2.6.1, p.96, array 1, row 6
 
   error: this theorem is false.
-  
+
   See Membership_laws_33 for an explanation, which would be similar here
 
 Theorem Membership_laws_34: forall (S T U: Type) (s: Ensemble S) (t: Ensemble T) (u: Ensemble U) (f: Ensemble (S*T)) (g: Ensemble (S*U)), (f ∈ (s ⤖ t) ∧ g ∈ (s ⤖ u)) ⇒((f⊗g) ∈ (s ⤖ (t×u))).

@@ -51,6 +51,7 @@ FILES+= Bintegers_arithmetic_inv.v
 FILES+= Bintegers_arithmetic_Z.v
 FILES+= Bintegers_arithmetic_inv_Z.v
 FILES+= Bintegers_iterate.v
+FILES+= Bintegers_iterz.v
 FILES+= Bintegers_cardinal.v
 FILES+= Bintegers_props.v
 FILES+= Bintegers.v

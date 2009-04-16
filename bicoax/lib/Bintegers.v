@@ -26,10 +26,11 @@ Require Export Bintegers_arithmetic_inv.
 Require Export Bintegers_arithmetic_Z.
 Require Export Bintegers_arithmetic_inv_Z.
 Require Export Bintegers_iterate.
+Require Export Bintegers_iterz.
 Require Export Bintegers_cardinal.
 Require Export Bintegers_props.
 
-(* 
+(*
   List of operators to convert from N to Z (also in the BBook):
   N elements
   comparisons (<=, <, >=, >)
