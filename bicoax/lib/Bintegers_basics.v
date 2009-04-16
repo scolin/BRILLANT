@@ -369,6 +369,11 @@ left; left; assumption.
 right; assumption.
 Defined.
 
+(**
+  TODO: BBook: section 3.6, p.171, array 1, row 1
+
+  --n = n
+*)
 Hypothesis double_uminus: forall (n: Ensemble BIG_type) (H: In BBook_N n),
   let In_Z_n := (BZ_of_N n H) in
   let uminus_n_in_Z := (uminus_in_Z n In_Z_n) in
@@ -553,3 +558,34 @@ unfold uminus_un at 2; apply identifying_app.
 apply app_trivial_property.
 rewrite H2; apply app_trivial_property.
 Qed.
+
+(*
+Variable BBook_succZ: Ensemble (Ensemble BIG_type * Ensemble BIG_type).
+Hypothesis BBook_succZ_for_N: forall (n: Ensemble BIG_type) (H: In BBook_N n),
+  In BBook_succZ (n, app BBook_succ n (BBook_succ_applicable n H)).
+Hypothesis BBook_succZ_for_Z1: forall (n: Ensemble BIG_type) (H: In BBook_N n),
+  In BBook_succZ 
+    (app uminus n (app_uminus_Z n (BZ_of_N n H)),
+    BBook_zero).
+*)
+(*
+Axioms left to express:
+  succ(-n) = - pred(n)
+  pred(-n) = -succ(n)
+  -n <= m
+  n <= -m <-> n=0 /\ m=0
+  -n <= -m <-> m <= n
+  -m+n = n-m
+  m+(-n) = m-n
+  -m+-n = -(m+n)
+  (-m)*n = -(m*n)
+  m*(-n) = -(m*n)
+  (-m)*(-n) = m*n
+  (-m)-n = -(m+n)
+  m-(-n) = m+n
+  -m-(-n) = n-m
+  n>m -> m-n = -(n-m)
+  (-n)/m = -(n/m)
+  n/(-m) = -(n/m)
+  (-n)/(-m) = n/m
+*)
