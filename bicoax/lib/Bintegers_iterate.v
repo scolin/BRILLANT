@@ -244,86 +244,213 @@ Qed.
 (**
   BBook: section 3.5.8, p.167, array 2, row 6
   *)
-(*
 Theorem iterate_successor: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (n: Z),
   n >= 0 -> iter s r (Zsucc n) = composition (iter s r n) r.
 Proof.
 intros S s r H n H0.
 specialize (iter_nat_of_Z S s r n H0); intros H1.
 destruct H1 as [ p (H1, H2) ].
-
-
-destruct n.
+destruct n as [ | q | q ].
 simpl.
-replace (composition (id s) r) with r.
-apply Equality_laws_compose_05 with s; assumption.
-symmetry; apply Equality_laws_compose_19 with s; assumption.
-specialize (iter_nat_of_Z S s r (Zpos p)).
-intros H0.
-rewrite <- Zpos_succ_morphism; simpl.
+rewrite Equality_laws_compose_05 with S S s s r; [ | assumption ].
+rewrite Equality_laws_compose_19 with S S s s r; [ | assumption ].
+reflexivity.
+rewrite <- Zpos_succ_morphism.
+simpl.
 rewrite nat_of_P_succ_morphism; simpl.
-symmetry; apply Bnaturals_iterate.iterate_composition_r_commutes; assumption.
-pattern p; apply Pind.
-simpl.
-replace (composition (inverse r) (id s)) with (inverse r).
+rewrite Bnaturals_iterate.iterate_composition_r_commutes; [ reflexivity | assumption ].
+specialize (Zlt_neg_0 q); contradiction.
+Qed.
 
-
-specialize (Zlt_le_succ (Zneg p) Z0 (Zlt_neg_0 p)); intros H0.
-specialize (Zle_lt_or_eq (Zsucc (Zneg p)) Z0 H0); intros H1.
-destruct H1 as [ H1 | H1 ].
-replace (Zsucc (Zneg p)) with (Zneg (Ppred p)).
-
-assert (exists q:positive, Zneg q = Zsucc (Zneg p)).
-exists (Ppred p).
-pattern p; apply Pind.
-simpl.
-*)
-
-(*
-Theorem iterate_composition_r_commutes: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (n: nat),
+Theorem iterate_composition_r_commutes: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (n: Z),
   composition (iter s r n) r = composition r (iter s r n).
 Proof.
-Theorem iterate_composition_commutative: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (m n: nat),
+intros S s r H n.
+destruct n as [ | p | p ].
+simpl.
+rewrite Equality_laws_compose_05 with S S s s r; [ | assumption ].
+rewrite Equality_laws_compose_19 with S S s s r; [ | assumption ].
+reflexivity.
+rewrite iter_nat_of_Zpos; apply Bnaturals_iterate.iterate_composition_r_commutes; assumption.
+simpl.
+assert (In (relation s s) (Empty_set (S*S))) as H0; [ do 2 constructor; red; intros; contradiction | ].
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) r; [ | intuition ].
+rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) r; [ | intuition ].
+reflexivity.
+Qed.
+
+Theorem iterate_composition_commutative: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (m n: Z),
   (composition (iter s r m) (iter s r n) = composition (iter s r n) (iter s r m)).
 Proof.
-*)
+intros S s r H m n.
+destruct m as [ | m0 | m0 ].
+simpl.
+specialize (iter_is_a_relation S s r n H); intros H0.
+rewrite Equality_laws_compose_05 with S S s s (iter s r n); [ | assumption ].
+rewrite Equality_laws_compose_19 with S S s s (iter s r n); [ | assumption ].
+reflexivity.
+destruct n as [ | n0 H0 | n0 H0 ].
+simpl.
+specialize (Bnaturals_iterate.iter_is_a_relation S s r (nat_of_P m0) H); intros H0.
+rewrite Equality_laws_compose_05 with S S s s (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | assumption ].
+rewrite Equality_laws_compose_19 with S S s s (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | assumption ].
+reflexivity.
+simpl; apply Bnaturals_iterate.iterate_composition_commutative; assumption.
+simpl.
+specialize (Bnaturals_iterate.iter_is_a_relation S s r (nat_of_P m0) H); intros H0.
+assert (In (relation s s) (Empty_set (S*S))) as H1; [ do 2 constructor; red; intros; contradiction | ].
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | intuition ].
+rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | intuition ].
+reflexivity.
+simpl.
+specialize (iter_is_a_relation S s r n H); intros H0.
+assert (In (relation s s) (Empty_set (S*S))) as H1; [ do 2 constructor; red; intros; contradiction | ].
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (iter s r n); [ | intuition ].
+rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) (iter s r n); [ | intuition ].
+reflexivity.
+Qed.
+
 (**
   BBook: section 3.5.8, p.167, array 2, row 7
   *)
-(*
-Theorem iterate_inverse: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (n: nat),
+Theorem iterate_inverse: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (n: Z),
   (inverse (iter s r n)) = (iter s (inverse r) n).
 Proof.
-*)
+intros S s r H n.
+destruct n as [ | n0 | n0 ].
+simpl.
+rewrite Equality_laws_inverse_03; reflexivity.
+simpl.
+apply Bnaturals_iterate.iterate_inverse; assumption.
+simpl.
+assert (In (relation s s) (Empty_set (S*S))) as H0; [ do 2 constructor; red; intros; contradiction | ].
+rewrite Equality_laws_inverse_14 with S S s s (Empty_set (S*S)); [ reflexivity | intuition ].
+Qed.
+
 (**
   BBook: section 3.5.8, p.167, array 2, row 8
+
+  This is not true with our definition in general: r(1);r(-1) = r;{} = {} while r(1+ -1)=r(0)=id(s), hence the
+  need to restrict it to positive integers. This should be true with the definition of Bintegers_iterz, though.
   *)
-(*
-Theorem iterate_addition: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (m n: nat),
-  composition (iter s r m) (iter s r n) = iter s r (m+n).
+Theorem iterate_addition: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (m n: Z),
+  m >= 0 -> n >= 0 -> composition (iter s r m) (iter s r n) = iter s r (m+n).
 Proof.
-*)
+intros S s r H m n H0 H1.
+specialize (iter_nat_of_Z S s r m H0); intros H2.
+destruct H2 as [ p (H2, H3) ].
+specialize (iter_nat_of_Z S s r n H1); intros H4.
+destruct H4 as [ q (H4, H5) ].
+assert (m+n >= 0) as H6; [ intuition | ].
+specialize (iter_nat_of_Z S s r (m+n) H6); intros H7.
+destruct H7 as [ pq (H7, H8) ].
+rewrite H2; rewrite H4; rewrite H7.
+assert ((pq = p + q)%nat).
+apply inj_eq_rev.
+rewrite inj_plus.
+rewrite <- H3; rewrite <- H5; rewrite <- H8; reflexivity.
+rewrite H9; apply Bnaturals_iterate.iterate_addition; assumption.
+Qed.
+
 (**
   BBook: section 3.5.8, p.167, array 2, row 9
+
+  Surprisingly, this theorem is also valid when one of the iteration is negative. It is only invalid when
+  both iterations are negative, hence the "weird" additional hypothesis.
   *)
-(*
-Theorem iterate_multiplication: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (m n: nat),
-  iter s (iter s r m) n = iter s r (m*n).
+Theorem iterate_multiplication: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (m n: Z),
+  n >= 0 \/ ((m = 0 /\ n >= 0) \/ m > 0) -> iter s (iter s r m) n = iter s r (m*n).
 Proof.
-*)
+intros S s r H m n H0.
+destruct H0.
+destruct m as [ | m0 | m0 ].
+simpl.
+specialize (iter_nat_of_Z S s (id s) n H0); intros H1.
+destruct H1 as [ p (H1, H2) ].
+rewrite H1.
+generalize p; intros p0.
+induction p0 as [ | p0 IHp0 ].
+simpl; reflexivity.
+simpl; rewrite IHp0.
+rewrite Equality_laws_compose_05 with S S s s (id s); [ reflexivity | ].
+specialize (Membership_laws_15 S s); intros H3.
+do 3 (induction H3); assumption.
+destruct n as [ | n0 | n0 ].
+simpl; reflexivity.
+rewrite iter_nat_of_Zpos.
+rewrite iter_nat_of_Zpos.
+simpl.
+rewrite nat_of_P_mult_morphism.
+apply Bnaturals_iterate.iterate_multiplication; assumption.
+simpl; reflexivity.
+destruct n as [ | n0 | n0 ].
+simpl; reflexivity.
+simpl.
+assert (In (relation s s) (Empty_set (S*S))) as H1; [ do 2 constructor; red; intros; contradiction | ].
+pattern n0; apply Pind.
+simpl.
+rewrite Equality_laws_compose_05 with S S s s (Empty_set (S*S)); [ reflexivity | assumption ].
+intros.
+rewrite nat_of_P_succ_morphism; simpl.
+rewrite H2.
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (Empty_set (S*S)); [ reflexivity | intuition ].
+specialize (Zlt_neg_0 n0); intros; contradiction.
+destruct H0 as [ (H0, H1) | ].
+rewrite H0; simpl.
+destruct n as [ | n0 | n0 ].
+simpl; reflexivity.
+simpl.
+assert (In (relation s s) (id s)) as H2.
+specialize (Membership_laws_15 S s); intros H2; do 3 (induction H2); assumption.
+pattern n0; apply Pind.
+simpl.
+rewrite Equality_laws_compose_05 with S S s s (id s); [ reflexivity | assumption ].
+intros p H3.
+rewrite nat_of_P_succ_morphism; simpl.
+rewrite H3.
+rewrite Equality_laws_compose_05 with S S s s (id s); [ reflexivity | assumption ].
+specialize (Zlt_neg_0 n0); intros; contradiction.
+destruct m as [ | m0 | m0 ].
+assert (0 <= 0); [ intuition | contradiction ].
+destruct n as [ | n0 | n0 ].
+simpl; reflexivity.
+simpl.
+rewrite nat_of_P_mult_morphism.
+apply Bnaturals_iterate.iterate_multiplication; assumption.
+simpl; reflexivity.
+specialize (Zlt_neg_0 m0); intros.
+assert (Zneg m0 <= 0); [ intuition | contradiction ].
+Qed.
+
 (**
   BBook: section 3.5.8, p.167, array 2, row 10
   *)
-(*
-Theorem iterate_inclusion: forall (S: Type) (s: Ensemble S) (p q: Ensemble (S*S)) (_: In (relation s s) p) (_: In (relation s s) q) (n: nat),
+Theorem iterate_inclusion: forall (S: Type) (s: Ensemble S) (p q: Ensemble (S*S)) (_: In (relation s s) p) (_: In (relation s s) q) (n: Z),
   Included p q -> Included (iter s p n) (iter s q n).
 Proof.
-*)
+intros S s p q H H0 n H1.
+destruct n.
+simpl; intuition.
+do 2 (rewrite iter_nat_of_Zpos).
+apply Bnaturals_iterate.iterate_inclusion; assumption.
+simpl; intuition.
+Qed.
+
 (**
   BBook: section 3.5.8, p.167, array 2, row 11
   *)
-(*
-Theorem iterate_image: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (a: Ensemble S) (_: Included a s) (n: nat),
+Theorem iterate_image: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (a: Ensemble S) (_: Included a s) (n: Z),
   Included (image r a) a -> Included (image (iter s r n) a) a.
 Proof.
-*)
+intros S s r H a H0 n H1.
+destruct n as [ | n0 | n0 ].
+simpl.
+red; intros x H2.
+destruct H2 as [ x y (H2, H3) ].
+inversion H3 as [ u v H4 H5 H6 ].
+rewrite <- H7; assumption.
+rewrite iter_nat_of_Zpos.
+apply Bnaturals_iterate.iterate_image; assumption.
+simpl; red; intros.
+destruct H2 as [ x y (H2, H3) ]; contradiction.
+Qed.
