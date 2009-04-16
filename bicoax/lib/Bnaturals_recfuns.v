@@ -43,12 +43,12 @@ Variable g_total: In (total_function s s) g.
 (**
   genf, BBook: section 3.5.6, p.159, array 1
   *)
-Definition BBook_genf :=
-  lambda (Power_set (times BBook_N s))
-  (fun h => (Union (Singleton (BBook_zero, a)) (composition BBook_pred (composition h g)))).
+Definition bbN_genf :=
+  lambda (Power_set (times bbN s))
+  (fun h => (Union (Singleton (bbN_0, a)) (composition bbN_pred (composition h g)))).
 
 (**
-  The same definition using nat instead of BBook_N. This is more
+  The same definition using nat instead of bbN. This is more
   complicated because "pred" is not a function in the sense of the
   BBook (pred(0) = 0, while in the BBook pred(0) is not defined).
   *)
@@ -56,19 +56,19 @@ Definition nat_genf :=
   lambda (Power_set (times (Full_set nat) s))
   (fun h => (Union (Singleton (0, a)) (composition Bpred_nat (composition h g)))).
 
-Definition subgenf_nat_of_BBook_N (f: Ensemble (Ensemble BIG_type * S)) :=
+Definition subgenf_nat_of_bbN (f: Ensemble (Ensemble BIG_type * S)) :=
   fun cpl => match cpl with
-  | (n, sub_n) => In f (BBook_N_of_nat n, sub_n)
+  | (n, sub_n) => In f (bbN_of_nat n, sub_n)
   end.
 
-Definition subgenf_BBook_N_of_nat (f: Ensemble (nat * S)) :=
+Definition subgenf_bbN_of_nat (f: Ensemble (nat * S)) :=
   fun cpl => match cpl with
-  | (n, sub_n) => In BBook_N n /\ In f (nat_of_BBook_N n, sub_n)
+  | (n, sub_n) => In bbN n /\ In f (nat_of_bbN n, sub_n)
   end.
 
-Theorem BBook_genf_is_total:
-  In (total_function (Power_set (times BBook_N s)) (Power_set (times BBook_N s)))
-  BBook_genf.
+Theorem bbN_genf_is_total:
+  In (total_function (Power_set (times bbN s)) (Power_set (times bbN s)))
+  bbN_genf.
 Proof.
 constructor.
 constructor.
@@ -84,7 +84,7 @@ intros z H1.
 induction H1.
 induction H1.
 constructor.
-apply BBook_zero_in_N.
+apply bbN_0_in_bbN.
 exact a_in_s.
 induction H1.
 induction H1.
@@ -93,9 +93,9 @@ constructor.
 inversion H1.
 inversion H5.
 inversion H8.
-replace a0 with (app BBook_succ x0 (BBook_succ_applicable x0 H6)).
-apply BBook_succ_in_N.
-rewrite H13; unfold BBook_succ; apply abstract_lambda; reflexivity.
+replace a0 with (app bbN_succ x0 (bbN_succ_y x0 H6)).
+apply bbN_succ_in_bbN.
+rewrite H13; unfold bbN_succ; apply abstract_lambda; reflexivity.
 inversion H2.
 induction H4.
 induction H4.
@@ -114,32 +114,32 @@ induction H.
 induction H.
 inversion H.
 assumption.
-constructor; exists (Union (Singleton (BBook_zero, a)) (composition BBook_pred (composition x g))).
+constructor; exists (Union (Singleton (bbN_0, a)) (composition bbN_pred (composition x g))).
 constructor; [ assumption | reflexivity ].
 Qed.
 
-Theorem BBook_genf_applicable: forall (x: Ensemble ((Ensemble BIG_type) * S)) (H: In (Power_set (times BBook_N s)) x),
-    In (partial_function (Power_set (times BBook_N s)) (Power_set (times BBook_N s))) BBook_genf
-/\  In (domain BBook_genf) x.
+Theorem bbN_genf_y: forall (x: Ensemble ((Ensemble BIG_type) * S)) (H: In (Power_set (times bbN s)) x),
+    In (partial_function (Power_set (times bbN s)) (Power_set (times bbN s))) bbN_genf
+/\  In (domain bbN_genf) x.
 Proof.
 intros.
 split.
-generalize BBook_genf_is_total; intros.
+generalize bbN_genf_is_total; intros.
 induction H0.
 assumption.
-constructor; exists (Union (Singleton (BBook_zero, a)) (composition BBook_pred (composition x g))).
+constructor; exists (Union (Singleton (bbN_0, a)) (composition bbN_pred (composition x g))).
 constructor; [ assumption | reflexivity ].
 Qed.
 
-Theorem BBook_genf_is_monotonic: forall (x y: Ensemble ((Ensemble BIG_type) * S))
-  (x_ok: In (Power_set (times BBook_N s)) x) (y_ok: In (Power_set (times BBook_N s)) y),
+Theorem bbN_genf_is_monotonic: forall (x y: Ensemble ((Ensemble BIG_type) * S))
+  (x_ok: In (Power_set (times bbN s)) x) (y_ok: In (Power_set (times bbN s)) y),
   Included x y ->
   Included
-    (app BBook_genf x (BBook_genf_applicable x x_ok))
-    (app BBook_genf y (BBook_genf_applicable y y_ok)).
+    (app bbN_genf x (bbN_genf_y x x_ok))
+    (app bbN_genf y (bbN_genf_y y y_ok)).
 Proof.
 intros.
-unfold BBook_genf.
+unfold bbN_genf.
 do 2 (apply abstract_lambda).
 intros z H0.
 induction H0.
@@ -240,8 +240,8 @@ split; [ | assumption ].
 apply H; assumption.
 Qed.
 
-Theorem In_nat_s_noB: forall (h: Ensemble ((Ensemble BIG_type)*S)), In (Power_set (times BBook_N s)) h ->
-  In (Power_set (times (Full_set nat) s)) (subgenf_nat_of_BBook_N h).
+Theorem In_nat_s_noB: forall (h: Ensemble ((Ensemble BIG_type)*S)), In (Power_set (times bbN s)) h ->
+  In (Power_set (times (Full_set nat) s)) (subgenf_nat_of_bbN h).
 Proof.
 intros h H.
 constructor; red; intros.
@@ -260,21 +260,21 @@ Qed.
   * Recursive functions: validity
   *)
 
-Theorem valid_BBook_genf:forall (h: Ensemble ((Ensemble BIG_type)*S)) (H: In (Power_set (times BBook_N s)) h),
-  app BBook_genf h (BBook_genf_applicable h H) =
-  subgenf_BBook_N_of_nat (app nat_genf (subgenf_nat_of_BBook_N h) (nat_genf_applicable (subgenf_nat_of_BBook_N h) (In_nat_s_noB h H))).
+Theorem valid_bbN_genf:forall (h: Ensemble ((Ensemble BIG_type)*S)) (H: In (Power_set (times bbN s)) h),
+  app bbN_genf h (bbN_genf_y h H) =
+  subgenf_bbN_of_nat (app nat_genf (subgenf_nat_of_bbN h) (nat_genf_applicable (subgenf_nat_of_bbN h) (In_nat_s_noB h H))).
 Proof.
 intros h H.
-unfold BBook_genf; apply abstract_lambda.
+unfold bbN_genf; apply abstract_lambda.
 unfold nat_genf; apply abstract_lambda.
 apply Extensionality_Ensembles; split; red; intros.
 
 induction H0.
 induction H0.
 do 2 red.
-split; [ apply BBook_zero_in_N | ].
+split; [ apply bbN_0_in_bbN | ].
 left.
-rewrite <- nat_zero_BBook_zero; intuition.
+rewrite <- nat_zero_bbN_0; intuition.
 induction H0.
 inversion H0.
 do 2 red.
@@ -283,25 +283,25 @@ inversion H1.
 inversion H5.
 inversion H8.
 split.
-replace a0 with (app BBook_succ x (BBook_succ_applicable x H6)).
-apply BBook_succ_in_N.
-unfold BBook_succ; apply abstract_lambda; rewrite H13; reflexivity.
+replace a0 with (app bbN_succ x (bbN_succ_y x H6)).
+apply bbN_succ_in_bbN.
+unfold bbN_succ; apply abstract_lambda; rewrite H13; reflexivity.
 right.
-constructor; exists (nat_of_BBook_N x).
+constructor; exists (nat_of_bbN x).
 split.
 rewrite H13.
-replace x with (BBook_N_of_nat (nat_of_BBook_N x)).
-rewrite <- nat_S_BBook_succ_nondependent.
+replace x with (bbN_of_nat (nat_of_bbN x)).
+rewrite <- nat_S_bbN_succ_nondependent.
 rewrite nat_2coercions_identity.
 do 2 red; reflexivity.
-rewrite BBook_N_2coercions_identity; [ reflexivity | assumption ].
+rewrite bbN_of_nat_of_bbN; [ reflexivity | assumption ].
 inversion H2.
 induction H15.
 constructor; exists x2.
 induction H15.
 split.
 do 2 red.
-rewrite BBook_N_2coercions_identity; [ assumption | assumption ].
+rewrite bbN_of_nat_of_bbN; [ assumption | assumption ].
 assumption.
 
 induction x.
@@ -310,10 +310,10 @@ induction H0.
 inversion H1.
 left.
 inversion H2.
-assert (a0 = BBook_zero).
+assert (a0 = bbN_0).
 generalize (valid_nat_eq_l  _ _ H5); intros.
-rewrite BBook_N_2coercions_identity in H4.
-rewrite <- BBook_zero_nat_zero in H4.
+rewrite bbN_of_nat_of_bbN in H4.
+rewrite <- bbN_0_nat_zero in H4.
 symmetry; assumption.
 assumption.
 rewrite H4; intuition.
@@ -321,25 +321,25 @@ right.
 inversion H2.
 inversion H5.
 induction H7.
-constructor; exists (BBook_N_of_nat x0).
+constructor; exists (bbN_of_nat x0).
 split.
 inversion H7.
-replace a0 with (BBook_N_of_nat (Datatypes.S x0)).
+replace a0 with (bbN_of_nat (Datatypes.S x0)).
 constructor.
 constructor.
-assert (In BBook_N (BBook_N_of_nat x0)).
-apply In_BBook_nat_coercion.
-replace (BBook_N_of_nat (Datatypes.S x0))
-  with (app BBook_succ (BBook_N_of_nat x0) (BBook_succ_applicable (BBook_N_of_nat x0) H9)).
+assert (In bbN (bbN_of_nat x0)).
+apply bbN_of_nat_in_bbN.
+replace (bbN_of_nat (Datatypes.S x0))
+  with (app bbN_succ (bbN_of_nat x0) (bbN_succ_y (bbN_of_nat x0) H9)).
 apply app_trivial_property.
 simpl.
-unfold BBook_succ; apply abstract_lambda.
+unfold bbN_succ; apply abstract_lambda.
 rewrite Union_commutative; reflexivity.
-apply In_BBook_nat_coercion.
+apply bbN_of_nat_in_bbN.
 symmetry.
-assert (In BBook_N (BBook_N_of_nat (Datatypes.S x0))).
-apply In_BBook_nat_coercion.
-apply valid_BBook_eq_r.
+assert (In bbN (bbN_of_nat (Datatypes.S x0))).
+apply bbN_of_nat_in_bbN.
+apply valid_bbN_eq_r.
 assumption.
 assumption.
 rewrite nat_2coercions_identity; assumption.
@@ -351,8 +351,8 @@ do 2 (red in H10).
 split; assumption.
 Qed.
 
-Theorem In_BBook_N_s_Bon: forall (h: Ensemble (nat*S)), In (Power_set (times (Full_set nat) s)) h ->
-  In (Power_set (times BBook_N s)) (subgenf_BBook_N_of_nat h).
+Theorem bbN_s_subgenf_bbNofnat: forall (h: Ensemble (nat*S)), In (Power_set (times (Full_set nat) s)) h ->
+  In (Power_set (times bbN s)) (subgenf_bbN_of_nat h).
 Proof.
 intros h H.
 constructor; red; intros.
@@ -369,37 +369,37 @@ Qed.
 
 Theorem valid_nat_genf:forall (h: Ensemble (nat*S)) (H: In (Power_set (times (Full_set nat) s)) h),
   app nat_genf h (nat_genf_applicable h H) =
-  subgenf_nat_of_BBook_N (app BBook_genf (subgenf_BBook_N_of_nat h) (BBook_genf_applicable (subgenf_BBook_N_of_nat h) (In_BBook_N_s_Bon h H))).
+  subgenf_nat_of_bbN (app bbN_genf (subgenf_bbN_of_nat h) (bbN_genf_y (subgenf_bbN_of_nat h) (bbN_s_subgenf_bbNofnat h H))).
 Proof.
 intros h H.
 unfold nat_genf; apply abstract_lambda.
-unfold BBook_genf; apply abstract_lambda.
+unfold bbN_genf; apply abstract_lambda.
 apply Extensionality_Ensembles; split; red; intros.
 
 induction H0.
 induction H0.
 do 2 red.
 left.
-rewrite BBook_zero_nat_zero; intuition.
+rewrite bbN_0_nat_zero; intuition.
 induction H0.
 induction H0.
 do 2 red.
 right.
 induction H0.
-constructor; exists (BBook_N_of_nat x).
+constructor; exists (bbN_of_nat x).
 split.
 inversion H0.
 constructor.
 constructor.
-assert (In BBook_N (BBook_N_of_nat x)).
-apply In_BBook_nat_coercion.
-replace (BBook_N_of_nat (Datatypes.S x))
-  with (app BBook_succ (BBook_N_of_nat x) (BBook_succ_applicable (BBook_N_of_nat x) H3)).
+assert (In bbN (bbN_of_nat x)).
+apply bbN_of_nat_in_bbN.
+replace (bbN_of_nat (Datatypes.S x))
+  with (app bbN_succ (bbN_of_nat x) (bbN_succ_y (bbN_of_nat x) H3)).
 apply app_trivial_property.
 simpl.
-unfold BBook_succ; apply abstract_lambda.
+unfold bbN_succ; apply abstract_lambda.
 rewrite Union_commutative; reflexivity.
-apply In_BBook_nat_coercion.
+apply bbN_of_nat_in_bbN.
 inversion H1.
 induction H3.
 induction H3.
@@ -407,7 +407,7 @@ constructor; exists x0.
 split.
 do 2 red.
 split.
-apply In_BBook_nat_coercion.
+apply bbN_of_nat_in_bbN.
 rewrite nat_2coercions_identity; assumption.
 assumption.
 
@@ -417,15 +417,15 @@ left.
 inversion H1.
 replace a0 with 0; [ intuition | ].
 apply valid_nat_eq_r.
-rewrite  nat_zero_BBook_zero.
-rewrite BBook_N_2coercions_identity.
+rewrite  nat_zero_bbN_0.
+rewrite bbN_of_nat_of_bbN.
 assumption.
-apply BBook_zero_in_N.
+apply bbN_0_in_bbN.
 inversion H1.
 induction H4.
 induction H4.
 right.
-constructor; exists (nat_of_BBook_N x0).
+constructor; exists (nat_of_bbN x0).
 split.
 inversion H4.
 inversion H9.
@@ -433,7 +433,7 @@ do 2 red.
 inversion H12.
 apply valid_nat_eq_r.
 simpl.
-rewrite BBook_N_2coercions_identity.
+rewrite bbN_of_nat_of_bbN.
 rewrite Union_commutative; assumption.
 assumption.
 inversion H6.
@@ -450,7 +450,7 @@ Qed.
   Definition of a recursive function over natural numbers, BBook: section 3.5.6, p.159
   *)
 Definition nat_f := Bfix (times (Full_set nat) s) nat_genf.
-Definition BBook_N_f := Bfix (times BBook_N s) BBook_genf.
+Definition bbN_f := Bfix (times bbN s) bbN_genf.
 
 (**
   property 3.5.12, BBook: section 3.5.6, p.159
@@ -474,20 +474,20 @@ Qed.
 (**
   property 3.5.12, BBook: section 3.5.6, p.159
   *)
-Theorem BBook_N_f_lfp: BBook_N_f = Union (Singleton (BBook_zero,a)) (composition BBook_pred (composition BBook_N_f g)).
+Theorem bbN_f_lfp: bbN_f = Union (Singleton (bbN_0,a)) (composition bbN_pred (composition bbN_f g)).
 Proof.
-unfold BBook_N_f at 1.
-generalize (fix_Knaster_Tarski _ (times BBook_N s) BBook_genf BBook_genf_is_total).
+unfold bbN_f at 1.
+generalize (fix_Knaster_Tarski _ (times bbN s) bbN_genf bbN_genf_is_total).
 intros.
 rewrite <- H.
-unfold BBook_genf; apply abstract_lambda.
+unfold bbN_genf; apply abstract_lambda.
 reflexivity.
 intros.
 induction H0.
 inversion H0.
-exists (BBook_genf_applicable x H4).
-exists (BBook_genf_applicable y H5).
-apply BBook_genf_is_monotonic; assumption.
+exists (bbN_genf_y x H4).
+exists (bbN_genf_y y H5).
+apply bbN_genf_is_monotonic; assumption.
 Qed.
 
 Theorem nat_f_is_functional: forall (x: nat), forall (y: S), In nat_f (x,y) -> forall (z: S), In nat_f (x,z) -> y = z.
@@ -665,17 +665,17 @@ Qed.
   theorem 3.5.3 relies on a property that is false, hence we do the full proof of
   totality.
   *)
-Theorem BBook_f_is_total_BBook: forall (n: Ensemble BIG_type), In BBook_N n ->
-  exists y, In s y /\ In BBook_N_f (n,y) /\ forall (z: S), (In s z /\ In BBook_N_f (n,z) -> z = y).
+Theorem bbN_f_is_total_BBook: forall (n: Ensemble BIG_type), In bbN n ->
+  exists y, In s y /\ In bbN_f (n,y) /\ forall (z: S), (In s z /\ In bbN_f (n,z) -> z = y).
 Proof.
 intros n H.
 pattern n.
 apply BBook_principle_of_mathematical_induction; [ | | assumption ].
 
-assert (forall (s: S), In BBook_N_f (BBook_zero,s) <-> s = a).
+assert (forall (s: S), In bbN_f (bbN_0,s) <-> s = a).
 intros.
 split; intros.
-rewrite BBook_N_f_lfp in H0.
+rewrite bbN_f_lfp in H0.
 inversion H0.
 inversion H1.
 reflexivity.
@@ -684,16 +684,16 @@ induction H4; induction H4.
 inversion H4.
 inversion H9.
 inversion H12.
-absurd (app BBook_succ x0 (BBook_succ_applicable x0 H10) = BBook_zero).
-apply BBook_succ_is_not_BBook_zero.
-unfold BBook_succ; apply abstract_lambda.
+absurd (app bbN_succ x0 (bbN_succ_y x0 H10) = bbN_0).
+apply bbN_succ_is_not_bbN_0.
+unfold bbN_succ; apply abstract_lambda.
 rewrite H17; reflexivity.
 rewrite H0.
 do 2 constructor.
 intros.
 induction H1.
 apply H1.
-unfold BBook_genf; apply abstract_lambda.
+unfold bbN_genf; apply abstract_lambda.
 left; intuition.
 (* End of "small" assertion *)
 
@@ -705,7 +705,7 @@ do 2 constructor.
 intros.
 induction H1.
 apply H1.
-unfold BBook_genf; apply abstract_lambda.
+unfold bbN_genf; apply abstract_lambda.
 left; intuition.
 intros z H1.
 induction H1.
@@ -723,7 +723,7 @@ exists (app g x H3).
 split.
 apply application_in_codomain.
 split.
-rewrite BBook_N_f_lfp.
+rewrite bbN_f_lfp.
 right.
 constructor; exists n0.
 split.
@@ -734,20 +734,20 @@ constructor; exists x.
 split; [ assumption | apply app_trivial_property ].
 intros z H6.
 induction H6.
-rewrite BBook_N_f_lfp in H7.
+rewrite bbN_f_lfp in H7.
 inversion H7.
 inversion H8.
-absurd (app BBook_succ n0 (BBook_succ_applicable n0 H0) = BBook_zero).
-apply BBook_succ_is_not_BBook_zero.
+absurd (app bbN_succ n0 (bbN_succ_y n0 H0) = bbN_0).
+apply bbN_succ_is_not_bbN_0.
 rewrite H11; reflexivity.
 inversion H8.
 induction H11; induction H11.
 assert (x1 = n0).
 inversion H11.
 inversion H16.
-assert (In BBook_succ (x1, app BBook_succ x1 (BBook_succ_applicable x1 H17))).
+assert (In bbN_succ (x1, app bbN_succ x1 (bbN_succ_y x1 H17))).
 apply app_trivial_property.
-apply BBook_succ_injective with H17 H0.
+apply bbN_succ_injective with H17 H0.
 inversion H19.
 inversion H21.
 rewrite H25; rewrite H29; reflexivity.
@@ -755,7 +755,7 @@ rewrite H14 in H13.
 inversion H13.
 induction H16; induction H16.
 assert (In s x2).
-rewrite BBook_N_f_lfp in H16.
+rewrite bbN_f_lfp in H16.
 inversion H16.
 inversion H19.
 rewrite <- H23; apply a_in_s.
@@ -767,7 +767,7 @@ inversion H3.
 repeat (induction H29).
 generalize (H29 _ H28); intros.
 inversion H32; assumption.
-assert (In s x2 /\ In BBook_N_f (n0,x2)).
+assert (In s x2 /\ In bbN_f (n0,x2)).
 split; assumption.
 generalize (H5 _ H20); intros.
 apply identifying_app.
@@ -781,7 +781,7 @@ Qed.
   The streamlined (and more readable) version of the theorem, or at
   least what it is supposed to be used for.
   *)
-Theorem BBook_f_is_total: In (total_function BBook_N s) BBook_N_f.
+Theorem bbN_f_is_total: In (total_function bbN s) bbN_f.
 Proof.
 constructor.
 constructor.
@@ -792,24 +792,24 @@ induction H.
 induction H.
 apply H.
 do 2 red.
-assert (In (Power_set (times BBook_N s)) (times BBook_N s)).
+assert (In (Power_set (times bbN s)) (times bbN s)).
 constructor; intuition.
-exists (BBook_genf_applicable (times BBook_N s) H0).
-unfold BBook_genf; apply abstract_lambda.
+exists (bbN_genf_y (times bbN s) H0).
+unfold bbN_genf; apply abstract_lambda.
 red; intros.
 induction x0.
 induction H1.
 induction H1.
-constructor; [ apply BBook_zero_in_N | exact a_in_s ].
+constructor; [ apply bbN_0_in_bbN | exact a_in_s ].
 inversion H1.
 induction H2; induction H2.
 split.
 inversion H2.
 inversion H7.
 inversion H10.
-replace a1 with (app BBook_succ x1 (BBook_succ_applicable x1 H8)).
-apply BBook_succ_in_N.
-unfold BBook_succ; apply abstract_lambda; rewrite H15; reflexivity.
+replace a1 with (app bbN_succ x1 (bbN_succ_y x1 H8)).
+apply bbN_succ_in_bbN.
+unfold bbN_succ; apply abstract_lambda; rewrite H15; reflexivity.
 inversion H4.
 induction H6; induction H6.
 assert (In (total_function s s) g); [ assumption | ].
@@ -819,25 +819,25 @@ inversion H12; assumption.
 
 intros x.
 intros y H.
-assert (In BBook_N x).
-rewrite BBook_N_f_lfp in H.
+assert (In bbN x).
+rewrite bbN_f_lfp in H.
 inversion H.
 inversion H0.
-apply BBook_zero_in_N.
+apply bbN_0_in_bbN.
 inversion H0.
 induction H3; induction H3.
 inversion H3.
 inversion H8.
 inversion H11.
-replace x with (app BBook_succ x1 (BBook_succ_applicable x1 H9)).
-apply BBook_succ_in_N.
-unfold BBook_succ; apply abstract_lambda; rewrite H16; reflexivity.
-generalize (BBook_f_is_total_BBook x H0); intros.
+replace x with (app bbN_succ x1 (bbN_succ_y x1 H9)).
+apply bbN_succ_in_bbN.
+unfold bbN_succ; apply abstract_lambda; rewrite H16; reflexivity.
+generalize (bbN_f_is_total_BBook x H0); intros.
 induction H1.
 decompose [and] H1.
-assert (In s y /\ In BBook_N_f (x,y)).
+assert (In s y /\ In bbN_f (x,y)).
 split; [ | assumption ].
-rewrite BBook_N_f_lfp in H.
+rewrite bbN_f_lfp in H.
 inversion H.
 inversion H4.
 rewrite <- H10; apply a_in_s.
@@ -853,7 +853,7 @@ generalize (H6 _ H4); intros.
 rewrite H7; symmetry.
 apply H6.
 split; [ | assumption ].
-rewrite BBook_N_f_lfp in H2.
+rewrite bbN_f_lfp in H2.
 inversion H2.
 inversion H8.
 rewrite <- H12; apply a_in_s.
@@ -869,19 +869,19 @@ inversion H21; assumption.
 apply Extensionality_Ensembles; split; red; intros.
 induction H.
 induction H.
-rewrite BBook_N_f_lfp in H.
+rewrite bbN_f_lfp in H.
 inversion H.
 inversion H0.
-apply BBook_zero_in_N.
+apply bbN_0_in_bbN.
 inversion H0.
 induction H3; induction H3.
 inversion H3.
 inversion H8.
 inversion H11.
-replace a0 with (app BBook_succ x1 (BBook_succ_applicable x1 H9)).
-apply BBook_succ_in_N.
-unfold BBook_succ; apply abstract_lambda; rewrite H16; reflexivity.
-generalize (BBook_f_is_total_BBook x H); intros.
+replace a0 with (app bbN_succ x1 (bbN_succ_y x1 H9)).
+apply bbN_succ_in_bbN.
+unfold bbN_succ; apply abstract_lambda; rewrite H16; reflexivity.
+generalize (bbN_f_is_total_BBook x H); intros.
 induction H0.
 decompose [and] H0.
 constructor; exists x0; assumption.

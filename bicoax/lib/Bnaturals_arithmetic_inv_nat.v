@@ -40,11 +40,11 @@ Open Local Scope nat_scope.
 
 Definition above_set_nat (m: nat) := (Comprehension (fun n => m <= n)).
 
-Theorem BBook_plus_nat_total_function_le: forall (m: nat),
-  In (total_function (Full_set nat) (above_set_nat m)) (BBook_plus_nat m).
+Theorem bbnat_plus_c1_total_function_le: forall (m: nat),
+  In (total_function (Full_set nat) (above_set_nat m)) (bbnat_plus_c1 m).
 Proof.
 intros m.
-generalize (BBook_plus_nat_total m); intros.
+generalize (bbnat_plus_c1_total m); intros.
 constructor.
 constructor.
 
@@ -59,7 +59,7 @@ intuition.
 inversion H.
 inversion H1.
 apply H5 with a.
-rewrite plus_comm; rewrite <- valid_Bnat_plus_nat_curry.
+rewrite plus_comm; rewrite <- valid_bbnat_plus_nat_curry.
 apply app_trivial_property.
 assumption.
 
@@ -71,11 +71,11 @@ Qed.
 (**
   property 3.5.13, BBook: section 3.5.7, p.163
   *)
-Theorem BBook_plus_nat_total_bijection_le: forall (m: nat),
-  In (total_bijection (Full_set nat) (above_set_nat m)) (BBook_plus_nat m).
+Theorem bbnat_plus_c1_total_bijection_le: forall (m: nat),
+  In (total_bijection (Full_set nat) (above_set_nat m)) (bbnat_plus_c1 m).
 Proof.
 intros m.
-generalize (BBook_plus_nat_total_function_le m); intros.
+generalize (bbnat_plus_c1_total_function_le m); intros.
 constructor.
 assumption.
 constructor.
@@ -87,11 +87,11 @@ inversion H2.
 assert (y = m + x).
 apply H6 with x.
 assumption.
-rewrite <- valid_Bnat_plus_nat_curry; apply app_trivial_property.
+rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
 assert (y = m + z).
 apply H6 with z.
 assumption.
-rewrite <- valid_Bnat_plus_nat_curry; apply app_trivial_property.
+rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
 apply plus_reg_l with m.
 rewrite <- H8; rewrite <- H9; reflexivity.
 constructor.
@@ -100,7 +100,7 @@ intros.
 do 3 (red in H0).
 exists (y - m).
 replace (y-m,y) with (y-m, m+(y-m)).
-rewrite <- valid_Bnat_plus_nat_curry; apply app_trivial_property.
+rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
 intuition.
 Qed.
 
@@ -111,11 +111,11 @@ Variable m: nat.
 (**
   definition of subtraction, BBook: section 3.5.7, p.163, array 2
   *)
-Definition BBook_minus_nat := (domain_restriction (inverse (BBook_plus_nat m)) (above_set_nat m)).
+Definition bbnat_minus_c1 := (domain_restriction (inverse (bbnat_plus_c1 m)) (above_set_nat m)).
 
-Theorem BBook_minus_nat_total: In (total_function (above_set_nat m) (Full_set nat)) BBook_minus_nat.
+Theorem bbnat_minus_c1_total: In (total_function (above_set_nat m) (Full_set nat)) bbnat_minus_c1.
 Proof.
-generalize (BBook_plus_nat_total_bijection_le m); intros.
+generalize (bbnat_plus_c1_total_bijection_le m); intros.
 constructor.
 constructor.
 
@@ -135,13 +135,13 @@ inversion H17.
 inversion H19.
 apply H23 with x; assumption.
 
-unfold BBook_minus_nat.
+unfold bbnat_minus_c1.
 rewrite Equality_laws_dom_06 with
-  nat nat (above_set_nat m) (Full_set nat) (above_set_nat m) (inverse (BBook_plus_nat m)).
+  nat nat (above_set_nat m) (Full_set nat) (above_set_nat m) (inverse (bbnat_plus_c1 m)).
 rewrite Equality_laws_dom_02 with
-  nat nat (Full_set nat) (above_set_nat m) (BBook_plus_nat m).
+  nat nat (Full_set nat) (above_set_nat m) (bbnat_plus_c1 m).
 rewrite Equality_laws_ran_01 with
-   nat nat (Full_set nat) (above_set_nat m) (BBook_plus_nat m).
+   nat nat (Full_set nat) (above_set_nat m) (bbnat_plus_c1 m).
 rewrite neutral_element_2.
 reflexivity.
 intuition.
@@ -157,15 +157,15 @@ Qed.
 
 End BBook_subtraction_nat.
 
-Definition Bnat_minus: Ensemble (nat * (Ensemble (nat * nat))) :=
-   fun cpl => match cpl with | (m, invplus_m_n) => (BBook_minus_nat m) = invplus_m_n end.
+Definition bbnat_minus: Ensemble (nat * (Ensemble (nat * nat))) :=
+   fun cpl => match cpl with | (m, invplus_m_n) => (bbnat_minus_c1 m) = invplus_m_n end.
 
 (**
   ** Subtraction: Validity and properties
   *)
 
-Theorem Bnat_minus_applicable: forall (m: nat),
-  In (partial_function (Full_set nat) (partial_function (Full_set nat) (Full_set nat))) Bnat_minus /\ In (domain Bnat_minus) m.
+Theorem bbnat_minus_y: forall (m: nat),
+  In (partial_function (Full_set nat) (partial_function (Full_set nat) (Full_set nat))) bbnat_minus /\ In (domain bbnat_minus) m.
 Proof.
 intros m.
 split.
@@ -176,7 +176,7 @@ red; intros.
 induction x.
 constructor.
 constructor.
-generalize (BBook_minus_nat_total a); intros.
+generalize (bbnat_minus_c1_total a); intros.
 inversion H.
 inversion H0.
 assert (Included (above_set_nat a) (Full_set nat) /\ Included (Full_set nat) (Full_set nat)).
@@ -191,13 +191,13 @@ inversion H; inversion H0.
 reflexivity.
 
 constructor.
-exists (BBook_minus_nat m).
+exists (bbnat_minus_c1 m).
 constructor.
 Qed.
 
-Theorem BBook_minus_nat_applicable: forall (m n: nat), m <= n ->
-  In (partial_function (Full_set nat) (Full_set nat)) (BBook_minus_nat m)
-/\ In (domain (BBook_minus_nat m)) n.
+Theorem bbnat_minus_c1_y: forall (m n: nat), m <= n ->
+  In (partial_function (Full_set nat) (Full_set nat)) (bbnat_minus_c1 m)
+/\ In (domain (bbnat_minus_c1 m)) n.
 Proof.
 intros m n H.
 split.
@@ -208,7 +208,7 @@ red; intros.
 induction x; split; constructor.
 
 intros.
-generalize (BBook_minus_nat_total m); intros.
+generalize (bbnat_minus_c1_total m); intros.
 induction H2; induction H2.
 apply H4 with x; assumption.
 
@@ -217,25 +217,25 @@ exists (n - m).
 constructor.
 constructor.
 replace (n - m, n) with (n - m, m + (n - m)).
-rewrite <- valid_Bnat_plus_nat_curry; apply app_trivial_property.
+rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
 intuition.
 
 do 3 red; assumption.
 Qed.
 
-Theorem indirect_BBook_minus_nat_applicable: forall (m n: nat), m <= n ->
-  In (partial_function (Full_set nat) (Full_set nat)) (app Bnat_minus m (Bnat_minus_applicable m))
-/\ In (domain (app Bnat_minus m (Bnat_minus_applicable m))) n.
+Theorem indirect_bbnat_minus_c1_y: forall (m n: nat), m <= n ->
+  In (partial_function (Full_set nat) (Full_set nat)) (app bbnat_minus m (bbnat_minus_y m))
+/\ In (domain (app bbnat_minus m (bbnat_minus_y m))) n.
 Proof.
 intros m n H.
-replace (app Bnat_minus m (Bnat_minus_applicable m)) with (BBook_minus_nat m).
-apply BBook_minus_nat_applicable; assumption.
+replace (app bbnat_minus m (bbnat_minus_y m)) with (bbnat_minus_c1 m).
+apply bbnat_minus_c1_y; assumption.
 apply identifying_app.
 constructor.
 Qed.
 
-Theorem valid_Bnat_minus_nat_curry: forall (m n: nat) (H: m <= n),
-  (app (BBook_minus_nat m) n (BBook_minus_nat_applicable m n H))
+Theorem valid_bbnat_minus_nat_curry: forall (m n: nat) (H: m <= n),
+  (app (bbnat_minus_c1 m) n (bbnat_minus_c1_y m n H))
 = (minus n m).
 Proof.
 intros m n H.
@@ -243,42 +243,42 @@ symmetry; apply identifying_app.
 constructor.
 constructor.
 replace (n - m, n) with (n - m, m + (n - m)).
-rewrite <- valid_Bnat_plus_nat_curry; apply app_trivial_property.
+rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
 intuition.
 do 3 red; assumption.
 Qed.
 
-Theorem valid_Bnat_minus_nat: forall (m n: nat) (H: m <= n),
-  (app (app Bnat_minus m (Bnat_minus_applicable m)) n (indirect_BBook_minus_nat_applicable m n H))
+Theorem valid_bbnat_minus_nat: forall (m n: nat) (H: m <= n),
+  (app (app bbnat_minus m (bbnat_minus_y m)) n (indirect_bbnat_minus_c1_y m n H))
 = (minus n m).
 Proof.
 intros m n H.
-replace (app (app Bnat_minus m (Bnat_minus_applicable m)) n (indirect_BBook_minus_nat_applicable m n H))
-  with (app (BBook_minus_nat m) n (BBook_minus_nat_applicable m n H)).
-apply valid_Bnat_minus_nat_curry.
+replace (app (app bbnat_minus m (bbnat_minus_y m)) n (indirect_bbnat_minus_c1_y m n H))
+  with (app (bbnat_minus_c1 m) n (bbnat_minus_c1_y m n H)).
+apply valid_bbnat_minus_nat_curry.
 apply identifying_app.
-replace (app Bnat_minus m (Bnat_minus_applicable m)) with (BBook_minus_nat m).
+replace (app bbnat_minus m (bbnat_minus_y m)) with (bbnat_minus_c1 m).
 apply app_trivial_property.
 apply identifying_app.
 constructor.
 Qed.
 
 (** Note: beware, now the order of the parameters is the "natural" order for subtraction *)
-Definition Bnat_minus_bin (n m: nat) (H: m <= n) :=
-  (app (app Bnat_minus m (Bnat_minus_applicable m)) n (indirect_BBook_minus_nat_applicable m n H)).
-Hint Unfold Bnat_minus_bin.
+Definition bbnat_minus_bin (n m: nat) (H: m <= n) :=
+  (app (app bbnat_minus m (bbnat_minus_y m)) n (indirect_bbnat_minus_c1_y m n H)).
+Hint Unfold bbnat_minus_bin.
 
 (**
   proof at the bottom of the page, BBook: section 3.5.7, p.163
   *)
 Theorem BBook_plus_minus_nat_r: forall (m n: nat) (H: m <= n),
-  n = Bnat_plus_bin m (Bnat_minus_bin n m H).
+  n = bbnat_plus_bin m (bbnat_minus_bin n m H).
 Proof.
 intros m n H.
-unfold Bnat_minus_bin.
-rewrite valid_Bnat_minus_nat.
-unfold Bnat_plus_bin.
-rewrite valid_Bnat_plus_nat.
+unfold bbnat_minus_bin.
+rewrite valid_bbnat_minus_nat.
+unfold bbnat_plus_bin.
+rewrite valid_bbnat_plus_nat.
 intuition.
 Qed.
 
@@ -333,8 +333,8 @@ Theorem Bnat_div_property_nat_2: forall (n m: nat) (H: m > 0),
   n < m * (S (Bnat_div_bin n m)).
 Proof.
 intros n m H.
-assert (In (Power_set1 BBook_N) (Ensemble_BBook_N_of_nat (Comprehension (fun x => n < m * (S x))))).
-apply Power_set1_Ensemble_BBook_N_of_nat.
+assert (In (Power_set1 bbN) (Ensemble_bbN_of_nat (Comprehension (fun x => n < m * (S x))))).
+apply Power_set1_Ensemble_bbN_of_nat.
 split.
 constructor; red; intros; constructor.
 generalize (defining_set_of_div_not_empty_nat n m H); intros.
@@ -344,10 +344,10 @@ assert (In (Comprehension (fun x => n < m * (S x))) (Bnat_div_bin n m)).
 unfold Bnat_div_bin.
 apply valid_Ensemble_nat_belonging_r.
 rewrite valid_nat_min.
-rewrite BBook_N_2coercions_identity.
-apply BBook_min_in_its_argument.
+rewrite bbN_of_nat_of_bbN.
+apply bbN_min_in_its_argument.
 assumption.
-apply In_BBook_N_BBook_min.
+apply bbN_min_in_bbN.
 assumption.
 split.
 constructor; red; intros; constructor.
@@ -368,18 +368,18 @@ constructor; red; intros; constructor.
 generalize (defining_set_of_div_not_empty_nat n m H); intros.
 intros H1; inversion H1.
 apply H0; rewrite H3; reflexivity.
-assert (In (Power_set1 BBook_N) (Ensemble_BBook_N_of_nat (Comprehension (fun x => n < m * (S x))))).
-apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
+assert (In (Power_set1 bbN) (Ensemble_bbN_of_nat (Comprehension (fun x => n < m * (S x))))).
+apply Power_set1_Ensemble_bbN_of_nat; assumption.
 intros.
 unfold Bnat_div_bin.
 apply valid_nat_le_r.
 rewrite valid_nat_min.
-rewrite BBook_N_2coercions_identity.
-apply BBook_min_is_minimal.
+rewrite bbN_of_nat_of_bbN.
+apply bbN_min_is_minimal.
 assumption.
 apply valid_Ensemble_nat_belonging_l.
 do 2 red; intuition.
-apply In_BBook_N_BBook_min.
+apply bbN_min_in_bbN.
 assumption.
 assumption.
 Qed.
@@ -399,8 +399,8 @@ constructor; red; intros; constructor.
 generalize (defining_set_of_div_not_empty_nat n m H); intros.
 intros H1; inversion H1.
 apply H0; rewrite H3; reflexivity.
-assert (In (Power_set1 BBook_N) (Ensemble_BBook_N_of_nat (Comprehension (fun x => n < m * (S x))))).
-apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
+assert (In (Power_set1 bbN) (Ensemble_bbN_of_nat (Comprehension (fun x => n < m * (S x))))).
+apply Power_set1_Ensemble_bbN_of_nat; assumption.
 assert (Bnat_div_bin n m = 0 \/ ~(Bnat_div_bin n m = 0)); [ apply classic | ].
 induction H2.
 rewrite H2.

@@ -35,7 +35,7 @@ Open Local Scope nat_scope.
 (**
   min, BBook: section 3.5.3, p.153, array 1
   *)
-Definition BBook_min (s: Ensemble (Ensemble BIG_type)) := GenIntersection s.
+Definition bbN_min (s: Ensemble (Ensemble BIG_type)) := GenIntersection s.
 
 Definition Bmin (s: Ensemble nat) := iota _ inhabited_nat (fun x => In s x /\ (forall y, In s y -> x <= y)).
 
@@ -46,21 +46,21 @@ Definition Bmin (s: Ensemble nat) := iota _ inhabited_nat (fun x => In s x /\ (f
 (**
   property 3.5.7, BBook: section 3.5.3, p.153
   *)
-Theorem BBook_min_is_minimal: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 BBook_N) s ->
-  forall (n: Ensemble BIG_type), In s n -> BBook_le (BBook_min s) n.
+Theorem bbN_min_is_minimal: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 bbN) s ->
+  forall (n: Ensemble BIG_type), In s n -> bbN_le (bbN_min s) n.
 Proof.
 intros.
-unfold BBook_le; unfold BBook_min.
+unfold bbN_le; unfold bbN_min.
 apply GenIntersection_lower_bound.
 assumption.
 Qed.
 
 (** Version without the useless hypotheses *)
-Theorem BBook_min_is_minimal2: forall (s: Ensemble (Ensemble BIG_type)),
-  forall (n: Ensemble BIG_type), In s n -> BBook_le (BBook_min s) n.
+Theorem bbN_min_is_minimal2: forall (s: Ensemble (Ensemble BIG_type)),
+  forall (n: Ensemble BIG_type), In s n -> bbN_le (bbN_min s) n.
 Proof.
 intros.
-unfold BBook_le; unfold BBook_min.
+unfold bbN_le; unfold bbN_min.
 apply GenIntersection_lower_bound.
 assumption.
 Qed.
@@ -68,16 +68,16 @@ Qed.
 (**
   property 3.5.8, BBook: section 3.5.3, p.153
   *)
-Theorem paradoxical_BBook_min: forall (s: Ensemble (Ensemble BIG_type)),
-  In (Power_set1 BBook_N) s ->
-  NotIn s (BBook_min s) ->
-  forall (n: Ensemble BIG_type), In BBook_N n -> forall (m: Ensemble BIG_type), In s m -> BBook_le n m.
+Theorem paradoxical_bbN_min: forall (s: Ensemble (Ensemble BIG_type)),
+  In (Power_set1 bbN) s ->
+  NotIn s (bbN_min s) ->
+  forall (n: Ensemble BIG_type), In bbN n -> forall (m: Ensemble BIG_type), In s m -> bbN_le n m.
 Proof.
 intros s H H0 n H1.
 pattern n; apply BBook_principle_of_mathematical_induction.
 
 intros.
-unfold BBook_le; unfold BBook_zero; rewrite empty_set_1; red; intros; contradiction.
+unfold bbN_le; unfold bbN_0; rewrite empty_set_1; red; intros; contradiction.
 
 intros n0 H2 H3 m H4.
 apply  preliminary_to_trichotomy2.
@@ -86,13 +86,13 @@ induction H.
 apply H; assumption.
 assert (In s n0 \/ ~(In s n0)); [ apply classic | ].
 induction H5.
-assert (BBook_le n0 (BBook_min s)).
-unfold BBook_le; unfold BBook_min; apply GenIntersection_greatest_lower_bound with m.
+assert (bbN_le n0 (bbN_min s)).
+unfold bbN_le; unfold bbN_min; apply GenIntersection_greatest_lower_bound with m.
 apply H3; assumption.
 intros; apply H3; assumption.
-assert (BBook_le (BBook_min s) n0).
-apply BBook_min_is_minimal; assumption.
-assert (n0 = (BBook_min s)).
+assert (bbN_le (bbN_min s) n0).
+apply bbN_min_is_minimal; assumption.
+assert (n0 = (bbN_min s)).
 apply Extensionality_Ensembles; split; assumption.
 rewrite H8 in H5.
 contradiction.
@@ -107,11 +107,11 @@ Qed.
 (**
   property 3.5.9, BBook: section 3.5.3, p.155
   *)
-Theorem BBook_min_in_its_argument: forall (s: Ensemble (Ensemble BIG_type)),
-  In (Power_set1 BBook_N) s -> In s (BBook_min s).
+Theorem bbN_min_in_its_argument: forall (s: Ensemble (Ensemble BIG_type)),
+  In (Power_set1 bbN) s -> In s (bbN_min s).
 Proof.
 intros s H.
-assert (exists k, In BBook_N k /\ In s k).
+assert (exists k, In bbN k /\ In s k).
 assert (Inhabited (Ensemble BIG_type) s).
 apply not_empty_Inhabited.
 induction H.
@@ -125,13 +125,13 @@ apply H; assumption.
 assumption.
 induction H0.
 apply NNPP; intros H1.
-generalize (paradoxical_BBook_min s H H1); intros.
-generalize (BBook_succ_in_N x (proj1 H0)); intros.
+generalize (paradoxical_bbN_min s H H1); intros.
+generalize (bbN_succ_in_bbN x (proj1 H0)); intros.
 generalize (H2 _ H3); intros.
 generalize (H4 x (proj2 H0)); intros.
-rewrite (BBook_succ_nat_S x (proj1 H0)) in H5.
-assert (BBook_le (BBook_N_of_nat (S (nat_of_BBook_N x))) (BBook_N_of_nat (nat_of_BBook_N x))).
-rewrite BBook_N_2coercions_identity; [ assumption | ].
+rewrite (bbN_succ_nat_S x (proj1 H0)) in H5.
+assert (bbN_le (bbN_of_nat (S (nat_of_bbN x))) (bbN_of_nat (nat_of_bbN x))).
+rewrite bbN_of_nat_of_bbN; [ assumption | ].
 inversion H0; assumption.
 generalize (valid_nat_le_r _ _ H6).
 apply le_Sn_n.
@@ -141,97 +141,97 @@ Qed.
   * Minimum: validity
   *)
 
-Theorem In_BBook_N_BBook_min: forall (s: Ensemble (Ensemble BIG_type)),
-  In (Power_set1 BBook_N) s -> In BBook_N (BBook_min s).
+Theorem bbN_min_in_bbN: forall (s: Ensemble (Ensemble BIG_type)),
+  In (Power_set1 bbN) s -> In bbN (bbN_min s).
 Proof.
 intros.
 inversion H.
 induction H0.
 apply H0.
-apply BBook_min_in_its_argument.
+apply bbN_min_in_its_argument.
 assumption.
 Qed.
 
-Theorem BBook_min_in_its_argument_coerced: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 BBook_N) s ->
-  In (Ensemble_nat_of_BBook_N s) (nat_of_BBook_N (BBook_min s)).
+Theorem bbN_min_in_its_argument_coerced: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 bbN) s ->
+  In (Ensemble_nat_of_bbN s) (nat_of_bbN (bbN_min s)).
 Proof.
 intros s H.
-assert (In (Power_set BBook_N) s); [ induction H; assumption | ].
-apply (valid_Ensemble_BBook_N_belonging_l s (BBook_min s) H0 (In_BBook_N_BBook_min s H)).
-apply BBook_min_in_its_argument.
+assert (In (Power_set bbN) s); [ induction H; assumption | ].
+apply (valid_Ensemble_bbN_belonging_l s (bbN_min s) H0 (bbN_min_in_bbN s H)).
+apply bbN_min_in_its_argument.
 assumption.
 Qed.
 
-Theorem BBook_min_is_minimal_coerced: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 BBook_N) s ->
-  forall (y:nat), In (Ensemble_nat_of_BBook_N s) y -> nat_of_BBook_N (BBook_min s) <= y.
+Theorem bbN_min_is_minimal_coerced: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 bbN) s ->
+  forall (y:nat), In (Ensemble_nat_of_bbN s) y -> nat_of_bbN (bbN_min s) <= y.
 Proof.
 intros s H.
 intros.
 induction H0.
 rewrite <- nat_2coercions_identity.
-apply valid_BBook_le_l.
-apply In_BBook_N_BBook_min; assumption.
-apply In_BBook_nat_coercion.
-apply BBook_min_is_minimal.
+apply valid_bbN_le_l.
+apply bbN_min_in_bbN; assumption.
+apply bbN_of_nat_in_bbN.
+apply bbN_min_is_minimal.
 assumption.
 rewrite (proj2 H0).
-rewrite BBook_N_2coercions_identity; [  intuition | ].
+rewrite bbN_of_nat_of_bbN; [  intuition | ].
 induction H; induction H.
 apply H; intuition.
 Qed.
 
-Theorem valid_BBook_min: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 BBook_N) s ->
-  BBook_min s = BBook_N_of_nat (Bmin (Ensemble_nat_of_BBook_N s)).
+Theorem valid_bbN_min: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 bbN) s ->
+  bbN_min s = bbN_of_nat (Bmin (Ensemble_nat_of_bbN s)).
 Proof.
 intros s H.
 unfold Bmin; apply iota_ind.
 
 intros.
 induction H0.
-rewrite valid_BBook_eq_r with (BBook_min s) (BBook_N_of_nat b).
+rewrite valid_bbN_eq_r with (bbN_min s) (bbN_of_nat b).
 reflexivity.
-apply In_BBook_N_BBook_min; assumption.
-apply In_BBook_nat_coercion.
+apply bbN_min_in_bbN; assumption.
+apply bbN_of_nat_in_bbN.
 rewrite nat_2coercions_identity.
 symmetry; apply H1.
 split.
-apply BBook_min_in_its_argument_coerced; assumption.
-apply BBook_min_is_minimal_coerced; assumption.
+apply bbN_min_in_its_argument_coerced; assumption.
+apply bbN_min_is_minimal_coerced; assumption.
 
-exists (nat_of_BBook_N (BBook_min s)).
+exists (nat_of_bbN (bbN_min s)).
 split.
 split.
-apply BBook_min_in_its_argument_coerced; assumption.
-apply BBook_min_is_minimal_coerced; assumption.
+apply bbN_min_in_its_argument_coerced; assumption.
+apply bbN_min_is_minimal_coerced; assumption.
 intros.
 induction H0.
 induction H0.
 induction H0.
 apply le_antisym.
 rewrite H2.
-assert (In BBook_N x).
+assert (In bbN x).
 induction H; induction H.
 apply H; assumption.
-apply valid_BBook_le_l.
-apply In_BBook_N_BBook_min; assumption.
+apply valid_bbN_le_l.
+apply bbN_min_in_bbN; assumption.
 assumption.
-apply BBook_min_is_minimal; assumption.
+apply bbN_min_is_minimal; assumption.
 apply H1.
-apply BBook_min_in_its_argument_coerced; assumption.
+apply bbN_min_in_its_argument_coerced; assumption.
 Qed.
 
 Theorem valid_nat_min: forall (s: Ensemble nat), In (Power_set1 (Full_set nat)) s ->
-  Bmin s = nat_of_BBook_N (BBook_min (Ensemble_BBook_N_of_nat s)).
+  Bmin s = nat_of_bbN (bbN_min (Ensemble_bbN_of_nat s)).
 Proof.
 intros s H.
 apply valid_nat_eq_r.
-rewrite BBook_N_2coercions_identity.
-rewrite valid_BBook_min.
-rewrite <- valid_Ensemble_BBook_N_of_nat.
+rewrite bbN_of_nat_of_bbN.
+rewrite valid_bbN_min.
+rewrite <- valid_Ensemble_bbN_of_nat.
 reflexivity.
-apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
-apply In_BBook_N_BBook_min.
-apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
+apply Power_set1_Ensemble_bbN_of_nat; assumption.
+apply bbN_min_in_bbN.
+apply Power_set1_Ensemble_bbN_of_nat; assumption.
 Qed.
 
 (**
@@ -239,9 +239,9 @@ Qed.
   *)
 
 (**
-  We use the translation to BBook_N to do the proofs, but thanks to
-  the translation from nat to BBook_N, doing the proof in N would be
-  as much valid. Bmin being a iota though, I preferred the BBook_min
+  We use the translation to bbN to do the proofs, but thanks to
+  the translation from nat to bbN, doing the proof in N would be
+  as much valid. Bmin being a iota though, I preferred the bbN_min
   version.
 
   Note/TODO: try proofs purely in nat
@@ -254,19 +254,19 @@ Qed.
 Theorem Bmin_singleton: forall (a: nat), Bmin (Singleton a) = a.
 Proof.
 intros.
-assert (Bmin (Singleton a) = nat_of_BBook_N (BBook_N_of_nat a)).
+assert (Bmin (Singleton a) = nat_of_bbN (bbN_of_nat a)).
 rewrite valid_nat_min.
-assert (In BBook_N (BBook_min (Ensemble_BBook_N_of_nat (Singleton a)))).
-apply In_BBook_N_BBook_min.
-apply Power_set1_Ensemble_BBook_N_of_nat.
+assert (In bbN (bbN_min (Ensemble_bbN_of_nat (Singleton a)))).
+apply bbN_min_in_bbN.
+apply Power_set1_Ensemble_bbN_of_nat.
 apply Power_set1_singleton_nat.
-apply valid_BBook_eq_l.
+apply valid_bbN_eq_l.
 assumption.
-apply In_BBook_nat_coercion.
-unfold BBook_min.
-replace (Ensemble_BBook_N_of_nat (Singleton a)) with (Singleton (BBook_N_of_nat a)).
+apply bbN_of_nat_in_bbN.
+unfold bbN_min.
+replace (Ensemble_bbN_of_nat (Singleton a)) with (Singleton (bbN_of_nat a)).
 apply GenIntersection_Singleton.
-apply valid_Ensemble_BBook_N_of_nat_singleton.
+apply valid_Ensemble_bbN_of_nat_singleton.
 apply Power_set1_singleton_nat.
 rewrite H.
 rewrite nat_2coercions_identity; reflexivity.
@@ -278,32 +278,32 @@ Qed.
 Theorem Bmin_doubleton1: forall (a b:nat), a <= b -> Bmin {= a, b =} = a.
 Proof.
 intros a b H.
-assert (Bmin {= a, b =} = nat_of_BBook_N (BBook_N_of_nat a)).
+assert (Bmin {= a, b =} = nat_of_bbN (bbN_of_nat a)).
 rewrite valid_nat_min.
-assert (In BBook_N (BBook_min (Ensemble_BBook_N_of_nat {= a, b =}))).
-apply In_BBook_N_BBook_min.
-apply Power_set1_Ensemble_BBook_N_of_nat.
+assert (In bbN (bbN_min (Ensemble_bbN_of_nat {= a, b =}))).
+apply bbN_min_in_bbN.
+apply Power_set1_Ensemble_bbN_of_nat.
 apply Power_set1_union_nat.
 apply Power_set1_singleton_nat.
 apply Power_set1_singleton_nat.
-apply valid_BBook_eq_l.
+apply valid_bbN_eq_l.
 assumption.
-apply In_BBook_nat_coercion.
-replace (BBook_N_of_nat a) with (Intersection (BBook_N_of_nat a) (BBook_N_of_nat b)).
-unfold BBook_min.
-replace (Ensemble_BBook_N_of_nat (Union (Singleton a) (Singleton b))) with (Union (Singleton (BBook_N_of_nat a)) (Singleton (BBook_N_of_nat b))).
+apply bbN_of_nat_in_bbN.
+replace (bbN_of_nat a) with (Intersection (bbN_of_nat a) (bbN_of_nat b)).
+unfold bbN_min.
+replace (Ensemble_bbN_of_nat (Union (Singleton a) (Singleton b))) with (Union (Singleton (bbN_of_nat a)) (Singleton (bbN_of_nat b))).
 apply GenIntersection_Doubleton.
-rewrite valid_Ensemble_BBook_N_of_nat_Union.
+rewrite valid_Ensemble_bbN_of_nat_Union.
 apply Extensionality_Ensembles; split; red; intros.
 induction H1; induction H1.
 left; apply valid_Ensemble_nat_belonging_l; intuition.
 right; apply valid_Ensemble_nat_belonging_l; intuition.
 induction H1.
-left; rewrite valid_Ensemble_BBook_N_of_nat_singleton; assumption.
-right; rewrite valid_Ensemble_BBook_N_of_nat_singleton; assumption.
+left; rewrite valid_Ensemble_bbN_of_nat_singleton; assumption.
+right; rewrite valid_Ensemble_bbN_of_nat_singleton; assumption.
 apply Extensionality_Ensembles; split; red; intros.
 induction H1; assumption.
-assert (BBook_le (BBook_N_of_nat a) (BBook_N_of_nat b)).
+assert (bbN_le (bbN_of_nat a) (bbN_of_nat b)).
 apply valid_nat_le_l; assumption.
 split; [ | apply H2 ]; assumption.
 apply Power_set1_union_nat.
@@ -336,44 +336,44 @@ intros a b H H0.
 rewrite (valid_nat_min (Union a b)).
 rewrite (valid_nat_min {= (Bmin a), (Bmin b) =}).
 assert (
-(BBook_min (Ensemble_BBook_N_of_nat (Union a b))) =
-(BBook_min (Ensemble_BBook_N_of_nat {=Bmin a, Bmin b=}))
+(bbN_min (Ensemble_bbN_of_nat (Union a b))) =
+(bbN_min (Ensemble_bbN_of_nat {=Bmin a, Bmin b=}))
 ).
-rewrite valid_Ensemble_BBook_N_of_nat_Union.
-replace (Ensemble_BBook_N_of_nat {=Bmin a, Bmin b=})
-  with ({= BBook_min (Ensemble_BBook_N_of_nat a), BBook_min (Ensemble_BBook_N_of_nat b) =}).
-unfold BBook_min.
+rewrite valid_Ensemble_bbN_of_nat_Union.
+replace (Ensemble_bbN_of_nat {=Bmin a, Bmin b=})
+  with ({= bbN_min (Ensemble_bbN_of_nat a), bbN_min (Ensemble_bbN_of_nat b) =}).
+unfold bbN_min.
 apply GenIntersection_Union2 with BIG.
 constructor.
 constructor; red; intros; constructor; red; intros; constructor.
-assert (~((Ensemble_BBook_N_of_nat a) = (Empty_set _))).
-rewrite <- Ensemble_BBook_N_of_nat_empty_coercion.
+assert (~((Ensemble_bbN_of_nat a) = (Empty_set _))).
+rewrite <- Ensemble_bbN_of_nat_empty_coercion.
 induction H.
 intros H2; apply H1.
 assert (a = (Empty_set nat)).
-apply Ensemble_BBook_N_of_nat_injective; assumption.
+apply Ensemble_bbN_of_nat_injective; assumption.
 intuition.
 intros H2; apply H1; induction H2; intuition.
 constructor.
 constructor; red; intros; constructor; red; intros; constructor.
-assert (~((Ensemble_BBook_N_of_nat b) = (Empty_set _))).
-rewrite <- Ensemble_BBook_N_of_nat_empty_coercion.
+assert (~((Ensemble_bbN_of_nat b) = (Empty_set _))).
+rewrite <- Ensemble_bbN_of_nat_empty_coercion.
 induction H0.
 intros H2; apply H1.
 assert (b = (Empty_set nat)).
-apply Ensemble_BBook_N_of_nat_injective; assumption.
+apply Ensemble_bbN_of_nat_injective; assumption.
 intuition.
 intros H2; apply H1; induction H2; intuition.
-rewrite valid_Ensemble_BBook_N_of_nat_Union.
-rewrite <- valid_Ensemble_BBook_N_of_nat_singleton.
-rewrite <- valid_Ensemble_BBook_N_of_nat_singleton.
-rewrite valid_BBook_min.
-rewrite valid_BBook_min.
-rewrite <-  valid_Ensemble_BBook_N_of_nat.
-rewrite <-  valid_Ensemble_BBook_N_of_nat.
+rewrite valid_Ensemble_bbN_of_nat_Union.
+rewrite <- valid_Ensemble_bbN_of_nat_singleton.
+rewrite <- valid_Ensemble_bbN_of_nat_singleton.
+rewrite valid_bbN_min.
+rewrite valid_bbN_min.
+rewrite <-  valid_Ensemble_bbN_of_nat.
+rewrite <-  valid_Ensemble_bbN_of_nat.
 reflexivity.
-apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
-apply Power_set1_Ensemble_BBook_N_of_nat; assumption.
+apply Power_set1_Ensemble_bbN_of_nat; assumption.
+apply Power_set1_Ensemble_bbN_of_nat; assumption.
 rewrite H1; reflexivity.
 apply Power_set1_union_nat.
 apply Power_set1_singleton_nat.
@@ -433,23 +433,23 @@ Qed.
   BBook version but using translation to nat
   *)
 Theorem strong_induction_principle_BBook: forall (P: Ensemble BIG_type -> Prop),
-  (forall (n:Ensemble BIG_type), In BBook_N n -> (forall (m: Ensemble BIG_type), In BBook_N m -> BBook_lt m n -> (P m)) -> (P n)) ->
-  (forall (n:Ensemble BIG_type), In BBook_N n -> P n).
+  (forall (n:Ensemble BIG_type), In bbN n -> (forall (m: Ensemble BIG_type), In bbN m -> bbN_lt m n -> (P m)) -> (P n)) ->
+  (forall (n:Ensemble BIG_type), In bbN n -> P n).
 Proof.
 intros P H.
 intros n H0.
-assert (P (BBook_N_of_nat (nat_of_BBook_N n))).
-apply strong_induction_principle with (P := fun x => P (BBook_N_of_nat x)).
+assert (P (bbN_of_nat (nat_of_bbN n))).
+apply strong_induction_principle with (P := fun x => P (bbN_of_nat x)).
 intros.
 apply H.
-apply In_BBook_nat_coercion.
+apply bbN_of_nat_in_bbN.
 intros.
-rewrite <- BBook_N_2coercions_identity; [ | assumption ].
+rewrite <- bbN_of_nat_of_bbN; [ | assumption ].
 apply H1.
 rewrite <- nat_2coercions_identity.
-assert (In BBook_N (BBook_N_of_nat n0)); [ apply In_BBook_nat_coercion | ].
-apply valid_BBook_lt_l; assumption.
-rewrite <- BBook_N_2coercions_identity; assumption.
+assert (In bbN (bbN_of_nat n0)); [ apply bbN_of_nat_in_bbN | ].
+apply valid_bbN_lt_l; assumption.
+rewrite <- bbN_of_nat_of_bbN; assumption.
 Qed.
 
 (**
@@ -458,31 +458,31 @@ Qed.
   BBook version (for checking the proof)
   *)
 Theorem strong_induction_principle_BBook_just_checking: forall (P: Ensemble BIG_type -> Prop),
-  (forall (n:Ensemble BIG_type), In BBook_N n -> (forall (m: Ensemble BIG_type), In BBook_N m -> BBook_lt m n -> (P m)) -> (P n)) ->
-  (forall (n:Ensemble BIG_type), In BBook_N n -> P n).
+  (forall (n:Ensemble BIG_type), In bbN n -> (forall (m: Ensemble BIG_type), In bbN m -> bbN_lt m n -> (P m)) -> (P n)) ->
+  (forall (n:Ensemble BIG_type), In bbN n -> P n).
 Proof.
 intros P H.
 apply NNPP; intros H0.
 generalize (not_all_ex_not _ _ H0).
 intros.
-assert (exists n, In BBook_N n /\ ~(P n)).
+assert (exists n, In bbN n /\ ~(P n)).
 induction H1.
 exists x.
 apply imply_to_and; assumption.
 clear H0 H1.
-assert ((Comprehension (fun n => In BBook_N n /\ ~(P n))) <> (Empty_set (Ensemble BIG_type))).
-apply (Inhabited_not_empty _ (Comprehension (fun n => In BBook_N n /\ ~(P n)))).
+assert ((Comprehension (fun n => In bbN n /\ ~(P n))) <> (Empty_set (Ensemble BIG_type))).
+apply (Inhabited_not_empty _ (Comprehension (fun n => In bbN n /\ ~(P n)))).
 induction H2.
 apply Inhabited_intro with x.
 assumption.
-pose (z := (Comprehension (fun n => In BBook_N n /\ ~(P n)))).
-cut (In (Power_set1 BBook_N) z); [ intros | ].
-assert (In BBook_N (BBook_min z)).
-apply In_BBook_N_BBook_min; assumption.
-generalize (H (BBook_min z) H3); intros.
+pose (z := (Comprehension (fun n => In bbN n /\ ~(P n)))).
+cut (In (Power_set1 bbN) z); [ intros | ].
+assert (In bbN (bbN_min z)).
+apply bbN_min_in_bbN; assumption.
+generalize (H (bbN_min z) H3); intros.
 generalize (proj1 (contraposition_1 _ _) H4).
 intros.
-assert (~(P (BBook_min z)) -> (exists m, In z m /\ BBook_lt m (BBook_min z))).
+assert (~(P (bbN_min z)) -> (exists m, In z m /\ bbN_lt m (bbN_min z))).
 intros.
 generalize (H5 H6); intros.
 generalize (not_all_ex_not _ _ H7); intros.
@@ -495,26 +495,26 @@ induction H11.
 split; [ | assumption ].
 red; red; red.
 split; assumption.
-assert (In z (BBook_min z)).
-apply BBook_min_in_its_argument; assumption.
+assert (In z (bbN_min z)).
+apply bbN_min_in_its_argument; assumption.
 do 3 (red in H7).
 induction H7.
 generalize (H6 H8); intros.
 induction H9.
 induction H9.
-cut (forall n, In z n -> BBook_le (BBook_min z) n).
+cut (forall n, In z n -> bbN_le (bbN_min z) n).
 apply ex_not_not_all.
 exists x.
 intros H11.
 generalize (H11 H9); intros.
-unfold BBook_lt in H10.
+unfold bbN_lt in H10.
 induction H10.
-unfold BBook_le in H12.
-assert ((BBook_min z) = x).
+unfold bbN_le in H12.
+assert ((bbN_min z) = x).
 apply Extensionality_Ensembles; split; intuition.
 symmetry in H14; contradiction.
 intros.
-apply BBook_min_is_minimal; assumption.
+apply bbN_min_is_minimal; assumption.
 constructor.
 constructor.
 red; intros.

@@ -20,7 +20,7 @@
 Require Import Bchapter2.
 Require Import Bnaturals.
 Require Import ZArith.
-(** Note: the axiom of indefinite description is used for decidability on BBook_Z *)
+(** Note: the axiom of indefinite description is used for decidability on bbZ *)
 Require Import ClassicalEpsilon.
 
 Open Scope eB_scope.
@@ -35,7 +35,7 @@ Open Scope Z_scope.
   considers naturals as a subset of integers, while all numerical sets in the atelierB manual
   are considered subsets of integers. In Coq, natural numbers and integers are different
   constructed types. Hence we need to provide two things: all previous definitions defined
-  upon BBook_N or Bnat redefined upon BBook_Z or BZ, and provided morphisms between
+  upon bbN or Bnat redefined upon bbZ or BZ, and provided morphisms between
   these types.
   *)
 
@@ -85,18 +85,18 @@ Qed.
   *** Integers: uminus definition
   *)
 
-Variable BBook_Z: Ensemble (Ensemble BIG_type).
+Variable bbZ: Ensemble (Ensemble BIG_type).
 (**
   BBook: section 3.6, p.171
   *)
-Axiom BBook_N_included_in_BBook_Z: Included BBook_N BBook_Z.
-Definition BBook_Z1 := Setminus BBook_Z BBook_N.
+Axiom bbN_included_in_bbZ: Included bbN bbZ.
+Definition bbZ1 := Setminus bbZ bbN.
 
 Variable uminus: Ensemble ((Ensemble BIG_type) * (Ensemble BIG_type)).
 (**
   BBook: section 3.6, p.171
   *)
-Axiom uminus_total_bijection: In (total_bijection BBook_Z BBook_Z) uminus.
+Axiom uminus_total_bijection: In (total_bijection bbZ bbZ) uminus.
 (** Note: I think this axiom above could be deduced from the 3 next axioms +
   one stating that the only possible image of zero by uminus is zero. Well, just
   thinking out loud.
@@ -105,61 +105,61 @@ Axiom uminus_total_bijection: In (total_bijection BBook_Z BBook_Z) uminus.
 (**
   three axioms, BBook: section 3.6, p.171
   *)
-Axiom uminus_zero: In uminus (BBook_zero, BBook_zero).
-Axiom uminus_total_bijection_negative: In (total_bijection BBook_Z1 BBook_N1) (domain_restriction uminus BBook_Z1).
-Axiom uminus_positive_restricted_equality: (domain_restriction uminus BBook_N1) = (Brelations.inverse (domain_restriction uminus BBook_Z1)).
+Axiom uminus_zero: In uminus (bbN_0, bbN_0).
+Axiom uminus_total_bijection_negative: In (total_bijection bbZ1 bbN1) (domain_restriction uminus bbZ1).
+Axiom uminus_positive_restricted_equality: (domain_restriction uminus bbN1) = (Brelations.inverse (domain_restriction uminus bbZ1)).
 
-Theorem uminus_total_bijection_positive: In (total_bijection BBook_N1 BBook_Z1) (domain_restriction uminus BBook_N1).
+Theorem uminus_total_bijection_positive: In (total_bijection bbN1 bbZ1) (domain_restriction uminus bbN1).
 Proof.
 rewrite uminus_positive_restricted_equality.
 apply Membership_laws_04.
 exact uminus_total_bijection_negative.
 Qed.
 
-Theorem BBook_Z_decomposition: BBook_Z = Union BBook_Z1 (Union BBook_N1 (Singleton BBook_zero)).
+Theorem bbZ_decomposition: bbZ = Union bbZ1 (Union bbN1 (Singleton bbN_0)).
 Proof.
-replace (Union BBook_N1 (Singleton BBook_zero)) with BBook_N.
-unfold BBook_Z1.
+replace (Union bbN1 (Singleton bbN_0)) with bbN.
+unfold bbZ1.
 rewrite commutativity_1.
 symmetry; apply excluded_middle_1.
-exact BBook_N_included_in_BBook_Z.
-unfold BBook_N1.
+exact bbN_included_in_bbZ.
+unfold bbN1.
 rewrite commutativity_1; symmetry; apply excluded_middle_1.
 red; intros x H.
-inversion H; exact BBook_zero_in_N.
+inversion H; exact bbN_0_in_bbN.
 Qed.
 
-Theorem BBook_Z_decomposition_simple: BBook_Z = Union BBook_Z1 BBook_N.
+Theorem bbZ_decomposition_simple: bbZ = Union bbZ1 bbN.
 Proof.
-unfold BBook_Z1.
+unfold bbZ1.
 rewrite commutativity_1.
 symmetry; apply excluded_middle_1.
-exact BBook_N_included_in_BBook_Z.
+exact bbN_included_in_bbZ.
 Qed.
 
-Lemma BBook_Z1_included_in_BBook_Z: Included BBook_Z1 BBook_Z.
+Lemma bbZ1_included_in_bbZ: Included bbZ1 bbZ.
 Proof.
 red; intros x H; induction H; assumption.
 Qed.
 
-Lemma BBook_N1_included_in_BBook_Z: Included BBook_N1 BBook_Z.
+Lemma bbN1_included_in_bbZ: Included bbN1 bbZ.
 Proof.
-red; intros x H; induction H; apply BBook_N_included_in_BBook_Z; assumption.
+red; intros x H; induction H; apply bbN_included_in_bbZ; assumption.
 Qed.
 
-Lemma uminus_applicability_zero: In (partial_function BBook_Z BBook_Z) uminus /\ In (domain uminus) BBook_zero.
+Lemma uminus_applicability_zero: In (partial_function bbZ bbZ) uminus /\ In (domain uminus) bbN_0.
 Proof.
 generalize uminus_total_bijection; intros.
 do 2 (induction H).
 rewrite H1; split; [ assumption | ].
-apply BBook_N_included_in_BBook_Z.
-apply BBook_zero_in_N.
+apply bbN_included_in_bbZ.
+apply bbN_0_in_bbN.
 Qed.
 
 (**
   reader-friendly version of the axiom about uminus(0), BBook: section 3.6, p.171
   *)
-Theorem uminus_zero_is_zero: app uminus BBook_zero uminus_applicability_zero = BBook_zero.
+Theorem uminus_zero_is_zero: app uminus bbN_0 uminus_applicability_zero = bbN_0.
 Proof.
 symmetry; apply identifying_app.
 exact uminus_zero.
@@ -169,8 +169,8 @@ Qed.
   *** Integers: definitions of extended constructs
   *)
 
-Theorem app_uminus_Z: forall (n: Ensemble BIG_type), In BBook_Z n ->
-  In (partial_function BBook_Z BBook_Z) uminus /\ In (domain uminus) n.
+Theorem app_uminus_Z: forall (n: Ensemble BIG_type), In bbZ n ->
+  In (partial_function bbZ bbZ) uminus /\ In (domain uminus) n.
 Proof.
 intros n H.
 generalize uminus_total_bijection; intros H0.
@@ -180,34 +180,34 @@ rewrite H5.
 split; assumption.
 Qed.
 
-Theorem uminus_in_Z: forall (n: Ensemble BIG_type) (H: In BBook_Z n),
-  In BBook_Z (app uminus n (app_uminus_Z n H)).
+Theorem uminus_in_bbZ: forall (n: Ensemble BIG_type) (H: In bbZ n),
+  In bbZ (app uminus n (app_uminus_Z n H)).
 Proof.
 intros n H.
 apply application_in_codomain.
 Qed.
 
-Theorem BZ_of_N: forall (n: Ensemble BIG_type), In BBook_N n -> In BBook_Z n.
+Theorem bbZ_of_bbN: forall (n: Ensemble BIG_type), In bbN n -> In bbZ n.
 Proof.
-intros n H; apply BBook_N_included_in_BBook_Z; assumption.
+intros n H; apply bbN_included_in_bbZ; assumption.
 Qed.
 
-Theorem BZ_of_N1: forall (n: Ensemble BIG_type), In BBook_N1 n -> In BBook_Z n.
+Theorem bbZ_of_bbN1: forall (n: Ensemble BIG_type), In bbN1 n -> In bbZ n.
 Proof.
-intros n H; induction H; apply BBook_N_included_in_BBook_Z; assumption.
+intros n H; induction H; apply bbN_included_in_bbZ; assumption.
 Qed.
 
-Theorem BZ_of_Z1: forall (n: Ensemble BIG_type), In BBook_Z1 n -> In BBook_Z n.
-Proof.
-intros n H; induction H; assumption.
-Qed.
-
-Theorem BN_of_N1: forall (n: Ensemble BIG_type), In BBook_N1 n -> In BBook_N n.
+Theorem bbZ_of_bbZ1: forall (n: Ensemble BIG_type), In bbZ1 n -> In bbZ n.
 Proof.
 intros n H; induction H; assumption.
 Qed.
 
-Definition uminus_un (n: Ensemble BIG_type) (H: In BBook_Z n) :=
+Theorem bbN_of_bbN1: forall (n: Ensemble BIG_type), In bbN1 n -> In bbN n.
+Proof.
+intros n H; induction H; assumption.
+Qed.
+
+Definition uminus_un (n: Ensemble BIG_type) (H: In bbZ n) :=
   app uminus n (app_uminus_Z n H).
 
 (** TODO: move in chapter 2 *)
@@ -227,103 +227,103 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ x applicable_domresf x1).
 assumption.
 Qed.
 
-Theorem uminus_in_N1: forall (n: Ensemble BIG_type) (H: In BBook_Z1 n),
-  In BBook_N1 (uminus_un n (BZ_of_Z1 n H)).
+Theorem uminus_in_bbN1: forall (n: Ensemble BIG_type) (H: In bbZ1 n),
+  In bbN1 (uminus_un n (bbZ_of_bbZ1 n H)).
 Proof.
 intros n H.
 unfold uminus_un.
 generalize uminus_total_bijection_negative; intros.
-assert (In (partial_function BBook_Z  BBook_Z) uminus /\ In (domain uminus) n).
+assert (In (partial_function bbZ  bbZ) uminus /\ In (domain uminus) n).
 generalize uminus_total_bijection; intros.
 do 2 (induction H1).
 rewrite H3; split; [ assumption | ].
-apply BZ_of_Z1; assumption.
-assert (In (partial_function BBook_Z  BBook_Z) (domain_restriction uminus BBook_Z1) /\ In (domain (domain_restriction uminus BBook_Z1)) n).
+apply bbZ_of_bbZ1; assumption.
+assert (In (partial_function bbZ  bbZ) (domain_restriction uminus bbZ1) /\ In (domain (domain_restriction uminus bbZ1)) n).
 inversion H0.
 inversion H2.
 rewrite H6.
 split; [ | assumption ].
-apply (Monotonicity_laws_02 (Ensemble BIG_type) (Ensemble BIG_type) BBook_Z BBook_Z BBook_Z1 BBook_N1).
-split; red; intros; [ apply BZ_of_Z1 | apply BZ_of_N1 ]; assumption.
+apply (Monotonicity_laws_02 (Ensemble BIG_type) (Ensemble BIG_type) bbZ bbZ bbZ1 bbN1).
+split; red; intros; [ apply bbZ_of_bbZ1 | apply bbZ_of_bbN1 ]; assumption.
 assumption.
-rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (BZ_of_Z1 n H)) H1).
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (bbZ_of_bbZ1 n H)) H1).
 (** Doesn't work ???
   rewrite <- Easy_laws_funct_04 with (Ensemble BIG_type) (Ensemble BIG_type)
-  BBook_Z1 BBook_N1 uminus BBook_Z1 n H1 H2.
+  bbZ1 bbN1 uminus bbZ1 n H1 H2.
   *)
-assert (app (domain_restriction uminus BBook_Z1) n H2 = app uminus n H1).
+assert (app (domain_restriction uminus bbZ1) n H2 = app uminus n H1).
 apply Easy_laws_funct_04.
-red; intros; apply BZ_of_Z1; assumption.
+red; intros; apply bbZ_of_bbZ1; assumption.
 intuition.
 split; [ assumption | ].
 generalize uminus_total_bijection; intros.
 do 2 (induction H3).
-rewrite H5; apply BZ_of_Z1; assumption.
+rewrite H5; apply bbZ_of_bbZ1; assumption.
 rewrite <- H3.
-assert (In (domain_restriction uminus BBook_Z1) (n, app (domain_restriction uminus BBook_Z1) n H2)).
+assert (In (domain_restriction uminus bbZ1) (n, app (domain_restriction uminus bbZ1) n H2)).
 apply app_trivial_property.
 do 5 (induction H0).
 generalize (H0 _ H4); intros H8; inversion H8; assumption.
 Qed.
 
-Theorem uminus_in_N: forall (n: Ensemble BIG_type) (H: In BBook_Z1 n),
-  In BBook_N (uminus_un n (BZ_of_Z1 n H)).
+Theorem uminus_in_bbN: forall (n: Ensemble BIG_type) (H: In bbZ1 n),
+  In bbN (uminus_un n (bbZ_of_bbZ1 n H)).
 Proof.
-intros n H; apply BN_of_N1; apply uminus_in_N1.
+intros n H; apply bbN_of_bbN1; apply uminus_in_bbN1.
 Qed.
 
 (** Note/TODO: shameless copy/paste of above *)
-Theorem uminus_in_Z1: forall (n: Ensemble BIG_type) (H: In BBook_N1 n),
-  In BBook_Z1 (uminus_un n (BZ_of_N1 n H)).
+Theorem uminus_in_bbZ1: forall (n: Ensemble BIG_type) (H: In bbN1 n),
+  In bbZ1 (uminus_un n (bbZ_of_bbN1 n H)).
 Proof.
 intros n H.
 unfold uminus_un.
 generalize uminus_total_bijection_positive; intros.
-assert (In (partial_function BBook_Z  BBook_Z) uminus /\ In (domain uminus) n).
+assert (In (partial_function bbZ  bbZ) uminus /\ In (domain uminus) n).
 generalize uminus_total_bijection; intros.
 do 2 (induction H1).
 rewrite H3; split; [ assumption | ].
-apply BZ_of_N1; assumption.
-assert (In (partial_function BBook_Z  BBook_Z) (domain_restriction uminus BBook_N1) /\ In (domain (domain_restriction uminus BBook_N1)) n).
+apply bbZ_of_bbN1; assumption.
+assert (In (partial_function bbZ  bbZ) (domain_restriction uminus bbN1) /\ In (domain (domain_restriction uminus bbN1)) n).
 inversion H0.
 inversion H2.
 rewrite H6.
 split; [ | assumption ].
-apply (Monotonicity_laws_02 (Ensemble BIG_type) (Ensemble BIG_type) BBook_Z BBook_Z BBook_N1 BBook_Z1).
-split; red; intros; [ apply BZ_of_N1 | apply BZ_of_Z1 ]; assumption.
+apply (Monotonicity_laws_02 (Ensemble BIG_type) (Ensemble BIG_type) bbZ bbZ bbN1 bbZ1).
+split; red; intros; [ apply bbZ_of_bbN1 | apply bbZ_of_bbZ1 ]; assumption.
 assumption.
-rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (BZ_of_N1 n H)) H1).
+rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (bbZ_of_bbN1 n H)) H1).
 (** Doesn't work ???
   rewrite <- Easy_laws_funct_04 with (Ensemble BIG_type) (Ensemble BIG_type)
-  BBook_Z1 BBook_N1 uminus BBook_Z1 n H1 H2.
+  bbZ1 bbN1 uminus bbZ1 n H1 H2.
   *)
-assert (app (domain_restriction uminus BBook_N1) n H2 = app uminus n H1).
+assert (app (domain_restriction uminus bbN1) n H2 = app uminus n H1).
 apply Easy_laws_funct_04.
-red; intros; apply BZ_of_N1; assumption.
+red; intros; apply bbZ_of_bbN1; assumption.
 intuition.
 split; [ assumption | ].
 generalize uminus_total_bijection; intros.
 do 2 (induction H3).
-rewrite H5; apply BZ_of_N1; assumption.
+rewrite H5; apply bbZ_of_bbN1; assumption.
 rewrite <- H3.
-assert (In (domain_restriction uminus BBook_N1) (n, app (domain_restriction uminus BBook_N1) n H2)).
+assert (In (domain_restriction uminus bbN1) (n, app (domain_restriction uminus bbN1) n H2)).
 apply app_trivial_property.
 do 5 (induction H0).
 generalize (H0 _ H4); intros H8; inversion H8; assumption.
 Qed.
 
-Lemma BBook_Z_dec_aux: forall (x: Ensemble BIG_type) (H: In BBook_Z x),
-  {In BBook_Z1 x} + {In BBook_N x}.
+Lemma bbZ_dec_aux: forall (x: Ensemble BIG_type) (H: In bbZ x),
+  {In bbZ1 x} + {In bbN x}.
 Proof.
 intros x H.
-assert (In BBook_Z1 x \/ In BBook_N x).
-rewrite BBook_Z_decomposition in H.
+assert (In bbZ1 x \/ In bbN x).
+rewrite bbZ_decomposition in H.
 destruct H.
 left; assumption.
 right; destruct H.
-unfold BBook_N in H; destruct H; assumption.
-destruct H; apply BBook_zero_in_N.
-pose (select := fun b:bool => if b then (In BBook_Z1 x) else (In BBook_N x)).
+unfold bbN in H; destruct H; assumption.
+destruct H; apply bbN_0_in_bbN.
+pose (select := fun b:bool => if b then (In bbZ1 x) else (In bbN x)).
 assert { b:bool | select b } as ([|],HP).
 apply constructive_indefinite_description.
 destruct H0.
@@ -333,19 +333,19 @@ left; trivial.
 right; trivial.
 Defined.
 
-Lemma BBook_N_dec: forall (x: Ensemble BIG_type) (H: In BBook_N x),
-  {x = BBook_zero} + {In BBook_N1 x}.
+Lemma bbN_dec: forall (x: Ensemble BIG_type) (H: In bbN x),
+  {x = bbN_0} + {In bbN1 x}.
 Proof.
 intros x H.
-assert (x = BBook_zero \/ In BBook_N1 x).
-assert (In (Union (Singleton BBook_zero) BBook_N1) x).
-unfold BBook_N1.
+assert (x = bbN_0 \/ In bbN1 x).
+assert (In (Union (Singleton bbN_0) bbN1) x).
+unfold bbN1.
 rewrite excluded_middle_1; [ assumption | ].
-red; intros y H0; destruct H0; apply BBook_zero_in_N.
+red; intros y H0; destruct H0; apply bbN_0_in_bbN.
 destruct H0.
 left; destruct H0; intuition.
 right; assumption.
-pose (select := fun b:bool => if b then (x = BBook_zero) else (In BBook_N1 x)).
+pose (select := fun b:bool => if b then (x = bbN_0) else (In bbN1 x)).
 assert { b:bool | select b } as ([|],HP).
 apply constructive_indefinite_description.
 destruct H0.
@@ -355,15 +355,15 @@ left; trivial.
 right; trivial.
 Defined.
 
-Lemma BBook_Z_dec: forall (x: Ensemble BIG_type) (H: In BBook_Z x),
-  {x = BBook_zero } + {In BBook_Z1 x} + {In BBook_N1 x}.
+Lemma bbZ_dec: forall (x: Ensemble BIG_type) (H: In bbZ x),
+  {x = bbN_0 } + {In bbZ1 x} + {In bbN1 x}.
 Proof.
 intros.
-generalize (BBook_Z_dec_aux x H); intros.
+generalize (bbZ_dec_aux x H); intros.
 destruct H0.
 left.
 right; assumption.
-generalize (BBook_N_dec x i); intros.
+generalize (bbN_dec x i); intros.
 destruct H0.
 left; left; assumption.
 right; assumption.
@@ -374,10 +374,10 @@ Defined.
 
   --n = n
 *)
-Hypothesis double_uminus: forall (n: Ensemble BIG_type) (H: In BBook_N n),
-  let In_Z_n := (BZ_of_N n H) in
-  let uminus_n_in_Z := (uminus_in_Z n In_Z_n) in
-    uminus_un (uminus_un n In_Z_n) uminus_n_in_Z = n.
+Hypothesis double_uminus: forall (n: Ensemble BIG_type) (H: In bbN n),
+  let In_Z_n := (bbZ_of_bbN n H) in
+  let uminus_n_in_bbZ := (uminus_in_bbZ n In_Z_n) in
+    uminus_un (uminus_un n In_Z_n) uminus_n_in_bbZ = n.
 
 (**
   ** Integers: validity
@@ -385,73 +385,73 @@ Hypothesis double_uminus: forall (n: Ensemble BIG_type) (H: In BBook_N n),
 
 (**
   Recapitulating the existing morphisms so far:
-  BBook_N -> nat : nat_of_BBook_N  (as Bcardinal)
-  nat -> BBook_N : BBook_N_of_nat  (as a fixpoint building upon Bchoice)
+  bbN -> nat : nat_of_bbN  (as Bcardinal)
+  nat -> bbN : bbN_of_nat  (as a fixpoint building upon Bchoice)
 
   nat -> Z : Z_of_nat
   Z -> nat : nat_of_P (x:Z == Zpos(p) or Zneg(p), nat_of_P applying to p)
 
   Hence we need:
-  BBook_N -> BBook_Z
-  BBook_Z -> BBook_N (the purpose of section 3.6 of the BBook)
+  bbN -> bbZ
+  bbZ -> bbN (the purpose of section 3.6 of the BBook)
   and:
-  BBook_Z -> Z
-  Z -> BBook_Z (it should be easy with the above definitions)
+  bbZ -> Z
+  Z -> bbZ (it should be easy with the above definitions)
   *)
 
-Definition BBook_Z_of_Z (x:Z) :=
+Definition bbZ_of_Z (x:Z) :=
   match x with
-    | Z0 => BBook_zero
-    | Zpos p => BBook_N_of_nat (nat_of_P p)
+    | Z0 => bbN_0
+    | Zpos p => bbN_of_nat (nat_of_P p)
     | Zneg p =>
-        let p_in_Z := BZ_of_N (BBook_N_of_nat (nat_of_P p)) (In_BBook_nat_coercion (nat_of_P p)) in
-          uminus_un (BBook_N_of_nat (nat_of_P p)) p_in_Z
+        let p_in_bbZ := bbZ_of_bbN (bbN_of_nat (nat_of_P p)) (bbN_of_nat_in_bbN (nat_of_P p)) in
+          uminus_un (bbN_of_nat (nat_of_P p)) p_in_bbZ
   end.
 
-Definition Z_of_BBook_Z (x: Ensemble BIG_type) (H: In BBook_Z x): Z.
+Definition Z_of_bbZ (x: Ensemble BIG_type) (H: In bbZ x): Z.
 Proof.
 intros x H.
-generalize (BBook_Z_dec x H); intros.
+generalize (bbZ_dec x H); intros.
 destruct H0.
 destruct s.
 refine Z0.
-refine (Zopp (Z_of_nat (nat_of_BBook_N (uminus_un x H)))).
-refine (Z_of_nat (nat_of_BBook_N x)).
+refine (Zopp (Z_of_nat (nat_of_bbN (uminus_un x H)))).
+refine (Z_of_nat (nat_of_bbN x)).
 Defined.
 
-Theorem valid_uminus_BBook:forall (x: Ensemble BIG_type) (H: In BBook_Z x),
-  Z_of_BBook_Z (uminus_un x H) (uminus_in_Z x H) = Zopp (Z_of_BBook_Z x H).
+Theorem valid_uminus_BBook:forall (x: Ensemble BIG_type) (H: In bbZ x),
+  Z_of_bbZ (uminus_un x H) (uminus_in_bbZ x H) = Zopp (Z_of_bbZ x H).
 Proof.
 intros x H.
-assert (In BBook_Z x); [ assumption | intros ].
-unfold Z_of_BBook_Z.
-destruct (BBook_Z_dec x H).
-destruct (BBook_Z_dec (uminus_un x H) (uminus_in_Z x H)).
+assert (In bbZ x); [ assumption | intros ].
+unfold Z_of_bbZ.
+destruct (bbZ_dec x H).
+destruct (bbZ_dec (uminus_un x H) (uminus_in_bbZ x H)).
 destruct s.
 simpl.
 destruct s0.
 reflexivity.
-assert ((uminus_un x H)  = BBook_zero).
+assert ((uminus_un x H)  = bbN_0).
 unfold uminus_un.
 symmetry; apply identifying_app.
 rewrite e.
 exact uminus_zero.
 rewrite H1 in i; destruct i.
-generalize BBook_zero_in_N; intros; contradiction.
+generalize bbN_0_in_bbN; intros; contradiction.
 destruct s0.
-assert (x = BBook_zero).
+assert (x = bbN_0).
 generalize uminus_total_bijection; intros.
 inversion H1.
 inversion H3.
 inversion H5.
-apply H9 with BBook_zero.
+apply H9 with bbN_0.
 rewrite <- e; apply app_trivial_property.
 exact uminus_zero.
 destruct i.
 rewrite H1 in H3.
-generalize BBook_zero_in_N; intros; contradiction.
-generalize (uminus_in_N1 x i); intros.
-assert (uminus_un x H = uminus_un x (BZ_of_Z1 x i)).
+generalize bbN_0_in_bbN; intros; contradiction.
+generalize (uminus_in_bbN1 x i); intros.
+assert (uminus_un x H = uminus_un x (bbZ_of_bbZ1 x i)).
 generalize uminus_total_bijection; intros.
 inversion H2.
 inversion H3.
@@ -460,40 +460,40 @@ apply H10 with x; apply app_trivial_property.
 rewrite <- H2 in H1.
 destruct i0; destruct H1; contradiction.
 destruct s.
-assert ((uminus_un x H)  = BBook_zero).
+assert ((uminus_un x H)  = bbN_0).
 unfold uminus_un.
 symmetry; apply identifying_app.
 rewrite e.
 exact uminus_zero.
 rewrite H1 in i; destruct i.
-absurd (In (Singleton BBook_zero) BBook_zero); intuition.
+absurd (In (Singleton bbN_0) bbN_0); intuition.
 rewrite Zopp_involutive; reflexivity.
-destruct (BBook_Z_dec (uminus_un x H) (uminus_in_Z x H)).
+destruct (bbZ_dec (uminus_un x H) (uminus_in_bbZ x H)).
 destruct s.
-assert (x = BBook_zero).
+assert (x = bbN_0).
 generalize uminus_total_bijection; intros.
 inversion H1.
 inversion H3.
 inversion H5.
-apply H9 with BBook_zero.
+apply H9 with bbN_0.
 rewrite <- e; apply app_trivial_property.
 exact uminus_zero.
 rewrite H1 in i; destruct i.
-absurd (In (Singleton BBook_zero) BBook_zero); intuition.
-assert (In BBook_N x); [ destruct i; assumption | ].
+absurd (In (Singleton bbN_0) bbN_0); intuition.
+assert (In bbN x); [ destruct i; assumption | ].
 generalize (double_uminus x H1); intros.
 simpl in H2.
-replace (uminus_un (uminus_un x H) (uminus_in_Z x H)) with
-  (uminus_un (uminus_un x (BZ_of_N x H1)) (uminus_in_Z x (BZ_of_N x H1))).
+replace (uminus_un (uminus_un x H) (uminus_in_bbZ x H)) with
+  (uminus_un (uminus_un x (bbZ_of_bbN x H1)) (uminus_in_bbZ x (bbZ_of_bbN x H1))).
 rewrite H2; reflexivity.
 unfold uminus_un in H2 |- *.
 symmetry; apply identifying_app.
-replace (app uminus x (app_uminus_Z x (BZ_of_N x H1))) with
+replace (app uminus x (app_uminus_Z x (bbZ_of_bbN x H1))) with
   (app uminus x (app_uminus_Z x H)).
 apply app_trivial_property.
 apply irrelevant_applicability.
-generalize (uminus_in_Z1 x i); intros.
-assert (uminus_un x H = uminus_un x (BZ_of_N1 x i)).
+generalize (uminus_in_bbZ1 x i); intros.
+assert (uminus_un x H = uminus_un x (bbZ_of_bbN1 x i)).
 generalize uminus_total_bijection; intros.
 inversion H2.
 inversion H3.
@@ -503,39 +503,39 @@ rewrite <- H2 in H1.
 destruct i0; destruct H1; contradiction.
 Qed.
 
-Theorem positive_in_BBook_N1: forall (p: positive), In BBook_N1 (BBook_N_of_nat (nat_of_P p)).
+Theorem positive_in_bbN1: forall (p: positive), In bbN1 (bbN_of_nat (nat_of_P p)).
 Proof.
 intros p.
-constructor; [ apply In_BBook_nat_coercion | ].
+constructor; [ apply bbN_of_nat_in_bbN | ].
 assert (nat_of_P p <> 0%nat).
 destruct (ZL4 p).
 rewrite H; discriminate.
 intros H0; apply H.
 inversion H0.
 apply valid_nat_eq_r.
-rewrite <- BBook_zero_nat_zero; symmetry; assumption.
+rewrite <- bbN_0_nat_zero; symmetry; assumption.
 Qed.
 
-Theorem Zcoercion_in_BBook_Z: forall (x:Z), In BBook_Z (BBook_Z_of_Z x).
+Theorem Zcoercion_in_bbZ: forall (x:Z), In bbZ (bbZ_of_Z x).
 Proof.
 intros x.
-rewrite BBook_Z_decomposition_simple.
+rewrite bbZ_decomposition_simple.
 induction x; simpl.
-right; apply BBook_zero_in_N.
-right; apply In_BBook_nat_coercion.
+right; apply bbN_0_in_bbN.
+right; apply bbN_of_nat_in_bbN.
 left.
-generalize (positive_in_BBook_N1 p); intros.
-generalize (uminus_in_Z1 (BBook_N_of_nat (nat_of_P p)) H); intros.
+generalize (positive_in_bbN1 p); intros.
+generalize (uminus_in_bbZ1 (bbN_of_nat (nat_of_P p)) H); intros.
 assert (
-  (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N1 (BBook_N_of_nat (nat_of_P p)) H))
-  = (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N (BBook_N_of_nat (nat_of_P p)) (In_BBook_nat_coercion (nat_of_P p))))
+  (uminus_un (bbN_of_nat (nat_of_P p)) (bbZ_of_bbN1 (bbN_of_nat (nat_of_P p)) H))
+  = (uminus_un (bbN_of_nat (nat_of_P p)) (bbZ_of_bbN (bbN_of_nat (nat_of_P p)) (bbN_of_nat_in_bbN (nat_of_P p))))
 ).
 apply irrelevant_applicability.
 rewrite <- H1; assumption.
 Qed.
 
 Theorem valid_uminus_Z:forall (x: Z),
-  BBook_Z_of_Z (Zopp x) = uminus_un (BBook_Z_of_Z x) (Zcoercion_in_BBook_Z x).
+  bbZ_of_Z (Zopp x) = uminus_un (bbZ_of_Z x) (Zcoercion_in_bbZ x).
 Proof.
 intros x.
 induction x.
@@ -544,15 +544,15 @@ unfold uminus_un; apply identifying_app; exact uminus_zero.
 simpl.
 unfold uminus_un; apply identifying_app; apply app_trivial_property.
 simpl.
-generalize (positive_in_BBook_N1 p); intros H.
-assert (In BBook_N (BBook_N_of_nat (nat_of_P p))); [ destruct H; assumption | ].
-generalize (double_uminus (BBook_N_of_nat (nat_of_P p)) H0); intros H1.
+generalize (positive_in_bbN1 p); intros H.
+assert (In bbN (bbN_of_nat (nat_of_P p))); [ destruct H; assumption | ].
+generalize (double_uminus (bbN_of_nat (nat_of_P p)) H0); intros H1.
 simpl in H1.
 rewrite <- H1 at 1.
 unfold uminus_un at 3; apply identifying_app.
 assert (
-  (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N (BBook_N_of_nat (nat_of_P p)) (In_BBook_nat_coercion (nat_of_P p))))
-  = (uminus_un (BBook_N_of_nat (nat_of_P p)) (BZ_of_N (BBook_N_of_nat (nat_of_P p)) H0))
+  (uminus_un (bbN_of_nat (nat_of_P p)) (bbZ_of_bbN (bbN_of_nat (nat_of_P p)) (bbN_of_nat_in_bbN (nat_of_P p))))
+  = (uminus_un (bbN_of_nat (nat_of_P p)) (bbZ_of_bbN (bbN_of_nat (nat_of_P p)) H0))
 ).
 unfold uminus_un at 2; apply identifying_app.
 apply app_trivial_property.
@@ -560,13 +560,13 @@ rewrite H2; apply app_trivial_property.
 Qed.
 
 (*
-Variable BBook_succZ: Ensemble (Ensemble BIG_type * Ensemble BIG_type).
-Hypothesis BBook_succZ_for_N: forall (n: Ensemble BIG_type) (H: In BBook_N n),
-  In BBook_succZ (n, app BBook_succ n (BBook_succ_applicable n H)).
-Hypothesis BBook_succZ_for_Z1: forall (n: Ensemble BIG_type) (H: In BBook_N n),
-  In BBook_succZ 
-    (app uminus n (app_uminus_Z n (BZ_of_N n H)),
-    BBook_zero).
+Variable bbZ_succ: Ensemble (Ensemble BIG_type * Ensemble BIG_type).
+Hypothesis bbZ_succ_for_bbN: forall (n: Ensemble BIG_type) (H: In bbN n),
+  In bbZ_succ (n, app bbN_succ n (bbN_succ_y n H)).
+Hypothesis bbZ_succ_for_bbZ1: forall (n: Ensemble BIG_type) (H: In bbN n),
+  In bbZ_succ 
+    (app uminus n (app_uminus_Z n (bbZ_of_bbN n H)),
+    bbN_0).
 *)
 (*
 Axioms left to express:

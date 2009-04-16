@@ -57,21 +57,21 @@ Implicit Arguments closure1 [S].
   *)
 Definition genr (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):=
   lambda (Power_set (times s s)) (fun h => Union (id s) (composition r h)).
-Definition BBook_rstar (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):= Bfix (times s s) (genr S s r).
+Definition bbN_rstar (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):= Bfix (times s s) (genr S s r).
 
 (**
   definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 3
   *)
 Definition genrp (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):=
   lambda (Power_set (times s s)) (fun h => Union r (composition r h)).
-Definition BBook_rplus (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):= Bfix (times s s) (genrp S s r).
+Definition bbN_rplus (S: Type) (s: Ensemble S) (r: Ensemble (S*S)):= Bfix (times s s) (genrp S s r).
 
 (**
   ** Transitive closures: validity
   *)
 
 Theorem valid_closure: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)), In (relation s s) r ->
-  closure s r = BBook_rstar S s r.
+  closure s r = bbN_rstar S s r.
 Proof.
 intros S s r H.
 apply Extensionality_Ensembles; split; red; intros.
@@ -141,7 +141,7 @@ right with x0; assumption.
 Qed.
 
 Theorem valid_closure1: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)), In (relation s s) r ->
-  closure1 s r = BBook_rplus S s r.
+  closure1 s r = bbN_rplus S s r.
 Proof.
 intros S s r H.
 apply Extensionality_Ensembles; split; red; intros.
