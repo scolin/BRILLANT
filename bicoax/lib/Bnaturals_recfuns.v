@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008 Samuel Colin
+    Copyright (c) 2008,2009 Samuel Colin
 
     This file is part of BiCoax.
 
