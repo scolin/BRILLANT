@@ -1,4 +1,4 @@
-<Model xmlns:UML="http://www.w3.org/1999/XSL/Transform">
+<Model>
   <tuple>
     <ti>
           "RailwayLevelCrossing"

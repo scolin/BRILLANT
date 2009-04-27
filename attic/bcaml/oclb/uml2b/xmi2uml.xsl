@@ -14,7 +14,8 @@ Transformation d'un XMI de Poseidon
 
 <xsl:stylesheet version="1.0"
 	xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-	xmlns:UML="org.omg.xmi.namespace.UML">
+	xmlns:UML="org.omg.xmi.namespace.UML"
+	exclude-result-prefixes="UML">
 
   <xsl:output method="xml" omit-xml-declaration="yes" indent="yes"/>
 
