@@ -1788,11 +1788,15 @@ let uml_to_b filename solution directory =
       else
 	store directory b_ast
   with
-      IoXML.ExcLoc(_, _) ->
-	prerr_endline ("Erreur: uml2b attend en argument le nom d'un fichier\n"
-		       ^"susceptible d'être parsé par ioXML (il faut au préalable\n"
-		       ^"avoir appliqué sur le fichier XMI que génère Poseidon\n"
-		       ^"la feuille de style xmi2uml.xsl: `run <nom>`) !\n")
+      IoXML.ExcLoc((l1,l2), exn) ->
+        begin
+	  prerr_endline ("Erreur: uml2b attend en argument le nom d'un fichier\n"
+			 ^"susceptible d'être parsé par ioXML (il faut au préalable\n"
+			 ^"avoir appliqué sur le fichier XMI que génère Poseidon\n"
+			 ^"la feuille de style xmi2uml.xsl: `run <nom>`) !\n");
+	  prerr_endline ("Loc1: " ^ (string_of_int l1) ^ ", loc2: " ^ (string_of_int l2));
+	  raise exn
+	end
 ;;
 
 
