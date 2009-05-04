@@ -17,7 +17,7 @@ Theorem op:
  <xsl:apply-templates select="child::IdList" mode="variables"/>
  <xsl:apply-templates select="child::Predicate" mode="top"/>
  <xsl:text>.
-firstorder.
+intuition.
 Qed.
  </xsl:text>
 </xsl:template>
@@ -146,7 +146,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 
 <xsl:template match="ForAll">
   <xsl:text>forall </xsl:text>
-  <xsl:apply-templates select="IdList" mode="forall"/>
+  <xsl:apply-templates select="IdList" mode="nocomma"/>
   <xsl:text>, (</xsl:text>
   <xsl:apply-templates select="child::node()[position()=2]"/>
   <xsl:text>)</xsl:text>
@@ -561,7 +561,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="RelSet">
-  <xsl:text>(rel </xsl:text>
+  <xsl:text>(relation </xsl:text>
 <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
@@ -616,8 +616,9 @@ one) with a list of implications, to ease PhoX's automatic proving -->
   <xsl:text>)</xsl:text>
 </xsl:template>
 
+<!-- TODO: the first argument is the set the iteration is defined upon -->
 <xsl:template match="RelIter">
-  <xsl:text>(relation_iteration </xsl:text>
+  <xsl:text>(iter _ </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
@@ -750,12 +751,17 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="Lambda">
-  <xsl:text>fun </xsl:text>
-  <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> => (</xsl:text>
+  <xsl:text>(lambda </xsl:text>
+  <xsl:text>(fun c => match c with | (</xsl:text>
+  <xsl:apply-templates select="IdList"/>
+  <xsl:text>) => (</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text> /\ </xsl:text>
+  <xsl:text>) end)</xsl:text>
+  <xsl:text> (fun c => match c with | (</xsl:text>
+  <xsl:apply-templates select="IdList"/>
+  <xsl:text>) => (</xsl:text>
   <xsl:apply-templates select="child::*[position()=3]"/>
+  <xsl:text>) end)</xsl:text>
   <xsl:text>)</xsl:text>
 </xsl:template>
 
@@ -1125,7 +1131,7 @@ struct(
   </xsl:for-each>
 </xsl:template>
 
-<xsl:template match="IdList" mode="forall">
+<xsl:template match="IdList" mode="nocomma">
   <xsl:for-each select="child::Id">
     <xsl:value-of select="." />
     <xsl:if test="position()!=last()">
