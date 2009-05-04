@@ -142,10 +142,15 @@ bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
 
 phox:  $(phxs:.phx=.phi) ## Conversion XSLT po/xml->phx
 
+
+typer: typing
+
+
 btyper: typing
 typer: typing
 
 retyping: typing-clean typing
+
 
 typing: typing-do ## Typing with btyper
 	@$(BOULINETTE) -C $(specdir) typing-do
@@ -188,7 +193,10 @@ txt-post:
 
 # Proof obligation generation
 
+
 bgop: gop
+
+gop: gop-pre gop-do gop-post
 
 regop: gop-clean gop
 
