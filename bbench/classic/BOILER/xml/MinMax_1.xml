@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<AMN><MACHINE><Head><Id>MinMax_1</Id><HeadPar></HeadPar></Head><ClausesList><OPERATIONS><Operation><OperHead><OperName><Id>minmax</Id></OperName><OperOut><IdList><Id>vv_a</Id></IdList></OperOut><OperIn><IdList><Id>vv1</Id><Id>vv2</Id><Id>vv3</Id></IdList></OperIn></OperHead><OperBody><SubstPre><PRE><Predicate><And><And><In><Id>vv1</Id><SetPredefined><INT/></SetPredefined></In><In><Id>vv2</Id><SetPredefined><INT/></SetPredefined></In></And><In><Id>vv3</Id><SetPredefined><INT/></SetPredefined></In></And></Predicate></PRE><THEN><SetEqualIds><IdList><Id>vv_a</Id></IdList><ExprList><Expr><Min><Expr><SetCompr><Expr><Id>vv3</Id></Expr><Expr><Max><Expr><SetCompr><Expr><Id>vv1</Id></Expr><Expr><Id>vv2</Id></Expr></SetCompr></Expr></Max></Expr></SetCompr></Expr></Min></Expr></ExprList></SetEqualIds></THEN></SubstPre></OperBody></Operation></OPERATIONS></ClausesList></MACHINE></AMN>
+

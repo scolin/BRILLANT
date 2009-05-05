@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<AMN><IMPLEMENTATION><Head><Id>Emis_2</Id><HeadPar></HeadPar></Head><ClausesList><REFINES><Id>Emis_1</Id></REFINES><OPERATIONS><Operation><OperHead><OperName><Id>main_Emission</Id></OperName></OperHead><OperBody><SubstBlock><SubstSkip></SubstSkip></SubstBlock></OperBody></Operation></OPERATIONS></ClausesList></IMPLEMENTATION></AMN>
+

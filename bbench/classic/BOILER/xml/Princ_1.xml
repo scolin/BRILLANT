@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<AMN><MACHINE><Head><Id>Princ_1</Id><HeadPar></HeadPar></Head><ClausesList><OPERATIONS><Operation><OperHead><OperName><Id>main</Id></OperName></OperHead><OperBody><SubstBlock><SubstSkip></SubstSkip></SubstBlock></OperBody></Operation></OPERATIONS></ClausesList></MACHINE></AMN>
+
