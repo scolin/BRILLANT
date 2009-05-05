@@ -766,7 +766,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="ExprFunCall">
-  <xsl:text>(app _ _ _ _ </xsl:text>
+  <xsl:text>(app </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text> (</xsl:text>
   <xsl:for-each select="child::ExprList/*">
@@ -775,7 +775,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
       <xsl:text>,</xsl:text>
     </xsl:if>
   </xsl:for-each>
-  <xsl:text>)_ _)</xsl:text>
+  <xsl:text>) _)</xsl:text>
 </xsl:template>
 
 <xsl:template match="RelFnc">
