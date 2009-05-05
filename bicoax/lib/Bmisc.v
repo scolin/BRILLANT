@@ -19,11 +19,11 @@
 
 (* Library of misc. theorems, at the moment to test the integrability of libraries *)
 
+Require Import ZArith.
 Require Import Bchapter2.
 Require Import Constructive_sets.
 Require Import Classical_sets.
 Require Import Bchapter3.
-Require Import ZArith.
 
 Open Local Scope Z_scope.
 

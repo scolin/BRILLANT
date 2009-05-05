@@ -17,7 +17,10 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-
+Require Export ZArith.
+(* We import ZArith first so that the "relation" seen is indeed the
+"relation" of B, not the "relation" from the Relations library from coq 8.2
+*)
 Require Export Bchapter1.
 Require Export Bchapter2.
 Require Export Bchapter3.
