@@ -331,25 +331,25 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="Succ">
-  <xsl:text>(succ </xsl:text>
+  <xsl:text>(Zsucc </xsl:text>
   <xsl:apply-templates select="Expr"/> 
   <xsl:text>)</xsl:text>
 </xsl:template>
 
 <xsl:template match="Min">
-  <xsl:text>(min </xsl:text>
+  <xsl:text>(Bmin </xsl:text>
   <xsl:apply-templates select="Expr"/>
   <xsl:text>)</xsl:text>
 </xsl:template>
 
 <xsl:template match="Max">
-  <xsl:text>(max </xsl:text>
+  <xsl:text>(Bmax </xsl:text>
   <xsl:apply-templates select="Expr"/>
   <xsl:text>)</xsl:text>
 </xsl:template>
 
 <xsl:template match="Card">
-  <xsl:text>(card </xsl:text>
+  <xsl:text>(card _ </xsl:text>
   <xsl:apply-templates select="Expr"/>
 <xsl:text>)</xsl:text>
 </xsl:template>
