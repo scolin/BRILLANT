@@ -1,0 +1,22 @@
+REFINEMENT LittleExample1
+REFINES LittleExample
+
+VARIABLES zz
+
+INVARIANT zz = max (yy \/ {0})
+
+INITIALISATION zz :=0
+
+OPERATIONS
+  read(nn) =
+     PRE nn : NAT1  
+     THEN zz :=max({zz,nn})
+     END;
+
+mm <-- maximum =
+     PRE zz /= 0
+     THEN mm :=zz
+     END
+
+END
+

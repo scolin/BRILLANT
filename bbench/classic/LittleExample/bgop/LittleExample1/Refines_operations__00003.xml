@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<!DOCTYPE AMN SYSTEM "AMN.dtd">
+
+<ProofObligation><IdList><Id>n</Id><Id>y</Id><Id>z</Id></IdList><Predicate><Implies><PredParen><And><And><In><Id>y</Id><FinOne><Expr><SetPredefined><NAT1/></SetPredefined></Expr></FinOne></In><Equal><Id>z</Id><Max><Expr><UnionSets><Expr><Id>y</Id></Expr><Expr><SetCompr><Expr><Number>0</Number></Expr></SetCompr></Expr></UnionSets></Expr></Max></Equal></And><In><Id>n</Id><SetPredefined><NAT1/></SetPredefined></In></And></PredParen><Neg><Neg><Equal><Max><Expr><SetCompr><Expr><Id>z</Id></Expr><Expr><Id>n</Id></Expr></SetCompr></Expr></Max><Max><Expr><UnionSets><Expr><UnionSets><Expr><Id>y</Id></Expr><Expr><SetCompr><Expr><Id>n</Id></Expr></SetCompr></Expr></UnionSets></Expr><Expr><SetCompr><Expr><Number>0</Number></Expr></SetCompr></Expr></UnionSets></Expr></Max></Equal></Neg></Neg></Implies></Predicate></ProofObligation>
