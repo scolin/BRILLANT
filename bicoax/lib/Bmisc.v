@@ -62,7 +62,7 @@ Qed.
 <<
 MACHINE LittleExample
 VARIABLES y
-INVARIANT y ∈  FIN1(ℕ1)
+INVARIANT y ∈  FIN(ℕ1)
 INITIALISATION y := ∅
 OPERATIONS
   read(n) =
