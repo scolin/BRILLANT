@@ -58,6 +58,9 @@ run1:
 	$(MAKE)  -C $$d  preuve ; \
 	done
 
+reset:		## "Unproof"-like reset (by deleting .v and .v.log)
+	cd $(GOPDIR) ; rm */*.v*
+
 gen: 		## Only proof obligation translation from bgop (.xml) to bicoax (.v) 
 	@$(MAKE) -C $(GOPDIR) gen1
 
@@ -70,10 +73,10 @@ gen1:
 
 
 stats: 		## A few statistical datas...
-	@echo "`find . -name "*.v" | wc -l` generated" 
-	@echo "`find . -name "*.vo" | wc -l` proved"
-	@cat $(GOPDIR)/*/*.log | grep -i Error: | sort | uniq -c | sort -n  > bicoax-$(TAG).err
-	@cat  bicoax-$(TAG).err
+	@echo "`find $(GODPIR) -name "*.v" | wc -l` generated" 
+	@echo "`find $(GOPDIR) -name "*.vo" | wc -l` proved"
+	@cat $(GOPDIR)/*/*.log | grep -i Error: | sort | uniq -c | sort -n  > bicoax/$(TAG).err 
+	@cat  bicoax/$(TAG).err
 
 xsltransform : $(XMLS:.xml=.v)
 
