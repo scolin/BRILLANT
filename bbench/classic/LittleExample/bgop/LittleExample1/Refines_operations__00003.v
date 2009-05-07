@@ -3,12 +3,12 @@
 Require Import Blib.
 
 Theorem op:
-forall n y z, ( 
- (In (Power_finite1 BN1) y) -> 
-(z = (Bmax (Union y {= 0 =}))) -> 
-(In BN1 n)
+forall nn yy zz, ( 
+ (In (Power_finite1 BN1) yy) -> 
+(zz = (Bmax (Union yy {= 0 =}))) -> 
+(In BN1 nn)
   -> (
- ~ (~ (((Bmax {= z, n =}) = (Bmax (Union (Union y {= n =}) {= 0 =}))))) ) )
+ ~ (~ (((Bmax {= zz, nn =}) = (Bmax (Union (Union yy {= nn =}) {= 0 =}))))) ) )
  .
 intuition.
 Qed.

@@ -3,11 +3,11 @@
 Require Import Blib.
 
 Theorem op:
-forall y, ( 
- (In (Power_finite1 BN1) y) -> 
-(y <> Empty_set _)
+forall yy, ( 
+ (In (Power_finite1 BN1) yy) -> 
+(yy <> Empty_set _)
   -> (
- (In (Power_finite1 BN1) y) ) )
+ (In (Power_finite1 BN1) yy) ) )
  .
 intuition.
 Qed.

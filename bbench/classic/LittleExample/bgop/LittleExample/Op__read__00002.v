@@ -3,11 +3,11 @@
 Require Import Blib.
 
 Theorem op:
-forall n y, ( 
- (In (Power_finite1 BN1) y) -> 
-(In BN1 n)
+forall nn yy, ( 
+ (In (Power_finite1 BN1) yy) -> 
+(In BN1 nn)
   -> (
- (In (Power_finite1 BN1) (Union y {= n =})) ) )
+ (In (Power_finite1 BN1) (Union yy {= nn =})) ) )
  .
 intuition.
 Qed.
