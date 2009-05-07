@@ -437,7 +437,7 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="SetEmpty">
-  <xsl:text>Empty_set _</xsl:text>
+  <xsl:text>(Empty_set _)</xsl:text>
 </xsl:template>
 
 <xsl:template match="STRING">
