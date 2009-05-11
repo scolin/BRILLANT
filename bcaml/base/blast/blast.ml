@@ -140,7 +140,7 @@ and
    | FalseConstant
  and   number =  
    | MinNumber
-   | Number of int
+   | Number of int32
    | MaxNumber 
  and   substitution =
    | SubstOperCall of id list * id * expr list

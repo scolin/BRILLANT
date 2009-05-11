@@ -60,7 +60,7 @@ let number num =
   match num with
     MinNumber -> empty "MININT" 
   | MaxNumber -> empty "MAXINT"
-  | Number(n) -> balise "Number" [] [Xml.Echunk(string_of_int n)]
+  | Number(n) -> balise "Number" [] [Xml.Echunk(Int32.to_string n)]
 	
 (* XML output for boolean constants *)
 let booleanConstant boolcst =
