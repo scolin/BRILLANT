@@ -7,7 +7,6 @@
 open Blast 
 open Blast_mk
 open Bbop 
-
 open Error
 
 exception End_expected of string
@@ -2104,7 +2103,7 @@ i*/
 
 Number : 
 	 B_NUMBER      
-	 {Number(int_of_string($1))}
+	 {Number(Int32.of_string($1))}
      | B_MAXINT        
 	 {MaxNumber}
      | B_MININT        
