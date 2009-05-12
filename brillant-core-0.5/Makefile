@@ -17,7 +17,7 @@ SUBDIRS =
 SUBDIRS+= bcaml
 #
 SUBDIRS+= brillant-common
-SUBDIRS+= bphox
+#SUBDIRS+= bphox
 SUBDIRS+= bicoax
 SUBDIRS+= latex
 #SUBDIRS+= abtools
