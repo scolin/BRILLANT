@@ -1,0 +1,22 @@
+      1 Error: Cannot infer the implicit parameter U of composition.
+      1 Error: Cannot infer the type of DOOR.
+      1 Error: In environment
+      1 Error: The reference tail was not found in the current environment.
+      1 Syntax error: [constr:operconstr] expected after '=' (in [constr:operconstr]).
+      1 Syntax error: [constr:operconstr level 200] expected after '(' (in [constr:operconstr]).
+      1 Syntax error: Undefined token.
+      3 Error: Cannot infer the implicit parameter A of app.
+      4 Error: Cannot infer the type of x.
+      4 Error: The reference seq was not found in the current environment.
+      4 Error: The reference Sigma was not found in the current environment.
+      5 Error: Cannot infer the type of dd.
+      6 Error: The reference length was not found in the current environment.
+      8 Error: Cannot infer this placeholder.
+      8 Error: The reference gets was not found in the current environment.
+     10 Error: The reference unlockskeys was not found in the current environment.
+     10 Syntax error: [constr:operconstr] expected after '<>' (in [constr:operconstr]).
+     13 Error: The reference Override was not found in the current environment.
+     16 Error: The reference iseq was not found in the current environment.
+     40 Syntax error: ',' expected after [binder_list] (in [constr:binder_constr]).
+     41 Error: Attempt to save an incomplete proof
+     50 Error:
