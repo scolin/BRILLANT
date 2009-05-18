@@ -152,6 +152,7 @@
 rule token = parse
   | [' ' '\t']	{ token lexbuf } 
   | ['\n']   { token lexbuf } 
+  | "\r\n"   { token lexbuf } 
   |"/*"      { comment lexbuf }
   |"\""      { storeStr "" ; string lexbuf }  
   |"@"       {   B_AT (get lexbuf)}
