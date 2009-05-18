@@ -612,6 +612,8 @@ let id_subst_clause x y clause=
 	Blast_mk.mk_Includes (List.map (id_subst_instance x y) insts)
     | Imports(insts) ->
 	Blast_mk.mk_Imports (List.map (id_subst_instance x y) insts)
+    | LocalOperations(ops) -> 
+	Blast_mk.mk_LocalOperations (List.map (id_subst_operation x y) ops)
     | Operations(ops) -> 
 	Blast_mk.mk_Operations (List.map (id_subst_operation x y) ops)
 (*MG
@@ -657,22 +659,32 @@ to-be-instanciated by another including machine *)
   let prefid_clause clause=
     match clause with
       | VariablesConcrete(ids)
-      | VariablesAbstract(ids) 
+      | VariablesAbstract(ids)
       | VariablesHidden(ids) -> set_from_ids ids
-      | Operations(oplist) -> 
+      | Operations(oplist) ->
 	  set_from_ids (List.map Clause_acc.get_operation_id oplist)
-(*MG
-      | Events(evlist) ->
-	  set_from_ids (List.map (fun (id,_,_) -> id) evlist)
-*)
-      | _ -> Idset.empty
+
+      | Definitions(_)
+      | Constraints(_)
+      | Invariant(_)
+      | Variant(_)
+      | Sets(_)
+      | Initialisation(_)
+      | ConstantsConcrete(_)
+      | ConstantsAbstract(_)
+      | ConstantsHidden(_)
+      | Properties(_)
+      | Values(_)
+      | Promotes(_)
+      | Assertions(_)
+      | LocalOperations(_)
+      | Sees(_)
+      | Uses(_)
+      | Extends(_)
+      | Includes(_)
+      | Imports(_) -> Idset.empty
   in
-(*
-  | Definitions of def list  
-  | Promotes of id list 
-  | Extends of instance list ???
-*)
-  
+
   let prefid_clauses cl=
     let idsclauses=List.map prefid_clause cl in 
       List.fold_left Idset.union Idset.empty idsclauses
@@ -898,6 +910,9 @@ let rec map_clause_list map_id st_table rename_list clauselist =
 	  ::map_clause_list map_id st_table rename_list t
       |  Assertions(predList) -> 
 	  Assertions(map_predlist map_id st_table rename_list predList)
+	  ::map_clause_list map_id st_table rename_list t
+      |  LocalOperations(funDeflist) -> 
+	  LocalOperations(map_funDeflist map_id st_table rename_list funDeflist)
 	  ::map_clause_list map_id st_table rename_list t
       |  Operations(funDeflist) -> 
 	  Operations(map_funDeflist map_id st_table rename_list funDeflist)

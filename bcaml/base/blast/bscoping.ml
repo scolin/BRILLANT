@@ -65,8 +65,9 @@ let value_of clause=
     | Invariant(_) -> 7
     | Variant(_) -> 7
     | Initialisation(_) -> 8 
-    | Operations(_) -> 9
-(*MG    | Events(_) -> 9 *)
+    | LocalOperations(_) -> 9
+    | Operations(_) -> 10
+(*MG    | Events(_) -> 10 *)
 
 
 let compare_clauses clause1 clause2=
@@ -373,6 +374,11 @@ and
 	  scope_deflist scope_env deflist
         in
           (Definitions(dlist),scope_env_new)
+    | LocalOperations(operationlist) -> 
+        let (oplist,scope_env_new) = 
+	  scope_alpha_list scope_operation scope_env operationlist
+        in 
+	  (LocalOperations(oplist),scope_env_new)
     | Operations(operationlist) -> 
         let (oplist,scope_env_new) = 
 	  scope_alpha_list scope_operation scope_env operationlist

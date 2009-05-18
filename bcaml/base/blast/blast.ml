@@ -33,6 +33,7 @@ and clause =
   | VariablesHidden of id list
   | Promotes of id list 
   | Assertions of predicate list
+  | LocalOperations of operation list 
   | Operations of operation list 
   | Sees of id list 
   | Uses of id list 

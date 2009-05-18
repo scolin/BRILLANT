@@ -234,7 +234,8 @@ let clause_number clause=
     | Variant(_) -> 19
     | Invariant(_) -> 20
     | Initialisation(_) -> 21
-    | Operations(_) -> 22
+    | LocalOperations(_) -> 22
+    | Operations(_) -> 23
 (*MG    | Events(_) -> 23 *)
 	
 

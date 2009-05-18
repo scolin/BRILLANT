@@ -334,6 +334,8 @@ and
       balise  "EXTENDS"  [] (List.map instance instancelist)
   |  Assertions(predlist) ->
       balise  "ASSERTIONS"  [] (List.map pred_top predlist)
+  |  LocalOperations(operationlist) ->
+      balise  "LOCAL_OPERATIONS"  [] (List.map operation operationlist)
   |  Operations(operationlist) ->
       balise  "OPERATIONS"  [] (List.map operation operationlist)
 (*  |  Events(eventlist) ->

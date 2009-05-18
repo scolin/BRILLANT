@@ -74,6 +74,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_HIDDEN_VARIABLES
 %token <string>  B_INVARIANT    
 %token <string>  B_INITIALISATION       
+%token <string>  B_LOCAL_OPERATIONS
 %token <string>  B_OPERATIONS
 %token <string>  B_EVENTS
 %token <string>  B_REFINEMENT
@@ -573,6 +574,8 @@ ImpClause :
 | Invariant           {$1}
 | Assertions          {$1}
 | Initialisation      {$1}
+/* Local operations appear only in an implementation */
+| LocalOperations     {$1}
 | Operations          {$1}
 /* | Events	      {$1} */
 
@@ -873,8 +876,17 @@ EventList :
     ;
 */
 /* 
-\parsersubsec{OPERATIONS} 
+\parsersubsec{OPERATIONS (normal, and local)} 
 */
+
+LocalOperations :
+    B_LOCAL_OPERATIONS OperationList
+    {
+      thisdebug "Checking LOCAL_OPERATIONS" ;
+      LocalOperations($2)
+    }
+    ;
+	    
 
 Operations : 
     B_OPERATIONS OperationList
