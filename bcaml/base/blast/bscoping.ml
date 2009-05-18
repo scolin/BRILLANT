@@ -376,7 +376,7 @@ and
           (Definitions(dlist),scope_env_new)
     | LocalOperations(operationlist) -> 
         let (oplist,scope_env_new) = 
-	  scope_alpha_list scope_operation scope_env operationlist
+	  scope_alpha_list scope_local_operation scope_env operationlist
         in 
 	  (LocalOperations(oplist),scope_env_new)
     | Operations(operationlist) -> 
@@ -525,6 +525,18 @@ and
 	 scope_env)
     | SubstApply(_) -> invalid_arg "bscoping:scope_predicate:SubstApply"
     | PredCall(_) -> raise (Error.Not_implemented("bscoping:scope_predicate:PredCall"))
+and
+  scope_local_operation scope_env =
+  function
+      (id,ids1,ids2,substitution) ->
+        let scope_env_new = snd(scope_dec_id_value scope_env id) in
+	let (newids1, scopeids1)=scope_dec_ids_value scope_env_new ids1 in
+	let (newids2, scopeids2)=scope_dec_ids_value scopeids1 ids2 in
+	  ((fst(scope_id_value scope_env_new id),
+	    newids1,
+	    newids2,
+	    fst(scope_substitution scopeids2 substitution)),
+           scopeids2)
 and
   scope_operation scope_env = 
   function

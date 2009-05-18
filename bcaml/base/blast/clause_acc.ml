@@ -211,6 +211,19 @@ let get_Assertions cllist =
   | _ -> l2
 
 
+let get_LocalOperations cl =
+  let l =
+    List.fold_left 
+      (fun oplistlist clause -> 
+      	match clause with
+	  LocalOperations(oplist) -> oplist::oplistlist
+      	|	_ -> oplistlist)
+      []
+      cl
+  in
+  List.flatten (List.rev l)
+
+
 let get_Operations cl =
   let l =
     List.fold_left 

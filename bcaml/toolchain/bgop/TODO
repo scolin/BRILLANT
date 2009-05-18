@@ -1,3 +1,5 @@
+2009-05-18  Samuel Colin <scolin@hivernal.org>
+        * Ajouter les OPs pour les op√©rations locales (cf manuel atelierB)
 
 2003-06-13  Samuel Colin  <scolin@debian>
 
@@ -5,28 +7,28 @@
 
 2003-06-05  Georges Mariano  <mariano@sphinx.inrets.fr> [FAIT]
 
-	* …liminer les tests sur le type de composant ‡ partir du nom des
-	fichiers (.mch/.ref.imp) [appels ‡ isBfile]
+	* √âliminer les tests sur le type de composant √† partir du nom des
+	fichiers (.mch/.ref.imp) [appels √† isBfile]
 	(Remplacer par des test sur le blast ?)
 	
-[FAIT] : les fonctions de gop_*.ml font les tests gr‚ce ‡ des fonctions de blast_acc
+[FAIT] : les fonctions de gop_*.ml font les tests gr√¢ce √† des fonctions de blast_acc
 
 
 2003-06-04  Samuel Colin  <scolin@debian> [FAIT]
 
-	* Bug dans l'application des substitutions aux prÈdicats : la nature
-du type abstrait fait qu'il peut y avoir plusieurs substitutions imbriquÈes
+	* Bug dans l'application des substitutions aux pr√©dicats : la nature
+du type abstrait fait qu'il peut y avoir plusieurs substitutions imbriqu√©es
 dans un "predicate". La solution sera probablement de rendre toutes les
-fonctions de gsl.ml mutuellement rÈcursives.
+fonctions de gsl.ml mutuellement r√©cursives.
 
 2003-05-30  Samuel Colin  <scolin@debian> [FAIT]
 
-	* Corriger le bgop pour les initialisations et les opÈrations : quand
-il n'y a pas d'invariant, le considÈrer comme TRUE.
+	* Corriger le bgop pour les initialisations et les op√©rations : quand
+il n'y a pas d'invariant, le consid√©rer comme TRUE.
 
 2003-02-28  Georges Mariano  <mariano@sphinx.inrets.fr>
 
-	* Le GOP devrait prendre en entrÈe du B/XML.
+	* Le GOP devrait prendre en entr√©e du B/XML.
 
 $Id$
 

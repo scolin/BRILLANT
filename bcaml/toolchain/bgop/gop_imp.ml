@@ -238,9 +238,17 @@ let po_operations project mchid=
 		    (Clause_acc.get_Operations 
 		       ( Blast_acc.get_clause_list machine)) 
     in
+    let local_operations =
+      Clause_acc.get_LocalOperations ( Blast_acc.get_clause_list machine)
+    in
+    let (local_opids, real_opids) =
+      List.partition
+	(fun opid -> List.exists (fun (local_id,_,_,_) -> local_id = opid) local_operations)
+	all_opids
+    in
     let all_mypos=List.map
 		    (fun id -> Gop_lib.complete_po_with_implemented_operation basepo id project mchid)
-		    all_opids
+		    real_opids
     in
       if all_mypos=[]
       then raise No_po

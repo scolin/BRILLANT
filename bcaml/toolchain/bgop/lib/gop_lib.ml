@@ -54,9 +54,9 @@ let mkequalids id1 id2=
     
 
 
-(* SC: cette fonction aurait plutôt sa place dans project.ml... *)
-(*Recherche le projet où est mchid*)
-let find_called_operation_machine opid mchid project=
+(* FIXME: cette fonction aurait plutôt sa place dans project.ml... *)
+(* Recherche le sous-projet où est opid *)
+let find_called_operation_machine opid mchid project =
   let mchdeps=Bgraph.filter_source project.graph mchid in
   let incdeps=
     List.filter (fun edge -> ((Bgraph.dependency edge) = Bgraph.Includes)) mchdeps in
@@ -64,7 +64,7 @@ let find_called_operation_machine opid mchid project=
     List.filter (fun edge -> ((Bgraph.dependency edge) = Bgraph.Imports)) mchdeps in
   let seedeps=
     List.filter (fun edge -> ((Bgraph.dependency edge) = Bgraph.Sees)) mchdeps in
-  let allids=List.map Bgraph.target (incdeps@impdeps@seedeps) in
+  let allids = List.map Bgraph.target (incdeps@impdeps@seedeps) in
     Error.debug ("Looking for operation " ^ (Id_acc.debug_id opid) ^ " in : " ^ 
 		 (List.fold_left (fun s i -> ((Id_acc.debug_id i) ^ "," ^ s) ) "" allids));
   let searchedmchs=List.map (Project.find project) allids in
@@ -95,15 +95,31 @@ let rec expand_substitution project mchid subst=
 	let vars=Subst_acc.varlist_from subst in
 	let exprs=Subst_acc.allexprs_from subst in
 	let opid=Subst_acc.opid_from subst in
-	let containingproj=
-	  find_called_operation_machine opid mchid project
+	let (is_local, containingproj) =
+	  try
+	    (false, find_called_operation_machine opid mchid project)
+	  with
+	      Not_found -> (* Not out, hence maybe in local operations ? *)
+		let own_imc = Project.find project mchid in
+		let own_localops =
+		  Clause_acc.get_LocalOperations
+		    (Blast_acc.get_clause_list (snd own_imc).machine)
+		in
+		  if List.exists (fun (locopid,_,_,_) -> locopid = opid) own_localops
+		  then (true,
+			Project.subproject project mchid)
+		  else raise Not_found
 	in
 	let containingimc=Project.get_root_machine containingproj in
 
+	let get_relevantOps =
+	  if is_local then Clause_acc.get_LocalOperations
+	  else Clause_acc.get_Operations
+	in
 	let (opname, parout, parin, opbody)=
-	  Clause_acc.retrieve_operation 
-	    opid 
-	    (Clause_acc.get_Operations 
+	  Clause_acc.retrieve_operation
+	    opid
+	    (get_relevantOps
 	       (Blast_acc.get_clause_list ((snd containingimc).machine))
 	    )
 	in
