@@ -8,6 +8,7 @@ TOPPATH=..
 SUBDIRS = 
 SUBDIRS+= bparser/lib
 SUBDIRS+= bparser
+SUBDIRS+= btyper
 SUBDIRS+= gsl
 SUBDIRS+= bgop/lib
 SUBDIRS+= bgop

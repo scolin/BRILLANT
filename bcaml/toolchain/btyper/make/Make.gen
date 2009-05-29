@@ -42,7 +42,7 @@ OSTYPE = $(shell uname -s)
 
 ARCH=native
 
-TAG=-$(VERSION)-$(ARCH)
+TAG=-$(ARCH)
 
 
 PARSERNAME = bparser

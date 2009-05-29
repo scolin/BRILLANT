@@ -7,12 +7,18 @@ help::
 	@GREP_OPTIONS="--color=auto" grep -B 1 '^[a-zA-Z%-]*\:' $(MAKEPATH)/library.template
 
 ##
-all:: byte-code-library native-code-library
+all:: all-byte all-native
+
+## Builds all there is to build with the bytecode compiler
+all-byte:: byte-code-library
+
+## Builds all there is to build with the native code compiler
+all-native:: native-code-library
 
 ## Installation
-install:: all
+install:: all-native
 	mkdir -p $(libdir)
-	$(INSTALL_DATA) $(RESULT).cma $(libdir)
+#	$(INSTALL_DATA) $(RESULT).cma $(libdir)
 	$(INSTALL_DATA) $(RESULT).cmxa $(RESULT).a $(libdir)
 
 ##

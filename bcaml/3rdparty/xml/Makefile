@@ -20,8 +20,14 @@ SOURCES += std.ml
 
 RESULT = libXml
 
-all: ncl bcl
-	@echo " Library : OK for $(ARCH) $(RESULT)"	
+all: all-byte all-native
+
+all-byte: bcl
+	@echo " Library : OK for $(RESULT) (bytecode)"
+	@echo " ========================================================"
+
+all-native: ncl
+	@echo " Library : OK for $(RESULT) (native code)"
 	@echo " ========================================================"
 
 ############################################################################

@@ -16,6 +16,12 @@ help::
 ##
 all::
 
+## Builds all there is to build with the bytecode compiler
+all-byte::
+
+### Builds all there is to build with the native code compiler
+all-native::
+
 ## Installation
 install::
 

@@ -31,9 +31,11 @@ DIRS += txt
 DIRS += typing
 DIRS += tools
 
-all: byte native 
+all: all-byte all-native
 
+all-byte: byte
 
+all-native: native
 
 byte:
 	@for i in $(DIRS); do \
@@ -47,13 +49,20 @@ native:
 	) || break ;\
 	done
 
+doc: ocamldoc
+
 ocamldoc:
 	-for i in $(DIRS); do \
 	($(MAKE) -C $$i  ocamldoc ;\
 	) || break ;\
 	done
 
-install:
+install: install-native
+
+install-byte:
+	$(INSTALL) tools/btyper-byte $(bindir)/btyper
+
+install-native:
 	$(INSTALL) tools/btyper-native $(bindir)/btyper
 
 clean: typ-clean

@@ -10,12 +10,18 @@ BCSUFFIX=_bc
 NCSUFFIX=_nc
 
 ##
-all:: byte-code native-code
+all:: all-byte all-native
+
+## Builds all there is to build with the bytecode compiler
+all-byte:: byte-code
+
+## Builds all there is to build with the bytecode compiler
+all-native:: native-code
 
 ## Installation
-install:: all
+install:: all-native
 	mkdir -p $(bindir)
-	$(INSTALL) $(RESULT)$(BCSUFFIX) $(bindir)
+#	$(INSTALL) $(RESULT)$(BCSUFFIX) $(bindir)
 	$(INSTALL) $(RESULT)$(NCSUFFIX) $(bindir)/$(RESULT)
 
 ##
