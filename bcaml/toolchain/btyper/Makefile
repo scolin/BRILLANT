@@ -37,6 +37,8 @@ all-byte: byte
 
 all-native: native
 
+nc: native
+
 byte:
 	@for i in $(DIRS); do \
 	($(MAKE) -C $$i  ARCH=byte all ;\

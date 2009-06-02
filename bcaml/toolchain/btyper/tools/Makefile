@@ -3,8 +3,10 @@
 # Setting default values for variables, allowing work in a single directory
 BTYPERTOPPATH=..
 TOPPATH=$(BTYPERTOPPATH)
+
 include $(TOPPATH)/make/Make.gen
 
+TAG=$(ARCH)
 
 SOURCES =       
 SOURCES+= tools.ml 
@@ -13,7 +15,7 @@ SOURCES+= tools.ml
 
 RESULT = $(TYPEREXEC)
 
-all: $(ARCH)-code
+all: native-code byte-code
 	@echo " ========================================================"
 	@echo " Seems OK for $(RESULT)"
 	@echo " ========================================================"

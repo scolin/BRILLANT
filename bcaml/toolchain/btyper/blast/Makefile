@@ -6,6 +6,8 @@ BTYPERTOPPATH=..
 TOPPATH=$(BTYPERTOPPATH)
 include $(TOPPATH)/make/Make.gen
 
+include ../Makefile.odoc
+
 
 
 SOURCES = 

@@ -12,8 +12,8 @@ SUBDIRS+= btyper
 SUBDIRS+= gsl
 SUBDIRS+= bgop/lib
 SUBDIRS+= bgop
-SUBDIRS+= bunfold/lib
-SUBDIRS+= bunfold
+#SUBDIRS+= bunfold/lib
+#SUBDIRS+= bunfold
 
 # btyper is not integrated because it is built very differently,
 # compared the other tools of the toolchain
