@@ -10,7 +10,7 @@
 
 open Blast
 let map_amn_string f (s:string) = s
-let map_amn_int f (i:int) = i
+let map_amn_int f (i:int32) = i
 let map_amn_bool f (b:bool) = b
 let map_amn_option f = function Some x -> Some (f x) | None -> None
 let rec map_amn_amn f  = fun _x -> f((function
@@ -137,7 +137,7 @@ let rec map_amn_amn f  = fun _x -> f((function
     Id(_x1, _x2, _x3, _x4) -> Id((map_amn_origine f _x1), (map_amn_string f _x2), ((map_amn_option (map_amn_type_B f)) _x3), _x4)
 
 let map_head_string f (s:string) = s
-let map_head_int f (i:int) = i
+let map_head_int f (i:int32) = i
 let map_head_bool f (b:bool) = b
 let map_head_option f = function Some x -> Some (f x) | None -> None
 let rec map_head_amn f  = function
@@ -265,7 +265,7 @@ let rec map_head_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_head_origine f _x1), (map_head_string f _x2), ((map_head_option (map_head_type_B f)) _x3), _x4)
 
 let map_clause_string f (s:string) = s
-let map_clause_int f (i:int) = i
+let map_clause_int f (i:int32) = i
 let map_clause_bool f (b:bool) = b
 let map_clause_option f = function Some x -> Some (f x) | None -> None
 let rec map_clause_amn f  = function
@@ -396,7 +396,7 @@ let rec map_clause_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_clause_origine f _x1), (map_clause_string f _x2), ((map_clause_option (map_clause_type_B f)) _x3), _x4)
 
 let map_def_string f (s:string) = s
-let map_def_int f (i:int) = i
+let map_def_int f (i:int32) = i
 let map_def_bool f (b:bool) = b
 let map_def_option f = function Some x -> Some (f x) | None -> None
 let rec map_def_amn f  = function
@@ -527,7 +527,7 @@ let rec map_def_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_def_origine f _x1), (map_def_string f _x2), ((map_def_option (map_def_type_B f)) _x3), _x4)
 
 let map_defBody_string f (s:string) = s
-let map_defBody_int f (i:int) = i
+let map_defBody_int f (i:int32) = i
 let map_defBody_bool f (b:bool) = b
 let map_defBody_option f = function Some x -> Some (f x) | None -> None
 let rec map_defBody_amn f  = function
@@ -656,7 +656,7 @@ let rec map_defBody_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_defBody_origine f _x1), (map_defBody_string f _x2), ((map_defBody_option (map_defBody_type_B f)) _x3), _x4)
 
 let map_set_string f (s:string) = s
-let map_set_int f (i:int) = i
+let map_set_int f (i:int32) = i
 let map_set_bool f (b:bool) = b
 let map_set_option f = function Some x -> Some (f x) | None -> None
 let rec map_set_amn f  = function
@@ -789,7 +789,7 @@ let rec map_set_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_set_origine f _x1), (map_set_string f _x2), ((map_set_option (map_set_type_B f)) _x3), _x4)
 
 let map_instance_string f (s:string) = s
-let map_instance_int f (i:int) = i
+let map_instance_int f (i:int32) = i
 let map_instance_bool f (b:bool) = b
 let map_instance_option f = function Some x -> Some (f x) | None -> None
 let rec map_instance_amn f  = function
@@ -920,7 +920,7 @@ let rec map_instance_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_instance_origine f _x1), (map_instance_string f _x2), ((map_instance_option (map_instance_type_B f)) _x3), _x4)
 
 let map_type_B_string f (s:string) = s
-let map_type_B_int f (i:int) = i
+let map_type_B_int f (i:int32) = i
 let map_type_B_bool f (b:bool) = b
 let map_type_B_option f = function Some x -> Some (f x) | None -> None
 let rec map_type_B_amn f  = function
@@ -1051,7 +1051,7 @@ let rec map_type_B_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_type_B_origine f _x1), (map_type_B_string f _x2), ((map_type_B_option (map_type_B_type_B f)) _x3), _x4)
 
 let map_field_string f (s:string) = s
-let map_field_int f (i:int) = i
+let map_field_int f (i:int32) = i
 let map_field_bool f (b:bool) = b
 let map_field_option f = function Some x -> Some (f x) | None -> None
 let rec map_field_amn f  = function
@@ -1182,7 +1182,7 @@ let rec map_field_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_field_origine f _x1), (map_field_string f _x2), ((map_field_option (map_field_type_B f)) _x3), _x4)
 
 let map_predicate_string f (s:string) = s
-let map_predicate_int f (i:int) = i
+let map_predicate_int f (i:int32) = i
 let map_predicate_bool f (b:bool) = b
 let map_predicate_option f = function Some x -> Some (f x) | None -> None
 let rec map_predicate_amn f  = function
@@ -1313,7 +1313,7 @@ let rec map_predicate_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_predicate_origine f _x1), (map_predicate_string f _x2), ((map_predicate_option (map_predicate_type_B f)) _x3), _x4)
 
 let map_operation_string f (s:string) = s
-let map_operation_int f (i:int) = i
+let map_operation_int f (i:int32) = i
 let map_operation_bool f (b:bool) = b
 let map_operation_option f = function Some x -> Some (f x) | None -> None
 let rec map_operation_amn f  = function
@@ -1444,7 +1444,7 @@ let rec map_operation_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_operation_origine f _x1), (map_operation_string f _x2), ((map_operation_option (map_operation_type_B f)) _x3), _x4)
 
 let map_expr_string f (s:string) = s
-let map_expr_int f (i:int) = i
+let map_expr_int f (i:int32) = i
 let map_expr_bool f (b:bool) = b
 let map_expr_option f = function Some x -> Some (f x) | None -> None
 let rec map_expr_amn f  = function
@@ -1576,7 +1576,7 @@ let rec map_expr_amn f  = function
 
 
 let map_exprSeq_string f (s:string) = s
-let map_exprSeq_int f (i:int) = i
+let map_exprSeq_int f (i:int32) = i
 let map_exprSeq_bool f (b:bool) = b
 let map_exprSeq_option f = function Some x -> Some (f x) | None -> None
 let rec map_exprSeq_amn f  = function
@@ -1707,7 +1707,7 @@ let rec map_exprSeq_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_exprSeq_origine f _x1), (map_exprSeq_string f _x2), ((map_exprSeq_option (map_exprSeq_type_B f)) _x3), _x4)
 
 let map_exprSet_string f (s:string) = s
-let map_exprSet_int f (i:int) = i
+let map_exprSet_int f (i:int32) = i
 let map_exprSet_bool f (b:bool) = b
 let map_exprSet_option f = function Some x -> Some (f x) | None -> None
 let rec map_exprSet_amn f  = function
@@ -1838,7 +1838,7 @@ let rec map_exprSet_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_exprSet_origine f _x1), (map_exprSet_string f _x2), ((map_exprSet_option (map_exprSet_type_B f)) _x3), _x4)
 
 let map_number_string f (s:string) = s
-let map_number_int f (i:int) = i
+let map_number_int f (i:int32) = i
 let map_number_bool f (b:bool) = b
 let map_number_option f = function Some x -> Some (f x) | None -> None
 let rec map_number_amn f  = function
@@ -1969,7 +1969,7 @@ let rec map_number_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_number_origine f _x1), (map_number_string f _x2), ((map_number_option (map_number_type_B f)) _x3), _x4)
 
 let map_substitution_string f (s:string) = s
-let map_substitution_int f (i:int) = i
+let map_substitution_int f (i:int32) = i
 let map_substitution_bool f (b:bool) = b
 let map_substitution_option f = function Some x -> Some (f x) | None -> None
 let rec map_substitution_amn f  = function
@@ -2100,7 +2100,7 @@ let rec map_substitution_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_substitution_origine f _x1), (map_substitution_string f _x2), ((map_substitution_option (map_substitution_type_B f)) _x3), _x4)
 
 let map_ids_string f (s:string) = s
-let map_ids_int f (i:int) = i
+let map_ids_int f (i:int32) = i
 let map_ids_bool f (b:bool) = b
 let map_ids_option f = function Some x -> Some (f x) | None -> None
 let rec map_ids_amn f  = function
@@ -2231,7 +2231,7 @@ let rec map_ids_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_ids_origine f _x1), (map_ids_string f _x2), ((map_ids_option (map_ids_type_B f)) _x3), _x4)
 
 let map_origine_string f (s:string) = s
-let map_origine_int f (i:int) = i
+let map_origine_int f (i:int32) = i
 let map_origine_bool f (b:bool) = b
 let map_origine_option f = function Some x -> Some (f x) | None -> None
 let rec map_origine_amn f  = function
@@ -2362,7 +2362,7 @@ let rec map_origine_amn f  = function
     Id(_x1, _x2, _x3, _x4) -> Id((map_origine_origine f _x1), (map_origine_string f _x2), ((map_origine_option (map_origine_type_B f)) _x3), _x4)
 
 let map_id_string f (s:string) = s
-let map_id_int f (i:int) = i
+let map_id_int f (i:int32) = i
 let map_id_bool f (b:bool) = b
 let map_id_option f = function Some x -> Some (f x) | None -> None
 let rec map_id_amn f  = function

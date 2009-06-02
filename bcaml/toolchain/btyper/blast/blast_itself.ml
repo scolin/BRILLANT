@@ -70,7 +70,7 @@ module type BlastSig = sig
   val mk_ProdType: Blast.type_B -> type_B_ty ->  type_B_ty -> type_B_ty
   val mk_Sequence: Blast.type_B -> type_B_ty -> type_B_ty
   val mk_SubType: Blast.type_B -> type_B_ty ->  expr_ty -> type_B_ty
-  val mk_Fin: Blast.type_B -> type_B_ty -> type_B_ty
+(*  val mk_Fin: Blast.type_B -> type_B_ty -> type_B_ty *)
   val mk_Untyped: Blast.type_B -> type_B_ty
   val mk_field: Blast.field -> id_ty ->  type_B_ty -> field_ty
   val mk_PredParen: Blast.predicate -> predicate_ty -> predicate_ty
@@ -108,7 +108,7 @@ module type BlastSig = sig
   val mk_SetUnionQuantify: Blast.exprSet -> id_ty list ->  predicate_ty ->  expr_ty -> exprSet_ty
   val mk_SetInterQuantify: Blast.exprSet -> id_ty list ->  predicate_ty ->  expr_ty -> exprSet_ty
   val mk_MinNumber: Blast.number -> number_ty
-  val mk_Number: Blast.number -> int -> number_ty
+  val mk_Number: Blast.number -> int32 -> number_ty
   val mk_MaxNumber: Blast.number -> number_ty
   val mk_SubstOperCall: Blast.substitution -> id_ty list ->  id_ty ->  expr_ty list -> substitution_ty
   val mk_SubstBlock: Blast.substitution -> substitution_ty -> substitution_ty
@@ -287,11 +287,10 @@ module Blast_it =
         let _y1 = (it_type_B _x1) in
         let _y2 = (it_expr _x2) in
         MS_.mk_SubType self _y1 _y2
-      | Fin_B(_x1) ->
+(*      | Fin_B(_x1) ->
         let _y1 = (it_type_B _x1) in
-        MS_.mk_Fin self _y1
+        MS_.mk_Fin self _y1 *)
       | Untyped ->
-        
         MS_.mk_Untyped self
     and it_field ((_x1, _x2) as self) = let _y1 = (it_id _x1) in
         let _y2 = (it_type_B _x2) in
@@ -528,8 +527,7 @@ module Blast_it =
     and it_ids ((_x1) as self) = let _y1 = ((List.map it_id) _x1) in
         MS_.mk_ids self _y1
     and it_origin self = match self with
-        Local ->
-        
+        Local ->        
         MS_.mk_Local self
       | Remote(_x1) ->
         let _y1 = ((List.map (fun (_x1, _x2) -> let _y1 = _x1 in

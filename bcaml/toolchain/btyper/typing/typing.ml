@@ -78,11 +78,11 @@ let rec in_env ()=
 	  | TypeNatSetRange _ -> mk_integer
 	  | TypeIdentifier i -> super_id i
 	  | PFunType(ty1,ty2) -> 
-	      mk_Fin (Blast_lib.mk_ProdType (super ty1) (super ty2))
+	      Fin_B (Blast_lib.mk_ProdType (super ty1) (super ty2))
 	  | FunType(ty1,ty2) -> 
-	      mk_Fin (Blast_lib.mk_ProdType (super ty1) (super ty2))
+	      Fin_B (Blast_lib.mk_ProdType (super ty1) (super ty2))
 	  | Sequence ty -> 
-	      mk_Fin (Blast_lib.mk_ProdType mk_integer (super ty))
+	      Fin_B (Blast_lib.mk_ProdType mk_integer (super ty))
 	  | ProdType(ty1,ty2) -> 
 	      Blast_lib.mk_ProdType (super ty1) (super ty2)
 	  | SubType(ty1,_) -> super ty1
@@ -134,11 +134,11 @@ let rec in_env ()=
       and ty_elems = function
 	  Fin_B t -> t
 	| ty -> raise (NotPowerSet ty)
-      and get_dom t = 
+      and dom_of t = 
 	match (super t) with
 	  Fin_B (ProdType(t1,t2)) -> t1
 	| _ -> raise (NotRelation t)
-      and get_ran t = match (super t) with
+      and ran_of t = match (super t) with
 	  Fin_B (ProdType(t1,t2)) -> t2
 	| _ -> raise (NotRelation t)
 
@@ -181,8 +181,8 @@ let rec in_env ()=
 	| t1::tl -> List.iter (check_type t1) tl; t1
 
       let mk_comp_ty t1 t2 = 
-	check_type (get_ran t1) (get_dom t2);
-	Blast_lib.mk_ProdType (get_dom t1) (get_ran t2)
+	check_type (ran_of t1) (dom_of t2);
+	Blast_lib.mk_ProdType (dom_of t1) (ran_of t2)
 	  
       let extract_id_type (Id(o,n,ty,k) as id) = 
 	let p = Id.org2prefix o in
@@ -279,9 +279,9 @@ let rec in_env ()=
 
       let env_of_set = function 
 	  SetAbstDec id -> 
-	    add_tyvar (id,0) (mk_Fin (TypeIdentifier id)) Local
+	    add_tyvar (id,0) (Fin_B (TypeIdentifier id)) Local
   	| SetEnumDec (id,ids) -> 
-	(* ?    let nt = add_tyvar (id,0) (mk_Fin (TypeIdentifier id)) Local 
+	(* ?    let nt = add_tyvar (id,0) (Fin_B (TypeIdentifier id)) Local 
 	    in *)
 	      List.iter 
 		(fun e -> 
@@ -373,7 +373,7 @@ let rec in_env ()=
 	List.iter add_const1 ids_others;
 	List.iter (fun i -> 
 	  let ki = Id.as_Set i in
-	  add_tyvar (ki,0) (mk_Fin (TypeIdentifier ki)) Local) ids_sets;
+	  add_tyvar (ki,0) (Fin_B (TypeIdentifier ki)) Local) ids_sets;
 	params := !params@ids_others;
 	(Id.as_MachineName id_ty, ids)
 
@@ -555,13 +555,13 @@ let rec in_env ()=
       (* MRB p17 (?) *)
       let mk_SetAbstDec self id_ty =
 	let k_id = Id.as_Set id_ty in
-	add_tyvar (k_id,0) (mk_Fin (TypeIdentifier k_id)) Local;
+	add_tyvar (k_id,0) (Fin_B (TypeIdentifier k_id)) Local;
 	SetAbstDec k_id
 	  
       (* MRB p17 (?) *)  
       let mk_SetEnumDec self id_ty ids =
 	let k_id = Id.as_Set id_ty in
-	(* ? let nt = add_tyvar (k_id,0) (mk_Fin (TypeIdentifier k_id)) Local in *)
+	(* ? let nt = add_tyvar (k_id,0) (Fin_B (TypeIdentifier k_id)) Local in *)
 	List.iter (fun e -> 
 	  match e with 
 	  | Id(Local,s,_,_) -> 
@@ -610,9 +610,9 @@ let rec in_env ()=
       let mk_SubType self t1 e2 =
 	SubType (t1,  (untype mk_pred (e2 mk_empty)))
 
-      (*YP MRB 5.7 p 46 *)
-      let mk_Fin self t =
-	Fin_B t
+      (*YP MRB 5.7 p 46 
+      let Fin_B self t =
+	Fin_B t *)
 
       (*YP MRB ???*)
       let mk_Untyped self = 
@@ -941,15 +941,15 @@ let rec in_env ()=
 	     | Bbop.RelProd ->
 		 let _ =
 		   Error.debug ("MRB 5.11 Expressions de relations p.54 ") in
-		 let dom1 = get_dom ty1 and
-		     ran1 = get_ran ty1 and
-		     dom2 = get_dom ty2 and
-		     ran2 = get_ran ty2 in
+		 let dom1 = dom_of ty1 and
+		     ran1 = ran_of ty1 and
+		     dom2 = dom_of ty2 and
+		     ran2 = ran_of ty2 in
 		   echeck_type self dom1 dom2;
 		   Fin_B(ProdType (dom1,ProdType(ran1,ran2)))
 	     | Bbop.Image ->
-		 echeck_type self (get_dom ty1) (asType e2);
-		 Fin_B (get_ran ty1)
+		 echeck_type self (dom_of ty1) (asType e2);
+		 Fin_B (ran_of ty1)
 	     | Bbop.Prj1 -> 
 		 let t1 = asType e1 and t2 = asType e2 in
 		   FunType(Blast.ProdType (t1,t2), t1)
@@ -959,20 +959,20 @@ let rec in_env ()=
 		     (*YP MBR 5.19 Expressions de suites p 70 *)	
 	     | Bbop.ConcatSeq ->
 		 (* *)
-		 echeck_type self (get_ran ty1) (get_ran ty2);
-		 echeck_type self (get_dom ty1) mk_natural;
-		 echeck_type self (get_dom ty2) mk_natural;
+		 echeck_type self (ran_of ty1) (ran_of ty2);
+		 echeck_type self (dom_of ty1) mk_natural;
+		 echeck_type self (dom_of ty2) mk_natural;
 		 typeof e1
 	     | Bbop.AppendSeq ->
-		 echeck_type self (get_ran ty1) ty2;
-		 echeck_type self (get_dom ty1) mk_natural;
+		 echeck_type self (ran_of ty1) ty2;
+		 echeck_type self (dom_of ty1) mk_natural;
 		 typeof e1
 	     | Bbop.PrependSeq ->
-		 echeck_type self (get_ran ty2) ty1;
-		 echeck_type self (get_dom ty2) mk_natural;
+		 echeck_type self (ran_of ty2) ty1;
+		 echeck_type self (dom_of ty2) mk_natural;
 		 typeof e2
 	     | Bbop.SuffixSeq | Bbop.PrefixSeq ->
-		 echeck_type self (get_dom ty1) mk_natural;
+		 echeck_type self (dom_of ty1) mk_natural;
 		 echeck_type self ty2 mk_natural;
 		 typeof e1
 	     | _ -> raise (NotYetImplemented (Bbop.op2_name op2)))
@@ -982,38 +982,42 @@ let rec in_env ()=
 	  exc_expr := Some self;
 	  let e1 = expr_ty e in
 	    (ExprUn (op1, valueof e1)),
-	    (match op1 with
+	  (match op1 with
+	       (* a revoir verifier que e1 est un type *)
+	       (*YP MRB 5.7 p 47*)
+	     | Bbop.Fin -> Fin_B (typeof e1)
 		 (* a revoir verifier que e1 est un type *)
-		 (*YP MRB 5.7 p 47*)
-	       | Bbop.Fin -> Fin_B (typeof e1)
-		   (* a revoir verifier que e1 est un type *)
-	       | Bbop.Pow -> Fin_B (typeof e1) 
-		   (*YP MRB 5.17 p 66*)
-		   
-	       | Bbop.Seq 
-	       | Bbop.ISeq -> Fin_B (mk_seq (asType e1))
-	       | Bbop.Perm 
-		   (*YP MRB 5.18 p 68 *)
-	       | Bbop.Size -> 
-		   let ty = get_dom (typeof e1) in check_type ty mk_integer; ty
+	     | Bbop.Pow -> Fin_B (typeof e1) 
+		 (*YP MRB 5.17 p 66*)		   
+	     | Bbop.Seq 
+	     | Bbop.ISeq -> Fin_B (mk_seq (asType e1))
+	     | Bbop.Perm 
+		 
+	     (*MRB 5.18 
+	       In expressions size (E), first (E), last (E), front (E), 
+	       tail (E) and rev (E), 
+	       E must designate a P(Z x T) type sequence. 
+	       The type of size (E) is an integer type. 
+	       The type of expressions first (E) and last (E) is t. 
+	       The type of sequences front(E), tail(E) and rev(E) is P(Z x T). 
+	     *)
+	     | Bbop.Size -> 
+		   let ty = dom_of (typeof e1) in check_type ty mk_integer; ty
 	       | Bbop.First 
 	       | Bbop.Last -> 
-		   echeck_type self (get_dom (typeof e1)) mk_natural; 
-		   get_ran (typeof e1)
+		   echeck_type self (dom_of (typeof e1)) mk_natural; 
+		   ran_of (typeof e1)
 		     
-	       | Bbop.Rev -> 
-		   echeck_type self (get_dom (typeof e1)) mk_natural; 
-		   typeof e1
 		     
 	       | Bbop.Conc -> 
-		   echeck_type self (get_dom (typeof e1)) mk_natural; 
-		   let ty = get_ran (typeof e1) in
-		     check_type (get_dom ty) mk_natural;
+		   echeck_type self (dom_of (typeof e1)) mk_natural; 
+		   let ty = ran_of (typeof e1) in
+		     check_type (dom_of ty) mk_natural;
 		     ty
-
+	       | Bbop.Rev 
 	       | Bbop.Front 
 	       | Bbop.Tail -> 
-		   echeck_type self (get_dom (typeof e1)) mk_natural; typeof e1
+		   echeck_type self (dom_of (typeof e1)) mk_natural; typeof e1
 		     
 	       (*YP MRB 5.4 p 41 *)
 	       | Bbop.Card -> 
@@ -1027,9 +1031,18 @@ let rec in_env ()=
 	       | Bbop.Max -> 
 		   echeck_type self (Fin_B mk_natural) (typeof e1); mk_natural
 		     
-	       (*YP MRB 5.13 p 59 *)
-	       | Bbop.Dom -> Fin_B (get_dom (typeof e1))
-	       | Bbop.Ran -> Fin_B (get_ran (typeof e1))
+	       (*MRB 5.13 
+		 In the expressions dom (R) and ran (R), 
+		 R must be a P(T x V) type relation. 
+		 The type of dom will be P(T) and the type of ran is P(V).
+	       *)
+	       | Bbop.Dom -> Fin_B (dom_of (typeof e1))
+	       | Bbop.Ran -> Fin_B (ran_of (typeof e1))
+
+	       (*MRB 5.14  
+	       | Bbop.DomSubstract -> Fin_B (dom_of (typeof e1))
+	       | Bbop.RanSubstract -> Fin_B (ran_of (typeof e1))
+	       *)
 		   (*YP MRB 5.2 p 38*)
 	       | Bbop.Bool -> echeck_type self mk_pred (typeof e1); mk_bool
 		   (*YP MRB 5.3 Moins Unaire p 39*)
@@ -1037,12 +1050,14 @@ let rec in_env ()=
 		   (*YP MRB 5.11 p 54 Expressions de relations Inverse *)
 	       | Bbop.Tilde -> 
 		   Fin_B (Blast_lib.mk_ProdType 
-			  (get_ran (typeof e1)) (get_dom (typeof e1)))
+			  (ran_of (typeof e1)) (dom_of (typeof e1)))
 	       |  _ -> raise (NotYetImplemented (Bbop.op1_name op1)))
 	      
       (*YP MRB 5.16 p 64 Lambda expression*)
       let mk_ExprLambda self ids pred_ty1 expr_ty2 =
 	fun ((ep,en) as e) ->
+	let _ =
+	  Error.debug ("MRB 5.16 p 64 Lambda expression ") in
 	  exc_expr := Some self;
 	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in

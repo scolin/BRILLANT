@@ -70,7 +70,7 @@ module type BlastSig = sig
   val mk_ProdType: type_B_ty ->  type_B_ty -> type_B_ty
   val mk_Sequence: type_B_ty -> type_B_ty
   val mk_SubType: type_B_ty ->  expr_ty -> type_B_ty
-  val mk_Fin: type_B_ty -> type_B_ty
+  val mk_Fin: type_B_ty -> type_B_ty 
   val mk_Untyped: type_B_ty
   val mk_field: id_ty ->  type_B_ty -> field_ty
   val mk_PredParen: predicate_ty -> predicate_ty
@@ -108,7 +108,7 @@ module type BlastSig = sig
   val mk_SetUnionQuantify: id_ty list ->  predicate_ty ->  expr_ty -> exprSet_ty
   val mk_SetInterQuantify: id_ty list ->  predicate_ty ->  expr_ty -> exprSet_ty
   val mk_MinNumber: number_ty
-  val mk_Number: int -> number_ty
+  val mk_Number: int32 -> number_ty
   val mk_MaxNumber: number_ty
   val mk_SubstOperCall: ids_ty ->  id_ty ->  expr_ty list -> substitution_ty
   val mk_SubstBlock: substitution_ty -> substitution_ty
@@ -289,8 +289,7 @@ module Blast_it =
         let _y2 = (it_expr _x2) in
         MS_.mk_SubType _y1 _y2
       | Fin_B(_x1) ->
-        let _y1 = (it_type_B _x1) in
-        MS_.mk_Fin _y1
+          let _y1 = (it_type_B _x1) in MS_.mk_Fin _y1 
       | Untyped ->
         
         MS_.mk_Untyped
@@ -417,7 +416,6 @@ module Blast_it =
         let _y2 = (it_predicate _x2) in
         MS_.mk_SetComprPred _y1 _y2
       | SetEmpty ->
-        
         MS_.mk_SetEmpty
       | SetUnionQuantify(_x1, _x2, _x3) ->
         let _y1 = ((List.map it_id) _x1) in
@@ -431,13 +429,11 @@ module Blast_it =
         MS_.mk_SetInterQuantify _y1 _y2 _y3
     and it_number = function
         MinNumber ->
-        
         MS_.mk_MinNumber
       | Number(_x1) ->
         let _y1 = _x1 in
         MS_.mk_Number _y1
-      | MaxNumber ->
-        
+      | MaxNumber ->        
         MS_.mk_MaxNumber
     and it_substitution = function
         SubstOperCall(_x1, _x2, _x3) ->
@@ -498,8 +494,7 @@ module Blast_it =
         let _y3 = (it_expr _x3) in
         let _y4 = (it_predicate _x4) in
         MS_.mk_SubstWhile _y1 _y2 _y3 _y4
-      | SubstSkip ->
-        
+      | SubstSkip ->        
         MS_.mk_SubstSkip
       | SubstSequence(_x1, _x2) ->
         let _y1 = (it_substitution _x1) in

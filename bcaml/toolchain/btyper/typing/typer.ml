@@ -8,21 +8,21 @@ open Utils
 let print_ctx () = 
   let fd =stderr in
     Format.set_formatter_out_channel (fd);
-  match !Typing.exc_expr with
-      Some e -> 
-	Format.print_string "**** expr_ctx: "; 
-	Location.oloc_print e;
-	Utils.print_expr e;
-	Format.print_newline ()
-    | _ -> ();
-	match !Typing.exc_subst with
-	    Some e -> 
-	      Format.print_string "**** subst_ctx: "; 
-	      Location.oloc_print e;
-	      Utils.print_substitution e;
-	      Format.print_newline ()
-	  | _ -> ()
-
+    match !Typing.exc_expr with
+      | Some e -> 
+	  Format.print_string "**** expr_ctx: "; 
+	  Location.oloc_print e;
+	  Utils.print_expr e;
+	  Format.print_newline ()
+      | _ -> ();
+	  match !Typing.exc_subst with
+	      Some e -> 
+		Format.print_string "**** subst_ctx: "; 
+		Location.oloc_print e;
+		Utils.print_substitution e;
+		Format.print_newline ()
+	    | _ -> ()
+		
 let typed_print_err ast  = 
   let fd =stderr in
     Format.set_formatter_out_channel (fd);flush fd;
@@ -56,7 +56,7 @@ let typed_print_err ast  =
 	  Location.oloc_print ty;
 	  print_ctx ();
 	  Format.print_newline ();
-	EmptyTree
+	  EmptyTree
       | Except.NotPowerSet(ty) ->
 	  Format.print_newline();
 	  Format.print_string "**** type error (not a powerset):\n";

@@ -234,7 +234,7 @@ module Blast_page = struct
       ])
     let mk_MinNumber = mk_Word "MININT"
 
-  let mk_Number (_x1:int) = mk_Word (string_of_int _x1)
+  let mk_Number (_x1:int32) = mk_Word (Int32.to_string _x1)
 
   let mk_MaxNumber = mk_Word "MAXINT"
 

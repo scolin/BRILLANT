@@ -5,6 +5,7 @@ open Blast
 open Blast_lib 
 open Bbop 
 open Options
+open Int32
 
 
 exception End_expected of string
@@ -1703,7 +1704,7 @@ BrackVarSimpleList : B_PARENOPEN VarSimpleList B_PARENCLOSE
 
 
 
-Number : B_NUMBER                        {Number(int_of_string($1))}
+Number : B_NUMBER                        {Number(Int32.of_string($1))}
      | B_MAXINT                          {MaxNumber}
      | B_MININT                          {MinNumber}
          ;
