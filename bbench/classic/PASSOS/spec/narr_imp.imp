@@ -1,0 +1,17 @@
+/* narr_imp
+ * Author: andre
+ * Creation date: qui jun 4 2009
+ */
+IMPLEMENTATION
+   narr_imp
+REFINES
+   narr
+IMPORTS
+    BASIC_ARRAY_VAR(0..2,0..1)
+INVARIANT
+ arr_vrb = myvar        
+INITIALISATION
+STR_ARRAY(0,0);
+STR_ARRAY(1,1);
+STR_ARRAY(2,1)
+END
