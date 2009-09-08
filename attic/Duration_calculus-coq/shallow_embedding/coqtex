@@ -1,0 +1,11 @@
+#!/bin/sh
+
+
+mkdir coq
+for i in *.v
+do
+ coqdoc -o coq/"$i".tex --body-only --latex $i
+done
+
+mv coq/*.tex ../../thesis/source/coq
+rmdir coq
