@@ -1,14 +1,15 @@
 open Project
-
+open Typing_new
 
 (* Hash table of already typed machines *)
 (* TODO: remove the explicit typing *)
-let (typecheckedRepository: (Blast.id, (Blast.amn * int list)) Hashtbl.t) = Hashtbl.create 53
+let typecheckedRepository = Hashtbl.create 53
 
 
 let real_type_check typing_context ast =
-  (ast, [])
-
+  { typed_machine = ast;
+    typed_ids = []
+  }
 
 (* Assumption : mchid is in the project *)
 let rec auxtype_check project mchid =
@@ -20,8 +21,8 @@ let rec auxtype_check project mchid =
     else
       let dependedIds =	Bgraph.dependedMachines project.graph mchid in
       let typedDependedMchs = List.map (auxtype_check project) dependedIds in
-      let mergedTypingContext = (*FIXME: not accurate *)
-	List.flatten (snd (List.split typedDependedMchs))
+      let mergedTypingContext = (* FIXME: not accurate (propose a function for merging typing contexts) *)
+	List.flatten (List.map (fun te -> te.typed_ids) typedDependedMchs)
       in
       let mchcont = Project.find project mchid in
       let doneTyping = real_type_check mergedTypingContext (snd mchcont).machine in
@@ -33,5 +34,5 @@ let rec auxtype_check project mchid =
   which is not at the root of the project graph *)
 let type_check (mch_name, project) =
   let (mchid, mchcontext) = Project.find_name project mch_name in
-  let (typed_machine, typing_context) =  auxtype_check project mchid in
-    typed_machine
+  let te = auxtype_check project mchid in
+    te.typed_machine
