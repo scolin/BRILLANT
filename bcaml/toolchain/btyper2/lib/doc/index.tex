@@ -1585,9 +1585,19 @@ names of variables (normally declared sets are not renamed, etc).
 
 This rule does not seem to do anything: it actually updates the
 database of base types with $S$. This database is not displayed here
-though, as it belongs to meta-types. The ``enumerated set'' version
-does the same, with the addition of the elements of the sets as base
-values of type $S$.
+though, as it belongs to meta-types. The ``enumerated set'' is very similar:
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S=\{x,y\}$ \fCenter%
+          $\Gamma, S: Sort, x:S, y:S \vdash S=\{x,y\}$}
+  \AxiomC{$\Gamma, S: Sort, x:S, y:S \vdash \text{clauses}$ \fCenter%
+          $\Gamma', S: Sort, x:S, y:S \vdash \text{clauses}'$}
+  \BinaryInfC{$\Gamma \vdash \text{SETS } S=\{x,y\}...\text{clauses}$ \fCenter%
+              $\Gamma' \vdash \text{SETS } S=\{x:S,y:S\}...\text{clauses}'$}
+\end{prooftree}
+
+The addition of type information to $x$ and $y$ might seem a bit too
+much, though.
 
 \begin{prooftree}
   \AxiomC{$\Gamma, c:? \vdash \text{clauses}$ \fCenter%
