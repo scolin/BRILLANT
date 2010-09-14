@@ -1356,7 +1356,54 @@ This rule can of course be extended for more branches.
 
 This rule looks more like a hack, but hopefully it gets the idea across.
 
-%TODO: stopped here
+\begin{prooftree}
+  \AxiomC{$\Gamma, x:? \vdash P \Longrightarrow S$ \fCenter%
+          $\Gamma', x:t_x \vdash P' \Longrightarrow S'$}
+  \UnaryInfC{$\Gamma \vdash
+                \text{ANY } x \text{ WHERE } P
+                \text{ THEN } S \text{ END}$ \fCenter%
+             $\Gamma' \vdash
+                \text{ANY } x:t_x \text{ WHERE } P'
+                \text{ THEN } S' \text{ END}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash
+                \text{ANY } x \text{ WHERE } P
+                \text{ THEN } S \text{ END}$ \fCenter%
+             $\Gamma' \vdash
+                \text{ANY } x:t_x \text{ WHERE } P'
+                \text{ THEN } S' \text{ END}$}
+  \UnaryInfC{$\Gamma \vdash
+                \text{LET } x \text{ BE } P
+                \text{ IN } S \text{ END}$ \fCenter%
+             $\Gamma' \vdash
+                \text{LET } x:t_x \text{ BE } P'
+                \text{ IN } S' \text{ END}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x: t_x$}
+  \AxiomC{$\vdash \mathbb{P}(t_x\uparrow) = t_E\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash x :\in E$ \fCenter%
+               $\Gamma \vdash x :\in E'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \AxiomC{$\vdash \mathbb{P}(t_x) = t_E\uparrow$}
+  \BinaryInfC{$\Gamma, x:? \vdash x :\in E$ \fCenter%
+              $\Gamma, x:t_x \vdash x :\in E'$}
+\end{prooftree}
+
+Both of these rules follow the pattern of other assignment-like
+substitutions, see above.
+
+%%TODO: stopped here
 
 \subsection{Machine clauses}
 \label{sec:machine-clauses}
