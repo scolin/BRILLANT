@@ -591,37 +591,31 @@ $t_T$). The same goes for $\text{right}$.
 \label{sec:binary-expressions}
 
 \begin{prooftree}
-  \AxiomC{$\Gamma \vdash e: ?$ \fCenter%
-          $\Gamma \vdash e': t_e$}
-  \AxiomC{$\Gamma \vdash f: ?$ \fCenter%
-          $\Gamma \vdash f': t_f$}
-  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow = \mathbb{Z}$}
-  \TrinaryInfC{$\Gamma \vdash e - f: ?$ \fCenter%
-               $\Gamma \vdash e' - f': \mathbb{Z}$}
+  \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
+          $\Gamma \vdash x': t_x$}
+  \AxiomC{$\Gamma \vdash y: ?$ \fCenter%
+          $\Gamma \vdash y': t_y$}
+  \AxiomC{$\vdash t_x\uparrow = t_y\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash x + y: ?$ \fCenter%
+               $\Gamma \vdash x' + y': \mathbb{Z}$}
 \end{prooftree}
+
+The above rules applies to $x + y$, $x - y$, $x * y$, $x / y$, $x$ mod
+$y$ and $x^y$. The rules for $-$ and $*$ can be replaced sometimes
+with the rules for set difference and cartesian product for syntactic
+disambiguation.
 
 \begin{prooftree}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_E$}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_F$}
-  \AxiomC{$\vdash t_E\uparrow = t_F\uparrow = \mathbb{P}(t_{EF})$}
-  \TrinaryInfC{$\Gamma \vdash E \setminus F: ?$ \fCenter%
-               $\Gamma \vdash E' \setminus F': \mathbb{P}(T_{EF})$}
+  \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
+          $\Gamma \vdash x': t_x$}
+  \AxiomC{$\Gamma \vdash y: ?$ \fCenter%
+          $\Gamma \vdash y': t_y$}
+  \BinaryInfC{$\Gamma \vdash x \mapsto y: ?$ \fCenter%
+              $\Gamma \vdash x' \mapsto y': t_x \times t_y$}
 \end{prooftree}
 
-Note: both rules above must be used for syntactic disambiguation
-between arithmetic minus and set difference.
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash e: ?$ \fCenter%
-          $\Gamma \vdash e': t_e$}
-  \AxiomC{$\Gamma \vdash f: ?$ \fCenter%
-          $\Gamma \vdash f': t_f$}
-  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow = \mathbb{Z}$}
-  \TrinaryInfC{$\Gamma \vdash e * f: ?$ \fCenter%
-               $\Gamma \vdash e' * f': \mathbb{Z}$}
-\end{prooftree}
+The rule above might need to be adapted, depending on how couple
+nesting ($x,y,z,\dots$) has been implemented.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
@@ -634,19 +628,7 @@ between arithmetic minus and set difference.
                $\Gamma \vdash E' \times F': \mathbb{P}(t_e \times t_f)$}
 \end{prooftree}
 
-As previously, both rules can be used for syntactic disambiguation.
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
-          $\Gamma \vdash x': t_x$}
-  \AxiomC{$\Gamma \vdash y: ?$ \fCenter%
-          $\Gamma \vdash y': t_y$}
-  \AxiomC{$\vdash t_x\uparrow = t_y\uparrow = \mathbb{Z}$}
-  \TrinaryInfC{$\Gamma \vdash x + y: ?$ \fCenter%
-               $\Gamma \vdash x' + y': \mathbb{Z}$}
-\end{prooftree}
-
-The above rules applies for $x + y$, $x / y$, $x$ mod $y$ and $x^y$.
+The rule above might be replaced with arithmetic multiplication (see above).
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
@@ -662,6 +644,154 @@ The above rule allows for introducing abstract interpretation
 techniques (such as reasoning over intervals), but brings an unwelcome
 dependency of types over expressions. It might be simplified later on
 to provide a simpler typechecking (e.g. $\mathbb{P}(\mathbb{Z})$).
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_F$}
+  \AxiomC{$\vdash t_E\uparrow = t_F\uparrow = \mathbb{P}(t_{EF})$}
+  \TrinaryInfC{$\Gamma \vdash E \setminus F: ?$ \fCenter%
+               $\Gamma \vdash E' \setminus F': \mathbb{P}(T_{EF})$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
+          $\Gamma \vdash F': t_F$}
+  \AxiomC{$\vdash t_E\uparrow = t_F\uparrow = \mathbb{P}(\_)$}
+  \TrinaryInfC{$\Gamma \vdash E \cup F: ?$ \fCenter%
+               $\Gamma \vdash E' \cup F': t_E$}
+\end{prooftree}
+
+The same goes for set intersection $\cap$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
+          $\Gamma \vdash F': t_F$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_F\uparrow = \mathbb{P}(t_f)$}
+  \TrinaryInfC{$\Gamma \vdash E \rel F: ?$ \fCenter%
+               $\Gamma \vdash E' \rel F': \mathbb{P}(\mathbb{P}(t_e \times t_f))$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
+          $\Gamma \vdash F': t_F$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_F\uparrow = \mathbb{P}(t_f)$}
+  \TrinaryInfC{$\Gamma \vdash prj_1(E,F): ?$ \fCenter%
+               $\Gamma \vdash prj_1(E',F'): \mathbb{P}((t_e \times t_f) \times t_e)$}
+\end{prooftree}
+
+The same goes for $prj_2$, with $\mathbb{P}((t_e \times t_f) \times
+t_f)$ instead of $\mathbb{P}((t_e \times t_f) \times t_e)$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_e \times t_f) \land
+                  t_S\uparrow = \mathbb{P}(t_f \times t_g)$}
+  \TrinaryInfC{$\Gamma \vdash R ; S: ?$ \fCenter%
+               $\Gamma \vdash R' ; S':
+                   \mathbb{P}(t_e \times t_g)$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_e \times t_f) \land
+                  t_S\uparrow = \mathbb{P}(t_g \times t_h) \land
+                  t_e\uparrow = t_g\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash R \otimes S: ?$ \fCenter%
+               $\Gamma \vdash R' \otimes S':
+                   \mathbb{P}(t_e \times (t_f \times t_h))$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_e \times t_f) \land
+                  t_S\uparrow = \mathbb{P}(t_g \times t_h)$}
+  \TrinaryInfC{$\Gamma \vdash R \| S: ?$ \fCenter%
+               $\Gamma \vdash R' \| S':
+                \mathbb{P}((t_e \times t_g) \times (t_f \times t_h))$}
+\end{prooftree}
+
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\Gamma \vdash n: ?$ \fCenter%
+          $\Gamma \vdash n': t_n$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_E \times t_E) \land
+                  t_n\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash R^n: ?$ \fCenter%
+              $\Gamma \vdash R'^{n'}: \mathbb{P}(t_E \times t_E)$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
+          $\Gamma \vdash F': t_F$}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\vdash t_F\uparrow = \mathbb{P}(t_f \times t_g) \land
+                  t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_e\uparrow = t_f\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash F[E]: ?$ \fCenter%
+               $\Gamma \vdash F'[E']: \mathbb{P}(t_g)$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_R\uparrow = \mathbb{P}(t_e \times \_)$}
+  \TrinaryInfC{$\Gamma \vdash E \dres R: ?$ \fCenter%
+               $\Gamma \vdash E' \dres R': t_R$}
+\end{prooftree}
+
+The same goes for domain subtraction $\dsub$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_R\uparrow = \mathbb{P}(\_ \times t_e)$}
+  \TrinaryInfC{$\Gamma \vdash R \rres E: ?$ \fCenter%
+               $\Gamma \vdash R' \rres E': t_R$}
+\end{prooftree}
+
+The same goes for codomain/range subtraction $\rsub$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
+          $\Gamma \vdash F': t_F$}
+  \AxiomC{$\vdash t_E\uparrow = t_F\uparrow =
+           \mathbb{P}(t_e \times t_f)$}
+  \TrinaryInfC{$\Gamma \vdash E \ovl F: ?$ \fCenter%
+               $\Gamma \vdash E' \ovl F': t_E$}
+\end{prooftree}
+
+The same goes (in reverse) for the ``backwards override'' ($\ovlback$)
+that seems to exist in some versions of B.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
@@ -687,21 +817,25 @@ The same goes for $\pfun, \pinj, \psurj, \pbij$.
                $\Gamma \vdash E' \tfun F': \mathbb{P}(t_e \tfun t_f)$}
 \end{prooftree}
 
-The same goes for $\tfun, \tinj, \tsurj, \tbij$.
+The same goes for $\tfun, \tinj, \tsurj, \tbij$. Note that for both
+rules above, this is clearly a change w.r.t. usual typing rules, that
+deduce usually a $\mathbb{P}(\mathbb{P}(t_e \times t_f))$.
+
+%TODO: functional application/evaluation
 
 \begin{prooftree}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_E$}
-  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
-          $\Gamma \vdash F': t_F$}
-  \AxiomC{$\vdash t_E\uparrow = t_F\uparrow =
-           \mathbb{P}(t_e \times t_f)$}
-  \TrinaryInfC{$\Gamma \vdash E \ovl F: ?$ \fCenter%
-               $\Gamma \vdash E' \ovl F': t_E$}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S $}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash
+             t_S\uparrow = \mathbb{P}(\mathbb{Z} \times t_x) \land
+             t_T\uparrow = \mathbb{P}(\mathbb{Z} \times t_y) \land
+             t_x\uparrow = t_y\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash S \smallfrown T: ?$ \fCenter%
+               $\Gamma \vdash S' \smallfrown T': t_S$}
 \end{prooftree}
 
-The same goes (in reverse) for the ``backwards override'' ($\ovlback$)
-that seems to exist in some versions of B.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
@@ -741,107 +875,7 @@ A similar rule is introduced for $\downarrow$. Do not mistake the
 $\uparrow$ of sequence prefix with the $\uparrow$ of supertype
 computation.
 
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
-          $\Gamma \vdash S': t_S $}
-  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
-          $\Gamma \vdash T': t_T$}
-  \AxiomC{$\vdash
-             t_S\uparrow = \mathbb{P}(\mathbb{Z} \times t_x) \land
-             t_T\uparrow = \mathbb{P}(\mathbb{Z} \times t_y) \land
-             t_x\uparrow = t_y\uparrow$}
-  \TrinaryInfC{$\Gamma \vdash S \smallfrown T: ?$ \fCenter%
-               $\Gamma \vdash S' \smallfrown T': t_S$}
-\end{prooftree}
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_E$}
-  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
-          $\Gamma \vdash R': t_R$}
-  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
-                  t_R\uparrow = \mathbb{P}(t_e \times \_)$}
-  \TrinaryInfC{$\Gamma \vdash E \dres R: ?$ \fCenter%
-               $\Gamma \vdash E' \dres R': t_R$}
-\end{prooftree}
-
-The same goes for domain subtraction $\dsub$.
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
-          $\Gamma \vdash R': t_R$}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_E$}
-  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
-                  t_R\uparrow = \mathbb{P}(\_ \times t_e)$}
-  \TrinaryInfC{$\Gamma \vdash R \rres E: ?$ \fCenter%
-               $\Gamma \vdash R' \rres E': t_R$}
-\end{prooftree}
-
-The same goes for codomain/range subtraction $\rsub$.
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_E$}
-  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
-          $\Gamma \vdash F': t_F$}
-  \AxiomC{$\vdash t_E\uparrow = t_F\uparrow = \mathbb{P}(\_)$}
-  \TrinaryInfC{$\Gamma \vdash E \cap F: ?$ \fCenter%
-               $\Gamma \vdash E' \cap F': t_E$}
-\end{prooftree}
-
-The same goes for set union $\cup$.
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
-          $\Gamma \vdash R': t_R$}
-  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
-          $\Gamma \vdash S': t_S$}
-  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_e \times t_f) \land
-                  t_S\uparrow = \mathbb{P}(t_g \times t_h) \land
-                  t_e\uparrow = t_g\uparrow$}
-  \TrinaryInfC{$\Gamma \vdash R \otimes S: ?$ \fCenter%
-               $\Gamma \vdash R' \otimes S':
-                   \mathbb{P}(t_e \times (t_f \times t_h))$}
-\end{prooftree}
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
-          $\Gamma \vdash R': t_R$}
-  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
-          $\Gamma \vdash S': t_S$}
-  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_e \times t_f) \land
-                  t_S\uparrow = \mathbb{P}(t_g \times t_h)$}
-  \TrinaryInfC{$\Gamma \vdash R \| S: ?$ \fCenter%
-               $\Gamma \vdash R' \| S':
-                \mathbb{P}((t_e \times t_g) \times (t_f \times t_h))$}
-\end{prooftree}
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
-          $\Gamma \vdash F': t_F$}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_E$}
-  \AxiomC{$\vdash t_F\uparrow = \mathbb{P}(t_f \times t_g) \land
-                  t_E\uparrow = \mathbb{P}(t_e) \land
-                  t_e\uparrow = t_f\uparrow$}
-  \TrinaryInfC{$\Gamma \vdash F[E]: ?$ \fCenter%
-               $\Gamma \vdash F'[E']: \mathbb{P}(t_g)$}
-\end{prooftree}
-
-\begin{prooftree}
-  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E': t_E$}
-  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
-          $\Gamma \vdash F': t_F$}
-  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
-                  t_F\uparrow = \mathbb{P}(t_f)$}
-  \TrinaryInfC{$\Gamma \vdash prj_1(E,F): ?$ \fCenter%
-               $\Gamma \vdash prj_1(E',F'): \mathbb{P}((t_e \times t_f) \times t_e)$}
-\end{prooftree}
-
-The same goes for $prj_2$, with $\mathbb{P}((t_e \times t_f) \times
-t_f)$ instead of $\mathbb{P}((t_e \times t_f) \times t_e)$.
+%TODO: const, tree construction
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
@@ -893,8 +927,12 @@ The type $t_T$ might also be an alternative.
                $\Gamma \vdash \text{arity}(T',p'): \mathbb{Z}$}
 \end{prooftree}
 
+%TODO: stopped here
+
 \subsubsection{Ternary expressions}
 \label{sec:ternary-expressions}
+
+%TODO: sons (one of the only ternary expressions)
 
 \subsubsection{Binding expressions}
 \label{sec:binding-expressions}

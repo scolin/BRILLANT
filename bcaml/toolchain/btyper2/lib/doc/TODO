@@ -2,3 +2,5 @@
   one
 - Remove "cod" from the parser and the AST (it is an old mistaken name for
   "ran")
+- Put back RelSet into bbop.ml in binary expressions ?
+
