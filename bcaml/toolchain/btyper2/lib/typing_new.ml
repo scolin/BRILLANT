@@ -374,12 +374,12 @@ let rec type_ExprBin tyenv binop e1 e2 =
 	    else raise (TypeMismatchExpr(e2, e2type, TypeBaseSet(Blast.INTEGER)))
 	  else raise (TypeMismatchExpr(e1, e1type, TypeBaseSet(Blast.INTEGER)))
 
+(* FIXME: better rename NatSetRange IntSetRange ? *)
       | Bbop.NatSetRange ->
 	  if types_correspond e1type (TypeBaseSet(Blast.INTEGER))
 	  then
 	    if types_correspond e2type (TypeBaseSet(Blast.INTEGER))
-	    then (ExprBin(binop, e1', e2'),
-		  TypePowerset(TypeNatSetRange(e1',e2')))
+	    then (ExprBin(binop, e1', e2'), TypeNatSetRange(e1',e2'))
 	    else raise (TypeMismatchExpr(e2, e2type, TypeBaseSet(Blast.INTEGER)))
 	  else raise (TypeMismatchExpr(e1, e1type, TypeBaseSet(Blast.INTEGER)))
 

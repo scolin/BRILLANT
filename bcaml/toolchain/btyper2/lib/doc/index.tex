@@ -357,6 +357,33 @@ between arithmetic minus et set difference.
 
 As previously, both rules can be used for syntactic disambiguation.
 
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
+          $\Gamma \vdash x': t_x$}
+  \AxiomC{$\Gamma \vdash y: ?$ \fCenter%
+          $\Gamma \vdash y': t_y$}
+  \AxiomC{$\vdash t_x\uparrow = t_y\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash x + y: ?$ \fCenter%
+               $\Gamma \vdash x' + y': \mathbb{Z}$}
+\end{prooftree}
+
+The above rules applies for $x + y$, $x / y$, $x$ mod $y$ and $x^y$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
+          $\Gamma \vdash x': t_x$}
+  \AxiomC{$\Gamma \vdash y: ?$ \fCenter%
+          $\Gamma \vdash y': t_y$}
+  \AxiomC{$\vdash t_x\uparrow = t_y\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash x..y: ?$ \fCenter%
+               $\Gamma \vdash x'..y': x'..y'$}
+\end{prooftree}
+
+The above rule allows for introducing abstract interpretation
+techniques (such as reasoning over intervals), but brings an unwelcome
+dependency of types over expressions. It might be simplified later on
+to provide a simpler typechecking (e.g. $\mathbb{P}(\mathbb{Z})$).
+
 \subsubsection{Ternary expressions}
 \label{sec:ternary-expressions}
 
