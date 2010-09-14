@@ -1011,7 +1011,7 @@ only $l$ and $r$ are removed:
           $\overline{\Gamma} \vdash x': t_x$}
   \AxiomC{$\vdash t_x\uparrow = t_e$}
   \BinaryInfC{$\Gamma \vdash \text{bin}(x): ?$ \fCenter%
-               $\Gamma \vdash \text{bin}(x'): \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)$}
+              $\Gamma \vdash \text{bin}(x'): \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)$}
 \end{prooftree}
 
 Here there might be an optimization by choosing $t_x$ instead of $t_e$.
@@ -1019,15 +1019,65 @@ Here there might be an optimization by choosing $t_x$ instead of $t_e$.
 \subsubsection{Binding expressions}
 \label{sec:binding-expressions}
 
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma}, x:? \vdash P$ \fCenter%
+          $\overline{\Gamma}, x: t_x \vdash P'$}
+  \AxiomC{$\overline{\Gamma}, x: t_x \vdash E: ?$ \fCenter%
+          $\overline{\Gamma}, x: t_x \vdash E': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash \Sigma x.(P|E): ?$ \fCenter%
+               $\Gamma \vdash \Sigma x:t_x.(P'|E'): \mathbb{Z}$}
+\end{prooftree}
+
+The rule for $\Pi$ is similar, and this rule can be extended to
+several binding identifiers (there is some use of tuples in that
+case).
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma}, x:? \vdash P$ \fCenter%
+          $\overline{\Gamma}, x: t_x \vdash P'$}
+  \UnaryInfC{$\Gamma \vdash \{ x | P \}: ?$ \fCenter%
+             $\Gamma \vdash \{ x:t_x | P' \}: t_x$}
+\end{prooftree}
+
+When there are several identifiers:
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma}, x:?, y:?, z:? \vdash P$ \fCenter%
+          $\overline{\Gamma}, x: t_x, y: t_y, z: t_z \vdash P'$}
+  \UnaryInfC{$\Gamma \vdash \{ x,y,z | P \}: ?$ \fCenter%
+             $\Gamma \vdash \{ x:t_x, y:t_y, z:t_z | P' \}: (t_x \times t_y) \times t_z$}
+\end{prooftree}
+
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma}, x:? \vdash P$ \fCenter%
+          $\overline{\Gamma}, x: t_x \vdash P'$}
+  \AxiomC{$\overline{\Gamma}, x: t_x \vdash E: ?$ \fCenter%
+          $\overline{\Gamma}, x: t_x \vdash E': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e)$}
+  \TrinaryInfC{$\Gamma \vdash \bigcup x.(P|E): ?$ \fCenter%
+               $\Gamma \vdash \bigcup x:t_x.(P'|E'): \mathbb{P}(t_e)$}
+\end{prooftree}
+
+The same goes for $\bigcap$. The rule can be extended for several
+identifiers.
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma}, x:? \vdash P$ \fCenter%
+          $\overline{\Gamma}, x: t_x \vdash P'$}
+  \AxiomC{$\overline{\Gamma}, x: t_x \vdash E: ?$ \fCenter%
+          $\overline{\Gamma}, x: t_x \vdash E': t_E$}
+  \BinaryInfC{$\Gamma \vdash \lambda x.(P|E): ?$ \fCenter%
+               $\Gamma \vdash \lambda x:t_x.(P'|E'): t_x \pfun t_e$}
+\end{prooftree}
+
+\subsection{Substitutions}
+\label{sec:substitutions}
 
 
 
 %TODO: stopped here
-
-
-
-\subsection{Substitutions}
-\label{sec:substitutions}
 
 \subsection{Machine clauses}
 \label{sec:machine-clauses}
