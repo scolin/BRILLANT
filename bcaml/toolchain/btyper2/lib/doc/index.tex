@@ -114,8 +114,8 @@ set, for instance. Supertype computation is as follows:
 
 \begin{prooftree}
   \def\fCenter{ \ensuremath{\leadsto} }
-  \AxiomC{$\Gamma, x:? \vdash$ \B{P} $\fCenter%
-           \Gamma', x:t \vdash$ \B{P'}}
+  \AxiomC{$\Gamma, x:? \vdash$ \B{P} \fCenter%
+          $\Gamma', x:t \vdash$ \B{P'}}
   \UnaryInfC{$\Gamma \vdash$ \B{#x.P}\fCenter%
              $\Gamma \vdash$ \B{#x}$:t$\B{.P'}}
 \end{prooftree}
@@ -139,11 +139,70 @@ $\Gamma$ stripped down of all its untyped $x : ?$ statements.
 \section{The rules}
 \label{sec:rules}
 
+\def\fCenter{ \ensuremath{\leadsto} }
+
 \subsection{Predicates}
 \label{sec:predicates}
 
+\subsubsection{Logical connectors}
+\label{sec:logical-connectors}
+
+Remember that no $\forall$ nor $\Rightarrow$ shall appear in
+predicates, hence their absence here.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma, x:? \vdash$ \B{P} \fCenter%
+          $\Gamma', x:t \vdash$ \B{P'}}
+  \UnaryInfC{$\Gamma \vdash$ \B{#x.P}\fCenter%
+             $\Gamma \vdash$ \B{#x}$:t$\B{.P'}}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash$ \B{P} \fCenter%
+          $\Gamma'' \vdash$ \B{P'}}
+  \AxiomC{$\Gamma'' \vdash$ \B{Q} \fCenter%
+          $\Gamma' \vdash$ \B{Q'}}
+  \BinaryInfC{$\Gamma \vdash$ \B{P & Q} \fCenter%
+              $\Gamma' \vdash$ \B{P' & Q'}}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash$ \B{P} \fCenter%
+          $\overline{\Gamma} \vdash$ \B{P'}}
+  \AxiomC{$\overline{\Gamma} \vdash$ \B{Q} \fCenter%
+          $\overline{\Gamma} \vdash$ \B{Q'}}
+  \BinaryInfC{$\Gamma \vdash$ \B{P or Q} \fCenter%
+             $\Gamma \vdash$ \B{P' or Q'}}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash$ \B{P} \fCenter%
+          $\overline{\Gamma} \vdash$ \B{P'}}
+  \UnaryInfC{$\Gamma \vdash$ \B{not P} \fCenter%
+             $\Gamma \vdash$ \B{not P'}}
+\end{prooftree}
+
+\subsubsection{Basic predicates}
+\label{sec:basic-predicates}
+
+
 \subsection{Expressions}
 \label{sec:expressions}
+
+\subsubsection{Unary expressions}
+\label{sec:unary-expressions}
+
+\subsubsection{Binary expressions}
+\label{sec:binary-expressions}
+
+\subsubsection{Ternary expressions}
+\label{sec:ternary-expressions}
+
+\subsubsection{Binding expressions}
+\label{sec:binding-expressions}
+
+
+
 
 \subsection{Substitutions}
 \label{sec:substitutions}
