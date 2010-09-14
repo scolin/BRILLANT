@@ -345,7 +345,7 @@ Same as above, this rule could be strengthened.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E: t_E$}
+          $\Gamma \vdash E': t_E$}
   \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(\mathbb{Z})$}
   \BinaryInfC{$\Gamma \vdash \text{max}(E): ?$ \fCenter%
               $\Gamma \vdash \text{max}(E'): \mathbb{Z}$}
@@ -355,7 +355,7 @@ The rule for \texttt{min} is similar.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E: t_E$}
+          $\Gamma \vdash E': t_E$}
   \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(\_)$}
   \BinaryInfC{$\Gamma \vdash \text{card}(E): ?$ \fCenter%
               $\Gamma \vdash \text{card}(E'): \mathbb{Z}$}
@@ -363,7 +363,7 @@ The rule for \texttt{min} is similar.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
-          $\Gamma \vdash E: t_E$}
+          $\Gamma \vdash E': t_E$}
   \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(\_)$}
   \BinaryInfC{$\Gamma \vdash \mathbb{P}(E): ?$ \fCenter%
               $\Gamma \vdash \mathbb{P}(E'): \mathbb{P}(t_E)$}
@@ -371,42 +371,221 @@ The rule for \texttt{min} is similar.
 
 The same goes for $\mathbb{P}_1$, $\mathbb{F}$ and $\mathbb{F}_1$.
 
-% TODO: stopped here
-% Closure
-% ClosureOne
-% Cod
-% Perm
-% Identity
-% Dom
-% Ran
-% UnionGen
-% InterGen
-% Seq
-% SeqOne
-% ISeq
-% ISeqOne
-% Size
-% First
-% Last
-% Front
-% Tail
-% Rev
-% Conc
-% RelFnc
-% FncRel
-% Tree
-% Btree
-% Left
-% Right
-% Infix
-% Top
-% Sons
-% Prefix
-% Postfix
-% SizeT
-% Mirror
-% Tilde
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(\mathbb{P}(t_e))$}
+  \BinaryInfC{$\Gamma \vdash \text{union}(E): ?$ \fCenter%
+              $\Gamma \vdash \text{union}(E'): \mathbb{P}(t_e)$}
+\end{prooftree}
 
+The same goes for the generalized intersection $\text{inter}$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{id}(E): ?$ \fCenter%
+              $\Gamma \vdash \text{id}(E'): \mathbb{P}(t_e \times t_e)$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_E \times t_F)$}
+  \BinaryInfC{$\Gamma \vdash R^{-1}: ?$ \fCenter%
+              $\Gamma \vdash R'^{-1}: \mathbb{P}(t_F \times t_E)$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_E \times t_E)$}
+  \BinaryInfC{$\Gamma \vdash R^*: ?$ \fCenter%
+              $\Gamma \vdash R'^*: \mathbb{P}(t_E \times t_E)$}
+\end{prooftree}
+
+The same goes for $R^+$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_E \times t_F)$}
+  \BinaryInfC{$\Gamma \vdash \text{dom}(R): ?$ \fCenter%
+              $\Gamma \vdash \text{dom}(R'): \mathbb{P}(t_E)$}
+\end{prooftree}
+
+The rule for $\text{ran}$ is similar, with $\mathbb{P}(t_F)$ instead.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_E \times t_F)$}
+  \BinaryInfC{$\Gamma \vdash \text{fnc}(R): ?$ \fCenter%
+              $\Gamma \vdash \text{fnc}(R'): \mathbb{P}(t_E \times \mathbb{P}(t_F))$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash R: ?$ \fCenter%
+          $\Gamma \vdash R': t_R$}
+  \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_E \times \mathbb{P}(t_F))$}
+  \BinaryInfC{$\Gamma \vdash \text{rel}(R): ?$ \fCenter%
+              $\Gamma \vdash \text{rel}(R'): \mathbb{P}(t_E \times t_F)$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{seq}(E): ?$ \fCenter%
+              $\Gamma \vdash \text{seq}(E'): \mathbb{P}(\mathbb{P}(\mathbb{Z} \times t_e))$}
+\end{prooftree}
+
+The same goes for $\text{seq}_1$, $\text{iseq}$, $\text{iseq}_1$ and
+$\text{perm}$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S$}
+  \AxiomC{$\vdash t_S\uparrow = \mathbb{P}(\mathbb{Z} \times \_)$}
+  \BinaryInfC{$\Gamma \vdash \text{size}(S): ?$ \fCenter%
+              $\Gamma \vdash \text{size}(S'): \mathbb{Z}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S$}
+  \AxiomC{$\vdash t_S\uparrow = \mathbb{P}(\mathbb{Z} \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{first}(S): ?$ \fCenter%
+              $\Gamma \vdash \text{first}(S'): t_e$}
+\end{prooftree}
+
+The same goes for $\text{last}$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S$}
+  \AxiomC{$\vdash t_S\uparrow = \mathbb{P}(\mathbb{Z} \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{front}(S): ?$ \fCenter%
+              $\Gamma \vdash \text{front}(S'): \mathbb{P}(\mathbb{Z} \times t_e)$}
+\end{prooftree}
+
+The same goes for $\text{tail}$ and $\text{rev}$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S: ?$ \fCenter%
+          $\Gamma \vdash S': t_S$}
+  \AxiomC{$\vdash t_S\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{P}(\mathbb{Z} \times t_e))$}
+  \BinaryInfC{$\Gamma \vdash \text{conc}(S): ?$ \fCenter%
+              $\Gamma \vdash \text{conc}(S'): \mathbb{P}(\mathbb{Z} \times t_e)$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{tree}(E): ?$ \fCenter%
+              $\Gamma \vdash \text{tree}(E'):
+                 \mathbb{P}(
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)
+                   )$}
+\end{prooftree}
+
+The same goes for $\text{btree}$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash t_T\uparrow =
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{top}(T): ?$ \fCenter%
+              $\Gamma \vdash \text{top}(T'): t_e$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash t_T\uparrow =
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{sons}(T): ?$ \fCenter%
+              $\Gamma \vdash \text{sons}(T'):
+                 \mathbb{P}(
+                   \mathbb{Z} \times
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)
+                   )$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash t_T\uparrow =
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{prefix}(T): ?$ \fCenter%
+              $\Gamma \vdash \text{prefix}(T'):
+                 \mathbb{P}(\mathbb{Z} \times t_e)$}
+\end{prooftree}
+
+The same goes for $\text{postfix}$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash t_T\uparrow =
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{sizeT}(T): ?$ \fCenter%
+              $\Gamma \vdash \text{sizeT}(T'): \mathbb{Z}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash t_T\uparrow =
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{mirror}(T): ?$ \fCenter%
+              $\Gamma \vdash \text{mirror}(T'): t_T$}
+\end{prooftree}
+
+The rule has been slightly strengthened by reusing directly the type
+$t_T$ of $T$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash t_T\uparrow =
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{left}(T): ?$ \fCenter%
+              $\Gamma \vdash \text{left}(T'): t_T$}
+\end{prooftree}
+
+The rule has been slightly strengthened (else use the supertype of
+$t_T$). The same goes for $\text{right}$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash T: ?$ \fCenter%
+          $\Gamma \vdash T': t_T$}
+  \AxiomC{$\vdash t_T\uparrow =
+                   \mathbb{P}(
+                     \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                     \times t_e)$}
+  \BinaryInfC{$\Gamma \vdash \text{infix}(T): ?$ \fCenter%
+              $\Gamma \vdash \text{infix}(T'): \mathbb{P}(\mathbb{Z} \times t_e)$}
+\end{prooftree}
 
 \subsubsection{Binary expressions}
 \label{sec:binary-expressions}
@@ -672,8 +851,8 @@ t_f)$ instead of $\mathbb{P}((t_e \times t_f) \times t_e)$.
   \AxiomC{$\vdash t_T\uparrow =
                    \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e) \land
                   t_p\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
-  \TrinaryInfC{$\Gamma \vdash rank(T,p): ?$ \fCenter%
-               $\Gamma \vdash rank(T',p'): \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash \text{rank}(T,p): ?$ \fCenter%
+               $\Gamma \vdash \text{rank}(T',p'): \mathbb{Z}$}
 \end{prooftree}
 
 \begin{prooftree}
@@ -684,8 +863,8 @@ t_f)$ instead of $\mathbb{P}((t_e \times t_f) \times t_e)$.
   \AxiomC{$\vdash t_T\uparrow =
                    \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e) \land
                   t_p\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
-  \TrinaryInfC{$\Gamma \vdash father(T,p): ?$ \fCenter%
-               $\Gamma \vdash father(T',p'): \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
+  \TrinaryInfC{$\Gamma \vdash \text{father}(T,p): ?$ \fCenter%
+               $\Gamma \vdash \text{father}(T',p'): \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
 \end{prooftree}
 
 \begin{prooftree}
@@ -696,8 +875,8 @@ t_f)$ instead of $\mathbb{P}((t_e \times t_f) \times t_e)$.
   \AxiomC{$\vdash t_T\uparrow =
                    \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e) \land
                   t_p\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
-  \TrinaryInfC{$\Gamma \vdash subtree(T,p): ?$ \fCenter%
-               $\Gamma \vdash subtree(T',p'): \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)$}
+  \TrinaryInfC{$\Gamma \vdash \text{subtree}(T,p): ?$ \fCenter%
+               $\Gamma \vdash \text{subtree}(T',p'): \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)$}
 \end{prooftree}
 
 The type $t_T$ might also be an alternative.
@@ -710,8 +889,8 @@ The type $t_T$ might also be an alternative.
   \AxiomC{$\vdash t_T\uparrow =
                    \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e) \land
                   t_p\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
-  \TrinaryInfC{$\Gamma \vdash arity(T,p): ?$ \fCenter%
-               $\Gamma \vdash arity(T',p'): \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash \text{arity}(T,p): ?$ \fCenter%
+               $\Gamma \vdash \text{arity}(T',p'): \mathbb{Z}$}
 \end{prooftree}
 
 \subsubsection{Ternary expressions}

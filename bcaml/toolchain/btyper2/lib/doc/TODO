@@ -1,2 +1,4 @@
 - The B2.sty here is more recent, update the B2.sty of Brillant with this
   one
+- Remove "cod" from the parser and the AST (it is an old mistaken name for
+  "ran")
