@@ -175,7 +175,7 @@ and attempt_shaping lexemes =
 let split_definitions deflexemes = aux_split [] [] deflexemes
 
 (* TODO: complete this function *)
-let flatten_definition definitions =
+let flatten_definitions definitions =
   let rec aux_flatten acc defs =
     match defs with
       | [] -> List.rev acc
@@ -287,3 +287,9 @@ let expanse_definitions definition_list lexemes =
   in
   aux_expanse [] lexemes
 
+let expanse lexemes =
+  let (no_defs, def_clauses) = extract_definitions lexemes in
+  let definition_entries = split_definitions def_clauses in
+  let flattened_definitions = flatten_definitions definition_entries in
+  let done_expansion = expanse_definitions flattened_definitions no_defs in
+  done_expansion

@@ -210,7 +210,8 @@ let lexemize lexbuf =
   let rec aux_parse acc =
     let new_token = Blexer.token lexbuf in
     if new_token = Bparser.EOF
-    then List.rev acc
+      (* TODO: Maybe not the best place for definition expansion *)
+    then Definitions.expanse (List.rev acc)
     else aux_parse (new_token::acc)
   in
   aux_parse []
