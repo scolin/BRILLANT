@@ -19,7 +19,7 @@ type definition_full = {
   body : Bparser.token list;
 }
 
-type definition =
+type definition_entry =
   | Declaration of definition_full
   | Local_inclusion of string
   | Standard_inclusion of string
@@ -206,32 +206,60 @@ let obtain_definition definition_list name =
    to what the atelierB seems to do
 *)
 let parse_definition_call definition lexemes =
-  let rec aux_parse done_assocs rem_params current_inst paren_level lexes =
+  let skip_first_paren lexes =
+    match lexes with
+      | (B_PARENOPEN(_))::t -> t
+      | _ -> raise (MalformedDefinitionCall("parse_definition_call: no opening parenthese", lexes))
+  in
+  let rec aux_parse done_assocs rem_params current_inst enclosing_stack lexes =
     match lexes with
       | [] -> raise (MalformedDefinitionCall("parse_definition_call: list of lexemes ended", lexes))
+      | (B_CURLYOPEN(_) as h)::t
+      | (B_BRACKOPEN(_) as h)::t
       | (B_PARENOPEN(_) as h)::t ->
-	if paren_level = -1 (* We are at the very beginning of parsing *)
-	then aux_parse done_assocs rem_params current_inst (paren_level + 1) t
-	else aux_parse done_assocs rem_params (h::current_inst) (paren_level + 1) t
-      | (B_PARENCLOSE(_) as h)::t ->
-	if paren_level = 0 then
-	  match rem_params with
-	    | [] -> invalid_arg "parse_definition_call: definition called with too many parameters"
+	aux_parse done_assocs rem_params (h::current_inst) (h::enclosing_stack) t
+      | (B_CURLYCLOSE(_) as h)::t -> begin
+ 	match enclosing_stack with
+	  | (B_CURLYOPEN(_)::t_enclosing) ->
+	    aux_parse done_assocs rem_params (h::current_inst) t_enclosing t
+	  | [] -> raise (MalformedDefinitionCall("parse_definition_call: spurious } found", lexes))
+	  | _ -> raise (MalformedDefinitionCall("parse_definition_call: mismatched enclosing , found }", lexes))
+     end
+      | (B_BRACKCLOSE(_) as h)::t -> begin
+ 	match enclosing_stack with
+	  | (B_BRACKOPEN(_)::t_enclosing) ->
+	    aux_parse done_assocs rem_params (h::current_inst) t_enclosing t
+	  | [] -> raise (MalformedDefinitionCall("parse_definition_call: spurious ] found", lexes))
+	  | _ -> raise (MalformedDefinitionCall("parse_definition_call: mismatched enclosing , found ]", lexes))
+      end
+      | (B_PARENCLOSE(_) as h)::t -> begin
+	match enclosing_stack with
+	  | [] -> begin (* handled as the end of the definition call *)
+	    match rem_params with
+	    | [] -> raise (MalformedDefinitionCall("parse_definition_call: definition called with too many parameters", lexes))
 	    | [x] -> ( (x,List.rev current_inst)::done_assocs, t )
-	    | _ -> invalid_arg "parse_definition_call: definition called with not enough parameters"
-	else aux_parse done_assocs rem_params (h::current_inst) (paren_level - 1) t
-      | (B_comma(_) as h)::t ->
-	if paren_level = 0 then
-	  match rem_params with
-	    | [] -> invalid_arg "parse_definition_call: definition called with too many parameters"
-	    | x::other_params ->
-	      aux_parse
-		((x,List.rev current_inst)::done_assocs)
-		other_params [] paren_level t
-	else aux_parse done_assocs rem_params (h::current_inst) paren_level t
-      | h::t -> aux_parse done_assocs rem_params (h::current_inst) paren_level t
+	    | _ -> raise (MalformedDefinitionCall("parse_definition_call: definition called with not enough parameters", lexes))
+	  end
+	  | (B_PARENOPEN(_)::t_enclosing) ->
+	    aux_parse done_assocs rem_params (h::current_inst) t_enclosing t
+	  | _ -> raise (MalformedDefinitionCall("parse_definition_call: mismatched enclosing , found )", lexes))
+      end
+      | (B_comma(_) as h)::t -> begin
+	match enclosing_stack with
+	  | [] -> begin
+	    match rem_params with
+	      | [] -> raise (MalformedDefinitionCall("parse_definition_call: definition called with too many parameters", lexes))
+	      | x::other_params ->
+		aux_parse
+		  ((x,List.rev current_inst)::done_assocs)
+		  other_params [] enclosing_stack t
+	  end
+	  | _ -> aux_parse done_assocs rem_params (h::current_inst) enclosing_stack t
+      end
+      | h::t -> aux_parse done_assocs rem_params (h::current_inst) enclosing_stack t
   in
-  aux_parse [] definition.parameters [] (-1) lexemes
+  aux_parse [] definition.parameters [] [] (skip_first_paren lexemes)
+
 
 (* This function replaces the identifiers of [lexemes] by what they
    are associated to the the [instanciations] list. For instance we have:
