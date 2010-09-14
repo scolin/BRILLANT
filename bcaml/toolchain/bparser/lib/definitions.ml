@@ -4,6 +4,7 @@ open Bparser
 
 exception EmptyDefinition
 exception MalformedDefinition
+exception MalformedDefinitionCall
 
 type definition_shape =
   | Definition_declaration
@@ -172,3 +173,66 @@ and attempt_shaping lexemes =
 
 
 let split_definitions deflexemes = aux_split [] [] deflexemes
+
+(* TODO: complete this function *)
+let flatten_definition definitions =
+  let rec aux_flatten acc defs =
+    match defs with
+      | [] -> List.rev acc
+      | h::t ->
+	match h with
+	  | Declaration(def) -> aux_flatten (def::acc) t
+	  | Local_inclusion(filename)
+	  | Standard_inclusion(filename) -> invalid_arg "TODO: flatten_definition"
+  in
+  aux_flatten [] definitions
+
+
+let obtain_definition definition_list name =
+  List.find (fun def -> def.name = name) definition_list
+
+(* TODO *)
+let parse_definition_call (definition: definition_full) (lexemes: Bparser.token list) =
+  match lexemes with
+    | B_PARENOPEN(_)::others -> []
+    | _ -> raise MalformedDefinitionCall
+
+
+(* TODO *)
+let instanciate_body instanciations (lexemes: Bparser.token list) =
+  lexemes
+
+
+(* We found a definition call to expand : we parse the parameters of
+   the definition in the lexemes, in any, and we return the lexemes
+   prepended with body of the definition and the parameters
+   instanciated *)
+let do_expansion definition lexemes =
+  if definition.parameters = []
+  then definition.body@lexemes
+  else (* We have some parameters parsing to do *)
+    let params_instanciations = parse_definition_call definition lexemes in
+    let instanciated_body =
+      instanciate_body params_instanciations definition.body
+    in
+    instanciated_body@lexemes
+
+
+(* The list of definitions in parameters is supposed flattened, i.e.
+   any file inclusion has been replaced with the definitions the
+   referenced file contained *)
+let expanse_definitions definition_list lexemes =
+  let rec aux_expanse expansed to_expanse =
+    match to_expanse with
+      | [] -> List.rev expansed
+      | (B_IDENTIFIER(x) as lex)::other_lexemes -> begin
+	try
+	  let definition = obtain_definition definition_list x in
+	  let done_expansion = do_expansion definition other_lexemes in
+	  aux_expanse expansed done_expansion
+	with Not_found -> aux_expanse (lex::expansed) other_lexemes
+      end
+      | h::t -> aux_expanse (h::expansed) t
+  in
+  aux_expanse [] lexemes
+
