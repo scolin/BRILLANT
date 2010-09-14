@@ -1,0 +1,162 @@
+% -*- coding: utf-8 -*-
+\documentclass[10pt]{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{pslatex}%Pour produire du pdf
+\usepackage{amsmath}
+\usepackage{bussproofs}
+\usepackage{B2}
+\newcommand{\B}[1]{\lstinline[language=Bmethod,basicstyle={\ttfamily},framesep=0pt]{#1}}
+
+\begin{document}
+
+%
+\title{Bodeveix-Filali B typechecking}
+
+\author{Samuel Colin}
+
+\date{\today}
+
+\maketitle
+
+This document explicits the type inference algorithm proposed by
+Bodeveix and Filali for classical B.
+
+\section{Assumptions about the syntax tree}
+\label{sec:assumptions}
+
+\paragraph*{Shape of predicates}
+
+The most important assumptions are about the positivity of predicates:
+\begin{itemize}
+\item $\rightarrow$ is eliminated ($ P \Rightarrow Q$ becomes $\neg P
+  \lor Q$)
+\item $\forall$ is eliminated  ($ \forall x.P$ becomes $\neg \exists
+  x.\neg P$)
+\item Negation is over atomic formulas ($\neg (x \in E \lor x
+  \in F$) becomes ($x \notin E \land x \notin F$)
+\end{itemize}
+
+The consequence of this assumption imposes two solutions:
+\begin{itemize}
+\item Normalizing predicates, type them and ``denormalizing''
+  them. Functions are proposed for doing so
+\item Split to-be-typed ids into positively and negatively affirmed
+  identifiers, i.e. ``at a given level, such identifier is under an
+  odd number of negations, meaning it does not give information about
+  the type''.
+\end{itemize}
+
+Both solutions have been introduced in the typer, ``denormalizing''
+involving the analysis of the original syntax tree. The second
+solution is what had been chosen for the original typechecker. I do
+not like the idea of mixing positive predicates with type indication,
+because it removes the distinction between class of objects and sets,
+in the sense of the Russell paradox, for instance.
+
+\paragraph{Order of information}
+The first predicate of a conjunct should type a bound identifier that
+has just been introduced, e.g. in $\forall x.(P \land Q)$, $P$ must
+allow to deduce the type of $x$.
+
+W.r.t. both constraints above, in the end, a new typechecker is better
+off using Hindley-Milner type inference (as in event-B, even if it has
+not been given this name) and ignoring such things as positivity or
+negativity of predicates.
+
+\paragraph{Typing expressions} The typing expressions are:
+\begin{itemize}
+\item $x = y$ : $x$ has the type of $y$
+\item $x \subseteq E$ : $x$ has the type of $E$
+\item $x \in E$ : $x$ has the type of the elements of $E$
+\end{itemize}
+
+\paragraph{Typing syntax tree}
+
+\begin{displaymath}
+  \begin{array}{rcl}
+    \mathcal{T} & ::= & \text{Basic set}\\
+    & | & i..j\\
+    & | & \mathcal{T} \rightarrow \mathcal{T}\\
+    & | & \mathcal{T} \nrightarrow \mathcal{T}\\
+    & | & \mathcal{T} \times \mathcal{T}\\
+    & | & \mathbb{P}(\mathcal{T})\\
+    & | & seq(\mathcal{T})\\
+  \end{array}
+\end{displaymath}
+
+Let us remark the presence of a specific type for sequences, while
+there is none for trees.
+
+\paragraph{Supertype computation} The supertype of a construct is the
+maximum type in which the corresponding type is included. This
+corresponds to the ``class'' (in Russell's sense) of the objects of a
+set, for instance. Supertype computation is as follows:
+
+\begin{displaymath}
+  \begin{array}{rcl}
+    id\uparrow & = & id\\
+    \mathbb{N}\uparrow & = & \mathbb{Z}\\
+    i..j\uparrow & = & \mathbb{Z}\\
+    E \rightarrow F\uparrow & = & \mathbb{P}(E\uparrow \times F\uparrow)\\
+    E \nrightarrow F\uparrow & = & \mathbb{P}(E\uparrow \times F\uparrow)\\
+    seq(E)\uparrow & = & \mathbb{P}(\mathbb{Z} \times E\uparrow)\\
+    E \times F\uparrow & = & E\uparrow \times F\uparrow\\
+    \mathbb{P}(E)\uparrow & = & \mathbb{P}(E\uparrow)
+  \end{array}
+\end{displaymath}
+
+
+\paragraph{Notation} The rules have the following shape:
+
+\begin{prooftree}
+  \def\fCenter{ \ensuremath{\leadsto} }
+  \AxiomC{$\Gamma, x:? \vdash$ \B{P} $\fCenter%
+           \Gamma', x:t \vdash$ \B{P'}}
+  \UnaryInfC{$\Gamma \vdash$ \B{#x.P}\fCenter%
+             $\Gamma \vdash$ \B{#x}$:t$\B{.P'}}
+\end{prooftree}
+
+In this inference rule:
+\begin{itemize}
+\item $\Gamma$ is a typing environment, i.e. a list of $x:?, y:A, z:B$
+  identifiers equipped with a typing information (or none, hence
+  ``$?$'')
+\item $\Gamma'$ is the $\Gamma$ environment modified through analysis
+  of $P$
+\item $P$ is a predicate, $P'$ is the same predicate whose typing
+  information has been completed
+\item $\leadsto$ represent an algorithmic step
+\end{itemize}
+
+In some rules, there also might be $\overline{\Gamma}$ that represents
+$\Gamma$ stripped down of all its untyped $x : ?$ statements.
+
+
+\section{The rules}
+\label{sec:rules}
+
+\subsection{Predicates}
+\label{sec:predicates}
+
+\subsection{Expressions}
+\label{sec:expressions}
+
+\subsection{Substitutions}
+\label{sec:substitutions}
+
+\subsection{Machine clauses}
+\label{sec:machine-clauses}
+
+
+
+
+\end{document}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: t
+%%% End: 
