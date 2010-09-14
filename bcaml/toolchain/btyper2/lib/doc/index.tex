@@ -1506,17 +1506,17 @@ We do not introduce typing rules for definitions, are they are not
 even syntactically consistent.
 
 \begin{prooftree}
-  \AxiomC{$\overline{\Gamma}, x:? \vdash \text{clauses}$ \fCenter%
-          $\overline{\Gamma}, x:t_x \vdash \text{clauses}'$}
-  \UnaryInfC{$\Gamma \vdash \text{MACHINE } M(x)...\text{clauses}$ \fCenter%
-             $\Gamma \vdash \text{MACHINE } M(x:t_x)...\text{clauses}'$}
+  \AxiomC{$x:? \vdash \text{clauses}$ \fCenter%
+          $x:t_x \vdash \text{clauses}'$}
+  \UnaryInfC{$\varnothing \vdash \text{MACHINE } M(x)...\text{clauses}$ \fCenter%
+             $\varnothing \vdash \text{MACHINE } M(x:t_x)...\text{clauses}'$}
 \end{prooftree}
 
 The initial $\Gamma$ corresponds to known type information from the
 machines used, included, imported, seen, etc by the current machine.
-This rule is similar for a refinement or an implementation, except
-that instead of appearing in the \B{CONSTRAINTS} clause, the typing
-knowledge of the parameters is already present in $\Gamma$.
+This rule is similar for a refinement or an implementation: in that
+case the typing information about machine parameters come from the
+abstract machine (see the rule for the \B{REFINES} clause).
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash \text{clauses}$ \fCenter%
@@ -1525,20 +1525,91 @@ knowledge of the parameters is already present in $\Gamma$.
              $\Gamma' \vdash \text{CONSTRAINTS } P'...\text{clauses}'$}
 \end{prooftree}
 
+\begin{prooftree}
+  \AxiomC{$\varnothing \vdash M$ \fCenter%
+          $\Gamma^M \vdash M'$}
+  \AxiomC{$\Gamma \cup \Gamma^{Refines M} \vdash \text{clauses}$ \fCenter%
+          $\Gamma' \vdash \text{clauses}'$}
+  \BinaryInfC{$\Gamma \vdash \text{REFINES } M...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{REFINES } M'...\text{clauses}'$}
+\end{prooftree}
+
+The merging of type information should happen only for
+machine/refinement parameters. $\Gamma^{Refines M}$ are the variables
+that can be seen by a refinement of $M$. Note: it is not even sure the
+parameters of the refinement are binding variables but rather
+parameters bound by their first introduction at the abstract level.
+Note 2: in the pure context of rules, $\Gamma^M$ is normally empty
+(all binding variables have been typed). This is a notation trick.
+
+\begin{prooftree}
+  \AxiomC{$\varnothing \vdash M$ \fCenter%
+          $\Gamma^M \vdash M'$}
+  \AxiomC{$\Gamma \cup \Gamma^{Sees M} \vdash \text{clauses}$ \fCenter%
+          $\Gamma' \vdash \text{clauses}'$}
+  \BinaryInfC{$\Gamma \vdash \text{SEES } M...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{SEES } M'...\text{clauses}'$}
+\end{prooftree}
+
+$\Gamma^{Sees M}$ corresponds to $\Gamma^{M}$ restricted to the
+variables that can be seen outside of $M$ by a seeing machine. The
+approach is similar for \B{INCLUDES}, \B{IMPORTS}, \B{USES},
+\B{PROMOTES}, \B{EXTENDS}. \B{PROMOTES} limited to the operation it
+promotes, though. There is also an additional restriction if the
+included/imported/etc machine has parameters.
+
+\begin{prooftree}
+  \AxiomC{$\varnothing \vdash M(x)$ \fCenter%
+          $\Gamma^M \vdash M'(x: t_x)$}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \cup \Gamma^{Includes M} \vdash \text{clauses}$ \fCenter%
+          $\Gamma' \vdash \text{clauses}'$}
+  \RightLabel{$\vdash t_E\uparrow = t_x\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash \text{INCLUDES } M(E)...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{INCLUDES } M'(E')...\text{clauses}'$}
+\end{prooftree}
+
+For renamed machines, typing information does not change, only the
+names of variables (normally declared sets are not renamed, etc).
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma \vdash S$}
+  \UnaryInfC{$\Gamma \vdash \text{SETS } S...\text{clauses}$ \fCenter%
+             $\Gamma \vdash \text{SETS } S...\text{clauses}'$}
+\end{prooftree}
+
+This rule does not seem to do anything: it actually updates the
+database of base types with $S$. This database is not displayed here
+though, as it belongs to meta-types. The ``enumerated set'' version
+does the same, with the addition of the elements of the sets as base
+values of type $S$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma, c:? \vdash \text{clauses}$ \fCenter%
+          $\Gamma, c:t_c \vdash \text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{CONCRETECONSTANTS } c ...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{CONCRETECONSTANTS } c:t_c ...\text{clauses}'$}
+\end{prooftree}
+
+The same goes for abstract constants. ``Hidden constants'' are never
+refered to anywhere. Note: if $c$ has the same name as an abstract
+constant present in the abstraction, then the new $c$ refines the old
+$c$ and has the same type. The retrieving of type information from the
+abstraction takes care of that, as the new $c$ is typed implicitly,
+and not explicitly in the \B{PROPERTIES} clause.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma'' \vdash P'$}
+  \AxiomC{$\Gamma'' \vdash \text{clauses}$ \fCenter%
+          $\Gamma' \vdash \text{clauses}'$}
+  \BinaryInfC{$\Gamma \vdash \text{PROPERTIES } P ...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{PROPERTIES } P' ...\text{clauses}'$}
+\end{prooftree}
 
 %TODO: stopped here
-% Refines
-% Sees
-% Includes
-% Imports
-% Promotes
-% Extends
-% Uses
-% Sets
-% ConstantsConcrete
-% ConstantsAbstract
-% ConstantsHidden
-% Properties
 % Values
 % VariablesConcrete
 % VariablesAbstract
