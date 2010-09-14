@@ -17,9 +17,6 @@ let mylexer = ref mylexer_no_debug
     
 let mylexer_debug lexbuf = 
   let t = Blexer.token lexbuf   in
-(* SC: debug.ml desactive
-    Debug.affiche_debug t;
-*)
     Error.debug "\n*** SC: debug.ml desactive ***\n";
     flush stdout; 
     t

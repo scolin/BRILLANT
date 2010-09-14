@@ -120,17 +120,12 @@ let parse_files ()=
     List.iter out_project project_list
 
 
-let lexemize filename =
-  let cin = open_in filename in
-  let lexemes = Parser_lib.lexemize_chan cin in
-  let () = close_in cin in
-    lexemes
-
+let lexemize filename = Blexer.lexemize_file filename
 
 let lexemize_files () =
   let print_lexemes file =
     let lexemes = lexemize file in
-    print_endline (Parser_lib.string_of_lexemes lexemes)
+    print_endline (Blexer.string_of_lexemes lexemes)
   in
   List.iter print_lexemes !filenames
 

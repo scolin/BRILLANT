@@ -174,16 +174,47 @@ and attempt_shaping lexemes =
 
 let split_definitions deflexemes = aux_split [] [] (List.rev deflexemes)
 
-(* TODO: complete this function *)
-let flatten_definitions definitions =
+(* TODO: move this function into a bfile.ml, for instance *)
+
+let rec find_filename directories filename=
+  match directories with
+    | [] -> raise Not_found
+    | dir::otherdirs ->
+      if Sys.file_exists (dir ^ "/" ^ filename)
+      then (dir ^ "/" ^ filename)
+      else find_filename otherdirs filename
+
+(* TODO: some cycle checking in definition files should be done here *)
+let flatten_definitions local_dir included_dirs definitions =
+  let obtain_file filename =
+    let deffile_lexemes = Blexer.lexemize_file filename in
+    let (no_defs, def_clauses) = extract_definitions deffile_lexemes in
+    let () = assert (no_defs = []) in (* normally there are only defs *)
+    split_definitions def_clauses
+  in
   let rec aux_flatten acc defs =
     match defs with
       | [] -> List.rev acc
       | h::t ->
 	match h with
 	  | Declaration(def) -> aux_flatten (def::acc) t
-	  | Local_inclusion(filename)
-	  | Standard_inclusion(filename) -> invalid_arg "TODO: flatten_definition"
+	  | Local_inclusion(filename) -> begin
+	    try
+	      let found_file = find_filename [local_dir] filename in
+	      let new_definitions = obtain_file found_file in
+	      aux_flatten acc (new_definitions@t)
+            with
+		Not_found -> raise (MalformedDefinition("flatten_definitions: " ^ filename ^ " does not exists", []))
+	  end
+	  | Standard_inclusion(filename) -> begin
+	    try
+	      let found_file = find_filename included_dirs filename in
+	      let new_definitions = obtain_file found_file in
+	      aux_flatten acc (new_definitions@t)
+	    with
+		Not_found -> raise (MalformedDefinition("flatten_definitions: " ^ filename ^ " can not be found", []))
+	  end
+
   in
   aux_flatten [] definitions
 
@@ -262,7 +293,7 @@ let parse_definition_call definition lexemes =
 
 
 (* This function replaces the identifiers of [lexemes] by what they
-   are associated to the the [instanciations] list. For instance we have:
+   are associated to in the [instanciations] list. For instance we have:
    mydef(x,y) == x + y(0)
    "x + y(0)" will be our list of [lexemes].
    And the association is (x -> (1+1), y -> f). Then this function will return:
@@ -302,24 +333,26 @@ let do_expansion definition lexemes =
 (* The list of definitions in parameters is supposed flattened, i.e.
    any file inclusion has been replaced with the definitions the
    referenced file contained *)
-let expanse_definitions definition_list lexemes =
-  let rec aux_expanse expansed to_expanse =
-    match to_expanse with
-      | [] -> List.rev expansed
+let expand_definitions definition_list lexemes =
+  let rec aux_expand expanded to_expand =
+    match to_expand with
+      | [] -> List.rev expanded
       | (B_IDENTIFIER(x) as lex)::other_lexemes -> begin
 	try
 	  let definition = obtain_definition definition_list x in
 	  let done_expansion = do_expansion definition other_lexemes in
-	  aux_expanse expansed done_expansion
-	with Not_found -> aux_expanse (lex::expansed) other_lexemes
+	  aux_expand expanded done_expansion
+	with Not_found -> aux_expand (lex::expanded) other_lexemes
       end
-      | h::t -> aux_expanse (h::expansed) t
+      | h::t -> aux_expand (h::expanded) t
   in
-  aux_expanse [] lexemes
+  aux_expand [] lexemes
 
-let expanse lexemes =
+let expand local_dir included_dirs lexemes =
   let (no_defs, def_clauses) = extract_definitions lexemes in
   let definition_entries = split_definitions def_clauses in
-  let flattened_definitions = flatten_definitions definition_entries in
-  let done_expansion = expanse_definitions flattened_definitions no_defs in
+  let flattened_definitions =
+    flatten_definitions local_dir included_dirs definition_entries
+  in
+  let done_expansion = expand_definitions flattened_definitions no_defs in
   done_expansion

@@ -229,3 +229,249 @@ and string = parse
   | eof		{Error.error "unterminated string"}
   | _		{Error.error "illegal char in string"}
 
+{
+(* Here follow some handy functions, needed e.g. for definitions *)
+
+(* Useful for debugging lexing-related problems in general,
+   definitions in particular. Obsoletes debug.ml *)
+  let string_of_lexeme lexeme =
+    match lexeme with
+      | EOF -> "EOF"
+      | B_NUMBER(s) -> "B_NUMBER:" ^ s
+      | B_STRING(s) -> "B_STRING:" ^ s
+      | B_IDENTIFIER(s) -> "B_IDENTIFIER: " ^ s
+      | B_MACHINE(s) -> "B_MACHINE: " ^ s
+      | B_CONSTRAINTS(s) -> "B_CONSTRAINTS: " ^ s
+      | B_SEES(s) -> "B_SEES: " ^ s
+      | B_SETS(s) -> "B_SETS: " ^ s
+      | B_CONSTANTS(s) -> "B_CONSTANTS: " ^ s
+      | B_CONCRETE_CONSTANTS(s) -> "B_CONCRETE_CONSTANTS: " ^ s
+      | B_ABSTRACT_CONSTANTS(s) -> "B_ABSTRACT_CONSTANTS: " ^ s
+      | B_VISIBLE_CONSTANTS(s) -> "B_VISIBLE_CONSTANTS: " ^ s
+      | B_HIDDEN_CONSTANTS(s) -> "B_HIDDEN_CONSTANTS: " ^ s
+      | B_PROPERTIES(s) -> "B_PROPERTIES: " ^ s
+      | B_INCLUDES(s) -> "B_INCLUDES: " ^ s
+      | B_PROMOTES(s) -> "B_PROMOTES: " ^ s
+      | B_EXTENDS(s) -> "B_EXTENDS: " ^ s
+      | B_USES(s) -> "B_USES: " ^ s
+      | B_VARIABLES(s) -> "B_VARIABLES: " ^ s
+      | B_CONCRETE_VARIABLES(s) -> "B_CONCRETE_VARIABLES: " ^ s
+      | B_ABSTRACT_VARIABLES(s) -> "B_ABSTRACT_VARIABLES: " ^ s
+      | B_VISIBLE_VARIABLES(s) -> "B_VISIBLE_VARIABLES: " ^ s
+      | B_HIDDEN_VARIABLES(s) -> "B_HIDDEN_VARIABLES: " ^ s
+      | B_INVARIANT(s) -> "B_INVARIANT: " ^ s
+      | B_INITIALISATION(s) -> "B_INITIALISATION: " ^ s
+      | B_LOCAL_OPERATIONS(s) -> "B_LOCAL_OPERATIONS: " ^ s
+      | B_OPERATIONS(s) -> "B_OPERATIONS: " ^ s
+      | B_REFINEMENT(s) -> "B_REFINEMENT: " ^ s
+      | B_REFINES(s) -> "B_REFINES: " ^ s
+      | B_IMPLEMENTATION(s) -> "B_IMPLEMENTATION: " ^ s
+      | B_IMPORTS(s) -> "B_IMPORTS: " ^ s
+      | B_DEFINITIONS(s) -> "B_DEFINITIONS: " ^ s
+      | B_VALUES(s) -> "B_VALUES: " ^ s
+      | B_ASSERTIONS(s) -> "B_ASSERTIONS: " ^ s
+      | B_or(s) -> "B_or: " ^ s
+      | B_setminus(s) -> "B_setminus: " ^ s
+      | B_not(s) -> "B_not: " ^ s
+      | B_SKIP(s) -> "B_SKIP: " ^ s
+      | B_BEGIN(s) -> "B_BEGIN: " ^ s
+      | B_PRE(s) -> "B_PRE: " ^ s
+      | B_IF(s) -> "B_IF: " ^ s
+      | B_THEN(s) -> "B_THEN: " ^ s
+      | B_ELSIF(s) -> "B_ELSIF: " ^ s
+      | B_ELSE(s) -> "B_ELSE: " ^ s
+      | B_ASSERT(s) -> "B_ASSERT: " ^ s
+      | B_ANY(s) -> "B_ANY: " ^ s
+      | B_WHERE(s) -> "B_WHERE: " ^ s
+      | B_LET(s) -> "B_LET: " ^ s
+      | B_BE(s) -> "B_BE: " ^ s
+      | B_IN(s) -> "B_IN: " ^ s
+      | B_CHOICE(s) -> "B_CHOICE: " ^ s
+      | B_OR(s) -> "B_OR: " ^ s
+      | B_SELECT(s) -> "B_SELECT: " ^ s
+      | B_WHEN(s) -> "B_WHEN: " ^ s
+      | B_CASE(s) -> "B_CASE: " ^ s
+      | B_OF(s) -> "B_OF: " ^ s
+      | B_EITHER(s) -> "B_EITHER: " ^ s
+      | B_VAR(s) -> "B_VAR: " ^ s
+      | B_WHILE(s) -> "B_WHILE: " ^ s
+      | B_DO(s) -> "B_DO: " ^ s
+      | B_VARIANT(s) -> "B_VARIANT: " ^ s
+      | B_NAT(s) -> "B_NAT: " ^ s
+      | B_NATONE(s) -> "B_NATONE: " ^ s
+      | B_NATURAL(s) -> "B_NATURAL: " ^ s
+      | B_NATURALONE(s) -> "B_NATURALONE: " ^ s
+      | B_INT(s) -> "B_INT: " ^ s
+      | B_INTEGER(s) -> "B_INTEGER: " ^ s
+      | B_false(s) -> "B_false: " ^ s
+      | B_true(s) -> "B_true: " ^ s
+      | B_POW(s) -> "B_POW: " ^ s
+      | B_FIN(s) -> "B_FIN: " ^ s
+      | B_POWONE(s) -> "B_POWONE: " ^ s
+      | B_FINONE(s) -> "B_FINONE: " ^ s
+      | B_union(s) -> "B_union: " ^ s
+      | B_inter(s) -> "B_inter: " ^ s
+      | B_UNION(s) -> "B_UNION: " ^ s
+      | B_INTER(s) -> "B_INTER: " ^ s
+      | B_id(s) -> "B_id: " ^ s
+      | B_dom(s) -> "B_dom: " ^ s
+      | B_cod(s) -> "B_cod: " ^ s
+      | B_ran(s) -> "B_ran: " ^ s
+      | B_iterate(s) -> "B_iterate: " ^ s
+      | B_closure(s) -> "B_closure: " ^ s
+      | B_closureone(s) -> "B_closureone: " ^ s
+      | B_card(s) -> "B_card: " ^ s
+      | B_max(s) -> "B_max: " ^ s
+      | B_min(s) -> "B_min: " ^ s
+      | B_mod(s) -> "B_mod: " ^ s
+      | B_SIGMA(s) -> "B_SIGMA: " ^ s
+      | B_PI(s) -> "B_PI: " ^ s
+      | B_seq(s) -> "B_seq: " ^ s
+      | B_iseq(s) -> "B_iseq: " ^ s
+      | B_seqone(s) -> "B_seqone: " ^ s
+      | B_iseqone(s) -> "B_iseqone: " ^ s
+      | B_perm(s) -> "B_perm: " ^ s
+      | B_conc(s) -> "B_conc: " ^ s
+      | B_front(s) -> "B_front: " ^ s
+      | B_tail(s) -> "B_tail: " ^ s
+      | B_first(s) -> "B_first: " ^ s
+      | B_last(s) -> "B_last: " ^ s
+      | B_size(s) -> "B_size: " ^ s
+      | B_rev(s) -> "B_rev: " ^ s
+      | B_bool(s) -> "B_bool: " ^ s
+      | B_END(s) -> "B_END: " ^ s
+      | B_minus(s) -> "B_minus: " ^ s
+      | B_tilde(s) -> "B_tilde: " ^ s
+      | B_plus(s) -> "B_plus: " ^ s
+      | B_power(s) -> "B_power: " ^ s
+      | B_concatseq(s) -> "B_concatseq: " ^ s
+      | B_mul(s) -> "B_mul: " ^ s
+      | B_div(s) -> "B_div: " ^ s
+      | B_equal(s) -> "B_equal: " ^ s
+      | B_conjonction(s) -> "B_conjonction: " ^ s
+      | B_less(s) -> "B_less: " ^ s
+      | B_greater(s) -> "B_greater: " ^ s
+      | B_comma(s) -> "B_comma: " ^ s
+      | B_semicolon(s) -> "B_semicolon: " ^ s
+      | B_in(s) -> "B_in: " ^ s
+      | B_setin(s) -> "B_setin: " ^ s
+      | B_equivalence(s) -> "B_equivalence: " ^ s
+      | B_subset(s) -> "B_subset: " ^ s
+      | B_notsubset(s) -> "B_notsubset: " ^ s
+      | B_implies(s) -> "B_implies: " ^ s
+      | B_strictsubset(s) -> "B_strictsubset: " ^ s
+      | B_notstrictsubset(s) -> "B_notstrictsubset: " ^ s
+      | B_notin(s) -> "B_notin: " ^ s
+      | B_notequal(s) -> "B_notequal: " ^ s
+      | B_lessorequal(s) -> "B_lessorequal: " ^ s
+      | B_greaterorequal(s) -> "B_greaterorequal: " ^ s
+      | B_relation(s) -> "B_relation: " ^ s
+      | B_rel(s) -> "B_rel: " ^ s
+      | B_fnc(s) -> "B_fnc: " ^ s
+      | B_cartesianprod(s) -> "B_cartesianprod: " ^ s
+      | B_totalfunc(s) -> "B_totalfunc: " ^ s
+      | B_partialfunc(s) -> "B_partialfunc: " ^ s
+      | B_totalsurject(s) -> "B_totalsurject: " ^ s
+      | B_partialsurject(s) -> "B_partialsurject: " ^ s
+      | B_totalinject(s) -> "B_totalinject: " ^ s
+      | B_partialinject(s) -> "B_partialinject: " ^ s
+      | B_partialbij(s) -> "B_partialbij: " ^ s
+      | B_bijection(s) -> "B_bijection: " ^ s
+      | B_operationsig(s) -> "B_operationsig: " ^ s
+      | B_simplesubst(s) -> "B_simplesubst: " ^ s
+      | B_CURLYOPEN(s) -> "B_CURLYOPEN: " ^ s
+      | B_CURLYCLOSE(s) -> "B_CURLYCLOSE: " ^ s
+      | B_PARENOPEN(s) -> "B_PARENOPEN: " ^ s
+      | B_PARENCLOSE(s) -> "B_PARENCLOSE: " ^ s
+      | B_BRACKOPEN(s) -> "B_BRACKOPEN: " ^ s
+      | B_BRACKCLOSE(s) -> "B_BRACKCLOSE: " ^ s
+      | B_parallelcomp(s) -> "B_parallelcomp: " ^ s
+      | B_mapletorpair(s) -> "B_mapletorpair: " ^ s
+      | B_domainrestrict(s) -> "B_domainrestrict: " ^ s
+      | B_rangerestrict(s) -> "B_rangerestrict: " ^ s
+      | B_domainsubstract(s) -> "B_domainsubstract: " ^ s
+      | B_rangesubstract(s) -> "B_rangesubstract: " ^ s
+      | B_overrideforward(s) -> "B_overrideforward: " ^ s
+      | B_overridebackward(s) -> "B_overridebackward: " ^ s
+      | B_relprod(s) -> "B_relprod: " ^ s
+      | B_prependseq(s) -> "B_prependseq: " ^ s
+      | B_appendseq(s) -> "B_appendseq: " ^ s
+      | B_prefixseq(s) -> "B_prefixseq: " ^ s
+      | B_suffixseq(s) -> "B_suffixseq: " ^ s
+      | B_natsetrange(s) -> "B_natsetrange: " ^ s
+      | B_unionsets(s) -> "B_unionsets: " ^ s
+      | B_intersectionsets(s) -> "B_intersectionsets: " ^ s
+      | B_lambda(s) -> "B_lambda: " ^ s
+      | B_emptyset(s) -> "B_emptyset: " ^ s
+      | B_seqempty(s) -> "B_seqempty: " ^ s
+      | B_point(s) -> "B_point: " ^ s
+      | B_such(s) -> "B_such: " ^ s
+      | B_forall(s) -> "B_forall: " ^ s
+      | B_exists(s) -> "B_exists: " ^ s
+      | B_double_equal(s) -> "B_double_equal: " ^ s
+      | B_MAXINT(s) -> "B_MAXINT: " ^ s
+      | B_MININT(s) -> "B_MININT: " ^ s
+      | B_prjone(s) -> "B_prjone: " ^ s
+      | B_prjtwo(s) -> "B_prjtwo: " ^ s
+      | B_succ(s) -> "B_succ: " ^ s
+      | B_pred(s) -> "B_pred: " ^ s
+      | B_tree(s) -> "B_tree: " ^ s
+      | B_btree(s) -> "B_btree: " ^ s
+      | B_top(s) -> "B_top: " ^ s
+      | B_sons(s) -> "B_sons: " ^ s
+      | B_prefix(s) -> "B_prefix: " ^ s
+      | B_postfix(s) -> "B_postfix: " ^ s
+      | B_sizet(s) -> "B_sizet: " ^ s
+      | B_mirror(s) -> "B_mirror: " ^ s
+      | B_rank(s) -> "B_rank: " ^ s
+      | B_father(s) -> "B_father: " ^ s
+      | B_subtree(s) -> "B_subtree: " ^ s
+      | B_arity(s) -> "B_arity: " ^ s
+      | B_left(s) -> "B_left: " ^ s
+      | B_right(s) -> "B_right: " ^ s
+      | B_infix(s) -> "B_infix: " ^ s
+      | B_BOOL(s) -> "B_BOOL: " ^ s
+
+let string_of_lexemes lexemes =
+  String.concat "\n"
+    (List.map string_of_lexeme lexemes)
+
+(* This function consumes everything in the lexing buffer so as to
+   produce a list of lexemes whose definitions can then be expanded *)
+let lexemize lexbuf =
+  let rec aux_parse acc =
+    let new_token = token lexbuf in
+    if new_token = EOF
+    then List.rev acc
+    else aux_parse (new_token::acc)
+  in
+  aux_parse []
+
+let lexemize_chan chan = lexemize (Lexing.from_channel chan)
+
+let lexemize_file file =
+  let fh = open_in file in
+  let lexemes = lexemize_chan fh in
+  let () = close_in fh in
+  lexemes
+
+let lexemize_string str = lexemize (Lexing.from_string str)
+
+(* This function builds a "false" Lexer from a list of lexemes so that
+   the parser can be called upon it. This is needed by the somewhat old
+   interface of ocamlyacc *)
+let build_dummy_lexer lexemes =
+  let dummy_lexbuf = Lexing.from_string "" in
+  let my_lexemes = ref lexemes in
+  let next_token (dummy_lexbuf: Lexing.lexbuf) =
+    match !my_lexemes with
+      | [] -> EOF
+      | s::t ->
+	begin
+	  my_lexemes := t;
+	  s
+	end
+  in
+  (next_token, dummy_lexbuf)
+
+}
