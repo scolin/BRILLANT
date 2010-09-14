@@ -1161,7 +1161,7 @@ above. This rule can be extended for multiple substitutions.
           $\Gamma'' \vdash T'$}
   \AxiomC{$\Gamma'$ and $\Gamma''$ agree}
   \TrinaryInfC{$\Gamma \vdash S [] T$ \fCenter%
-              $\Gamma' \cup \Gamma'' \vdash S' [] T'$}
+               $\Gamma' \cup \Gamma'' \vdash S' [] T'$}
 \end{prooftree}
 
 By ``agree'', we mean that the new typing information added to
@@ -1183,7 +1183,7 @@ the other side are merged as $x: \mathbb{Z}$, for instance.
   \AxiomC{$\Gamma, x:? \vdash S$ \fCenter%
           $\Gamma, x:t_x \vdash S'$}
   \UnaryInfC{$\Gamma \vdash @x.S$ \fCenter%
-              $\Gamma' \vdash @x:t_x.S'$}
+             $\Gamma' \vdash @x:t_x.S'$}
 \end{prooftree}
 
 The reason why untyped variables are not removed above, is because
@@ -1198,7 +1198,7 @@ identifiers.
           $\Gamma'' \vdash T'$}
   \AxiomC{$\Gamma'$ and $\Gamma''$ agree}
   \TrinaryInfC{$\Gamma \vdash S \| T$ \fCenter%
-              $\Gamma' \cup \Gamma'' \vdash S' \| T'$}
+               $\Gamma' \cup \Gamma'' \vdash S' \| T'$}
 \end{prooftree}
 
 \begin{prooftree}
@@ -1214,7 +1214,7 @@ identifiers.
   \AxiomC{$\Gamma \vdash S$ \fCenter%
           $\Gamma' \vdash S'$}
   \UnaryInfC{$\Gamma \vdash S\hat{\phantom{a}}$ \fCenter%
-              $\Gamma' \vdash S'\hat{\phantom{a}}$}
+             $\Gamma' \vdash S'\hat{\phantom{a}}$}
 \end{prooftree}
 
 The rules above are notably different from the rules for expressions:
@@ -1224,11 +1224,14 @@ and more a need to propagate this information.
 \subsubsection{Usual substitutions}
 \label{sec:usual-substitutions}
 
+Note that any change to the rules of Sect.~\ref{sec:gsl} \emph{must}
+be reflected here.
+
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash S$ \fCenter%
           $\Gamma' \vdash S'$}
-  \UnaryInfC{$\Gamma \vdash \text{BEGIN} S \text{END}$ \fCenter%
-              $\Gamma' \vdash \text{BEGIN} S' \text{END}$}
+  \UnaryInfC{$\Gamma \vdash \text{BEGIN } S \text{ END}$ \fCenter%
+             $\Gamma' \vdash \text{BEGIN } S' \text{ END}$}
 \end{prooftree}
 
 \begin{prooftree}
@@ -1279,8 +1282,81 @@ In this particular instance, $f$ is necessarily an identifier, and the
 types of all elements should be inferable. This can be extended to a
 function with several parameters.
 
-%TODO: stopped here
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma'' \vdash P'$}
+  \AxiomC{$\Gamma'' \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \BinaryInfC{$\Gamma \vdash \text{PRE } P \text{ THEN } S \text{ END}$ \fCenter%
+              $\Gamma' \vdash \text{PRE } P' \text{ THEN } S' \text{ END}$}
+\end{prooftree}
 
+This rule is similar for the \B{ASSERT} substitution.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \AxiomC{$\Gamma \vdash T$ \fCenter%
+          $\Gamma'' \vdash T'$}
+  \AxiomC{$\Gamma'$ and $\Gamma''$ agree}
+  \TrinaryInfC{$\Gamma \vdash \text{CHOICE } S \text{ OR } T \text{ END}$ \fCenter%
+               $\Gamma' \cup \Gamma'' \vdash \text{CHOICE } S' \text{ OR } T' \text{ END}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P \Longrightarrow S$ \fCenter%
+          $\Gamma' \vdash P' \Longrightarrow S'$}
+  \AxiomC{$\Gamma \vdash \neg P \Longrightarrow T$ \fCenter%
+          $\Gamma'' \vdash \neg P'' \Longrightarrow T'$}
+  \AxiomC{$\Gamma'$ and $\Gamma''$ agree}
+  \TrinaryInfC{$\Gamma \vdash \text{IF } P \text{ THEN } S \text{ ELSE } T \text{ END}$ \fCenter%
+               $\Gamma' \cup \Gamma'' \vdash \text{IF } P' \text{ THEN } S' \text{ ELSE } T' \text{ END}$}
+\end{prooftree}
+
+This rule is a bit difficult and might be revised (simplified) later
+on. It can be extended to support a nesting of ``ELSIF''.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P \Longrightarrow S$ \fCenter%
+          $\Gamma^1 \vdash P' \Longrightarrow S'$}
+  \AxiomC{$\Gamma \vdash Q \Longrightarrow T$ \fCenter%
+          $\Gamma^2 \vdash Q' \Longrightarrow T'$}
+  \AxiomC{$\Gamma \vdash U$ \fCenter%
+          $\Gamma^3 \vdash U'$}
+  \RightLabel{The $\Gamma^n$ all agree}
+  \TrinaryInfC{$\Gamma \vdash
+                  \text{SELECT } P \text{ THEN } S
+                  \text{ WHEN } Q \text{ THEN } T
+                  \text{ ELSE } U \text{ END}$ \fCenter%
+               $\Gamma^1 \cup \Gamma^2 \cup \Gamma^3 \vdash
+                  ... P' ... S'
+                  ... Q' ... T'
+                  ... U'$}
+\end{prooftree}
+
+This rule can of course be extended for more branches.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ? S$ \fCenter%
+          $\Gamma^1 \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash x: ?$ \fCenter%
+          $\Gamma^2 \vdash x': t_x$}
+  \AxiomC{$\Gamma \vdash S [] T$ \fCenter%
+          $\Gamma^3 \vdash S' [] T'$}
+  \RightLabel{The $\Gamma^n$ all agree}
+  \TrinaryInfC{$\Gamma \vdash
+                  \text{CASE } E \text{ OF }
+                  \text{ EITHER } x \text{ THEN } S
+                  \text{ ELSE } T \text{ END}$ \fCenter%
+               $\Gamma^1 \cup \Gamma^2 \cup \Gamma^3 \vdash
+                  ... E'
+                  ... x' ... S'
+                  ... T'$}
+\end{prooftree}
+
+This rule looks more like a hack, but hopefully it gets the idea across.
+
+%TODO: stopped here
 
 \subsection{Machine clauses}
 \label{sec:machine-clauses}
