@@ -1589,8 +1589,8 @@ values of type $S$.
 \begin{prooftree}
   \AxiomC{$\Gamma, c:? \vdash \text{clauses}$ \fCenter%
           $\Gamma, c:t_c \vdash \text{clauses}'$}
-  \UnaryInfC{$\Gamma \vdash \text{CONCRETECONSTANTS } c ...\text{clauses}$ \fCenter%
-             $\Gamma' \vdash \text{CONCRETECONSTANTS } c:t_c ...\text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{CONCRETE\_CONSTANTS } c ...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{CONCRETE\_CONSTANTS } c:t_c ...\text{clauses}'$}
 \end{prooftree}
 
 The same goes for abstract constants. ``Hidden constants'' are never
@@ -1606,15 +1606,32 @@ and not explicitly in the \B{PROPERTIES} clause.
   \AxiomC{$\Gamma'' \vdash \text{clauses}$ \fCenter%
           $\Gamma' \vdash \text{clauses}'$}
   \BinaryInfC{$\Gamma \vdash \text{PROPERTIES } P ...\text{clauses}$ \fCenter%
-             $\Gamma' \vdash \text{PROPERTIES } P' ...\text{clauses}'$}
+              $\Gamma' \vdash \text{PROPERTIES } P' ...\text{clauses}'$}
 \end{prooftree}
 
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash \text{clauses}$ \fCenter%
+          $\Gamma \vdash \text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{VALUES } V ...\text{clauses}$ \fCenter%
+              $\Gamma \vdash \text{VALUES } V ...\text{clauses}$}
+\end{prooftree}
+
+This clause does not infer anything : at the time of valueing concrete
+constants, their type, coming either from an abstraction or from an
+imported machine, \emph{must} be known. Hence it is more like a
+typechecking clause.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma, x:? \vdash \text{clauses}$ \fCenter%
+          $\Gamma, x:t_x \vdash \text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{ABSTRACT\_VARIABLES } x ...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{ABSTRACT\_VARIABLES } x:t_x ...\text{clauses}'$}
+\end{prooftree}
+
+This rule also applies to concrete variables. No sign of ``hidden
+variables'' here either.
+
 %TODO: stopped here
-% Values
-% VariablesConcrete
-% VariablesAbstract
-% VariablesHidden
-% Variant
 % Invariant
 % Assertions
 % Initialisation
