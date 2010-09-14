@@ -23,6 +23,7 @@
 \def\dsub{\vartriangleleft\mkern-19mu-}
 \def\rsub{\vartriangleright\mkern-19mu-}
 \def\ovl{\vartriangleleft\mkern-14mu-}
+\def\ovlback{-\mkern-12mu\vartriangleright}
 
 \lstdefinelanguage{Bmethod}
 {
@@ -91,6 +92,8 @@ literate=%
 {<-}{$\hookleftarrow$}{2}%
 {->}{$\hookrightarrow$}{2}%
 {<--}{$\longleftarrow$}{3}%
+{/|\\}{$\uparrow$}{2}%
+{\\|/}{$\downarrow$}{2}%
 %
 {+->}{$\mathrel{\pfun}$}{2}%
 {-->}{$\mathrel{\tfun}$}{2}%
@@ -111,6 +114,7 @@ literate=%
 % and use <+
 {><}{$\times$}{2}% An unofficial way of typesetting a cartesian product
 %
+{(><)}{$\otimes$}{1}%
 {||}{$\|$}{1}%
 {==}{$\widehat{=}$}{1}% Normally it's a single "=" for operation
                       % definition 
