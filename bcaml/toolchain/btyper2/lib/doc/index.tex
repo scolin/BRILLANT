@@ -7,9 +7,8 @@
 
 \usepackage{pslatex}%Pour produire du pdf
 \usepackage{amsmath}
+\usepackage{amssymb}
 \usepackage{bussproofs}
-\usepackage{B2}
-\newcommand{\B}[1]{\lstinline[language=Bmethod,basicstyle={\ttfamily},framesep=0pt]{#1}}
 
 \begin{document}
 
@@ -114,10 +113,10 @@ set, for instance. Supertype computation is as follows:
 
 \begin{prooftree}
   \def\fCenter{ \ensuremath{\leadsto} }
-  \AxiomC{$\Gamma, x:? \vdash$ \B{P} \fCenter%
-          $\Gamma', x:t \vdash$ \B{P'}}
-  \UnaryInfC{$\Gamma \vdash$ \B{#x.P}\fCenter%
-             $\Gamma \vdash$ \B{#x}$:t$\B{.P'}}
+  \AxiomC{$\Gamma, x:? \vdash P$ \fCenter%
+          $\Gamma', x:t \vdash P'$}
+  \UnaryInfC{$\Gamma \vdash \exists x.P$ \fCenter%
+             $\Gamma \vdash \exists x:t.P'$}
 \end{prooftree}
 
 In this inference rule:
@@ -151,35 +150,35 @@ Remember that no $\forall$ nor $\Rightarrow$ shall appear in
 predicates, hence their absence here.
 
 \begin{prooftree}
-  \AxiomC{$\Gamma, x:? \vdash$ \B{P} \fCenter%
-          $\Gamma', x:t \vdash$ \B{P'}}
-  \UnaryInfC{$\Gamma \vdash$ \B{#x.P}\fCenter%
-             $\Gamma \vdash$ \B{#x}$:t$\B{.P'}}
+  \AxiomC{$\Gamma, x:? \vdash P$ \fCenter%
+          $\Gamma', x:t \vdash P'$}
+  \UnaryInfC{$\Gamma \vdash \exists x.P$ \fCenter%
+             $\Gamma \vdash \exists x:t.P'$}
 \end{prooftree}
 
 \begin{prooftree}
-  \AxiomC{$\Gamma \vdash$ \B{P} \fCenter%
-          $\Gamma'' \vdash$ \B{P'}}
-  \AxiomC{$\Gamma'' \vdash$ \B{Q} \fCenter%
-          $\Gamma' \vdash$ \B{Q'}}
-  \BinaryInfC{$\Gamma \vdash$ \B{P & Q} \fCenter%
-              $\Gamma' \vdash$ \B{P' & Q'}}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma'' \vdash P'$}
+  \AxiomC{$\Gamma'' \vdash Q$ \fCenter%
+          $\Gamma' \vdash Q'$}
+  \BinaryInfC{$\Gamma \vdash P \land Q$ \fCenter%
+              $\Gamma' \vdash P' \land Q'$}
 \end{prooftree}
 
 \begin{prooftree}
-  \AxiomC{$\overline{\Gamma} \vdash$ \B{P} \fCenter%
-          $\overline{\Gamma} \vdash$ \B{P'}}
-  \AxiomC{$\overline{\Gamma} \vdash$ \B{Q} \fCenter%
-          $\overline{\Gamma} \vdash$ \B{Q'}}
-  \BinaryInfC{$\Gamma \vdash$ \B{P or Q} \fCenter%
-             $\Gamma \vdash$ \B{P' or Q'}}
+  \AxiomC{$\overline{\Gamma} \vdash P$ \fCenter%
+          $\overline{\Gamma} \vdash P'$}
+  \AxiomC{$\overline{\Gamma} \vdash Q$ \fCenter%
+          $\overline{\Gamma} \vdash Q'$}
+  \BinaryInfC{$\Gamma \vdash P \lor Q$ \fCenter%
+             $\Gamma \vdash P' \lor Q'$}
 \end{prooftree}
 
 \begin{prooftree}
-  \AxiomC{$\overline{\Gamma} \vdash$ \B{P} \fCenter%
-          $\overline{\Gamma} \vdash$ \B{P'}}
-  \UnaryInfC{$\Gamma \vdash$ \B{not P} \fCenter%
-             $\Gamma \vdash$ \B{not P'}}
+  \AxiomC{$\overline{\Gamma} \vdash P$ \fCenter%
+          $\overline{\Gamma} \vdash P'$}
+  \UnaryInfC{$\Gamma \vdash \neg P$ \fCenter%
+             $\Gamma \vdash \neg P'$}
 \end{prooftree}
 
 \subsubsection{Basic predicates}
