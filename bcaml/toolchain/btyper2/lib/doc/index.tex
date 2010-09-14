@@ -4,10 +4,12 @@
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{fullpage}
 
 \usepackage{pslatex}%Pour produire du pdf
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{B2}
 \usepackage{bussproofs}
 
 \begin{document}
@@ -181,9 +183,70 @@ predicates, hence their absence here.
              $\Gamma \vdash \neg P'$}
 \end{prooftree}
 
+\subsubsection{Annotations}
+\label{sec:annotations}
+
+Note that annotations are a very specific shape of basic predicates,
+hence they should not be as apparent in the code as other rules.
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \AxiomC{$\vdash t_E \subseteq \mathbb{P}(t_x)$}
+  \BinaryInfC{$\Gamma, x: ? \vdash x \in E$ \fCenter%
+             $\Gamma, x: t_x \vdash x \in E'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash e: ?$ \fCenter%
+          $\overline{\Gamma} \vdash e': t_e$}
+  \UnaryInfC{$\Gamma, x: ? \vdash x = e$ \fCenter%
+             $\Gamma, x: t_e \vdash x = e'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \AxiomC{$\vdash t_E \in \mathbb{P}(\_)$}
+  \BinaryInfC{$\Gamma, x: ? \vdash x \subseteq E$ \fCenter%
+             $\Gamma, x: t_E \vdash x \subseteq E'$}
+\end{prooftree}
+
+This rule should be close to the rule for equality, provided the
+expression is actually a set. We thus correct the original rule that
+had an incorrect condition.
+
 \subsubsection{Basic predicates}
 \label{sec:basic-predicates}
 
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash e: ?$ \fCenter%
+          $\Gamma \vdash e: t_e$}
+  \AxiomC{$\Gamma \vdash f: ?$ \fCenter%
+          $\Gamma \vdash f: t_f$}
+  \AxiomC{$\vdash t_e\uparrow = \mathbb{Z} \land t_f\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash e < f$ \fCenter%
+             $\Gamma \vdash e'< f'$}
+\end{prooftree}
+
+Can be applied to $<, \leq, >, \geq$.
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash e: ?$ \fCenter%
+          $\overline{\Gamma} \vdash e': t_e$}
+  \AxiomC{$\overline{\Gamma} \vdash f: ?$ \fCenter%
+          $\overline{\Gamma} \vdash f': t_f$}
+  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash e = f$ \fCenter%
+             $\Gamma \vdash e' = f'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash \neg(e = f)$ \fCenter%
+          $\Gamma \vdash \neg(e' = f')$}
+  \UnaryInfC{$\Gamma \vdash e \ne f$ \fCenter%
+             $\Gamma \vdash e' \ne f'$}
+\end{prooftree}
 
 \subsection{Expressions}
 \label{sec:expressions}
