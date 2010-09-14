@@ -1484,10 +1484,71 @@ easier rule to propose.
                $\Gamma' \cup \Gamma'' \vdash S' \| T'$}
 \end{prooftree}
 
+\subsection{Operation definition}
+\label{sec:operation-definition}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma}, x:?, y:? \vdash S$ \fCenter%
+          $\overline{\Gamma}, x:t_x, y:t_y \vdash S'$}
+  \UnaryInfC{$\Gamma \vdash x \longleftarrow op(y) == S$ \fCenter%
+             $\Gamma \vdash x:t_x \longleftarrow op(y:t_y) == S'$}
+\end{prooftree}
+
+
 \subsection{Machine clauses}
 \label{sec:machine-clauses}
 
+The typing order should follow the order depicted here. For instance,
+it is useless wanting to type the variables of the invariant, if the
+clause that declares machine variables have not been registered yet.
+
+We do not introduce typing rules for definitions, are they are not
+even syntactically consistent.
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma}, x:? \vdash \text{clauses}$ \fCenter%
+          $\overline{\Gamma}, x:t_x \vdash \text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{MACHINE } M(x)...\text{clauses}$ \fCenter%
+             $\Gamma \vdash \text{MACHINE } M(x:t_x)...\text{clauses}'$}
+\end{prooftree}
+
+The initial $\Gamma$ corresponds to known type information from the
+machines used, included, imported, seen, etc by the current machine.
+This rule is similar for a refinement or an implementation, except
+that instead of appearing in the \B{CONSTRAINTS} clause, the typing
+knowledge of the parameters is already present in $\Gamma$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash \text{clauses}$ \fCenter%
+          $\Gamma' \vdash \text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{CONSTRAINTS } P...\text{clauses}$ \fCenter%
+             $\Gamma' \vdash \text{CONSTRAINTS } P'...\text{clauses}'$}
+\end{prooftree}
+
+
 %TODO: stopped here
+% Refines
+% Sees
+% Includes
+% Imports
+% Promotes
+% Extends
+% Uses
+% Sets
+% ConstantsConcrete
+% ConstantsAbstract
+% ConstantsHidden
+% Properties
+% Values
+% VariablesConcrete
+% VariablesAbstract
+% VariablesHidden
+% Variant
+% Invariant
+% Assertions
+% Initialisation
+% LocalOperations
+% Operations
 
 \end{document}
 
