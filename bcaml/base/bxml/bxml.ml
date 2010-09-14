@@ -257,15 +257,11 @@ and
     type_B t =
   match t with 
     TypeNatSetRange(e1,e2) ->
-      balise "Range" [] [(expr e1);(expr e2)]
-  | PredType(pred) ->
-      balise "PredType" [] [expr pred]
-(*MG
-  | RecordsType(fieldlist) ->
-      balise  "RecordType" [] (List.map  field fieldlist)
-*)
+      balise "Range" [] [(number e1);(number e2)]
   | TypeIdentifier(id1) ->
       id id1
+  | TypeBaseSet(bSet) ->
+      setName bSet
   | _ -> raise (Error.Not_implemented "bxml:Btypes not implemented, sorry")
 and
   head (ident,param) =

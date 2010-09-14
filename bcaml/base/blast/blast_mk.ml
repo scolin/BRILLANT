@@ -53,12 +53,12 @@ let mk_set _x = _x
 let mk_instance _x1 _x2 = (_x1, _x2)
 
 let mk_TypeNatSetRange _x1 _x2 = TypeNatSetRange(_x1, _x2)
-let mk_PredType _x1 = PredType(_x1)
-(*MG let mk_RecordsType _x1 = RecordsType(_x1) *)
 let mk_TypeIdentifier _x1 = TypeIdentifier(_x1)
-let mk_PFunType _x1 _x2 = PFunType(_x1, _x2)
-let mk_ProdType _x1 _x2 = ProdType(_x1, _x2)
-let mk_Fin _x1 = Fin_B(_x1)
+let mk_TypeBaseSet _x1 = TypeBaseSet(_x1)
+let mk_TypePFun _x1 _x2 = TypePFun(_x1, _x2)
+let mk_TypeProd _x1 _x2 = TypeProd(_x1, _x2)
+let mk_TypeSequence _x1 = TypeSequence(_x1)
+let mk_TypePowerset _x1 = TypePowerset(_x1)
 let mk_Untyped = Untyped
 let mk_type_B _x = _x
 

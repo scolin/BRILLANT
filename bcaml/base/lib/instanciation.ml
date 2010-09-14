@@ -986,8 +986,8 @@ and
     map_type_B map_id st_table rename_list type_B =  
   match type_B with
   | TypeNatSetRange(_,_) as t -> t
-  | PredType(expr) ->  PredType(map_expr map_id st_table rename_list expr)
   | TypeIdentifier(id) as t -> t
+  | TypeBaseSet(bSet) as t -> t
   | _ -> raise (Invalid_argument "(MG) map_type_B  " )
 and
     map_predicate map_id st_table rename_list pred =

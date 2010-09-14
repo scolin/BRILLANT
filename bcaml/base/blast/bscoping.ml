@@ -459,33 +459,29 @@ and
     | TypeNatSetRange(number1,number2) as t ->  
         (t,
 	 scope_env)
-    | PredType(expr) ->  
-        (PredType(fst(scope_expr scope_env expr)),
-	 scope_env)
     | TypeIdentifier(id) ->  
         (TypeIdentifier(fst(scope_id_value scope_env id)),
 	 scope_env)
-    | PFunType(type_B1,type_B3) ->  
-        (PFunType(fst(scope_type_B scope_env type_B1),
+    | TypeBaseSet(bSet) ->
+        (TypeBaseSet(bSet),
+         scope_env)
+    | TypePFun(type_B1,type_B3) ->  
+        (TypePFun(fst(scope_type_B scope_env type_B1),
 		  fst(scope_type_B scope_env type_B3)),
 	 scope_env)
-    | FunType(type_B1,type_B2) -> 
-        (FunType(fst(scope_type_B scope_env type_B1),
+    | TypeFun(type_B1,type_B2) -> 
+        (TypeFun(fst(scope_type_B scope_env type_B1),
 		 fst(scope_type_B scope_env type_B2)),
 	 scope_env)
-    | ProdType(type_B1,type_B2) -> 
-        (ProdType(fst(scope_type_B scope_env type_B1),
+    | TypeProd(type_B1,type_B2) -> 
+        (TypeProd(fst(scope_type_B scope_env type_B1),
 		  fst(scope_type_B scope_env type_B2)),
 	 scope_env)
-    | Sequence(type_B) -> 
-        (Sequence(fst(scope_type_B scope_env type_B)),
+    | TypeSequence(type_B) -> 
+        (TypeSequence(fst(scope_type_B scope_env type_B)),
 	 scope_env)
-    | SubType(type_B,expr) ->
-	(SubType(fst(scope_type_B scope_env type_B),
-		 fst(scope_expr scope_env expr)),
-	 scope_env)
-    | Fin_B(type_B) -> 
-        (Fin_B(fst(scope_type_B scope_env type_B)),
+    | TypePowerset(type_B) -> 
+        (TypePowerset(fst(scope_type_B scope_env type_B)),
 	 scope_env)
     | Untyped -> 
 	(Untyped,
