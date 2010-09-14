@@ -37,6 +37,11 @@ PROMOTES,SEES,USES,EXTENDS,INCLUDES,IMPORTS},%
 morekeywords=[2]{BEGIN,END,PRE,IF,THEN,ELSE,SELECT,WHEN,WHILE,DO,VARIANT,CHOICE,% 
 OR,CASE,LET,VAR,ANY,WHERE,skip,WITH},%
 %keywordstyle=[2]{\color{blue}},%
+morekeywords=[3]{TRUE,FALSE,bool,MININT,MAXINT,mod,succ,pred,min,max,card,%
+NAT,NATONE,INT,STRING,union,inter,id,dom,ran,fnc,rel,%
+seq,seq1,iseq,iseq1,perm,size,first,last,front,tail,rev,conc,%
+tree,btree,const,top,sons,prefix,postfix,sizet,mirror,rank,father,son,%
+subtree,arity,bin,left,right,infix},%
 otherkeywords={==,/\\},%
 commentstyle=\itshape,%
 columns=[c]flexible,%
@@ -75,6 +80,8 @@ literate=%
 {\ *\ }{ $\times$ }{3}%
 {SIGMA(}{$\Sigma$(}{1}%
 {PI(}{$\Pi$(}{1}%
+{UNION(}{$\bigcup$(}{1}%
+{INTER(}{$\bigcap$(}{1}%
 {<:}{$\subseteq$}{1}%
 {<<:}{$\subset$}{1}%>>
 {/<:}{$\not\subseteq$}{1}%
@@ -113,6 +120,8 @@ literate=%
 % {+>}{$ $}{1}% Some docs state it exists... Well, reverse the args
 % and use <+
 {><}{$\times$}{2}% An unofficial way of typesetting a cartesian product
+{prj1}{$prj_1$}{3}%
+{prj2}{$prj_2$}{3}%
 %
 {(><)}{$\otimes$}{1}%
 {||}{$\|$}{1}%

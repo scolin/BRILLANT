@@ -9,8 +9,10 @@
 \usepackage{pslatex}%Pour produire du pdf
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{B2}
 \usepackage{bussproofs}
+
+\usepackage{B2}
+\newcommand{\B}[1]{\lstinline[language=Bmethod,basicstyle={\ttfamily},framesep=0pt]{#1}}
 
 \begin{document}
 
@@ -307,6 +309,104 @@ Can be applied to $<, \leq, >, \geq$.
 
 \subsubsection{Unary expressions}
 \label{sec:unary-expressions}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma' \vdash P'$}
+  \UnaryInfC{$\Gamma \vdash bool(P): ?$ \fCenter%
+             $\Gamma' \vdash bool(P'): \mathbb{B}$}
+\end{prooftree}
+
+This rule is a bit particular. It changes the typing environment for
+the reason that $P$ is equivalent to $bool(P) = \text{TRUE}$, hence it
+is adapted to typing identifiers appearing in $P$ as well.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash n: ?$ \fCenter%
+          $\Gamma \vdash n: t_n$}
+  \AxiomC{$\vdash t_n\uparrow = \mathbb{Z}$}
+  \BinaryInfC{$\Gamma \vdash \text{succ}(n): ?$ \fCenter%
+              $\Gamma \vdash \text{succ}(n'): \mathbb{Z}$}
+\end{prooftree}
+
+This rule is similar for \texttt{pred}. It could be strengthened
+depending on the type of $n$ (if it is positive, then the successor is
+negative, etc).
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash n: ?$ \fCenter%
+          $\Gamma \vdash n: t_n$}
+  \AxiomC{$\vdash t_n\uparrow = \mathbb{Z}$}
+  \BinaryInfC{$\Gamma \vdash - n: ?$ \fCenter%
+              $\Gamma \vdash - n': \mathbb{Z}$}
+\end{prooftree}
+
+Same as above, this rule could be strengthened.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E: t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(\mathbb{Z})$}
+  \BinaryInfC{$\Gamma \vdash \text{max}(E): ?$ \fCenter%
+              $\Gamma \vdash \text{max}(E'): \mathbb{Z}$}
+\end{prooftree}
+
+The rule for \texttt{min} is similar.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E: t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(\_)$}
+  \BinaryInfC{$\Gamma \vdash \text{card}(E): ?$ \fCenter%
+              $\Gamma \vdash \text{card}(E'): \mathbb{Z}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E: t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(\_)$}
+  \BinaryInfC{$\Gamma \vdash \mathbb{P}(E): ?$ \fCenter%
+              $\Gamma \vdash \mathbb{P}(E'): \mathbb{P}(t_E)$}
+\end{prooftree}
+
+The same goes for $\mathbb{P}_1$, $\mathbb{F}$ and $\mathbb{F}_1$.
+
+% TODO: stopped here
+% Closure
+% ClosureOne
+% Cod
+% Perm
+% Identity
+% Dom
+% Ran
+% UnionGen
+% InterGen
+% Seq
+% SeqOne
+% ISeq
+% ISeqOne
+% Size
+% First
+% Last
+% Front
+% Tail
+% Rev
+% Conc
+% RelFnc
+% FncRel
+% Tree
+% Btree
+% Left
+% Right
+% Infix
+% Top
+% Sons
+% Prefix
+% Postfix
+% SizeT
+% Mirror
+% Tilde
+
 
 \subsubsection{Binary expressions}
 \label{sec:binary-expressions}
