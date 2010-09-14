@@ -3,8 +3,8 @@ open Bparser
 (* This file contains all machinery for handling definitions *)
 
 exception EmptyDefinition
-exception MalformedDefinition
-exception MalformedDefinitionCall
+exception MalformedDefinition of string * token list
+exception MalformedDefinitionCall of string * token list
 
 type definition_shape =
   | Definition_declaration
@@ -111,32 +111,32 @@ let filename_from_definition lexemes =
   match lexemes with
     | [B_less(_); B_IDENTIFIER(filename); B_greater(_)] -> filename
     | [B_STRING(filename)] -> filename
-    | _ -> raise MalformedDefinition
+    | _ -> raise (MalformedDefinition("filename_from_definition", lexemes))
 
 
 let rec finalize_declaration lexemes =
   match lexemes with
     | B_IDENTIFIER(id)::params_or_dbequal -> parse_after_defid params_or_dbequal id
-    | _ -> raise MalformedDefinition
+    | _ -> raise (MalformedDefinition("finalize_declaration", lexemes))
 and parse_after_defid lexemes id =
   match lexemes with
     | B_PARENOPEN(_)::params -> parse_def_parameters params id []
     | B_double_equal(_)::body -> parse_def_body lexemes id []
-    | _ -> raise MalformedDefinition
+    | _ -> raise (MalformedDefinition("parse_after_defid", lexemes))
 (* Careful : the acc_params must be reversed at the end *)
 and parse_def_parameters lexemes id acc_params =
   match lexemes with
     | B_IDENTIFIER(x)::restparams -> bypass_comma restparams id (x::acc_params)
-    | _ -> raise MalformedDefinition
+    | _ -> raise (MalformedDefinition("parse_def_parameters", lexemes))
 and bypass_comma lexemes id acc_params =
   match lexemes with
     | B_comma(_)::restparams -> parse_def_parameters restparams id acc_params
     | B_PARENCLOSE(_)::dbeq_body -> parse_def_body dbeq_body id (List.rev acc_params)
-    | _ -> raise MalformedDefinition
+    | _ -> raise (MalformedDefinition("bypass_comma", lexemes))
 and parse_def_body lexemes id params =
   match lexemes with
     | B_double_equal(_)::body -> { name = id; parameters = params; body = body }
-    | _ -> raise MalformedDefinition
+    | _ -> raise (MalformedDefinition("parse_def_body", lexemes))
 
 (* This function returns several list of lexemes : each list of
    lexemes corresponds to a single definition declaration, be it a
@@ -147,7 +147,7 @@ let rec aux_split accdefs current_def lexlist =
     | [] ->
       begin
 	match (attempt_shaping current_def) with
-	  | None -> raise MalformedDefinition
+	  | None -> raise (MalformedDefinition("aux_split", lexlist))
 	  | Some(new_def) -> new_def::accdefs
       end
     | h::t ->
@@ -172,7 +172,7 @@ and attempt_shaping lexemes =
     | Definition_empty -> raise EmptyDefinition
 
 
-let split_definitions deflexemes = aux_split [] [] deflexemes
+let split_definitions deflexemes = aux_split [] [] (List.rev deflexemes)
 
 (* TODO: complete this function *)
 let flatten_definitions definitions =
@@ -208,9 +208,11 @@ let obtain_definition definition_list name =
 let parse_definition_call definition lexemes =
   let rec aux_parse done_assocs rem_params current_inst paren_level lexes =
     match lexes with
-      | [] -> invalid_arg "parse_definition_call: list of lexemes ended"
+      | [] -> raise (MalformedDefinitionCall("parse_definition_call: list of lexemes ended", lexes))
       | (B_PARENOPEN(_) as h)::t ->
-	aux_parse done_assocs rem_params (h::current_inst) (paren_level + 1) t
+	if paren_level = -1 (* We are at the very beginning of parsing *)
+	then aux_parse done_assocs rem_params current_inst (paren_level + 1) t
+	else aux_parse done_assocs rem_params (h::current_inst) (paren_level + 1) t
       | (B_PARENCLOSE(_) as h)::t ->
 	if paren_level = 0 then
 	  match rem_params with
@@ -229,7 +231,7 @@ let parse_definition_call definition lexemes =
 	else aux_parse done_assocs rem_params (h::current_inst) paren_level t
       | h::t -> aux_parse done_assocs rem_params (h::current_inst) paren_level t
   in
-  aux_parse [] definition.parameters [] 0 lexemes
+  aux_parse [] definition.parameters [] (-1) lexemes
 
 (* This function replaces the identifiers of [lexemes] by what they
    are associated to the the [instanciations] list. For instance we have:

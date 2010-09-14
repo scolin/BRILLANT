@@ -1,5 +1,7 @@
 (* $Id$ *)
 
+open Definitions
+
 (* Miscellaneous functions related to parsing *)
 
 (* open Amn_cache *)
@@ -214,7 +216,17 @@ let lexemize lexbuf =
     then Definitions.expanse (List.rev acc)
     else aux_parse (new_token::acc)
   in
-  aux_parse []
+  try
+    let expanded = aux_parse [] in
+    let () = print_endline "Expanded lexemes" in
+    let () = print_endline (string_of_lexemes expanded) in
+    expanded
+  with
+      MalformedDefinition(s, l) -> begin
+	print_endline s;
+	print_endline (string_of_lexemes l);
+	raise (MalformedDefinition(s, l))
+      end
 
 
 let lexemize_chan chan = lexemize (Lexing.from_channel chan)
