@@ -133,9 +133,10 @@ let rec compare_types ty1 ty2 =
 	(compare_types s1 s2) && (compare_types t1 t2)
     | TypePowerset(t1), TypePowerset(t2) ->
 	(compare_types t1 t2)
-(* In Untyped cases, we do not know if the types are indeed equal. If the algorithm
-   has been correctly applied, Untyped in comparisons should not even happen. Hence we
-   say it is false here, contrary to the original "btyper" algorithm (typing/tyenv:cmpty1)
+(* In Untyped cases, we do not know if the types are indeed equal. If
+   the algorithm has been correctly applied, Untyped in comparisons
+   should not even happen. Hence we say it is false here, contrary to
+   the original "btyper" algorithm (typing/tyenv:cmpty1)
 *)
     | _,_ -> false
 
@@ -186,7 +187,7 @@ let check_is_tree ty =
 				    TypeBaseSet(INTEGER)
 				  )),
 		     _))
-	-> true
+      -> true
     | Untyped -> invalid_arg "check_is_tree: Untyped"
     | _ -> false
 
@@ -198,7 +199,7 @@ let tree_inner_type ty =
 				    TypeBaseSet(INTEGER)
 				  )),
 		     t))
-	-> t
+      -> t
     | _ -> raise (NotTree(ty))
 
 let build_tree_type ty =
@@ -359,7 +360,7 @@ let rec type_ExprBin tyenv binop e1 e2 =
 	    if check_is_set e1type then (* It might actually be set product *)
 	      if check_is_set e2type
 	      then (ExprBin(Bbop.CartesianProd, e1', e2'),
-		    TypePowerset(TypeProd(e1type, e2type)))
+		    TypePowerset(TypeProd(inner_type e1type, inner_type e2type)))
 	      else raise (TypeMismatchExpr(e2, e2type, e1type))
 	    else raise (TypeMismatchExpr(e1, e1type, TypeBaseSet(Blast.INTEGER)))
       | Bbop.Puissance
@@ -387,7 +388,7 @@ let rec type_ExprBin tyenv binop e1 e2 =
 	  if check_is_set e1type then
 	    if check_is_set e2type
 	    then (ExprBin(binop, e1', e2'),
-		  TypePowerset(TypeProd(e1type, e2type)))
+		  TypePowerset(TypeProd(inner_type e1type, inner_type e2type)))
 	    else raise (TypeMismatchExpr(e2, e2type, TypePowerset(e2type)))
 	  else
 	    if types_correspond e1type (TypeBaseSet(Blast.INTEGER))

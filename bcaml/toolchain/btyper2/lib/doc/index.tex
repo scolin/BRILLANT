@@ -204,6 +204,8 @@ hence they should not be as apparent in the code as other rules.
              $\Gamma, x: t_e \vdash x = e'$}
 \end{prooftree}
 
+The symmetric rule ($e = x$) is also to be applied.
+
 \begin{prooftree}
   \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
           $\overline{\Gamma} \vdash E': t_E$}
@@ -219,6 +221,43 @@ had an incorrect condition.
 \subsubsection{Basic predicates}
 \label{sec:basic-predicates}
 
+\paragraph*{General cases of annotations}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash e: ?$ \fCenter%
+          $\overline{\Gamma} \vdash e': t_e$}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': \mathbb{P}(t_E)$}
+  \AxiomC{$\vdash t_e\uparrow = t_E\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash e \in E$ \fCenter%
+               $\Gamma \vdash e' \in E'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash e: ?$ \fCenter%
+          $\overline{\Gamma} \vdash e': t_e$}
+  \AxiomC{$\overline{\Gamma} \vdash f: ?$ \fCenter%
+          $\overline{\Gamma} \vdash f': t_f$}
+  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash e = f$ \fCenter%
+               $\Gamma \vdash e' = f'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash e: ?$ \fCenter%
+          $\overline{\Gamma} \vdash e': \mathbb{P}(t_e)$}
+  \AxiomC{$\overline{\Gamma} \vdash f: ?$ \fCenter%
+          $\overline{\Gamma} \vdash f': \mathbb{P}(t_f)$}
+  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash e \subseteq f$ \fCenter%
+               $\Gamma \vdash e' \subseteq f'$}
+\end{prooftree}
+
+This rule also is different because we need to ensure that the sets
+are indeed typed as sets.
+
+\paragraph*{Other predicates}
+
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash e: ?$ \fCenter%
           $\Gamma \vdash e: t_e$}
@@ -232,13 +271,20 @@ had an incorrect condition.
 Can be applied to $<, \leq, >, \geq$.
 
 \begin{prooftree}
-  \AxiomC{$\overline{\Gamma} \vdash e: ?$ \fCenter%
-          $\overline{\Gamma} \vdash e': t_e$}
-  \AxiomC{$\overline{\Gamma} \vdash f: ?$ \fCenter%
-          $\overline{\Gamma} \vdash f': t_f$}
-  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow$}
-  \TrinaryInfC{$\Gamma \vdash e = f$ \fCenter%
-             $\Gamma \vdash e' = f'$}
+  \AxiomC{$\Gamma \vdash e \subseteq f$ \fCenter%
+          $\Gamma \vdash e' \subseteq f'$}
+  \UnaryInfC{$\Gamma \vdash e \subset f$ \fCenter%
+             $\Gamma \vdash e' \subset f'$}
+\end{prooftree}
+
+
+\paragraph{Negative atomic predicates}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash \neg(e \in E)$ \fCenter%
+          $\Gamma \vdash \neg(e' \in E')$}
+  \UnaryInfC{$\Gamma \vdash e \notin E$ \fCenter%
+             $\Gamma \vdash e' \notin E'$}
 \end{prooftree}
 
 \begin{prooftree}
@@ -248,6 +294,14 @@ Can be applied to $<, \leq, >, \geq$.
              $\Gamma \vdash e' \ne f'$}
 \end{prooftree}
 
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash \neg(e \subseteq f)$ \fCenter%
+          $\Gamma \vdash \neg(e' \subseteq f')$}
+  \UnaryInfC{$\Gamma \vdash e \nsubseteq f$ \fCenter%
+             $\Gamma \vdash e' \nsubseteq f'$}
+\end{prooftree}
+
+
 \subsection{Expressions}
 \label{sec:expressions}
 
@@ -256,6 +310,52 @@ Can be applied to $<, \leq, >, \geq$.
 
 \subsubsection{Binary expressions}
 \label{sec:binary-expressions}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash e: ?$ \fCenter%
+          $\Gamma \vdash e': t_e$}
+  \AxiomC{$\Gamma \vdash f: ?$ \fCenter%
+          $\Gamma \vdash f': t_f$}
+  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash e - f: ?$ \fCenter%
+               $\Gamma \vdash e' - f': \mathbb{Z}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_F$}
+  \AxiomC{$\vdash t_E\uparrow = t_F\uparrow = \mathbb{P}(t_{EF})$}
+  \TrinaryInfC{$\Gamma \vdash E \setminus F: ?$ \fCenter%
+               $\Gamma \vdash E' \setminus F': \mathbb{P}(T_{EF})$}
+\end{prooftree}
+
+Note: both rules above must be used for syntactic disambiguation
+between arithmetic minus et set difference.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash e: ?$ \fCenter%
+          $\Gamma \vdash e': t_e$}
+  \AxiomC{$\Gamma \vdash f: ?$ \fCenter%
+          $\Gamma \vdash f': t_f$}
+  \AxiomC{$\vdash t_e\uparrow = t_f\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash e * f: ?$ \fCenter%
+               $\Gamma \vdash e' * f': \mathbb{Z}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_F$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_F\uparrow = \mathbb{P}(t_f)$}
+  \TrinaryInfC{$\Gamma \vdash E \times F: ?$ \fCenter%
+               $\Gamma \vdash E' \times F': \mathbb{P}(t_e \times t_f)$}
+\end{prooftree}
+
+As previously, both rules can be used for syntactic disambiguation.
 
 \subsubsection{Ternary expressions}
 \label{sec:ternary-expressions}
