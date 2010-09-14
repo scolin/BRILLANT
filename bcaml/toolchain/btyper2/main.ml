@@ -24,15 +24,15 @@ let dest_set path =
 
 let btyper_version = "0.35"
 let usage_message =
-  "btyper " ^ btyper_version ^ "<filenames>"
+  "btyper " ^ btyper_version ^ " <filenames>"
   ^ "\n For each filename given on the command line, generates an unfolding of this filename\n"
 
 
-let projectnames=ref []
+let filenames=ref []
 
-let add_projectname str=
-  Error.debug ("Adding to projectnames : " ^ str);
-  projectnames:=str::(!projectnames)
+let add_filename str=
+  Error.debug ("Adding to filenames : " ^ str);
+  filenames:=str::(!filenames)
 
 
 let rec args =
@@ -82,15 +82,20 @@ let out_ast ast=
 
 
 let do_parsing ()=
-  let allprojgroups=List.map (Parser_lib.overParse []) !projectnames in
-(* TODO: this part seems suboptimal, it might retype machines common to several projects *)
-  let project_list=List.map Project.buildProject allprojgroups in
-  let typed_projects=List.map Typing.type_check project_list in
+  let allprojgroups=
+    List.map
+      (fun fname -> (fname, Parser_lib.overParse [] fname))
+      !filenames in
+  let project_list=
+    List.map
+      (fun (fname, projgroup) -> (Bfile.root_name fname, Project.buildProject projgroup))
+      allprojgroups in
+  let typed_projects=List.map Typing_top.type_check project_list in
     List.iter out_ast typed_projects
 
 let _ =
   try
-    Arg.parse args add_projectname usage_message;
+    Arg.parse args add_filename usage_message;
     do_parsing ();
     print_string "\n";
     flush stdout
