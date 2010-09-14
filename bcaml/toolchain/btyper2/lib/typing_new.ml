@@ -261,15 +261,22 @@ and type_annotation_in tyenv expr1 expr2 =
 		  begin
 		    (* Now sub_expr is supposed to be "in" sub_type *)
 		    match sub_expr with
-		      | ExprId(id) -> (* annotating case, but in a n-uple (does not appear in the ref'ed paper, though *)
+		      | ExprId(id) ->
+			  (* annotating case, but in a n-uple (does
+			     not appear in the refered paper,
+			     though *)
 			  let new_tyenv = type_id_in updated_env id set_type in
 			    match_in_types other_exprs other_types new_tyenv (sub_expr::rev_updated_nuplet)
-			      (* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
+			      (* FIXME: ExprParen interferes here,
+				 invalidating a legitimate type
+				 inference *)
 		      | not_an_exprid -> (* typechecking case, in a n-uple *)
 			  let (not_exprid', not_exprid_type) = type_expr tyenv not_an_exprid in
 			  let inner_set_type =
 			    try inner_type set_type
-			      (* FIXME: No way to give more information for the error at the moment *)
+			      (* FIXME: No way to give more
+				 information for the error at the
+				 moment *)
 			    with (NotPowerSet(_) as exc) -> raise exc
 			  in
 			    if types_correspond not_exprid_type inner_set_type

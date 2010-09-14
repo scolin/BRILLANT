@@ -9,16 +9,17 @@ exception NotSet of type_B
 exception NotSetExpr of Blast.expr * type_B
 exception NotPowerSet of type_B
 exception NotFunType of Blast.expr * type_B
+exception NotRelation of type_B
 exception NotProduct of type_B
 exception NotProductExpr of Blast.expr * type_B
 exception NotSequence of type_B
 exception NotSequenceExpr of Blast.expr * type_B
 exception NotTree of type_B
 exception NotTreeExpr of Blast.expr * type_B
+exception PartiallyUntyped
 exception UntypedId of Blast.id
 exception UntypedExpr of Blast.expr
 exception ArityError of Blast.expr * Blast.expr
-exception RebuildFailure
 
 
 
@@ -70,12 +71,10 @@ let rec compare_types ty1 ty2 =
 	(compare_types s1 s2) && (compare_types t1 t2)
     | TypePowerset(t1), TypePowerset(t2) ->
 	(compare_types t1 t2)
-	  (* In Untyped cases, we do not know if the types are indeed equal. If
-	     the algorithm has been correctly applied, Untyped in comparisons
-	     should not even happen. Hence we say it is false here, contrary to
-	     the original "btyper" algorithm (typing/tyenv:cmpty1)
-	  *)
-    | _,_ -> false
+	  (* This exception is then used for performing type unification *)
+    | Untyped ,_
+    | _, Untyped -> raise PartiallyUntyped
+    | _ -> false
 
 (* See the commentary of [compare_types] above *)
 let types_correspond ty1 ty2 =
@@ -85,39 +84,79 @@ let types_correspond ty1 ty2 =
    algorithms more readable *)
 
 let check_is_set ty =
-  match (super ty) with
+  match ty with
+    | TypePFun(_)
+    | TypeFun(_)
+    | TypeSequence(_)
     | TypePowerset(_) -> true
-    | Untyped -> invalid_arg "check_is_set: Untyped"
+    | Untyped -> raise PartiallyUntyped
     | _ -> false
 
 let inner_type ty =
   match ty with
+    | TypePFun(t1,t2) -> TypeProd(t1,t2)
+    | TypeFun(t1,t2) -> TypeProd(t1,t2)
+    | TypeSequence(t) -> TypeProd(TypeBaseSet(Blast.INTEGER), t)
     | TypePowerset(t) -> t
+    | Untyped -> raise PartiallyUntyped
     | _ -> raise (NotPowerSet(ty))
 
 let get_dom ty =
-  match (super ty) with
-    | TypePowerset(TypeProd(ty1,_)) -> ty1
-    | _ -> raise (NotProduct(ty))
+  match ty with
+    | TypePFun(t1,t2) -> t1
+    | TypeFun(t1,t2) -> t1
+    | TypeSequence(t) -> TypeBaseSet(Blast.INTEGER)
+    | TypePowerset(TypeProd(t1,_)) -> t1
+    | Untyped -> raise PartiallyUntyped
+    | _ -> raise (NotRelation(ty))
 
 let get_ran ty =
-  match (super ty) with
-    | TypePowerset(TypeProd(_,ty2)) -> ty2
-    | _ -> raise (NotProduct(ty))
+  match ty with
+    | TypePFun(t1,t2) -> t2
+    | TypeFun(t1,t2) -> t2
+    | TypeSequence(t) -> t
+    | TypePowerset(TypeProd(_,t2)) -> t2
+    | Untyped -> raise PartiallyUntyped
+    | _ -> raise (NotRelation(ty))
 
+let is_integer_subset ty =
+  match ty with
+    | TypeNatSetRange(_)
+    | TypeBaseSet(NAT)
+    | TypeBaseSet(NATURAL)
+    | TypeBaseSet(NAT1)
+    | TypeBaseSet(NATURAL1)
+    | TypeBaseSet(INT)
+    | TypeBaseSet(INTEGER) -> true
+    | _ -> false
+
+(* All the expressions corresponding to the following subtypes might
+   be used as sequences. This distinction is a bit useless for
+   checking ("super ty" could be used) but for the extraction function
+   it avoids losing too much precise type information. *)
 let check_is_seq ty =
-  match (super ty) with
-    | TypePowerset(TypeProd(TypeBaseSet(INTEGER),_)) -> true
-    | Untyped -> invalid_arg "check_is_seq: Untyped"
+  match ty with
+    | TypeSequence(t) -> true
+    | TypePFun(t,_) when is_integer_subset t -> true
+    | TypeFun(t,_) when is_integer_subset t -> true
+    | TypePowerset(TypeProd(t,_)) when is_integer_subset t -> true
+    | Untyped -> raise PartiallyUntyped
     | _ -> false
 
 let seq_inner_type ty =
-  match (super ty) with
-    | TypePowerset(TypeProd(TypeBaseSet(INTEGER),t)) -> t
+  match ty with
+    | TypeSequence(t) -> t
+    | TypePFun(t1,t2) when is_integer_subset t1 -> t2
+    | TypeFun(t1,t2) when is_integer_subset t1 -> t2
+    | TypePowerset(TypeProd(t1,t2)) when is_integer_subset t1 -> t2
+    | Untyped -> raise PartiallyUntyped
     | _ -> raise (NotSequence(ty))
 
-let build_seq_type ty =
+let build_super_seq_type ty =
   TypePowerset(TypeProd(TypeBaseSet(INTEGER),ty))
+
+let build_seq_type ty=
+  TypeSequence(ty)
 
 let check_is_tree ty =
   match (super ty) with
@@ -128,18 +167,27 @@ let check_is_tree ty =
 				  )),
 		     _))
       -> true
-    | Untyped -> invalid_arg "check_is_tree: Untyped"
+    | Untyped -> raise PartiallyUntyped
     | _ -> false
 
-let tree_inner_type ty =
+let has_tree_path_type ty =
   match (super ty) with
-    | TypePowerset(TypeProd(
-		     TypePowerset(TypeProd(
-				    TypeBaseSet(INTEGER),
-				    TypeBaseSet(INTEGER)
-				  )),
-		     t))
-      -> t
+    | TypePowerset(TypeProd(TypeBaseSet(INTEGER), TypeBaseSet(INTEGER) )) ->
+	true
+    | TypePowerset(TypeProd(TypeBaseSet(INTEGER), Untyped ))
+    | TypePowerset(TypeProd(Untyped, TypeBaseSet(INTEGER) ))
+    | TypePowerset(TypeProd(Untyped, Untyped))
+    | TypePowerset(Untyped)
+    | Untyped -> raise PartiallyUntyped
+    | _ -> false
+
+
+let tree_inner_type ty =
+  match ty with
+    | TypePFun(t1,t2) when has_tree_path_type t1 -> t2
+    | TypeFun(t1,t2) when has_tree_path_type t1 -> t2
+    | TypePowerset(TypeProd(t1,t2)) when has_tree_path_type t1 -> t2
+    | Untyped -> raise PartiallyUntyped
     | _ -> raise (NotTree(ty))
 
 let build_tree_type ty =
