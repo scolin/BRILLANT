@@ -81,8 +81,8 @@ negativity of predicates.
   \begin{array}{rcl}
     \mathcal{T} & ::= & \text{Basic set}\\
     & | & i..j\\
-    & | & \mathcal{T} \rightarrow \mathcal{T}\\
-    & | & \mathcal{T} \nrightarrow \mathcal{T}\\
+    & | & \mathcal{T} \tfun \mathcal{T}\\
+    & | & \mathcal{T} \pfun \mathcal{T}\\
     & | & \mathcal{T} \times \mathcal{T}\\
     & | & \mathbb{P}(\mathcal{T})\\
     & | & seq(\mathcal{T})\\
@@ -383,6 +383,33 @@ The above rule allows for introducing abstract interpretation
 techniques (such as reasoning over intervals), but brings an unwelcome
 dependency of types over expressions. It might be simplified later on
 to provide a simpler typechecking (e.g. $\mathbb{P}(\mathbb{Z})$).
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
+          $\Gamma \vdash F': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_F\uparrow = \mathbb{P}(t_f)$}
+  \TrinaryInfC{$\Gamma \vdash E \pfun F: ?$ \fCenter%
+               $\Gamma \vdash E' \pfun F': \mathbb{P}(t_e \pfun t_f)$}
+\end{prooftree}
+
+The same goes for $\pfun, \pinj, \psurj, \pbij$.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
+          $\Gamma \vdash E': t_E$}
+  \AxiomC{$\Gamma \vdash F: ?$ \fCenter%
+          $\Gamma \vdash F': t_E$}
+  \AxiomC{$\vdash t_E\uparrow = \mathbb{P}(t_e) \land
+                  t_F\uparrow = \mathbb{P}(t_f)$}
+  \TrinaryInfC{$\Gamma \vdash E \tfun F: ?$ \fCenter%
+               $\Gamma \vdash E' \tfun F': \mathbb{P}(t_e \tfun t_f)$}
+\end{prooftree}
+
+The same goes for $\tfun, \tinj, \tsurj, \tbij$.
+
 
 \subsubsection{Ternary expressions}
 \label{sec:ternary-expressions}

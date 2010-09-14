@@ -407,7 +407,7 @@ let rec type_ExprBin tyenv binop e1 e2 =
 	    match super e1type, super e2type with
 	      | TypePowerset(ty1), TypePowerset(ty2) ->
 		  (ExprBin(binop, e1', e2'),
-		   TypePowerset(TypePFun(e1type, e2type)))
+		   TypePowerset(TypePFun(ty1, ty2)))
 	      | TypePowerset(_), _ ->
 		  raise (TypeMismatchExpr(e2, e2type, TypePowerset(e2type)))
 	      | _, _ ->
@@ -419,9 +419,9 @@ let rec type_ExprBin tyenv binop e1 e2 =
       | Bbop.TotalBij ->
 	  begin
 	    match super e1type, super e2type with
-	      | TypePowerset(_), TypePowerset(_) ->
+	      | TypePowerset(ty1), TypePowerset(ty2) ->
 		  (ExprBin(binop, e1', e2'),
-		   TypePowerset(TypeFun(e1type, e2type)))
+		   TypePowerset(TypeFun(ty1, ty2)))
 	      | TypePowerset(_), _ ->
 		  raise (TypeMismatchExpr(e2, e2type, TypePowerset(e2type)))
 	      | _, _ ->
