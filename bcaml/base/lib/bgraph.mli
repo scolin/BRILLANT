@@ -41,29 +41,5 @@ val prefixable_dependency : 'a * linkType * 'b -> bool
 (* MG A l'exterieur de lib/ *) 
 
 val dependedMachines : ('a * linkType * 'a) list -> 'a -> 'a list
-(*MG
 
-val from_list : 'a list -> 'a list
-
-val value_of_dep : linkType -> int
-val compare_edges : 'a * linkType * 'b -> 'c * linkType * 'd -> int
-
-val mem_edge : 'a list -> 'a -> bool
-val mem_node : ('a * 'b * 'a) list -> 'a -> bool
-
-
-val filter_dependency : ('a * 'b * 'c) list -> 'b -> ('a * 'b * 'c) list
-
-
-
-
-val partition : 'a list -> ('a -> bool) -> 'a list * 'a list
-val map : ('a -> 'b) -> 'a list -> 'b list
-
-
-
-
-val dependency_to_string : linkType -> string
-val edge_to_string : ('a -> string) -> 'a * linkType * 'a -> string
-
-*)
+val dot : ('a -> string) -> ('a * linkType * 'a) list -> string
