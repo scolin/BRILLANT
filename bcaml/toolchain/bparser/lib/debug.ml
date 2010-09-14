@@ -145,7 +145,6 @@ let affiche_debug t =
   | B_relation (str) -> af str
   | B_rel (str) -> af str
   | B_fnc (str) -> af str
-  | B_relcomp (str) -> af str
   | B_totalfunc (str) -> af str
   | B_totalsurject (str) -> af str
   | B_partialsurject (str) -> af str

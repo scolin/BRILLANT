@@ -2,12 +2,9 @@
 open Blast
 open Blast_mk
 open Bbop
-open Error
 
 exception End_expected of string
 
-
-let thisdebug s = (Error.debug s )
 
 let make_subst subst vend =
   match vend with
@@ -117,6 +114,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_dom
 %token <string>  B_cod
 %token <string>  B_ran
+%token <string>  B_iterate
 %token <string>  B_closure
 %token <string>  B_closureone
 %token <string>  B_card
