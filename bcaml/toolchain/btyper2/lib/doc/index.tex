@@ -1491,7 +1491,7 @@ easier rule to propose.
   \AxiomC{$\overline{\Gamma}, x:?, y:? \vdash S$ \fCenter%
           $\overline{\Gamma}, x:t_x, y:t_y \vdash S'$}
   \UnaryInfC{$\Gamma \vdash x \longleftarrow op(y) == S$ \fCenter%
-             $\Gamma, op:(x:t_x, y:t_y) \vdash x:t_x \longleftarrow op(y:t_y) == S'$}
+             $\Gamma \vdash x:t_x \longleftarrow op(y:t_y) == S'$}
 \end{prooftree}
 
 We need the interface of the operation later on for operations that
@@ -1521,55 +1521,54 @@ case the typing information about machine parameters come from the
 abstract machine (see the rule for the \B{REFINES} clause).
 
 \begin{prooftree}
-  \AxiomC{$\Gamma \vdash \text{clauses}$ \fCenter%
-          $\Gamma' \vdash \text{clauses}'$}
-  \UnaryInfC{$\Gamma \vdash \text{CONSTRAINTS } P...\text{clauses}$ \fCenter%
-             $\Gamma' \vdash \text{CONSTRAINTS } P'...\text{clauses}'$}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma' \vdash P'$}
+  \AxiomC{$\overline{\Gamma'} \vdash \text{clauses}$ \fCenter%
+          $\overline{\Gamma'} \vdash \text{clauses}'$}
+  \BinaryInfC{$\Gamma \vdash \text{CONSTRAINTS } P...\text{clauses}$ \fCenter%
+              $\Gamma' \vdash \text{CONSTRAINTS } P'...\text{clauses}'$}
 \end{prooftree}
 
+After having analysed the constraints, there are normally no untyped
+identifier in the environment, hence the removal of all untyped
+identifiers.
+
 \begin{prooftree}
-  \AxiomC{$\varnothing \vdash M$ \fCenter%
-          $\Gamma^M \vdash M'$}
   \AxiomC{$\Gamma \cup \Gamma^{Refines M} \vdash \text{clauses}$ \fCenter%
-          $\Gamma' \vdash \text{clauses}'$}
-  \BinaryInfC{$\Gamma \vdash \text{REFINES } M...\text{clauses}$ \fCenter%
+          $\Gamma' \cup \Gamma^{Refines M} \vdash \text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{REFINES } M...\text{clauses}$ \fCenter%
              $\Gamma' \vdash \text{REFINES } M'...\text{clauses}'$}
 \end{prooftree}
 
-The merging of type information should happen only for
-machine/refinement parameters. $\Gamma^{Refines M}$ are the variables
-that can be seen by a refinement of $M$. Note: it is not even sure the
-parameters of the refinement are binding variables but rather
-parameters bound by their first introduction at the abstract level.
-Note 2: in the pure context of rules, $\Gamma^M$ is normally empty
-(all binding variables have been typed). This is a notation trick.
+$M$ is supposed to have already been typed: then $\Gamma^{Refines M}$
+are the identifiers that can be seen by a refinement of $M$. Note: it
+is not even sure the parameters of the refinement are binding
+variables but rather parameters bound by their first introduction at
+the abstract level.
 
 \begin{prooftree}
-  \AxiomC{$\varnothing \vdash M$ \fCenter%
-          $\Gamma^M \vdash M'$}
   \AxiomC{$\Gamma \cup \Gamma^{Sees M} \vdash \text{clauses}$ \fCenter%
-          $\Gamma' \vdash \text{clauses}'$}
-  \BinaryInfC{$\Gamma \vdash \text{SEES } M...\text{clauses}$ \fCenter%
+          $\Gamma'\cup \Gamma^{Sees M} \ \vdash \text{clauses}'$}
+  \UnaryInfC{$\Gamma \vdash \text{SEES } M...\text{clauses}$ \fCenter%
              $\Gamma' \vdash \text{SEES } M'...\text{clauses}'$}
 \end{prooftree}
 
-$\Gamma^{Sees M}$ corresponds to $\Gamma^{M}$ restricted to the
-variables that can be seen outside of $M$ by a seeing machine. The
-approach is similar for \B{INCLUDES}, \B{IMPORTS}, \B{USES},
-\B{PROMOTES}, \B{EXTENDS}. \B{PROMOTES} limited to the operation it
-promotes, though. There is also an additional restriction if the
+$M$ is supposed to have been typed: then $\Gamma^{Sees M}$ are the
+identifiers usable by a machine seeing M. The approach is similar for
+\B{INCLUDES}, \B{IMPORTS}, \B{USES}, \B{PROMOTES},
+\B{EXTENDS}. \B{PROMOTES} is limited to the operation it promotes,
+though. There is also an additional restriction if the
 included/imported/etc machine has parameters.
 
 \begin{prooftree}
-  \AxiomC{$\varnothing \vdash M(x)$ \fCenter%
-          $\Gamma^M \vdash M'(x: t_x)$}
+  \AxiomC{$M(x: t_x)$}
   \AxiomC{$\Gamma \vdash E: ?$ \fCenter%
           $\Gamma \vdash E': t_E$}
   \AxiomC{$\Gamma \cup \Gamma^{Includes M} \vdash \text{clauses}$ \fCenter%
-          $\Gamma' \vdash \text{clauses}'$}
+          $\Gamma' \cup \Gamma^{Includes M} \vdash \text{clauses}'$}
   \RightLabel{$\vdash t_E\uparrow = t_x\uparrow$}
   \TrinaryInfC{$\Gamma \vdash \text{INCLUDES } M(E)...\text{clauses}$ \fCenter%
-             $\Gamma' \vdash \text{INCLUDES } M'(E')...\text{clauses}'$}
+               $\Gamma' \vdash \text{INCLUDES } M(E')...\text{clauses}'$}
 \end{prooftree}
 
 For renamed machines, typing information does not change, only the
@@ -1577,9 +1576,11 @@ names of variables (normally declared sets are not renamed, etc).
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash S$ \fCenter%
-          $\Gamma \vdash S$}
-  \UnaryInfC{$\Gamma \vdash \text{SETS } S...\text{clauses}$ \fCenter%
-             $\Gamma \vdash \text{SETS } S...\text{clauses}'$}
+          $\Gamma, S: Sort \vdash S$}
+  \AxiomC{$\Gamma, S: Sort \vdash \text{clauses}$ \fCenter%
+          $\Gamma', S: Sort \vdash \text{clauses}'$}
+  \BinaryInfC{$\Gamma \vdash \text{SETS } S...\text{clauses}$ \fCenter%
+              $\Gamma' \vdash \text{SETS } S...\text{clauses}'$}
 \end{prooftree}
 
 This rule does not seem to do anything: it actually updates the
@@ -1590,7 +1591,7 @@ values of type $S$.
 
 \begin{prooftree}
   \AxiomC{$\Gamma, c:? \vdash \text{clauses}$ \fCenter%
-          $\Gamma, c:t_c \vdash \text{clauses}'$}
+          $\Gamma', c:t_c \vdash \text{clauses}'$}
   \UnaryInfC{$\Gamma \vdash \text{CONCRETE\_CONSTANTS } c ...\text{clauses}$ \fCenter%
              $\Gamma' \vdash \text{CONCRETE\_CONSTANTS } c:t_c ...\text{clauses}'$}
 \end{prooftree}
@@ -1604,28 +1605,33 @@ and not explicitly in the \B{PROPERTIES} clause.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash P$ \fCenter%
-          $\Gamma'' \vdash P'$}
-  \AxiomC{$\Gamma'' \vdash \text{clauses}$ \fCenter%
-          $\Gamma' \vdash \text{clauses}'$}
+          $\Gamma' \vdash P'$}
+  \AxiomC{$\overline{\Gamma'} \vdash \text{clauses}$ \fCenter%
+          $\overline{\Gamma'} \vdash \text{clauses}'$}
   \BinaryInfC{$\Gamma \vdash \text{PROPERTIES } P ...\text{clauses}$ \fCenter%
               $\Gamma' \vdash \text{PROPERTIES } P' ...\text{clauses}'$}
 \end{prooftree}
 
+As for constraints, once properties have been analysed, there should
+be no more untyped identifier in the environment.
+
 \begin{prooftree}
+  \AxiomC{$\Gamma \vdash V$ \fCenter%
+          $\Gamma \vdash V'$}
   \AxiomC{$\Gamma \vdash \text{clauses}$ \fCenter%
           $\Gamma \vdash \text{clauses}'$}
-  \UnaryInfC{$\Gamma \vdash \text{VALUES } V ...\text{clauses}$ \fCenter%
-              $\Gamma \vdash \text{VALUES } V ...\text{clauses}$}
+  \BinaryInfC{$\Gamma \vdash \text{VALUES } V ...\text{clauses}$ \fCenter%
+              $\Gamma \vdash \text{VALUES } V' ...\text{clauses}$}
 \end{prooftree}
 
-This clause does not infer anything : at the time of valueing concrete
+This clause does not infer anything : at the time of valuing concrete
 constants, their type, coming either from an abstraction or from an
 imported machine, \emph{must} be known. Hence it is more like a
 typechecking clause.
 
 \begin{prooftree}
   \AxiomC{$\Gamma, x:? \vdash \text{clauses}$ \fCenter%
-          $\Gamma, x:t_x \vdash \text{clauses}'$}
+          $\Gamma', x:t_x \vdash \text{clauses}'$}
   \UnaryInfC{$\Gamma \vdash \text{ABSTRACT\_VARIABLES } x ...\text{clauses}$ \fCenter%
              $\Gamma' \vdash \text{ABSTRACT\_VARIABLES } x:t_x ...\text{clauses}'$}
 \end{prooftree}
@@ -1635,12 +1641,14 @@ variables'' here either.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash I$ \fCenter%
-          $\Gamma'' \vdash I'$}
-  \AxiomC{$\Gamma'' \vdash \text{clauses}$ \fCenter%
-          $\Gamma' \vdash \text{clauses}'$}
+          $\Gamma' \vdash I'$}
+  \AxiomC{$\overline{\Gamma'} \vdash \text{clauses}$ \fCenter%
+          $\overline{\Gamma'} \vdash \text{clauses}'$}
   \BinaryInfC{$\Gamma \vdash \text{INVARIANT } I ...\text{clauses}$ \fCenter%
               $\Gamma' \vdash \text{INVARIANT } I' ...\text{clauses}'$}
 \end{prooftree}
+
+After analysis of the invariant, no more untyped identifier.
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash P$ \fCenter%
@@ -1669,9 +1677,9 @@ operations).
 
 \begin{prooftree}
   \AxiomC{$\Gamma \vdash op: ?$ \fCenter%
-          $\Gamma, op:t_{op} \vdash op': t_{op}$}
+          $\Gamma \vdash op': t_{op}$}
   \AxiomC{$\Gamma, op:t_{op} \vdash \text{clauses}$ \fCenter%
-          $\Gamma \vdash \text{clauses}'$}
+          $\Gamma, op:t_{op} \vdash \text{clauses}'$}
   \BinaryInfC{$\Gamma \vdash \text{LOCAL\_OPERATIONS }
                       op...
                       \text{clauses}$ \fCenter%
