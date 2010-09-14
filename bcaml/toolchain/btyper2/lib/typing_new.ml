@@ -490,7 +490,13 @@ let rec type_ExprBin tyenv binop e1 e2 =
 	  end
 
       | Bbop.InterSets
-      | Bbop.UnionSets -> invalid_arg "In being implemented"
+      | Bbop.UnionSets ->
+	  if check_is_set e1type then
+	    if types_correspond e1type e2type
+(* FIXME: the choice of e1 is purely arbitrary here *)
+	    then (ExprBin(binop, e1', e2'), e1type)
+	    else raise (TypeMismatchExpr(e2, e2type, e1type))
+	  else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
 
       | Bbop.SetMinus ->
 	  if check_is_set e1type then
@@ -506,8 +512,35 @@ let rec type_ExprBin tyenv binop e1 e2 =
 	      else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
 	    else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
 
-      | Bbop.RelProd
-      | Bbop.ParallelComp
+      | Bbop.RelProd ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(TypeProd(domty1,ranty1)),
+		TypePowerset(TypeProd(domty2,ranty2)) ->
+		  if types_correspond domty1 domty2
+		  then (ExprBin(binop, e1', e2'),
+			TypePowerset(TypeProd(domty1,(TypeProd(ranty1, ranty2)))))
+		  else raise (TypeMismatchExpr(e2, e2type, TypePowerset(TypeProd(domty1,ranty2))))
+	      | TypePowerset(TypeProd(domty1,_)), _ ->
+		  raise (TypeMismatchExpr(e2, e2type, TypePowerset(TypeProd(domty1,e2type))))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypeProd(e1type, e1type))))
+	  end
+
+      | Bbop.ParallelComp ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(TypeProd(domty1,ranty1)),
+		TypePowerset(TypeProd(domty2,ranty2)) ->
+		  (ExprBin(binop, e1', e2'),
+		   TypePowerset(TypeProd((TypeProd(domty1, domty2),
+					  TypeProd(ranty1, ranty2)))) )
+	      | TypePowerset(TypeProd(_,_)), _ ->
+		  raise (TypeMismatchExpr(e2, e2type, TypePowerset(TypeProd(e2type, e2type))))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypeProd(e1type, e1type))))
+	  end
+
       | Bbop.Image
 
       | Bbop.Prj1
