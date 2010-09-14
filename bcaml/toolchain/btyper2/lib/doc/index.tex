@@ -346,8 +346,17 @@ context. In type theory, this corresponds to polymorphism.
 \label{sec:unary-expressions}
 
 \begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x: t_x$}
+  \UnaryInfC{$\Gamma \vdash x_0: ?$ \fCenter%
+             $\Gamma' \vdash x_0: t_x$}
+\end{prooftree}
+
+If $x_0$, or x\$0, is referenced/used, then it must be typeable.
+
+\begin{prooftree}
   \AxiomC{$\overline{\Gamma} \vdash P$ \fCenter%
-          $\overline{\Gamma}' \vdash P'$}
+          $\overline{\Gamma} \vdash P'$}
   \UnaryInfC{$\Gamma \vdash bool(P): ?$ \fCenter%
              $\Gamma' \vdash bool(P'): \mathbb{B}$}
 \end{prooftree}
@@ -995,8 +1004,6 @@ The type $t_T$ might also be an alternative.
 \subsubsection{Ternary expressions}
 \label{sec:ternary-expressions}
 
-%TODO: sons (one of the only ternary expressions)
-
 \begin{prooftree}
   \AxiomC{$\overline{\Gamma} \vdash T: ?$ \fCenter%
           $\overline{\Gamma} \vdash T': t_T$}
@@ -1181,7 +1188,7 @@ the other side are merged as $x: \mathbb{Z}$, for instance.
 
 \begin{prooftree}
   \AxiomC{$\Gamma, x:? \vdash S$ \fCenter%
-          $\Gamma, x:t_x \vdash S'$}
+          $\Gamma', x:t_x \vdash S'$}
   \UnaryInfC{$\Gamma \vdash @x.S$ \fCenter%
              $\Gamma' \vdash @x:t_x.S'$}
 \end{prooftree}
@@ -1403,13 +1410,84 @@ This rule looks more like a hack, but hopefully it gets the idea across.
 Both of these rules follow the pattern of other assignment-like
 substitutions, see above.
 
-%%TODO: stopped here
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma' \vdash P'$}
+  \UnaryInfC{$\Gamma \vdash x :(P)$ \fCenter%
+              $\Gamma' \vdash x :(P')$}
+\end{prooftree}
+
+This rule can be extended for several variables.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma, x:? \vdash S$ \fCenter%
+          $\Gamma', x:t_x \vdash S'$}
+  \UnaryInfC{$\Gamma \vdash
+                \text{VAR } x \text{ IN } S \text{ END}$ \fCenter%
+             $\Gamma' \vdash
+                \text{VAR } x:t_x \text{ IN } S' \text{ END}$}
+\end{prooftree}
+
+This rule can be extended for several bound variables.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma'' \vdash S'$}
+  \AxiomC{$\Gamma'' \vdash T$ \fCenter%
+          $\Gamma' \vdash T'$}
+  \BinaryInfC{$\Gamma \vdash S ; T$ \fCenter%
+              $\Gamma' \vdash S'; T'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{Type information about $op$ is to be used}
+  \UnaryInfC{$\Gamma \vdash x \longleftarrow op(y)$ \fCenter%
+             $\Gamma' \vdash x \longleftarrow op(y)$}
+\end{prooftree}
+
+This rule is a bit specific : one should used the typing information
+\emph{already} available about $op$ to infer or check the types of $x$
+and $y$. It can of course be extended to several variables.
+
+\begin{prooftree}
+  \AxiomC{$
+    \left\{
+      \begin{array}{l}
+        \Gamma \vdash P \fCenter \Gamma^1 \vdash P'\\
+        \Gamma \vdash S \fCenter \Gamma^2 \vdash S'\\
+        \Gamma \vdash I \fCenter \Gamma^3 \vdash I'\\
+      \end{array}
+    \right.$}
+  \AxiomC{$\Gamma \vdash V$ \fCenter%
+          $\Gamma \vdash V':t_V$}
+  \AxiomC{$t_V\uparrow = \mathbb{Z}$}
+  \TrinaryInfC{$\Gamma \vdash
+                \text{WHILE } P
+                \text{ DO } S
+                \text{ INVARIANT } I
+                \text{ VARIANT } V
+                \text{ END}$ \fCenter%
+             $\Gamma^{1 \cup 2 \cup 3} \vdash ... P' ... S' ... I' ... V'$}
+\end{prooftree}
+
+$\Gamma^{1 \cup 2 \cup 3}$ corresponds to a merging of type
+information, as in some previous rules. There might be a slightly
+easier rule to propose.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \AxiomC{$\Gamma \vdash T$ \fCenter%
+          $\Gamma'' \vdash T'$}
+  \AxiomC{$\Gamma'$ and $\Gamma''$ agree}
+  \TrinaryInfC{$\Gamma \vdash S \| T$ \fCenter%
+               $\Gamma' \cup \Gamma'' \vdash S' \| T'$}
+\end{prooftree}
 
 \subsection{Machine clauses}
 \label{sec:machine-clauses}
 
-
-
+%TODO: stopped here
 
 \end{document}
 
