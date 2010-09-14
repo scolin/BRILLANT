@@ -1122,13 +1122,164 @@ substitutions, from which we deduce typing rules for usual substitutions.
              $\Gamma \vdash \text{skip}$}
 \end{prooftree}
 
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x: t_x$}
+  \AxiomC{$\vdash t_x\uparrow = t_E\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash x := E$ \fCenter%
+               $\Gamma \vdash x := E'$}
+\end{prooftree}
 
-%TODO: stopped here
+This rule can be extended for multiple substitutions.
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \UnaryInfC{$\Gamma, x:? \vdash x := E$ \fCenter%
+             $\Gamma, x:t_E \vdash x := E'$}
+\end{prooftree}
+
+In the rare case when $x$ is still untyped (as in output parameters of
+an operation), then $x$ takes the $t_E$ type, as shown in the rule
+above. This rule can be extended for multiple substitutions.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma'' \vdash P'$}
+  \AxiomC{$\Gamma'' \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \BinaryInfC{$\Gamma \vdash P | S$ \fCenter%
+              $\Gamma' \vdash P' | S'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \AxiomC{$\Gamma \vdash T$ \fCenter%
+          $\Gamma'' \vdash T'$}
+  \AxiomC{$\Gamma'$ and $\Gamma''$ agree}
+  \TrinaryInfC{$\Gamma \vdash S [] T$ \fCenter%
+              $\Gamma' \cup \Gamma'' \vdash S' [] T'$}
+\end{prooftree}
+
+By ``agree'', we mean that the new typing information added to
+$\Gamma$ into $\Gamma'$ and $\Gamma''$ do not contradict each
+other. If they do not, the result is that the new typing information
+is merged together: $x: \mathbb{N}$ on one side and $x: \mathbb{Z}$ on
+the other side are merged as $x: \mathbb{Z}$, for instance.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash P$ \fCenter%
+          $\Gamma'' \vdash P'$}
+  \AxiomC{$\Gamma'' \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \BinaryInfC{$\Gamma \vdash P \Longrightarrow S$ \fCenter%
+              $\Gamma' \vdash P' \Longrightarrow S'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma, x:? \vdash S$ \fCenter%
+          $\Gamma, x:t_x \vdash S'$}
+  \UnaryInfC{$\Gamma \vdash @x.S$ \fCenter%
+              $\Gamma' \vdash @x:t_x.S'$}
+\end{prooftree}
+
+The reason why untyped variables are not removed above, is because
+there might be a nesting of unbounded choices (e.g. $@x.@y.S$). Here
+again, it is possible to extend this rule for several binding
+identifiers.
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \AxiomC{$\Gamma \vdash T$ \fCenter%
+          $\Gamma'' \vdash T'$}
+  \AxiomC{$\Gamma'$ and $\Gamma''$ agree}
+  \TrinaryInfC{$\Gamma \vdash S \| T$ \fCenter%
+              $\Gamma' \cup \Gamma'' \vdash S' \| T'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma'' \vdash S'$}
+  \AxiomC{$\Gamma'' \vdash T$ \fCenter%
+          $\Gamma' \vdash T'$}
+  \BinaryInfC{$\Gamma \vdash S ; T$ \fCenter%
+              $\Gamma' \vdash S'; T'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \UnaryInfC{$\Gamma \vdash S\hat{\phantom{a}}$ \fCenter%
+              $\Gamma' \vdash S'\hat{\phantom{a}}$}
+\end{prooftree}
+
+The rules above are notably different from the rules for expressions:
+this is because there is less a need to infer the type of identifiers
+and more a need to propagate this information.
 
 \subsubsection{Usual substitutions}
 \label{sec:usual-substitutions}
 
+\begin{prooftree}
+  \AxiomC{$\Gamma \vdash S$ \fCenter%
+          $\Gamma' \vdash S'$}
+  \UnaryInfC{$\Gamma \vdash \text{BEGIN} S \text{END}$ \fCenter%
+              $\Gamma' \vdash \text{BEGIN} S' \text{END}$}
+\end{prooftree}
 
+\begin{prooftree}
+  \AxiomC{}
+  \UnaryInfC{$\Gamma \vdash \text{skip}$ \fCenter%
+             $\Gamma \vdash \text{skip}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x: t_x$}
+  \AxiomC{$\vdash t_x\uparrow = t_E\uparrow$}
+  \TrinaryInfC{$\Gamma \vdash x := E$ \fCenter%
+               $\Gamma \vdash x := E'$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \UnaryInfC{$\Gamma, x:? \vdash x := E$ \fCenter%
+             $\Gamma, x:t_E \vdash x := E'$}
+\end{prooftree}
+
+See Sect.~\ref{sec:gsl} for details about both of these rules.
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash f: ?$ \fCenter%
+          $\overline{\Gamma} \vdash f: t_f$}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x': t_x$}
+  \AxiomC{$\overline{\Gamma} \vdash E: ?$ \fCenter%
+          $\overline{\Gamma} \vdash E': t_E$}
+  \RightLabel{$
+    \left\{
+    \begin{array}{l}
+      t_x\uparrow = t_U\\
+      t_E\uparrow = t_V\\
+      t_f\uparrow = \mathbb{P}(t_U \times t_V)
+    \end{array}
+    \right.$}
+  \TrinaryInfC{$\Gamma \vdash f(x) := E$ \fCenter%
+               $\Gamma \vdash f(x') := E'$}
+\end{prooftree}
+
+In this particular instance, $f$ is necessarily an identifier, and the
+types of all elements should be inferable. This can be extended to a
+function with several parameters.
+
+%TODO: stopped here
 
 
 \subsection{Machine clauses}
