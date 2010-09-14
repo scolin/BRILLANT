@@ -281,33 +281,6 @@ struct
 
 end
 
-let type_id tyenv = function
-  | Id(i) ->
-      let found_type =
-	try Typing_env.assoc tyenv i
-	with Not_found -> raise (UntypedId(Id(i)))
-      in
-	IdTy(Id(i), found_type)
-  | IdTy(i, ty) ->
-      let subpath =
-	match i with
-	  | Id(p) -> p
-	  | IdTy(_) -> invalid_arg "type_id:IdTy: doubly typed"
-      in
-      let found_type =
-	try Typing_env.assoc tyenv subpath
-	with Not_found ->
-(* FIXME: insert the name of the id in the error message *)
-	  invalid_arg "type_id:IdTy: should at least appear in tyenv"
-      in
-	if types_correspond ty found_type then IdTy(i, ty)
-	else
-	  if found_type = Untyped then IdTy(i, ty)
-	  else raise (TypeEnvMismatch(subpath, ty, found_type))
-
-
-let type_ids tyenv ids = List.map (type_id tyenv) ids
-
 let remove_typed_from_untyped_list tyenv pid_list =
   let rec aux_remove_typed_untyped acc left_paths =
     match left_paths with
