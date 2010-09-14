@@ -43,6 +43,7 @@ let value_of clause=
     | VariablesConcrete(_) -> 9
     | VariablesAbstract(_) -> 9
     | VariablesHidden(_) -> 9
+    | Variant(_) -> 10
     | Invariant(_) -> 10
     | Assertions(_) -> 10
     | Initialisation(_) -> 11
@@ -58,7 +59,36 @@ let value_of clause=
    The clauses are supposed to be in the right order.
 *)
 
-let refinement = ref true
+(*
+  "Type synthesis in B and the translation of B to PVS" Bodeveix, Filali
+  section 4.2
+*)
+
+let rec super ty =
+  match ty with
+    | TypeNatSetRange _ -> TypeBaseSet(INTEGER)
+    | TypeIdentifier i -> ty
+    | TypeBaseSet s -> TypeBaseSet(super_setName s)
+    | TypePFun(ty1,ty2) ->
+	TypePowerset(TypeProd(super ty1, super ty2))
+    | TypeFun(ty1,ty2) ->
+	TypePowerset(TypeProd(super ty1, super ty2))
+    | TypeSequence(ty) ->
+	TypePowerset(TypeProd(TypeBaseSet(INTEGER), super ty))
+    | TypeProd(ty1,ty2) ->
+	TypeProd(super ty1, super ty2)
+    | TypePowerset(t) -> TypePowerset(super t)
+    | Untyped -> ty
+and super_setName s =
+  match s with
+   | NAT
+   | NATURAL
+   | NAT1
+   | NATURAL1
+   | INT
+   | INTEGER -> INTEGER
+   | STRING -> STRING
+   | BOOL -> BOOL
 
 (*
 let rec type_amn (given_types, type_assocs) = function
