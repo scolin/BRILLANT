@@ -34,6 +34,22 @@ let value_of clause=
     | Operations(_) -> 11
 
 
+(*FIXME: put the 3 following functions in Tytools *)
+
+(* This confirms that cartesian product is left-associative *)
+let rec types_of_prod = function
+  | TypeProd(t1, t2) -> (types_of_prod t1)@[t2]
+  | t -> [t]
+
+let rec rev_prod_of_types = function
+  | [] -> invalid_arg "prod_of_types"
+  | [ty] -> ty
+  | ty::othertys -> TypeProd(rev_prod_of_types othertys, ty)
+
+(* Building the cartesian product from a list is a bit weird *)
+let prod_of_types types_list = rev_prod_of_types (List.rev types_list)
+
+
 (* "Type synthesis in B and the translation of B to PVS" Bodeveix,
    Filali section 4.2. The subdirectory doc/ contains the listing of
    explicit rules, to the best it could be deduced from the paper.
@@ -53,6 +69,34 @@ let negate_atomic_predicate = function
   | Bbop.Greater -> Bbop.LessEqual
   | Bbop.GreaterEqual -> Bbop.Less
   | _ -> invalid_arg "negate_atomic_predicate"
+
+
+
+let type_id_in tyenv id set_type =
+  let e2_elt_type =
+    try inner_type set_type
+      (* FIXME: No way to give more information for the error at the moment *)
+    with (NotPowerSet(_) as exc) -> raise exc
+  in
+  let id_path = path_of_id id in
+    if Typing_env.mem tyenv id_path then
+      try
+	match (Typing_env.assoc tyenv id_path) with
+	  | Untyped -> Typing_env.replace tyenv (id_path, e2_elt_type)
+	  | someType ->
+	      (* Looks like it was already typed. Does it match ? *)
+	      if types_correspond someType e2_elt_type
+	      then tyenv
+	      else raise (TypeMismatch(id_path, someType, e2_elt_type))
+      with Not_found -> assert false
+    else invalid_arg ("type_id_in:" ^ (Id_acc.name_of id) ^ ": untyped not in typing environment")
+
+
+let type_id_included tyenv id set_type =
+  type_id_in tyenv id (TypePowerset(set_type))
+
+
+let type_id_equal = type_id_included
 
 
 (* The (pos,neg) parameter corresponds to the env_ty pairing in the
@@ -140,22 +184,29 @@ let rec type_pred tyenv (pos,neg) = function
 		  else raise (TypeMismatchExpr(expr2, e2type, TypeBaseSet(Blast.INTEGER)))
 		else raise (TypeMismatchExpr(expr1, e1type, TypeBaseSet(Blast.INTEGER)))
 
-	  | Bbop.Equal ->
-(* FIXME: add pos to tyenv here *)
-	      let (tyenv', expr1', expr2') = type_annotation_eq tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
+	  | Bbop.Equal
 	  | Bbop.SubSet
-	  | Bbop.StrictSubSet ->
-(* FIXME: add pos to tyenv here *)
-	      let (tyenv', expr1', expr2') = type_annotation_subset tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
+	  | Bbop.StrictSubSet
 	  | Bbop.In ->
-(* FIXME: add pos to tyenv here *)
-	      let (tyenv', expr1', expr2') = type_annotation_in tyenv expr1 expr2 in
+	      let annotation_function =
+		match atom_op with
+		  | Bbop.Equal -> type_annotation_eq
+		  | Bbop.SubSet
+		  | Bbop.StrictSubSet -> type_annotation_subset
+		  | Bbop.In -> type_annotation_in
+	      in
+	      let full_tyenv =
+		List.fold_left
+		  (fun tenv p -> Typing_env.add tenv (p, Untyped))
+		  tyenv
+		  pos
+	      in
+	      let (tyenv', expr1', expr2') =
+		annotation_function full_tyenv expr1 expr2
+	      in
 		(PredAtom(atom_op, expr1', expr2'),
 		 tyenv')
+
 (* For the negations, we use the equivalent negated formulation and rebuild the original NotSomething once it has been typed *)
 	  | Bbop.NotEqual
 	  | Bbop.NotSubSet
@@ -180,23 +231,167 @@ let rec type_pred tyenv (pos,neg) = function
   | SubstApply(_) ->
        invalid_arg "type_pred:SubstApply: irrelevant"
 
+and type_annotation_in tyenv expr1 expr2 =
+  let (expr2', e2type) = type_expr tyenv expr2 in
+    match expr1 with
+      | ExprId(id) ->
+	  (type_id_in tyenv id e2type,
+	   expr1,
+	   expr2')
+      | ExprNuplet(exprs) ->
+	  (* expr2 thus has a cartesian product type *)
+	  let e2_separate_types = types_of_prod e2type in
+	  let rec match_in_types sub_exprs set_types updated_env rev_updated_nuplet =
+	    match (sub_exprs, set_types) with
+	      | ([], []) -> (updated_env, List.rev rev_updated_nuplet)
+	      | ([], _)
+	      | (_, []) -> raise (ArityError(expr1, expr2))
+	      | (sub_expr::other_exprs, set_type::other_types) ->
+		  begin
+		  (* Now sub_expr is supposed to be "in" sub_type *)
+		  match sub_expr with
+		    | ExprId(id) -> (* annotating case, but in a n-uple (does not appear in the ref'ed paper, though *)
+			let new_tyenv = type_id_in updated_env id set_type in
+			  match_in_types other_exprs other_types new_tyenv (sub_expr::rev_updated_nuplet)
+(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
+		    | not_an_exprid -> (* typechecking case, in a n-uple *)
+			let (not_exprid', not_exprid_type) = type_expr tyenv not_an_exprid in
+			let inner_set_type =
+			  try inner_type set_type
+			    (* FIXME: No way to give more information for the error at the moment *)
+			  with (NotPowerSet(_) as exc) -> raise exc
+			in
+			  if types_correspond not_exprid_type inner_set_type
+			  then match_in_types other_exprs other_types updated_env (not_exprid'::rev_updated_nuplet)
+			  else raise (TypeMismatchExpr(not_an_exprid, not_exprid_type, inner_set_type))
+		  end
+	  in
+	  let (tyenv', nuples) = match_in_types exprs e2_separate_types tyenv [] in
+	    (tyenv',
+	     ExprNuplet(nuples),
+	     expr2')
+(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
+      | _ ->
+	  let (expr1', e1type) = type_expr tyenv expr1 in
+	  let e2_elt_type =
+	    try inner_type e2type
+	      (* FIXME: No way to give more information for the error at the moment *)
+	    with (NotPowerSet(_) as exc) -> raise exc
+	  in
+	    if types_correspond e1type e2_elt_type
+	    then (tyenv, expr1', expr2')
+	    else raise (TypeMismatchExpr(expr1, e1type, e2_elt_type))
+
+and type_annotation_subset tyenv expr1 expr2 =
+  let (expr2', e2type) = type_expr tyenv expr2 in
+  let () = if not (check_is_set e2type) then invalid_arg "type_annotation_subset: right-hand side not a set" in
+    match expr1 with
+(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
+      | ExprId(id) ->
+	  (type_id_included tyenv id e2type,
+	   expr1,
+	   expr2')
+      | _ ->
+	  let (expr1', e1type) = type_expr tyenv expr1 in
+	    if types_correspond e1type e2type
+	    then (tyenv, expr1', expr2')
+	    else raise (TypeMismatchExpr(expr1, e1type, e2type))
+
+and type_annotation_eq tyenv expr1 expr2 =
+  let (expr1', e1type) = type_expr tyenv expr1
+  and (expr2', e2type) = type_expr tyenv expr2 in
+    match (expr1', expr2') with
+      | ExprId(id1), ExprId(id2) ->
+	  if e1type = Untyped then
+	    if e2type = Untyped then raise (UntypedId(id2))
+	    else (type_id_equal tyenv id1 e2type,
+		  expr1,
+		  expr2)
+	  else
+	    if e2type = Untyped then
+	      (type_id_equal tyenv id2 e1type,
+	       expr1,
+	       expr2)
+	    else
+	      if types_correspond e1type e2type
+	      then (tyenv, expr1, expr2)
+	      else raise (TypeMismatch(path_of_id id1, e1type, e2type))
+(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
+      | ExprId(id1), _ ->
+	  if e1type = Untyped then
+	    if e2type = Untyped then raise (UntypedExpr(expr2))
+	    else (type_id_equal tyenv id1 e2type,
+		  expr1,
+		  expr2)
+	  else
+	    if types_correspond e1type e2type
+	    then (tyenv, expr1, expr2')
+	    else raise (TypeMismatch(path_of_id id1, e1type, e2type))
+      | _, ExprId(id2) ->
+	  if e2type = Untyped then
+	    if e1type = Untyped then raise (UntypedExpr(expr1))
+	    else (type_id_equal tyenv id2 e1type,
+		  expr1',
+		  expr2)
+	  else
+	    if types_correspond e1type e2type
+	    then (tyenv, expr1', expr2)
+	    else raise (TypeMismatch(path_of_id id2, e2type, e1type))
+      | _, _ ->
+	  if types_correspond e1type e2type
+	  then (tyenv, expr1', expr2')
+	  else raise (TypeMismatchExpr(expr1, e1type, e2type))
+
+and type_expr tyenv = function
+  | Blast.ExprParen(e) ->
+      let (e', etype) = type_expr tyenv e in
+	(ExprParen(e'), etype)
+
+ (* Note: the following code should be changed, would we want to
+    annotate all ids, not only those at binding locations *)
+
+  | Blast.ExprId(id) ->
+      begin
+	match (type_id tyenv id) with
+	  | IdTy(_, ty) -> (ExprId(id), ty)
+	  | _ -> assert false
+      end
+  | Blast.ExprFunCall(efun, el) ->
+      let (efun', efuntype) = type_expr tyenv efun
+      and el', eltypes' = List.split (List.map (type_expr tyenv) el) in
+	begin
+	  match (super efuntype) with
+	    | TypePowerset(TypeProd(ty1, ty2)) ->
+		let efun_argtype = prod_of_types eltypes' in
+		  if super efun_argtype = ty1
+		  then (ExprFunCall(efun',el'), ty2)
+		  else raise (TypeMismatchExpr(ExprNuplet(el'), efun_argtype, ty1))
+	    | _ -> raise (NotFunType(efun, efuntype))
+	end
+
+  | Blast.ExprBin(binop, e1, e2) ->
+      type_ExprBin tyenv binop e1 e2
+  | _ -> invalid_arg "In being implemented"
 
 
-(* This confirms that cartesian product is left-associative *)
-let rec types_of_prod = function
-  | TypeProd(t1, t2) -> (types_of_prod t1)@[t2]
-  | t -> [t]
+(*
+FIXME: do for these expressions
+  | Blast.ExprUn  of Bbop.op1 * expr
+  | Blast.ExprSeq of exprSeq
+  | Blast.ExprSet of exprSet
+  | Blast.RelSet of expr * expr
+  | Blast.RelSeqComp of expr * expr
+  | Blast.ExprNumber of number
+  | Blast.ExprString of string
+  | Blast.ExprNuplet of expr list
+  | Blast.ExprSIGMA of id list * predicate * expr
+  | Blast.ExprPI of id list * predicate * expr
+  | Blast.ExprLambda of id list * predicate * expr
+  | Blast.ExprBool of predicate (* bool() *)
+   | Blast.ExprBoolConstant of boolConstant
+*)
 
-let rec rev_prod_of_types = function
-  | [] -> invalid_arg "prod_of_types"
-  | [ty] -> ty
-  | ty::othertys -> TypeProd(rev_prod_of_types othertys, ty)
-
-(* Building the cartesian product from a list is a bit weird *)
-let prod_of_types types_list = rev_prod_of_types (List.rev types_list)
-
-
-let rec type_ExprBin tyenv binop e1 e2 =
+and type_ExprBin tyenv binop e1 e2 =
   let (e1', e1type) = type_expr tyenv e1
   and (e2', e2type) = type_expr tyenv e2 in
     match binop with
@@ -518,191 +713,3 @@ let rec type_ExprBin tyenv binop e1 e2 =
 		TypeBaseSet(INTEGER))
 	  else raise (NotSequenceExpr(e2, e2type))
 	  else raise (NotTreeExpr(e1, e1type))
-
-(* let type_expr tyenv expr = (expr, Untyped) *)
-and type_expr tyenv = function
-  | Blast.ExprParen(e) ->
-      let (e', etype) = type_expr tyenv e in
-	(ExprParen(e'), etype)
-
- (* Note: the following code should be changed, would we want to
-    annotate all ids, not only those at binding locations *)
-
-  | Blast.ExprId(id) ->
-      begin
-	match (type_id tyenv id) with
-	  | IdTy(_, ty) -> (ExprId(id), ty)
-	  | _ -> assert false
-      end
-  | Blast.ExprFunCall(efun, el) ->
-      let (efun', efuntype) = type_expr tyenv efun
-      and el', eltypes' = List.split (List.map (type_expr tyenv) el) in
-	begin
-	  match (super efuntype) with
-	    | TypePowerset(TypeProd(ty1, ty2)) ->
-		let efun_argtype = prod_of_types eltypes' in
-		  if super efun_argtype = ty1
-		  then (ExprFunCall(efun',el'), ty2)
-		  else raise (TypeMismatchExpr(ExprNuplet(el'), efun_argtype, ty1))
-	    | _ -> raise (NotFunType(efun, efuntype))
-	end
-
-  | Blast.ExprBin(binop, e1, e2) ->
-      type_ExprBin tyenv binop e1 e2
-  | _ -> invalid_arg "In being implemented"
-
-
-(*
-  | Blast.ExprUn  of Bbop.op1 * expr
-  | Blast.ExprSeq of exprSeq
-  | Blast.ExprSet of exprSet
-  | Blast.RelSet of expr * expr
-  | Blast.RelSeqComp of expr * expr
-  | Blast.ExprNumber of number
-  | Blast.ExprString of string
-  | Blast.ExprNuplet of expr list
-  | Blast.ExprSIGMA of id list * predicate * expr
-  | Blast.ExprPI of id list * predicate * expr
-  | Blast.ExprLambda of id list * predicate * expr
-  | Blast.ExprBool of predicate (* bool() *)
-   | Blast.ExprBoolConstant of boolConstant
-*)
-
-let type_id_in tyenv id set_type =
-  let e2_elt_type =
-    try inner_type set_type
-      (* FIXME: No way to give more information for the error at the moment *)
-    with (NotPowerSet(_) as exc) -> raise exc
-  in
-  let id_path = path_of_id id in
-    if Typing_env.mem tyenv id_path then
-      try
-	match (Typing_env.assoc tyenv id_path) with
-	  | Untyped -> Typing_env.replace tyenv (id_path, e2_elt_type)
-	  | someType ->
-	      (* Looks like it was already typed. Does it match ? *)
-	      if types_correspond someType e2_elt_type
-	      then tyenv
-	      else raise (TypeMismatch(id_path, someType, e2_elt_type))
-      with Not_found -> assert false
-    else invalid_arg ("type_id_in:" ^ (Id_acc.name_of id) ^ ": untyped not in typing environment")
-
-
-let type_id_included tyenv id set_type =
-  type_id_in tyenv id (TypePowerset(set_type))
-
-
-let type_id_equal = type_id_included
-
-
-let type_annotation_in tyenv expr1 expr2 =
-  let (expr2', e2type) = type_expr tyenv expr2 in
-    match expr1 with
-      | ExprId(id) ->
-	  (type_id_in tyenv id e2type,
-	   expr1,
-	   expr2')
-      | ExprNuplet(exprs) ->
-	  (* expr2 thus has a cartesian product type *)
-	  let e2_separate_types = types_of_prod e2type in
-	  let rec match_in_types sub_exprs set_types updated_env rev_updated_nuplet =
-	    match (sub_exprs, set_types) with
-	      | ([], []) -> (updated_env, List.rev rev_updated_nuplet)
-	      | ([], _)
-	      | (_, []) -> raise (ArityError(expr1, expr2))
-	      | (sub_expr::other_exprs, set_type::other_types) ->
-		  begin
-		  (* Now sub_expr is supposed to be "in" sub_type *)
-		  match sub_expr with
-		    | ExprId(id) -> (* annotating case, but in a n-uple (does not appear in the ref'ed paper, though *)
-			let new_tyenv = type_id_in updated_env id set_type in
-			  match_in_types other_exprs other_types new_tyenv (sub_expr::rev_updated_nuplet)
-(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
-		    | not_an_exprid -> (* typechecking case, in a n-uple *)
-			let (not_exprid', not_exprid_type) = type_expr tyenv not_an_exprid in
-			let inner_set_type =
-			  try inner_type set_type
-			    (* FIXME: No way to give more information for the error at the moment *)
-			  with (NotPowerSet(_) as exc) -> raise exc
-			in
-			  if types_correspond not_exprid_type inner_set_type
-			  then match_in_types other_exprs other_types updated_env (not_exprid'::rev_updated_nuplet)
-			  else raise (TypeMismatchExpr(not_an_exprid, not_exprid_type, inner_set_type))
-		  end
-	  in
-	  let (tyenv', nuples) = match_in_types exprs e2_separate_types tyenv [] in
-	    (tyenv',
-	     ExprNuplet(nuples),
-	     expr2')
-(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
-      | _ ->
-	  let (expr1', e1type) = type_expr tyenv expr1 in
-	  let e2_elt_type =
-	    try inner_type e2type
-	      (* FIXME: No way to give more information for the error at the moment *)
-	    with (NotPowerSet(_) as exc) -> raise exc
-	  in
-	    if types_correspond e1type e2_elt_type
-	    then (tyenv, expr1', expr2')
-	    else raise (TypeMismatchExpr(expr1, e1type, e2_elt_type))
-
-
-let type_annotation_subset tyenv expr1 expr2 =
-  let (expr2', e2type) = type_expr tyenv expr2 in
-  let () = if not (check_is_set e2type) then invalid_arg "type_annotation_subset: right-hand side not a set" in
-    match expr1 with
-(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
-      | ExprId(id) ->
-	  (type_id_included tyenv id e2type,
-	   expr1,
-	   expr2')
-      | _ ->
-	  let (expr1', e1type) = type_expr tyenv expr1 in
-	    if types_correspond e1type e2type
-	    then (tyenv, expr1', expr2')
-	    else raise (TypeMismatchExpr(expr1, e1type, e2type))
-
-let type_annotation_eq tyenv expr1 expr2 =
-  let (expr1', e1type) = type_expr tyenv expr1
-  and (expr2', e2type) = type_expr tyenv expr2 in
-    match (expr1', expr2') with
-      | ExprId(id1), ExprId(id2) ->
-	  if e1type = Untyped then
-	    if e2type = Untyped then raise (UntypedId(id2))
-	    else (type_id_equal tyenv id1 e2type,
-		  expr1,
-		  expr2)
-	  else
-	    if e2type = Untyped then
-	      (type_id_equal tyenv id2 e1type,
-	       expr1,
-	       expr2)
-	    else
-	      if types_correspond e1type e2type
-	      then (tyenv, expr1, expr2)
-	      else raise (TypeMismatch(path_of_id id1, e1type, e2type))
-(* FIXME: ExprParen interferes here, invalidating a legitimate type inference *)
-      | ExprId(id1), _ ->
-	  if e1type = Untyped then
-	    if e2type = Untyped then raise (UntypedExpr(expr2))
-	    else (type_id_equal tyenv id1 e2type,
-		  expr1,
-		  expr2)
-	  else
-	    if types_correspond e1type e2type
-	    then (tyenv, expr1, expr2')
-	    else raise (TypeMismatch(path_of_id id1, e1type, e2type))
-      | _, ExprId(id2) ->
-	  if e2type = Untyped then
-	    if e1type = Untyped then raise (UntypedExpr(expr1))
-	    else (type_id_equal tyenv id2 e1type,
-		  expr1',
-		  expr2)
-	  else
-	    if types_correspond e1type e2type
-	    then (tyenv, expr1', expr2)
-	    else raise (TypeMismatch(path_of_id id2, e2type, e1type))
-      | _, _ ->
-	  if types_correspond e1type e2type
-	  then (tyenv, expr1', expr2')
-	  else raise (TypeMismatchExpr(expr1, e1type, e2type))
