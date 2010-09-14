@@ -132,7 +132,7 @@ let out_dot proj =
     with
 	err -> close_out out; raise err
 
-let do_parsing ()=
+let parse_files ()=
   let (ast_list, project_list, dot_list)=
     if !from_stdin
     then ([(Parser_lib.parse_channel stdin)], [], [])

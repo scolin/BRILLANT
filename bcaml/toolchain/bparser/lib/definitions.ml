@@ -350,9 +350,10 @@ let expand_definitions definition_list lexemes =
 
 let expand local_dir included_dirs lexemes =
   let (no_defs, def_clauses) = extract_definitions lexemes in
-  let definition_entries = split_definitions def_clauses in
-  let flattened_definitions =
-    flatten_definitions local_dir included_dirs definition_entries
-  in
-  let done_expansion = expand_definitions flattened_definitions no_defs in
-  done_expansion
+  if def_clauses = [] then lexemes else
+    let definition_entries = split_definitions def_clauses in
+    let flattened_definitions =
+      flatten_definitions local_dir included_dirs definition_entries
+    in
+    let done_expansion = expand_definitions flattened_definitions no_defs in
+    done_expansion
