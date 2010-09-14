@@ -249,7 +249,25 @@ let rec types_of_prod = function
 (* TODO: this function ! *)
 let type_expr tyenv expr =
   (expr, Untyped)
-
+(*
+   | ExprParen of expr
+   | ExprId of id
+   | ExprFunCall of expr * expr list
+   | ExprBin of Bbop.op2 * expr * expr
+   | ExprUn  of Bbop.op1 * expr
+   | ExprSeq of exprSeq
+   | ExprSet of exprSet
+   | RelSet of expr * expr
+   | RelSeqComp of expr * expr
+   | ExprNumber of number
+   | ExprString of string
+   | ExprNuplet of expr list
+   | ExprSIGMA of id list * predicate * expr
+   | ExprPI of id list * predicate * expr
+   | ExprLambda of id list * predicate * expr
+   | ExprBool of predicate (* bool() *)
+   | ExprBoolConstant of boolConstant
+*)
 
 let type_id_in tyenv id set_type =
   let e2_elt_type =
@@ -409,6 +427,104 @@ let rec type_normalized_pred tyenv = function
       invalid_arg "type_normalized_pred:SubstApply: irrelevant"
 
 
+let rec aux_denormalize_pred negated orig_pred typed_norm_pred =
+  match orig_pred, typed_norm_pred with
+    | PredParen(opred), PredParen(tnpred) ->
+	PredParen(aux_denormalize_pred negated opred tnpred)
+
+    | PredNegation(opred), _ ->
+	PredNegation(aux_denormalize_pred (not negated) opred typed_norm_pred)
+
+    | PredExists(ids,opred), PredNegation(PredExists(tids,tnpred)) ->
+	if negated then (* OK, things are still consistent *)
+	  PredExists(tids, aux_denormalize_pred false opred tnpred)
+      else (* something went wrong, this matching is not supposed to be possible *)
+	raise RebuildFailure
+
+    | PredExists(ids,opred), PredExists(tids,tnpred) ->
+	if negated then raise RebuildFailure
+	else PredExists(tids, aux_denormalize_pred false opred tnpred)
+
+    | PredForAll(ids,opred), PredExists(tids,tnpred)  ->
+	if negated then
+	  PredForAll(tids, aux_denormalize_pred true opred tnpred)
+	else raise RebuildFailure
+
+    | PredForAll(ids,opred), PredNegation(PredExists(tids,tnpred)) ->
+	if negated then raise RebuildFailure
+	else PredForAll(tids, aux_denormalize_pred true opred tnpred)
+
+    | PredBin(ologic_op, opred1, opred2), PredBin(tnlogic_op, tnpred1, tnpred2) ->
+	begin
+	  match ologic_op with
+	    | Bbop.And ->
+		if (negated && tnlogic_op = Bbop.Ou)
+		  || (not negated && tnlogic_op = Bbop.And)
+		then PredBin(ologic_op,
+			     aux_denormalize_pred negated opred1 tnpred1,
+			     aux_denormalize_pred negated opred2 tnpred2)
+		else raise RebuildFailure
+	    | Bbop.Ou ->
+		if (negated && tnlogic_op = Bbop.And)
+		  || (not negated && tnlogic_op = Bbop.Ou)
+		then PredBin(ologic_op,
+			     aux_denormalize_pred negated opred1 tnpred1,
+			     aux_denormalize_pred negated opred2 tnpred2)
+		else raise RebuildFailure
+	    | Bbop.Implies ->
+		if (negated && tnlogic_op = Bbop.And)
+		  || (not negated && tnlogic_op = Bbop.Ou)
+		then PredBin(ologic_op,
+			     aux_denormalize_pred (not negated) opred1 tnpred1,
+			     aux_denormalize_pred negated opred2 tnpred2)
+		else raise RebuildFailure
+	    | Bbop.Equiv ->
+		begin
+		  match tnlogic_op with
+		    | Bbop.And ->
+			if negated then raise RebuildFailure
+			  (* Equiv can not have been transformed into an "And" if it was negated *)
+			else begin
+			  match tnpred1, tnpred2 with
+			    | PredBin(Bbop.Ou, tnpred11, tnpred12), PredBin(Bbop.Ou, tnpred21, tnpred22) ->
+				let found_pred1' = aux_denormalize_pred true opred1 tnpred11
+				and found_pred1'' =  aux_denormalize_pred false opred1 tnpred22
+				and found_pred2' = aux_denormalize_pred false opred2 tnpred12
+				and found_pred2'' = aux_denormalize_pred true opred2 tnpred21 in
+				  if found_pred1' = found_pred1'' && found_pred2' = found_pred2''
+				  then PredBin(ologic_op, found_pred1', found_pred2')
+				  else raise RebuildFailure
+			    | _ -> raise RebuildFailure
+			end
+		    | Bbop.Ou ->
+			if negated then begin
+			  match tnpred1, tnpred2 with
+			    | PredBin(Bbop.And, tnpred11, tnpred12), PredBin(Bbop.And, tnpred21, tnpred22) ->
+				let found_pred1' = aux_denormalize_pred false opred1 tnpred11
+				and found_pred1'' =  aux_denormalize_pred true opred1 tnpred22
+				and found_pred2' = aux_denormalize_pred true opred2 tnpred12
+				and found_pred2'' = aux_denormalize_pred false opred2 tnpred21 in
+				  if found_pred1' = found_pred1'' && found_pred2' = found_pred2''
+				  then PredBin(ologic_op, found_pred1', found_pred2')
+				  else raise RebuildFailure
+			    | _ -> raise RebuildFailure
+			end
+			  (* Equiv can not have been transformed into an "Ou" if it was not negated *)
+			else raise RebuildFailure
+		    | _ -> raise RebuildFailure
+		end
+	    | _ -> invalid_arg ("aux_denormalize_pred: malformed predicate")
+	end
+    | PredAtom(oatom_op, oexpr1, oexpr2), PredAtom(tnatom_op, tnexpr1, tnexpr2) ->
+	if (negated && tnatom_op = negate_atomic_predicate oatom_op )
+	  || (not negated && tnatom_op = oatom_op)
+	then PredAtom(oatom_op, tnexpr1, tnexpr2)
+	else raise RebuildFailure
+    | PredCall(_), _ ->
+	invalid_arg "aux_denormalize_pred:PredCall: irrelevant"
+    | SubstApply(_), _ ->
+	invalid_arg "aux_denormalize_pred:SubstApply: irrelevant"
+    | _, _ -> raise RebuildFailure
 
 (*
   The (pos,neg) parameter corresponds to the env_ty
