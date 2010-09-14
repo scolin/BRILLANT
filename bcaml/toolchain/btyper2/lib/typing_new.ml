@@ -45,6 +45,9 @@ exception TypeMismatch of Modules.path * type_B * type_B
 exception TypeEnvMismatch of Modules.path * type_B * type_B
 exception TypeMismatchExpr of Blast.expr * type_B * type_B
 exception NotPowerSet of type_B
+exception NotFunType of Blast.expr * type_B
+exception NotProduct of type_B
+exception NotProductExpr of Blast.expr * type_B
 exception UntypedId of Blast.id
 exception UntypedExpr of Blast.expr
 exception ArityError of Blast.expr * Blast.expr
@@ -73,6 +76,7 @@ let value_of clause=
     | Invariant(_) -> 10
     | Assertions(_) -> 10
     | Initialisation(_) -> 11
+    | LocalOperations(_) -> 11
     | Operations(_) -> 11
 
 
@@ -138,13 +142,23 @@ let inner_type ty =
     | TypePowerset(t) -> t
     | _ -> raise (NotPowerSet(ty))
 
+let get_dom ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(ty1,_)) -> ty1
+    | _ -> raise (NotProduct(ty))
+
+let get_ran ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(_,ty2)) -> ty2
+    | _ -> raise (NotProduct(ty))
+
 let check_is_set ty =
   match (super ty) with
     | TypePowerset(_) -> true
     | Untyped -> invalid_arg "check_is_set: Untyped"
     | _ -> false
 
-(* TODO: should be in Id_acc *)
+(* FIXME: should be in Id_acc *)
 let rec path_of_id = function
   | Id(i) -> i
   | IdTy(i, ty) -> path_of_id i
@@ -257,33 +271,309 @@ let rec types_of_prod = function
   | TypeProd(t1, t2) -> (types_of_prod t1)@[t2]
   | t -> [t]
 
-(* TODO: this function ! *)
-let type_expr tyenv expr =
-  (expr, Untyped)
+let rec rev_prod_of_types = function
+  | [] -> invalid_arg "prod_of_types"
+  | [ty] -> ty
+  | ty::othertys -> TypeProd(rev_prod_of_types othertys, ty)
+
+(* Building the cartesian product from a list is a bit weird *)
+let prod_of_types types_list = rev_prod_of_types (List.rev types_list)
+
+
+let rec type_ExprBin tyenv binop e1 e2 =
+  let (e1', e1type) = type_expr tyenv e1
+  and (e2', e2type) = type_expr tyenv e2 in
+    match binop with
+	(* This is the only place where syntax disambiguation can be done for these operators *)
+      | Bbop.Minus ->
+	  if types_correspond e1type (TypeBaseSet(Blast.INTEGER))
+	  then
+	    if types_correspond e1type e2type
+	    then (ExprBin(binop, e1', e2'), TypeBaseSet(Blast.INTEGER))
+	    else raise (TypeMismatchExpr(e2, e2type, e1type))
+	  else
+	    if check_is_set e1type then (* It might actually be set difference *)
+	      if types_correspond e1type e2type
+	      then (ExprBin(Bbop.SetMinus, e1', e2'), e1type)
+	      else raise (TypeMismatchExpr(e2, e2type, e1type))
+	    else raise (TypeMismatchExpr(e1, e1type, TypeBaseSet(Blast.INTEGER)))
+      | Bbop.Mul ->
+	  if types_correspond e1type (TypeBaseSet(Blast.INTEGER))
+	  then
+	    if types_correspond e1type e2type
+	    then (ExprBin(binop, e1', e2'), TypeBaseSet(Blast.INTEGER))
+	    else raise (TypeMismatchExpr(e2, e2type, e1type))
+	  else
+	    if check_is_set e1type then (* It might actually be set product *)
+	      if check_is_set e2type
+	      then (ExprBin(Bbop.CartesianProd, e1', e2'),
+		    TypePowerset(TypeProd(e1type, e2type)))
+	      else raise (TypeMismatchExpr(e2, e2type, e1type))
+	    else raise (TypeMismatchExpr(e1, e1type, TypeBaseSet(Blast.INTEGER)))
+      | Bbop.Puissance
+      | Bbop.Div
+      | Bbop.Mod
+      | Bbop.Plus ->
+	  if types_correspond e1type (TypeBaseSet(Blast.INTEGER))
+	  then
+	    if types_correspond e2type (TypeBaseSet(Blast.INTEGER))
+	    then (ExprBin(binop, e1', e2'), TypeBaseSet(Blast.INTEGER))
+	    else raise (TypeMismatchExpr(e2, e2type, TypeBaseSet(Blast.INTEGER)))
+	  else raise (TypeMismatchExpr(e1, e1type, TypeBaseSet(Blast.INTEGER)))
+
+      | Bbop.NatSetRange ->
+	  if types_correspond e1type (TypeBaseSet(Blast.INTEGER))
+	  then
+	    if types_correspond e2type (TypeBaseSet(Blast.INTEGER))
+	    then (ExprBin(binop, e1', e2'),
+		  TypePowerset(TypeNatSetRange(e1',e2')))
+	    else raise (TypeMismatchExpr(e2, e2type, TypeBaseSet(Blast.INTEGER)))
+	  else raise (TypeMismatchExpr(e1, e1type, TypeBaseSet(Blast.INTEGER)))
+
+
+      | Bbop.CartesianProd ->
+	  if check_is_set e1type then
+	    if check_is_set e2type
+	    then (ExprBin(binop, e1', e2'),
+		  TypePowerset(TypeProd(e1type, e2type)))
+	    else raise (TypeMismatchExpr(e2, e2type, TypePowerset(e2type)))
+	  else
+	    if types_correspond e1type (TypeBaseSet(Blast.INTEGER))
+	    then
+	      if types_correspond e1type e2type
+		(* This was actually integer multiplication *)
+	      then (ExprBin(Bbop.Mul, e1', e2'), TypeBaseSet(Blast.INTEGER))
+	      else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
+	    else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
+
+      | Bbop.PartialFunc
+      | Bbop.PartialInj
+      | Bbop.PartialSurj
+      | Bbop.PartialBij ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(ty1), TypePowerset(ty2) ->
+		  (ExprBin(binop, e1', e2'),
+		   TypePowerset(TypePFun(e1type, e2type)))
+	      | TypePowerset(_), _ ->
+		  raise (TypeMismatchExpr(e2, e2type, TypePowerset(e2type)))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
+	  end
+      | Bbop.TotalFunc
+      | Bbop.TotalInj
+      | Bbop.TotalSurj
+      | Bbop.TotalBij ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(_), TypePowerset(_) ->
+		  (ExprBin(binop, e1', e2'),
+		   TypePowerset(TypeFun(e1type, e2type)))
+	      | TypePowerset(_), _ ->
+		  raise (TypeMismatchExpr(e2, e2type, TypePowerset(e2type)))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
+	  end
+
+      | Bbop.OverRideFwd ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(TypeProd(_,_)), TypePowerset(_) ->
+		  if types_correspond e1type e2type
+		  then (ExprBin(binop, e1', e2'),
+			e1type)
+		  else raise (TypeMismatchExpr(e2, e2type, e1type))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e2, e2type, e1type))
+	  end
+      | Bbop.OverRideBck ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(_), TypePowerset(TypeProd(_,_)) ->
+		  if types_correspond e1type e2type
+		  then (ExprBin(binop, e1', e2'),
+			e2type)
+		  else raise (TypeMismatchExpr(e1, e1type, e2type))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, e2type))
+	  end
+
+      | Bbop.AppendSeq ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),elty1)),
+		TypePowerset(elty2) ->
+		  if types_correspond elty1 elty2
+		  then (ExprBin(binop, e1', e2'),
+			e1type)
+		  else raise (TypeMismatchExpr(e2, e2type, elty1))
+	      | TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),elty1)), _ ->
+		  raise (TypeMismatchExpr(e2, e2type, elty1))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, TypeSequence(e1type)))
+	  end
+
+
+      | Bbop.PrependSeq ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(elty1),
+		TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),elty2)) ->
+		  if types_correspond elty1 elty2
+		  then (ExprBin(binop, e1', e2'),
+			e2type)
+		  else raise (TypeMismatchExpr(e1, e1type, elty2))
+	      | _, TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),elty2)) ->
+		  raise (TypeMismatchExpr(e1, e1type, elty2))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e2, e2type, TypeSequence(e2type)))
+	  end
+
+      | Bbop.PrefixSeq
+      | Bbop.SuffixSeq ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),_)),
+		TypePowerset(TypeBaseSet(Blast.INTEGER)) ->
+		  (ExprBin(binop, e1', e2'),
+		   e1type)
+	      | TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),_)), _ ->
+		  raise (TypeMismatchExpr(e2, e2type,TypePowerset(TypeBaseSet(Blast.INTEGER))))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, TypeSequence(e1type)))
+	  end
+
+      | Bbop.ConcatSeq ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),elty1)),
+		TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),elty2)) ->
+		  if types_correspond elty1 elty2
+		  then (ExprBin(binop, e1', e2'),
+			e1type)
+		  else raise (TypeMismatchExpr(e2, e2type, TypeSequence(elty1)))
+	      | TypePowerset(TypeProd(TypeBaseSet(Blast.INTEGER),_)), _ ->
+		  raise (TypeMismatchExpr(e2, e2type, e1type))
+	      | _, _ ->
+		  raise (TypeMismatchExpr(e1, e1type, TypeSequence(e1type)))
+	  end
+
+      | Bbop.DomRestrict
+      | Bbop.DomSubstract ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(ty1), TypePowerset(TypeProd(ty2dom,_)) ->
+		  if types_correspond ty1 ty2dom
+		  then (ExprBin(binop, e1', e2'),
+			e2type)
+		  else raise (TypeMismatchExpr(e1, e1type, TypePowerset(ty2dom)))
+	      | _, TypePowerset(TypeProd(ty2dom,_)) ->
+		  raise (TypeMismatchExpr(e1, e1type, TypePowerset(ty2dom)))
+	      | _, _ ->
+		  raise (NotProductExpr(e2,e2type))
+	  end
+
+
+      | Bbop.RanRestrict
+      | Bbop.RanSubstract ->
+	  begin
+	    match super e1type, super e2type with
+	      | TypePowerset(TypeProd(_,ty1ran)), TypePowerset(ty2) ->
+		  if types_correspond ty1ran ty2
+		  then (ExprBin(binop, e1', e2'),
+			e1type)
+		  else raise (TypeMismatchExpr(e2, e2type, TypePowerset(ty1ran)))
+	      | TypePowerset(TypeProd(_,ty1ran)), _ ->
+		  raise (TypeMismatchExpr(e2, e2type, TypePowerset(ty1ran)))
+	      | _, _ ->
+		  raise (NotProductExpr(e1,e1type))
+	  end
+
+      | Bbop.InterSets
+      | Bbop.UnionSets -> invalid_arg "In being implemented"
+
+      | Bbop.SetMinus ->
+	  if check_is_set e1type then
+	    if types_correspond e1type e2type
+	    then (ExprBin(binop, e1', e2'), e1type)
+	    else raise (TypeMismatchExpr(e2, e2type, e1type))
+	  else
+	    if types_correspond e1type (TypeBaseSet(Blast.INTEGER))
+	    then
+	      if types_correspond e1type e2type
+		(* This was actually integer subtraction *)
+	      then (ExprBin(Bbop.Minus, e1', e2'), TypeBaseSet(Blast.INTEGER))
+	      else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
+	    else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
+
+      | Bbop.RelProd
+      | Bbop.ParallelComp
+      | Bbop.Image
+
+      | Bbop.Prj1
+      | Bbop.Prj2
+
+      | Bbop.Rank
+      | Bbop.Father
+      | Bbop.SubTree
+      | Bbop.Arity -> invalid_arg "In being implemented"
+
+
+
+
+(* let type_expr tyenv expr = (expr, Untyped) *)
+and type_expr tyenv = function
+  | Blast.ExprParen(e) ->
+      let (e', etype) = type_expr tyenv e in
+	(ExprParen(e'), etype)
+
+ (* Note: the following code should be changed, would we want to
+    annotate all ids, not only those at binding locations *)
+
+  | Blast.ExprId(id) ->
+      begin
+	match (type_id tyenv id) with
+	  | IdTy(_, ty) -> (ExprId(id), ty)
+	  | _ -> assert false
+      end
+  | Blast.ExprFunCall(efun, el) ->
+      let (efun', efuntype) = type_expr tyenv efun
+      and el', eltypes' = List.split (List.map (type_expr tyenv) el) in
+	begin
+	  match (super efuntype) with
+	    | TypePowerset(TypeProd(ty1, ty2)) ->
+		let efun_argtype = prod_of_types eltypes' in
+		  if super efun_argtype = ty1
+		  then (ExprFunCall(efun',el'), ty2)
+		  else raise (TypeMismatchExpr(ExprNuplet(el'), efun_argtype, ty1))
+	    | _ -> raise (NotFunType(efun, efuntype))
+	end
+
+  | Blast.ExprBin(binop, e1, e2) ->
+      type_ExprBin tyenv binop e1 e2
+  | _ -> invalid_arg "In being implemented"
+
+
 (*
-   | ExprParen of expr
-   | ExprId of id
-   | ExprFunCall of expr * expr list
-   | ExprBin of Bbop.op2 * expr * expr
-   | ExprUn  of Bbop.op1 * expr
-   | ExprSeq of exprSeq
-   | ExprSet of exprSet
-   | RelSet of expr * expr
-   | RelSeqComp of expr * expr
-   | ExprNumber of number
-   | ExprString of string
-   | ExprNuplet of expr list
-   | ExprSIGMA of id list * predicate * expr
-   | ExprPI of id list * predicate * expr
-   | ExprLambda of id list * predicate * expr
-   | ExprBool of predicate (* bool() *)
-   | ExprBoolConstant of boolConstant
+  | Blast.ExprUn  of Bbop.op1 * expr
+  | Blast.ExprSeq of exprSeq
+  | Blast.ExprSet of exprSet
+  | Blast.RelSet of expr * expr
+  | Blast.RelSeqComp of expr * expr
+  | Blast.ExprNumber of number
+  | Blast.ExprString of string
+  | Blast.ExprNuplet of expr list
+  | Blast.ExprSIGMA of id list * predicate * expr
+  | Blast.ExprPI of id list * predicate * expr
+  | Blast.ExprLambda of id list * predicate * expr
+  | Blast.ExprBool of predicate (* bool() *)
+   | Blast.ExprBoolConstant of boolConstant
 *)
 
 let type_id_in tyenv id set_type =
   let e2_elt_type =
     try inner_type set_type
-      (* TODO: No way to give more information for the error at the moment *)
+      (* FIXME: No way to give more information for the error at the moment *)
     with (NotPowerSet(_) as exc) -> raise exc
   in
   let id_path = path_of_id id in
@@ -334,7 +624,7 @@ let type_annotation_in tyenv expr1 expr2 =
 			let (not_exprid', not_exprid_type) = type_expr tyenv not_an_exprid in
 			let inner_set_type =
 			  try inner_type set_type
-			    (* TODO: No way to give more information for the error at the moment *)
+			    (* FIXME: No way to give more information for the error at the moment *)
 			  with (NotPowerSet(_) as exc) -> raise exc
 			in
 			  if types_correspond not_exprid_type inner_set_type
@@ -351,7 +641,7 @@ let type_annotation_in tyenv expr1 expr2 =
 	  let (expr1', e1type) = type_expr tyenv expr1 in
 	  let e2_elt_type =
 	    try inner_type e2type
-	      (* TODO: No way to give more information for the error at the moment *)
+	      (* FIXME: No way to give more information for the error at the moment *)
 	    with (NotPowerSet(_) as exc) -> raise exc
 	  in
 	    if types_correspond e1type e2_elt_type
@@ -661,7 +951,7 @@ let rec type_pred tyenv (pos,neg) = function
 	(PredForAll(typed_ids, pred'), tyenv_nobinding)
 
   | PredBin(logic_op, pred1, pred2) ->
-(* TODO: I do not like the idea of Bbop.SubSet being possible for a PredBin *)
+(* FIXME: I do not like the idea of Bbop.SubSet being possible for a PredBin *)
       let (pred1', tyenv') =
 	match logic_op with
 	  | Bbop.And -> type_pred tyenv (pos,[]) pred1

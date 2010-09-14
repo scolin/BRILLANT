@@ -257,7 +257,7 @@ and
     type_B t =
   match t with 
     TypeNatSetRange(e1,e2) ->
-      balise "Range" [] [(number e1);(number e2)]
+      balise "Range" [] [(expr e1);(expr e2)]
   | TypeIdentifier(id1) ->
       id id1
   | TypeBaseSet(bSet) ->

@@ -56,7 +56,7 @@ and set =
 and instance = id * expr list
 
 and type_B =
-  | TypeNatSetRange of number * number
+  | TypeNatSetRange of expr * expr
   | TypeBaseSet of setName
   | TypeIdentifier of id
   | TypePFun of type_B * type_B
