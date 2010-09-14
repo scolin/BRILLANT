@@ -831,7 +831,7 @@ let rec aux_denormalize_pred negated orig_pred typed_norm_pred =
 
 (*
   The (pos,neg) parameter corresponds to the env_ty
-  pairing in the original btyper algorithm. Bbop.In a nutshell,
+  pairing in the original btyper algorithm. In a nutshell,
   we try to emulate ForAll and Implies elimination as required
   by Bodeveix and Filali's typechecking algorithm. To that end, one
   separates positively expressed untyped ids and negatively expressed.
@@ -873,7 +873,6 @@ let rec type_pred tyenv (pos,neg) = function
 	(PredForAll(typed_ids, pred'), tyenv_nobinding)
 
   | PredBin(logic_op, pred1, pred2) ->
-(* FIXME: I do not like the idea of Bbop.SubSet being possible for a PredBin *)
       let (pred1', tyenv') =
 	match logic_op with
 	  | Bbop.And -> type_pred tyenv (pos,[]) pred1

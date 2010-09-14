@@ -158,20 +158,60 @@ let rec path_of_id = function
 
 let path_of_ids = List.map path_of_id
 
+(* Gives a way of comparing two unique identifiers *)
+(* FIXME: should be in Id_acc *)
+let rec compare_paths p1 p2 =
+  match p1, p2 with
+    | Modules.Pident(i1), Modules.Pident(i2) ->
+	Pervasives.compare (Modules.Ident.number i1) (Modules.Ident.number i2)
+    | Modules.Pdot(sp1, s1), Modules.Pdot(sp2, s2) ->
+	let subpath_comp = compare_paths sp1 sp2 in
+	if  subpath_comp = 0 then Pervasives.compare s1 s2
+	else subpath_comp
+    | Modules.Pident(_), Modules.Pdot(_) -> -1
+    | Modules.Pdot(_), Modules.Pident(_) -> 1
+
+
 module Typing_env =
 struct
+  (* FIXME: this structure could be optimized later on by some form of
+     association set, for instance. This should speed up type
+     associations lookahead. The use of a hash table is discouraged
+     because of in-place modifications. At the moment we use a sorted
+     list, for simplicity, no double entry and some speed. *)
 
   type t = (Modules.path * Blast.type_B) list
 
   let empty = []
 
-  let add tyenv elt = elt::tyenv
+  let unsafe_add tyenv elt = elt::tyenv
 
-  let remove tyenv key = List.remove_assoc key tyenv
+  let rec add tyenv (key, ty) =
+    match tyenv with
+      | [] -> []
+      | (x,t)::tyenv' ->
+	  if compare_paths key x < 0 then (x,t)::(add tyenv' (key, ty))
+	  else if compare_paths key x > 0 then (key,ty)::tyenv
+	  else if types_correspond ty t then tyenv
+	  else raise(TypeEnvMismatch(key, ty, t))
 
-  let replace tyenv ((k, _) as elt) =
-    let removed_tyenv = remove tyenv k in
-      add removed_tyenv elt
+  (* Removes the entry with the provided key. As the list is sorted,
+     the function stops as soon as possible *)
+  let rec remove tyenv key =
+    match tyenv with
+      | [] -> []
+      | (x,t)::tyenv' ->
+	  if compare_paths key x < 0 then (x,t)::(remove tyenv' key)
+	  else if compare_paths key x > 0 then tyenv
+	  else tyenv
+
+  let rec replace tyenv (key, ty) =
+    match tyenv with
+      | [] -> raise Not_found
+      | (x,t)::tyenv' ->
+	  if compare_paths key x < 0 then (x,t)::(add tyenv' (key, ty))
+	  else if compare_paths key x > 0 then tyenv
+	  else (key, ty)::tyenv'
 
   let assoc tyenv key = List.assoc key tyenv
 
@@ -201,15 +241,21 @@ let type_id tyenv = function
       in
 	IdTy(Id(i), found_type)
   | IdTy(i, ty) ->
-      let subid = match i with | Id(p) -> p | IdTy(_) -> invalid_arg "type_id:IdTy: doubly typed" in
+      let subpath =
+	match i with
+	  | Id(p) -> p
+	  | IdTy(_) -> invalid_arg "type_id:IdTy: doubly typed"
+      in
       let found_type =
-	try Typing_env.assoc tyenv subid
-	with Not_found -> invalid_arg "type_id:IdTy: should at least appear in tyenv"
+	try Typing_env.assoc tyenv subpath
+	with Not_found ->
+(* FIXME: insert the name of the id in the error message *)
+	  invalid_arg "type_id:IdTy: should at least appear in tyenv"
       in
 	if types_correspond ty found_type then IdTy(i, ty)
 	else
 	  if found_type = Untyped then IdTy(i, ty)
-	  else raise (TypeEnvMismatch(subid, ty, found_type))
+	  else raise (TypeEnvMismatch(subpath, ty, found_type))
 
 
 let type_ids tyenv ids = List.map (type_id tyenv) ids
@@ -226,8 +272,8 @@ let remove_typed_from_untyped_list tyenv pid_list =
     aux_remove_typed_untyped [] pid_list
 
 (* Tells if the type structure is not totally specified. It might be
-useful because of the polymorphism of the empty set, that makes one
-build a structure with an untyped part *)
+   useful because of the polymorphism of the empty set, that makes one
+   build a structure with an untyped part *)
 let rec has_untyped_part ty =
   match ty with
     | TypeNatSetRange _ -> false

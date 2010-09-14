@@ -4,3 +4,6 @@
   "ran")
 - Put back RelSet into bbop.ml in binary expressions ?
 - Remove Hidden constants, variables and Variant
+- Replace the type for operation sig with a record: not knowing which are
+  the inparams and which are the outparams at first glance is unnerving
+
