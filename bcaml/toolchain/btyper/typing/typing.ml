@@ -628,11 +628,25 @@ let rec in_env ()=
 	    
       (*YP MRB 4.1 p 28 *)  
       let mk_PredNegation self pred_ty =
-	fun e -> PredNegation (pred_ty mk_empty)
+	fun e ->
+	  let _ =
+	    Error.debug
+	      ((Id.debug_bienv e)
+	       ^ " |- not "
+	      )
+	  in
+	  PredNegation (pred_ty mk_empty)
 	    
       (*YP MRB 4.2 p 29 *)
       let mk_PredExists self ids pred_ty =
 	fun (ep,en) -> 
+	  let _ =
+	    Error.debug
+	      ((Id.debug_bienv (ep,en))
+	       ^ " |- #"
+	       ^ (Id.debug_ids ids)
+	      )
+	  in
 	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let ne = pred_ty (ids@ep,en) in
@@ -642,6 +656,13 @@ let rec in_env ()=
       (*YP MRB 4.2 p 29 *)    
       let mk_PredForAll self ids pred_ty =
 	fun (ep,en) ->
+	  let _ =
+	    Error.debug
+	      ((Id.debug_bienv (ep,en))
+	       ^ " |- !"
+	       ^ (Id.debug_ids ids)
+	      )
+	  in
 	  let kids = List.map Id.as_LocVar ids in
 	  let _ = List.iter add_const1 kids in
 	  let ne = pred_ty (ep,ids@en) in
@@ -651,6 +672,12 @@ let rec in_env ()=
       (* MRB 4.1 *)
       let mk_PredBin self bop2 pred_ty1 pred_ty2 =
 	fun (ep,en) ->
+	  let _ =
+	    Error.debug
+	      ((Id.debug_bienv (ep,en))
+	       ^ " |- " ^ (Bbop.bop2_name bop2)
+	      )
+	  in
 	  let _ = Error.debug ("Typing a predbin...") in
 	  let env1,env2 = match bop2 with
 	    Bbop.And -> (ep,[]),(ep,[])
@@ -666,6 +693,12 @@ let rec in_env ()=
 
       let mk_PredAtom self bop2 expr_ty1 expr_ty2 =
 	fun e -> 
+	  let _ =
+	    Error.debug
+	      ((Id.debug_bienv e)
+	       ^ " |- " ^ (Bbop.bop2_name bop2)
+	      )
+	  in
 	  let e1 = expr_ty1 e in
 	  let e2 = expr_ty2 e in
 	  match bop2 with

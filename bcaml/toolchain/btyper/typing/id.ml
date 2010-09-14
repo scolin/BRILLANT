@@ -25,6 +25,63 @@ let prefix_of = function Id(p,_,_,_) -> org2prefix p
 let typeof = function Id (_,_,Some t,_) -> t | _ -> Untyped
 
 
+let debug_origin = function
+  | Local -> "local"
+  | Remote(ssl) ->
+      "remote("
+      ^	(String.concat ";" (List.map (fun (s,t) -> s ^ "" ^ t) ssl))
+      ^ ")"
+  | OrgRefine(x,ssl) ->
+      "orgrefine[" ^ x ^ "]("
+      ^	(String.concat ";" (List.map (fun (s,t) -> s ^ "" ^ t) ssl))
+      ^ ")"
+  | Prefix(sl) ->
+      "prefix("
+      ^	(String.concat ";" sl)
+      ^ ")"
+
+let rec debug_type t =
+  match t with
+  | TypeNatSetRange(a,b) -> "interval"
+  | PredType(_) -> "predtype"
+  | TypeIdentifier(id) -> name_of id
+  | PFunType(a,b) ->
+      (debug_type a) ^ "+->" ^ (debug_type b)
+  | FunType(a,b) ->
+      (debug_type a) ^ "-->" ^ (debug_type b)
+  | ProdType(a,b) ->
+      (debug_type a) ^ "><" ^ (debug_type b)
+  | Sequence(a) ->
+      "seq(" ^ (debug_type a) ^ ")"
+  | SubType(a,b) -> "subtype"
+  | Fin_B(a) -> "Pow(" ^ (debug_type a) ^ ")"
+  | Untyped -> "?"
+
+let debug_typeopt topt =
+  match topt with
+    | None -> ""
+    | Some t -> debug_type t
+
+let debug_kind kind =
+  Bbop.kind_name kind
+
+let debug_id = function
+  | Id(pref,str,topt,kind) ->
+      "(" ^ (debug_origin pref)
+      ^ "|" ^ str
+      ^ "|" ^ (debug_typeopt topt)
+      ^ "|" ^ (debug_kind kind)
+      ^ ")"
+
+let debug_ids ids =
+  String.concat "," (List.map debug_id ids)
+
+let debug_bienv (ep, en) =
+  "++"
+  ^ (debug_ids ep)
+  ^ "--"
+  ^ (debug_ids en)
+
 let remote_amn_org mid =
   let p = prefix_of mid and m = name_of mid in
   if p = [] then Remote ["",m] else Remote [List.hd p,m]

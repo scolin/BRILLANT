@@ -11,6 +11,10 @@ val name_of : Blast.id -> string
 val prefix_of : Blast.id -> string list
 val typeof : Blast.id -> Blast.type_B
 
+val debug_id : Blast.id -> string
+val debug_ids : Blast.id list -> string
+val debug_bienv : Blast.id list * Blast.id list -> string
+
 val remote_amn_org : Blast.id -> Blast.origin
 val refine_amn_org : Blast.id -> Blast.origin
 
