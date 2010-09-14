@@ -34,9 +34,9 @@ let value_of clause=
     | Operations(_) -> 11
 
 
-(*
-  "Type synthesis in B and the translation of B to PVS" Bodeveix, Filali
-  section 4.2
+(* "Type synthesis in B and the translation of B to PVS" Bodeveix,
+   Filali section 4.2. The subdirectory doc/ contains the listing of
+   explicit rules, to the best it could be deduced from the paper.
 *)
 
 let negate_atomic_predicate = function
@@ -55,55 +55,131 @@ let negate_atomic_predicate = function
   | _ -> invalid_arg "negate_atomic_predicate"
 
 
+(* The (pos,neg) parameter corresponds to the env_ty pairing in the
+   original btyper algorithm. In a nutshell, we try to emulate ForAll
+   and Implies elimination as required by Bodeveix and Filali's
+   typechecking algorithm. To that end, one separates positively
+   expressed untyped ids and negatively expressed.  Only positively
+   expressed ids should be typeable. This is what was done in the
+   "original" btyper. The code below should catch more cases than the
+   original btyper, such as #(x,y).(not(x/:N or x/=y)).
+*)
+let rec type_pred tyenv (pos,neg) = function
+  | PredParen(pred) ->
+      let (pred', tyenv') = type_pred tyenv (pos,neg) pred in
+	(PredParen(pred'), tyenv')
 
-let rec aux_normalize_pred negated = function
-  | PredParen(pred) -> PredParen(aux_normalize_pred negated pred)
   | PredNegation(pred) ->
-      aux_normalize_pred (not negated) pred
-  | PredExists(ids, pred) ->
-  (* Can not eliminate negation into a forall, hence above
-     negations stop at existential quantification. This is the kind of
-     detail that has not been highlighted in the paper. *)
-      if negated then PredNegation(PredExists(ids, aux_normalize_pred false pred))
-      else PredExists(ids, aux_normalize_pred false pred)
-  | PredForAll(ids, pred) ->
-      let sub_norm_pred = PredExists(ids, aux_normalize_pred true pred) in
-	if negated then sub_norm_pred
-	else PredNegation(sub_norm_pred)
-  | PredBin(logic_op, pred1, pred2) ->
-      begin
-	match logic_op with
-	  | Bbop.And ->
-	      let result_op = if negated then Bbop.Ou else Bbop.And in
-		PredBin(result_op,
-			aux_normalize_pred negated pred1,
-			aux_normalize_pred negated pred2)
-	  | Bbop.Implies ->
-	      let result_op = if negated then Bbop.And else Bbop.Ou in
-		PredBin(result_op,
-			aux_normalize_pred (not negated) pred1,
-			aux_normalize_pred negated pred2)
-	  | Bbop.Ou ->
-	      let result_op = if negated then Bbop.And else Bbop.Ou in
-		PredBin(result_op,
-			aux_normalize_pred negated pred1,
-			aux_normalize_pred negated pred2)
-	  | Bbop.Equiv ->
-	      aux_normalize_pred negated
-		(PredBin(Bbop.And,
-			 PredBin(Bbop.Implies, pred1, pred2),
-			 PredBin(Bbop.Implies, pred2, pred1)))
-	  | _ -> invalid_arg ("normalize_pred: malformed predicate")
-      end
-  | PredAtom(expr_op, expr1, expr2) ->
-      let new_expr_op =	if negated then negate_atomic_predicate expr_op else expr_op in
-	PredAtom(new_expr_op, expr1, expr2)
-  | PredCall(_) ->
-      invalid_arg "normalize_pred:PredCall: irrelevant"
-  | SubstApply(_) ->
-       invalid_arg "normalize_pred:SubstApply: irrelevant"
+      (* We do not remove the untyped ids from tyenv as in the pen&paper
+	 rule, because these are supposed to have been transfered into the
+	 (pos,neg) argument when calling type_pred initially *)
+      let (pred', tyenv') = type_pred tyenv (neg,pos) pred in
+	(PredNegation(pred'), tyenv')
 
-let normalize_pred = aux_normalize_pred false
+  | PredExists(ids, pred) ->
+      let path_ids = path_of_ids ids in
+      let (pred', tyenv') = type_pred tyenv (path_ids@pos, neg) pred in
+	(* Now we remove the bindings that will be unseen at upper levels *)
+      let typed_ids = type_ids tyenv' ids in
+      let tyenv_nobinding =
+	List.fold_left
+	  (fun te pi -> Typing_env.remove te pi)
+	  tyenv'
+	  path_ids
+      in
+	(PredExists(typed_ids, pred'), tyenv_nobinding)
+
+  | PredForAll(ids, pred) ->
+      let path_ids = path_of_ids ids in
+      let (pred', tyenv') = type_pred tyenv (pos,path_ids@neg) pred in
+      let typed_ids = type_ids tyenv' ids in
+      let tyenv_nobinding =
+	List.fold_left
+	  (fun te pi -> Typing_env.remove te pi)
+	  tyenv'
+	  path_ids
+      in
+	(PredForAll(typed_ids, pred'), tyenv_nobinding)
+
+  | PredBin(logic_op, pred1, pred2) ->
+      let (pred1', tyenv') =
+	match logic_op with
+	  | Bbop.And -> type_pred tyenv (pos,[]) pred1
+	  | Bbop.Implies -> type_pred tyenv (neg, [])  pred1
+	  | Bbop.Ou -> type_pred tyenv ([], neg) pred1
+	  | Bbop.Equiv -> type_pred tyenv ([],[]) pred1
+	  | _ -> invalid_arg ("type_pred: malformed predicate")
+      in
+      let pos' = remove_typed_from_untyped_list tyenv' pos in
+      let neg' = remove_typed_from_untyped_list tyenv' neg in
+      let (pred2', tyenv'') =
+	match logic_op with
+	  | Bbop.And -> type_pred tyenv' (pos',[]) pred2
+	  | Bbop.Implies -> type_pred tyenv' (pos',[]) pred2
+	  | Bbop.Ou -> type_pred tyenv' ([],neg') pred2
+	  | Bbop.Equiv -> type_pred tyenv' ([],[]) pred2
+	  | _ -> invalid_arg ("type_pred:PredBin: malformed predicate")
+      in
+	(PredBin(logic_op, pred1', pred2'),
+	 tyenv'')
+
+  | PredAtom(atom_op, expr1, expr2) ->
+      begin
+	match atom_op with
+	  | Bbop.Less
+	  | Bbop.LessEqual
+	  | Bbop.Greater
+	  | Bbop.GreaterEqual ->
+	      (* With these, both expressions should already be typeable *)
+	      let (expr1', e1type) = type_expr tyenv expr1
+	      and (expr2', e2type) = type_expr tyenv expr2 in
+		if (super e1type) = TypeBaseSet(Blast.INTEGER)
+		then
+		  if (super e2type) = TypeBaseSet(Blast.INTEGER)
+		  then (PredAtom(atom_op, expr1', expr2'), tyenv)
+		  else raise (TypeMismatchExpr(expr2, e2type, TypeBaseSet(Blast.INTEGER)))
+		else raise (TypeMismatchExpr(expr1, e1type, TypeBaseSet(Blast.INTEGER)))
+
+	  | Bbop.Equal ->
+(* FIXME: add pos to tyenv here *)
+	      let (tyenv', expr1', expr2') = type_annotation_eq tyenv expr1 expr2 in
+		(PredAtom(atom_op, expr1', expr2'),
+		 tyenv')
+	  | Bbop.SubSet
+	  | Bbop.StrictSubSet ->
+(* FIXME: add pos to tyenv here *)
+	      let (tyenv', expr1', expr2') = type_annotation_subset tyenv expr1 expr2 in
+		(PredAtom(atom_op, expr1', expr2'),
+		 tyenv')
+	  | Bbop.In ->
+(* FIXME: add pos to tyenv here *)
+	      let (tyenv', expr1', expr2') = type_annotation_in tyenv expr1 expr2 in
+		(PredAtom(atom_op, expr1', expr2'),
+		 tyenv')
+(* For the negations, we use the equivalent negated formulation and rebuild the original NotSomething once it has been typed *)
+	  | Bbop.NotEqual
+	  | Bbop.NotSubSet
+	  | Bbop.NotStrictSubSet
+	  | Bbop.NotIn ->
+	      begin
+		let (pred', tyenv') =
+		  type_pred tyenv (pos,neg)
+		    (PredNegation(PredAtom((negate_atomic_predicate atom_op), expr1, expr2)))
+		in
+		  match pred' with
+		    | PredNegation(PredAtom(atom_op', expr1', expr2')) ->
+			assert (atom_op' = (negate_atomic_predicate atom_op));
+			(PredAtom(atom_op, expr1', expr2'),
+			 tyenv')
+		    | _ -> raise RebuildFailure
+	      end
+	  | _ -> invalid_arg "type_pred:PredAtom: malformed predicate"
+      end
+  | PredCall(_) ->
+      invalid_arg "type_pred:PredCall: irrelevant"
+  | SubstApply(_) ->
+       invalid_arg "type_pred:SubstApply: irrelevant"
+
 
 
 (* This confirms that cartesian product is left-associative *)
@@ -630,320 +706,3 @@ let type_annotation_eq tyenv expr1 expr2 =
 	  if types_correspond e1type e2type
 	  then (tyenv, expr1', expr2')
 	  else raise (TypeMismatchExpr(expr1, e1type, e2type))
-
-
-let rec type_normalized_pred tyenv = function
-  | PredParen(pred) ->
-      let (pred', tyenv') = type_normalized_pred tyenv pred in
-	(PredParen(pred'), tyenv')
-
-  | PredNegation(pred) ->
-      let (pred', tyenv') = type_normalized_pred (Typing_env.no_untyped tyenv) pred in
-	(PredNegation(pred'), tyenv')
-
-  | PredExists(ids, pred) ->
-      let path_ids = path_of_ids ids in
-      let augmented_tyenv = List.fold_left (fun te pi -> Typing_env.add te (pi, Untyped)) tyenv path_ids in
-      let (pred', tyenv') = type_normalized_pred augmented_tyenv pred in
-(* Now we remove the bindings that will be unseen at upper levels *)
-      let typed_ids = type_ids tyenv' ids in
-      let tyenv_nobinding =
-	List.fold_left
-	  (fun te pi -> Typing_env.remove te pi)
-	  tyenv'
-	  path_ids
-      in
-	(PredExists(typed_ids, pred'), tyenv_nobinding)
-
-  | PredForAll(ids, pred) -> invalid_arg ("type_normalized_pred:PredForAll: predicate not normalized")
-
-  | PredBin(logic_op, pred1, pred2) ->
-      begin
-	match logic_op with
-	  | Bbop.And ->
-	      let (pred1', tyenv') = type_normalized_pred tyenv pred1 in
-	      let (pred2', tyenv'') = type_normalized_pred tyenv' pred2 in
-		(PredBin(logic_op, pred1', pred2'),
-		 tyenv'')
-	  | Bbop.Ou ->
-	      let (pred1', tyenv') = type_normalized_pred (Typing_env.no_untyped tyenv) pred1 in
-	      let (pred2', tyenv'') = type_normalized_pred (Typing_env.no_untyped tyenv) pred2 in
-		(PredBin(logic_op, pred1', pred2'),
-		 tyenv)
-	  | Bbop.Implies | Bbop.Equiv -> invalid_arg ("type_normalized_pred:PredBin: predicate not normalized")
-	  | _ -> invalid_arg ("type_normalized_pred: malformed predicate")
-      end
-  | PredAtom(atom_op, expr1, expr2) ->
-(* FIXME: an additional ExprParen most probably breaks things in there *)
-      begin
-	match atom_op with
-	  | Bbop.Less
-	  | Bbop.LessEqual
-	  | Bbop.Greater
-	  | Bbop.GreaterEqual ->
-	      (* With these, both expressions should already be typeable *)
-	      let (expr1', e1type) = type_expr tyenv expr1
-	      and (expr2', e2type) = type_expr tyenv expr2 in
-		if (super e1type) = TypeBaseSet(Blast.INTEGER)
-		then
-		  if (super e2type) = TypeBaseSet(Blast.INTEGER)
-		  then (PredAtom(atom_op, expr1', expr2'), tyenv)
-		  else raise (TypeMismatchExpr(expr2, e2type, TypeBaseSet(Blast.INTEGER)))
-		else raise (TypeMismatchExpr(expr1, e1type, TypeBaseSet(Blast.INTEGER)))
-
-	  | Bbop.Equal ->
-	      let (tyenv', expr1', expr2') = type_annotation_eq tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
-	  | Bbop.SubSet
-	  | Bbop.StrictSubSet ->
-	      let (tyenv', expr1', expr2') = type_annotation_subset tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
-	  | Bbop.In ->
-	      let (tyenv', expr1', expr2') = type_annotation_in tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
-(* For the negations, we use the equivalent negated formulation and rebuild
-   the original NotSomething once it has been typed *)
-	  | Bbop.NotEqual
-	  | Bbop.NotSubSet
-	  | Bbop.NotStrictSubSet
-	  | Bbop.NotIn ->
-	      let (pred', tyenv') =
-		type_normalized_pred tyenv (PredNegation(PredAtom((negate_atomic_predicate atom_op), expr1, expr2)))
-	      in
-		begin
-		  match pred' with
-		    | PredNegation(PredAtom(atom_op', expr1', expr2')) ->
-			assert (atom_op' = (negate_atomic_predicate atom_op));
-			(PredAtom((atom_op), expr1', expr2'),
-			 tyenv')
-		    | _ -> raise RebuildFailure
-		end
-	  | _ -> invalid_arg "type_normalized_pred:PredAtom: malformed predicate"
-      end
-  | PredCall(_) ->
-      invalid_arg "type_normalized_pred:PredCall: irrelevant"
-  | SubstApply(_) ->
-      invalid_arg "type_normalized_pred:SubstApply: irrelevant"
-
-
-let rec aux_denormalize_pred negated orig_pred typed_norm_pred =
-  match orig_pred, typed_norm_pred with
-    | PredParen(opred), PredParen(tnpred) ->
-	PredParen(aux_denormalize_pred negated opred tnpred)
-
-    | PredNegation(opred), _ ->
-	PredNegation(aux_denormalize_pred (not negated) opred typed_norm_pred)
-
-    | PredExists(ids,opred), PredNegation(PredExists(tids,tnpred)) ->
-	if negated then (* OK, things are still consistent *)
-	  PredExists(tids, aux_denormalize_pred false opred tnpred)
-      else (* something went wrong, this matching is not supposed to be possible *)
-	raise RebuildFailure
-
-    | PredExists(ids,opred), PredExists(tids,tnpred) ->
-	if negated then raise RebuildFailure
-	else PredExists(tids, aux_denormalize_pred false opred tnpred)
-
-    | PredForAll(ids,opred), PredExists(tids,tnpred)  ->
-	if negated then
-	  PredForAll(tids, aux_denormalize_pred true opred tnpred)
-	else raise RebuildFailure
-
-    | PredForAll(ids,opred), PredNegation(PredExists(tids,tnpred)) ->
-	if negated then raise RebuildFailure
-	else PredForAll(tids, aux_denormalize_pred true opred tnpred)
-
-    | PredBin(ologic_op, opred1, opred2), PredBin(tnlogic_op, tnpred1, tnpred2) ->
-	begin
-	  match ologic_op with
-	    | Bbop.And ->
-		if (negated && tnlogic_op = Bbop.Ou)
-		  || (not negated && tnlogic_op = Bbop.And)
-		then PredBin(ologic_op,
-			     aux_denormalize_pred negated opred1 tnpred1,
-			     aux_denormalize_pred negated opred2 tnpred2)
-		else raise RebuildFailure
-	    | Bbop.Ou ->
-		if (negated && tnlogic_op = Bbop.And)
-		  || (not negated && tnlogic_op = Bbop.Ou)
-		then PredBin(ologic_op,
-			     aux_denormalize_pred negated opred1 tnpred1,
-			     aux_denormalize_pred negated opred2 tnpred2)
-		else raise RebuildFailure
-	    | Bbop.Implies ->
-		if (negated && tnlogic_op = Bbop.And)
-		  || (not negated && tnlogic_op = Bbop.Ou)
-		then PredBin(ologic_op,
-			     aux_denormalize_pred (not negated) opred1 tnpred1,
-			     aux_denormalize_pred negated opred2 tnpred2)
-		else raise RebuildFailure
-	    | Bbop.Equiv ->
-		begin
-		  match tnlogic_op with
-		    | Bbop.And ->
-			if negated then raise RebuildFailure
-			  (* Equiv can not have been transformed into an "And" if it was negated *)
-			else begin
-			  match tnpred1, tnpred2 with
-			    | PredBin(Bbop.Ou, tnpred11, tnpred12), PredBin(Bbop.Ou, tnpred21, tnpred22) ->
-				let found_pred1' = aux_denormalize_pred true opred1 tnpred11
-				and found_pred1'' =  aux_denormalize_pred false opred1 tnpred22
-				and found_pred2' = aux_denormalize_pred false opred2 tnpred12
-				and found_pred2'' = aux_denormalize_pred true opred2 tnpred21 in
-				  if found_pred1' = found_pred1'' && found_pred2' = found_pred2''
-				  then PredBin(ologic_op, found_pred1', found_pred2')
-				  else raise RebuildFailure
-			    | _ -> raise RebuildFailure
-			end
-		    | Bbop.Ou ->
-			if negated then begin
-			  match tnpred1, tnpred2 with
-			    | PredBin(Bbop.And, tnpred11, tnpred12), PredBin(Bbop.And, tnpred21, tnpred22) ->
-				let found_pred1' = aux_denormalize_pred false opred1 tnpred11
-				and found_pred1'' =  aux_denormalize_pred true opred1 tnpred22
-				and found_pred2' = aux_denormalize_pred true opred2 tnpred12
-				and found_pred2'' = aux_denormalize_pred false opred2 tnpred21 in
-				  if found_pred1' = found_pred1'' && found_pred2' = found_pred2''
-				  then PredBin(ologic_op, found_pred1', found_pred2')
-				  else raise RebuildFailure
-			    | _ -> raise RebuildFailure
-			end
-			  (* Equiv can not have been transformed into an "Ou" if it was not negated *)
-			else raise RebuildFailure
-		    | _ -> raise RebuildFailure
-		end
-	    | _ -> invalid_arg ("aux_denormalize_pred: malformed predicate")
-	end
-    | PredAtom(oatom_op, oexpr1, oexpr2), PredAtom(tnatom_op, tnexpr1, tnexpr2) ->
-	if (negated && tnatom_op = negate_atomic_predicate oatom_op )
-	  || (not negated && tnatom_op = oatom_op)
-	then PredAtom(oatom_op, tnexpr1, tnexpr2)
-	else raise RebuildFailure
-    | PredCall(_), _ ->
-	invalid_arg "aux_denormalize_pred:PredCall: irrelevant"
-    | SubstApply(_), _ ->
-	invalid_arg "aux_denormalize_pred:SubstApply: irrelevant"
-    | _, _ -> raise RebuildFailure
-
-
-(*
-  The (pos,neg) parameter corresponds to the env_ty
-  pairing in the original btyper algorithm. In a nutshell,
-  we try to emulate ForAll and Implies elimination as required
-  by Bodeveix and Filali's typechecking algorithm. To that end, one
-  separates positively expressed untyped ids and negatively expressed.
-  Only positively expressed ids should be typeable. This is what was
-  done in the "original" btyper.
-*)
-let rec type_pred tyenv (pos,neg) = function
-  | PredParen(pred) ->
-      let (pred', tyenv') = type_pred tyenv (pos,neg) pred in
-	(PredParen(pred'), tyenv')
-
-  | PredNegation(pred) ->
-      let (pred', tyenv') = type_pred tyenv (neg,pos) pred in
-	(PredNegation(pred'), tyenv')
-
-  | PredExists(ids, pred) ->
-      let path_ids = path_of_ids ids in
-      let (pred', tyenv') = type_pred tyenv (path_ids@pos, neg) pred in
-(* Now we remove the bindings that will be unseen at upper levels *)
-      let typed_ids = type_ids tyenv' ids in
-      let tyenv_nobinding =
-	List.fold_left
-	  (fun te pi -> Typing_env.remove te pi)
-	  tyenv'
-	  path_ids
-      in
-	(PredExists(typed_ids, pred'), tyenv_nobinding)
-
-  | PredForAll(ids, pred) ->
-      let path_ids = path_of_ids ids in
-      let (pred', tyenv') = type_pred tyenv (pos,path_ids@neg) pred in
-      let typed_ids = type_ids tyenv' ids in
-      let tyenv_nobinding =
-	List.fold_left
-	  (fun te pi -> Typing_env.remove te pi)
-	  tyenv'
-	  path_ids
-      in
-	(PredForAll(typed_ids, pred'), tyenv_nobinding)
-
-  | PredBin(logic_op, pred1, pred2) ->
-      let (pred1', tyenv') =
-	match logic_op with
-	  | Bbop.And -> type_pred tyenv (pos,[]) pred1
-	  | Bbop.Implies -> type_pred tyenv (neg, [])  pred1
-(* TODO: check that Equiv behaves as expected here *)
-	  | Bbop.Ou | Bbop.Equiv -> type_pred tyenv ([],[]) pred1
-	  | _ -> invalid_arg ("type_pred: malformed predicate")
-      in
-      let pos' = remove_typed_from_untyped_list tyenv' pos in
-      let (pred2', tyenv'') =
-	match logic_op with
-	  | Bbop.And -> type_pred tyenv' (pos',[]) pred2
-	  | Bbop.Implies -> type_pred tyenv' (pos',[]) pred2
-	  | Bbop.Ou | Bbop.Equiv -> type_pred tyenv' ([],[]) pred2
-	  | _ -> invalid_arg ("type_pred:PredBin: malformed predicate")
-      in
-	(PredBin(logic_op, pred1', pred2'),
-	 tyenv'')
-
-  | PredAtom(atom_op, expr1, expr2) ->
-(* FIXME: an additional ExprParen most probably breaks things in there *)
-      begin
-	match atom_op with
-	  | Bbop.Less
-	  | Bbop.LessEqual
-	  | Bbop.Greater
-	  | Bbop.GreaterEqual ->
-	      (* With these, both expressions should already be typeable *)
-	      let (expr1', e1type) = type_expr tyenv expr1
-	      and (expr2', e2type) = type_expr tyenv expr2 in
-		if (super e1type) = TypeBaseSet(Blast.INTEGER)
-		then
-		  if (super e2type) = TypeBaseSet(Blast.INTEGER)
-		  then (PredAtom(atom_op, expr1', expr2'), tyenv)
-		  else raise (TypeMismatchExpr(expr2, e2type, TypeBaseSet(Blast.INTEGER)))
-		else raise (TypeMismatchExpr(expr1, e1type, TypeBaseSet(Blast.INTEGER)))
-
-	  | Bbop.Equal ->
-	      let (tyenv', expr1', expr2') = type_annotation_eq tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
-	  | Bbop.SubSet
-	  | Bbop.StrictSubSet ->
-	      let (tyenv', expr1', expr2') = type_annotation_subset tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
-	  | Bbop.In ->
-	      let (tyenv', expr1', expr2') = type_annotation_in tyenv expr1 expr2 in
-		(PredAtom(atom_op, expr1', expr2'),
-		 tyenv')
-(* For the negations, we use the equivalent negated formulation and rebuild the original NotSomething once it has been typed *)
-	  | Bbop.NotEqual
-	  | Bbop.NotSubSet
-	  | Bbop.NotStrictSubSet
-	  | Bbop.NotIn ->
-	      begin
-		let (pred', tyenv') =
-		  type_pred tyenv (pos,neg)
-		    (PredNegation(PredAtom((negate_atomic_predicate atom_op), expr1, expr2)))
-		in
-		  match pred' with
-		    | PredNegation(PredAtom(atom_op', expr1', expr2')) ->
-			assert (atom_op' = (negate_atomic_predicate atom_op));
-			(PredAtom(atom_op, expr1', expr2'),
-			 tyenv')
-		    | _ -> raise RebuildFailure
-	      end
-	  | _ -> invalid_arg "type_pred:PredAtom: malformed predicate"
-      end
-  | PredCall(_) ->
-      invalid_arg "type_pred:PredCall: irrelevant"
-  | SubstApply(_) ->
-       invalid_arg "type_pred:SubstApply: irrelevant"
-
