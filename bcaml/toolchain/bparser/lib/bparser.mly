@@ -1,12 +1,7 @@
-/*
- $Id$ 
- */
-  
-
 %{
-open Blast 
+open Blast
 open Blast_mk
-open Bbop 
+open Bbop
 open Error
 
 exception End_expected of string
@@ -24,12 +19,12 @@ let make_subst subst vend =
 let parse_error msg  =
   raise (Blast.Parse_error (Parsing.symbol_start (),msg))
     ;;
-    
-let expr2id = function 
+
+let expr2id = function
     ExprId id -> id
   | ExprFunCall (ExprId id,[]) -> id
   | _ -> parse_error ("identifier expected")
-    
+
 
 let rec exprSequence_to_exprList es = [es]
 
@@ -41,10 +36,10 @@ let exprSequence_to_Nuplet es =
 
 let unclosed expected = parse_error  (expected^" expected")
 %}
-	
-/*i*/	
+
+/*i*/
 %token EOF
-	
+
 %token <string>  B_operator
 %token <string>  B_AT
 %token <string>  B_NUMBER
@@ -53,107 +48,107 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_UPPERIDENT
 %token <string>  B_CURLYOPEN
 %token <string>  B_CURLYCLOSE
-%token <string>  B_MACHINE      
-%token <string>  B_CONSTRAINTS  
-%token <string>  B_SEES 
-%token <string>  B_SETS  
-%token <string>  B_CONSTANTS    
+%token <string>  B_MACHINE
+%token <string>  B_CONSTRAINTS
+%token <string>  B_SEES
+%token <string>  B_SETS
+%token <string>  B_CONSTANTS
 %token <string>  B_CONCRETE_CONSTANTS
 %token <string>  B_ABSTRACT_CONSTANTS
 %token <string>  B_VISIBLE_CONSTANTS
 %token <string>  B_HIDDEN_CONSTANTS
-%token <string>  B_PROPERTIES   
-%token <string>  B_INCLUDES     
-%token <string>  B_PROMOTES     
-%token <string>  B_EXTENDS      
-%token <string>  B_USES 
-%token <string>  B_VARIABLES    
+%token <string>  B_PROPERTIES
+%token <string>  B_INCLUDES
+%token <string>  B_PROMOTES
+%token <string>  B_EXTENDS
+%token <string>  B_USES
+%token <string>  B_VARIABLES
 %token <string>  B_CONCRETE_VARIABLES
 %token <string>  B_ABSTRACT_VARIABLES
 %token <string>  B_VISIBLE_VARIABLES
 %token <string>  B_HIDDEN_VARIABLES
-%token <string>  B_INVARIANT    
-%token <string>  B_INITIALISATION       
+%token <string>  B_INVARIANT
+%token <string>  B_INITIALISATION
 %token <string>  B_LOCAL_OPERATIONS
 %token <string>  B_OPERATIONS
 %token <string>  B_EVENTS
 %token <string>  B_REFINEMENT
-%token <string>  B_REFINES      
-%token <string>  B_IMPLEMENTATION       
-%token <string>  B_IMPORTS      
+%token <string>  B_REFINES
+%token <string>  B_IMPLEMENTATION
+%token <string>  B_IMPORTS
 %token <string>  B_DEFINITIONS
 %token <string>  B_DefIdent
-%token <string>  B_VALUES       
+%token <string>  B_VALUES
 %token <string>  B_ASSERTIONS
-%token <string>  B_or   
+%token <string>  B_or
 %token <string>  B_setminus
 %token <string>  B_circ
-%token <string>  B_not  
-%token <string>  B_SKIP 
-%token <string>  B_BEGIN        
+%token <string>  B_not
+%token <string>  B_SKIP
+%token <string>  B_BEGIN
 %token <string>  B_POST
-%token <string>  B_PRE  
-%token <string>  B_IF   
-%token <string>  B_THEN 
-%token <string>  B_ELSIF        
+%token <string>  B_PRE
+%token <string>  B_IF
+%token <string>  B_THEN
+%token <string>  B_ELSIF
 %token <string>  B_ELSE
-%token <string>  B_ASSERT       
-%token <string>  B_ANY  
-%token <string>  B_WHERE        
-%token <string>  B_LET  
-%token <string>  B_BE   
-%token <string>  B_IN   
-%token <string>  B_CHOICE       
-%token <string>  B_OR   
-%token <string>  B_SELECT       
-%token <string>  B_WHEN 
-%token <string>  B_CASE 
-%token <string>  B_OF   
-%token <string>  B_EITHER       
-%token <string>  B_VAR  
-%token <string>  B_WHILE        
-%token <string>  B_DO   
+%token <string>  B_ASSERT
+%token <string>  B_ANY
+%token <string>  B_WHERE
+%token <string>  B_LET
+%token <string>  B_BE
+%token <string>  B_IN
+%token <string>  B_CHOICE
+%token <string>  B_OR
+%token <string>  B_SELECT
+%token <string>  B_WHEN
+%token <string>  B_CASE
+%token <string>  B_OF
+%token <string>  B_EITHER
+%token <string>  B_VAR
+%token <string>  B_WHILE
+%token <string>  B_DO
 %token <string>  B_VARIANT
-%token <string>  B_NAT  
-%token <string>  B_NATONE               
-%token <string>  B_NATURAL              
+%token <string>  B_NAT
+%token <string>  B_NATONE
+%token <string>  B_NATURAL
 %token <string>  B_NATURALONE
 %token <string>  B_INT
-%token <string>  B_INTEGER      
+%token <string>  B_INTEGER
 %token <string>  B_false
 %token <string>  B_true
-%token <string>  B_POW  
-%token <string>  B_FIN  
-%token <string>  B_POWONE       
+%token <string>  B_POW
+%token <string>  B_FIN
+%token <string>  B_POWONE
 %token <string>  B_FINONE
-%token <string>  B_union        
-%token <string>  B_inter        
-%token <string>  B_UNION        
-%token <string>  B_INTER        
-%token <string>  B_id   
-%token <string>  B_dom  
-%token <string>  B_cod  
-%token <string>  B_ran  
+%token <string>  B_union
+%token <string>  B_inter
+%token <string>  B_UNION
+%token <string>  B_INTER
+%token <string>  B_id
+%token <string>  B_dom
+%token <string>  B_cod
+%token <string>  B_ran
 %token <string>  B_closure
 %token <string>  B_closureone
-%token <string>  B_card 
-%token <string>  B_max  
-%token <string>  B_min  
-%token <string>  B_mod  
-%token <string>  B_SIGMA        
-%token <string>  B_PI   
-%token <string>  B_seq  
-%token <string>  B_iseq 
+%token <string>  B_card
+%token <string>  B_max
+%token <string>  B_min
+%token <string>  B_mod
+%token <string>  B_SIGMA
+%token <string>  B_PI
+%token <string>  B_seq
+%token <string>  B_iseq
 %token <string>  B_seqone
-%token <string>  B_iseqone      
-%token <string>  B_perm 
-%token <string>  B_conc 
-%token <string>  B_front        
-%token <string>  B_tail 
-%token <string>  B_first        
-%token <string>  B_last 
-%token <string>  B_size 
-%token <string>  B_rev  
+%token <string>  B_iseqone
+%token <string>  B_perm
+%token <string>  B_conc
+%token <string>  B_front
+%token <string>  B_tail
+%token <string>  B_first
+%token <string>  B_last
+%token <string>  B_size
+%token <string>  B_rev
 %token <string>  B_bool
 %token <string>  B_END
 %token <string>  B_minus
@@ -234,9 +229,9 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_MININT
 %token <string>  B_prjone
 %token <string>  B_prjtwo
-%token <string>  B_garde 
-%token <string>  B_succ 
-%token <string>  B_pred  
+%token <string>  B_garde
+%token <string>  B_succ
+%token <string>  B_pred
 %token <string>  B_become
 %token <string>  B_becomesuch
 %token <string>  B_quote
@@ -264,7 +259,7 @@ let unclosed expected = parse_error  (expected^" expected")
 
 %token <string>  B_BOOL
 
-/*i*/	
+/*i*/
 
 %start amn substitution expression
 %type <Blast.amn> amn
@@ -281,10 +276,10 @@ let unclosed expected = parse_error  (expected^" expected")
 
 %left B_PARENOPEN
 %left B_PARENCLOSE
-		    
+
 /* 10 */
-		  %left B_such		  
-/* 20 */		  
+		  %left B_such
+/* 20 */
 %left B_semicolon
 %left B_simplesubst
 %left B_parallelcomp
@@ -292,216 +287,216 @@ let unclosed expected = parse_error  (expected^" expected")
 /* 30 */
 %left B_double_egal
 
-%left B_implies 
+%left B_implies
 %left B_equivalence
 
 
 /* 40 */
-%left B_conjonction   
-%left B_or            
+%left B_conjonction
+%left B_or
 
 /* 50 */
-		  %left B_notequal 
+		  %left B_notequal
 		    %left B_equal
 
 /* 60 */
-%left B_in 
+%left B_in
 
 
 /* 80 */
 
 		  %left B_prefix
-		    
+
 /* 100 */
-		  %left B_suffixseq 
-		    %left B_appendseq 
-		    %left B_preppendseq 
+		  %left B_suffixseq
+		    %left B_appendseq
+		    %left B_preppendseq
 
 /* 110 */
 		  %left B_subset
-%left B_notsubset 		     
+%left B_notsubset
 %left B_notstrictsubset
 %left B_strictsubset
-		    
-/* 115 */
-%left B_comma 
 
-		    
+/* 115 */
+%left B_comma
+
+
 /* 125 */
-%left B_relation 		    
-%left B_partialfunc 
-%left B_partialsurject 
-%left B_partialinject 		    
+%left B_relation
+%left B_partialfunc
+%left B_partialsurject
+%left B_partialinject
 %left B_totalinject
 %left B_bijection
 %left B_partialbij
-		    %left B_totalfunc 
-		    %left B_totalsurject 		    
+		    %left B_totalfunc
+		    %left B_totalsurject
 
-		    
+
 /* 130 */
 
 
 
-            
+
 /* 140 */
 %left B_intersectionsets
 
 
-            
+
 /* 160 */
-%left B_unionsets 
-%left B_notin 
+%left B_unionsets
+%left B_notin
 %left B_relprod
 %left B_cartesianprod
 
 		    %left B_mapletorpair
-		    %left B_circ 
-%left B_domainrestrict 
-		    %left B_rangerestrict  
-		    %left B_domainsubstract 
+		    %left B_circ
+%left B_domainrestrict
+		    %left B_rangerestrict
+		    %left B_domainsubstract
 		    %left B_rangesubstract
-		    %left B_overrideforward 
-		    %left B_overridebackward 
-		    
-		    
+		    %left B_overrideforward
+		    %left B_overridebackward
+
+
 
 		    %left B_relprodparallel
-            
-		    %left B_closure 
+
+		    %left B_closure
 		    %left B_closure1
-		    %left B_preppendeseq  
+		    %left B_preppendeseq
 		  %left B_prefixseq
 
-%left B_less 
+%left B_less
 %left B_lessorequal
 		    %left B_greater
 %left B_greaterorequal
 
 
             /* 170 */
-%left B_natsetrange 
+%left B_natsetrange
 
             /* 180 */
-%left B_plus 
-%left B_minus 
+%left B_plus
+%left B_minus
 
             /* 190 !!*/
-                  %left B_mul  
-		  %left B_mod  
-		  %left B_div 
+                  %left B_mul
+		  %left B_mod
+		  %left B_div
 
-	    /* 200 */ 
-		  %left B_power 
+	    /* 200 */
+		  %left B_power
 	    /* 220 */
 %left B_tilde
 %right B_point
-		    
-/* 250 */   
+
+/* 250 */
 
 
-		  %left B_exists 
-		  %left B_forall    
-		  %left B_lambda    
-		  %left B_quote  
-            
+		  %left B_exists
+		  %left B_forall
+		  %left B_lambda
+		  %left B_quote
 
 
-  
-  %% 
 
-amn : 
+
+  %%
+
+amn :
   Entity EOF
   {$1}
   ;
 
 
-Entity : 
+Entity :
   Machine              {$1}
 | Refinement           {$1}
-| Implementation       {$1}  
+| Implementation       {$1}
     ;
-  
-Machine : 
-    B_MACHINE MchHead MchClauseList End       
+
+Machine :
+    B_MACHINE MchHead MchClauseList End
     {Machine($2,$3)}
-| B_MACHINE MchHead End      
+| B_MACHINE MchHead End
     {Machine($2,[])}
     ;
-  
-Refinement : 
-    B_REFINEMENT MchHead  Refines RefClauseList End    
+
+Refinement :
+    B_REFINEMENT MchHead  Refines RefClauseList End
     {Refinement($2,$3,$4)}
-|  B_REFINEMENT MchHead  Refines End     
+|  B_REFINEMENT MchHead  Refines End
     {Refinement($2,$3,[])}
     ;
 
 
-Implementation : 
-    B_IMPLEMENTATION MchHead Refines ImpClauseList End  
+Implementation :
+    B_IMPLEMENTATION MchHead Refines ImpClauseList End
     {Implementation($2,$3,$4)}
-|  B_IMPLEMENTATION MchHead Refines End  
+|  B_IMPLEMENTATION MchHead Refines End
     {Implementation($2,$3,[])}
     ;
-  
-Refines : 
-    B_REFINES Refined     
+
+Refines :
+    B_REFINES Refined
     {$2}
     ;
 
-Refined : 
-    MchName    
+Refined :
+    MchName
     {$1}
     ;
 
-MchHead : 
-    MachineName               
+MchHead :
+    MachineName
     {$1}
     ;
 
-MachineName : 
-    MchName B_PARENOPEN MchParams  B_PARENCLOSE    
+MachineName :
+    MchName B_PARENOPEN MchParams  B_PARENCLOSE
     {($1, $3)}
-| MchName                   
+| MchName
     {( $1, [] )}
     ;
 
-MchName : 
-    Identifier     
+MchName :
+    Identifier
     {$1}
     ;
 
-MchParams : 
+MchParams :
     VariableList
-    {$1}  
+    {$1}
     ;
 
 
-MchClauseList : 
-    MchClauseList MchClause      
+MchClauseList :
+    MchClauseList MchClause
     {$1@[$2]}
-| MchClause         
+| MchClause
     {[$1]}
     ;
 
-RefClauseList : 
-    RefClauseList RefClause  
+RefClauseList :
+    RefClauseList RefClause
     {$1@[$2]}
-| RefClause     
+| RefClause
     {[$1]}
     ;
 
-ImpClauseList : 
-    ImpClauseList ImpClause  
+ImpClauseList :
+    ImpClauseList ImpClause
     {$1@[$2]}
-| ImpClause     
+| ImpClause
     {[$1]}
       ;
 
 /* \parsersec{Machine} */
 /* MRB 7.3 Machine */
 
-MchClause : 
+MchClause :
 | Constraints         {$1}
 | Sees                {$1}
 | Includes            {$1}
@@ -531,7 +526,7 @@ MchClause :
 /* \parsersec{Refinement} */
 /* MRB 7.3 Machine */
 
-RefClause : 
+RefClause :
 | Sees                {$1}
 | Includes            {$1}
 | Promotes            {$1}
@@ -556,8 +551,8 @@ RefClause :
 | VariablesVisible    {$1}
 
 /*MRB Interdiction dans un raffinement */
-| Constraints         {$1} 
-| Uses                {$1} 
+| Constraints         {$1}
+| Uses                {$1}
               ;
 
 /* \parsersec{Implementation} */
@@ -589,250 +584,250 @@ ImpClause :
     ;
 
 
-/* 
-\parsersec{Clauses} 
+/*
+\parsersec{Clauses}
 */
 
-/* 
-\parsersubsec{CONSTRAINTS} 
+/*
+\parsersubsec{CONSTRAINTS}
 */
 
-Constraints : 
+Constraints :
     B_CONSTRAINTS Pred
     {Constraints $2}
     ;
 
-/* 
-\parsersubsec{INCLUDES} 
+/*
+\parsersubsec{INCLUDES}
 */
 
-Includes : 
+Includes :
     B_INCLUDES ImportedList
     {Includes($2)}
     ;
 
-/* 
-\parsersubsec{EXTENDS} 
+/*
+\parsersubsec{EXTENDS}
 */
 
-Extends : 
+Extends :
     B_EXTENDS ImportedList
     {Extends($2)}
     ;
 
-/* 
-\parsersubsec{IMPORTS} 
+/*
+\parsersubsec{IMPORTS}
 */
 
-Imports : 
+Imports :
     B_IMPORTS ImportedList
     {Imports($2)}
     ;
 
-ImportedList : 
+ImportedList :
     ImportedList B_comma Imported
     {$1@[$3]}
 | Imported
     {[$1]}
     ;
 
-Imported : 
-    ImplementationName  
+Imported :
+    ImplementationName
     {$1}
-    ; 
+    ;
 
 
-ImplementationName : 
-    ImpName ImpParams  
+ImplementationName :
+    ImpName ImpParams
     {($1,$2)}
-| ImpName             
+| ImpName
     {($1,[])}
     ;
 
-ImpName : 
-    PrefixMachineName           
+ImpName :
+    PrefixMachineName
     {$1}
 | B_PARENOPEN ImpName B_PARENCLOSE
     {$2}
-    ; 
+    ;
 
 ImpParams : ExprListParen {$1}
     ;
 
 
-PrefixMachineNameList : 
+PrefixMachineNameList :
     PrefixMachineNameList B_comma PrefixMachineName
     {$1@[$3]}
 | PrefixMachineName
     {[$1]}
     ;
 
-PrefixMachineName : 
+PrefixMachineName :
     Identifier  {$1}
     ;
 
-/* 
-\parsersubsec{USES} 
+/*
+\parsersubsec{USES}
 */
 
-Uses : 
+Uses :
     B_USES  PrefixMachineNameList
     {Uses($2)}
     ;
 
-/* 
-\parsersubsec{PROMOTES} 
+/*
+\parsersubsec{PROMOTES}
 */
 
-Promotes : 
+Promotes :
     B_PROMOTES PromotedList
     {Promotes($2)}
     ;
 
-PromotedList : 
+PromotedList :
     PromotedList B_comma Promoted
     {$1@[$3]}
-| Promoted    
+| Promoted
     {[$1]}
     ;
 
-Promoted : 
+Promoted :
     Identifier {$1}
     ;
 
-/* 
-\parsersubsec{SEES} 
+/*
+\parsersubsec{SEES}
 */
 
-Sees : 
+Sees :
     B_SEES SeenList
-    {  
-      thisdebug "Checking SEES" ; 
+    {
+      thisdebug "Checking SEES" ;
       Sees($2)
     }
     ;
 
-SeenList : 
+SeenList :
     SeenList B_comma Seen
     {$1@[$3]}
-| Seen                
+| Seen
     {[$1]}
     ;
-  
-Seen : 
-    PrefixMachineName                
+
+Seen :
+    PrefixMachineName
     {$1}
 | B_PARENOPEN Seen B_PARENCLOSE
     {$2}
     ;
 
-/* 
-\parsersubsec{SETS} 
+/*
+\parsersubsec{SETS}
 */
 
-Sets : 
+Sets :
     B_SETS SetList
     {  thisdebug "Checking SETS" ; Sets($2)}
     ;
 
-/* 
-\parsersubsec{CONSTANTS} 
+/*
+\parsersubsec{CONSTANTS}
 */
 
-Constants : 
+Constants :
     B_CONSTANTS ConstantList
     {ConstantsConcrete($2)}
     ;
 
-ConstantsVisible : 
+ConstantsVisible :
     B_VISIBLE_CONSTANTS ConstantList
     {ConstantsConcrete($2)}
     ;
 
-ConstantsHidden : 
+ConstantsHidden :
     B_HIDDEN_CONSTANTS ConstantList
     {ConstantsHidden($2)}
     ;
 
-ConstantsAbstract :  
+ConstantsAbstract :
     B_ABSTRACT_CONSTANTS VariableList
     {ConstantsAbstract($2)}
-    ; 
+    ;
 
-ConstantsConcrete :  
+ConstantsConcrete :
     B_CONCRETE_CONSTANTS VariableList
     {ConstantsConcrete($2)}
-    ; 
+    ;
 
-/* 
-\parsersubsec{PROPERTIES} 
+/*
+\parsersubsec{PROPERTIES}
 */
 
-Properties : 
+Properties :
     B_PROPERTIES Pred
     {  thisdebug "Checking PROPERTIES" ;  Properties($2)}
     ;
 
-/* 
-\parsersubsec{VARIABLES} 
+/*
+\parsersubsec{VARIABLES}
 */
 
-Variables :  
+Variables :
     B_VARIABLES VariableList
     {VariablesAbstract($2)}
     ;
 
-VariablesHidden   :  
+VariablesHidden   :
     B_HIDDEN_VARIABLES VariableList
     {VariablesHidden($2)}
     ;
 
-VariablesVisible   :  
+VariablesVisible   :
     B_VISIBLE_VARIABLES VariableList
     {VariablesConcrete($2)}
     ;
 
-VariablesConcrete  :  
+VariablesConcrete  :
     B_CONCRETE_VARIABLES VariableList
     {VariablesConcrete($2)}
     ;
 
-VariablesAbstract :  
+VariablesAbstract :
     B_ABSTRACT_VARIABLES VariableList
     {VariablesAbstract($2)}
-    ; 
+    ;
 
-/* 
-\parsersubsec{VARIANT} 
+/*
+\parsersubsec{VARIANT}
 */
 
-Invariant : 
+Invariant :
     B_VARIANT ExprLevel0
     {Variant($2)}
 
     ;
-/* 
-\parsersubsec{INVARIANT} 
+/*
+\parsersubsec{INVARIANT}
 */
 
-Invariant : 
+Invariant :
     B_INVARIANT InvariantPredicate
     {
       thisdebug "Checking INVARIANT" ;
-      Invariant($2) 
+      Invariant($2)
     }
     ;
 
-InvariantPredicate : 
-    Pred       
+InvariantPredicate :
+    Pred
     {$1}
     ;
 
-/* 
-\parsersubsec{ASSERTIONS} 
+/*
+\parsersubsec{ASSERTIONS}
 */
 
-Assertions : 
+Assertions :
     B_ASSERTIONS AssertionList
     {
       thisdebug "Checking Assertions" ;
@@ -840,18 +835,18 @@ Assertions :
     }
     ;
 
-AssertionList : 
+AssertionList :
     AssertionList B_semicolon Pred
     {$1@[$3]}
 | Pred
     {[$1]}
     ;
 
-/* 
-\parsersubsec{INITIALISATION} 
+/*
+\parsersubsec{INITIALISATION}
 */
 
-Initialisation : 
+Initialisation :
     B_INITIALISATION Substitution
     {
       thisdebug "Checking INITIALISATION" ;
@@ -859,24 +854,24 @@ Initialisation :
     }
     ;
 
-/* 
-\parsersubsec{EVENTS} 
+/*
+\parsersubsec{EVENTS}
 */
 /*
-Events : 
+Events :
     B_EVENTS EventList
     {Events($2)}
     ;
-	    
-EventList : 
+
+EventList :
     EventList B_semicolon Event
     {$1@[$3]}
-| Event           
+| Event
     {[$1]}
     ;
 */
-/* 
-\parsersubsec{OPERATIONS (normal, and local)} 
+/*
+\parsersubsec{OPERATIONS (normal, and local)}
 */
 
 LocalOperations :
@@ -886,143 +881,143 @@ LocalOperations :
       LocalOperations($2)
     }
     ;
-	    
 
-Operations : 
+
+Operations :
     B_OPERATIONS OperationList
     {
       thisdebug "Checking OPERATIONS" ;
       Operations($2)
     }
     ;
-	    
-OperationList : 
+
+OperationList :
     OperationList B_semicolon Operation
     {$1@[$3]}
-| Operation           
+| Operation
     {thisdebug "Cheking op." ; [$1]}
 
 /* | {[]}  La liste des opérations peut être vide ... ? */
     ;
-	    
-Definitions : 
+
+Definitions :
     B_DEFINITIONS DefList
     {  thisdebug "Checking DEFS" ;  Definitions($2)}
     ;
 
-DefList : 
+DefList :
     DefList  B_semicolon Definition
     {$1@[$3]}
-| Definition    
+| Definition
     {[$1]}
     ;
 
-Definition : 
+Definition :
     DefHead B_double_egal DefBody
     {
-      thisdebug "Checking Def" ; 
+      thisdebug "Checking Def" ;
      let (name,params) = $1
      in Def(name,params,$3)
-   } 
-| B_STRING 
-    {FileDef($1)}  
+   }
+| B_STRING
+    {FileDef($1)}
     ;
-  
-DefBody :  
+
+DefBody :
 | ExprParen
     {ExprDefBody($1)}
-| SubstDelimited 
+| SubstDelimited
     {SubstDefBody($1)}
 | PredParen
     {PredDefBody($1)}
     ;
 
 
-DefHead : 
-    Identifier   
+DefHead :
+    Identifier
     {($1, [])}
-| Identifier  B_PARENOPEN DefParams ParenClose  
+| Identifier  B_PARENOPEN DefParams ParenClose
     {($1, $3)}
     ;
 
-DefParams : 
-    VariableList     
+DefParams :
+    VariableList
     {$1}
     ;
 
-Values : 
-    B_VALUES ValuationList 
+Values :
+    B_VALUES ValuationList
     {Values($2)}
     ;
 
-ValuationList : 
-    ValuationList B_semicolon Valuation     
+ValuationList :
+    ValuationList B_semicolon Valuation
     {$1@[$3]}
-| Valuation   
+| Valuation
     {[$1]}
     ;
 
-Valuation : 
-    VarSimple B_egal ExprLevel0 
+Valuation :
+    VarSimple B_egal ExprLevel0
     {($1,$3)}
     ;
 
-SetList : 
-    SetList SetSep Set       
+SetList :
+    SetList SetSep Set
     {$1@[$3]}
-| Set                         
+| Set
     {[$1]}
     ;
-    
-SetSep : 
-| B_semicolon     {$1} 
+
+SetSep :
+| B_semicolon     {$1}
 | B_comma         {$1}
     ;
-  
-Set : 
-    SetName SetDef B_CURLYOPEN ElementList B_CURLYCLOSE       
+
+Set :
+    SetName SetDef B_CURLYOPEN ElementList B_CURLYCLOSE
     {SetEnumDec($1,$4)}
 /*MG
 | SetName SetDef SetRecords
     {SetRecordsDec($1,$3)}
 */
-| SetName                     
+| SetName
     {SetAbstDec($1)}
     ;
-/*MG  
-SetRecords : 
+/*MG
+SetRecords :
     Structure
     {match $1 with
       RecordsWithField(l) -> l
     | _ -> []}
     ;
 */
-SetDef : 
-    B_egal         
+SetDef :
+    B_egal
     {$1}
     ;
 
 
-SetName : 
+SetName :
   Identifier {$1}
     ;
-      
-ElementList : 
+
+ElementList :
     VarSimpleList
     {$1}
     ;
-      
-ConstantList : 
-    ConstantList B_comma Constant    
+
+ConstantList :
+    ConstantList B_comma Constant
     {$1@[$3]}
-| Constant            
+| Constant
     {[$1]}
     ;
 
-VariableList : 
-    VariableList B_comma Variable    
+VariableList :
+    VariableList B_comma Variable
     {$1@[$3]}
-| Variable            
+| Variable
     {[$1]}
     ;
 
@@ -1032,30 +1027,30 @@ Variable : VarSimple {$1} ;
 
 Variable : VarSimple B_in Btype {$1} ;
 
-Constant : 
-    PrefixVarSimple           
+Constant :
+    PrefixVarSimple
     {$1}
 |   PrefixVarSimple B_in Btype
     {$1}
     ;
 
-Identifier :  
-    B_IDENTIFIER      
+Identifier :
+    B_IDENTIFIER
     {Blast_mk.mk_Id $1}
     ;
 
-VarSimple : 
+VarSimple :
 |   Identifier                       {$1}
     ;
 
 
-VarSimpleList : 
+VarSimpleList :
 | VarSimpleList B_comma VarSimple    {$1@[$3]}
 | VarSimple                          {[$1]}
     ;
 
 
-PrefixVarSimpleList : 
+PrefixVarSimpleList :
     PrefixVarSimpleList B_comma PrefixVarSimple
     {$1@[$3]}
 | PrefixVarSimple
@@ -1066,22 +1061,22 @@ PrefixVarSimpleList :
   varsimple, tout est géré au niveau de modules.ml. Il faudra donc
   changer le nom des règles. Je modifie le moins possible pour qu'on
   s'y retrouve plus tard */
-PrefixVarSimple : 
+PrefixVarSimple :
 | VarSimple {$1}
 | B_PARENOPEN Identifier B_PARENCLOSE
     {$2}
     ;
 
 
-Operation : 
-    OperSig OperDef OperBody    
+Operation :
+    OperSig OperDef OperBody
     {let (name,params_out,params_in) = $1
     in
     (name,params_out,params_in,$3)}
     ;
 /*
-Event : 
-    EventSig EventDef EventBody    
+Event :
+    EventSig EventDef EventBody
     {let (name,params_in) = $1
     in
     (name,params_in,$3)}
@@ -1090,27 +1085,27 @@ Event :
 EventSig : DefHead {$1} ;
 */
 
-OperBody : 
-    SubstLevel1 {$1}         
+OperBody :
+    SubstLevel1 {$1}
 /*MG NON !   Substitution             {$1} */
     ;
 /*
-EventBody : 
-    SubstLevel1          
+EventBody :
+    SubstLevel1
     {$1}
     ;
   */
-OperDef : 
-    B_egal        
+OperDef :
+    B_egal
     {$1}
     ;
 /*
-EventDef : 
-    B_egal        
+EventDef :
+    B_egal
     {$1}
     ;
 */
-OperSig : 
+OperSig :
     VariableList B_operationsig DefHead
     {let (name,paramsOut) = $3 in (name,$1,paramsOut)}
 | DefHead
@@ -1122,12 +1117,12 @@ OperSig :
 */
 
 
-SimpleFunCall : 
+SimpleFunCall :
 | PrefixVarSimple                     {($1,[])}
 | PrefixVarSimple ExprListParen       {($1,$2)}
 | B_PARENOPEN SimpleFunCall  B_PARENCLOSE     {$2}
     ;
-  
+
 
 FunCall :
 | PrefixVarSimple
@@ -1137,9 +1132,9 @@ FunCall :
 | FunCall ExprListParen
     {let (f,l) = $1 in (ExprFunCall(f,l),$2)}
     ;
-      
-Var : 
-| FunCall		
+
+Var :
+| FunCall
     {
      match $1 with
        ((ExprId _) as id,[]) -> id
@@ -1147,21 +1142,21 @@ Var :
      | f,l -> ExprFunCall(f,l)
    }
 /*MG
-| RecordField		
+| RecordField
     {ExprRecords($1)}
 */
     ;
-  
-VarFunCall : 
-| PrefixVarSimple ExprListParen     
+
+VarFunCall :
+| PrefixVarSimple ExprListParen
     {(ExprId $1,$2)}
-| FunCall ExprListParen               
+| FunCall ExprListParen
     {(let (f,l) = $1 in ExprFunCall(f,l),$2)}
-    ;       
-  
+    ;
+
 /*  regroupement des formes debutant par VarList */
 
-AffectMultiple : 
+AffectMultiple :
 | PrefixVarSimpleList B_in PredParen
     {SubstBecomeSuch($1,$3)}
 
@@ -1184,34 +1179,34 @@ AffectMultiple :
 */
     ;
 
-substitution : 
-    Substitution 
+substitution :
+    Substitution
     {thisdebug "Checking subst." ; $1}
     ;
-  
-Substitution : 
+
+Substitution :
 /* Corps d'opérations */
 | SubstLevel1         {$1}
 
-/* Ne peuvent pas être corps d'opération reduce/reduce */ 
-| SubstSequence       {$1} 
+/* Ne peuvent pas être corps d'opération reduce/reduce */
+| SubstSequence       {$1}
 | SubstParallel       {$1} /* MRB 6.15 Substitution Simultanee */
 
     ;
 
 
-SubstLevel1 : 
-| SubstDelimited   {$1} 
+SubstLevel1 :
+| SubstDelimited   {$1}
 | SubstSetIn       {$1}
 | AffectMultiple   {$1}
-| SimpleFunCall    
+| SimpleFunCall
     {
-     let (f,l) = $1 in 
+     let (f,l) = $1 in
      SubstOperCall([],f,l)
    }
     ;
 
-/* SubstDelimited are used for definition bodies */  
+/* SubstDelimited are used for definition bodies */
 SubstDelimited :
 /*i | SubstPost        {$1} i*/
 | SubstBlock       {$1}
@@ -1230,157 +1225,157 @@ SubstDelimited :
 
 /* \parsersubsec{Sequence} */
 
-  SubstSequence : 
-    Substitution B_semicolon Substitution   
+  SubstSequence :
+    Substitution B_semicolon Substitution
     {SubstSequence($1,$3)}
     ; /* MRB 6.15 Substitution Sequence */
-  
+
 /* \parsersubsec{SetIn} */
 
-  SubstSetIn : 
+  SubstSetIn :
     PrefixVarSimpleList B_setin ExprLevel0
     {SubstSetIn($1,$3)}
     ;
 
 /* \parsersubsec{Block} */
-  
-  SubstBlock : 
-    Begin Substitution SubstEnd         
+
+  SubstBlock :
+    Begin Substitution SubstEnd
     {make_subst (SubstBlock($2)) $3}
     ; /* MRB 6.1 Substitution Bloc */
 
- /* \parsersubsec{Skip} */ 
+ /* \parsersubsec{Skip} */
 
-  SubstSkip : 
-    B_SKIP              
+  SubstSkip :
+    B_SKIP
     {SubstSkip}
     ; /* MRB 6.2 Substitution Identite */
 
- /* \parsersubsec{Pre} */ 
+ /* \parsersubsec{Pre} */
 
-SubstPre : 
-    B_PRE Pred Then Substitution SubstEnd      
+SubstPre :
+    B_PRE Pred Then Substitution SubstEnd
     {make_subst (SubstPrecondition($2,$4)) $5}
     ; /* MRB 6.4 Substitution Precondition */
 
 /* \parsersubsec{Assert} */
 
-SubstAssert : 
-    B_ASSERT Pred Then Substitution End   
+SubstAssert :
+    B_ASSERT Pred Then Substitution End
     {SubstAssertion($2,$4)}
     ; /* MRB 6.5 Substitution Assert(ion) */
 
- /* \parsersubsec{Choice} */ 
+ /* \parsersubsec{Choice} */
 
-SubstChoice : 
-    B_CHOICE  OrPart  End   
+SubstChoice :
+    B_CHOICE  OrPart  End
     {SubstChoice($2)}
     ;
-  
-OrPart : 
+
+OrPart :
 | OrPart B_OR Substitution           {$1@[$3]}
 | Substitution                       {[$1]}
     ; /* MRB 6.6 Substitution Choix borne */
-  
-  
-  /* \parsersubsec{IfThenElse} */ 
+
+
+  /* \parsersubsec{IfThenElse} */
 
 SubstIf :
-| B_IF ThenPart B_ELSE Substitution SubstEnd       
+| B_IF ThenPart B_ELSE Substitution SubstEnd
     {make_subst (SubstIf($2,Some($4))) $5}
-| B_IF ThenPart End         
+| B_IF ThenPart End
     {SubstIf($2,None)}
     ;
-  
-  ThenPart : 
-    ThenPart B_ELSIF Pred Then Substitution    
-    {$1@[($3,$5)]}    
-| Pred Then Substitution    
+
+  ThenPart :
+    ThenPart B_ELSIF Pred Then Substitution
+    {$1@[($3,$5)]}
+| Pred Then Substitution
     {[($1,$3)]}
     ;/* MRB 6.7 Substitution IfThenElse */
-  
- /* \parsersubsec{Select} */ 
 
-  SubstSelect : 
-    B_SELECT SelectPart B_ELSE Substitution  SubstEnd     
+ /* \parsersubsec{Select} */
+
+  SubstSelect :
+    B_SELECT SelectPart B_ELSE Substitution  SubstEnd
     {make_subst (SubstSelect($2,Some($4))) $5}
-| B_SELECT SelectPart  SubstEnd           
+| B_SELECT SelectPart  SubstEnd
     {make_subst (SubstSelect($2,None)) $3}
     ;
-  
-  SelectPart : 
-    SelectPart B_WHEN Pred Then Substitution         
+
+  SelectPart :
+    SelectPart B_WHEN Pred Then Substitution
     {$1@[($3,$5)]}
-| Pred Then Substitution    
+| Pred Then Substitution
     {[($1,$3)]}
     ; /* MRB 6.8 Substitution Select */
-  
- /* \parsersubsec{Case} */ 
 
-  SubstCase : 
+ /* \parsersubsec{Case} */
+
+  SubstCase :
     B_CASE ExprLevel0 B_OF B_EITHER CasePart End SubstEnd
-    {make_subst (SubstCase($2,$5,None)) $7}      
+    {make_subst (SubstCase($2,$5,None)) $7}
 | B_CASE ExprLevel0 B_OF B_EITHER CasePart B_ELSE Substitution End End
-    {SubstCase($2,$5,Some($7))}     
+    {SubstCase($2,$5,Some($7))}
     ;
-  
-  CasePart : 
-    CasePart B_OR ExprList Then Substitution   
+
+  CasePart :
+    CasePart B_OR ExprList Then Substitution
     {$1@[($3,$5)]}
-| ExprList Then Substitution        
+| ExprList Then Substitution
     {[($1,$3)]}
     ; /* MRB 6.9 Substitution Case */
-  
- /* \parsersubsec{Any} */ 
-  
-SubstAny : 
-    B_ANY VariableList B_WHERE Pred Then Substitution SubstEnd   
+
+ /* \parsersubsec{Any} */
+
+SubstAny :
+    B_ANY VariableList B_WHERE Pred Then Substitution SubstEnd
     {make_subst (SubstAny($2,$4,$6)) $7}
     ; /* MRB 6.10 Substitution Choix non borne */
 
- /* \parsersubsec{Let} */ 
+ /* \parsersubsec{Let} */
 
-SubstLet : 
-    B_LET VariableList B_BE PredLetList B_IN Substitution End         
+SubstLet :
+    B_LET VariableList B_BE PredLetList B_IN Substitution End
     {SubstLet($2,$4,$6)}
     ;
-  
-PredLetList : 
+
+PredLetList :
     PredLetList B_conjonction PredLet
     {mk_PredBin And $1 $3}
 | PredLet
     {$1}
-    ; 
-  
-PredLet : 
+    ;
+
+PredLet :
     Identifier B_egal ExprLevel0
     {mk_PredAtom Equal (ExprId($1)) $3}
     ; /* MRB 6.11 Substitution Definition locale */
 
-  /* \parsersubsec{Var} */ 
-  /* MRB 6.14 Substitution Variable locale */ 
-SubstVar : 
-    B_VAR VarSimpleList B_IN Substitution End          
+  /* \parsersubsec{Var} */
+  /* MRB 6.14 Substitution Variable locale */
+SubstVar :
+    B_VAR VarSimpleList B_IN Substitution End
     {SubstVar($2,$4)}
-    ; 
+    ;
 
 
-  /* \parsersubsec{While} */ 
-  /* MRB 6.17 Substitution Tant que */ 
-SubstWhile : 
-| B_WHILE Pred 
-    B_DO Substitution 
+  /* \parsersubsec{While} */
+  /* MRB 6.17 Substitution Tant que */
+SubstWhile :
+| B_WHILE Pred
+    B_DO Substitution
     B_INVARIANT Pred
-    B_VARIANT ExprLevel0 
+    B_VARIANT ExprLevel0
     SubstEnd
     {make_subst (SubstWhile($2,$4,$8,$6)) $9}
 | B_WHILE Pred
-    B_DO Substitution 
-    B_VARIANT ExprLevel0 
+    B_DO Substitution
+    B_VARIANT ExprLevel0
     B_INVARIANT Pred
-    SubstEnd  
+    SubstEnd
     {make_subst (SubstWhile($2,$4,$6,$8)) $9}
-    ; 
+    ;
 
 /* \parsersubsec{SubstEnd} */
 
@@ -1391,7 +1386,7 @@ SubstEnd :
 
 /* \parsersubsec{Parallel} */
  /* MRB 6.18 Substitution Simultanee */
-SubstParallel : 
+SubstParallel :
     Substitution B_parallelcomp Substitution
     {SubstParallel($1,$3)}
     ;
@@ -1400,66 +1395,66 @@ SubstParallel :
 \parsersec{Expressions}\label{gc:expressions}
 */
 
-expression : 
-    ExprLevel0 {$1} 
+expression :
+    ExprLevel0 {$1}
     ;
-  
-Pred : 
+
+Pred :
     PredLevel0    {$1}
     ;
-  
-PredLevel0 : 
+
+PredLevel0 :
 | PredImplies    {$1}
 | PredLevel1     {$1}
     ;
-  
-PredImplies : 
+
+PredImplies :
     PredLevel0 B_implies PredLevel1
     {mk_PredBin Implies $1 $3}
     ;
-  
-PredLevel1 : 
+
+PredLevel1 :
 | PredAnd          {$1}
 | PredOr           {$1}
 | PredLevel2       {$1}
 
     ;
-      
-PredAnd : 
+
+PredAnd :
     PredLevel1 B_conjonction PredLevel2
     {mk_PredBin And $1 $3}
     ;
-  
-PredOr : 
+
+PredOr :
     PredLevel1 B_or PredLevel2
     {mk_PredBin Ou $1 $3}
     ;
 
 
-PredLevel2 : 
+PredLevel2 :
 | SetMembership    {$1}
 | PredEqual        {$1}
 | PredEquiv        {$1}
 | PredLevel3       {$1}
     ;
 
-SetMembership : 
-  ExprLevel0  B_in  ExprLevel0 
+SetMembership :
+  ExprLevel0  B_in  ExprLevel0
     {mk_PredAtom In (exprSequence_to_Nuplet $1) $3}
 
 /*i
-MG x,y,z : P par analogie avec x,y,z := E !! 
-  PrefixVarSimpleList  B_in  ExprLevel0 
+MG x,y,z : P par analogie avec x,y,z := E !!
+  PrefixVarSimpleList  B_in  ExprLevel0
     {mk_PredAtom In  (ExprNuplet(List.map mk_ExprId $1)) $3}
 i*/
     ;
-  
-PredEqual : 
+
+PredEqual :
     ExprLevel0 B_egal ExprLevel0
     {mk_PredAtom Equal $1 $3}
     ;
 
-PredEquiv : 
+PredEquiv :
     PredLevel2 B_equivalence PredLevel3
     {mk_PredBin Equiv $1 $3}
     ;
@@ -1479,76 +1474,76 @@ PredLevel3 :
 | PredNot           {$1}
 | PredForAll        {$1}
 | PredExists        {$1}
-| PredParen         {PredParen($1)} 
+| PredParen         {PredParen($1)}
 
     ;
 
-Subset : 
+Subset :
     ExprLevel0 B_subset ExprLevel0
     {mk_PredAtom SubSet $1 $3}
     ;
-  
-NotSubset : 
+
+NotSubset :
     ExprLevel0 B_notsubset ExprLevel0
     {mk_PredAtom NotSubSet $1 $3}
     ;
-  
-StrictSubset : 
+
+StrictSubset :
     ExprLevel0 B_strictsubset ExprLevel0
     {mk_PredAtom StrictSubSet $1 $3}
     ;
 
-NotStrictSubset : 
+NotStrictSubset :
     ExprLevel0 B_notstrictsubset ExprLevel0
     {mk_PredAtom NotStrictSubSet $1 $3}
     ;
 
-NotSetMembership : 
+NotSetMembership :
     ExprLevel0 B_notin ExprLevel0
     {mk_PredAtom NotIn (exprSequence_to_Nuplet $1) $3}
     ;
-       
-PredNotEqual : 
+
+PredNotEqual :
     ExprLevel0 B_notequal ExprLevel0
     {mk_PredAtom NotEqual $1 $3}
     ;
 
-LessThan : 
+LessThan :
     ExprLevel0 B_less ExprLevel0
     {mk_PredAtom Less $1 $3}
     ;
 
-LessThanEqual : 
+LessThanEqual :
     ExprLevel0 B_lessorequal ExprLevel0
     {mk_PredAtom LessEqual $1 $3}
     ;
 
-GreaterThan : 
-    ExprLevel0 B_greater ExprLevel0   
+GreaterThan :
+    ExprLevel0 B_greater ExprLevel0
     {mk_PredAtom Greater $1 $3}
     ;
 
-GreaterThanEqual : 
+GreaterThanEqual :
     ExprLevel0 B_greaterorequal ExprLevel0
     {mk_PredAtom GreaterEqual $1 $3}
     ;
 
-PredNot : 
+PredNot :
     B_not PredLevel3
     {mk_PredNegation $2}
     ;
 
-PredForAll : 
+PredForAll :
     B_forall VarSimpleList B_point PredParen
     {PredForAll($2,$4)}
 | B_forall BrackVarSimpleList B_point PredParen
     {PredForAll($2,$4)}
     ;
-       
-PredExists : 
-    B_exists VarSimpleList B_point PredParen        
+
+PredExists :
+    B_exists VarSimpleList B_point PredParen
     {PredExists($2,$4)}
-| B_exists BrackVarSimpleList B_point PredParen         
+| B_exists BrackVarSimpleList B_point PredParen
     {PredExists($2,$4)}
     ;
 
@@ -1558,33 +1553,33 @@ ExprLevel0 :
 | ExprLevel2 	       {$1}
     ;
 
-Projection : 
+Projection :
 | ProjectionOne    {$1}
 | ProjectionTwo    {$1}
     ;
-  
+
 /*MG
-ProjectionOne : 
-    B_prjone B_PARENOPEN ExprLevel0 B_comma ExprLevel0 B_PARENCLOSE 
+ProjectionOne :
+    B_prjone B_PARENOPEN ExprLevel0 B_comma ExprLevel0 B_PARENCLOSE
     {ExprBin(Prj1,$3,$5)}
     ;
 */
-ProjectionOne : 
-    B_prjone B_PARENOPEN ExprLevel0 B_PARENCLOSE B_PARENOPEN ExprLevel0 B_PARENCLOSE 
+ProjectionOne :
+    B_prjone B_PARENOPEN ExprLevel0 B_PARENCLOSE B_PARENOPEN ExprLevel0 B_PARENCLOSE
     {ExprBin(Prj1,$3,$6)}
     ;
 
-ProjectionTwo : 
-    B_prjtwo B_PARENOPEN ExprLevel0 B_PARENCLOSE B_PARENOPEN ExprLevel0 B_PARENCLOSE 
+ProjectionTwo :
+    B_prjtwo B_PARENOPEN ExprLevel0 B_PARENCLOSE B_PARENOPEN ExprLevel0 B_PARENCLOSE
     {ExprBin(Prj2,$3,$6)}
     ;
 
-BoolEvaluation : 
-    B_bool PredParen       
+BoolEvaluation :
+    B_bool PredParen
     {ExprBool($2)}
     ;
-  
-ExprLevel2 : 
+
+ExprLevel2 :
 | Relation                  {$1}
 | CartesianProd             {$1}
 | PartialFunc               {$1}
@@ -1597,13 +1592,13 @@ ExprLevel2 :
 | PartialBij                {$1}
 | ExprLevel3                {$1}
     ;
-  
-PartialFunc : 
+
+PartialFunc :
     ExprLevel0 B_partialfunc ExprLevel0
-    {ExprBin(PartialFunc,$1,$3)} 
+    {ExprBin(PartialFunc,$1,$3)}
     ;
-       
-Relation : 
+
+Relation :
     ExprLevel0 B_relation ExprLevel0
     {RelSet($1,$3)}
     ;
@@ -1613,53 +1608,53 @@ CartesianProd :
     {ExprBin(CartesianProd,$1,$3)}
     ;
 
-TotalFunc : 
+TotalFunc :
     ExprLevel0 B_totalfunc ExprLevel0
-    {ExprBin(TotalFunc,$1,$3)} 
+    {ExprBin(TotalFunc,$1,$3)}
     ;
 
-PartialInject : 
+PartialInject :
     ExprLevel0 B_partialinject ExprLevel0
-    {ExprBin(PartialInj,$1,$3)} 
+    {ExprBin(PartialInj,$1,$3)}
     ;
 
-TotalInject : 
+TotalInject :
     ExprLevel0 B_totalinject ExprLevel0
-    {ExprBin(TotalInj,$1,$3)} 
+    {ExprBin(TotalInj,$1,$3)}
     ;
 
-PartialSurject : 
+PartialSurject :
     ExprLevel0 B_partialsurject ExprLevel0
-    {ExprBin(PartialSurj,$1,$3)} 
+    {ExprBin(PartialSurj,$1,$3)}
     ;
 
-TotalSurject : 
+TotalSurject :
     ExprLevel0 B_totalsurject ExprLevel0
-    {ExprBin(TotalSurj,$1,$3)} 
+    {ExprBin(TotalSurj,$1,$3)}
     ;
 
-Bijection : 
-    ExprLevel0 B_bijection ExprLevel0           
-    {ExprBin(TotalBij,$1,$3)} 
+Bijection :
+    ExprLevel0 B_bijection ExprLevel0
+    {ExprBin(TotalBij,$1,$3)}
     ;
 
-PartialBij : 
-    ExprLevel0 B_partialbij ExprLevel0           
-    {ExprBin(PartialBij,$1,$3)} 
+PartialBij :
+    ExprLevel0 B_partialbij ExprLevel0
+    {ExprBin(PartialBij,$1,$3)}
     ;
 
-ExprParen : 
-    B_PARENOPEN ExprLevel0 B_PARENCLOSE        
+ExprParen :
+    B_PARENOPEN ExprLevel0 B_PARENCLOSE
     {ExprParen($2)}
     ;
 
-PredParen : 
-    B_PARENOPEN Pred B_PARENCLOSE        
+PredParen :
+    B_PARENOPEN Pred B_PARENCLOSE
     {$2}
     ;
 
 
-ExprLevel3 : 
+ExprLevel3 :
        MapletOrPair              {$1}
      | DomainRestrict            {$1}
      | RangeRestrict             {$1}
@@ -1680,64 +1675,64 @@ ExprLevel3 :
      | RelSeqComp                {$1}
 	 ;
 
-RelSeqComp : 
-/* (r1 ; r2) */ 
+RelSeqComp :
+/* (r1 ; r2) */
 	 B_PARENOPEN  ExprLevel0 B_semicolon ExprLevel0 B_PARENCLOSE
 	 {RelSeqComp($2,$4)}
-/*i r1 ; r2 
-     | 	  ExprLevel3 B_semicolon ExprLevel0 
+/*i r1 ; r2
+     | 	  ExprLevel3 B_semicolon ExprLevel0
 	 {RelSeqComp($1,$3)}
 i*/
          ;
 
-MapletOrPair : 
+MapletOrPair :
 /* (a|->b) pas nécessaire ...? MG */
 /* a|->b */
-| ExprLevel3 B_mapletorpair ExprLevel3 
+| ExprLevel3 B_mapletorpair ExprLevel3
     {ExprNuplet($1::[$3])}
 /* (a,b,...) */
 | ExprListParen
     {ExprNuplet($1)}
     ;
-         
-    
-DomainRestrict : 
-    ExprLevel3 B_domainrestrict ExprLevel0      
+
+
+DomainRestrict :
+    ExprLevel3 B_domainrestrict ExprLevel0
     {ExprBin(DomRestrict,$1,$3)}
     ;
 
-RangeRestrict : 
-    ExprLevel3 B_rangerestrict ExprLevel0        
+RangeRestrict :
+    ExprLevel3 B_rangerestrict ExprLevel0
     {ExprBin(RanRestrict,$1,$3)}
     ;
-  
-DomainSubstract : 
-    ExprLevel3 B_domainsubstract ExprLevel0            
+
+DomainSubstract :
+    ExprLevel3 B_domainsubstract ExprLevel0
     {ExprBin(DomSubstract,$1,$3)}
     ;
 
-RangeSubstract : 
-    ExprLevel3 B_rangesubstract ExprLevel0      
+RangeSubstract :
+    ExprLevel3 B_rangesubstract ExprLevel0
     {ExprBin(RanSubstract,$1,$3)}
     ;
 
-OverRideForward : 
-    ExprLevel3 B_overrideforward ExprLevel0            
-    {ExprBin(OverRideFwd,$1,$3)}  
+OverRideForward :
+    ExprLevel3 B_overrideforward ExprLevel0
+    {ExprBin(OverRideFwd,$1,$3)}
     ;
 
-OverRideBackward : 
-    ExprLevel3 B_overridebackward ExprLevel0          
-    {ExprBin(OverRideBck,$1,$3)} 
+OverRideBackward :
+    ExprLevel3 B_overridebackward ExprLevel0
+    {ExprBin(OverRideBck,$1,$3)}
     ;
 
-RelProd : 
-    ExprLevel3 B_relprod ExprLevel0            
+RelProd :
+    ExprLevel3 B_relprod ExprLevel0
     {ExprBin(RelProd,$1,$3)}
     ;
-  
+
 /* (r1 || r2) MRB 5.11 Expressions de relations */
-RelProdParallel : 
+RelProdParallel :
     B_PARENOPEN ExprLevel0 B_parallelcomp ExprLevel0 B_PARENCLOSE
     {ExprBin(ParallelComp,$2,$4)}
     ;
@@ -1746,28 +1741,28 @@ RelProdParallel :
 \parsersubsec{Expressions sur les  séquences}
 */
 
-SeqPrepend : 
-    ExprLevel3 B_preppendseq ExprLevel0                     
+SeqPrepend :
+    ExprLevel3 B_preppendseq ExprLevel0
     {ExprBin(PrependSeq,$1,$3)}
     ;
-  
-SeqAppend : 
-    ExprLevel3 B_appendseq ExprLevel0        
+
+SeqAppend :
+    ExprLevel3 B_appendseq ExprLevel0
     {ExprBin(AppendSeq,$1,$3)}
     ;
 
-SeqPrefix : 
-    ExprLevel3 B_prefixseq ExprLevel0      
+SeqPrefix :
+    ExprLevel3 B_prefixseq ExprLevel0
     {ExprBin(PrefixSeq,$1,$3)}
     ;
 
-SeqSuffix : 
-    ExprLevel3 B_suffixseq ExprLevel0        
+SeqSuffix :
+    ExprLevel3 B_suffixseq ExprLevel0
     {ExprBin(SuffixSeq,$1,$3)}
     ;
 
-SeqConcat : 
-    ExprLevel3 B_concatseq ExprLevel0        
+SeqConcat :
+    ExprLevel3 B_concatseq ExprLevel0
     {ExprBin(ConcatSeq,$1,$3)}
     ;
 
@@ -1775,32 +1770,32 @@ SeqConcat :
 \parsersubsec{Expressions arithmétiques}
 */
 
-ExprLevel3 : 
+ExprLevel3 :
 | AdditionNats           {$1}
 | DiffNats               {$1}
 | NatSetRange            {$1}
     ;
 
-AdditionNats : 
-    ExprLevel3 B_plus ExprLevel0                  
+AdditionNats :
+    ExprLevel3 B_plus ExprLevel0
     {ExprBin(Plus,$1,$3)}
     ;
 
-DiffNats : 
-    ExprLevel3 B_minus ExprLevel0         
+DiffNats :
+    ExprLevel3 B_minus ExprLevel0
     {ExprBin(Minus,$1,$3)}
 /*i MG ???
-| ExprParen B_minus ExprLevel0              
+| ExprParen B_minus ExprLevel0
     {ExprBin(Minus,$1,$3)}
 i*/
     ;
 
-NatSetRange : 
+NatSetRange :
     ExprLevel3 B_natsetrange ExprLevel0
     {ExprBin(NatSetRange,$1,$3)}
     ;
-  
-ExprLevel3 : 
+
+ExprLevel3 :
 | ProdSetaOrNats            {$1}
 | Puissance                 {$1}
 | DivisionNats              {$1}
@@ -1809,35 +1804,35 @@ ExprLevel3 :
 | Predecessor               {$1}
     ;
 
-Puissance : 
+Puissance :
     ExprLevel3 B_power ExprLevel0
     {ExprBin(Puissance,$1,$3)}
     ;
 
-ProdSetaOrNats : 
+ProdSetaOrNats :
     ExprLevel3 B_mul ExprLevel0
     {ExprBin(Mul,$1,$3)}
     ;
-       
-DivisionNats : 
-    ExprLevel3 B_div ExprLevel0         
+
+DivisionNats :
+    ExprLevel3 B_div ExprLevel0
     {ExprBin(Div,$1,$3)}
     ;
 
-RemainderNats : 
+RemainderNats :
     ExprLevel3 B_mod ExprLevel0
     {ExprBin(Mod,$1,$3)}
     ;
-       
-Predecessor : 
-    B_pred ExprParen  
+
+Predecessor :
+    B_pred ExprParen
     {ExprUn(Pred,$2)}
-    ; 
-       
-Successor : 
+    ;
+
+Successor :
     B_succ ExprParen
     {ExprUn(Succ,$2)}
-    ; 
+    ;
 
 ExprLevel3 :
     UnionSets	   {$1}
@@ -1846,32 +1841,32 @@ ExprLevel3 :
     ;
 
 
-UnionSets : 
-    ExprLevel3 B_unionsets ExprLevel0           
+UnionSets :
+    ExprLevel3 B_unionsets ExprLevel0
     {ExprBin(UnionSets,$1,$3)}
     ;
-  
-IntersectionSets : 
-    ExprLevel3 B_intersectionsets ExprLevel0  
+
+IntersectionSets :
+    ExprLevel3 B_intersectionsets ExprLevel0
     {ExprBin(InterSets,$1,$3)}
     ;
 
-DiffSets : 
-    ExprLevel3 B_setminus ExprLevel0           
+DiffSets :
+    ExprLevel3 B_setminus ExprLevel0
     {ExprBin(SetMinus,$1,$3)}
     ;
-  
-ExprLevel3 :  
-    RelImage      
+
+ExprLevel3 :
+    RelImage
     {$1}
-| FunctionInverse           
+| FunctionInverse
     {$1}
-| FunctionApplic            
-    {$1} 
+| FunctionApplic
+    {$1}
     ;
 
-FunctionApplic : 
-    ExprLevel3 ExprListParen    
+FunctionApplic :
+    ExprLevel3 ExprListParen
     {ExprFunCall($1,$2)}
     ;
 
@@ -1883,19 +1878,19 @@ RelImage : /* repris de IRIT */
     }
     ;
 
-FunctionInverse : 
-    ExprLevel3 B_tilde         
+FunctionInverse :
+    ExprLevel3 B_tilde
     {ExprUn(Tilde,$1)}
     ;
-       
-ExprLevel3 : 
+
+ExprLevel3 :
 | SequenceEnum	        {ExprSeq(SeqEnum($1))}
 | SetComprEnum	        {ExprSet($1)}
 | Naturals	        {ExprSet(SetPredefined($1))}
 | Var		        {$1}
 | SetEmpty	        {ExprSet($1)}
-| Number	        {ExprNumber($1)}	
-| BoolConstant	        {ExprBoolConstant($1)}	
+| Number	        {ExprNumber($1)}
+| BoolConstant	        {ExprBoolConstant($1)}
 | String	        {$1}
 | SeqExpr	        {$1}
 | UnionQ                {$1}
@@ -1908,18 +1903,18 @@ ExprLevel3 :
 */
 | ExprParen             {$1}
 | FunName1 ExprLevel3   {ExprUn($1,$2)}   /*MG shift/reduce!! */
-| FunName2Unaire B_PARENOPEN ExprLevel0 B_PARENCLOSE 
+| FunName2Unaire B_PARENOPEN ExprLevel0 B_PARENCLOSE
     {ExprUn($1,$3)}     /* op(x) */
 | FunName2Binaire B_PARENOPEN ExprLevel0 B_comma ExprLevel0 B_PARENCLOSE
     {ExprBin($1,$3,$5)} /* op(x,y) */
     ;
-       
+
 
 SeqExpr :
 | SeqEmpty              {ExprSeq($1)}
     ;
 
-FunName1 : 
+FunName1 :
 | B_minus           {UMinus}
 | B_closure         {Closure}
 | B_closureone      {ClosureOne}
@@ -1950,7 +1945,7 @@ FunName2Unaire :
 | B_iseqone {ISeqOne}
 
 
-/* MRB 5.16 Expressions de fonctions */       
+/* MRB 5.16 Expressions de fonctions */
 | B_fnc     {RelFnc}
 | B_rel     {FncRel}
 
@@ -1993,7 +1988,7 @@ FunName2Binaire :
 | B_mul         {Mul}
 | B_div         {Div}
 | B_mod         {Mod}
-| B_natsetrange {NatSetRange}     
+| B_natsetrange {NatSetRange}
 
 /*MG a replacer */
 | B_prjone      {Prj1}
@@ -2010,8 +2005,8 @@ FunName2Binaire :
     ;
 
 /* (e1, ..., en) */
-ExprListParen :  
-    B_PARENOPEN ExprList ParenClose     
+ExprListParen :
+    B_PARENOPEN ExprList ParenClose
     {$2}
     ;
 
@@ -2019,11 +2014,11 @@ ExprListParen :
 /* MRB 5.8 Expressions ensemblistes */
 
 PointPart :
-    B_point B_PARENOPEN Pred B_such ExprLevel0 B_PARENCLOSE 
+    B_point B_PARENOPEN Pred B_such ExprLevel0 B_PARENCLOSE
     {($3,$5)}
     ;
 
-UnionQ : 
+UnionQ :
 | B_UNION BrackVarSimpleList PointPart
     {let (p,e) = $3 in ExprSet(SetUnionQ($2, p, e))}
 | B_UNION Identifier PointPart
@@ -2038,37 +2033,37 @@ InterQ :
     {let (p,e) = $3 in ExprSet(SetInterQ([$2], p, e))}
     ;
 
-GeneralSum : 
-    B_SIGMA BrackVarSimpleList PointPart 
+GeneralSum :
+    B_SIGMA BrackVarSimpleList PointPart
     {let (p,e) = $3 in ExprSIGMA($2,p,e)}
 | B_SIGMA VarSimple PointPart
     {let (p,e) = $3 in ExprSIGMA([$2],p,e)}
     ;
 
-GeneralProd : 
-    B_PI BrackVarSimpleList PointPart 
+GeneralProd :
+    B_PI BrackVarSimpleList PointPart
     {let (p,e) = $3 in ExprPI($2,p,e)}
     ;
 
-SequenceEnum : 
-    B_BRACKOPEN ExprList B_BRACKCLOSE        
-    {$2}
-    ;
-  
-SetComprEnum : 
-    B_CURLYOPEN SetComprBody B_CURLYCLOSE            
+SequenceEnum :
+    B_BRACKOPEN ExprList B_BRACKCLOSE
     {$2}
     ;
 
-Lambda : 
+SetComprEnum :
+    B_CURLYOPEN SetComprBody B_CURLYCLOSE
+    {$2}
+    ;
+
+Lambda :
 | B_lambda VarSimpleList PointPart
     {let (p,e) = $3 in ExprLambda($2,p,e)}
 
-| B_lambda BrackVarSimpleList PointPart 
+| B_lambda BrackVarSimpleList PointPart
     {let (p,e) = $3 in ExprLambda($2,p,e)}
     ;
 
-Naturals : 
+Naturals :
 | B_NAT          {NAT}
 | B_NATONE       {NAT1}
 | B_INT          {INT}
@@ -2078,128 +2073,128 @@ Naturals :
 | B_BOOL         {BOOL}
     ;
 
-SetEmpty : 
-    B_emptyset           
+SetEmpty :
+    B_emptyset
     {SetEmpty}
     ;
-  
-SeqEmpty : 
-    B_seqempty           
+
+SeqEmpty :
+    B_seqempty
     {SeqEmpty}
     ;
 
 
-ExprList : 
+ExprList :
     ExprList B_comma ExprLevel0
     {$1@[$3]}
 | ExprLevel0
-    {[$1]}  
+    {[$1]}
     ;
 
-SetComprBody : 
+SetComprBody :
 	 ExprList B_such Pred
          {SetComprPred(List.map expr2id $1,$3)}
-     | ExprList         
+     | ExprList
          {SetCompr($1)}
          ;
-       
-BrackVarSimpleList : 
-	 B_PARENOPEN VarSimpleList B_PARENCLOSE             
+
+BrackVarSimpleList :
+	 B_PARENOPEN VarSimpleList B_PARENCLOSE
          {$2}
 /*i
-MG 
+MG
      | VarSimpleList
-         {$1} 
+         {$1}
 i*/
 	 ;
 
-Number : 
-	 B_NUMBER      
+Number :
+	 B_NUMBER
 	 {Number(Int32.of_string($1))}
-     | B_MAXINT        
+     | B_MAXINT
 	 {MaxNumber}
-     | B_MININT        
+     | B_MININT
 	 {MinNumber}
          ;
 
 BoolConstant :
-         B_true 
+         B_true
          {TrueConstant}
      |   B_false
 	 {FalseConstant}
 	 ;
-String : 
-	 B_STRING                
+String :
+	 B_STRING
 	 {ExprString($1)}
 	 ;
 
 /*
 \parsersubsec{Records}
 */
-/* Structure MRB 5.9 Expressions de records 
-Structure : 
-	 B_struct B_PARENOPEN RecordsItemList B_PARENCLOSE    
+/* Structure MRB 5.9 Expressions de records
+Structure :
+	 B_struct B_PARENOPEN RecordsItemList B_PARENCLOSE
          {RecordsWithField($3)}
-	 ; 
+	 ;
 
 
-RecordsItemList : 
+RecordsItemList :
 	 RecordsItemList B_comma RecordsItem
          {$1@[$3]}
-     | RecordsItem   
+     | RecordsItem
          {[$1]}
          ;
 
-RecordsItem : 
+RecordsItem :
 	 Identifier B_in ExprLevel0
 	 {($1, $3)}
          ;
 
-RecordsExtension : 
+RecordsExtension :
 	 B_rec B_PARENOPEN RecordsItemList B_PARENCLOSE
          {RecordsWithField($3)}
      | B_rec B_PARENOPEN RecordsValueList B_PARENCLOSE
          {Records($3)}
-         ; 
+         ;
 
-RecordsValueList : 
+RecordsValueList :
 	 RecordsValueList B_comma ExprLevel0
          {$1@[$3]}
-     | ExprLevel0    
+     | ExprLevel0
          {[$1]}
          ;
        */
 /* MRB Champ de record */
 
-/*SC : je ne sais pas trop ce qu'on parse, ici... 
-RecordField : 
-     | Identifier  B_quote Identifier   
+/*SC : je ne sais pas trop ce qu'on parse, ici...
+RecordField :
+     | Identifier  B_quote Identifier
          {RecordsAccess(ExprId($1), $3)}
-     | ExprParen B_quote Identifier   
+     | ExprParen B_quote Identifier
          {RecordsAccess($1, $3)}
          ;
 
 */
 /* Error processing (very primitive...) */
 
-End : 
+End :
 	 B_END {$1}
-     |  {parse_error  "END expected"} 
+     |  {parse_error  "END expected"}
 	 ;
 
-Begin : 
-	 B_BEGIN 
+Begin :
+	 B_BEGIN
 	 {$1}
      | {parse_error "BEGIN expected" }
 	 ;
 
-Then : 
-	 B_THEN 
+Then :
+	 B_THEN
 	 {$1}
 	 ;
 
-ParenClose : 
-	 B_PARENCLOSE 
+ParenClose :
+	 B_PARENCLOSE
 	 {$1}
 	 ;
 
