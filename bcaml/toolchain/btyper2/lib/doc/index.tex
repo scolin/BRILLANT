@@ -422,8 +422,11 @@ The rule for $\text{ran}$ is similar, with $\mathbb{P}(t_F)$ instead.
           $\overline{\Gamma} \vdash R': t_R$}
   \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_E \times t_F)$}
   \BinaryInfC{$\Gamma \vdash \text{fnc}(R): ?$ \fCenter%
-              $\Gamma \vdash \text{fnc}(R'): \mathbb{P}(t_E \times \mathbb{P}(t_F))$}
+              $\Gamma \vdash \text{fnc}(R'): t_E \pfun \mathbb{P}(t_F)$}
 \end{prooftree}
+
+The rule above got a small optimization, as we know the result of
+$\text{fnc}$ is necessarily a function.
 
 \begin{prooftree}
   \AxiomC{$\overline{\Gamma} \vdash R: ?$ \fCenter%
@@ -821,7 +824,16 @@ The same goes for $\tfun, \tinj, \tsurj, \tbij$. Note that for both
 rules above, this is clearly a change w.r.t. usual typing rules, that
 deduce usually a $\mathbb{P}(\mathbb{P}(t_e \times t_f))$.
 
-%TODO: functional application/evaluation
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash f: ?$ \fCenter%
+          $\overline{\Gamma} \vdash f': t_f$}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x': t_x$}
+  \AxiomC{$\vdash t_f\uparrow = \mathbb{P}(t_u \times t_v ) \land
+                  t_x\uparrow = t_u$}
+  \TrinaryInfC{$\Gamma \vdash f(x) : ?$ \fCenter%
+               $\Gamma \vdash f'(x'): t_v$}
+\end{prooftree}
 
 \begin{prooftree}
   \AxiomC{$\overline{\Gamma} \vdash S: ?$ \fCenter%
@@ -875,7 +887,25 @@ A similar rule is introduced for $\downarrow$. Do not mistake the
 $\uparrow$ of sequence prefix with the $\uparrow$ of supertype
 computation.
 
-%TODO: const, tree construction
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x': t_x$}
+  \AxiomC{$\overline{\Gamma} \vdash S: ?$ \fCenter%
+          $\overline{\Gamma} \vdash S': t_S$}
+  \AxiomC{$\vdash t_x\uparrow = t_e \land
+                  t_S\uparrow =
+                    \mathbb{P}(
+                      \mathbb{Z} \times
+                      \mathbb{P}(
+                        \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                        \times t_e)
+                      )$}
+  \TrinaryInfC{$\Gamma \vdash \text{const}(x,S): ?$ \fCenter%
+               $\Gamma \vdash \text{const}(x',S'):
+                  \mathbb{P}(
+                    \mathbb{P}(\mathbb{Z} \times \mathbb{Z})
+                    \times t_e)$}
+\end{prooftree}
 
 \begin{prooftree}
   \AxiomC{$\overline{\Gamma} \vdash T: ?$ \fCenter%
@@ -883,7 +913,7 @@ computation.
   \AxiomC{$\overline{\Gamma} \vdash p: ?$ \fCenter%
           $\overline{\Gamma} \vdash p': t_p$}
   \AxiomC{$\vdash t_T\uparrow =
-                   \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e) \land
+                   \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times \_) \land
                   t_p\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
   \TrinaryInfC{$\Gamma \vdash \text{rank}(T,p): ?$ \fCenter%
                $\Gamma \vdash \text{rank}(T',p'): \mathbb{Z}$}
@@ -895,7 +925,7 @@ computation.
   \AxiomC{$\overline{\Gamma} \vdash p: ?$ \fCenter%
           $\overline{\Gamma} \vdash p': t_p$}
   \AxiomC{$\vdash t_T\uparrow =
-                   \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e) \land
+                   \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times \_) \land
                   t_p\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
   \TrinaryInfC{$\Gamma \vdash \text{father}(T,p): ?$ \fCenter%
                $\Gamma \vdash \text{father}(T',p'): \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
@@ -927,16 +957,72 @@ The type $t_T$ might also be an alternative.
                $\Gamma \vdash \text{arity}(T',p'): \mathbb{Z}$}
 \end{prooftree}
 
-%TODO: stopped here
-
 \subsubsection{Ternary expressions}
 \label{sec:ternary-expressions}
 
 %TODO: sons (one of the only ternary expressions)
 
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash T: ?$ \fCenter%
+          $\overline{\Gamma} \vdash T': t_T$}
+  \AxiomC{$\overline{\Gamma} \vdash S: ?$ \fCenter%
+          $\overline{\Gamma} \vdash S': t_S$}
+  \AxiomC{$\overline{\Gamma} \vdash i: ?$ \fCenter%
+          $\overline{\Gamma} \vdash i': t_i$}
+  \RightLabel{
+    $\vdash
+    \left\{
+    \begin{array}{l}
+      t_T\uparrow = \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times \_)\\
+      t_S\uparrow = \mathbb{P}(\mathbb{Z} \times \mathbb{Z})\\
+      t_i\uparrow = \mathbb{Z}
+    \end{array}
+    \right.$}
+  \TrinaryInfC{$\Gamma \vdash \text{son}(T,S,i): ?$ \fCenter%
+               $\Gamma \vdash \text{son}(T',S',i'): \mathbb{P}(\mathbb{Z} \times \mathbb{Z})$}
+\end{prooftree}
+
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash l: ?$ \fCenter%
+          $\overline{\Gamma} \vdash l': t_l$}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x': t_x$}
+  \AxiomC{$\overline{\Gamma} \vdash r: ?$ \fCenter%
+          $\overline{\Gamma} \vdash r': t_r$}
+  \RightLabel{
+    $\vdash
+    \left\{
+    \begin{array}{l}
+      t_x\uparrow = t_e\\
+      t_l\uparrow = \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)\\
+      t_r\uparrow = \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)
+    \end{array}
+    \right.$}
+  \TrinaryInfC{$\Gamma \vdash \text{bin}(l,x,r): ?$ \fCenter%
+               $\Gamma \vdash \text{bin}(l',x',r'): \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)$}
+\end{prooftree}
+
+There is also a unary version of $\text{bin}$ that is very similar,
+only $l$ and $r$ are removed:
+
+\begin{prooftree}
+  \AxiomC{$\overline{\Gamma} \vdash x: ?$ \fCenter%
+          $\overline{\Gamma} \vdash x': t_x$}
+  \AxiomC{$\vdash t_x\uparrow = t_e$}
+  \BinaryInfC{$\Gamma \vdash \text{bin}(x): ?$ \fCenter%
+               $\Gamma \vdash \text{bin}(x'): \mathbb{P}(\mathbb{P}(\mathbb{Z} \times \mathbb{Z}) \times t_e)$}
+\end{prooftree}
+
+Here there might be an optimization by choosing $t_x$ instead of $t_e$.
+
 \subsubsection{Binding expressions}
 \label{sec:binding-expressions}
 
+
+
+
+%TODO: stopped here
 
 
 
