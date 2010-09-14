@@ -235,6 +235,15 @@ had an incorrect condition.
                $\Gamma \vdash e' \in E'$}
 \end{prooftree}
 
+Note that this algorithm does not make type information progressively
+better: the most precise type for an identifier must be proposed
+first. For instance, $x \in \mathbb{Z} \land x \in \mathbb{N}$ will
+deduce a type of $\mathbb{Z}$ for $x$ although the predicate make it
+clear that $x$ is a natural number. This could be solved by a slightly
+smarter type comparison algorithm, but at this point, it would be
+better trying to use a unification algorithm with subtyping, for
+instance.
+
 \begin{prooftree}
   \AxiomC{$\overline{\Gamma} \vdash e: ?$ \fCenter%
           $\overline{\Gamma} \vdash e': t_e$}
