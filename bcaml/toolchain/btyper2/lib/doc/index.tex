@@ -307,6 +307,41 @@ Can be applied to $<, \leq, >, \geq$.
 \subsection{Expressions}
 \label{sec:expressions}
 
+\subsubsection{Constants, null-ary expressions}
+\label{sec:constants-null-ary-expressions}
+
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$n$ is a numerical constant (0, 12, etc)}
+  \UnaryInfC{$\Gamma \vdash n: ?$ \fCenter%
+             $\Gamma \vdash n: \mathbb{Z}$}
+\end{prooftree}
+
+This rule can of course be strengthened depending on the value of $n$.
+
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$b$ is TRUE or FALSE}
+  \UnaryInfC{$\Gamma \vdash b: ?$ \fCenter%
+             $\Gamma \vdash b: \mathbb{B}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{}
+  \RightLabel{$s$ is a chain of characters}
+  \UnaryInfC{$\Gamma \vdash s: ?$ \fCenter%
+             $\Gamma \vdash s: \text{STRING}$}
+\end{prooftree}
+
+\begin{prooftree}
+  \AxiomC{}
+  \UnaryInfC{$\Gamma \vdash \varnothing: ?$ \fCenter%
+             $\Gamma \vdash \varnothing: \mathbb{P}(\_)$}
+\end{prooftree}
+
+The type of the elements of this empty set is to be deduced from the
+context. In type theory, this corresponds to polymorphism.
+
 \subsubsection{Unary expressions}
 \label{sec:unary-expressions}
 
