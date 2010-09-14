@@ -31,6 +31,7 @@ let usage_message =
 
 let filenames=ref []
 let projectnames=ref []
+let lexemization = ref false
 
 let add_filename str=
   Error.debug ("Adding to filenames : " ^ str);
@@ -61,6 +62,10 @@ let rec args =
      ;
    ("--debug",
     Arg.Unit(Error.debug_set),
+    ", \t\t\t debug mode (default to false)")
+     ;
+   ("--lexemize",
+    Arg.Set(lexemization),
     ", \t\t\t debug mode (default to false)")
      ;
    ("--verbose",
@@ -101,8 +106,7 @@ let out_project proj=
   let save_path=(!output_directory) ^ "/" ^ projname in
     List.iter (save_ast save_path) machines
 
-
-let do_parsing ()=
+let parse_files ()=
   let (ast_list, project_list)=
     if !from_stdin
     then ([(Parser_lib.parse_channel stdin)], [])
@@ -114,6 +118,27 @@ let do_parsing ()=
   in
     List.iter out_ast ast_list;
     List.iter out_project project_list
+
+
+let lexemize filename =
+  let cin = open_in filename in
+  let lexemes = Parser_lib.lexemize_chan cin in
+  let () = close_in cin in
+    lexemes
+
+
+let lexemize_files () =
+  let print_lexemes file =
+    let lexemes = lexemize file in
+    print_endline (Parser_lib.string_of_lexemes lexemes)
+  in
+  List.iter print_lexemes !filenames
+
+
+let do_parsing ()=
+  if !lexemization
+  then lexemize_files ()
+  else parse_files ()
 
 let _ = 
   try
