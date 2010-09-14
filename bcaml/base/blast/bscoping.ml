@@ -44,30 +44,29 @@ open Modules
    see the parameters, the sets, the constants and the variables *)
 let value_of clause=
   match clause with
-    | Sets(_) -> 1
-    | ConstantsConcrete(_) -> 2
-    | ConstantsAbstract(_) -> 2
-    | ConstantsHidden(_) -> 2
-    | VariablesConcrete(_) -> 3
-    | VariablesAbstract(_) -> 3
-    | VariablesHidden(_) -> 3
-    | Definitions(_) -> 4
-    | Sees(_) -> 5
-    | Uses(_) -> 5
-    | Extends(_) -> 5
-    | Includes(_) -> 5
-    | Imports(_) -> 5
-    | Promotes(_) -> 5
-    | Values(_) -> 6 
-    | Constraints(_) -> 7
-    | Properties(_) -> 7 
-    | Assertions(_) -> 7
-    | Invariant(_) -> 7
-    | Variant(_) -> 7
-    | Initialisation(_) -> 8 
-    | LocalOperations(_) -> 9
-    | Operations(_) -> 10
-(*MG    | Events(_) -> 10 *)
+    | Definitions(_) -> 0 (* Definitions are broken anyway *)
+    | Constraints(_) -> 1
+    | Sees(_) -> 2
+    | Includes(_) -> 3
+    | Imports(_) -> 3
+    | Promotes(_) -> 3
+    | Extends(_) -> 3
+    | Uses(_) -> 4
+    | Sets(_) -> 5
+    | ConstantsConcrete(_) -> 6
+    | ConstantsAbstract(_) -> 6
+    | ConstantsHidden(_) -> 6
+    | Properties(_) -> 7
+    | Values(_) -> 8
+    | VariablesConcrete(_) -> 9
+    | VariablesAbstract(_) -> 9
+    | VariablesHidden(_) -> 9
+    | Variant(_) -> 10
+    | Invariant(_) -> 10
+    | Assertions(_) -> 10
+    | Initialisation(_) -> 11
+    | LocalOperations(_) -> 11
+    | Operations(_) -> 11
 
 
 let compare_clauses clause1 clause2=
@@ -817,3 +816,4 @@ and
 		    fst(scope_expr scope_env expr)),
 	 scope_env)
     | SubstInstanciation(_) -> invalid_arg "bscoping:scope_substitution:SubstInstanciation"
+
