@@ -1,4 +1,5 @@
 open Project
+open Tytools
 open Typing_new
 
 (* Hash table of already typed machines *)

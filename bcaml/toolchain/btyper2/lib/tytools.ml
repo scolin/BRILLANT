@@ -1,0 +1,246 @@
+open Blast
+
+(* The various exceptions for warning of a typechecking error *)
+
+exception TypeMismatch of Modules.path * type_B * type_B
+exception TypeEnvMismatch of Modules.path * type_B * type_B
+exception TypeMismatchExpr of Blast.expr * type_B * type_B
+exception NotSet of type_B
+exception NotSetExpr of Blast.expr * type_B
+exception NotPowerSet of type_B
+exception NotFunType of Blast.expr * type_B
+exception NotProduct of type_B
+exception NotProductExpr of Blast.expr * type_B
+exception NotSequence of type_B
+exception NotSequenceExpr of Blast.expr * type_B
+exception NotTree of type_B
+exception NotTreeExpr of Blast.expr * type_B
+exception UntypedId of Blast.id
+exception UntypedExpr of Blast.expr
+exception ArityError of Blast.expr * Blast.expr
+exception RebuildFailure
+
+
+
+  (* [super ty] calculates the maximal type of the passed type
+     construct. It corresponds to the \uparrow operator of the
+     Bodeveix-Filali paper *)
+let rec super ty =
+  match ty with
+    | TypeNatSetRange _ -> TypeBaseSet(INTEGER)
+    | TypeIdentifier i -> ty
+    | TypeBaseSet s -> TypeBaseSet(super_setName s)
+    | TypePFun(ty1,ty2) ->
+	TypePowerset(TypeProd(super ty1, super ty2))
+    | TypeFun(ty1,ty2) ->
+	TypePowerset(TypeProd(super ty1, super ty2))
+    | TypeSequence(ty) ->
+	TypePowerset(TypeProd(TypeBaseSet(INTEGER), super ty))
+    | TypeProd(ty1,ty2) ->
+	TypeProd(super ty1, super ty2)
+    | TypePowerset(t) -> TypePowerset(super t)
+    | Untyped -> ty
+and super_setName s =
+  match s with
+    | NAT
+    | NATURAL
+    | NAT1
+    | NATURAL1
+    | INT
+    | INTEGER -> INTEGER
+    | STRING -> STRING
+    | BOOL -> BOOL
+
+
+(* [compare_types ty1 ty2] tells if [ty1] and [ty2] are the same
+   type. In the context of a typechecking algorithm, it should be
+   combined with [super] *)
+let rec compare_types ty1 ty2 =
+  match ty1, ty2 with
+    | TypeNatSetRange(x1,y1), TypeNatSetRange(x2,y2) -> x1 = x2 && y1 = y2
+    | TypeIdentifier i1, TypeIdentifier i2 -> i1 = i2
+    | TypeBaseSet(s1), TypeBaseSet(s2) -> s1 = s2
+    | TypePFun(d1,r1), TypePFun(d2,r2) ->
+	(compare_types d1 d2) && (compare_types r1 r2)
+    | TypeFun(d1,r1), TypeFun(d2,r2) ->
+	(compare_types d1 d2) && (compare_types r1 r2)
+    | TypeSequence(r1), TypeSequence(r2)  ->
+	(compare_types r1 r2)
+    | TypeProd(s1,t1), TypeProd(s2,t2) ->
+	(compare_types s1 s2) && (compare_types t1 t2)
+    | TypePowerset(t1), TypePowerset(t2) ->
+	(compare_types t1 t2)
+	  (* In Untyped cases, we do not know if the types are indeed equal. If
+	     the algorithm has been correctly applied, Untyped in comparisons
+	     should not even happen. Hence we say it is false here, contrary to
+	     the original "btyper" algorithm (typing/tyenv:cmpty1)
+	  *)
+    | _,_ -> false
+
+(* See the commentary of [compare_types] above *)
+let types_correspond ty1 ty2 =
+  compare_types (super ty1) (super ty2)
+
+(* Here follows many small but useful functions, for making the
+   algorithms more readable *)
+
+let check_is_set ty =
+  match (super ty) with
+    | TypePowerset(_) -> true
+    | Untyped -> invalid_arg "check_is_set: Untyped"
+    | _ -> false
+
+let inner_type ty =
+  match ty with
+    | TypePowerset(t) -> t
+    | _ -> raise (NotPowerSet(ty))
+
+let get_dom ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(ty1,_)) -> ty1
+    | _ -> raise (NotProduct(ty))
+
+let get_ran ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(_,ty2)) -> ty2
+    | _ -> raise (NotProduct(ty))
+
+let check_is_seq ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(TypeBaseSet(INTEGER),_)) -> true
+    | Untyped -> invalid_arg "check_is_seq: Untyped"
+    | _ -> false
+
+let seq_inner_type ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(TypeBaseSet(INTEGER),t)) -> t
+    | _ -> raise (NotSequence(ty))
+
+let build_seq_type ty =
+  TypePowerset(TypeProd(TypeBaseSet(INTEGER),ty))
+
+let check_is_tree ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(
+		     TypePowerset(TypeProd(
+				    TypeBaseSet(INTEGER),
+				    TypeBaseSet(INTEGER)
+				  )),
+		     _))
+      -> true
+    | Untyped -> invalid_arg "check_is_tree: Untyped"
+    | _ -> false
+
+let tree_inner_type ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(
+		     TypePowerset(TypeProd(
+				    TypeBaseSet(INTEGER),
+				    TypeBaseSet(INTEGER)
+				  )),
+		     t))
+      -> t
+    | _ -> raise (NotTree(ty))
+
+let build_tree_type ty =
+  TypePowerset(TypeProd(
+		 TypePowerset(TypeProd(
+				TypeBaseSet(INTEGER),
+				TypeBaseSet(INTEGER)
+			      )),
+		 ty))
+
+
+(* FIXME: should be in Id_acc *)
+let rec path_of_id = function
+  | Id(i) -> i
+  | IdTy(i, ty) -> path_of_id i
+
+let path_of_ids = List.map path_of_id
+
+module Typing_env =
+struct
+
+  type t = (Modules.path * Blast.type_B) list
+
+  let empty = []
+
+  let add tyenv elt = elt::tyenv
+
+  let remove tyenv key = List.remove_assoc key tyenv
+
+  let replace tyenv ((k, _) as elt) =
+    let removed_tyenv = remove tyenv k in
+      add removed_tyenv elt
+
+  let assoc tyenv key = List.assoc key tyenv
+
+  let mem tyenv key = List.mem_assoc key tyenv
+
+  let mem_typed tyenv key =
+    try
+      let its_type =
+	assoc tyenv key
+      in
+	match its_type with
+	  | Untyped -> false
+	  | _ -> true
+    with
+	Not_found -> false
+
+  let no_untyped tyenv =
+    List.filter (fun (_,ty) -> ty <> Untyped) tyenv
+
+end
+
+let type_id tyenv = function
+  | Id(i) ->
+      let found_type =
+	try Typing_env.assoc tyenv i
+	with Not_found -> raise (UntypedId(Id(i)))
+      in
+	IdTy(Id(i), found_type)
+  | IdTy(i, ty) ->
+      let subid = match i with | Id(p) -> p | IdTy(_) -> invalid_arg "type_id:IdTy: doubly typed" in
+      let found_type =
+	try Typing_env.assoc tyenv subid
+	with Not_found -> invalid_arg "type_id:IdTy: should at least appear in tyenv"
+      in
+	if types_correspond ty found_type then IdTy(i, ty)
+	else
+	  if found_type = Untyped then IdTy(i, ty)
+	  else raise (TypeEnvMismatch(subid, ty, found_type))
+
+
+let type_ids tyenv ids = List.map (type_id tyenv) ids
+
+let remove_typed_from_untyped_list tyenv pid_list =
+  let rec aux_remove_typed_untyped acc left_paths =
+    match left_paths with
+      | [] -> List.rev acc
+      | pid::other_paths ->
+	  if Typing_env.mem_typed tyenv pid
+	  then aux_remove_typed_untyped acc other_paths
+	  else aux_remove_typed_untyped (pid::acc) other_paths
+  in
+    aux_remove_typed_untyped [] pid_list
+
+(* Tells if the type structure is not totally specified. It might be
+useful because of the polymorphism of the empty set, that makes one
+build a structure with an untyped part *)
+let rec has_untyped_part ty =
+  match ty with
+    | TypeNatSetRange _ -> false
+    | TypeIdentifier i -> false
+    | TypeBaseSet s -> false
+    | TypePFun(ty1,ty2) ->
+	(has_untyped_part ty1) or (has_untyped_part ty2)
+    | TypeFun(ty1,ty2) ->
+	(has_untyped_part ty1) or (has_untyped_part ty2)
+    | TypeSequence(ty1) -> has_untyped_part ty1
+    | TypeProd(ty1,ty2) ->
+	(has_untyped_part ty1) or (has_untyped_part ty2)
+    | TypePowerset(ty1) -> has_untyped_part ty1
+    | Untyped -> true
+
+
