@@ -36,7 +36,6 @@
     "ABSTRACT_CONSTANTS",B_ABSTRACT_CONSTANTS("ABSTRACT_CONSTANTS");
     "HIDDEN_CONSTANTS",  B_HIDDEN_CONSTANTS("HIDDEN_CONSTANTS");
     "INVARIANT",         B_INVARIANT("INVARIANT");
-    "VARIANT",           B_VARIANT("VARIANT");
     "ASSERTIONS",        B_ASSERTIONS("ASSERTIONS");
     "INITIALISATION",    B_INITIALISATION("INITIALISATION");
     "LOCAL_OPERATIONS",  B_LOCAL_OPERATIONS("LOCAL_OPERATIONS");
@@ -91,7 +90,6 @@
     "dom",               B_dom("dom");
     "cod",               B_cod("cod");
     "ran",               B_ran("ran");
-    "iterate",           B_iterate("iterate");
     "closure",           B_closure("closure");
     "closure1",          B_closureone("closure1");
     "card",              B_card("card");
@@ -120,9 +118,6 @@
     "END",               B_END("END");
     "MAXINT",            B_MAXINT("MAXINT");
     "MININT",            B_MININT("MININT");
-    "struct",            B_struct("struct");
-    "structure",         B_struct("structure");
-    "rec",               B_rec("rec");
     "tree",              B_tree("tree");
   ]
 
@@ -142,24 +137,20 @@ rule token = parse
   | "\r\n"      {token lexbuf}
   | "/*"        {comment lexbuf}
   |"\""         {storeStr "" ; string lexbuf}
-  | "@"         {B_AT (get lexbuf)}
-  | "=="        {B_double_egal(get lexbuf)}
-  | "==>"       {B_garde(get lexbuf)}
+  | "=="        {B_double_equal(get lexbuf)}
   | "-"         {B_minus(get lexbuf)}
   | "\\"        {B_setminus(get lexbuf)}
   | "+"         {B_plus(get lexbuf)}
   | "**"        {B_power(get lexbuf)}
   | "*"         {B_mul(get lexbuf)}
   | "/"         {B_div(get lexbuf)}
-  | "="         {B_egal(get lexbuf)}
+  | "="         {B_equal(get lexbuf)}
   | "&"         {B_conjonction(get lexbuf)}
   | "<"         {B_less(get lexbuf)}
   | ">"         {B_greater(get lexbuf)}
   | ","         {B_comma(get lexbuf)}
   | ";"         {B_semicolon(get lexbuf)}
-  | ";;"        {B_relcomp(get lexbuf)}
   | ":"         {B_in(get lexbuf)}
-  | "$"         {B_dollars(get lexbuf)}
   | "::"        {B_setin(get lexbuf)}
   | "<=>"       {B_equivalence(get lexbuf)}
   | "<:"        {B_subset(get lexbuf)}
@@ -185,10 +176,8 @@ rule token = parse
   | ">+>>"      {B_partialbij(get lexbuf)}
   | "<--"       {B_operationsig(get lexbuf)}
   | ":="        {B_simplesubst(get lexbuf)}
-  | "::="       {B_opdef(get lexbuf)}
   | "["         {B_BRACKOPEN(get lexbuf)}
   | "]"         {B_BRACKCLOSE(get lexbuf)}
-  | "'"         {B_quote(get lexbuf)}
   | "||"        {B_parallelcomp(get lexbuf)}
   | "|->"       {B_mapletorpair(get lexbuf)}
   | "<|"        {B_domainrestrict(get lexbuf)}
@@ -199,7 +188,7 @@ rule token = parse
   | "+>"        {B_overridebackward(get lexbuf)}
   | "(><)"      {B_relprod(get lexbuf)}
   | "^"         {B_concatseq(get lexbuf)}
-  | "->"        {B_preppendseq(get lexbuf)}
+  | "->"        {B_prependseq(get lexbuf)}
   | "<-"        {B_appendseq(get lexbuf)}
   | "/|\\"      {B_prefixseq(get lexbuf)}
   | "\\|/"      {B_suffixseq(get lexbuf)}
@@ -211,7 +200,6 @@ rule token = parse
   | "<>"        {B_seqempty(get lexbuf)}
   | "[]"        {B_seqempty(get lexbuf)}
   | "."         {B_point(get lexbuf)}
-  | ":|"        {B_become(get lexbuf)}
   | "|"         {B_such(get lexbuf)}
   | "!"         {B_forall(get lexbuf)}
   | "#"         {B_exists(get lexbuf)}

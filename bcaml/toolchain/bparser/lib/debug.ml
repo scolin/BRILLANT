@@ -12,11 +12,9 @@ let affiche_debug t =
   in
   match t with 
     EOF -> ()
-  | B_AT (str) -> af str
   | B_NUMBER (str) -> af str
   | B_STRING (str) -> af str
   | B_IDENTIFIER (str) -> af str
-  | B_UPPERIDENT (str) -> af str
   | B_CURLYOPEN (str) -> af str
   | B_CURLYCLOSE (str) -> af str
   | B_MACHINE (str) -> af str
@@ -46,12 +44,10 @@ let affiche_debug t =
   | B_IMPLEMENTATION (str) -> af str
   | B_IMPORTS (str) -> af str
   | B_DEFINITIONS (str) -> af str
-  | B_DefIdent (str) -> af str
   | B_VALUES (str) -> af str
   | B_ASSERTIONS (str) -> af str
   | B_or (str) -> af str
   | B_setminus (str) -> af str
-  | B_circ (str) -> af str
   | B_not (str) -> af str
   | B_SKIP (str) -> af str
   | B_BEGIN (str) -> af str
@@ -77,9 +73,6 @@ let affiche_debug t =
   | B_WHILE (str) -> af str
   | B_DO (str) -> af str
   | B_VARIANT (str) -> af str
-(*MG
-  | B_BOOL (str) -> af str
-*)
   | B_NAT (str) -> af str
   | B_NATONE (str) -> af str
   | B_NATURAL (str) -> af str
@@ -100,7 +93,7 @@ let affiche_debug t =
   | B_dom (str) -> af str
   | B_cod (str) -> af str
   | B_ran (str) -> af str
-(*MG  | B_iterate (str) -> af str *)
+  | B_iterate (str) -> af str
   | B_closure (str) -> af str
   | B_closureone (str) -> af str
   | B_card (str) -> af str
@@ -130,15 +123,13 @@ let affiche_debug t =
   | B_concatseq (str) -> af str
   | B_mul (str) -> af str
   | B_div (str) -> af str
-  | B_egal (str) -> af str
-  | B_opdef (str) -> af str
+  | B_equal (str) -> af str
   | B_conjonction (str) -> af str
   | B_less (str) -> af str
   | B_greater (str) -> af str
   | B_comma (str) -> af str
   | B_semicolon (str) -> af str
   | B_in (str) -> af str
-  | B_dollars (str) -> af str
   | B_setin (str) -> af str
   | B_equivalence (str) -> af str
   | B_subset (str) -> af str
@@ -167,9 +158,7 @@ let affiche_debug t =
   | B_PARENCLOSE (str) -> af str
   | B_BRACKOPEN (str) -> af str
   | B_BRACKCLOSE (str) -> af str
-  | B_quoteident (str) -> af str
   | B_parallelcomp (str) -> af str
-(*      | B_relprodparallel (str) -> af str*)
   | B_mapletorpair (str) -> af str
   | B_domainrestrict (str) -> af str
   | B_rangerestrict (str) -> af str
@@ -178,7 +167,7 @@ let affiche_debug t =
   | B_overrideforward (str) -> af str
   | B_overridebackward (str) -> af str
   | B_relprod (str) -> af str
-  | B_preppendseq (str) -> af str
+  | B_prependseq (str) -> af str
   | B_appendseq (str) -> af str
   | B_prefixseq (str) -> af str
   | B_suffixseq (str) -> af str
@@ -192,19 +181,13 @@ let affiche_debug t =
   | B_such (str) -> af str
   | B_forall (str) -> af str
   | B_exists (str) -> af str
-  | B_double_egal (str) -> af str
+  | B_double_equal (str) -> af str
   | B_MAXINT (str) -> af str
   | B_MININT (str) -> af str
   | B_prjone (str) -> af str
   | B_prjtwo (str) -> af str
-  | B_garde (str) -> af str
   | B_succ (str) -> af str
   | B_pred (str) -> af str
-  | B_become (str) -> af str
-  | B_becomesuch (str) -> af str
-  | B_quote (str) -> af str
-  | B_struct (str) -> af str
-  | B_rec (str) -> af str
   |	_ -> af "!!!!!UNKNOW TOKEN!!!!!!"
 ;;
 

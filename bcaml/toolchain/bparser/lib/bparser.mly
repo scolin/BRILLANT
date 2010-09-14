@@ -37,14 +37,9 @@ let unclosed expected = parse_error  (expected^" expected")
 /*i*/
 %token EOF
 
-%token <string>  B_operator
-%token <string>  B_AT
 %token <string>  B_NUMBER
 %token <string>  B_STRING
 %token <string>  B_IDENTIFIER
-%token <string>  B_UPPERIDENT
-%token <string>  B_CURLYOPEN
-%token <string>  B_CURLYCLOSE
 %token <string>  B_MACHINE
 %token <string>  B_CONSTRAINTS
 %token <string>  B_SEES
@@ -68,22 +63,18 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_INITIALISATION
 %token <string>  B_LOCAL_OPERATIONS
 %token <string>  B_OPERATIONS
-%token <string>  B_EVENTS
 %token <string>  B_REFINEMENT
 %token <string>  B_REFINES
 %token <string>  B_IMPLEMENTATION
 %token <string>  B_IMPORTS
 %token <string>  B_DEFINITIONS
-%token <string>  B_DefIdent
 %token <string>  B_VALUES
 %token <string>  B_ASSERTIONS
 %token <string>  B_or
 %token <string>  B_setminus
-%token <string>  B_circ
 %token <string>  B_not
 %token <string>  B_SKIP
 %token <string>  B_BEGIN
-%token <string>  B_POST
 %token <string>  B_PRE
 %token <string>  B_IF
 %token <string>  B_THEN
@@ -155,15 +146,13 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_concatseq
 %token <string>  B_mul
 %token <string>  B_div
-%token <string>  B_egal
-%token <string>  B_opdef
+%token <string>  B_equal
 %token <string>  B_conjonction
 %token <string>  B_less
 %token <string>  B_greater
 %token <string>  B_comma
 %token <string>  B_semicolon
 %token <string>  B_in
-%token <string>  B_dollars
 %token <string>  B_setin
 %token <string>  B_equivalence
 %token <string>  B_subset
@@ -175,11 +164,9 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_notequal
 %token <string>  B_lessorequal
 %token <string>  B_greaterorequal
-%token <string>  B_partialfunc
 %token <string>  B_relation
 %token <string>  B_rel
 %token <string>  B_fnc
-%token <string>  B_relcomp
 %token <string>  B_cartesianprod
 %token <string>  B_totalfunc
 %token <string>  B_partialfunc
@@ -197,7 +184,6 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_PARENCLOSE
 %token <string>  B_BRACKOPEN
 %token <string>  B_BRACKCLOSE
-%token <string>  B_quoteident
 %token <string>  B_parallelcomp
 %token <string>  B_mapletorpair
 %token <string>  B_domainrestrict
@@ -207,7 +193,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_overrideforward
 %token <string>  B_overridebackward
 %token <string>  B_relprod
-%token <string>  B_preppendseq
+%token <string>  B_prependseq
 %token <string>  B_appendseq
 %token <string>  B_prefixseq
 %token <string>  B_suffixseq
@@ -221,23 +207,16 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_such
 %token <string>  B_forall
 %token <string>  B_exists
-%token <string>  B_double_egal
+%token <string>  B_double_equal
 %token <string>  B_MAXINT
 %token <string>  B_MININT
 %token <string>  B_prjone
 %token <string>  B_prjtwo
-%token <string>  B_garde
 %token <string>  B_succ
 %token <string>  B_pred
-%token <string>  B_become
-%token <string>  B_becomesuch
-%token <string>  B_quote
-%token <string>  B_struct
-%token <string>  B_rec
 
 %token <string>  B_tree
 %token <string>  B_btree
-%token <string>  B_const
 %token <string>  B_top
 %token <string>  B_sons
 %token <string>  B_prefix
@@ -246,10 +225,8 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_mirror
 %token <string>  B_rank
 %token <string>  B_father
-%token <string>  B_son
 %token <string>  B_subtree
 %token <string>  B_arity
-%token <string>  B_bin
 %token <string>  B_left
 %token <string>  B_right
 %token <string>  B_infix
@@ -283,7 +260,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %left B_parallelcomp
 
 /* 30 */
-%left B_double_egal
+%left B_double_equal
 %left B_implies
 %left B_equivalence
 
@@ -305,7 +282,6 @@ let unclosed expected = parse_error  (expected^" expected")
 /* 100 */
 %left B_suffixseq
 %left B_appendseq
-%left B_preppendseq
 
 /* 110 */
 %left B_subset
@@ -339,7 +315,6 @@ let unclosed expected = parse_error  (expected^" expected")
 %left B_cartesianprod
 
 %left B_mapletorpair
-%left B_circ
 %left B_domainrestrict
 %left B_rangerestrict
 %left B_domainsubstract
@@ -347,11 +322,9 @@ let unclosed expected = parse_error  (expected^" expected")
 %left B_overrideforward
 %left B_overridebackward
 
-%left B_relprodparallel
-
 %left B_closure
-%left B_closure1
-%left B_preppendeseq
+%left B_closureone
+%left B_prependseq
 %left B_prefixseq
 
 %left B_less
@@ -382,7 +355,6 @@ let unclosed expected = parse_error  (expected^" expected")
 %left B_exists
 %left B_forall
 %left B_lambda
-%left B_quote
 
 
 %%
@@ -678,13 +650,6 @@ VariablesAbstract: B_ABSTRACT_VARIABLES VariableList {VariablesAbstract($2)}
 ;
 
 /*
-\parsersubsec{VARIANT}
-*/
-
-Invariant: B_VARIANT ExprLevel0 {Variant($2)}
-;
-
-/*
 \parsersubsec{INVARIANT}
 */
 
@@ -738,7 +703,7 @@ DefList:
 ;
 
 Definition:
-  DefHead B_double_egal DefBody
+  DefHead B_double_equal DefBody
            {let (name,params) = $1 in Def(name,params,$3) }
 | B_STRING {FileDef($1)}
 ;
@@ -765,7 +730,7 @@ ValuationList:
 | Valuation                           {[$1]}
 ;
 
-Valuation: VarSimple B_egal ExprLevel0 {($1,$3)}
+Valuation: VarSimple B_equal ExprLevel0 {($1,$3)}
 ;
 
 SetList:
@@ -783,7 +748,7 @@ Set:
 | SetName                                             {SetAbstDec($1)}
 ;
 
-SetDef: B_egal {$1}
+SetDef: B_equal {$1}
 ;
 
 SetName: Identifier {$1}
@@ -840,7 +805,7 @@ OperBody:
     SubstLevel1 {$1}
 ;
 
-OperDef: B_egal {$1}
+OperDef: B_equal {$1}
 ;
 
 OperSig:
@@ -1032,7 +997,7 @@ PredLetList:
 | PredLet                           {$1}
 ;
 
-PredLet: Identifier B_egal ExprLevel0 {mk_PredAtom Equal (ExprId($1)) $3}
+PredLet: Identifier B_equal ExprLevel0 {mk_PredAtom Equal (ExprId($1)) $3}
 ;
 
 /* \parsersubsec{Var} */
@@ -1059,9 +1024,7 @@ SubstWhile:
 
 /* \parsersubsec{SubstEnd} */
 
-SubstEnd:
-  B_END {None}
-| B_POST Pred B_END {Some($2)}
+SubstEnd: B_END {None}
 ;
 
 /* \parsersubsec{Parallel} */
@@ -1113,7 +1076,7 @@ SetMembership: ExprLevel0  B_in  ExprLevel0
 /* See the similar rule for x,y,z := E */
 ;
 
-PredEqual: ExprLevel0 B_egal ExprLevel0 {mk_PredAtom Equal $1 $3}
+PredEqual: ExprLevel0 B_equal ExprLevel0 {mk_PredAtom Equal $1 $3}
 ;
 
 PredEquiv: PredLevel2 B_equivalence PredLevel3 {mk_PredBin Equiv $1 $3}
@@ -1379,7 +1342,7 @@ RelProdParallel:
 \parsersubsec{Sequence expressions}
 */
 
-SeqPrepend: ExprLevel3 B_preppendseq ExprLevel0 {ExprBin(PrependSeq,$1,$3)}
+SeqPrepend: ExprLevel3 B_prependseq ExprLevel0 {ExprBin(PrependSeq,$1,$3)}
 ;
 
 SeqAppend: ExprLevel3 B_appendseq ExprLevel0 {ExprBin(AppendSeq,$1,$3)}
