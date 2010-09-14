@@ -8,7 +8,7 @@ let typecheckedRepository = Hashtbl.create 53
 
 let real_type_check typing_context ast =
   { typed_machine = ast;
-    typed_ids = []
+    type_env = Typing_env.empty
   }
 
 (* Assumption : mchid is in the project *)
@@ -22,7 +22,7 @@ let rec auxtype_check project mchid =
       let dependedIds =	Bgraph.dependedMachines project.graph mchid in
       let typedDependedMchs = List.map (auxtype_check project) dependedIds in
       let mergedTypingContext = (* FIXME: not accurate (propose a function for merging typing contexts) *)
-	List.flatten (List.map (fun te -> te.typed_ids) typedDependedMchs)
+	List.flatten (List.map (fun te -> te.type_env) typedDependedMchs)
       in
       let mchcont = Project.find project mchid in
       let doneTyping = real_type_check mergedTypingContext (snd mchcont).machine in
