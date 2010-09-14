@@ -44,10 +44,16 @@ type typing_env = {
 exception TypeMismatch of Modules.path * type_B * type_B
 exception TypeEnvMismatch of Modules.path * type_B * type_B
 exception TypeMismatchExpr of Blast.expr * type_B * type_B
+exception NotSet of type_B
+exception NotSetExpr of Blast.expr * type_B
 exception NotPowerSet of type_B
 exception NotFunType of Blast.expr * type_B
 exception NotProduct of type_B
 exception NotProductExpr of Blast.expr * type_B
+exception NotSequence of type_B
+exception NotSequenceExpr of Blast.expr * type_B
+exception NotTree of type_B
+exception NotTreeExpr of Blast.expr * type_B
 exception UntypedId of Blast.id
 exception UntypedExpr of Blast.expr
 exception ArityError of Blast.expr * Blast.expr
@@ -137,6 +143,12 @@ let rec compare_types ty1 ty2 =
 let types_correspond ty1 ty2 =
   compare_types (super ty1) (super ty2)
 
+let check_is_set ty =
+  match (super ty) with
+    | TypePowerset(_) -> true
+    | Untyped -> invalid_arg "check_is_set: Untyped"
+    | _ -> false
+
 let inner_type ty =
   match ty with
     | TypePowerset(t) -> t
@@ -152,11 +164,51 @@ let get_ran ty =
     | TypePowerset(TypeProd(_,ty2)) -> ty2
     | _ -> raise (NotProduct(ty))
 
-let check_is_set ty =
+let check_is_seq ty =
   match (super ty) with
-    | TypePowerset(_) -> true
-    | Untyped -> invalid_arg "check_is_set: Untyped"
+    | TypePowerset(TypeProd(TypeBaseSet(INTEGER),_)) -> true
+    | Untyped -> invalid_arg "check_is_seq: Untyped"
     | _ -> false
+
+let seq_inner_type ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(TypeBaseSet(INTEGER),t)) -> t
+    | _ -> raise (NotSequence(ty))
+
+let build_seq_type ty =
+  TypePowerset(TypeProd(TypeBaseSet(INTEGER),ty))
+
+let check_is_tree ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(
+		     TypePowerset(TypeProd(
+				    TypeBaseSet(INTEGER),
+				    TypeBaseSet(INTEGER)
+				  )),
+		     _))
+	-> true
+    | Untyped -> invalid_arg "check_is_tree: Untyped"
+    | _ -> false
+
+let tree_inner_type ty =
+  match (super ty) with
+    | TypePowerset(TypeProd(
+		     TypePowerset(TypeProd(
+				    TypeBaseSet(INTEGER),
+				    TypeBaseSet(INTEGER)
+				  )),
+		     t))
+	-> t
+    | _ -> raise (NotTree(ty))
+
+let build_tree_type ty =
+  TypePowerset(TypeProd(
+		 TypePowerset(TypeProd(
+				TypeBaseSet(INTEGER),
+				TypeBaseSet(INTEGER)
+			      )),
+		 ty))
+
 
 (* FIXME: should be in Id_acc *)
 let rec path_of_id = function
@@ -551,16 +603,57 @@ let rec type_ExprBin tyenv binop e1 e2 =
 	      | TypePowerset(_) -> raise (NotProduct(e1type))
 	  end
 
-      | Bbop.Prj1
-      | Bbop.Prj2
+      | Bbop.Prj1 ->
+	  begin
+	    if check_is_set e1type
+	    then if check_is_set e2type
+	    then (ExprBin(binop, e1', e2'),
+		  TypeFun(TypeProd(e1type, e2type), e1type))
+	    else raise(NotSetExpr(e2,e2type))
+	    else raise(NotSetExpr(e1,e1type))
+	  end
+      | Bbop.Prj2 ->
+	  begin
+	    if check_is_set e1type
+	    then if check_is_set e2type
+	    then (ExprBin(binop, e1', e2'),
+		  TypeFun(TypeProd(e1type, e2type), e2type))
+	    else raise (NotSetExpr(e2,e2type))
+	    else raise (NotSetExpr(e1,e1type))
+	  end
+(* FIXME: const(elem, seq of trees) seems to be missing *)
 
-      | Bbop.Rank
-      | Bbop.Father
-      | Bbop.SubTree
-      | Bbop.Arity -> invalid_arg "In being implemented"
+      | Bbop.Rank ->
+	  if check_is_tree e1type
+	  then if check_is_seq e2type
+	  then (ExprBin(binop, e1', e2'),
+		TypeBaseSet(INTEGER))
+	  else raise (NotSequenceExpr(e2, e2type))
+	  else raise (NotTreeExpr(e1, e1type))
 
+      | Bbop.Father ->
+	  if check_is_tree e1type
+	  then if check_is_seq e2type
+	  then (ExprBin(binop, e1', e2'),
+		TypePowerset(TypeProd(TypeBaseSet(INTEGER),TypeBaseSet(INTEGER))))
+	  else raise (NotSequenceExpr(e2, e2type))
+	  else raise (NotTreeExpr(e1, e1type))
 
+      | Bbop.SubTree ->
+	  if check_is_tree e1type
+	  then if check_is_seq e2type
+	  then (ExprBin(binop, e1', e2'),
+		build_tree_type (tree_inner_type e1type))
+	  else raise (NotSequenceExpr(e2, e2type))
+	  else raise (NotTreeExpr(e1, e1type))
 
+      | Bbop.Arity ->
+	  if check_is_tree e1type
+	  then if check_is_seq e2type
+	  then (ExprBin(binop, e1', e2'),
+		TypeBaseSet(INTEGER))
+	  else raise (NotSequenceExpr(e2, e2type))
+	  else raise (NotTreeExpr(e1, e1type))
 
 (* let type_expr tyenv expr = (expr, Untyped) *)
 and type_expr tyenv = function
