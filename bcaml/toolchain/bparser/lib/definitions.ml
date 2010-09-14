@@ -2,6 +2,9 @@ open Bparser
 
 (* This file contains all machinery for handling definitions *)
 
+exception EmptyDefinition
+exception MalformedDefinition
+
 type definition_shape =
   | Definition_declaration
   | Definition_local_inclusion
@@ -16,7 +19,7 @@ type definition_full = {
 }
 
 type definition =
-  | Declaration
+  | Declaration of definition_full
   | Local_inclusion of string
   | Standard_inclusion of string
 
@@ -103,12 +106,69 @@ let shape_of_definition deflexemes =
       else Definition_incomplete
 
 
+let filename_from_definition lexemes =
+  match lexemes with
+    | [B_less(_); B_IDENTIFIER(filename); B_greater(_)] -> filename
+    | [B_STRING(filename)] -> filename
+    | _ -> raise MalformedDefinition
+
+
+let rec finalize_declaration lexemes =
+  match lexemes with
+    | B_IDENTIFIER(id)::params_or_dbequal -> parse_after_defid params_or_dbequal id
+    | _ -> raise MalformedDefinition
+and parse_after_defid lexemes id =
+  match lexemes with
+    | B_PARENOPEN(_)::params -> parse_def_parameters params id []
+    | B_double_equal(_)::body -> parse_def_body lexemes id []
+    | _ -> raise MalformedDefinition
+(* Careful : the acc_params must be reversed at the end *)
+and parse_def_parameters lexemes id acc_params =
+  match lexemes with
+    | B_IDENTIFIER(x)::restparams -> bypass_comma restparams id (x::acc_params)
+    | _ -> raise MalformedDefinition
+and bypass_comma lexemes id acc_params =
+  match lexemes with
+    | B_comma(_)::restparams -> parse_def_parameters restparams id acc_params
+    | B_PARENCLOSE(_)::dbeq_body -> parse_def_body dbeq_body id (List.rev acc_params)
+    | _ -> raise MalformedDefinition
+and parse_def_body lexemes id params =
+  match lexemes with
+    | B_double_equal(_)::body -> { name = id; parameters = params; body = body }
+    | _ -> raise MalformedDefinition
+
 (* This function returns several list of lexemes : each list of
    lexemes corresponds to a single definition declaration, be it a
    definition or a definition file inclusion. This function works in
    reverse so as to avoid the "dangling ;" problem *)
-let split_definitions deflexemes = ()
-(*  let aux_split accdefs current_def lexlist =
-    match lexlist with
-      | [] ->
-*)
+let rec aux_split accdefs current_def lexlist =
+  match lexlist with
+    | [] ->
+      begin
+	match (attempt_shaping current_def) with
+	  | None -> raise MalformedDefinition
+	  | Some(new_def) -> new_def::accdefs
+      end
+    | h::t ->
+      match h with
+	| B_semicolon(_) ->
+	  begin
+	    match (attempt_shaping current_def) with
+	      | None -> aux_split accdefs (h::current_def) t
+	      | Some(new_def) -> aux_split (new_def::accdefs) [] t
+	  end
+	| _ -> aux_split accdefs (h::current_def) t
+
+and attempt_shaping lexemes =
+  match (shape_of_definition lexemes) with
+    | Definition_declaration ->
+      Some(Declaration(finalize_declaration lexemes))
+    | Definition_local_inclusion ->
+      Some(Local_inclusion(filename_from_definition lexemes))
+    | Definition_standard_inclusion ->
+      Some(Standard_inclusion(filename_from_definition lexemes))
+    | Definition_incomplete -> None
+    | Definition_empty -> raise EmptyDefinition
+
+
+let split_definitions deflexemes = aux_split [] [] deflexemes
