@@ -20,7 +20,7 @@ exception PartiallyUntyped
 exception UntypedId of Blast.id
 exception UntypedExpr of Blast.expr
 exception ArityError of Blast.expr * Blast.expr
-
+exception IncompatibleTypes
 
 
   (* [super ty] calculates the maximal type of the passed type
@@ -79,6 +79,286 @@ let rec compare_types ty1 ty2 =
 (* See the commentary of [compare_types] above *)
 let types_correspond ty1 ty2 =
   compare_types (super ty1) (super ty2)
+
+(* [smart_unify t1 t2] tries to merge type information from t1 and t2
+   to obtain a more precise type. For instance, if x is already typed
+   as an integer, but one encounter a "x : NATURAL" predicate, one
+   would want to improve the type information of x. This is what this
+   function does, also with functions and other type structures. Note
+   that this function "absorbs" the Untyped type (a better name would
+   be UnknownType). We make the assumption that [t1] might be the one
+   for which to infer the type. *)
+
+(*FIXME: rename Untyped UnknownType *)
+
+let rec smart_unify t1 t2 =
+  match t1 with
+(* FIXME: TypeNatSetRange is a shifting type: make it parameterized by constants *)
+    | TypeNatSetRange _ ->
+	begin
+	  match t2 with
+(* FIXME: compare bounds, once they are fixed *)
+	    | TypeNatSetRange _ -> t1
+	    | TypeBaseSet s2 ->
+		begin
+		  match s2 with
+		    | NAT
+		    | NATURAL
+		    | NAT1
+		    | NATURAL1
+		    | INT
+		    | INTEGER -> t1
+		    | STRING
+		    | BOOL -> raise IncompatibleTypes
+		end
+	    | Untyped -> t1
+	    | _ -> raise IncompatibleTypes
+	end
+    | TypeIdentifier i ->
+	begin
+	  match t2 with
+	    | TypeIdentifier j ->
+		if i=j
+		then TypeIdentifier(i)
+		else raise IncompatibleTypes
+	    | _ -> raise IncompatibleTypes
+	end
+    | TypeBaseSet s1 ->
+	begin
+	  match t2 with
+	    | TypeNatSetRange _ ->
+		begin
+		  match s1 with
+		    | NAT
+		    | NATURAL
+		    | NAT1
+		    | NATURAL1
+		    | INT
+		    | INTEGER -> t2
+		    | STRING
+		    | BOOL -> raise IncompatibleTypes
+		end
+	    | TypeBaseSet s2 ->
+		TypeBaseSet(smart_unify_base_sets s1 s2)
+	    | Untyped -> t1
+	    | _ -> raise IncompatibleTypes
+	end
+    | TypePFun(dom1,ran1) ->
+	begin
+	  match t2 with
+	    | TypePFun(dom2,ran2) ->
+		TypePFun(smart_unify dom1 dom2,
+			 smart_unify ran1 ran2)
+	    | TypeFun(dom2,ran2) ->
+		TypeFun(smart_unify dom1 dom2,
+			smart_unify ran1 ran2)
+	    | TypeSequence(ty) ->
+(* TODO: is sequence really more precise ? *)
+		if types_correspond dom1 (TypeBaseSet(INTEGER))
+		then TypeSequence(smart_unify ran1 ty)
+		else raise IncompatibleTypes
+	    | TypePowerset(ty2) ->
+		begin
+		  match ty2 with
+		    | TypeProd(dom2,ran2) ->
+			TypePFun(smart_unify dom1 dom2,
+				 smart_unify ran1 ran2)
+		    | _ -> raise IncompatibleTypes
+		end
+	    | Untyped -> t1
+	    | _ -> raise IncompatibleTypes
+	end
+    | TypeFun(dom1,ran1) ->
+	begin
+	  match t2 with
+	    | TypePFun(dom2,ran2) ->
+		TypeFun(smart_unify dom1 dom2,
+			smart_unify ran1 ran2)
+	    | TypeFun(dom2,ran2) ->
+		TypeFun(smart_unify dom1 dom2,
+			smart_unify ran1 ran2)
+	    | TypeSequence(ran2) ->
+(* TODO: is sequence really more precise ? *)
+		if types_correspond dom1 (TypeBaseSet(INTEGER))
+		then TypeSequence(smart_unify ran1 ran2)
+		else raise IncompatibleTypes
+	    | TypePowerset(t) ->
+		begin
+		  match t with
+		    | TypeProd(dom2,ran2) ->
+			TypeFun(smart_unify dom1 dom2,
+				smart_unify ran1 ran2)
+		    | _ -> raise IncompatibleTypes
+		end
+	    | Untyped -> t1
+	    | _ -> raise IncompatibleTypes
+	end
+    | TypeSequence(ran1) ->
+	begin
+	  match t2 with
+	    | TypePFun(dom2,ran2)
+	    | TypeFun(dom2,ran2) ->
+		if types_correspond dom2 (TypeBaseSet(INTEGER))
+		then TypeSequence(smart_unify ran1 ran2)
+		else raise IncompatibleTypes
+	    | TypeSequence(ran2) ->
+		TypeSequence(smart_unify ran1 ran2)
+	    | TypePowerset(ty2) ->
+		begin
+		  match ty2 with
+		    | TypeProd(dom2,ran2) ->
+			if types_correspond dom2 (TypeBaseSet(INTEGER))
+			then TypeSequence(smart_unify ran1 ran2)
+			else raise IncompatibleTypes
+		    | _ -> raise IncompatibleTypes
+		end
+	    | Untyped -> t1
+	    | _ -> raise IncompatibleTypes
+	end
+   | TypeProd(dom1,ran1) ->
+	begin
+	  match t2 with
+	    | TypeProd(dom2,ran2) ->
+		TypeProd(smart_unify dom1 dom2,
+			 smart_unify ran1 ran2)
+	    | Untyped -> t1
+	    | _ -> raise IncompatibleTypes
+	end
+    | TypePowerset(ty1) ->
+	begin
+	  match t2 with
+	    | TypePFun(dom2,ran2) ->
+		begin
+		  match ty1 with
+		    | TypeProd(dom1,ran1) ->
+			TypePFun(smart_unify dom1 dom2,
+				 smart_unify dom1 ran2)
+		    | _ -> raise IncompatibleTypes
+		end
+	    | TypeFun(dom2,ran2) ->
+		begin
+		  match ty1 with
+		    | TypeProd(dom1,ran1) ->
+			TypeFun(smart_unify dom1 dom2,
+				smart_unify dom1 ran2)
+		    | _ -> raise IncompatibleTypes
+		end
+	    | TypeSequence(ran2) ->
+		begin
+		  match ty1 with
+		    | TypeProd(dom1,ran1) ->
+			if types_correspond dom1 (TypeBaseSet(INTEGER))
+			then TypeSequence(smart_unify ran1 ran2)
+			else raise IncompatibleTypes
+		    | _ -> raise IncompatibleTypes
+		end
+	    | TypePowerset(ty2) ->
+		TypePowerset(smart_unify ty1 ty2)
+	    | Untyped -> t1
+	    | _ -> raise IncompatibleTypes
+	end
+    | Untyped -> t2
+and smart_unify_base_sets s1 s2 =
+  match s1 with
+    | NAT ->
+	begin
+	  match s2 with
+	    | NAT -> s1
+	    | NATURAL -> s1
+	    | NAT1 -> s2
+	    | NATURAL1 -> NAT1 (* the intersection of NAT and NATURAL1 *)
+	    | INT -> s1
+	    | INTEGER -> s1
+	    | STRING
+	    | BOOL -> raise IncompatibleTypes
+	end
+    | NATURAL ->
+	begin
+	  match s2 with
+	    | NAT -> s2
+	    | NATURAL -> s1
+	    | NAT1 -> s2
+	    | NATURAL1 -> s2
+	    | INT -> NAT
+	    | INTEGER -> s1
+	    | STRING
+	    | BOOL -> raise IncompatibleTypes
+	end
+    | NAT1 ->
+	begin
+	  match s2 with
+	    | NAT
+	    | NATURAL
+	    | NAT1
+	    | NATURAL1
+	    | INT
+	    | INTEGER -> s1
+	    | STRING
+	    | BOOL -> raise IncompatibleTypes
+	end
+    | NATURAL1 ->
+	begin
+	  match s2 with
+	    | NAT -> NAT1
+	    | NATURAL -> s1
+	    | NAT1 -> s2
+	    | NATURAL1 -> s1
+	    | INT -> NAT1
+	    | INTEGER -> s1
+	    | STRING
+	    | BOOL -> raise IncompatibleTypes
+	end
+    | INT ->
+	begin
+	  match s2 with
+	    | NAT -> s2
+	    | NATURAL -> NAT
+	    | NAT1 -> s2
+	    | NATURAL1 -> NAT1
+	    | INT -> s1
+	    | INTEGER -> s1
+	    | STRING
+	    | BOOL -> raise IncompatibleTypes
+	end
+    | INTEGER ->
+	begin
+	  match s2 with
+	    | NAT
+	    | NATURAL
+	    | NAT1
+	    | NATURAL1
+	    | INT
+	    | INTEGER -> s2
+	    | STRING
+	    | BOOL -> raise IncompatibleTypes
+	end
+    | STRING ->
+	begin
+	  match s2 with
+	    | STRING -> s1
+	    | NAT
+	    | NATURAL
+	    | NAT1
+	    | NATURAL1
+	    | INT
+	    | INTEGER
+	    | BOOL -> raise IncompatibleTypes
+	end
+    | BOOL ->
+	begin
+	  match s2 with
+	    | BOOL -> s1
+	    | NAT
+	    | NATURAL
+	    | NAT1
+	    | NATURAL1
+	    | INT
+	    | INTEGER
+	    | STRING -> raise IncompatibleTypes
+	end
+
+
+
 
 (* Here follows many small but useful functions, for making the
    algorithms more readable *)
