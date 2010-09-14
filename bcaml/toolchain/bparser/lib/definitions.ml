@@ -191,17 +191,66 @@ let flatten_definition definitions =
 let obtain_definition definition_list name =
   List.find (fun def -> def.name = name) definition_list
 
-(* TODO *)
-let parse_definition_call (definition: definition_full) (lexemes: Bparser.token list) =
-  match lexemes with
-    | B_PARENOPEN(_)::others -> []
-    | _ -> raise MalformedDefinitionCall
+(* This function removes the remainder of a definition call and builds
+   an association list telling by what each parameter is instanciated. It
+   returns the association list and the lexemes without the definition
+   call. Say we have:
+   mydef(x,y) == something
+   and somewhere in the code : mydef((1+1), f) > 0
+   This function is called upon ((1+1), f) > 0, as mydef has been
+   found to be a definition. Then the function builds (x -> (1+1), y
+   -> f) and returns this association list as well as "> 0" as we have
+   consumed the parameter instanciation of the definition call.
 
+   Note: this function is aware of parentheses levels. This is similar
+   to what the atelierB seems to do
+*)
+let parse_definition_call definition lexemes =
+  let rec aux_parse done_assocs rem_params current_inst paren_level lexes =
+    match lexes with
+      | [] -> invalid_arg "parse_definition_call: list of lexemes ended"
+      | (B_PARENOPEN(_) as h)::t ->
+	aux_parse done_assocs rem_params (h::current_inst) (paren_level + 1) t
+      | (B_PARENCLOSE(_) as h)::t ->
+	if paren_level = 0 then
+	  match rem_params with
+	    | [] -> invalid_arg "parse_definition_call: definition called with too many parameters"
+	    | [x] -> ( (x,List.rev current_inst)::done_assocs, t )
+	    | _ -> invalid_arg "parse_definition_call: definition called with not enough parameters"
+	else aux_parse done_assocs rem_params (h::current_inst) (paren_level - 1) t
+      | (B_comma(_) as h)::t ->
+	if paren_level = 0 then
+	  match rem_params with
+	    | [] -> invalid_arg "parse_definition_call: definition called with too many parameters"
+	    | x::other_params ->
+	      aux_parse
+		((x,List.rev current_inst)::done_assocs)
+		other_params [] paren_level t
+	else aux_parse done_assocs rem_params (h::current_inst) paren_level t
+      | h::t -> aux_parse done_assocs rem_params (h::current_inst) paren_level t
+  in
+  aux_parse [] definition.parameters [] 0 lexemes
 
-(* TODO *)
-let instanciate_body instanciations (lexemes: Bparser.token list) =
-  lexemes
-
+(* This function replaces the identifiers of [lexemes] by what they
+   are associated to the the [instanciations] list. For instance we have:
+   mydef(x,y) == x + y(0)
+   "x + y(0)" will be our list of [lexemes].
+   And the association is (x -> (1+1), y -> f). Then this function will return:
+   "(1+1) + f(0)".
+*)
+let instanciate_body instanciations lexemes =
+  let rec aux_instanciate acc_instanciated lexes =
+    match lexes with
+      | [] -> List.rev acc_instanciated
+      | (B_IDENTIFIER(x) as h)::t -> begin
+	try
+	  let inst = List.assoc x instanciations in
+	  aux_instanciate ((List.rev inst)@acc_instanciated) t
+	with Not_found -> aux_instanciate (h::acc_instanciated) t
+      end
+      | h::t -> aux_instanciate (h::acc_instanciated) t
+  in
+  aux_instanciate [] lexemes
 
 (* We found a definition call to expand : we parse the parameters of
    the definition in the lexemes, in any, and we return the lexemes
@@ -211,11 +260,13 @@ let do_expansion definition lexemes =
   if definition.parameters = []
   then definition.body@lexemes
   else (* We have some parameters parsing to do *)
-    let params_instanciations = parse_definition_call definition lexemes in
+    let (params_instanciations, removed_call_lexemes) =
+      parse_definition_call definition lexemes
+    in
     let instanciated_body =
       instanciate_body params_instanciations definition.body
     in
-    instanciated_body@lexemes
+    instanciated_body@removed_call_lexemes
 
 
 (* The list of definitions in parameters is supposed flattened, i.e.
