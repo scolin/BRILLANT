@@ -541,7 +541,15 @@ let rec type_ExprBin tyenv binop e1 e2 =
 		  raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypeProd(e1type, e1type))))
 	  end
 
-      | Bbop.Image
+      | Bbop.Image ->
+	  begin
+	    match super e1type with
+	      | TypePowerset(TypeProd(domty1,ranty1)) ->
+		  if types_correspond domty1 e2type then
+		    (ExprBin(binop, e1', e2'), TypePowerset(ranty1))
+		  else raise (TypeMismatchExpr(e2, e2type, TypePowerset(domty1)))
+	      | TypePowerset(_) -> raise (NotProduct(e1type))
+	  end
 
       | Bbop.Prj1
       | Bbop.Prj2
