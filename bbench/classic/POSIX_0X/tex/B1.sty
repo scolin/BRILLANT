@@ -208,8 +208,15 @@
                                 % %%%%%%%%% Leaves
                                 % %%%%%%%%%
 
-\newcommand{\BMACHINE}{%
-\BFormComposant{MACHINE}}
+\newcommand{\BMACHINE}{\BFormComposant{MACHINE}}
+
+\newenvironment{MACHINE}[1]{%
+  \subsection*{}
+  \BFormComposant{MACHINE}  #1
+}{%
+\BENDC %% of component 
+}
+
 \newcommand{\BREFINEMENT}{%
 \BFormComposant{REFINEMENT}}
 \newcommand{\BIMPLEMENTATION}{%
@@ -222,85 +229,49 @@
                                 % %% 
 
 \newcommand{\ClauseWord}[1]{%
-    \expandafter\def\csname #1\endcsname{%
-\vspace{1mm}%
-\BFormClause{#1}}%
+  \expandafter\def\csname #1\endcsname{%
+    \vspace{1mm}%
+    \BFormClause{#1}}%
 }
 
-\ClauseWord{SETS}
-\ClauseWord{CONSTRAINTS}
-\ClauseWord{INCLUDES}
-\ClauseWord{OPERATIONS}
-\ClauseWord{INITIALISATION}
-\ClauseWord{INVARIANT}
-\ClauseWord{VARIABLES}
-\ClauseWord{REFINES}
-\ClauseWord{PROMOTES}
-\ClauseWord{DEFINITIONS}
-\ClauseWord{EXTENDS}
-\ClauseWord{USES}
-\ClauseWord{SEES}
-\ClauseWord{IMPORTS}
-\ClauseWord{CONSTANTS}
-\ClauseWord{PROPERTIES}
-\ClauseWord{ASSERTIONS}
-\ClauseWord{VALUES}
-
-\newcommand{\ConstantsAbstract}{\BFormClause{ABSTRACT\_CONSTANTS}}
-\newcommand{\ABSTRACTCONSTANTS}{\BFormClause{ABSTRACT\_CONSTANTS}}
-\newcommand{\VariablesAbstract}{\BFormClause{ABSTRACT\_VARIABLES}}
-\newcommand{\CONCRETEVARIABLES}{\BFormClause{CONCRETE\_VARIABLES}}
-
-\newcommand{\CONCRETECONSTANTS}{\BFormClause{CONCRETE\_CONSTANTS}}
-\newcommand{\HIDDENCONSTANTS}{\BFormClause{HIDDEN\_CONSTANTS}}
-
-\newcommand{\VISIBLEVARIABLES}{\BFormClause{VISIBLE\_VARIABLES}}
-                               
-                                % %%
-                                % %% Keywords & Indentation
-                                % %% 
-
-
-                                %MG\let\BlockName \string{toto}
+\newcommand{\BOpeningWord}[1]{%
+  \expandafter\def\csname B#1\endcsname{%
+    \BKwPlus{#1}
+    \BlockOpen
+    % MG\let\BlockName\string{#1}
+  }
+}%
 
 
 \newcommand{\BClosingWord}[1]{%
-    \expandafter\def\csname B#1\endcsname{%%
-\BlockClose\BKwMinus{#1}%%
-%\fbox{\BlockName}
-}
+  \expandafter\def\csname B#1\endcsname{%%
+    \BlockClose\BKwMinus{#1}%%
+    % \fbox{\BlockName}
+  }
 }%
 
-\newcommand{\BOpeningWord}[1]{%
-    \expandafter\def\csname B#1\endcsname{%
-\BKwPlus{#1}
-\BlockOpen
-                                %MG\let\BlockName\string{#1}
-}
-}%
 
 \newcommand{\BMiddleWord}[1]{%
-    \expandafter\def\csname B#1\endcsname{%
-      \BlockClose\BReturnMinus %% Closing previous block
-      \BKwPlus{#1}             %% Typesetting the keyword
-      \BlockOpen               %% Opening next block
-}
+  \expandafter\def\csname B#1\endcsname{%
+    \BlockClose\BReturnMinus %% Closing previous block
+    \BKwPlus{#1}             %% Typesetting the keyword
+    \BlockOpen               %% Opening next block
+  }
 }%
 
-                                % do avoid confusion with the INVARIANT clause
-\newcommand{\BINVARIANTW}{\BlockClose\BReturnMinus\BKwPlus{INVARIANT}\BlockOpen}
 
-                                % END od component
-\newcommand{\BENDC}{\BKwMinus{END}}
-
-                                % Opening Keywords
+%% Opening Keywords
 \BOpeningWord{BEGIN}
 \BOpeningWord{IF}
 \BOpeningWord{LET}
+\newenvironment{LET}{\BLET}{\BEND}
 \BOpeningWord{ANY}
+\newenvironment{ANY}{\BANY}{\BEND}
 \BOpeningWord{CASE}
 \BOpeningWord{ASSERT}
 \BOpeningWord{PRE}
+
+
 \BOpeningWord{VAR}
 \BOpeningWord{WHILE}
 \BOpeningWord{CHOICE}
@@ -324,6 +295,93 @@
 \BMiddleWord{OR}
 \BMiddleWord{POST}
 \BMiddleWord{REQUIRES}
+
+
+
+%\ClauseWord{SETS}
+
+
+% Creation parametree d'environment
+\newcommand{\makeclause}[1]{
+  \expandafter\def\csname #1\endcsname{%
+    \vspace{1mm}%
+    \vfill\BFormClause{#1}%
+    \hrulefill{}\linebreak{}%
+  }
+  \expandafter\def\csname end#1\endcsname{%
+    \hrulefill{}\linebreak{}%
+  }%
+}
+
+\newcommand{\makeclauseend}[1]{%
+  \expandafter\def\csname #1\endcsname{%
+    \vspace{1mm}%
+    \vfill\#1}%
+  \hrulefill{}\linebreak{}%
+  \expandafter\def\csname end#1\endcsname{%
+    \BEND{}
+    \hrulefill{}\linebreak{}%
+  }%
+}
+  
+
+\makeclauseend{PRE}
+
+\newenvironment{SETS}{\BFormClause{SETS}}{}
+
+\ClauseWord{CONSTRAINTS}
+\ClauseWord{INCLUDES}
+
+\makeclause{OPERATIONS}
+\makeclause{INITIALISATION}
+
+%\ClauseWord{INITIALISATION}
+%\newenvironment{INITIALISATION}{\BFormClause{INITIALISATION}%
+%\noindent{}\begin{boxedminipage}{.95\columnwidth}
+%}{\end{boxedminipage}}
+
+%\ClauseWord{INVARIANT}
+
+\makeclause{INVARIANT}
+\makeclause{VARIABLES}
+\ClauseWord{REFINES}
+\ClauseWord{PROMOTES}
+
+
+\makeclause{DEFINITIONS}
+\ClauseWord{EXTENDS}
+\ClauseWord{USES}
+\ClauseWord{SEES}
+\ClauseWord{IMPORTS}
+\ClauseWord{CONSTANTS}
+\makeclause{PROPERTIES}
+\makeclause{ASSERTIONS}
+\makeclause{VALUES}
+
+\newcommand{\ConstantsAbstract}{\BFormClause{ABSTRACT\_CONSTANTS}}
+\newcommand{\ABSTRACTCONSTANTS}{\BFormClause{ABSTRACT\_CONSTANTS}}
+\newcommand{\VariablesAbstract}{\BFormClause{ABSTRACT\_VARIABLES}}
+\newcommand{\CONCRETEVARIABLES}{\BFormClause{CONCRETE\_VARIABLES}}
+
+\newcommand{\CONCRETECONSTANTS}{\BFormClause{CONCRETE\_CONSTANTS}}
+\newcommand{\HIDDENCONSTANTS}{\BFormClause{HIDDEN\_CONSTANTS}}
+
+\newcommand{\VISIBLEVARIABLES}{\BFormClause{VISIBLE\_VARIABLES}}
+                               
+                                % %%
+                                % %% Keywords & Indentation
+                                % %% 
+
+
+                                %MG\let\BlockName \string{toto}
+
+
+                                % do avoid confusion with the INVARIANT clause
+\newcommand{\BINVARIANTW}{\BlockClose\BReturnMinus\BKwPlus{INVARIANT}\BlockOpen}
+
+
+                                % END od component
+\newcommand{\BENDC}{\BKwMinus{END}}
 
 
 
@@ -560,6 +618,8 @@
 %% semicolon as operations separator
 \newcommand{\Bopersep}{\BReturn ;\BReturnMinus}
 
+\newenvironment{OPERATION}{}{\Bopersep}
+
 %%%%%%%%%%%
 %%%%%%%%%%% Environnement
 %%%%%%%%%%%
@@ -571,10 +631,14 @@
   \setlength{\Bmargin}{0cm}%
   \setlength{\Bnigram}{\columnwidth}
   \noindent%
-  \catcode`\_=11
-  \catcode`\&=11 
+  \catcode`\_=11 %Letter, normally only contains the letters a,...,z and A,...,Z. These characters can be used in command names
+  \catcode`\&=11
+  \catcode`\~=11
+  \catcode`\|=11
   \catcode`\$=11%
   \catcode`\,=12%
+  \renewcommand{\&}{\BReturn \hspace{-4mm}\ensuremath{\land}\hspace{1.25mm}}
+%\def{||}{\BReturn \hspace{-4mm}\ensuremath{||}\hspace{1.25mm}}
 }{
   \catcode`\_=8%
   \catcode`\&=4%
