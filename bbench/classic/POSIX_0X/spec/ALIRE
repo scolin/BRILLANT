@@ -1,0 +1,7 @@
+
+posix.mch  : fichier initial  (copyright Frederic Dadeau et alii)
+
+posix0.mch = posix.mch \ /*AccCtrl ... */
+
+
+contact : georges.mariano@inrets.fr
