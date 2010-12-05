@@ -1,0 +1,9 @@
+
+Seen error message when compiling btyper2 keeps failing "mysteriously"
+
+File "tytools.ml", line 33, characters 6-19:
+Error: Unbound constructor TypeBaseSet
+
+
+'cd lib  ; make all' (before "making" btyper2 in ..) is not enough... 
+
