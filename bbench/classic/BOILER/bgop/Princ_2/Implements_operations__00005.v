@@ -3,7 +3,7 @@
 Require Import Blib.
 
 Theorem op:
-forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX acq_lfam acq_lim acq_lrm acq_pcl_0 acq_pop_0 acq_pr acq_qr acq_rfam acq_rim acq_rr acq_rrm acq_sfam acq_sim acq_srm acq_vr acq_wfam acq_wim acq_wpcl_0 acq_wpop_1 acq_wrm bok pcl pop x, ( 
+forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX acq_lfam acq_lim acq_lrm acq_pcl_0 acq_pop_0 acq_pr acq_qr acq_rfam acq_rim acq_rr acq_rrm acq_sfam acq_sim acq_srm acq_vr acq_wfam acq_wim acq_wpcl_0 acq_wpop_1 acq_wrm bok pcl pop, ( 
  (In BN1 N1) -> 
 (In BN1 N2) -> 
 (In BN1 M1) -> 
@@ -65,10 +65,10 @@ forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX ac
 (In (total_function (interval 1 NB_PUMP) BBOOL ) acq_wfam) -> 
 (In (total_function (interval 1 NB_PUMP) BBOOL ) acq_wrm) -> 
 (In (total_function (interval 1 NB_PUMP) BN ) acq_pr) -> 
-(In {= 0, PNOMINAL =} (app _ _ _ _ acq_pr (1)_ _)) -> 
-(In {= 0, PNOMINAL =} (app _ _ _ _ acq_pr (2)_ _)) -> 
-(In {= 0, PNOMINAL =} (app _ _ _ _ acq_pr (3)_ _)) -> 
-(In {= 0, PNOMINAL =} (app _ _ _ _ acq_pr (4)_ _)) -> 
+(In {= 0, PNOMINAL =} (app acq_pr (1) _)) -> 
+(In {= 0, PNOMINAL =} (app acq_pr (2) _)) -> 
+(In {= 0, PNOMINAL =} (app acq_pr (3) _)) -> 
+(In {= 0, PNOMINAL =} (app acq_pr (4) _)) -> 
 (In (total_function (interval 1 NB_PUMP) BBOOL ) acq_rim) -> 
 (In (total_function (interval 1 NB_PUMP) BBOOL ) acq_rfam) -> 
 (In (total_function (interval 1 NB_PUMP) BBOOL ) acq_rrm) -> 
@@ -78,8 +78,8 @@ forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX ac
 (In BBOOL acq_wpop_1) -> 
 (In BBOOL acq_wpcl_0)
   -> (
- forall compteur_l, (((((In BN compteur_l) /\ ~ ((compteur_l <> 0))) -> ~ (~ ((x = x)))))) ) )
+ forall compteur_l, (((((In BN compteur_l) /\ ~ ((compteur_l <> 0))) -> ~ (~ ((true = true)))))) ) )
  .
-firstorder.
+try intuition || red ;  red ; red ; omega.
 Qed.
  

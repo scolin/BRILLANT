@@ -54,6 +54,6 @@ forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX pu
   -> (
  (In BN pump_number) ) )
  .
-intuition.
+try intuition || red ;  red ; red ; omega.
 Qed.
  

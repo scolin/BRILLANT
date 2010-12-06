@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
-<!DOCTYPE AMN SYSTEM "AMN.dtd">
-
-<ProofObligation><IdList><Id>bok</Id><Id>eqs</Id><Id>lvs</Id><Id>pcl</Id><Id>pop</Id></IdList><Predicate><Implies><PredParen><And><In><Id>bok</Id><SetPredefined><BOOL/></SetPredefined></In><And><And><And><In><Id>pop</Id><SetPredefined><BOOL/></SetPredefined></In><In><Id>pcl</Id><SetPredefined><BOOL/></SetPredefined></In></And><In><Id>lvs</Id><SetPredefined><BOOL/></SetPredefined></In></And><In><Id>eqs</Id><SetPredefined><BOOL/></SetPredefined></In></And></And></PredParen><Implies><And><Equal><Id>lvs</Id><TRUE/></Equal><Equal><Id>eqs</Id><TRUE/></Equal></And><PredParen><In><TRUE/><SetPredefined><BOOL/></SetPredefined></In></PredParen></Implies></Implies></Predicate></ProofObligation>

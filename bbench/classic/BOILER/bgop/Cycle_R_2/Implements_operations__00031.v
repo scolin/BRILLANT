@@ -68,6 +68,6 @@ forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX ac
   -> (
  (~ (((rok = false) /\ ((app acq_rrm (pump_number) _) = true))) -> (~ ((acq_pop_0 = true)) -> (~ ((acq_pcl_0 = true)) -> (~ ((((app acq_rr (pump_number) _) = rc) /\ ((rok = true) \/ ((app acq_rrm (pump_number) _) = true)))) -> (((((app acq_rr (pump_number) _) <> rc) /\ ((rok = true) \/ ((app acq_rrm (pump_number) _) = true))) \/ ((rfm = true) /\ ((app acq_rfam (pump_number) _) = false))) -> (((((app acq_rim (pump_number) _) = true) /\ ((rok = false) \/ ((app acq_rrm (pump_number) _) = false))) /\ (((app acq_rfam (pump_number) _) = false) \/ (rfm = true))) -> ~ (forall rok_fresh_0000, ((((In BBOOL rok_fresh_0000) -> forall rtk_fresh_0000, ((((In BBOOL rtk_fresh_0000) -> ~ ((true = true))))))))))))))) ) )
  .
-intuition.
+try intuition || red ;  red ; red ; omega.
 Qed.
  
