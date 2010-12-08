@@ -1,0 +1,22 @@
+; Fichier de dependance pour le project BiCoq3
+; Syntaxe : X Y1 ... Yn pour produire X.vo à partir de X.v Y1 ... Yn
+basic_logic
+basic_nat compiled\basic_logic.vo
+term compiled\basic_nat.vo
+lift compiled\term.vo
+proof_env compiled\term.vo
+abstr compiled\lift.vo
+apply compiled\lift.vo
+esubst compiled\lift.vo
+psubst compiled\lift.vo
+egraft compiled\abstr.vo compiled\esubst.vo
+cmp compiled\abstr.vo compiled\apply.vo compiled\esubst.vo
+proof compiled\proof_env.vo compiled\abstr.vo compiled\esubst.vo
+sem_ind compiled\cmp.vo
+wf_proof compiled\proof.vo
+lemma compiled\proof.vo compiled\cmp.vo
+bbprop compiled\lemma.vo
+swap compiled\bbprop.vo
+raw_proof compiled\swap.vo
+congr compiled\raw_proof.vo
+egraft_cmp compiled\egraft.vo compiled\cmp.vo

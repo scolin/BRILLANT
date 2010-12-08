@@ -1,0 +1,25 @@
+﻿****** term.v ******
+Φ		Sort
+φ		iota
+Τ		LType
+_→_		arrow
+Ι		nat
+Μ		LMaps
+μ		root
+_⊕_		minc
+Ⅾ(_,_,_,_)	dangling
+Λ		LLambda
+√(_,_)		var
+∆(_,_)		lam
+_@_		app
+⊢_∶_		IsofType
+↑(_,_,_)	lift
+[_,_↙_]		elim
+[_↙_]		elim μ
+‹_∶_↦_›		∆ bind μ
+[_,_≔_]		subst μ
+[_,_⊲_]		graft
+_→β_		beta
+_→=β_		beta_refl
+_→*β_		beta_star
+_≡β_		beta_equiv

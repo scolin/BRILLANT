@@ -1,0 +1,135 @@
+﻿****** basic_logic.v ******
+Β		bool
+⊤		true
+⊥		false
+(_⇝¹_)		implements1
+(_⇝²_)		implements2
+(_⇝³_)		implements3
+****** basic_nat.v ******
+****** index.v ******
+Ι		DBi
+¡(_,_)		DBI_
+↥(_)		DB_lift_
+≤Ι(_,_)		DB_le
+****** term.v ******
+Π		Bprd
+¬_		bnot
+∀Δ(_)		bfor
+_⋀_		band
+_⇒_		bimp
+∐_		bprp
+_≡_		bequ
+_∈_		bins
+Ε		Bexp
+Ω		bbig
+↓(_)		bchc
+↑(_)		bpow
+_↦_		bcpl
+_×_		bpro
+∞_		bbge
+∂(_)		bvar
+ⅭΔ(_,_)		bcmp
+_⋁_		blor
+_⇔_		biff
+_≢_		bneq
+_∉_		bnin
+_⊆_		binc
+Τ		Btrm
+↧(_)		Bt_depth
+≤Τ(_,_)		Bt_comp_
+_∖_		Bt_free_
+⋕(_)		Bt_fresh
+∖∖(_)		Bt_ground
+⋇(_)		Bt_fshun
+?∀Δ(_)		is_bfor
+?ⅭΔ(_)		is_bcmp
+****** lift.v ******
+⇑Π(_)		Bp_lift_
+⇑Ε(_)		Be_lift_
+⇑(_)		Bt_lift_
+****** proof_env.v ******
+Γ		Bgam
+_∈ˠ_		Bg_mem
+∅ˠ		Bg_empty
+_+ˠ_		Bg_add
+_·_		Bg_add
+_-ˠ_		Bg_rem
+_⊆ˠ_		Bg_inc
+_=ˠ_		Bg_eq
+_∖ˠ_		Bg_free
+⋇ˠ(_)		Bg_fshun
+⋕ˠ(_)		Bg_fresh
+∖∖ˠ(_)		Bg_ground
+****** abstr.v ******
+∀(_∙_)		Bp_forall
+∃(_∙_)		¬∀(v∙¬p)
+{_∊_∣_}		Be_cmpset
+!∀(_∙_)		is_forall
+!{_∊_∣_)	is_cmpset
+****** apply.v ******
+(_@_|_)		B_forapp
+(_∋_|_)		B_cmpapp
+****** esubst.v ******
+〈_←_@Π@_〉	Bp_esubst
+〈_←_@Ε@_〉	Be_esubst
+〈_←_@_〉		Bt_esubst
+****** psubst.v ******
+⁅_←_@Π@_⁆	Bp_psubst
+⁅_←_@Ε@_⁆	Be_psubst
+⁅_←_@_⁆		Bt_psubst
+****** egraft.v ******
+〈_⇙_@Π@_〉	Bp_egraft
+〈_⇙_@Ε@_〉	Be_egraft
+〈_⇙_@_〉		Bt_egraft
+****** cmp.v ******
+****** mesubst.v ******
+Μ		MS
+⊚		MS_nil
+⇑Μ(_)		MS_lift
+≺_←_≻⊕_		MS_ins
+_⊖_		MS_rem
+〈〈_@Π@_〉〉	Bp_mesubst
+〈〈_@Ε@_〉〉	Be_mesubst
+〈〈_@_〉〉		Bt_mesubst
+_⊙_		MS_cmp
+****** proof.v ******
+_⊦_		pair
+_⊢_		Bproof
+****** sem_ind.v ******
+****** wf_proof.v ******
+****** lemma.v ******
+****** bbprop.v ******
+****** swap.v ******
+****** raw_proof.v ******
+****** congr.v ******
+****** mesubst_framed.v ******
+(_⊆Φ_)		Bt_LIinc_
+Φ		FS
+(_⊲_)		pair
+⇑Φ(_)		FS_lift_
+〈|_@Π@_|〉	Bp_fesubst_
+〈|_@Ε@_|〉	Be_fesubst_
+〈|_@_|〉		Bt_fesubst_
+****** egraft_congr.v ******
+****** bbpred.v ******
+****** bbset.v ******
+_⊂_		Bsubset
+∪(_,_,_)	Bunion
+∩(_,_,_)	Binter
+−(_,_,_)	Bssub
+∅		Bempty
+(s↔t)		Brel
+∫(_∊_⇢_∊_)	Blambda
+****** bbfix.v ******
+****** bmeta.v ******
+****** gsl.v ******
+Σ		Bgsl
+‹‹_››		bpar
+‹_‣_›		bpre
+‹_▯_›		bbch
+‹_⇛_›		bgrd
+‹@Δ_›		buch
+‹_;_›		bseq
+☓		bskp
+‹_≔_›		baff
+‹@_∙_›		Bs_unbounded

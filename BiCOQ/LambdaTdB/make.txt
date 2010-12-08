@@ -1,0 +1,7 @@
+; Fichier de dependance pour le project lambdaj
+; Syntaxe : X Y1 ... Yn pour produire X.vo à partir de X.v Y1 ... Yn
+term
+beta compiled\term.vo
+tech compiled\beta.vo
+results compiled\tech.vo
+term_weak
