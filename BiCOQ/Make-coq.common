@@ -1,0 +1,41 @@
+#!/usr/bin/make -f 
+
+# COQ/Make common stuff
+
+# should be included in the Makefile
+
+%.vo %.glob: %.v
+	coqc -I . $<
+
+$(MODULE).depend: $(FILES)
+	coqdep -I . $^ >$@
+
+doc: html latex
+
+html: $(FILES:.v=.glob)
+	if [ ! -d doc/html ]; then mkdir -p doc/html; fi
+	coqdoc --table-of-contents --utf8 --html -d doc/html $(FILES)
+
+latex: $(FILES:.v=.glob)
+	if [ ! -d doc/latex ]; then mkdir -p doc/latex; fi
+	coqdoc -l --body-only --utf8 --latex -d doc/latex $(FILES)
+	echo >doc/latex/list-of-files.tex
+	for file in $(BASEFILES); \
+	do \
+	  echo \\input{$$file} >>doc/latex/list-of-files.tex; \
+	done
+	cp doc/index.tex doc/latex/
+
+
+clean-doc: clean-html clean-latex
+
+clean-html:
+	rm -rf doc/html
+
+clean-latex:
+	rm -rf doc/latex
+
+clean:
+	-rm -f $(FILES:.v=.vo) $(FILES:.v=.glob) $(MODULE).depend
+
+
