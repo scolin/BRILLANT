@@ -17,7 +17,9 @@ Theorem op:
  <xsl:apply-templates select="child::IdList" mode="variables"/>
  <xsl:apply-templates select="child::Predicate" mode="top"/>
  <xsl:text>.
-intuition.
+try intuition 
+   || unfold BBOOL ; intuition ; apply Full_intro
+   || red ;  red ; red ; omega.
 Qed.
  </xsl:text>
 </xsl:template>
