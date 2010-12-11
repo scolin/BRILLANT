@@ -193,7 +193,8 @@ let mk_Id _x1 = Id(mk_path _x1)
 (* Predicates *)
 
 let mk_PredTrue () = 
-  let alone_exprid=mk_ExprId(mk_Id "x") in
+(* let alone_exprid=mk_ExprId(mk_Id "x") in  *)
+  let alone_exprid=mk_ExprNumber (mk_Number(1l)) in 
   PredAtom(Bbop.Equal, alone_exprid, alone_exprid)
 
 let mk_PredIn vars set= (mk_PredAtom Bbop.In vars set)
