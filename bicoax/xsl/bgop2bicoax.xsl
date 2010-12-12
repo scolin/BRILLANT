@@ -28,6 +28,7 @@ Qed.
  <xsl:if test="count(child::node())>0">
    <xsl:text>forall </xsl:text>
    <xsl:for-each select="child::Id" mode="variables">
+       <xsl:text>_</xsl:text>
      <xsl:value-of select="." />
      <xsl:if test="position()!=last()">
        <xsl:text> </xsl:text>
@@ -1120,12 +1121,14 @@ struct(
 -->
 
 <xsl:template match="Id">
+    <xsl:text>_</xsl:text>
   <xsl:value-of select="self::node()" />
 </xsl:template>
 
 <xsl:template match="IdList" mode="exists">
   <xsl:for-each select="child::Id">
     <xsl:text>exists </xsl:text>
+    <xsl:text>_</xsl:text>
     <xsl:value-of select="." />
     <xsl:if test="position()!=last()">
       <xsl:text>, </xsl:text>
@@ -1135,7 +1138,8 @@ struct(
 
 <xsl:template match="IdList" mode="nocomma">
   <xsl:for-each select="child::Id">
-    <xsl:value-of select="." />
+      <xsl:text>_</xsl:text>
+      <xsl:value-of select="." />
     <xsl:if test="position()!=last()">
       <xsl:text> </xsl:text>
     </xsl:if>
@@ -1144,6 +1148,8 @@ struct(
 
 <xsl:template match="IdList">
   <xsl:for-each select="child::Id">
+      <xsl:text>, </xsl:text>
+      <xsl:text>_</xsl:text>
     <xsl:value-of select="." />
     <xsl:if test="position()!=last()">
       <xsl:text>,</xsl:text>
