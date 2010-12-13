@@ -34,13 +34,15 @@ proc balloon:show {w arg} {
 
 # Copyright 2010
 
-set base "/users/estas/mariano/AB/Schneider_1X"
+set base "/users/estas/mariano/AB/"
 
 set specdir "spec"
 
 set gopdir "bgop"
 
 set latexdir "tex"
+
+set projects [glob -nocomplain "$base/*/"]
 
 set mchs [glob -nocomplain "$base/$specdir/*.mch"]
 set refs [glob -nocomplain "$base/$specdir/*.ref"]
@@ -113,6 +115,31 @@ set i 0
 #     }
 #     incr i
 # }
+
+
+listbox .lprojects -listvariable projects  -height 40 -width 20
+pack .lprojects -side left
+
+bind .lprojects <<ListboxSelect>> selection_projects
+bind .lprojects <Return> run_projects
+
+
+proc selection_projects {} {
+    puts "<<ListboxSelect>> .projects"
+    foreach i [.lprojects curselection] { 
+	puts [lindex $::projects $i] 
+    }
+}
+
+proc run_projects {} {
+    global model xmls texs bgopdirs
+    foreach i [.lprojects curselection] { 
+	set model [glob -nocomplain [lindex $::projects $i]/spec/*.mch]
+	set xmls [glob -nocomplain [lindex $::projects $i]/xml/*.xml]
+	set texs [glob -nocomplain [lindex $::projects $i]/tex/*.tex]
+	set bgopdirs [glob -nocomplain [lindex $::projects $i]/bgop/*/]
+    }
+}
 
 
 listbox .lb -listvariable model -selectmode extended -height 40 -width 50
