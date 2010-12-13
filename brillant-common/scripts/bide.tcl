@@ -34,13 +34,20 @@ proc balloon:show {w arg} {
 
 # Copyright 2010
 
+set base "/users/estas/mariano/AB/Schneider_1X"
+
 set specdir "spec"
 
 set gopdir "bgop"
 
-set mchs [glob -nocomplain "$specdir/*.mch"]
-set refs [glob -nocomplain "$specdir/*.ref"]
-set imps [glob -nocomplain "$specdir/*.imp"]
+set latexdir "tex"
+
+set mchs [glob -nocomplain "$base/$specdir/*.mch"]
+set refs [glob -nocomplain "$base/$specdir/*.ref"]
+set imps [glob -nocomplain "$base/$specdir/*.imp"]
+
+set texs [glob -nocomplain "$base/$latexdir/*.tex"]
+
 
 
 puts $mchs
@@ -50,10 +57,12 @@ puts $refs
 puts $imps
 
 
+set model "$mchs $refs $imps"
+
+set bgopdirs [glob -nocomplain "$base/$gopdir/*/"]
 
 
-
-label .top  -text "Boulinette DashBoard" -relief raised 
+label .top  -text "Boulinette DashBoard" -relief raised -width 40
 pack .top -side top  
 
 
@@ -70,7 +79,7 @@ foreach action $actions {
     label .$b._$action -text $action -relief groove
     balloon .$b._$action "boulinette $action"
     pack .$b._$action -fill x -side top
-    bind .$b._$action <Button-1> "exec boulinette $action > test.log" 
+    bind .$b._$action <Button-1> "exec boulinette -C $base $action > test.log" 
 }
 
 set actions "P T G B X tX"
@@ -85,38 +94,139 @@ set call("tX") "boulinette latex"
 set i 0
 
 
-foreach item  $mchs {
-    frame .$i -relief raised
-    # Component label
-    pack  .$i -side top 
-    button .$i.l -text $item -width 20 -anchor w
-    balloon .$i.l "edit with emacs $item"
-    pack .$i.l -side left 
-    bind .$i.l <Button-1> "exec emacs $item &" 
 
-    # Actions
-    foreach action $actions {
-	label .$i._$action -text " $action " -relief groove
-	balloon .$i._$action " $call("$action")"
-	pack .$i._$action -fill x -side left
-	bind .$i._$action <Button-1> "exec  $call("$action") $item" 
+# foreach item  $mchs {
+#     frame .$i -relief raised
+#     # Component label
+#     pack  .$i -side top 
+#     button .$i.l -text $item -width 20 -anchor w
+#     balloon .$i.l "edit with emacs $item"
+#     pack .$i.l -side left 
+#     bind .$i.l <Button-1> "exec emacs $item &" 
+
+#     # Actions
+#     foreach action $actions {
+# 	label .$i._$action -text " $action " -relief groove
+# 	balloon .$i._$action " $call("$action")"
+# 	pack .$i._$action -fill x -side left
+# 	bind .$i._$action <Button-1> "exec  $call("$action") $item" 
+#     }
+#     incr i
+# }
+
+
+listbox .lb -listvariable model -selectmode extended -height 40 -width 50
+pack .lb -side left
+
+
+bind .lb <<ListboxSelect>> selection_model
+bind .lb <Return> run_model
+
+
+proc selection_model {} {
+    puts "<<ListboxSelect>> .texs"
+    foreach i [.lb curselection] { 
+	puts [lindex $::model $i] 
     }
-    incr i
+}
+
+proc run_model {} {
+   foreach i [.lb curselection] { 
+	exec xdg-open  [lindex $::model $i] &
+    }
 }
 
 
-foreach item  $refs {
-    button .$i -text $item
-    pack .$i 
-#-fillx
-    incr i
+# Dealing with xml files
+
+set xmls [glob -nocomplain "$base/xml/*.xml"]
+
+listbox .lxmls -listvariable xmls -selectmode extended  -height 40 -width 50
+pack .lxmls -side left
+
+
+bind .lxmls <<ListboxSelect>> selection_xmls
+bind .lxmls <Return> run_xmls
+
+balloon .lxmls "<Return> to XML view"
+
+proc selection_xmls {} {
+    puts "<<ListboxSelect>> .xmls"
+    foreach i [.lxmls curselection] { 
+	puts [lindex $::xmls $i] 
+    }
 }
 
-foreach item  $imps {
-    button .$i -text $item
-    pack .$i
-    incr i
+proc run_xmls {} {
+   foreach i [.lxmls curselection] { 
+	exec xdg-open  [lindex $::xmls $i] &
+    }
 }
 
 
 
+
+# Dealing with LaTeX files (in $base/tex directory)
+
+listbox .ltexs -listvariable texs -selectmode extended  -height 40 -width 50
+pack .ltexs -side left
+
+
+bind .ltexs <<ListboxSelect>> selection_texs
+bind .ltexs <Return> run_texs
+
+balloon .ltexs "<Return> to LaTeX edit"
+
+proc selection_texs {} {
+    puts "<<ListboxSelect>> .texs"
+    foreach i [.ltexs curselection] { 
+	puts [lindex $::texs $i] 
+    }
+}
+
+proc run_texs {} {
+   foreach i [.ltexs curselection] { 
+	exec xdg-open  [lindex $::texs $i] &
+    }
+}
+
+
+
+listbox .lbgopdirs -listvariable bgopdirs   -height 40 -width 50
+pack .lbgopdirs -side left
+bind .lbgopdirs <Return> run_bgopdirs
+
+
+
+# Dealing with COQ files (in $base/bgop/<selected-dir>) directory)
+
+listbox .lcoqs -listvariable coqs -selectmode extended  -height 40 -width 50
+pack .lcoqs -side left
+
+
+bind .lcoqs <<ListboxSelect>> selection_coqs
+bind .lcoqs <Return> run_coqs
+
+proc selection_coqs {} {
+    puts "<<ListboxSelect>> .coqs"
+    foreach i [.lcoqs curselection] { 
+	puts [lindex $::coqs $i] 
+    }
+}
+
+proc run_coqs {} {
+   foreach i [.lcoqs curselection] { 
+	exec coqide -I /usr/share/brillant/bicoax/lib  [lindex $::coqs $i] &
+    }
+}
+
+balloon .lcoqs "<Return> to COQ edit"
+
+
+
+proc run_bgopdirs {} {
+    global coqs
+   foreach i [.lbgopdirs curselection] { 
+       set coqs [glob -nocomplain [lindex $::bgopdirs $i]/*.v]
+    }
+}
