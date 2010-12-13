@@ -1,4 +1,4 @@
-#!/usr/bin/make -f
+#!/usr/bin/make -sf
 
 # In the current directory
 
@@ -22,16 +22,18 @@ phxs=$(wildcard $(POGLOB).phx)
 MKDIR=@mkdir -p
 MV=mv -u -v
 RM=@rm -f
+XARGS=xargs --no-run-if-empty
 
 # BRILLANT tools & stuff
 XSLDIR=/usr/share/brillant/
 # 
 xsldir=/usr/share/brillant/
 
-BOULINETTE=boulinette 
 
+BTYPER=-@btyper
+BTYPER=-@btyper2
 BPARSER=-@bparser
-BGOP=-@bgop --AB
+BGOP=-@bgop --AB --debug
 
 XSLTPROC=xsltproc
 
@@ -41,6 +43,8 @@ specdir=./spec
 xmldir=./xml
 
 texdir=./tex
+
+texs=$(wildcard $(texdir)/*.tex)
 
 txtdir=./txt
 
@@ -52,9 +56,13 @@ gopdir=./bgop
 # User level configuration (optional)
 #-include $(HOME)/.boulinette.conf
 
+BOULINETTE_FILE=/usr/local/bin/boulinette
+BOULINETTE=boulinette
+
+TAG=$(shell date -I)
 
 help:
-#	@grep \#\# $(BOULINETTE)
+	@grep \#\# $(BOULINETTE_FILE)
 
 autocheck: # check if everything is in place for boulinette to work.
 	$(BPARSER) --help 2>/dev/null ; echo "bparser ok" 
@@ -63,7 +71,7 @@ autocheck: # check if everything is in place for boulinette to work.
 
 all: dirs parsing latex txt typing gop clean
 
-dirs: ## 
+dirs: #
 	$(MKDIR)  $(gopdir)
 	$(MKDIR)  $(xmldir)
 	$(MKDIR)  $(texdir)
@@ -71,7 +79,7 @@ dirs: ##
 	-@chmod a-w $(specdir)/*.mch $(specdir)/*.ref $(specdir)/*.imp
 
 
-## Target template
+#-# Target template
 
 target: target-pre  target-run target-post
 
@@ -82,14 +90,14 @@ target-run:
 target-post:
 	@echo "Cleaning for target"
 
-## Parsing 
+
 parsing-pre: #parsing-do parsing-post
-	@echo "Preparing for parsing"
+	@echo "Preparing for parsing $(MCHGLOB)"
 	@$(BOULINETTE) -C $(specdir)  parsing-do
 
 parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
 
-bparser:parsing
+bparser:parsing ## Parsing 
 parser: parsing
 parsing: parsing-pre 
 	@mkdir -p $(xmldir)
@@ -98,16 +106,17 @@ parsing: parsing-pre
 
 
 check: ## XML checking with rxp
+	echo "	-$(BOULINETTE) -C $(xmldir) xmlcheck "
 	-$(BOULINETTE) -C $(xmldir) xmlcheck 
 #	cd $(xmldir) ; find *.rxp -size 0  | xargs rm 2>/dev/null
 
 xmlcheck: $(xmls:.xml=.rxp)
-
+	echo $(xmls)
 
 preuve: preuve-clean bphox phox 
 
 preuve-clean:
-	-@find . -name *.ph* | xargs rm
+	-@find . -name *.ph* | $(XARGS) rm
 
 prove: preuve
 
@@ -126,14 +135,15 @@ lapreuve:
 
 stats:
 	@echo -n $(TAG) >> STATS
-	@echo -n "  phx " `find . -name *.phx | wc -l` >> STATS
-	@echo -n "  pho " `find . -name *.pho | wc -l` >> STATS
+	@echo -n "  v " `find . -name *.v | wc -l` >> STATS
+	@echo -n "  vo " `find . -name *.vo | wc -l` >> STATS
+	@echo -n "  poxml " `find bgop -name *.xml | wc -l` >> STATS
 	@echo " " >> STATS
 	@uniq STATS > STATS.1 ; mv STATS.1 STATS
 	cat STATS
 
 notproved:
-	 @find . -name "*.ph[ox]" | sort | awk -F "." '{print $$2}' | uniq -c | grep ' 1 ' | awk '{print $$2".phx"}'
+	 @find . -name "*.v*" | grep -v log | sort | awk -F "." '{print $$2}' | uniq -c | grep ' 1 ' | awk '{print "."$$2".v"}'
 
 unprove: ## Remove all proofs (*.pho)
 	rm -rf *.pho *.phi
@@ -173,12 +183,17 @@ latex-do:
 latex-run: $(xmls:.xml=.tex)
 
 latex-post:
-	$(MKDIR) ../$(texdir) ; $(MV) *.tex ../$(texdir)
+	-$(MKDIR) ../$(texdir) ; $(MV) *.tex ../$(texdir)
+	echo > list-of-files.tex
+	for file in $(texs); \
+	do \
+	  echo \\Binput{$$file} >>list-of-files.tex; \
+	done
 
 txt:  txt-clean txt-do txt-post
 
 txt-clean:  # removing previously generated txt-files
-	$(RM) $(txtdir)/$@
+	@$(RM) $(txtdir)/$@
 
 txt-do: 
 	-@$(BOULINETTE) -s -C $(xmldir) txt-clean
@@ -203,8 +218,9 @@ regop: gop-clean gop
 gop-clean:
 	-@rm $(specdir)/*.gop ; 
 	-@rm $(gopdir)/*/*.xml ; 
+	-@rm $(gopdir)/*/*.log ; 
 
-gop: gop-pre 
+gop: gop-pre gop-post
 
 gop-pre:
 	$(BOULINETTE) -C $(specdir) gop-do
@@ -213,7 +229,8 @@ gop-do: $(mchs:.mch=.gop) $(refs:.ref=.gop) $(imps:.imp=.gop)
 
 gop-post:
 	@touch $(gopdir)/.bgop$(TAG)
-
+	grep "error:" $(gopdir)/*.log | awk -F ":" '{print $$3}' | sort | uniq -c > report-$(TAG).bgop
+	@cat report-$(TAG).bgop
 clean:
 #	-rm *.log
 
@@ -227,7 +244,8 @@ clean:
 	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.rxp: $<
-	-@rxp  -V $< 2> $@
+#	-@rxp  -V $< 2> $@
+	-@xmlstarlet val $< 2> $@
 
 .xml.phx: $<
 #	@echo $<
@@ -243,31 +261,34 @@ PHOX=timeout  $(PHOXTIMEOUT) phox -c
 #	-phox -c $<  & sleep $(PHOXTIMEOUT) ; kill  $$!
 
 # %.gop == log of bgop run
-%.gop: %.mch
+#%.gop: %.mch
+#
+.mch.gop: $<
 	@echo $<
-	-$(BGOP) --dest ../$(gopdir)  $< 2>$@
+	-$(BGOP)  --dest ../$(gopdir)  $< 2> ../$(gopdir)/$@.log
+	@touch $@
 
 %.gop: %.ref
 	@echo $<
-	-$(BGOP) --dest ../$(gopdir)  $<  2>$@
+	-$(BGOP) --dest ../$(gopdir)  $<  2>../$(gopdir)/$@.log
 
 %.gop: %.imp
 	@echo $<
-	-$(BGOP) --dest ../$(gopdir)  $<  2>$@
+	-$(BGOP) --dest ../$(gopdir)  $<  2>../$(gopdir)/$@.log
 
 # Type checking files
 
 .mch.mtc: $<
 	@echo $<
-	-@btyper $< > $@ 2>$@.log
+	-@$(BTYPER) $< > $@ 2>$@.log
 
 .ref.rtc: $<
 	@echo $<
-	-@btyper $< > $@ 2>$@.log
+	-@$(BTYPER) $< > $@ 2>$@.log
 
 .imp.itc: $<
 	@echo $<
-	-@btyper $< > $@  2>$@.log
+	-@$(BTYPER) $< > $@  2>$@.log
 
 # Parsing files
 .mch.xml: $<
