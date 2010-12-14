@@ -42,26 +42,12 @@ set gopdir "bgop"
 
 set latexdir "tex"
 
-set projects [glob -nocomplain "$base/*/"]
-
-set mchs [glob -nocomplain "$base/$specdir/*.mch"]
-set refs [glob -nocomplain "$base/$specdir/*.ref"]
-set imps [glob -nocomplain "$base/$specdir/*.imp"]
-
-set texs [glob -nocomplain "$base/$latexdir/*.tex"]
+set projects [glob -type {d r w}  -nocomplain -tail -directory $base *]
 
 
 
-puts $mchs
-
-puts $refs
-
-puts $imps
 
 
-set model "$mchs $refs $imps"
-
-set bgopdirs [glob -nocomplain "$base/$gopdir/*/"]
 
 
 label .top  -text "Boulinette DashBoard" -relief raised -width 40
@@ -116,12 +102,15 @@ set i 0
 #     incr i
 # }
 
+#set model "$mchs $refs $imps"
+#set bgopdirs [glob -nocomplain "$base/$gopdir/*/"]
+
 
 listbox .lprojects -listvariable projects  -height 40 -width 20
 pack .lprojects -side left
 
 bind .lprojects <<ListboxSelect>> selection_projects
-bind .lprojects <Return> run_projects
+bind .lprojects <Double-Button-1> run_projects
 
 
 proc selection_projects {} {
@@ -132,22 +121,33 @@ proc selection_projects {} {
 }
 
 proc run_projects {} {
-    global model xmls texs bgopdirs
+    global model xmls texs bgopdirs base specdir project
     foreach i [.lprojects curselection] { 
-	set model [glob -nocomplain [lindex $::projects $i]/spec/*.mch]
-	set xmls [glob -nocomplain [lindex $::projects $i]/xml/*.xml]
-	set texs [glob -nocomplain [lindex $::projects $i]/tex/*.tex]
-	set bgopdirs [glob -nocomplain [lindex $::projects $i]/bgop/*/]
+	set project [lindex $::projects $i] 
+	set model [glob -type f -nocomplain -tail -directory $base/$project/spec *.mch]
+	puts $model
+	set xmls [glob  -type f -nocomplain -tail -directory $base/$project/xml        *.xml]
+	set texs [glob  -type f -nocomplain -tail -directory $base/$project/tex  *.tex]
+	set bgopdirs [glob -type d -nocomplain -tail -directory $base/$project/bgop/ *]
     }
 }
 
 
-listbox .lb -listvariable model -selectmode extended -height 40 -width 50
+set mchs [glob -type f -nocomplain -tail -directory $base/$specdir *.mch]
+set refs [glob -type f -nocomplain -tail -directory $base/$specdir *.ref]
+set imps [glob -type f -nocomplain -tail -directory $base/$specdir *.imp]
+
+set texs [glob -nocomplain "$base/$latexdir/*.tex"]
+
+
+set colwidth 20
+
+listbox .lb -listvariable model -selectmode extended -height 40 -width $colwidth
 pack .lb -side left
 
 
 bind .lb <<ListboxSelect>> selection_model
-bind .lb <Return> run_model
+bind .lb <Double-Button-1> run_model
 
 
 proc selection_model {} {
@@ -158,8 +158,10 @@ proc selection_model {} {
 }
 
 proc run_model {} {
+    global base project
    foreach i [.lb curselection] { 
-	exec xdg-open  [lindex $::model $i] &
+       set xmlfile "$base/$project/[lindex $::model $i]"
+	exec xdg-open  $xmlfile &
     }
 }
 
@@ -168,12 +170,12 @@ proc run_model {} {
 
 set xmls [glob -nocomplain "$base/xml/*.xml"]
 
-listbox .lxmls -listvariable xmls -selectmode extended  -height 40 -width 50
+listbox .lxmls -listvariable xmls -selectmode extended  -height 40 -width $colwidth
 pack .lxmls -side left
 
 
 bind .lxmls <<ListboxSelect>> selection_xmls
-bind .lxmls <Return> run_xmls
+bind .lxmls <Double-Button-1> run_xmls
 
 balloon .lxmls "<Return> to XML view"
 
@@ -185,8 +187,10 @@ proc selection_xmls {} {
 }
 
 proc run_xmls {} {
+    global base project
    foreach i [.lxmls curselection] { 
-	exec xdg-open  [lindex $::xmls $i] &
+       set file "$base/$project/xml/[lindex $::xmls $i]"
+	exec xdg-open  $file &
     }
 }
 
@@ -195,12 +199,12 @@ proc run_xmls {} {
 
 # Dealing with LaTeX files (in $base/tex directory)
 
-listbox .ltexs -listvariable texs -selectmode extended  -height 40 -width 50
+listbox .ltexs -listvariable texs -selectmode extended  -height 40 -width $colwidth
 pack .ltexs -side left
 
 
 bind .ltexs <<ListboxSelect>> selection_texs
-bind .ltexs <Return> run_texs
+bind .ltexs <Double-Button-1> run_texs
 
 balloon .ltexs "<Return> to LaTeX edit"
 
@@ -212,27 +216,35 @@ proc selection_texs {} {
 }
 
 proc run_texs {} {
-   foreach i [.ltexs curselection] { 
-	exec xdg-open  [lindex $::texs $i] &
+    global base project
+    foreach i [.ltexs curselection] { 
+	set file "$base/$project/tex/[lindex $::texs $i]"
+	exec xdg-open  $file &
     }
 }
 
 
 
-listbox .lbgopdirs -listvariable bgopdirs   -height 40 -width 50
+listbox .lbgopdirs -listvariable bgopdirs   -height 40 -width $colwidth
 pack .lbgopdirs -side left
-bind .lbgopdirs <Return> run_bgopdirs
+
+bind .lbgopdirs <Double-Button-1> run_bgopdirs
 
 
 
 # Dealing with COQ files (in $base/bgop/<selected-dir>) directory)
 
-listbox .lcoqs -listvariable coqs -selectmode extended  -height 40 -width 50
+listbox .lcoqs -listvariable coqs -selectmode extended  -height 40 -width $colwidth
 pack .lcoqs -side left
 
 
 bind .lcoqs <<ListboxSelect>> selection_coqs
+
 bind .lcoqs <Return> run_coqs
+bind .lcoqs <Double-Button-1> run_coqs
+
+balloon .lcoqs "(<Return>/<Button-2>) to (multipe/single) edit"
+
 
 proc selection_coqs {} {
     puts "<<ListboxSelect>> .coqs"
@@ -242,18 +254,24 @@ proc selection_coqs {} {
 }
 
 proc run_coqs {} {
-   foreach i [.lcoqs curselection] { 
-	exec coqide -I /usr/share/brillant/bicoax/lib  [lindex $::coqs $i] &
+    global project base gopdir
+ #   set files ""
+    foreach i [.lcoqs curselection] { 
+	set file $base/$project/bgop/$gopdir/[lindex $::coqs $i] 
+#	set files "$files $file"
     }
+    exec coqide -I /usr/share/brillant/bicoax/lib  $file &
 }
 
-balloon .lcoqs "<Return> to COQ edit"
+
 
 
 
 proc run_bgopdirs {} {
-    global coqs
-   foreach i [.lbgopdirs curselection] { 
-       set coqs [glob -nocomplain [lindex $::bgopdirs $i]/*.v]
+    global coqs base project gopdir
+    foreach i [.lbgopdirs curselection] { 
+	set dir [lindex $::bgopdirs $i]
+	set gopdir $dir
+	set coqs [glob -nocomplain  -type f -nocomplain -tail -directory $base/$project/bgop/$dir *.v]
     }
 }
