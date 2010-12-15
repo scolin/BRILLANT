@@ -61,7 +61,7 @@
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>, </xsl:text>
+      <xsl:text>,</xsl:text>
     </xsl:if>
   </xsl:for-each>
   <xsl:text>)</xsl:text>
@@ -623,7 +623,7 @@
 </xsl:template>
 
 <xsl:template match="SetEmpty">
-  <xsl:text> {} </xsl:text>
+  <xsl:text>{}</xsl:text>
 </xsl:template>
 
 <xsl:template match="STRING">
@@ -718,7 +718,7 @@
     <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>, </xsl:text>
+      <xsl:text>,</xsl:text>
     </xsl:if>
   </xsl:for-each>
     <xsl:text>)</xsl:text>
@@ -737,7 +737,7 @@ struct(
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position()!=last()">
-      <xsl:text>, </xsl:text>
+      <xsl:text>,</xsl:text>
     </xsl:if>
   </xsl:for-each>
   <xsl:text>)</xsl:text>
@@ -823,7 +823,7 @@ struct(
 <xsl:template match="RelIter">
   <xsl:text> RelIter </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -888,7 +888,7 @@ struct(
 
 <xsl:template match="PartialFunc">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text disable-output-escaping="yes"> +-&gt; </xsl:text>
+  <xsl:text> +-&gt; </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1093,7 +1093,7 @@ struct(
 <xsl:template match="Const">
   <xsl:text> const </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1133,35 +1133,35 @@ struct(
 <xsl:template match="Rank">
   <xsl:text> rank </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Father">
   <xsl:text> father </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Son">
   <xsl:text> son </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Subtree">
   <xsl:text> subtree </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
 <xsl:template match="Arity">
   <xsl:text> arity </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1171,9 +1171,9 @@ struct(
 <xsl:template match="Bin">
   <xsl:text> bin </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>, </xsl:text>
+  <xsl:text>,</xsl:text>
   <xsl:apply-templates select="child::*[position()=3]"/>
 </xsl:template>
 
@@ -1212,6 +1212,7 @@ struct(
 
 <xsl:template match="OverRideBck">
   <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text>+&gt;</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1243,7 +1244,7 @@ struct(
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:if test="position()!=last()">
-    <xsl:text>;
+    <xsl:text>; /* operation end */
     </xsl:text>
   </xsl:if>
 </xsl:template>
@@ -1331,7 +1332,7 @@ struct(
 <xsl:template match="THEN">
   <xsl:text> THEN  </xsl:text>
   <xsl:apply-templates select="*"/>
-  <xsl:text> END /*PRE*/  </xsl:text>
+  <xsl:text> END /* PRE */  </xsl:text>
 </xsl:template>
 
 <!-- 6.5 -->
@@ -1672,8 +1673,7 @@ END /* IF */
 <!-- 6.18 -->
 <xsl:template match="SubstParallel">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ||
-      </xsl:text>
+  <xsl:text> || </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
   
@@ -1692,11 +1692,10 @@ END /* IF */
 <!-- Afficher l'identifiant -->
 
 <xsl:template match="IdList">
-  <xsl:text>dbg idlist</xsl:text>
   <xsl:for-each select="*">
     <xsl:value-of select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>,</xsl:text>
+      <xsl:text>, </xsl:text>
     </xsl:if>
   </xsl:for-each>
 </xsl:template>
@@ -1705,9 +1704,6 @@ END /* IF */
   <xsl:text>un type B</xsl:text>
 </xsl:template>
   
-
-
-
 <xsl:template match="Id">
 <xsl:value-of select="."/>
 <!--
@@ -1723,8 +1719,10 @@ END /* IF */
 <xsl:template match="IdTyped">
   <xsl:apply-templates select="Id"/>
   <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:text>/* </xsl:text>
   <xsl:text>:</xsl:text>
   <xsl:apply-templates select="BType"/>
+  <xsl:text>*/ </xsl:text>
 </xsl:template>
 
 
@@ -1766,7 +1764,7 @@ END /* IF */
 </xsl:template>
   
 <xsl:template match="SeqEmpty">
-  <xsl:text> [] </xsl:text>
+  <xsl:text>[]</xsl:text>
 </xsl:template>
   
 <xsl:template match="Set">
@@ -1787,10 +1785,9 @@ END /* IF */
   <xsl:for-each select="*">
     <xsl:apply-templates/>
     <xsl:if test="position() != last()">
-      <xsl:text>, </xsl:text>
+      <xsl:text>,</xsl:text>
     </xsl:if>
-  </xsl:for-each>
-  <xsl:text>}</xsl:text>
+  </xsl:for-each><xsl:text>}</xsl:text>
 </xsl:template>
   
 <xsl:template match="SetComprPred">
@@ -1810,7 +1807,7 @@ END /* IF */
 <xsl:template match="BoolEvaluation">
  <xsl:text> bool(</xsl:text>
  <xsl:apply-templates select="*"/>
- <xsl:text>) </xsl:text>
+ <xsl:text>)</xsl:text>
 </xsl:template>
   
 <xsl:template match="TRUE">
@@ -1856,7 +1853,7 @@ END /* IF */
         <xsl:apply-templates select="//INVARIANT"/>
       </xsl:when>
       <xsl:when test="self::SETS">	  
-        <xsl:text> SETS      </xsl:text>
+        <xsl:text>SETS   </xsl:text>
         <xsl:apply-templates select="//SETS"/>
       </xsl:when>
       <xsl:when test="self::INITIALISATION">
