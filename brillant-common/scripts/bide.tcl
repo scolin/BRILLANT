@@ -42,7 +42,7 @@ set gopdir "bgop"
 
 set latexdir "tex"
 
-set projects [glob -type {d r w}  -nocomplain -tail -directory $base *]
+set projects [lsort -ascii [glob -type {d r w}  -nocomplain -tail -directory $base *]]
 
 
 
@@ -62,12 +62,28 @@ pack .$b -side left
 
 set actions "all dirs parsing latex txt typing gop clean"
    
+# Super laid.
+set project ""
+
+
+proc project { } { 
+    global project
+    return $project
+    
+}
+
+proc Boulinette { action } {
+    global base project
+    debug "boulinette -C $base/$project $action "
+    set result [exec boulinette -C $base/$project $action ]
+    debug $result
+}
 
 foreach action $actions {
     label .$b._$action -text $action -relief groove
     balloon .$b._$action "boulinette $action"
     pack .$b._$action -fill x -side top
-    bind .$b._$action <Button-1> "exec boulinette -C $base $action > test.log" 
+    bind .$b._$action <Button-1>  "Boulinette $action "
 }
 
 set actions "P T G B X tX"
@@ -80,7 +96,7 @@ set call("X") "boulinette check"
 set call("tX") "boulinette latex"
 
 set i 0
-
+set colwidth 20
 
 
 # foreach item  $mchs {
@@ -105,18 +121,33 @@ set i 0
 #set model "$mchs $refs $imps"
 #set bgopdirs [glob -nocomplain "$base/$gopdir/*/"]
 
+set name "projects"
+frame .$name -relief raised -padx 1 -pady 1
+label .$name.label -text "PRJ" -relief raised -padx 1 -pady 1 -width $colwidth
+pack .$name.label -side top
+pack .$name -side left
 
-listbox .lprojects -listvariable projects  -height 40 -width 20
-pack .lprojects -side left
+listbox .lprojects  -selectbackground green  -listvariable projects -selectmode single  -height 40 -width 20
+pack .lprojects -side left -in .$name
 
 bind .lprojects <<ListboxSelect>> selection_projects
 bind .lprojects <Double-Button-1> run_projects
 
+set debugon "ok"
+
+proc debug { msg } {
+    global debugon
+    if {$debugon != ""} {
+	puts $msg
+    }
+}
+
+
 
 proc selection_projects {} {
-    puts "<<ListboxSelect>> .projects"
+    debug "<<ListboxSelect>> .projects"
     foreach i [.lprojects curselection] { 
-	puts [lindex $::projects $i] 
+#	puts [lindex $::projects $i] 
     }
 }
 
@@ -124,11 +155,10 @@ proc run_projects {} {
     global model xmls texs bgopdirs base specdir project
     foreach i [.lprojects curselection] { 
 	set project [lindex $::projects $i] 
-	set model [glob -type f -nocomplain -tail -directory $base/$project/spec *.mch]
-	puts $model
-	set xmls [glob  -type f -nocomplain -tail -directory $base/$project/xml        *.xml]
-	set texs [glob  -type f -nocomplain -tail -directory $base/$project/tex  *.tex]
-	set bgopdirs [glob -type d -nocomplain -tail -directory $base/$project/bgop/ *]
+	set model [lsort -ascii [glob -type f -nocomplain -tail -directory $base/$project/spec  *.mch *.ref *.imp]]
+	set xmls [lsort -ascii [glob  -type f -nocomplain -tail -directory $base/$project/xml        *.xml]]
+	set texs [lsort -ascii [glob  -type f -nocomplain -tail -directory $base/$project/tex  *.tex]]
+	set bgopdirs [lsort -ascii [glob -type d -nocomplain -tail -directory $base/$project/bgop/ *]]
     }
 }
 
@@ -140,10 +170,17 @@ set imps [glob -type f -nocomplain -tail -directory $base/$specdir *.imp]
 set texs [glob -nocomplain "$base/$latexdir/*.tex"]
 
 
-set colwidth 20
 
-listbox .lb -listvariable model -selectmode extended -height 40 -width $colwidth
-pack .lb -side left
+
+
+set name "spec"
+frame .$name -relief raised -padx 1 -pady 1
+label .$name.label -text "SPECS" -relief raised -padx 1 -pady 1 -width $colwidth
+pack .$name.label -side top
+pack .$name -side left
+
+listbox .lb  -selectbackground green  -listvariable model -selectmode extended -height 40 -width $colwidth
+pack .lb -side left -in .$name
 
 
 bind .lb <<ListboxSelect>> selection_model
@@ -151,27 +188,32 @@ bind .lb <Double-Button-1> run_model
 
 
 proc selection_model {} {
-    puts "<<ListboxSelect>> .texs"
+    debug "<<ListboxSelect>> .texs"
     foreach i [.lb curselection] { 
-	puts [lindex $::model $i] 
+	debug [lindex $::model $i] 
     }
 }
 
 proc run_model {} {
     global base project
    foreach i [.lb curselection] { 
-       set xmlfile "$base/$project/[lindex $::model $i]"
+       set xmlfile "$base/$project/spec/[lindex $::model $i]"
 	exec xdg-open  $xmlfile &
     }
 }
 
 
 # Dealing with xml files
+set name "xml"
+frame .$name -relief raised -padx 1 -pady 1
+label .$name.label -text "XML" -relief raised -padx 1 -pady 1 -width $colwidth
+pack .$name.label -side top
+pack .$name -side left
 
 set xmls [glob -nocomplain "$base/xml/*.xml"]
 
-listbox .lxmls -listvariable xmls -selectmode extended  -height 40 -width $colwidth
-pack .lxmls -side left
+listbox .lxmls  -selectbackground green  -listvariable xmls -selectmode extended  -height 40 -width $colwidth
+pack .lxmls -side left -in .$name
 
 
 bind .lxmls <<ListboxSelect>> selection_xmls
@@ -180,9 +222,9 @@ bind .lxmls <Double-Button-1> run_xmls
 balloon .lxmls "<Return> to XML view"
 
 proc selection_xmls {} {
-    puts "<<ListboxSelect>> .xmls"
+    debug "<<ListboxSelect>> .xmls"
     foreach i [.lxmls curselection] { 
-	puts [lindex $::xmls $i] 
+	debug [lindex $::xmls $i] 
     }
 }
 
@@ -199,8 +241,14 @@ proc run_xmls {} {
 
 # Dealing with LaTeX files (in $base/tex directory)
 
-listbox .ltexs -listvariable texs -selectmode extended  -height 40 -width $colwidth
-pack .ltexs -side left
+set name "latex"
+frame .$name -relief raised -padx 1 -pady 1
+label .$name.label -text "LaTeX" -relief raised -padx 1 -pady 1 -width $colwidth
+pack .$name.label -side top
+pack .$name -side left
+
+listbox .ltexs  -selectbackground green  -listvariable texs -selectmode extended  -height 40 -width $colwidth
+pack .ltexs -side left -in .$name
 
 
 bind .ltexs <<ListboxSelect>> selection_texs
@@ -208,10 +256,11 @@ bind .ltexs <Double-Button-1> run_texs
 
 balloon .ltexs "<Return> to LaTeX edit"
 
+
 proc selection_texs {} {
-    puts "<<ListboxSelect>> .texs"
+    debug "<<ListboxSelect>> .texs"
     foreach i [.ltexs curselection] { 
-	puts [lindex $::texs $i] 
+	debug [lindex $::texs $i] 
     }
 }
 
@@ -225,8 +274,14 @@ proc run_texs {} {
 
 
 
-listbox .lbgopdirs -listvariable bgopdirs   -height 40 -width $colwidth
-pack .lbgopdirs -side left
+set name "bgopdirs"
+frame .$name -relief raised -padx 1 -pady 1
+label .$name.label -text "BGOP" -relief raised -padx 1 -pady 1 -width $colwidth
+pack .$name.label -side top
+pack .$name -side left
+
+listbox .lbgopdirs -selectbackground green -selectmode single -listvariable bgopdirs   -height 40 -width $colwidth
+pack .lbgopdirs -side left -in .$name
 
 bind .lbgopdirs <Double-Button-1> run_bgopdirs
 
@@ -234,8 +289,14 @@ bind .lbgopdirs <Double-Button-1> run_bgopdirs
 
 # Dealing with COQ files (in $base/bgop/<selected-dir>) directory)
 
-listbox .lcoqs -listvariable coqs -selectmode extended  -height 40 -width $colwidth
-pack .lcoqs -side left
+set name "coq"
+frame .$name -relief raised -padx 1 -pady 1
+label .$name.label -text "COQ" -relief raised -padx 1 -pady 1 -width $colwidth
+pack .$name.label 
+pack .$name -side top
+
+listbox .lcoqs  -selectbackground green  -listvariable coqs -selectmode extended  -height 40 -width $colwidth
+pack .lcoqs -in .coq -side left
 
 
 bind .lcoqs <<ListboxSelect>> selection_coqs
@@ -247,9 +308,9 @@ balloon .lcoqs "(<Return>/<Button-2>) to (multipe/single) edit"
 
 
 proc selection_coqs {} {
-    puts "<<ListboxSelect>> .coqs"
+    debug "<<ListboxSelect>> .coqs"
     foreach i [.lcoqs curselection] { 
-	puts [lindex $::coqs $i] 
+	debug [lindex $::coqs $i] 
     }
 }
 
@@ -272,6 +333,6 @@ proc run_bgopdirs {} {
     foreach i [.lbgopdirs curselection] { 
 	set dir [lindex $::bgopdirs $i]
 	set gopdir $dir
-	set coqs [glob -nocomplain  -type f -nocomplain -tail -directory $base/$project/bgop/$dir *.v]
+	set coqs [lsort -ascii  [glob -nocomplain  -type f -nocomplain -tail -directory $base/$project/bgop/$dir *.v]]
     }
 }
