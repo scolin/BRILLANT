@@ -32,19 +32,24 @@
 <xsl:template match="MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
   <xsl:choose>
     <xsl:when test="self::MACHINE">
-      <xsl:text> MACHINE      </xsl:text>
+      <xsl:text> MACHINE
+      </xsl:text>
     </xsl:when>
     <xsl:when test="self::REFINEMENT">
-      <xsl:text> REFINEMENT      </xsl:text>
+      <xsl:text> REFINEMENT
+      </xsl:text>
     </xsl:when>
     <xsl:when test="self::IMPLEMENTATION">
-      <xsl:text> IMPLEMENTATION      </xsl:text>
+      <xsl:text>IMPLEMENTATION
+      </xsl:text>
     </xsl:when>
     <xsl:otherwise>
-      <xsl:text> ARBRE VIDE      </xsl:text>
+      <xsl:text> ARBRE VIDE </xsl:text>
     </xsl:otherwise>
   </xsl:choose>
   <xsl:apply-templates select="Head"/>
+  <xsl:text>
+  </xsl:text>
   <xsl:apply-templates select="ClausesList"/>
   <xsl:text> END </xsl:text>
 </xsl:template>
@@ -327,7 +332,8 @@
     <!-- xxxxxxxxxx -->
     </xsl:otherwise>
   </xsl:choose>
-  <xsl:text disable-output-escaping="yes"> &amp; </xsl:text>
+  <xsl:text disable-output-escaping="yes"> &amp; 
+  </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -1377,8 +1383,7 @@ struct(
         <xsl:call-template name="IfThen2"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:text>
-    ELSE
+        <xsl:text> ELSE
         </xsl:text>
         <xsl:apply-templates select="."/>
       </xsl:otherwise>
@@ -1390,12 +1395,10 @@ END /* IF */
 </xsl:template>
 
 <xsl:template name="IfThen1">
-    <xsl:text>
-    IF
+    <xsl:text>IF
     </xsl:text>
     <xsl:apply-templates select="child::*[position()=1]"/>
-    <xsl:text>
-    THEN
+    <xsl:text> THEN
     </xsl:text>
     <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
@@ -1582,13 +1585,9 @@ END /* IF */
 <!-- VAR Substitution -->
 
 <xsl:template match="SubstVar">
-  <xsl:text>
-    VAR
-  </xsl:text>
+  <xsl:text> VAR </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>
-    IN
-  </xsl:text>
+  <xsl:text> IN </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>
     END /* VAR */
@@ -1597,11 +1596,12 @@ END /* IF */
 
 <!-- 6.15 -->
 
-<xsl:template match="SubstSeq">
+<xsl:template match="SubstSequence">
   <xsl:for-each select="*">
     <xsl:apply-templates select="."/>
     <xsl:if test="position() != last()">
-      <xsl:text>; </xsl:text>
+      <xsl:text>; 
+      </xsl:text>
     </xsl:if>
     </xsl:for-each>
 </xsl:template>
@@ -1633,12 +1633,10 @@ END /* IF */
   
 <!-- 6.17 -->
 <xsl:template match="SubstWhile">
-  <xsl:text>
-      WHILE
+  <xsl:text> WHILE
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>
-      DO
+  <xsl:text> DO
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>
@@ -1646,7 +1644,7 @@ END /* IF */
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=3]"/>
   <xsl:text>
-      VARIANT
+    VARIANT
   </xsl:text>
   <xsl:apply-templates select="child::*[position()=4]"/>
   <xsl:text>
@@ -1833,31 +1831,45 @@ END /* IF */
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::SEES">
-        <xsl:text>SEES      </xsl:text>
+        <xsl:text>
+SEES
+	</xsl:text>
         <xsl:apply-templates select="//SEES"/>
       </xsl:when>
       <xsl:when test="self::DEFINITIONS">
-        <xsl:text> DEFINITIONS       </xsl:text>
+        <xsl:text>
+DEFINITIONS
+	</xsl:text>
         <xsl:apply-templates select="//DEFINITIONS"/>
       </xsl:when>
       <xsl:when test="self::CONSTRAINTS">
-        <xsl:text> CONSTRAINTS      </xsl:text>
+        <xsl:text>
+CONSTRAINTS
+	</xsl:text>
         <xsl:apply-templates select="//CONSTRAINTS"/>
       </xsl:when>
       <xsl:when test="self::AVARIABLES">
-        <xsl:text> VARIABLES      </xsl:text>
+        <xsl:text>
+VARIABLES
+	</xsl:text>
 	<xsl:apply-templates select="//AVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::INVARIANT">	  
-        <xsl:text> INVARIANT  </xsl:text>
+        <xsl:text>
+INVARIANT
+	</xsl:text>
         <xsl:apply-templates select="//INVARIANT"/>
       </xsl:when>
       <xsl:when test="self::SETS">	  
-        <xsl:text>SETS   </xsl:text>
+        <xsl:text>
+SETS
+	</xsl:text>
         <xsl:apply-templates select="//SETS"/>
       </xsl:when>
       <xsl:when test="self::INITIALISATION">
-        <xsl:text> INITIALISATION      </xsl:text>
+        <xsl:text>
+INITIALISATION
+	</xsl:text>
         <xsl:apply-templates select="//INITIALISATION"/>
       </xsl:when>
       <xsl:when test="self::CONSTANTS">	  
@@ -1881,7 +1893,9 @@ END /* IF */
         <xsl:apply-templates select="//PROPERTIES"/>
       </xsl:when>
       <xsl:when test="self::VARIABLES">
-        <xsl:text> VARIABLES      </xsl:text>
+        <xsl:text>
+VARIABLES
+	</xsl:text>
         <xsl:apply-templates select="//VARIABLES"/>
       </xsl:when>
       <xsl:when test="self::CVARIABLES">
@@ -1893,44 +1907,60 @@ END /* IF */
         <xsl:apply-templates select="//HVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::PROMOTES">
-        <xsl:text> PROMOTES      </xsl:text>
+        <xsl:text>
+PROMOTES
+	</xsl:text>
         <xsl:apply-templates select="//PROMOTES"/>
       </xsl:when>
       <xsl:when test="self::EXTENDS">	  
-        <xsl:text> EXTENDS      </xsl:text>
+        <xsl:text>
+EXTENDS
+	</xsl:text>
         <xsl:apply-templates select="//EXTENDS"/>
       </xsl:when>
       <xsl:when test="self::ASSERTIONS">	  
-        <xsl:text> ASSERTIONS </xsl:text>
+        <xsl:text> ASSERTIONS
+	</xsl:text>
         <xsl:apply-templates select="//ASSERTIONS"/>
       </xsl:when>
       <xsl:when test="self::OPERATIONS">
-        <xsl:text> OPERATIONS </xsl:text>
+        <xsl:text>
+OPERATIONS 
+	</xsl:text>
         <xsl:apply-templates select="//OPERATIONS"/>
       </xsl:when>
       <xsl:when test="self::USES">
-        <xsl:text> USES      </xsl:text>
+        <xsl:text>
+USES
+	</xsl:text>
         <xsl:apply-templates select="//USES"/>
       </xsl:when>
       <xsl:when test="self::INCLUDES">
-        <xsl:text> INCLUDES      </xsl:text>
+        <xsl:text>
+INCLUDES
+	</xsl:text>
         <xsl:apply-templates select="//INCLUDES"/>
       </xsl:when>
       <xsl:when test="self::REFINES">
-        <xsl:text> REFINES      </xsl:text>
+        <xsl:text>
+REFINES
+	</xsl:text>
         <xsl:apply-templates select="//REFINES"/>
       </xsl:when>
       <xsl:when test="self::IMPORTS">	  
-        <xsl:text> IMPORTS      </xsl:text>
+        <xsl:text>
+IMPORTS
+	</xsl:text>
         <xsl:apply-templates select="//IMPORTS"/>
       </xsl:when>
       <xsl:when test="self::VALUES">
-        <xsl:text> VALUES      </xsl:text>
+        <xsl:text>
+VALUES      
+	</xsl:text>
         <xsl:apply-templates select="//VALUES"/>
       </xsl:when>
       </xsl:choose>
-      <xsl:text> /* */
-</xsl:text>
+      <xsl:text> /* */ </xsl:text>
     </xsl:for-each>
   </xsl:template>
 
