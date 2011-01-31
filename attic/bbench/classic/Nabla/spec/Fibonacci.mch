@@ -7,7 +7,7 @@
 ?*/
 
 MACHINE
-	fibonacci
+	Fibonacci
 CONSTANTS
 	fibo
 PROPERTIES
@@ -18,7 +18,7 @@ PROPERTIES
 
 OPERATIONS
 
-res <-- Fibonacci(nn)= /*? The public operation to compute Fibonacci ?*/
+res <-- fibonacci(nn)= /*? The public operation to compute Fibonacci ?*/
 	PRE
 		nn : NAT
 	THEN
