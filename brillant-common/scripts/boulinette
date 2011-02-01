@@ -95,7 +95,7 @@ parsing-pre: #parsing-do parsing-post
 	@echo "Preparing for parsing $(MCHGLOB)"
 	@$(BOULINETTE) -C $(specdir)  parsing-do
 
-parsing-do: $(mchs:.mch=.xml) $(refs:.ref=.xml) $(imps:.imp=.xml)
+parsing-do: $(mchs:.mch=.mch.xml) $(refs:.ref=.ref.xml) $(imps:.imp=.imp.xml)
 
 bparser:parsing ## Parsing 
 parser: parsing
@@ -106,12 +106,11 @@ parsing: parsing-pre
 
 
 check: ## XML checking with rxp
-	echo "	-$(BOULINETTE) -C $(xmldir) xmlcheck "
-	-$(BOULINETTE) -C $(xmldir) xmlcheck 
-#	cd $(xmldir) ; find *.rxp -size 0  | xargs rm 2>/dev/null
+	-@$(BOULINETTE) -C $(xmldir) xmlcheck 
+	-cd $(xmldir) ; find *.rxp -size +0
 
 xmlcheck: $(xmls:.xml=.rxp)
-	echo $(xmls)
+	# echo $(xmls)
 
 preuve: preuve-clean bphox phox 
 
@@ -190,20 +189,20 @@ latex-post:
 	  echo \\Binput{$$file} >>list-of-files.tex; \
 	done
 
-txt:  txt-clean txt-do txt-post
+text:  txt-clean txt-do txt-post
 
 txt-clean:  # removing previously generated txt-files
 	@$(RM) $(txtdir)/$@
 
 txt-do: 
-	-@$(BOULINETTE) -s -C $(xmldir) txt-clean
-	-@$(BOULINETTE) -s -C $(xmldir) txt-run	
-	-@$(BOULINETTE) -s -C $(xmldir) txt-post
+	-$(BOULINETTE) -s -C $(xmldir) txt-clean
+	-$(BOULINETTE) -s -C $(xmldir) txt-run	
+	-$(BOULINETTE) -s -C $(xmldir) txt-post
 
 txt-run: $(xmls:.xml=.txt)
 
 txt-post:
-	@$(MKDIR)  ../$(txtdir) ; $(MV) *.txt ../$(txtdir)
+	-@$(MKDIR)  ../$(txtdir) ; $(MV) *.txt ../$(txtdir)
 
 
 # Proof obligation generation
@@ -235,6 +234,8 @@ clean:
 #	-rm *.log
 
 .SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho .phi
+
+
 
 .xml.txt:
 	$(XSLTPROC) --novalid $(XSLDIR)/bxml2txt.xsl $< > $@ 
@@ -291,14 +292,17 @@ PHOX=timeout  $(PHOXTIMEOUT) phox -c
 	-@$(BTYPER) $< > $@  2>$@.log
 
 # Parsing files
-.mch.xml: $<
-	@echo $<
-	-$(BPARSER) $<  > $@
 
-.ref.xml: $<
+%.mch.xml: %.mch
 	@echo $<
-	-$(BPARSER) $< > $@
+	-$(BPARSER) $< | xmlstarlet fo  > $<.xml
 
-.imp.xml: $<
+%.ref.xml: %.ref
 	@echo $<
-	-$(BPARSER) $< > $@
+	-$(BPARSER) $<  | xmlstarlet fo  > $<.xml
+
+
+%.imp.xml: %.imp
+	@echo $<
+	-$(BPARSER) $<  | xmlstarlet fo > $<.xml
+
