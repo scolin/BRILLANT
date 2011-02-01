@@ -577,7 +577,10 @@ one) with a list of implications, to ease PhoX's automatic proving -->
   <xsl:text>)</xsl:text>
 </xsl:template>
 
-<xsl:template match="Tilde">
+<xsl:template match="Tilde"><!-- GMR -->
+  <xsl:text>(inverse </xsl:text>
+  <xsl:apply-templates select="Expr"/>
+  <xsl:text>)</xsl:text>
 </xsl:template>
 
 <xsl:template match="PrjOne">
@@ -1148,7 +1151,7 @@ struct(
 
 <xsl:template match="IdList">
   <xsl:for-each select="child::Id">
-      <xsl:text>, </xsl:text>
+<!-- GMR  typo?      <xsl:text>, </xsl:text> -->
       <xsl:text>_</xsl:text>
     <xsl:value-of select="." />
     <xsl:if test="position()!=last()">
