@@ -1039,17 +1039,17 @@ one) with a list of implications, to ease PhoX's automatic proving -->
 </xsl:template>
 
 <xsl:template match="OverRideFwd">
-  <xsl:text>Override (</xsl:text>
+  <xsl:text>(override </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text>) (</xsl:text>
+  <xsl:text> </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>)</xsl:text>
 </xsl:template>
 
 <xsl:template match="OverRideBck">
-  <xsl:text>Override (</xsl:text>
+  <xsl:text>(override </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
-  <xsl:text>) (</xsl:text>
+  <xsl:text> </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text>)</xsl:text>
 </xsl:template>
