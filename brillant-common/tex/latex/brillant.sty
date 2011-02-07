@@ -8,7 +8,7 @@
 
 \usepackage{times}
 
-\usepackage{B1}
+\usepackage{B1-ng}
 
 \usepackage{color}
 
@@ -17,8 +17,15 @@
 \usepackage{lastpage}
 
 % Input B (latex) files
+
+\newcommand{\beforeBinput}{%
+\vfill{}
+\hrulefill{}
+\vfill{}
+}
+
 \newcommand{\Binput}[1]{%
-\newpage{}
+\beforeBinput{}
 \input{#1}
 }
 
