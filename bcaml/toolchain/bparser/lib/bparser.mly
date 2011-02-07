@@ -1558,6 +1558,7 @@ BrackVarSimpleList: B_PARENOPEN VarSimpleList B_PARENCLOSE {$2}
 
 Number:
   B_NUMBER {Number(Int32.of_string($1))}
+| B_minus B_NUMBER {Number(Int32.of_string("-"^$2))}
 | B_MAXINT {MaxNumber}
 | B_MININT {MinNumber}
 ;
