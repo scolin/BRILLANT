@@ -662,7 +662,7 @@ ARBRE VIDE
 
 <xsl:template match="InterSets">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> /\ </xsl:text>
+  <xsl:text> \Bintersectionsets  </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -801,10 +801,9 @@ struct(
 </xsl:template>
 
 <xsl:template match="ParallelComp">
-  <xsl:text> ParallelComp </xsl:text>
+  <xsl:text> ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ||
-  </xsl:text>
+  <xsl:text> || </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>)</xsl:text>
 </xsl:template>
