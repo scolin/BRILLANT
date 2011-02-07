@@ -1,5 +1,9 @@
 #!/usr/bin/make -sf
 
+## $Date$   
+## $Revision$  
+## $Author$
+
 # In the current directory
 
 # MACHINE components
@@ -30,25 +34,27 @@ XSLDIR=/usr/share/brillant/
 xsldir=/usr/share/brillant/
 
 
-BTYPER=-@btyper
+BINCLUDES=
+
+BTYPER=-@btyper $(BINCLUDES) 
 BTYPER=-@btyper2
-BPARSER=-@bparser
-BGOP=-@bgop --AB --debug
+BPARSER=-@bparser $(BINCLUDES) 
+BGOP=-@bgop $(BINCLUDES) --AB --debug
 
 XSLTPROC=xsltproc
 
 
-specdir=./spec
+specdir=./spec/
 
-xmldir=./xml
+xmldir=./xml/
 
-texdir=./tex
+texdir=./tex/
 
 texs=$(wildcard $(texdir)/*.tex)
 
-txtdir=./txt
+txtdir=./txt/
 
-gopdir=./bgop
+gopdir=./bgop/
 
 # System level configuration (optional)
 #-include /etc/boulinette.conf
@@ -90,19 +96,22 @@ target-run:
 target-post:
 	@echo "Cleaning for target"
 
+bparser:parsing ## Parsing 
+parser: parsing
 
 parsing-pre: #parsing-do parsing-post
-	@echo "Preparing for parsing $(MCHGLOB)"
+	@echo "Preparing for parsing $(mchs)"
+	@mkdir -p $(xmldir)
 	@$(BOULINETTE) -C $(specdir)  parsing-do
 
 parsing-do: $(mchs:.mch=.mch.xml) $(refs:.ref=.ref.xml) $(imps:.imp=.imp.xml)
 
-bparser:parsing ## Parsing 
-parser: parsing
-parsing: parsing-pre 
-	@mkdir -p $(xmldir)
-	@cd $(specdir) ; mv *.xml ../$(xmldir)
-	@ls -l $(xmldir)/*.xml
+parsing: parsing-pre parsing-do parsing-post
+#	@cd $(specdir) ; mv *.*.xml ../$(xmldir)
+
+parsing-post:
+	@find $(xmldir)/*.*.xml -size 0 | wc -l
+
 
 
 check: ## XML checking with rxp
@@ -172,7 +181,7 @@ typing-clean:
 latex: latex-clean latex-do latex-post ## LaTeX 
 
 latex-clean:
-	-$(RM) $(texdir)/$@ ; rm *.tex
+	-$(RM) $(texdir)/*.tex
 
 latex-do:
 	-@$(BOULINETTE)  -C $(xmldir) latex-clean
@@ -194,7 +203,7 @@ text:  txt-clean txt-do txt-post
 txt-clean:  # removing previously generated txt-files
 	@$(RM) $(txtdir)/$@
 
-txt-do: 
+txt-do: ## Converting BXML files into Btxt files
 	-$(BOULINETTE) -s -C $(xmldir) txt-clean
 	-$(BOULINETTE) -s -C $(xmldir) txt-run	
 	-$(BOULINETTE) -s -C $(xmldir) txt-post
@@ -294,15 +303,15 @@ PHOX=timeout  $(PHOXTIMEOUT) phox -c
 # Parsing files
 
 %.mch.xml: %.mch
-	@echo $<
-	-$(BPARSER) $< | xmlstarlet fo  > $<.xml
+	@echo "parsing $<  $<.xml"
+	-$(BPARSER) $< | xmlstarlet fo  > $<.xml ; mv  $<.xml ../$(xmldir)
 
 %.ref.xml: %.ref
-	@echo $<
-	-$(BPARSER) $<  | xmlstarlet fo  > $<.xml
+	@echo "parsing $<"
+	-$(BPARSER) $<  | xmlstarlet fo  > $<.xml ; mv  $<.xml ../$(xmldir)
 
 
 %.imp.xml: %.imp
-	@echo $<
-	-$(BPARSER) $<  | xmlstarlet fo > $<.xml
+	@echo "parsing $<"
+	-$(BPARSER) $<  | xmlstarlet fo > $<.xml  ; mv  $<.xml ../$(xmldir)
 
