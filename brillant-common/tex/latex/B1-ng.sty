@@ -31,11 +31,15 @@
 \def\p#1{\mathrel{\ooalign{\hfil$\mapstochar\mkern 5mu$\hfil\cr$#1$}}}
 \def\f#1{\mathrel{\ooalign{\hfil$\mapstochar\mkern 3mu\mapstochar\mkern 5mu$\hfil\cr$#1$}}}
 %\let \Btfun  {\rightarrow}
-\let \Btinj  \rightarrowtail
+
+%
+\def \Btinj  {\ensuremath{\rightarrowtail}}
 \def \Btsur  {\mathrel{\ooalign{$\Btfun$\hfil\cr$\mkern4mu\Btfun$}}}
+\def \Btsurj {\ensuremath{\mathrel{\ooalign{$\Btfun$\hfil\cr$\mkern4mu\Btfun$}}}}
 \def \Bpfun  {\ensuremath{\p\Btfun}}
-\def \Bpinj  {\p\Btinj}
+\def \Bpinj  {\ensuremath{\p\Btinj}}
 \def \Bpsur  {\p\Btsur}
+\def \Bpsurj {\ensuremath{\p\Btsur}}
 \def \Bffun  {\ensuremath{\f\Btfun}}
 \def \Bfinj  {\f\Btinj}
 \def \Bbij   {\ensuremath{\mathrel{\ooalign{$\Btinj$\hfil\cr$\mkern5mu\Btfun$}}}}
@@ -562,7 +566,7 @@
 \newcommand{\Bpara}{\BReturn \hspace{-4mm}\ensuremath{||}\hspace{1.25mm}}
 
 %% semicolon as operations separator
-\newcommand{\Bopersep}{\BReturn ;\BReturnMinus}
+\newcommand{\Bopersep}{\BReturn\texttt{;}\hfill{}\BReturnMinus}
 
 %%%%%%%%%%%
 %%%%%%%%%%% Environnement
