@@ -284,9 +284,7 @@ ARBRE VIDE
 
 <xsl:template match="IMPORTS">
   <xsl:for-each select="*">
-<xsl:text>\Bimported{</xsl:text>
-    <xsl:call-template name="instance"/>
-<xsl:text>}</xsl:text>
+<xsl:text>\Bimported{</xsl:text><xsl:call-template name="instance"/><xsl:text>}</xsl:text>
     <xsl:if test="position() != last()">
       <xsl:text>, </xsl:text>
     </xsl:if>
@@ -298,9 +296,7 @@ ARBRE VIDE
 <xsl:template name="instance">
   <xsl:for-each select="*">
     <xsl:choose>
-      <xsl:when test="self::Id">
-        <xsl:apply-templates select="../Id"/>
-      </xsl:when>
+      <xsl:when test="self::Id"><xsl:apply-templates select="../Id"/></xsl:when>
       <xsl:when test="self::ExprList">
         <xsl:if test="count(*)!=0">
         <xsl:text>(</xsl:text>
@@ -1276,8 +1272,7 @@ struct(
     <xsl:apply-templates select="OperIn"/>
     <xsl:text>)</xsl:text>
   </xsl:if>
-    <xsl:text> 
-    \Boperdef </xsl:text>
+    <xsl:text> \Boperdef </xsl:text>
 </xsl:template>
 
 <xsl:template match="OperName">
@@ -1311,7 +1306,7 @@ struct(
 <!-- Substitutions -->
 <!-- 6.1 -->
 
-<xsl:template match="Block">
+<xsl:template match="SubstBlock">
   <xsl:text>
     \BBEGIN
   </xsl:text>
@@ -1395,7 +1390,7 @@ struct(
 <!-- 6.7 -->
 <!-- IF Substitution -->
 
-<xsl:template match="SubstIF">
+<xsl:template match="SubstIf">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::IfThen and position()=1">
@@ -1642,8 +1637,13 @@ struct(
 
 
 <!-- 6.16 -->
-
-<xsl:template match="OperCall">
+<!--  
+   <SubstOperCall>
+     <IdList>...</IdList>
+     <Expr>...</Expr>???<ExprList/>???
+   </SubstOperCall>
+-->
+<xsl:template match="SubstOperCall">
   <xsl:for-each select="*">
     <xsl:choose>
       <xsl:when test="self::IdList and string(self::IdList)">
