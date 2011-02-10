@@ -37,9 +37,11 @@ xsldir=/usr/share/brillant/
 BINCLUDES=
 
 BTYPER=-@btyper $(BINCLUDES) 
-BTYPER=-@btyper2
+#BTYPER=-@btyper2
 BPARSER=-@bparser $(BINCLUDES) 
-BGOP=-@bgop $(BINCLUDES) --AB --debug
+BGOP_OPTS=--AB
+BGOP_OPTS+=--debug
+BGOP=-@bgop $(BINCLUDES) $(BGOP_OPTS) 
 
 XSLTPROC=xsltproc
 
@@ -69,6 +71,8 @@ TAG=$(shell date -I)
 
 help:
 	@grep \#\# $(BOULINETTE_FILE)
+	@echo "BPARSER is $(BPARSER)"
+	@echo "BGOP is $(BGOP)"
 
 autocheck: # check if everything is in place for boulinette to work.
 	$(BPARSER) --help 2>/dev/null ; echo "bparser ok" 
@@ -153,12 +157,12 @@ stats:
 notproved:
 	 @find . -name "*.v*" | grep -v log | sort | awk -F "." '{print $$2}' | uniq -c | grep ' 1 ' | awk '{print "."$$2".v"}'
 
-unprove: ## Remove all proofs (*.pho)
-	rm -rf *.pho *.phi
+unprove: # Remove all proofs (*.pho)
+	-@rm -rf *.vo
 
-bphox:  $(xmls:.xml=.phx) ## Conversion XSLT po/xml->phx
+bphox:  $(xmls:.xml=.phx) # Conversion XSLT po/xml->phx
 
-phox:  $(phxs:.phx=.phi) ## Conversion XSLT po/xml->phx
+phox:  $(phxs:.phx=.phi) # Conversion XSLT po/xml->phx
 
 
 typer: typing
@@ -171,17 +175,20 @@ retyping: typing-clean typing
 
 
 typing: typing-do ## Typing with btyper
-	@$(BOULINETTE) -C $(specdir) typing-do
+	-@$(BOULINETTE) -C $(specdir) typing-do
 
 typing-do: $(mchs:.mch=.mtc) $(refs:.ref=.rtc) $(imps:.imp=.itc)
 
 typing-clean:
-	@cd $(specdir) ; rm -rf *.?tc
+	@rm -rf $(specdir)/*.?tc
 
-latex: latex-clean latex-do latex-post ## LaTeX 
+# Default : xml input to LaTeX is provided by bparser
+prelatex=bparser
+
+latex: $(prelatex) latex-clean latex-do latex-post latex-gop ## LaTeX 
 
 latex-clean:
-	-$(RM) $(texdir)/*.tex
+	#-$(RM) $(texdir)/*.tex
 
 latex-do:
 	-@$(BOULINETTE)  -C $(xmldir) latex-clean
@@ -191,12 +198,15 @@ latex-do:
 latex-run: $(xmls:.xml=.tex)
 
 latex-post:
-	-$(MKDIR) ../$(texdir) ; $(MV) *.tex ../$(texdir)
+#	-$(MKDIR) ../$(texdir) ; $(MV) *.tex ../$(texdir)
 	echo > list-of-files.tex
 	for file in $(texs); \
 	do \
 	  echo \\Binput{$$file} >>list-of-files.tex; \
 	done
+
+latex-gop:
+	cat $(gopdir)/*/*.tex | sort > pos.tex
 
 text:  txt-clean txt-do txt-post
 
@@ -224,9 +234,9 @@ gop: gop-pre gop-do gop-post
 regop: gop-clean gop
 
 gop-clean:
-	-@rm $(specdir)/*.gop ; 
-	-@rm $(gopdir)/*/*.xml ; 
-	-@rm $(gopdir)/*/*.log ; 
+	-@rm -rf $(specdir)/*.gop ; 
+	-@rm -rf $(gopdir)/*/*.xml ; 
+	-@rm -rf $(gopdir)/*/*.log ; 
 
 gop: gop-pre gop-post
 
@@ -239,7 +249,8 @@ gop-post:
 	@touch $(gopdir)/.bgop$(TAG)
 	grep "error:" $(gopdir)/*.log | awk -F ":" '{print $$3}' | sort | uniq -c > report-$(TAG).bgop
 	@cat report-$(TAG).bgop
-clean:
+
+clean: latex-clean gop-clean 
 #	-rm *.log
 
 .SUFFIXES: .mch .ref .imp .xml .tex .txt .gop .mtc .rtc .itc .rxp .phx .pho .phi
@@ -247,11 +258,13 @@ clean:
 
 
 .xml.txt:
-	$(XSLTPROC) --novalid $(XSLDIR)/bxml2txt.xsl $< > $@ 
+	-$(XSLTPROC) --novalid $(XSLDIR)/bxml2txt.xsl $< > $@ 
 #	-bxml2b -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.tex: $<
-	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
+	-$(XSLTPROC) --novalid $(XSLDIR)/bxml2tex-ng.xsl $< > $@
+	-mv  $@ ../$(texdir)/
+#	-bxml2tex -s xsldir=$(XSLDIR) file=$< > $@ 2> $<.log
 
 .xml.rxp: $<
 #	-@rxp  -V $< 2> $@
@@ -289,16 +302,17 @@ PHOX=timeout  $(PHOXTIMEOUT) phox -c
 # Type checking files
 
 .mch.mtc: $<
-	@echo $<
-	-@$(BTYPER) $< > $@ 2>$@.log
+	@echo typing $<
+	-@$(BTYPER) $< > ../xml/$<.xml  2>$@.log
 
 .ref.rtc: $<
-	@echo $<
-	-@$(BTYPER) $< > $@ 2>$@.log
+	@echo typing $<
+	-@$(BTYPER) $< > ../xml/$<.xml  2>$@.log
 
 .imp.itc: $<
-	@echo $<
-	-@$(BTYPER) $< > $@  2>$@.log
+	@echo typing $<
+	-@$(BTYPER) $< > ../xml/$<.xml  2>$@.log
+
 
 # Parsing files
 
