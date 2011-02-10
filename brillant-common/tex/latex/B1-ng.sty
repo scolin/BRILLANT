@@ -1,17 +1,18 @@
 %% $Id: B1.sty,v 1.7 2004/09/13 13:04:40 colin Exp $
-%% Bprime.sty
-%% Copyright 1999,2000,2001
+%% Copyright 1999-2010
 %% Mariano Georges
 %% Mathon Sebastien
 %% INRETS--ESTAS
+%% IFSTTAR--ESTAS
 
 
 \def\fileversion{$Revision: 1.7 $}
 \def\filedate{$Date: 2004/09/13 13:04:40 $}
-\typeout{B1.sty INRETS-ESTAS -- \filedate -- v: \fileversion}
+\typeout{B1-ng.sty IFSTTAR-ESTAS -- \filedate -- v: \fileversion}
 
-\let\b@debug\@undefined
-%\let\b@debug\@defined
+%\let\b@debug\@undefined
+%
+\let\b@debug\@defined
 
 %\def\docdate {19??/??/??}
 
@@ -20,6 +21,8 @@
 %%%%%%%%%%%
 
 \usepackage{amssymb}
+
+\usepackage{boxedminipage}
 
 %\parindent{0pt}
 
@@ -109,7 +112,8 @@
                     
 \newcommand{\Bmarge}{
 \ifx\b@debug\@defined
-%\rule{\Bmargin}{1pt}
+%\rule{\Bmargin}{1pt}%debug
+%
 \hspace*{\Bmargin}
 \else
 \hspace*{\Bmargin}
@@ -120,7 +124,7 @@
 %\newcommand{\BCarriage}{~\dotfill~\linebreak}
 \newcommand{\BCarriage}{%
 \ifx\b@debug\@defined
-%~\dotfill
+%~\dotfill%debug
 ~\hfill
 \else
 ~\hfill
@@ -171,14 +175,16 @@
 %%\end{tabular}
 }
 
-%% BFormClause ne s'applique pas à MACHINE, REFINEMENT et IMPLEMENTATION
+%% BFormClause do not apply to  MACHINE, REFINEMENT and IMPLEMENTATION
 \newcommand{\BFormClause}[1]{%
 %\BReturn
 %\smallskip%
-\BReturnMinus
+%\BReturnMinus
+\smallskip{}
 \textbf{#1}
-\nopagebreak[3]%
-\BReturnPlus
+%\nopagebreak[3]%
+\BReturn%
+\noindent{}%
 }
 
 %MG +petit espace apres le mot-clé
@@ -208,7 +214,7 @@
 \setlength{\Bmargin}{0cm}%
 \setlength{\Bnigram}{\columnwidth}%
 \BFontKw{#1}%
-\BReturnPlus%
+\BReturnPlus% Carriage return and indent after de keyword
 }
 
                                 % %%%%%%%%%
@@ -230,10 +236,13 @@
 
 \newcommand{\ClauseWord}[1]{%
     \expandafter\def\csname #1\endcsname{%
-\vspace{1mm}%
-\BFormClause{#1}}%
+%\vspace{1mm}%
+\vfill{}% Dans un rendu multicol, tasse vers le haut...
+\BFormClause{#1}
+}%
 }
 
+% Automatic declaration of \'ClauseWord' macros
 \ClauseWord{SETS}
 \ClauseWord{CONSTRAINTS}
 \ClauseWord{INCLUDES}
@@ -295,7 +304,12 @@
 }%
 
                                 % do avoid confusion with the INVARIANT clause
-\newcommand{\BINVARIANTW}{\BlockClose\BReturnMinus\BKwPlus{INVARIANT}\BlockOpen}
+\newcommand{\BINVARIANTW}{%
+\BlockClose%
+\BReturnMinus%
+\BKwPlus{INVARIANT}%
+\BlockOpen%
+}
 
                                 % END od component
 \newcommand{\BENDC}{\BKwMinus{END}}
@@ -514,7 +528,7 @@
 \newcommand{\BDomRest}{\ensuremath{\dres}}
 \newcommand{\BDomSubs}{\ensuremath{\dsub}}
 \newcommand{\BRanRest}{\ensuremath{\rres}}
-\newcommand{\BRanSubs}{\rsub}
+\newcommand{\BRanSubs}{\ensuremath{\rsub}}
 \newcommand{\BSurcharge}{<+}
 \newcommand{\funl}{\leftarrow}
 \newcommand{\funr}{\rightarrow}
@@ -566,7 +580,14 @@
 \newcommand{\Bpara}{\BReturn \hspace{-4mm}\ensuremath{||}\hspace{1.25mm}}
 
 %% semicolon as operations separator
-\newcommand{\Bopersep}{\BReturn\texttt{;}\hfill{}\BReturnMinus}
+%
+\newcommand{\Bopersep}{%
+\BReturn%
+\texttt{;}%
+\BReturn%
+}
+
+%\newcommand{\Bopersep}{\smallskip{}\hrule\smallskip{}\BReturnMinus}
 
 %%%%%%%%%%%
 %%%%%%%%%%% Environnement
@@ -575,17 +596,36 @@
 \noindent\fbox{\centerline{~\hfill~}}
 }
 
+%\newcommand{\AMNpre}{\bigskip{}}
+\newcommand{\AMNpre}{}
+
+\usepackage{supertabular}
+
 \newenvironment{AMN}{%
   \setlength{\Bmargin}{0cm}%
   \setlength{\Bnigram}{\columnwidth}
   \noindent%
+  %\begin{supertabular}{l}
   \catcode`\_=11
   \catcode`\&=11 
   \catcode`\$=11%
   \catcode`\,=12%
-}{
+}{    
   \catcode`\_=8%
   \catcode`\&=4%
+ % \end{supertabular}
+  \AMNpre{}
+}
+
+% AMNPO : For now, just a wrapper around AMN
+% 
+\newenvironment{AMNPO}{
+  \begin{boxedminipage}{.9\linewidth}
+    \begin{AMN}%
+    }{%    
+    \end{AMN}%
+  \end{boxedminipage}
+  \bigskip{}
 }
 
 \newenvironment{AMNtwo}%
@@ -597,8 +637,8 @@
 \catcode`\_=11}%
 %% sortie de AMN
 {%
-\end{multicols}%
 \catcode`\_=8%
+\end{multicols}%
 }
 
 
@@ -617,6 +657,13 @@
 %% NG
 
 %% TODO : Find an easy way to protect _ in indexes
+%% DONE : protecting before \printindex seems to a solution
+
+\newenvironment{Operation}{
+\noindent\begin{boxedminipage}{.9\linewidth}%
+}{%
+\end{boxedminipage}
+}
 
 \newcommand{\Bopername}[1]{%
 \texttt{#1}\index{Operation!#1}
