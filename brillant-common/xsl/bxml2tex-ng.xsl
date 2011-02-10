@@ -25,6 +25,19 @@
 </xsl:text>
 </xsl:template>
 
+<xsl:template match="ProofObligation">
+<xsl:text>
+\begin{AMNPO}%
+</xsl:text>
+ <!-- Do not process IdList (first child of PO xml clause) -->
+ <!-- Jump direcly to 2nd child -->
+  <xsl:apply-templates select="child::*[position()=1]"/>
+  <xsl:apply-templates select="child::*[position()=2]"/>
+<xsl:text>
+\end{AMNPO}%
+</xsl:text>
+</xsl:template>
+
 <!-- MACHINE ou REFINEMENT ou IMPLEMENTATION-->
 
 <xsl:template match="MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
@@ -107,8 +120,10 @@ ARBRE VIDE
 </xsl:template>
   
 <xsl:template match="ExprNatRange">
+  <xsl:text> (</xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text>) </xsl:text>
 </xsl:template>
   
 <!--   les clauses  -->
@@ -319,11 +334,19 @@ ARBRE VIDE
 <!-- Propositions -->
 
 <xsl:template match="SubstApply">
-  <xsl:text> \[ </xsl:text>
+  <xsl:text> [ </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> \] ( </xsl:text>
+  <xsl:text> ] ( </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text> ) </xsl:text>
+</xsl:template>
+
+<xsl:template match="SubstInstanciation">
+
+  <xsl:apply-templates select="child::*[position()=1]"/>
+
+  <xsl:apply-templates select="child::*[position()=2]"/>
+
 </xsl:template>
 
 <xsl:template match="PredParen">
@@ -408,7 +431,7 @@ ARBRE VIDE
 
 <xsl:template match="In">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> : </xsl:text>
+  <xsl:text> \Bin </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -513,7 +536,7 @@ ARBRE VIDE
 
 <xsl:template match="Mul">
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> * </xsl:text>
+  <xsl:text> \Btimes </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
 </xsl:template>
 
@@ -639,7 +662,7 @@ ARBRE VIDE
 </xsl:template>
 
 <xsl:template match="SetEmpty">
-  <xsl:text> \{\} </xsl:text>
+  <xsl:text> \BSetEmpty </xsl:text>
 </xsl:template>
 
 <xsl:template match="STRING">
@@ -815,10 +838,9 @@ struct(
 </xsl:template>
 
 <xsl:template match="ParallelComp">
-  <xsl:text> ParallelComp </xsl:text>
+  <xsl:text>(</xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
-  <xsl:text> ||
-  </xsl:text>
+  <xsl:text> || </xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
   <xsl:text>)</xsl:text>
 </xsl:template>
@@ -1212,9 +1234,11 @@ struct(
 </xsl:template>
 
 <xsl:template match="NatSetRange">
+  <xsl:text> (</xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:text>..</xsl:text>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text>) </xsl:text>
 </xsl:template>
 
 <xsl:template match="OverRideFwd">
@@ -1253,11 +1277,15 @@ struct(
 </xsl:template>
 
 <xsl:template match="Operation">
+  <xsl:text>
+\begin{Operation} </xsl:text>
   <xsl:apply-templates select="child::*[position()=1]"/>
   <xsl:apply-templates select="child::*[position()=2]"/>
+  <xsl:text>
+\end{Operation} 
+</xsl:text>
   <xsl:if test="position()!=last()">
-    <xsl:text> \Bopersep 
-    </xsl:text>
+    <xsl:text> \Bopersep </xsl:text>
   </xsl:if>
 </xsl:template>
 
@@ -1345,20 +1373,14 @@ struct(
 </xsl:template>
 
 <xsl:template match="PRE">
-  <xsl:text>
-    \BPRE
-  </xsl:text>
+  <xsl:text> \BPRE  </xsl:text>
   <xsl:apply-templates select="Predicate"/>
 </xsl:template>
 
 <xsl:template match="THEN">
-  <xsl:text>
-    \BTHEN
-  </xsl:text>
+  <xsl:text> \BTHEN </xsl:text>
   <xsl:apply-templates select="*"/>
-  <xsl:text>
-    \BEND %% of THEN
-  </xsl:text>
+  <xsl:text>\BEND %% of THEN   </xsl:text>
 </xsl:template>
 
 <!-- 6.5 -->
@@ -1852,27 +1874,19 @@ struct(
         <xsl:apply-templates select="//CONSTRAINTS"/>
       </xsl:when>
       <xsl:when test="self::AVARIABLES">
-        <xsl:text>
-\VARIABLES
-      </xsl:text>
+        <xsl:text> \VARIABLES </xsl:text>
 	<xsl:apply-templates select="//AVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::INVARIANT">	  
-        <xsl:text>
-\INVARIANT
-      </xsl:text>
+        <xsl:text> \INVARIANT </xsl:text>
         <xsl:apply-templates select="//INVARIANT"/>
       </xsl:when>
       <xsl:when test="self::SETS">	  
-        <xsl:text>
-\SETS
-      </xsl:text>
+        <xsl:text> \SETS </xsl:text>
         <xsl:apply-templates select="//SETS"/>
       </xsl:when>
       <xsl:when test="self::INITIALISATION">
-        <xsl:text>
-\INITIALISATION
-      </xsl:text>
+        <xsl:text> \INITIALISATION  </xsl:text>
         <xsl:apply-templates select="//INITIALISATION"/>
       </xsl:when>
       <xsl:when test="self::CONSTANTS">	  
@@ -1888,81 +1902,55 @@ struct(
         <xsl:apply-templates select="//CCONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::ACONSTANTS">	  
-        <xsl:text>
-\ABSTRACTCONSTANTS
-      </xsl:text>
+        <xsl:text>\ABSTRACTCONSTANTS      </xsl:text>
         <xsl:apply-templates select="//ACONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::HCONSTANTS">
-        <xsl:text>
-\HIDDENCONSTANTS
-      </xsl:text>
+        <xsl:text>\HIDDENCONSTANTS      </xsl:text>
         <xsl:apply-templates select="//HCONSTANTS"/>
       </xsl:when>
       <xsl:when test="self::PROPERTIES">	  
-        <xsl:text>
-\PROPERTIES
-      </xsl:text>
+        <xsl:text>\PROPERTIES      </xsl:text>
         <xsl:apply-templates select="//PROPERTIES"/>
       </xsl:when>
       <xsl:when test="self::VARIABLES">
-        <xsl:text>
-\VARIABLES
-      </xsl:text>
+        <xsl:text>\VARIABLES      </xsl:text>
         <xsl:apply-templates select="//VARIABLES"/>
       </xsl:when>
       <xsl:when test="self::CVARIABLES">
-        <xsl:text>
-\VISIBLEVARIABLES
-      </xsl:text>
+        <xsl:text>\VISIBLEVARIABLES      </xsl:text>
         <xsl:apply-templates select="//CVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::HVARIABLES">
-        <xsl:text>
-\HIDDENVARIABLES
-      </xsl:text>
+        <xsl:text>\HIDDENVARIABLES      </xsl:text>
         <xsl:apply-templates select="//HVARIABLES"/>
       </xsl:when>
       <xsl:when test="self::PROMOTES">
-        <xsl:text>
-\PROMOTES
-      </xsl:text>
+        <xsl:text>\PROMOTES      </xsl:text>
         <xsl:apply-templates select="//PROMOTES"/>
       </xsl:when>
       <xsl:when test="self::EXTENDS">	  
-        <xsl:text>
-\EXTENDS
-      </xsl:text>
+        <xsl:text>\EXTENDS      </xsl:text>
         <xsl:apply-templates select="//EXTENDS"/>
       </xsl:when>
       <xsl:when test="self::ASSERTIONS">	  
-        <xsl:text>
-\ASSERTIONS
-      </xsl:text>
+        <xsl:text>\ASSERTIONS      </xsl:text>
         <xsl:apply-templates select="//ASSERTIONS"/>
       </xsl:when>
       <xsl:when test="self::OPERATIONS">
-        <xsl:text>
-\OPERATIONS
-      </xsl:text>
+        <xsl:text> \OPERATIONS </xsl:text>
         <xsl:apply-templates select="//OPERATIONS"/>
       </xsl:when>
       <xsl:when test="self::USES">
-        <xsl:text>
-\USES
-      </xsl:text>
+        <xsl:text> \USES </xsl:text>
         <xsl:apply-templates select="//USES"/>
       </xsl:when>
       <xsl:when test="self::INCLUDES">
-        <xsl:text>
-\INCLUDES
-      </xsl:text>
+        <xsl:text> \INCLUDES </xsl:text>
         <xsl:apply-templates select="//INCLUDES"/>
       </xsl:when>
       <xsl:when test="self::REFINES">
-        <xsl:text>
-\REFINES
-      </xsl:text>
+        <xsl:text> \REFINES </xsl:text>
         <xsl:apply-templates select="//REFINES"/>
       </xsl:when>
       <xsl:when test="self::IMPORTS">	  
@@ -1982,11 +1970,12 @@ struct(
   </xsl:template>
 
 
-<!-- Proof Obligation -->
+<!-- Proof Obligation 
 
 <xsl:template match="ProofObligation">
   <xsl:apply-templates select="*"/>
 </xsl:template>
 
+-->
 
 </xsl:stylesheet>

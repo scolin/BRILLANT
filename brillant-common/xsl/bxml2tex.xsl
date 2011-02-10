@@ -25,6 +25,16 @@
 </xsl:text>
 </xsl:template>
 
+<xsl:template match="ProofObligation">
+<xsl:text>
+\begin{AMN}%
+</xsl:text>
+<xsl:apply-templates/>
+<xsl:text>
+\end{AMN}%
+</xsl:text>
+</xsl:template>
+
 <!-- MACHINE ou REFINEMENT ou IMPLEMENTATION-->
 
 <xsl:template match="MACHINE | REFINEMENT | IMPLEMENTATION | EmptyTree">
