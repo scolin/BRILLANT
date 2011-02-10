@@ -3,13 +3,15 @@
 Require Import Blib.
 
 Theorem op:
-forall nn yy zz, ( 
- (In (Power_finite1 BN1) yy) -> 
-(zz = (Bmax (Union yy {= 0 =}))) -> 
-(In BN1 nn)
+forall _nn _yy _zz, ( 
+ (In (Power_finite BN1) _yy) -> 
+(_zz = (Bmax (Union _yy {= 0 =}))) -> 
+(In BN1 _nn)
   -> (
- (In BN1 nn) ) )
+ (In BN1 _nn) ) )
  .
-intuition.
+try intuition 
+   || unfold BBOOL ; intuition ; apply Full_intro
+   || red ;  red ; red ; omega.
 Qed.
  
