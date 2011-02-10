@@ -24,9 +24,16 @@
 \vfill{}
 }
 
+\usepackage{multicol}
+
 \newcommand{\Binput}[1]{%
-\beforeBinput{}
-\input{#1}
+\begin{minipage}{.9\linewidth}
+  \begin{multicols}{2}
+    \input{#1}    
+  \end{multicols}    
+   \beforeBinput{}
+\end{minipage}
+
 }
 
 \newcommand{\brillantdate}{\number\day-\number\month-\number\year}
