@@ -1,0 +1,37 @@
+/* Utils_i
+ * Author: 
+ * Creation date: mar. mars 15 2011
+ */
+IMPLEMENTATION
+   Utils_i
+REFINES
+   Utils
+
+OPERATIONS
+    /* Le mini-mum pour deux entiers */
+    res <-- mini ( xx , yy ) =
+    IF
+        xx >= yy
+    THEN
+        res := yy
+    ELSE
+        res := xx
+    END
+    ;
+    res <-- maxi ( xx , yy , zz ) =
+    BEGIN
+        IF xx >= yy
+        THEN
+            res := xx
+        END ;
+        IF xx <= yy
+        THEN
+            res := yy
+        END ;
+        IF
+            res <= zz
+        THEN
+            res := zz
+        END
+    END
+END
