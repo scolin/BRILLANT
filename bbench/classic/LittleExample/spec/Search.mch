@@ -1,7 +1,3 @@
-/* Search
- * Author: 
- * Creation date: mar. mars 15 2011
- */
 MACHINE
     Search
 CONCRETE_CONSTANTS
@@ -9,14 +5,13 @@ CONCRETE_CONSTANTS
 
 PROPERTIES
     nn : NAT
-    & tt : 0 .. ( nn - 1 ) --> NAT
+    & tt : 0 .. (nn-1) --> NAT
 
 OPERATIONS
-    ok <-- searching ( xx ) =
+    ok <-- searching (xx) =
     PRE
         xx : NAT
     THEN
-        ok := bool ( xx : ran ( tt ) )
+        ok := bool ( xx : ran(tt) )
     END
-
 END
