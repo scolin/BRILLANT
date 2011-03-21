@@ -1,4 +1,0 @@
-#!/bin/sh
-
-cp -af ~lisinov/Echange/Prover/*.ml .
-cp -af ~lisinov/Echange/Prover/*.mli .

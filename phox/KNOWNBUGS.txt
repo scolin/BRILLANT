@@ -1,9 +1,0 @@
-# $State: Exp $ $Date$ $Revision$
-
-The following problems/bugs are known:
-
-1) The documentation is a draft.
-
-2) The examples are still messy.
-
-3) Many other problems ...

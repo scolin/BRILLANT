@@ -1,9 +1,0 @@
-(* $Id$ *)
-
-tex 
-  title = "Bprop definitions library"
-  institute = "B/PhoX".
-
-(* subst *)
-
-def Prefix [7.5] "[" \t\ "gets" u "]" t = t u.

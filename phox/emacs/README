@@ -1,8 +1,0 @@
-
-Notes: you should not use the file in this folder. Use Proof General as your emacs mode (http://www.proofgeneral.org/~proofgen).
-
-- The folder ProofGeneral is just a copy of the latest version of the
-folder called "phox" in the ProofGeneral distribution. You should not use it. 
-
-- The file af2-mode.el is an old emacs mode for af2 (it was not yet
-named phox).  It is not supported anymore.
