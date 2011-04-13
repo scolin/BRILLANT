@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
-<!DOCTYPE AMN SYSTEM "AMN.dtd">
-
-<ProofObligation><IdList></IdList><Predicate><And><And><In><Number>0</Number><SetPredefined><NAT/></SetPredefined></In><In><Number>0</Number><SetPredefined><NAT/></SetPredefined></In></And><LessEqual><Number>0</Number><Number>0</Number></LessEqual></And></Predicate></ProofObligation>
