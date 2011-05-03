@@ -433,7 +433,6 @@ Definition bbZ_of_Z (x:Z) :=
 
 Definition Z_of_bbZ (x: Ensemble BIG_type) (H: In bbZ x): Z.
 Proof.
-intros x H.
 generalize (bbZ_dec x H); intros.
 destruct H0.
 destruct s.
