@@ -112,7 +112,6 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_INTER
 %token <string>  B_id
 %token <string>  B_dom
-%token <string>  B_cod
 %token <string>  B_ran
 %token <string>  B_iterate
 %token <string>  B_closure
@@ -145,7 +144,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_mul
 %token <string>  B_div
 %token <string>  B_equal
-%token <string>  B_conjonction
+%token <string>  B_conjunction
 %token <string>  B_less
 %token <string>  B_greater
 %token <string>  B_comma
@@ -240,8 +239,7 @@ let unclosed expected = parse_error  (expected^" expected")
 
 /* Priorities */
 
-/* %left B_PARENOPEN
-%left B_PARENCLOSE */
+%left B_PARENOPEN B_PARENCLOSE
 
 /* 0 */
 /* ::, :=, <-- : these are given left-associativity but no priority in the BRM */
@@ -396,7 +394,6 @@ MchClause:
 | Assertions        {$1}
 | Initialisation    {$1}
 | Operations        {$1}
-| Definitions       {$1}
 | Constants         {$1}
 | ConstantsVisible  {$1}
 | ConstantsHidden   {$1}
@@ -422,7 +419,6 @@ RefClause:
 | Assertions        {$1}
 | Initialisation    {$1}
 | Operations        {$1}
-| Definitions       {$1}
 | Constants         {$1}
 | ConstantsVisible  {$1}
 | ConstantsHidden   {$1}
@@ -450,7 +446,6 @@ ImpClause:
 | Initialisation    {$1}
 | LocalOperations   {$1}
 | Operations        {$1}
-| Definitions       {$1}
 | Variables         {$1}
 | VariablesVisible  {$1}
 | VariablesConcrete {$1}
@@ -657,20 +652,6 @@ OperationList:
 | Operation                           {[$1]}
 ;
 
-Definitions: B_DEFINITIONS DefList {Definitions($2)}
-;
-
-DefList:
-  DefList  B_semicolon Definition {$1@[$3]}
-| Definition                      {[$1]}
-;
-
-Definition:
-  DefHead B_double_equal DefBody
-           {let (name,params) = $1 in Def(name,params,$3) }
-| B_STRING {FileDef($1)}
-;
-
 DefBody:
   ExprParen      {ExprDefBody($1)}
 | SubstDelimited {SubstDefBody($1)}
@@ -844,7 +825,6 @@ SubstLevel1:
 | SimpleFunCall  {let (f,l) = $1 in SubstOperCall([],f,l)}
 ;
 
-/* SubstDelimited are used for definition bodies */
 SubstDelimited:
   SubstBlock       {$1}
 | SubstPre         {$1}
@@ -956,7 +936,7 @@ SubstLet: B_LET VariableList B_BE PredLetList B_IN Substitution End
 ;
 
 PredLetList:
-  PredLetList B_conjonction PredLet {mk_PredBin And $1 $3}
+  PredLetList B_conjunction PredLet {mk_PredBin And $1 $3}
 | PredLet                           {$1}
 ;
 
@@ -1020,7 +1000,7 @@ PredLevel1:
 | PredLevel2 {$1}
 ;
 
-PredAnd: PredLevel1 B_conjonction PredLevel2 {mk_PredBin And $1 $3}
+PredAnd: PredLevel1 B_conjunction PredLevel2 {mk_PredBin And $1 $3}
 ;
 
 PredOr: PredLevel1 B_or PredLevel2 {mk_PredBin Ou $1 $3}
@@ -1112,28 +1092,8 @@ PredExists:
 ;
 
 ExprLevel0:
-  Projection     {$1}
-| BoolEvaluation {$1}
+  BoolEvaluation {$1}
 | ExprLevel2 	 {$1}
-;
-
-Projection:
-  ProjectionOne    {$1}
-| ProjectionTwo    {$1}
-;
-
-ProjectionOne:
-  B_prjone
-  B_PARENOPEN ExprLevel0 B_PARENCLOSE
-  B_PARENOPEN ExprLevel0 B_PARENCLOSE
-    {ExprBin(Prj1,$3,$6)}
-;
-
-ProjectionTwo:
-  B_prjtwo
-  B_PARENOPEN ExprLevel0 B_PARENCLOSE
-  B_PARENOPEN ExprLevel0 B_PARENCLOSE
-    {ExprBin(Prj2,$3,$6)}
 ;
 
 BoolEvaluation: B_bool PredParen {ExprBool($2)}
@@ -1374,10 +1334,9 @@ SeqExpr: SeqEmpty {ExprSeq($1)}
 ;
 
 FunName1:
-  B_minus      {UMinus}
+  B_minus %prec B_uminus     {UMinus}
 | B_closure    {Closure}
 | B_closureone {ClosureOne}
-| B_cod        {Cod}
 | B_perm       {Perm}
 | B_conc       {Conc}
 ;
@@ -1435,7 +1394,7 @@ FunName2Binaire:
 | B_mod         {Mod}
 | B_natsetrange {NatSetRange}
 
-/*TODO: MG to replace */
+/* TODO: activate this : | B_iterate     {Iterate} */
 | B_prjone      {Prj1}
 | B_prjtwo      {Prj2}
 

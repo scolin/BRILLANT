@@ -88,8 +88,8 @@
     "INTER",             B_INTER("INTER");
     "id",                B_id("id");
     "dom",               B_dom("dom");
-    "cod",               B_cod("cod");
     "ran",               B_ran("ran");
+    "iterate",           B_iterate("iterate");
     "closure",           B_closure("closure");
     "closure1",          B_closureone("closure1");
     "card",              B_card("card");
@@ -145,7 +145,7 @@ rule token = parse
   | "*"         {B_mul(get lexbuf)}
   | "/"         {B_div(get lexbuf)}
   | "="         {B_equal(get lexbuf)}
-  | "&"         {B_conjonction(get lexbuf)}
+  | "&"         {B_conjunction(get lexbuf)}
   | "<"         {B_less(get lexbuf)}
   | ">"         {B_greater(get lexbuf)}
   | ","         {B_comma(get lexbuf)}
@@ -313,7 +313,6 @@ and string = parse
       | B_INTER(s) -> "B_INTER: " ^ s
       | B_id(s) -> "B_id: " ^ s
       | B_dom(s) -> "B_dom: " ^ s
-      | B_cod(s) -> "B_cod: " ^ s
       | B_ran(s) -> "B_ran: " ^ s
       | B_iterate(s) -> "B_iterate: " ^ s
       | B_closure(s) -> "B_closure: " ^ s
@@ -346,7 +345,7 @@ and string = parse
       | B_mul(s) -> "B_mul: " ^ s
       | B_div(s) -> "B_div: " ^ s
       | B_equal(s) -> "B_equal: " ^ s
-      | B_conjonction(s) -> "B_conjonction: " ^ s
+      | B_conjunction(s) -> "B_conjunction: " ^ s
       | B_less(s) -> "B_less: " ^ s
       | B_greater(s) -> "B_greater: " ^ s
       | B_comma(s) -> "B_comma: " ^ s
