@@ -753,15 +753,9 @@ AffectMultiple:
     {SubstSetEqualFun(ExprId($1),$2,$4)}
 ;
 
-/* This rule is for supporting x <-- (op)(y) operation calls. This is not legal B grammar but there are source files that use it */
-UselessParenOperId:
-  Identifier                          {$1}
-| B_PARENOPEN Identifier B_PARENCLOSE {$2}
-;
-
 OperCall:
-  UselessParenOperId               {($1,[])}
-| UselessParenOperId ExprListParen {($1,$2)}
+  Identifier               {($1,[])}
+| Identifier ExprListParen {($1,$2)}
 ;
 
 SubstOperCall:
