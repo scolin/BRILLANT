@@ -979,12 +979,12 @@ PredNot: B_not PredParen {mk_PredNegation $2}
 ;
 
 PredForAll:
-  B_forall IdentifierList B_point PredParen      {PredForAll($2,$4)}
+  B_forall Identifier          B_point PredParen {PredForAll([$2],$4)}
 | B_forall BrackIdentifierList B_point PredParen {PredForAll($2,$4)}
 ;
 
 PredExists:
-  B_exists IdentifierList B_point PredParen      {PredExists($2,$4)}
+  B_exists Identifier          B_point PredParen {PredExists([$2],$4)}
 | B_exists BrackIdentifierList B_point PredParen {PredExists($2,$4)}
 ;
 
@@ -1175,7 +1175,7 @@ ReservedUnary:
 | B_infix   {Infix}
 ;
 
-ReservedBinExpr: ReservedBinary B_PARENOPEN AmbiguousExpr B_comma AmbiguousExpr B_PARENCLOSE {ExprBin($1,$3, $5)}
+ReservedBinExpr: ReservedBinary B_PARENOPEN UnambiguousExpr B_comma UnambiguousExpr B_PARENCLOSE {ExprBin($1,$3, $5)}
 ;
 
 ReservedBinary:
@@ -1198,7 +1198,7 @@ ReservedBinary:
 ;
 
 /* TODO : activate
-ReservedTrinExpr: ReservedTrinary B_PARENOPEN AmbiguousExpr B_comma AmbiguousExpr B_comma AmbiguousExpr B_PARENCLOSE {ExprTrin($1,$3,$5,$7)}
+ReservedTrinExpr: ReservedTrinary B_PARENOPEN UnambiguousExpr B_comma UnambiguousExpr B_comma UnambiguousExpr B_PARENCLOSE {ExprTrin($1,$3,$5,$7)}
 ;
 
 ReservedTrinary:
@@ -1207,17 +1207,13 @@ ReservedTrinary:
 */
 
 UnionQ:
-  B_UNION BrackIdentifierList PointPart
-    {let (p,e) = $3 in ExprSet(SetUnionQ($2, p, e))}
-| B_UNION Identifier PointPart
-    {let (p,e) = $3 in ExprSet(SetUnionQ([$2], p, e))}
+  B_UNION BrackIdentifierList PointPart {let (p,e) = $3 in ExprSet(SetUnionQ($2, p, e))}
+| B_UNION Identifier          PointPart {let (p,e) = $3 in ExprSet(SetUnionQ([$2], p, e))}
 ;
 
 InterQ:
-  B_INTER BrackIdentifierList PointPart
-    {let (p,e) = $3 in ExprSet(SetInterQ($2, p, e))}
-| B_INTER Identifier PointPart
-    {let (p,e) = $3 in ExprSet(SetInterQ([$2], p, e))}
+  B_INTER BrackIdentifierList PointPart {let (p,e) = $3 in ExprSet(SetInterQ($2, p, e))}
+| B_INTER Identifier          PointPart {let (p,e) = $3 in ExprSet(SetInterQ([$2], p, e))}
 ;
 
 GeneralSum:
@@ -1225,12 +1221,13 @@ GeneralSum:
 | B_SIGMA Identifier PointPart          {let (p,e) = $3 in ExprSIGMA([$2],p,e)}
 ;
 
-GeneralProd: B_PI BrackIdentifierList PointPart
-  {let (p,e) = $3 in ExprPI($2,p,e)}
+GeneralProd:
+  B_PI BrackIdentifierList PointPart {let (p,e) = $3 in ExprPI($2,p,e)}
+| B_PI Identifier PointPart          {let (p,e) = $3 in ExprPI([$2],p,e)}
 ;
 
 Lambda:
-  B_lambda IdentifierList PointPart      {let (p,e) = $3 in ExprLambda($2,p,e)}
+  B_lambda Identifier          PointPart {let (p,e) = $3 in ExprLambda([$2],p,e)}
 | B_lambda BrackIdentifierList PointPart {let (p,e) = $3 in ExprLambda($2,p,e)}
 ;
 
