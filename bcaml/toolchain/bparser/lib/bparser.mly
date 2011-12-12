@@ -228,7 +228,8 @@ let unclosed expected = parse_error  (expected^" expected")
 %start amn
 %type <Blast.amn> amn
 %type <Blast.substitution> Substitution
-%type <Blast.expr> Expression
+%type <Blast.expr> AmbiguousExpr
+%type <Blast.expr> UnambiguousExpr
 %type <Blast.predicate> Predicate
 
 /* Priorities */
@@ -656,7 +657,7 @@ ValuationList:
 | Valuation                           {[$1]}
 ;
 
-Valuation: Identifier B_equal Expression {($1,$3)}
+Valuation: Identifier B_equal UnambiguousExpr {($1,$3)}
 ;
 
 SetList:
@@ -741,7 +742,7 @@ AffectMultiple:
     {SubstSetEqualIds($1,$3)}
 
 /* f(x) := e */
-| Identifier ExprListParen B_simplesubst Expression
+| Identifier ExprListParen B_simplesubst UnambiguousExpr
     {SubstSetEqualFun(ExprId($1),$2,$4)}
 ;
 
@@ -794,7 +795,7 @@ SubstSequence: Substitution B_semicolon Substitution {SubstSequence($1,$3)}
 
 /* \parsersubsec{SetIn} */
 
-SubstSetIn: IdentifierList B_setin Expression {SubstSetIn($1,$3)}
+SubstSetIn: IdentifierList B_setin UnambiguousExpr {SubstSetIn($1,$3)}
 ;
 
 /* \parsersubsec{Block} */
@@ -859,9 +860,9 @@ SelectPart:
 /* \parsersubsec{Case} */
 
 SubstCase:
-  B_CASE Expression B_OF B_EITHER CasePart B_END B_END
+  B_CASE AmbiguousExpr B_OF B_EITHER CasePart B_END B_END
     {SubstCase($2,$5,None)}
-| B_CASE Expression B_OF B_EITHER CasePart B_ELSE Substitution B_END B_END
+| B_CASE AmbiguousExpr B_OF B_EITHER CasePart B_ELSE Substitution B_END B_END
     {SubstCase($2,$5,Some($7))}
 ;
 
@@ -887,7 +888,7 @@ PredLetList:
 | PredLet                           {$1}
 ;
 
-PredLet: Identifier B_equal Expression {mk_PredAtom Equal (ExprId($1)) $3}
+PredLet: Identifier B_equal AmbiguousExpr {mk_PredAtom Equal (ExprId($1)) $3}
 ;
 
 /* \parsersubsec{Var} */
@@ -901,12 +902,12 @@ SubstWhile:
   B_WHILE Predicate
   B_DO Substitution
   B_INVARIANT Predicate
-  B_VARIANT Expression
+  B_VARIANT AmbiguousExpr
   B_END
     {SubstWhile($2,$4,$8,$6)}
 | B_WHILE Predicate
   B_DO Substitution
-  B_VARIANT Expression
+  B_VARIANT AmbiguousExpr
   B_INVARIANT Predicate
   B_END
     {SubstWhile($2,$4,$6,$8)}
@@ -976,62 +977,63 @@ PredAtom:
 | GreaterThanEqual {$1}
 ;
 
-SetMembership: Expression  B_in  Expression
+SetMembership: AmbiguousExpr  B_in  AmbiguousExpr
   {mk_PredAtom In (exprSequence_to_Nuplet $1) $3}
 /* See the similar rule for x,y,z := E */
 ;
 
-NotSetMembership: Expression B_notin Expression
+NotSetMembership: AmbiguousExpr B_notin AmbiguousExpr
   {mk_PredAtom NotIn (exprSequence_to_Nuplet $1) $3}
 ;
 
-Subset: Expression B_subset Expression {mk_PredAtom SubSet $1 $3}
+Subset: AmbiguousExpr B_subset AmbiguousExpr {mk_PredAtom SubSet $1 $3}
 ;
 
-NotSubset: Expression B_notsubset Expression {mk_PredAtom NotSubSet $1 $3}
+NotSubset: AmbiguousExpr B_notsubset AmbiguousExpr {mk_PredAtom NotSubSet $1 $3}
 ;
 
-StrictSubset: Expression B_strictsubset Expression
+StrictSubset: AmbiguousExpr B_strictsubset AmbiguousExpr
   {mk_PredAtom StrictSubSet $1 $3}
 ;
 
-NotStrictSubset: Expression B_notstrictsubset Expression
+NotStrictSubset: AmbiguousExpr B_notstrictsubset AmbiguousExpr
   {mk_PredAtom NotStrictSubSet $1 $3}
 ;
 
-PredEqual: Expression B_equal Expression {mk_PredAtom Equal $1 $3}
+PredEqual: AmbiguousExpr B_equal AmbiguousExpr {mk_PredAtom Equal $1 $3}
 ;
 
-PredNotEqual: Expression B_notequal Expression {mk_PredAtom NotEqual $1 $3}
+PredNotEqual: AmbiguousExpr B_notequal AmbiguousExpr {mk_PredAtom NotEqual $1 $3}
 ;
 
-LessThan: Expression B_less Expression {mk_PredAtom Less $1 $3}
+LessThan: AmbiguousExpr B_less AmbiguousExpr {mk_PredAtom Less $1 $3}
 ;
 
-LessThanEqual: Expression B_lessorequal Expression
+LessThanEqual: AmbiguousExpr B_lessorequal AmbiguousExpr
   {mk_PredAtom LessEqual $1 $3}
 ;
 
-GreaterThan: Expression B_greater Expression {mk_PredAtom Greater $1 $3}
+GreaterThan: AmbiguousExpr B_greater AmbiguousExpr {mk_PredAtom Greater $1 $3}
 ;
 
-GreaterThanEqual: Expression B_greaterorequal Expression
+GreaterThanEqual: AmbiguousExpr B_greaterorequal AmbiguousExpr
   {mk_PredAtom GreaterEqual $1 $3}
 ;
 
-
+/*
 Expression:
-  UnAmbiguousExpr {$1}
+  UnambiguousExpr {$1}
 ;
+*/
 
-UnAmbiguousExpr:
+UnambiguousExpr:
   Number	   {ExprNumber($1)}
 | BoolConstant     {ExprBoolConstant($1)}
 | String           {$1}
 | BasicSets        {ExprSet(SetPredefined($1))}
 
-| BinaryExpr       {$1}
-| B_minus Expression %prec B_uminus {ExprUn(UMinus,$2)}
+| UnambiguousBinaryExpr       {$1}
+| B_minus UnambiguousExpr %prec B_uminus {ExprUn(UMinus,$2)}
 
 | ReservedUnExpr   {$1}
 | ReservedBinExpr  {$1}
@@ -1055,7 +1057,7 @@ UnAmbiguousExpr:
 ;
 
 AmbiguousExpr:
-  UnAmbiguousExpr                            {$1}
+  UnambiguousExpr                            {$1}
 | AmbiguousExpr B_semicolon AmbiguousExpr    {RelSeqComp($1,$3)}
 | AmbiguousExpr B_parallelcomp AmbiguousExpr {ExprBin(ParallelComp,$1,$3)}
 ;
@@ -1203,49 +1205,49 @@ Lambda:
 | B_lambda BrackIdentifierList PointPart {let (p,e) = $3 in ExprLambda($2,p,e)}
 ;
 
-PointPart: B_point B_PARENOPEN Predicate B_such Expression B_PARENCLOSE {($3,$5)}
+PointPart: B_point B_PARENOPEN Predicate B_such AmbiguousExpr B_PARENCLOSE {($3,$5)}
 ;
 
-BinaryExpr:
-  Expression B_mapletorpair Expression {ExprNuplet($1::[$3])}
+UnambiguousBinaryExpr:
+  UnambiguousExpr B_mapletorpair UnambiguousExpr {ExprNuplet($1::[$3])}
 
-| Expression B_plus Expression {ExprBin(Plus,$1,$3)}
-| Expression B_minus Expression {ExprBin(Minus,$1,$3)}
-| Expression B_mul Expression {ExprBin(Mul,$1,$3)}
-| Expression B_div Expression {ExprBin(Div,$1,$3)}
-| Expression B_mod Expression {ExprBin(Mod,$1,$3)}
+| UnambiguousExpr B_plus UnambiguousExpr {ExprBin(Plus,$1,$3)}
+| UnambiguousExpr B_minus UnambiguousExpr {ExprBin(Minus,$1,$3)}
+| UnambiguousExpr B_mul UnambiguousExpr {ExprBin(Mul,$1,$3)}
+| UnambiguousExpr B_div UnambiguousExpr {ExprBin(Div,$1,$3)}
+| UnambiguousExpr B_mod UnambiguousExpr {ExprBin(Mod,$1,$3)}
 
-| Expression B_domainrestrict Expression {ExprBin(DomRestrict,$1,$3)}
-| Expression B_rangerestrict Expression {ExprBin(RanRestrict,$1,$3)}
-| Expression B_domainsubstract Expression {ExprBin(DomSubstract,$1,$3)}
-| Expression B_rangesubstract Expression {ExprBin(RanSubstract,$1,$3)}
+| UnambiguousExpr B_domainrestrict UnambiguousExpr {ExprBin(DomRestrict,$1,$3)}
+| UnambiguousExpr B_rangerestrict UnambiguousExpr {ExprBin(RanRestrict,$1,$3)}
+| UnambiguousExpr B_domainsubstract UnambiguousExpr {ExprBin(DomSubstract,$1,$3)}
+| UnambiguousExpr B_rangesubstract UnambiguousExpr {ExprBin(RanSubstract,$1,$3)}
 
-| Expression B_overrideforward Expression {ExprBin(OverRideFwd,$1,$3)}
+| UnambiguousExpr B_overrideforward UnambiguousExpr {ExprBin(OverRideFwd,$1,$3)}
 
-| Expression B_directprod Expression {ExprBin(RelProd,$1,$3)}
+| UnambiguousExpr B_directprod UnambiguousExpr {ExprBin(RelProd,$1,$3)}
 
-| Expression B_prependseq Expression {ExprBin(PrependSeq,$1,$3)}
-| Expression B_appendseq Expression {ExprBin(AppendSeq,$1,$3)}
-| Expression B_prefixseq Expression {ExprBin(PrefixSeq,$1,$3)}
-| Expression B_suffixseq Expression {ExprBin(SuffixSeq,$1,$3)}
-| Expression B_concatseq Expression {ExprBin(ConcatSeq,$1,$3)}
+| UnambiguousExpr B_prependseq UnambiguousExpr {ExprBin(PrependSeq,$1,$3)}
+| UnambiguousExpr B_appendseq UnambiguousExpr {ExprBin(AppendSeq,$1,$3)}
+| UnambiguousExpr B_prefixseq UnambiguousExpr {ExprBin(PrefixSeq,$1,$3)}
+| UnambiguousExpr B_suffixseq UnambiguousExpr {ExprBin(SuffixSeq,$1,$3)}
+| UnambiguousExpr B_concatseq UnambiguousExpr {ExprBin(ConcatSeq,$1,$3)}
 
-| Expression B_natsetrange Expression {ExprBin(NatSetRange,$1,$3)}
+| UnambiguousExpr B_natsetrange UnambiguousExpr {ExprBin(NatSetRange,$1,$3)}
 
-| Expression B_unionsets Expression {ExprBin(UnionSets,$1,$3)}
-| Expression B_intersectionsets Expression {ExprBin(InterSets,$1,$3)}
-| Expression B_setminus Expression {ExprBin(SetMinus,$1,$3)}
+| UnambiguousExpr B_unionsets UnambiguousExpr {ExprBin(UnionSets,$1,$3)}
+| UnambiguousExpr B_intersectionsets UnambiguousExpr {ExprBin(InterSets,$1,$3)}
+| UnambiguousExpr B_setminus UnambiguousExpr {ExprBin(SetMinus,$1,$3)}
 
-| Expression B_cartesianprod Expression {ExprBin(CartesianProd, $1, $3)}
-| Expression B_relation Expression {RelSet($1,$3)}
-| Expression B_partialfunc Expression {ExprBin(PartialFunc, $1, $3)}
-| Expression B_totalfunc Expression {ExprBin(TotalFunc, $1, $3)}
-| Expression B_partialinject Expression {ExprBin(PartialInj, $1, $3)}
-| Expression B_totalinject Expression {ExprBin(TotalInj, $1, $3)}
-| Expression B_partialsurject Expression {ExprBin(PartialSurj, $1, $3)}
-| Expression B_totalsurject Expression {ExprBin(TotalSurj, $1, $3)}
-| Expression B_partialbij Expression {ExprBin(PartialBij, $1, $3)}
-| Expression B_bijection Expression {ExprBin(TotalBij, $1, $3)}
+| UnambiguousExpr B_cartesianprod UnambiguousExpr {ExprBin(CartesianProd, $1, $3)}
+| UnambiguousExpr B_relation UnambiguousExpr {RelSet($1,$3)}
+| UnambiguousExpr B_partialfunc UnambiguousExpr {ExprBin(PartialFunc, $1, $3)}
+| UnambiguousExpr B_totalfunc UnambiguousExpr {ExprBin(TotalFunc, $1, $3)}
+| UnambiguousExpr B_partialinject UnambiguousExpr {ExprBin(PartialInj, $1, $3)}
+| UnambiguousExpr B_totalinject UnambiguousExpr {ExprBin(TotalInj, $1, $3)}
+| UnambiguousExpr B_partialsurject UnambiguousExpr {ExprBin(PartialSurj, $1, $3)}
+| UnambiguousExpr B_totalsurject UnambiguousExpr {ExprBin(TotalSurj, $1, $3)}
+| UnambiguousExpr B_partialbij UnambiguousExpr {ExprBin(PartialBij, $1, $3)}
+| UnambiguousExpr B_bijection UnambiguousExpr {ExprBin(TotalBij, $1, $3)}
 ;
 
 ExprListParen: B_PARENOPEN ProtectedExprList B_PARENCLOSE {$2}
@@ -1257,8 +1259,8 @@ ProtectedExprList:
 ;
 
 UnprotectedExprList:
-  UnAmbiguousExpr                             {[$1]}
-| UnAmbiguousExpr B_comma UnprotectedExprList {$1::$3}
+  UnambiguousExpr                             {[$1]}
+| UnambiguousExpr B_comma UnprotectedExprList {$1::$3}
 ;
 
 VarOrFunCall:
