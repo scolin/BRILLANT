@@ -1035,12 +1035,17 @@ NoSemiColonExpr:
 ;
 
 UnAmbiguousExpr:
-  BinaryExpr       {$1}
-
-| Number	   {ExprNumber($1)}
+  Number	   {ExprNumber($1)}
 | BoolConstant     {ExprBoolConstant($1)}
 | String           {$1}
 | BasicSets        {ExprSet(SetPredefined($1))}
+
+| BinaryExpr       {$1}
+| B_minus Expression %prec B_uminus {ExprUn(UMinus,$2)}
+
+| ReservedUnExpr   {$1}
+| ReservedBinExpr  {$1}
+/* TODO : activate | ReservedTrinExpr {$1}*/
 
 | VarOrFunCall     {$1}
 
@@ -1048,6 +1053,90 @@ UnAmbiguousExpr:
 
 | B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
+
+ReservedUnExpr: ReservedUnary B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprUn($1,$3)}
+;
+
+ReservedUnary:
+| B_closure    {Closure}
+| B_closureone {ClosureOne}
+| B_perm       {Perm}
+| B_conc       {Conc}
+
+| B_min     {Min}
+| B_max     {Max}
+| B_card    {Card}
+| B_POW     {Pow}
+| B_POWONE  {PowOne}
+| B_FIN     {Fin}
+| B_FINONE  {FinOne}
+| B_id      {Identity}
+| B_dom     {Dom}
+| B_ran     {Ran}
+
+| B_seq     {Seq}
+| B_seqone  {SeqOne}
+| B_iseq    {ISeq}
+| B_iseqone {ISeqOne}
+
+| B_fnc     {RelFnc}
+| B_rel     {FncRel}
+
+| B_size    {Size}
+| B_first   {First}
+| B_last    {Last}
+| B_front   {Front}
+| B_tail    {Tail}
+| B_rev     {Rev}
+
+| B_union   {UnionGen}
+| B_inter   {InterGen}
+
+| B_tree    {Tree}
+| B_btree   {Btree}
+
+| B_top     {Top}
+| B_sons    {Sons}
+| B_prefix  {Prefix}
+| B_postfix {Postfix}
+| B_sizet   {SizeT}
+| B_mirror  {Mirror}
+
+| B_left    {Left}
+| B_right   {Right}
+| B_infix   {Infix}
+;
+
+ReservedBinExpr: ReservedBinary B_PARENOPEN NoCommaExpr B_comma NoCommaExpr B_PARENCLOSE {ExprBin($1,$3, $5)}
+;
+
+ReservedBinary:
+| B_power       {Puissance}
+| B_plus        {Plus}
+| B_mul         {Mul}
+| B_div         {Div}
+| B_mod         {Mod}
+| B_natsetrange {NatSetRange}
+
+| B_iterate     {Iterate}
+| B_prjone      {Prj1}
+| B_prjtwo      {Prj2}
+
+/* TODO : add constconst */
+| B_rank        {Rank}
+| B_father      {Father}
+| B_subtree     {SubTree}
+| B_arity       {Arity}
+;
+
+/* TODO : activate
+ReservedTrinExpr: ReservedTrinary B_PARENOPEN NoCommaExpr B_comma NoCommaExpr B_comma NoCommaExpr B_PARENCLOSE {ExprTrin($1,$3,$5,$7)}
+;
+
+ReservedTrinary:
+| B_son {Son}
+;
+*/
 
 AmbiguousExpr:
   UnAmbiguousExpr                         {$1}
@@ -1124,7 +1213,7 @@ BrackIdentifierList: B_PARENOPEN IdentifierList B_PARENCLOSE {$2}
 
 Number:
   B_NUMBER {Number(Int32.of_string($1))}
-| B_minus B_NUMBER {Number(Int32.of_string("-"^$2))}
+/* TODO To remove : | B_minus B_NUMBER {Number(Int32.of_string("-"^$2))} */
 | B_MAXINT {MaxNumber}
 | B_MININT {MinNumber}
 ;
