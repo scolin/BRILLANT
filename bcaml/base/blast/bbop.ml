@@ -158,6 +158,7 @@ type op2 =
   | ParallelComp
   | Image
 
+  | Iterate
   | Prj1
   | Prj2
 
@@ -270,6 +271,8 @@ let op2_ascii = function
   | ParallelComp -> "||"
   | Image -> "Im"
 
+  | Iterate -> "iterate"
+
   | Prj1 -> "prj1"
   | Prj2 -> "prj2"
 
@@ -370,6 +373,8 @@ let op2_name = function
   | RelProd -> "RelProd"
   | ParallelComp -> "ParallelComp"
   | Image -> "Image"
+
+  | Iterate -> "Iterate"
 
   | Prj1 -> "PrjOne"
   | Prj2 -> "PrjTwo"

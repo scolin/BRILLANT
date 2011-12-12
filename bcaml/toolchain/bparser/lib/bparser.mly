@@ -1155,7 +1155,7 @@ ReservedBinary:
 | B_mod         {Mod}
 | B_natsetrange {NatSetRange}
 
-  /* TODO: add iterate | B_iterate     {Iterate} */
+| B_iterate     {Iterate}
 | B_prjone      {Prj1}
 | B_prjtwo      {Prj2}
 

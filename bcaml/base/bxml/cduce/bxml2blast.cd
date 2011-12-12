@@ -633,6 +633,7 @@ let genOp2 (Any -> (op2, expr, expr))
 	| <RelProd ..>[ c1 c2 ] -> (`RelProd, genExpr(c1), genExpr(c2))
 	| <ParallelComp ..>[ c1 c2 ] -> (`ParallelComp, genExpr(c1), genExpr(c2))
 	| <Image ..>[ c1 c2 ] -> (`Image, genExpr(c1), genExpr(c2))
+	| <Iterate ..>[ c1 c2 ] -> (`Iterate, genExpr(c1), genExpr(c2))
 	| <PrjOne ..>[ c1 c2 ] -> (`Prj1, genExpr(c1), genExpr(c2))
 	| <PrjTwo ..>[ c1 c2 ] -> (`Prj2, genExpr(c1), genExpr(c2))
 /*
