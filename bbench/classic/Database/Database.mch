@@ -31,8 +31,8 @@ INVARIANT
 /* Tables columns must always respect the constraints */
   !tid.( tid : dom(tables) => 
     !col.( col : dom(tables_constraints(tid)) =>
-      !i.( i : dom(tables(tid)) =>
-        tables(tid)(i)(col) < tables_constraints(tid)(col)
+      !ii.( ii : dom(tables(tid)) =>
+        tables(tid)(ii)(col) < tables_constraints(tid)(col)
       )
     )
   ) &
@@ -44,9 +44,9 @@ INVARIANT
 it means that they actually represent the same field. That means that
 this key-restricting-field-indexing function is injective */
   !tid.( tid : dom(tables) => 
-    !(i,j).( i : ROWS & j : ROWS => 
-      ( (i : dom(tables(tid)) & j : dom(tables(tid))) => 
-        ( tables_keys(tid) <| tables(tid)(i) = tables_keys(tid) <| tables(tid)(j) => i = j )
+    !(ii,jj).( ii : ROWS & jj : ROWS => 
+      ( (ii : dom(tables(tid)) & jj : dom(tables(tid))) => 
+        ( tables_keys(tid) <| tables(tid)(ii) = tables_keys(tid) <| tables(tid)(jj) => ii = jj )
       )
     )
   )
@@ -57,15 +57,15 @@ ASSERTIONS
    it might be useful for the key unicity proof of update_equal */
 
   !tid.( tid : dom(tables) => 
-    !(i,j).( i : dom(tables(tid)) & j : dom(tables(tid)) =>
-      dom(tables(tid)(i)) = dom(tables(tid)(j))
+    !(ii,jj).( ii : dom(tables(tid)) & jj : dom(tables(tid)) =>
+      dom(tables(tid)(ii)) = dom(tables(tid)(jj))
     )
   ) &
 /* Useful for the constraint proof of update_equal */
   !tid.( tid : dom(tables) => 
     !rows.( rows <: tables(tid) =>
-      !i.( i : dom(rows) =>
-        rows(i) = tables(tid)(i)
+      !ii.( ii : dom(rows) =>
+        rows(ii) = tables(tid)(ii)
       )
     )
   ) &
@@ -73,20 +73,20 @@ ASSERTIONS
   !tid.(tid : dom(tables) =>
     !subtable.(subtable <: tables(tid) =>
       !rows.(rows : dom(subtable) +-> (dom(tables_constraints(tid)) --> NATURAL) =>
-        !i.(i : dom(tables(tid) <+ rows) =>
-          i : dom(rows) or i : dom(tables(tid)) - dom(rows)
+        !ii.(ii : dom(tables(tid) <+ rows) =>
+          ii : dom(rows) or ii : dom(tables(tid)) - dom(rows)
         )
       )
     )
   ) &
   !tid.(tid : dom(tables) =>
     !rows.( rows <: tables(tid) =>
-      !i.(i : dom(tables(tid) - rows) => i : dom(tables(tid)))
+      !ii.(ii : dom(tables(tid) - rows) => ii : dom(tables(tid)))
     )
   ) &
   !tid.(tid : dom(tables) =>
     !rows.( rows <: tables(tid) =>
-      !i.(i : dom(rows) => i : dom(tables(tid)))
+      !ii.(ii : dom(rows) => ii : dom(tables(tid)))
     )
   ) 
 INITIALISATION
@@ -141,8 +141,8 @@ can be in an extended B */
     ) 
 /*Key unicity */
     &
-    !i.(i : dom(tables(table_id)) =>
-      (tables_keys(table_id) <| tables(table_id)(i)) /= (tables_keys(table_id) <| row)
+    !ii.(ii : dom(tables(table_id)) =>
+      (tables_keys(table_id) <| tables(table_id)(ii)) /= (tables_keys(table_id) <| row)
     )
 
   THEN
@@ -174,7 +174,7 @@ user) */
     ANY rows
     WHERE 
       rows <: (tables(table_id)) &
-      !i.(i : dom(rows) => (dom(col_specs) <| rows(i))=col_specs )
+      !ii.(ii : dom(rows) => (dom(col_specs) <| rows(ii))=col_specs )
     THEN
       tables(table_id) := tables(table_id) - rows
     END
@@ -191,7 +191,7 @@ user) */
     ANY rows
     WHERE 
       rows <: tables(table_id) &
-      !i.(i : dom(rows) => (dom(col_specs) <| rows(i))=col_specs )
+      !ii.(ii : dom(rows) => (dom(col_specs) <| rows(ii))=col_specs )
     THEN
       result := rows /* Thus sends indices too, so there might be duplicates */
     END
@@ -212,16 +212,16 @@ user) */
     !field.( field : dom(field_updates) =>
       field_updates(field) < tables_constraints(table_id)(field)
     ) &
-    !(i,j).( i : dom(tables(table_id)) & j : dom(tables(table_id)) =>
+    !(ii,jj).( ii : dom(tables(table_id)) & jj : dom(tables(table_id)) =>
     (
-      (dom(field_specs) <| tables(table_id)(i) ) = field_specs =>
+      (dom(field_specs) <| tables(table_id)(ii) ) = field_specs =>
       (
-        (dom(field_specs) <| tables(table_id)(j) ) = field_specs =>
-          ( tables_keys(table_id) <| (tables(table_id)(i) <+ field_updates) = tables_keys(table_id) <| (tables(table_id)(j) <+ field_updates) => i = j )
+        (dom(field_specs) <| tables(table_id)(jj) ) = field_specs =>
+          ( tables_keys(table_id) <| (tables(table_id)(ii) <+ field_updates) = tables_keys(table_id) <| (tables(table_id)(jj) <+ field_updates) => ii = jj )
         )
       &
-        ( not ((dom(field_specs) <| tables(table_id)(j))  = field_specs) =>
-          ( tables_keys(table_id) <| (tables(table_id)(i) <+ field_updates) = tables_keys(table_id) <| tables(table_id)(j)  => i = j )
+        ( not ((dom(field_specs) <| tables(table_id)(jj))  = field_specs) =>
+          ( tables_keys(table_id) <| (tables(table_id)(ii) <+ field_updates) = tables_keys(table_id) <| tables(table_id)(jj)  => ii = jj )
         )
       )
     )
@@ -229,17 +229,17 @@ user) */
     ANY rows_selected
     WHERE 
      rows_selected <: tables(table_id) &
-     !i.(i : dom(tables(table_id)) =>
-       ( (dom(field_specs) <| tables(table_id)(i)) = field_specs => (i : dom(rows_selected)) )
+     !ii.(ii : dom(tables(table_id)) =>
+       ( (dom(field_specs) <| tables(table_id)(ii)) = field_specs => (ii : dom(rows_selected)) )
      ) &
-     !i.(i : dom(tables(table_id)) =>
-       ( (i : dom(rows_selected)) => (dom(field_specs) <| tables(table_id)(i)) = field_specs )
+     !ii.(ii : dom(tables(table_id)) =>
+       ( (ii : dom(rows_selected)) => (dom(field_specs) <| tables(table_id)(ii)) = field_specs )
      )
     THEN
       ANY rows_updated
       WHERE
         rows_updated : dom(rows_selected) --> (dom(tables_constraints(table_id)) --> NATURAL) &
-        !i.(i : dom(rows_updated) => (rows_updated(i) = rows_selected(i) <+ field_updates) )
+        !ii.(ii : dom(rows_updated) => (rows_updated(ii) = rows_selected(ii) <+ field_updates) )
       THEN
 	tables(table_id) := tables(table_id) <+ rows_updated
       END
