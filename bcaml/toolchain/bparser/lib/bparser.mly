@@ -5,12 +5,6 @@ open Bbop
 
 exception End_expected of string
 
-
-let make_subst subst vend =
-  match vend with
-(*    Some(p) -> SubstPost(subst,p) *)
-  | None -> subst
-
 let parse_error msg  =
   raise (Blast.Parse_error (Parsing.symbol_start (),msg))
 
@@ -234,7 +228,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %start amn
 %type <Blast.amn> amn
 %type <Blast.substitution> Substitution
-%type <Blast.expr> ExprLevel0
+%type <Blast.expr> Expression
 %type <Blast.predicate> Predicate
 
 /* Priorities */
@@ -637,7 +631,7 @@ Initialisation: B_INITIALISATION Substitution {Initialisation($2)}
 ;
 
 /*
-\parsersubsec{OPERATIONS (normal, and local)}
+\parsersubsec{OPERATIONS (normal and local)}
 */
 
 LocalOperations: B_LOCAL_OPERATIONS OperationList {LocalOperations($2)}
@@ -668,7 +662,7 @@ ValuationList:
 | Valuation                           {[$1]}
 ;
 
-Valuation: VarSimple B_equal ExprLevel0 {($1,$3)}
+Valuation: VarSimple B_equal Expression {($1,$3)}
 ;
 
 SetList:
@@ -797,7 +791,7 @@ AffectMultiple:
     {SubstSetEqualIds($1,$3)}
 
 /* f(x) := e */
-| VarFunCall  B_simplesubst ExprLevel0
+| VarFunCall  B_simplesubst Expression
     {let (f,l) = $1 in SubstSetEqualFun(f,l,$3)}
 ;
 
@@ -838,12 +832,12 @@ SubstSequence: Substitution B_semicolon Substitution {SubstSequence($1,$3)}
 
 /* \parsersubsec{SetIn} */
 
-SubstSetIn: PrefixVarSimpleList B_setin ExprLevel0 {SubstSetIn($1,$3)}
+SubstSetIn: PrefixVarSimpleList B_setin Expression {SubstSetIn($1,$3)}
 ;
 
 /* \parsersubsec{Block} */
 
-SubstBlock: B_BEGIN Substitution B_END {make_subst (SubstBlock($2)) $3}
+SubstBlock: B_BEGIN Substitution B_END {SubstBlock($2)}
 ;
 
 /* \parsersubsec{Skip} */
@@ -854,7 +848,7 @@ SubstSkip: B_SKIP {SubstSkip}
 /* \parsersubsec{Pre} */
 
 SubstPre: B_PRE Predicate B_THEN Substitution B_END
-  {make_subst (SubstPrecondition($2,$4)) $5}
+  {SubstPrecondition($2,$4)}
 ;
 
 /* \parsersubsec{Assert} */
@@ -876,7 +870,7 @@ OrPart:
 
 SubstIf:
   B_IF ThenPart B_ELSE Substitution B_END
-    {make_subst (SubstIf($2,Some($4))) $5}
+    {SubstIf($2,Some($4))}
 | B_IF ThenPart B_END
     {SubstIf($2,None)}
 ;
@@ -890,9 +884,9 @@ ThenPart:
 
 SubstSelect:
   B_SELECT SelectPart B_ELSE Substitution  B_END
-    {make_subst (SubstSelect($2,Some($4))) $5}
+    {SubstSelect($2,Some($4))}
 | B_SELECT SelectPart B_END
-    {make_subst (SubstSelect($2,None)) $3}
+    {SubstSelect($2,None)}
 ;
 
 SelectPart:
@@ -903,9 +897,9 @@ SelectPart:
 /* \parsersubsec{Case} */
 
 SubstCase:
-  B_CASE ExprLevel0 B_OF B_EITHER CasePart B_END B_END
-    {make_subst (SubstCase($2,$5,None)) $7}
-| B_CASE ExprLevel0 B_OF B_EITHER CasePart B_ELSE Substitution B_END B_END
+  B_CASE Expression B_OF B_EITHER CasePart B_END B_END
+    {SubstCase($2,$5,None)}
+| B_CASE Expression B_OF B_EITHER CasePart B_ELSE Substitution B_END B_END
     {SubstCase($2,$5,Some($7))}
 ;
 
@@ -917,7 +911,7 @@ CasePart:
 /* \parsersubsec{Any} */
 
 SubstAny: B_ANY VariableList B_WHERE Predicate B_THEN Substitution B_END
-  {make_subst (SubstAny($2,$4,$6)) $7}
+  {SubstAny($2,$4,$6)}
 ;
 
 /* \parsersubsec{Let} */
@@ -931,7 +925,7 @@ PredLetList:
 | PredLet                           {$1}
 ;
 
-PredLet: Identifier B_equal ExprLevel0 {mk_PredAtom Equal (ExprId($1)) $3}
+PredLet: Identifier B_equal Expression {mk_PredAtom Equal (ExprId($1)) $3}
 ;
 
 /* \parsersubsec{Var} */
@@ -945,15 +939,15 @@ SubstWhile:
   B_WHILE Predicate
   B_DO Substitution
   B_INVARIANT Predicate
-  B_VARIANT ExprLevel0
+  B_VARIANT Expression
   B_END
-    {make_subst (SubstWhile($2,$4,$8,$6)) $9}
+    {SubstWhile($2,$4,$8,$6)}
 | B_WHILE Predicate
   B_DO Substitution
-  B_VARIANT ExprLevel0
+  B_VARIANT Expression
   B_INVARIANT Predicate
   B_END
-    {make_subst (SubstWhile($2,$4,$6,$8)) $9}
+    {SubstWhile($2,$4,$6,$8)}
 ;
 
 /* \parsersubsec{Parallel} */
@@ -1020,51 +1014,51 @@ PredAtom:
 | GreaterThanEqual {$1}
 ;
 
-SetMembership: ExprLevel0  B_in  ExprLevel0
+SetMembership: Expression  B_in  Expression
   {mk_PredAtom In (exprSequence_to_Nuplet $1) $3}
 /* See the similar rule for x,y,z := E */
 ;
 
-NotSetMembership: ExprLevel0 B_notin ExprLevel0
+NotSetMembership: Expression B_notin Expression
   {mk_PredAtom NotIn (exprSequence_to_Nuplet $1) $3}
 ;
 
-Subset: ExprLevel0 B_subset ExprLevel0 {mk_PredAtom SubSet $1 $3}
+Subset: Expression B_subset Expression {mk_PredAtom SubSet $1 $3}
 ;
 
-NotSubset: ExprLevel0 B_notsubset ExprLevel0 {mk_PredAtom NotSubSet $1 $3}
+NotSubset: Expression B_notsubset Expression {mk_PredAtom NotSubSet $1 $3}
 ;
 
-StrictSubset: ExprLevel0 B_strictsubset ExprLevel0
+StrictSubset: Expression B_strictsubset Expression
   {mk_PredAtom StrictSubSet $1 $3}
 ;
 
-NotStrictSubset: ExprLevel0 B_notstrictsubset ExprLevel0
+NotStrictSubset: Expression B_notstrictsubset Expression
   {mk_PredAtom NotStrictSubSet $1 $3}
 ;
 
-PredEqual: ExprLevel0 B_equal ExprLevel0 {mk_PredAtom Equal $1 $3}
+PredEqual: Expression B_equal Expression {mk_PredAtom Equal $1 $3}
 ;
 
-PredNotEqual: ExprLevel0 B_notequal ExprLevel0 {mk_PredAtom NotEqual $1 $3}
+PredNotEqual: Expression B_notequal Expression {mk_PredAtom NotEqual $1 $3}
 ;
 
-LessThan: ExprLevel0 B_less ExprLevel0 {mk_PredAtom Less $1 $3}
+LessThan: Expression B_less Expression {mk_PredAtom Less $1 $3}
 ;
 
-LessThanEqual: ExprLevel0 B_lessorequal ExprLevel0
+LessThanEqual: Expression B_lessorequal Expression
   {mk_PredAtom LessEqual $1 $3}
 ;
 
-GreaterThan: ExprLevel0 B_greater ExprLevel0 {mk_PredAtom Greater $1 $3}
+GreaterThan: Expression B_greater Expression {mk_PredAtom Greater $1 $3}
 ;
 
-GreaterThanEqual: ExprLevel0 B_greaterorequal ExprLevel0
+GreaterThanEqual: Expression B_greaterorequal Expression
   {mk_PredAtom GreaterEqual $1 $3}
 ;
 
 
-ExprLevel0:
+Expression:
   BoolEvaluation {$1}
 | ExprLevel2 	 {$1}
 ;
@@ -1086,43 +1080,43 @@ ExprLevel2:
 | ExprLevel3     {$1}
 ;
 
-PartialFunc: ExprLevel0 B_partialfunc ExprLevel0
+PartialFunc: Expression B_partialfunc Expression
   {ExprBin(PartialFunc,$1,$3)}
 ;
 
-Relation: ExprLevel0 B_relation ExprLevel0 {RelSet($1,$3)}
+Relation: Expression B_relation Expression {RelSet($1,$3)}
 ;
 
-CartesianProd: ExprLevel0 B_cartesianprod ExprLevel0
+CartesianProd: Expression B_cartesianprod Expression
   {ExprBin(CartesianProd,$1,$3)}
 ;
 
-TotalFunc: ExprLevel0 B_totalfunc ExprLevel0 {ExprBin(TotalFunc,$1,$3)}
+TotalFunc: Expression B_totalfunc Expression {ExprBin(TotalFunc,$1,$3)}
 ;
 
-PartialInject: ExprLevel0 B_partialinject ExprLevel0
+PartialInject: Expression B_partialinject Expression
   {ExprBin(PartialInj,$1,$3)}
 ;
 
-TotalInject: ExprLevel0 B_totalinject ExprLevel0
+TotalInject: Expression B_totalinject Expression
   {ExprBin(TotalInj,$1,$3)}
 ;
 
-PartialSurject: ExprLevel0 B_partialsurject ExprLevel0
+PartialSurject: Expression B_partialsurject Expression
   {ExprBin(PartialSurj,$1,$3)}
 ;
 
-TotalSurject: ExprLevel0 B_totalsurject ExprLevel0
+TotalSurject: Expression B_totalsurject Expression
   {ExprBin(TotalSurj,$1,$3)}
 ;
 
-Bijection: ExprLevel0 B_bijection ExprLevel0 {ExprBin(TotalBij,$1,$3)}
+Bijection: Expression B_bijection Expression {ExprBin(TotalBij,$1,$3)}
 ;
 
-PartialBij: ExprLevel0 B_partialbij ExprLevel0 {ExprBin(PartialBij,$1,$3)}
+PartialBij: Expression B_partialbij Expression {ExprBin(PartialBij,$1,$3)}
 ;
 
-ExprParen: B_PARENOPEN ExprLevel0 B_PARENCLOSE {ExprParen($2)}
+ExprParen: B_PARENOPEN Expression B_PARENCLOSE {ExprParen($2)}
 ;
 
 ExprLevel3:
@@ -1177,15 +1171,15 @@ ExprLevel3:
 | ExprParen        {$1}
 | FunName1 ExprLevel3
     {ExprUn($1,$2)}
-| FunName2Unaire B_PARENOPEN ExprLevel0 B_PARENCLOSE
+| FunName2Unaire B_PARENOPEN Expression B_PARENCLOSE
     {ExprUn($1,$3)}     /* op(x) */
-| FunName2Binaire B_PARENOPEN ExprLevel0 B_comma ExprLevel0 B_PARENCLOSE
+| FunName2Binaire B_PARENOPEN Expression B_comma Expression B_PARENCLOSE
     {ExprBin($1,$3,$5)} /* op(x,y) */
 ;
 
 RelSeqComp:
 /* (r1 ; r2) */
-  B_PARENOPEN  ExprLevel0 B_semicolon ExprLevel0 B_PARENCLOSE
+  B_PARENOPEN  Expression B_semicolon Expression B_PARENCLOSE
     {RelSeqComp($2,$4)}
 ;
 
@@ -1197,32 +1191,32 @@ MapletOrPair:
 | ExprListParen                        {ExprNuplet($1)}
 ;
 
-DomainRestrict: ExprLevel3 B_domainrestrict ExprLevel0
+DomainRestrict: ExprLevel3 B_domainrestrict Expression
   {ExprBin(DomRestrict,$1,$3)}
 ;
 
-RangeRestrict: ExprLevel3 B_rangerestrict ExprLevel0
+RangeRestrict: ExprLevel3 B_rangerestrict Expression
   {ExprBin(RanRestrict,$1,$3)}
 ;
 
-DomainSubstract: ExprLevel3 B_domainsubstract ExprLevel0
+DomainSubstract: ExprLevel3 B_domainsubstract Expression
   {ExprBin(DomSubstract,$1,$3)}
 ;
 
-RangeSubstract: ExprLevel3 B_rangesubstract ExprLevel0
+RangeSubstract: ExprLevel3 B_rangesubstract Expression
   {ExprBin(RanSubstract,$1,$3)}
 ;
 
-OverRideForward: ExprLevel3 B_overrideforward ExprLevel0
+OverRideForward: ExprLevel3 B_overrideforward Expression
   {ExprBin(OverRideFwd,$1,$3)}
 ;
 
-DirectProd: ExprLevel3 B_directprod ExprLevel0 {ExprBin(RelProd,$1,$3)}
+DirectProd: ExprLevel3 B_directprod Expression {ExprBin(RelProd,$1,$3)}
 ;
 
 /* (r1 || r2) */
 ParallelProd:
-  B_PARENOPEN ExprLevel0 B_parallelcomp ExprLevel0 B_PARENCLOSE
+  B_PARENOPEN Expression B_parallelcomp Expression B_PARENCLOSE
     {ExprBin(ParallelComp,$2,$4)}
 ;
 
@@ -1230,44 +1224,44 @@ ParallelProd:
 \parsersubsec{Sequence expressions}
 */
 
-SeqPrepend: ExprLevel3 B_prependseq ExprLevel0 {ExprBin(PrependSeq,$1,$3)}
+SeqPrepend: ExprLevel3 B_prependseq Expression {ExprBin(PrependSeq,$1,$3)}
 ;
 
-SeqAppend: ExprLevel3 B_appendseq ExprLevel0 {ExprBin(AppendSeq,$1,$3)}
+SeqAppend: ExprLevel3 B_appendseq Expression {ExprBin(AppendSeq,$1,$3)}
 ;
 
-SeqPrefix: ExprLevel3 B_prefixseq ExprLevel0 {ExprBin(PrefixSeq,$1,$3)}
+SeqPrefix: ExprLevel3 B_prefixseq Expression {ExprBin(PrefixSeq,$1,$3)}
 ;
 
-SeqSuffix: ExprLevel3 B_suffixseq ExprLevel0 {ExprBin(SuffixSeq,$1,$3)}
+SeqSuffix: ExprLevel3 B_suffixseq Expression {ExprBin(SuffixSeq,$1,$3)}
 ;
 
-SeqConcat: ExprLevel3 B_concatseq ExprLevel0 {ExprBin(ConcatSeq,$1,$3)}
+SeqConcat: ExprLevel3 B_concatseq Expression {ExprBin(ConcatSeq,$1,$3)}
 ;
 
 /*
 \parsersubsec{Arithmetic expressions}
 */
 
-AdditionNats: ExprLevel3 B_plus ExprLevel0 {ExprBin(Plus,$1,$3)}
+AdditionNats: ExprLevel3 B_plus Expression {ExprBin(Plus,$1,$3)}
 ;
 
-DiffNats: ExprLevel3 B_minus ExprLevel0 {ExprBin(Minus,$1,$3)}
+DiffNats: ExprLevel3 B_minus Expression {ExprBin(Minus,$1,$3)}
 ;
 
-NatSetRange: ExprLevel3 B_natsetrange ExprLevel0 {ExprBin(NatSetRange,$1,$3)}
+NatSetRange: ExprLevel3 B_natsetrange Expression {ExprBin(NatSetRange,$1,$3)}
 ;
 
-Puissance: ExprLevel3 B_power ExprLevel0 {ExprBin(Puissance,$1,$3)}
+Puissance: ExprLevel3 B_power Expression {ExprBin(Puissance,$1,$3)}
 ;
 
-ProdSetaOrNats: ExprLevel3 B_mul ExprLevel0 {ExprBin(Mul,$1,$3)}
+ProdSetaOrNats: ExprLevel3 B_mul Expression {ExprBin(Mul,$1,$3)}
 ;
 
-DivisionNats: ExprLevel3 B_div ExprLevel0 {ExprBin(Div,$1,$3)}
+DivisionNats: ExprLevel3 B_div Expression {ExprBin(Div,$1,$3)}
 ;
 
-RemainderNats: ExprLevel3 B_mod ExprLevel0 {ExprBin(Mod,$1,$3)}
+RemainderNats: ExprLevel3 B_mod Expression {ExprBin(Mod,$1,$3)}
 ;
 
 Predecessor: B_pred ExprParen {ExprUn(Pred,$2)}
@@ -1276,14 +1270,14 @@ Predecessor: B_pred ExprParen {ExprUn(Pred,$2)}
 Successor: B_succ ExprParen {ExprUn(Succ,$2)}
 ;
 
-UnionSets: ExprLevel3 B_unionsets ExprLevel0 {ExprBin(UnionSets,$1,$3)}
+UnionSets: ExprLevel3 B_unionsets Expression {ExprBin(UnionSets,$1,$3)}
 ;
 
-IntersectionSets: ExprLevel3 B_intersectionsets ExprLevel0
+IntersectionSets: ExprLevel3 B_intersectionsets Expression
   {ExprBin(InterSets,$1,$3)}
 ;
 
-DiffSets: ExprLevel3 B_setminus ExprLevel0 {ExprBin(SetMinus,$1,$3)}
+DiffSets: ExprLevel3 B_setminus Expression {ExprBin(SetMinus,$1,$3)}
 ;
 
 FunctionApplic: ExprLevel3 ExprListParen {ExprFunCall($1,$2)}
@@ -1378,7 +1372,7 @@ FunName2Binaire:
 ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
 ;
 
-PointPart: B_point B_PARENOPEN Predicate B_such ExprLevel0 B_PARENCLOSE {($3,$5)}
+PointPart: B_point B_PARENOPEN Predicate B_such Expression B_PARENCLOSE {($3,$5)}
 ;
 
 UnionQ:
@@ -1433,8 +1427,8 @@ SeqEmpty: B_seqempty {SeqEmpty}
 ;
 
 ExprList:
-  ExprList B_comma ExprLevel0 {$1@[$3]}
-| ExprLevel0                  {[$1]}
+  ExprList B_comma Expression {$1@[$3]}
+| Expression                  {[$1]}
 ;
 
 SetComprBody:
