@@ -295,7 +295,7 @@
 
 rule token = parse
   | [' ' '\t']+	{B_formatting(get lexbuf)}
-  | ['\n']      { let r = B_formatting(get lexbuf) in
+  | '\n'        { let r = B_formatting(get lexbuf) in
 		  let () = count_new_line lexbuf in
 		  r
 		}
@@ -367,7 +367,7 @@ rule token = parse
   | "<>"        {B_seqempty(get lexbuf)}
   | "[]"        {B_seqempty(get lexbuf)}
   | "."         {B_point(get lexbuf)}
-  | "|"         {B_such(get lexbuf)}
+  | '|'         {B_such(get lexbuf)}
   | "!"         {B_forall(get lexbuf)}
   | "#"         {B_exists(get lexbuf)}
   | "~"         {B_tilde(get lexbuf)}
