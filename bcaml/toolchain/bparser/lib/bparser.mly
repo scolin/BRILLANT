@@ -737,7 +737,7 @@ AffectMultiple:
     {SubstBecomeSuch($1,$3)}
 
 /* a,b,c := e1,e2,e3 */
-| IdentifierList  B_simplesubst ExprList
+| IdentifierList  B_simplesubst UnprotectedExprList
     {SubstSetEqualIds($1,$3)}
 
 /* f(x) := e */
@@ -866,8 +866,8 @@ SubstCase:
 ;
 
 CasePart:
-  CasePart B_OR ExprList B_THEN Substitution {$1@[($3,$5)]}
-| ExprList B_THEN Substitution               {[($1,$3)]}
+  CasePart B_OR ProtectedExprList B_THEN Substitution {$1@[($3,$5)]}
+| ProtectedExprList B_THEN Substitution               {[($1,$3)]}
 ;
 
 /* \parsersubsec{Any} */
@@ -1024,16 +1024,6 @@ Expression:
   UnAmbiguousExpr {$1}
 ;
 
-NoCommaExpr:
-  UnAmbiguousExpr                     {$1}
-| NoCommaExpr B_semicolon NoCommaExpr {RelSeqComp($1,$3)}
-;
-
-NoSemiColonExpr:
-  UnAmbiguousExpr                         {$1}
-| NoSemiColonExpr B_comma NoSemiColonExpr {ExprNuplet([$1; $3])}
-;
-
 UnAmbiguousExpr:
   Number	   {ExprNumber($1)}
 | BoolConstant     {ExprBoolConstant($1)}
@@ -1047,8 +1037,54 @@ UnAmbiguousExpr:
 | ReservedBinExpr  {$1}
 /* TODO : activate | ReservedTrinExpr {$1}*/
 
+| RelImage         {$1}
+| Inverse          {$1}
+| SequenceEnum	   {ExprSeq(SeqEnum($1))}
+| SetComprEnum	   {ExprSet($1)}
+| SetEmpty         {ExprSet($1)}
+| SeqEmpty         {ExprSeq($1)}
+| UnionQ           {$1}
+| InterQ           {$1}
+| GeneralSum       {$1}
+| GeneralProd      {$1}
+| Lambda	   {$1}
+
 | VarOrFunCall     {$1}
 
+| B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
+;
+
+AmbiguousExpr:
+  UnAmbiguousExpr                            {$1}
+| AmbiguousExpr B_semicolon AmbiguousExpr    {RelSeqComp($1,$3)}
+| AmbiguousExpr B_parallelcomp AmbiguousExpr {ExprBin(ParallelComp,$1,$3)}
+;
+
+RelImage: /* taken from IRIT */
+  InverseOrImageAllowed SequenceEnum
+    { match $2 with
+      | [x] -> ExprBin(Image,$1,x)
+      | _ -> parse_error "RelImage"
+    }
+;
+
+Inverse: InverseOrImageAllowed B_tilde {ExprUn(Tilde,$1)}
+;
+
+InverseOrImageAllowed:
+  ReservedUnExpr   {$1}
+| ReservedBinExpr  {$1}
+/* TODO (maybe?) : activate | ReservedTrinExpr {$1}*/
+| RelImage         {$1}
+| Inverse          {$1}
+| SequenceEnum	   {ExprSeq(SeqEnum($1))}
+| SetComprEnum	   {ExprSet($1)}
+| SetEmpty         {ExprSet($1)}
+| SeqEmpty         {ExprSeq($1)}
+| UnionQ           {$1}
+| InterQ           {$1}
+| Lambda	   {$1}
+| VarOrFunCall     {$1}
 | B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
 
@@ -1056,6 +1092,9 @@ ReservedUnExpr: ReservedUnary B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprUn($1,
 ;
 
 ReservedUnary:
+  B_pred       {Pred}
+| B_succ       {Succ}
+
 | B_closure    {Closure}
 | B_closureone {ClosureOne}
 | B_perm       {Perm}
@@ -1105,7 +1144,7 @@ ReservedUnary:
 | B_infix   {Infix}
 ;
 
-ReservedBinExpr: ReservedBinary B_PARENOPEN NoCommaExpr B_comma NoCommaExpr B_PARENCLOSE {ExprBin($1,$3, $5)}
+ReservedBinExpr: ReservedBinary B_PARENOPEN AmbiguousExpr B_comma AmbiguousExpr B_PARENCLOSE {ExprBin($1,$3, $5)}
 ;
 
 ReservedBinary:
@@ -1116,7 +1155,7 @@ ReservedBinary:
 | B_mod         {Mod}
 | B_natsetrange {NatSetRange}
 
-| B_iterate     {Iterate}
+  /* TODO: add iterate | B_iterate     {Iterate} */
 | B_prjone      {Prj1}
 | B_prjtwo      {Prj2}
 
@@ -1128,7 +1167,7 @@ ReservedBinary:
 ;
 
 /* TODO : activate
-ReservedTrinExpr: ReservedTrinary B_PARENOPEN NoCommaExpr B_comma NoCommaExpr B_comma NoCommaExpr B_PARENCLOSE {ExprTrin($1,$3,$5,$7)}
+ReservedTrinExpr: ReservedTrinary B_PARENOPEN AmbiguousExpr B_comma AmbiguousExpr B_comma AmbiguousExpr B_PARENCLOSE {ExprTrin($1,$3,$5,$7)}
 ;
 
 ReservedTrinary:
@@ -1136,10 +1175,35 @@ ReservedTrinary:
 ;
 */
 
-AmbiguousExpr:
-  UnAmbiguousExpr                         {$1}
-| NoCommaExpr B_semicolon NoCommaExpr     {RelSeqComp($1,$3)}
-| NoSemiColonExpr B_comma NoSemiColonExpr {ExprNuplet([$1; $3])}
+UnionQ:
+  B_UNION BrackIdentifierList PointPart
+    {let (p,e) = $3 in ExprSet(SetUnionQ($2, p, e))}
+| B_UNION Identifier PointPart
+    {let (p,e) = $3 in ExprSet(SetUnionQ([$2], p, e))}
+;
+
+InterQ:
+  B_INTER BrackIdentifierList PointPart
+    {let (p,e) = $3 in ExprSet(SetInterQ($2, p, e))}
+| B_INTER Identifier PointPart
+    {let (p,e) = $3 in ExprSet(SetInterQ([$2], p, e))}
+;
+
+GeneralSum:
+  B_SIGMA BrackIdentifierList PointPart {let (p,e) = $3 in ExprSIGMA($2,p,e)}
+| B_SIGMA Identifier PointPart          {let (p,e) = $3 in ExprSIGMA([$2],p,e)}
+;
+
+GeneralProd: B_PI BrackIdentifierList PointPart
+  {let (p,e) = $3 in ExprPI($2,p,e)}
+;
+
+Lambda:
+  B_lambda IdentifierList PointPart      {let (p,e) = $3 in ExprLambda($2,p,e)}
+| B_lambda BrackIdentifierList PointPart {let (p,e) = $3 in ExprLambda($2,p,e)}
+;
+
+PointPart: B_point B_PARENOPEN Predicate B_such Expression B_PARENCLOSE {($3,$5)}
 ;
 
 BinaryExpr:
@@ -1159,7 +1223,6 @@ BinaryExpr:
 | Expression B_overrideforward Expression {ExprBin(OverRideFwd,$1,$3)}
 
 | Expression B_directprod Expression {ExprBin(RelProd,$1,$3)}
-| Expression B_parallelcomp Expression {ExprBin(ParallelComp,$1,$3)}
 
 | Expression B_prependseq Expression {ExprBin(PrependSeq,$1,$3)}
 | Expression B_appendseq Expression {ExprBin(AppendSeq,$1,$3)}
@@ -1185,17 +1248,39 @@ BinaryExpr:
 | Expression B_bijection Expression {ExprBin(TotalBij, $1, $3)}
 ;
 
-ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
+ExprListParen: B_PARENOPEN ProtectedExprList B_PARENCLOSE {$2}
 ;
 
-ExprList:
-  NoCommaExpr                  {[$1]}
-| NoCommaExpr B_comma ExprList {$1::$3}
+ProtectedExprList:
+  AmbiguousExpr                           {[$1]}
+| AmbiguousExpr B_comma ProtectedExprList {$1::$3}
+;
+
+UnprotectedExprList:
+  UnAmbiguousExpr                             {[$1]}
+| UnAmbiguousExpr B_comma UnprotectedExprList {$1::$3}
 ;
 
 VarOrFunCall:
   Identifier                 {ExprId($1)}
 | VarOrFunCall ExprListParen {ExprFunCall($1, $2)}
+;
+
+SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}
+;
+
+/* This weird subdivision is caused by a reduce/reduce conflict upon:
+  { a,b,c...} : not knowing what "..." holds, is it an identifier list
+  (case of a comprehension set) or an expression list composed of
+  identifiers  ? We allow the parser to accept more but we
+  programmatically  restrict what is indeed parsed (expr2id)
+*/
+SetComprEnumBody:
+  ProtectedExprList B_such Predicate {SetComprPred(List.map expr2id $1,$3)}
+| ProtectedExprList                  {SetCompr($1)}
+;
+
+SequenceEnum: B_BRACKOPEN ProtectedExprList B_BRACKCLOSE {$2}
 ;
 
 SetEmpty: B_emptyset {SetEmpty}
