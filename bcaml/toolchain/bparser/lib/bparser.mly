@@ -646,14 +646,6 @@ OperationList:
 | Operation                           {[$1]}
 ;
 
-DefHead:
-  Identifier                                    {($1, [])}
-| Identifier B_PARENOPEN DefParams B_PARENCLOSE {($1, $3)}
-;
-
-DefParams: VariableList {$1}
-;
-
 Values: B_VALUES ValuationList {Values($2)}
 ;
 
@@ -670,17 +662,15 @@ SetList:
 | Set                {[$1]}
 ;
 
+/* TODO: there should be only one set separator normally */
 SetSep:
 | B_semicolon {$1}
 | B_comma     {$1}
 ;
 
 Set:
-  SetName SetDef B_CURLYOPEN ElementList B_CURLYCLOSE {SetEnumDec($1,$4)}
-| SetName                                             {SetAbstDec($1)}
-;
-
-SetDef: B_equal {$1}
+  SetName B_equal B_CURLYOPEN ElementList B_CURLYCLOSE {SetEnumDec($1,$4)}
+| SetName                                              {SetAbstDec($1)}
 ;
 
 SetName: Identifier {$1}
@@ -714,7 +704,7 @@ IdentifierList:
 ;
 
 Operation:
-  OperSig OperDef OperBody
+  OperSig B_equal OperBody
     {let (name,params_out,params_in) = $1 in
        (name,params_out,params_in,$3)}
 ;
@@ -723,14 +713,16 @@ OperBody:
     SubstLevel1 {$1}
 ;
 
-OperDef: B_equal {$1}
+OperSig:
+  VariableList B_operationsig OperHead
+    {let (name,paramsOut) = $3 in (name,$1,paramsOut)}
+| OperHead
+    {let (name,paramsOut) = $1 in (name,[],paramsOut)}
 ;
 
-OperSig:
-  VariableList B_operationsig DefHead
-    {let (name,paramsOut) = $3 in (name,$1,paramsOut)}
-| DefHead
-    {let (name,paramsOut) = $1 in (name,[],paramsOut)}
+OperHead:
+  Identifier                                    {($1, [])}
+| Identifier B_PARENOPEN VariableList B_PARENCLOSE {($1, $3)}
 ;
 
 /*
