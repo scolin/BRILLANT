@@ -1036,6 +1036,7 @@ UnambiguousExpr:
 | BoolConstant     {ExprBoolConstant($1)}
 | String           {$1}
 | BasicSets        {ExprSet(SetPredefined($1))}
+| B_bool PredParen {ExprBool($2)}
 
 | UnambiguousBinaryExpr       {$1}
 | B_minus UnambiguousExpr %prec B_uminus {ExprUn(UMinus,$2)}
