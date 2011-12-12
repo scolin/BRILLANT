@@ -8,13 +8,17 @@ open Definitions
 
 
 let call_parser lexemes =
-  let (next_token, dummy_lexbuf) = Blexer.build_dummy_lexer lexemes in
+  let (next_token, dummy_lexbuf, access_lexemes) =
+    Blexer.build_dummy_lexer_array lexemes
+  in
   try
     Bparser.amn next_token dummy_lexbuf
   with
       err ->
-	let left_lexemes = Blexer.exhaust_dummy_lexer next_token in
-	let str = Blexer.string_of_lexemes left_lexemes in
+	let (alexemes, pos) = access_lexemes () in
+	let doable_length = min 5 ((Array.length alexemes) - (pos - 1)) in
+	let got_lexemes = Array.sub alexemes (pos - 1) doable_length in
+	let str = Blexer.string_of_lexemes (Array.to_list got_lexemes) in
 	let () = print_endline str in
 	raise err
 

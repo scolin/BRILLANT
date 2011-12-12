@@ -665,32 +665,28 @@ let remove_meaningless lexemes =
   aux_remove lexemes []
 
 
-
 (* This function builds a "false" Lexer from a list of lexemes so that
-   the parser can be called upon it. This is needed by the somewhat old
-   interface of ocamlyacc *)
-let build_dummy_lexer lexemes =
+   the parser can be called upon it. This is needed by the somewhat
+   old interface of ocamlyacc. It also returns an additional
+   access_lexemes function that gives access to the array of lexemes :
+   useful in case of a parser error so as to go a bit back
+*)
+let build_dummy_lexer_array lexemes =
   let dummy_lexbuf = Lexing.from_string "" in
-  let my_lexemes = ref lexemes in
+  let my_lexemes = Array.of_list lexemes in
+  let length = Array.length my_lexemes in
+  let position = ref 0 in
   let next_token (dummy_lexbuf: Lexing.lexbuf) =
-    match !my_lexemes with
-      | [] -> EOF
-      | s::t ->
-	begin
-	  my_lexemes := t;
-	  s
-	end
+    if !position >= length then EOF
+    else
+      let l = my_lexemes.(!position) in
+      let () = incr position in
+      l
   in
-  (next_token, dummy_lexbuf)
-
-let exhaust_dummy_lexer next_token =
-  let dummy_lexbuf = Lexing.from_string "" in
-  let rec aux_exhaust acc =
-    match (next_token dummy_lexbuf) with
-      | EOF -> List.rev acc
-      | _ as x -> aux_exhaust (x::acc)
+  let access_lexemes () =
+    (my_lexemes, !position)
   in
-  aux_exhaust []
+  (next_token, dummy_lexbuf, access_lexemes)
 
 
 }

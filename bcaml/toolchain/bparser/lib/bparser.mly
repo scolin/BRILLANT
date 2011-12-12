@@ -715,6 +715,8 @@ Operation:
   OperSig B_equal OperBody
     {let (name,params_out,params_in) = $1 in
        (name,params_out,params_in,$3)}
+| error
+    { parse_error "Expected an operation here"}
 ;
 
 OperBody:
