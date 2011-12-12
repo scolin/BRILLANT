@@ -1059,7 +1059,8 @@ UnambiguousExpr:
 | GeneralProd      {$1}
 | Lambda	   {$1}
 
-| VarOrFunCall     {$1}
+| Identifier       {ExprId($1)}
+| FunCall          {$1}
 
 | B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
@@ -1094,7 +1095,8 @@ InverseOrImageAllowed:
 | UnionQ           {$1}
 | InterQ           {$1}
 | Lambda	   {$1}
-| VarOrFunCall     {$1}
+| Identifier       {ExprId($1)}
+| FunCall          {$1}
 | B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
 
@@ -1270,19 +1272,18 @@ ExprListParen: B_PARENOPEN ProtectedExprList B_PARENCLOSE {$2}
 ;
 
 ProtectedExprList:
-  AmbiguousExpr B_comma AmbiguousExpr     {[$1; $3]}
+  AmbiguousExpr                           {[$1]}
 | ProtectedExprList B_comma AmbiguousExpr {$1@[$3]}
 ;
 
 UnprotectedExprList:
-  UnambiguousExpr B_comma UnambiguousExpr     {[$1; $3]}
+  UnambiguousExpr                             {[$1]}
 | UnprotectedExprList B_comma UnambiguousExpr {$1@[$3]}
 ;
 
-VarOrFunCall:
-  Identifier                 {ExprId($1)}
-| VarOrFunCall ExprListParen {ExprFunCall($1, $2)}
-| UnambiguousExpr ExprListParen {ExprFunCall($1, $2)}
+FunCall:
+  UnambiguousExpr ExprListParen {ExprFunCall($1, $2)}
+| FunCall ExprListParen         {ExprFunCall($1, $2)}
 ;
 
 SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}
