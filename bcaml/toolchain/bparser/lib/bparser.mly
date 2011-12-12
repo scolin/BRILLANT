@@ -761,9 +761,6 @@ AffectMultiple:
   IdentifierList B_in PredParen
     {SubstBecomeSuch($1,$3)}
 
-| IdentifierList B_operationsig SimpleFunCall
-    {let (f,l) = $3 in SubstOperCall($1,f,l)}
-
 /* a,b,c := e1,e2,e3 */
 | IdentifierList  B_simplesubst ExprList
     {SubstSetEqualIds($1,$3)}
@@ -771,6 +768,13 @@ AffectMultiple:
 /* f(x) := e */
 | VarFunCall  B_simplesubst Expression
     {let (f,l) = $1 in SubstSetEqualFun(f,l,$3)}
+;
+
+SubstOperCall:
+  IdentifierList B_operationsig SimpleFunCall
+    {let (f,l) = $3 in SubstOperCall($1,f,l)}
+| SimpleFunCall
+    {let (f,l) = $1 in SubstOperCall([],f,l)}
 ;
 
 Substitution:
@@ -785,7 +789,7 @@ SubstLevel1:
   SubstDelimited {$1}
 | SubstSetIn     {$1}
 | AffectMultiple {$1}
-| SimpleFunCall  {let (f,l) = $1 in SubstOperCall([],f,l)}
+| SubstOperCall  {$1}
 ;
 
 SubstDelimited:
