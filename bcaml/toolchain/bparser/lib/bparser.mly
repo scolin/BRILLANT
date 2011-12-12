@@ -800,7 +800,7 @@ SubstSequence: Substitution B_semicolon Substitution {SubstSequence($1,$3)}
 
 /* \parsersubsec{SetIn} */
 
-SubstSetIn: IdentifierList B_setin AmbiguousExpr {SubstSetIn($1,$3)}
+SubstSetIn: IdentifierList B_setin UnambiguousExpr {SubstSetIn($1,$3)}
 ;
 
 /* \parsersubsec{Block} */
