@@ -1049,8 +1049,6 @@ UnAmbiguousExpr:
 
 | VarOrFunCall     {$1}
 
-| RelationExpr     {$1}
-
 | B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
 
@@ -1174,6 +1172,17 @@ BinaryExpr:
 | Expression B_unionsets Expression {ExprBin(UnionSets,$1,$3)}
 | Expression B_intersectionsets Expression {ExprBin(InterSets,$1,$3)}
 | Expression B_setminus Expression {ExprBin(SetMinus,$1,$3)}
+
+| Expression B_cartesianprod Expression {ExprBin(CartesianProd, $1, $3)}
+| Expression B_relation Expression {RelSet($1,$3)}
+| Expression B_partialfunc Expression {ExprBin(PartialFunc, $1, $3)}
+| Expression B_totalfunc Expression {ExprBin(TotalFunc, $1, $3)}
+| Expression B_partialinject Expression {ExprBin(PartialInj, $1, $3)}
+| Expression B_totalinject Expression {ExprBin(TotalInj, $1, $3)}
+| Expression B_partialsurject Expression {ExprBin(PartialSurj, $1, $3)}
+| Expression B_totalsurject Expression {ExprBin(TotalSurj, $1, $3)}
+| Expression B_partialbij Expression {ExprBin(PartialBij, $1, $3)}
+| Expression B_bijection Expression {ExprBin(TotalBij, $1, $3)}
 ;
 
 ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
@@ -1187,19 +1196,6 @@ ExprList:
 VarOrFunCall:
   Identifier                 {ExprId($1)}
 | VarOrFunCall ExprListParen {ExprFunCall($1, $2)}
-;
-
-RelationExpr:
-  Expression B_cartesianprod Expression {ExprBin(CartesianProd, $1, $3)}
-| Expression B_relation Expression {RelSet($1,$3)}
-| Expression B_partialfunc Expression {ExprBin(PartialFunc, $1, $3)}
-| Expression B_totalfunc Expression {ExprBin(TotalFunc, $1, $3)}
-| Expression B_partialinject Expression {ExprBin(PartialInj, $1, $3)}
-| Expression B_totalinject Expression {ExprBin(TotalInj, $1, $3)}
-| Expression B_partialsurject Expression {ExprBin(PartialSurj, $1, $3)}
-| Expression B_totalsurject Expression {ExprBin(TotalSurj, $1, $3)}
-| Expression B_partialbij Expression {ExprBin(PartialBij, $1, $3)}
-| Expression B_bijection Expression {ExprBin(TotalBij, $1, $3)}
 ;
 
 SetEmpty: B_emptyset {SetEmpty}
