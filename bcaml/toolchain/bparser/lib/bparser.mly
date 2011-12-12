@@ -1031,17 +1031,12 @@ Expression:
 ;
 */
 
-UnambiguousExpr:
+DelimitedExpr:
   Number	   {ExprNumber($1)}
 | BoolConstant     {ExprBoolConstant($1)}
 | String           {$1}
 | BasicSets        {ExprSet(SetPredefined($1))}
 | B_bool PredParen {ExprBool($2)}
-
-| UnambiguousNuplet {$1}
-
-| UnambiguousBinaryExpr       {$1}
-| B_minus UnambiguousExpr %prec B_uminus {ExprUn(UMinus,$2)}
 
 | ReservedUnExpr   {$1}
 | ReservedBinExpr  {$1}
@@ -1065,6 +1060,15 @@ UnambiguousExpr:
 | B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
 
+
+UnambiguousExpr:
+  DelimitedExpr     {$1}
+| UnambiguousNuplet {$1}
+
+| UnambiguousBinaryExpr       {$1}
+| B_minus UnambiguousExpr %prec B_uminus {ExprUn(UMinus,$2)}
+;
+
 AmbiguousExpr:
   UnambiguousExpr                            {$1}
 | AmbiguousExpr B_semicolon AmbiguousExpr    {RelSeqComp($1,$3)}
@@ -1072,32 +1076,14 @@ AmbiguousExpr:
 ;
 
 RelImage: /* taken from IRIT */
-  InverseOrImageAllowed SequenceEnum
+  DelimitedExpr SequenceEnum
     { match $2 with
       | [x] -> ExprBin(Image,$1,x)
       | _ -> parse_error "RelImage"
     }
 ;
 
-Inverse: InverseOrImageAllowed B_tilde {ExprUn(Tilde,$1)}
-;
-
-InverseOrImageAllowed:
-  ReservedUnExpr   {$1}
-| ReservedBinExpr  {$1}
-/* TODO (maybe?) : activate | ReservedTrinExpr {$1}*/
-| RelImage         {$1}
-| Inverse          {$1}
-| SeqEmpty         {ExprSeq($1)}
-| SetEmpty         {ExprSet($1)}
-| SequenceEnum	   {ExprSeq(SeqEnum($1))}
-| SetComprEnum	   {ExprSet($1)}
-| UnionQ           {$1}
-| InterQ           {$1}
-| Lambda	   {$1}
-| Identifier       {ExprId($1)}
-| FunCall          {$1}
-| B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
+Inverse: DelimitedExpr B_tilde {ExprUn(Tilde,$1)}
 ;
 
 ReservedUnExpr: ReservedUnary B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprUn($1,$3)}
@@ -1282,7 +1268,7 @@ UnprotectedExprList:
 ;
 
 FunCall:
-  UnambiguousExpr ExprListParen {ExprFunCall($1, $2)}
+  DelimitedExpr ExprListParen   {ExprFunCall($1, $2)}
 | FunCall ExprListParen         {ExprFunCall($1, $2)}
 ;
 
