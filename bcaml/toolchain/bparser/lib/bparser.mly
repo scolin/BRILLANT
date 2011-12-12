@@ -949,7 +949,7 @@ Predicate:
 | PredNot     {$1}
 | PredForAll  {$1}
 | PredExists  {$1}
-| PredParen   {PredParen($1)} (* This brings some syntactic information into the AST *)
+| PredParen   {PredParen($1)} /* This brings some syntactic information into the AST */
 | PredAtom    {$1}
 
 PredImplies: Predicate B_implies Predicate {mk_PredBin Implies $1 $3}
