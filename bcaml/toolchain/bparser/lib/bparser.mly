@@ -729,27 +729,6 @@ OperHead:
 \parsersec{Substitutions}
 */
 
-FunCall:
-  Identifier               {(ExprId($1),[])}
-| Identifier ExprListParen {(ExprId($1),$2)}
-| FunCall ExprListParen         {let (f,l) = $1 in (ExprFunCall(f,l),$2)}
-;
-
-Var:
-  FunCall
-    {
-     match $1 with
-       |  ((ExprId _) as id,[]) -> id
-       | f,[] -> f
-       | f,l -> ExprFunCall(f,l)
-    }
-;
-
-VarFunCall:
-  Identifier ExprListParen {(ExprId $1,$2)}
-| FunCall ExprListParen         {(let (f,l) = $1 in ExprFunCall(f,l),$2)}
-;
-
 /* Regrouping shapes beginning by VarList */
 AffectMultiple:
   IdentifierList B_in PredParen
@@ -760,8 +739,8 @@ AffectMultiple:
     {SubstSetEqualIds($1,$3)}
 
 /* f(x) := e */
-| VarFunCall  B_simplesubst Expression
-    {let (f,l) = $1 in SubstSetEqualFun(f,l,$3)}
+| Identifier ExprListParen B_simplesubst Expression
+    {SubstSetEqualFun(ExprId($1),$2,$4)}
 ;
 
 OperCall:
@@ -1040,380 +1019,77 @@ GreaterThanEqual: Expression B_greaterorequal Expression
 
 
 Expression:
-  BoolEvaluation {$1}
-| ExprLevel2 	 {$1}
+  UnAmbiguousExpr {$1}
 ;
 
-BoolEvaluation: B_bool PredParen {ExprBool($2)}
+NoCommaExpr:
+  UnAmbiguousExpr                     {$1}
+| NoCommaExpr B_semicolon NoCommaExpr {RelSeqComp($1,$3)}
 ;
 
-ExprLevel2:
-  Relation       {$1}
-| CartesianProd  {$1}
-| PartialFunc    {$1}
-| TotalFunc      {$1}
-| PartialInject  {$1}
-| TotalInject    {$1}
-| PartialSurject {$1}
-| TotalSurject   {$1}
-| Bijection      {$1}
-| PartialBij     {$1}
-| ExprLevel3     {$1}
+NoSemiColonExpr:
+  UnAmbiguousExpr                         {$1}
+| NoSemiColonExpr B_comma NoSemiColonExpr {ExprNuplet([$1; $3])}
 ;
 
-Relation: Expression B_relation Expression {RelSet($1,$3)}
-;
+UnAmbiguousExpr:
+  BinaryExpr       {$1}
 
-CartesianProd: Expression B_cartesianprod Expression
-  {ExprBin(CartesianProd,$1,$3)}
-;
-
-PartialFunc: Expression B_partialfunc Expression
-  {ExprBin(PartialFunc,$1,$3)}
-;
-
-TotalFunc: Expression B_totalfunc Expression {ExprBin(TotalFunc,$1,$3)}
-;
-
-PartialInject: Expression B_partialinject Expression
-  {ExprBin(PartialInj,$1,$3)}
-;
-
-TotalInject: Expression B_totalinject Expression
-  {ExprBin(TotalInj,$1,$3)}
-;
-
-PartialSurject: Expression B_partialsurject Expression
-  {ExprBin(PartialSurj,$1,$3)}
-;
-
-TotalSurject: Expression B_totalsurject Expression
-  {ExprBin(TotalSurj,$1,$3)}
-;
-
-Bijection: Expression B_bijection Expression {ExprBin(TotalBij,$1,$3)}
-;
-
-PartialBij: Expression B_partialbij Expression {ExprBin(PartialBij,$1,$3)}
-;
-
-ExprParen: B_PARENOPEN Expression B_PARENCLOSE {ExprParen($2)}
-;
-
-ExprLevel3:
-  MapletOrPair     {$1}
-| DomainRestrict   {$1}
-| RangeRestrict    {$1}
-| DomainSubstract  {$1}
-| RangeSubstract   {$1}
-| OverRideForward  {$1}
-| DirectProd       {$1}
-| ParallelProd     {$1}
-| SeqPrepend       {$1}
-| SeqAppend        {$1}
-| SeqPrefix        {$1}
-| SeqSuffix        {$1}
-| SeqConcat        {$1}
-| RelSeqComp       {$1}
-
-| AdditionNats     {$1}
-| DiffNats         {$1}
-| NatSetRange      {$1}
-
-| ProdSetaOrNats   {$1}
-| Puissance        {$1}
-| DivisionNats     {$1}
-| RemainderNats    {$1}
-| Successor        {$1}
-| Predecessor      {$1}
-
-| UnionSets        {$1}
-| IntersectionSets {$1}
-| DiffSets         {$1}
-
-| RelImage         {$1}
-| FunctionInverse  {$1}
-| FunctionApplic   {$1}
-
-| SequenceEnum	   {ExprSeq(SeqEnum($1))}
-| SetComprEnum	   {ExprSet($1)}
-| Naturals	   {ExprSet(SetPredefined($1))}
-| Var		   {$1}
-| SetEmpty	   {ExprSet($1)}
 | Number	   {ExprNumber($1)}
-| BoolConstant	   {ExprBoolConstant($1)}
-| String	   {$1}
-| SeqExpr	   {$1}
-| UnionQ           {$1}
-| InterQ           {$1}
-| GeneralSum       {$1}
-| GeneralProd      {$1}
-| Lambda	   {$1}
-| ExprParen        {$1}
-| FunName1 ExprLevel3
-    {ExprUn($1,$2)}
-| FunName2Unaire B_PARENOPEN Expression B_PARENCLOSE
-    {ExprUn($1,$3)}     /* op(x) */
-| FunName2Binaire B_PARENOPEN Expression B_comma Expression B_PARENCLOSE
-    {ExprBin($1,$3,$5)} /* op(x,y) */
+| BoolConstant     {ExprBoolConstant($1)}
+| String           {$1}
+| BasicSets        {ExprSet(SetPredefined($1))}
+
+| VarOrFunCall     {$1}
+
+| RelationExpr     {$1}
+
+| B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
 
-RelSeqComp:
-/* (r1 ; r2) */
-  B_PARENOPEN  Expression B_semicolon Expression B_PARENCLOSE
-    {RelSeqComp($2,$4)}
+AmbiguousExpr:
+  UnAmbiguousExpr                         {$1}
+| NoCommaExpr B_semicolon NoCommaExpr     {RelSeqComp($1,$3)}
+| NoSemiColonExpr B_comma NoSemiColonExpr {ExprNuplet([$1; $3])}
 ;
 
-MapletOrPair:
-/* TODO: (a|->b) unnecessary...? MG */
-/* a|->b */
-  ExprLevel3 B_mapletorpair ExprLevel3 {ExprNuplet($1::[$3])}
-/* (a,b,...) */
-| ExprListParen                        {ExprNuplet($1)}
+BinaryExpr:
+  Expression B_plus Expression {ExprBin(Plus, $1, $3)}
+| Expression B_minus Expression {ExprBin(Minus, $1, $3)}
+| Expression B_mul Expression {ExprBin(Mul, $1, $3)}
+| Expression B_div Expression {ExprBin(Div, $1, $3)}
 ;
 
-DomainRestrict: ExprLevel3 B_domainrestrict Expression
-  {ExprBin(DomRestrict,$1,$3)}
-;
-
-RangeRestrict: ExprLevel3 B_rangerestrict Expression
-  {ExprBin(RanRestrict,$1,$3)}
-;
-
-DomainSubstract: ExprLevel3 B_domainsubstract Expression
-  {ExprBin(DomSubstract,$1,$3)}
-;
-
-RangeSubstract: ExprLevel3 B_rangesubstract Expression
-  {ExprBin(RanSubstract,$1,$3)}
-;
-
-OverRideForward: ExprLevel3 B_overrideforward Expression
-  {ExprBin(OverRideFwd,$1,$3)}
-;
-
-DirectProd: ExprLevel3 B_directprod Expression {ExprBin(RelProd,$1,$3)}
-;
-
-/* (r1 || r2) */
-ParallelProd:
-  B_PARENOPEN Expression B_parallelcomp Expression B_PARENCLOSE
-    {ExprBin(ParallelComp,$2,$4)}
-;
-
-/*
-\parsersubsec{Sequence expressions}
-*/
-
-SeqPrepend: ExprLevel3 B_prependseq Expression {ExprBin(PrependSeq,$1,$3)}
-;
-
-SeqAppend: ExprLevel3 B_appendseq Expression {ExprBin(AppendSeq,$1,$3)}
-;
-
-SeqPrefix: ExprLevel3 B_prefixseq Expression {ExprBin(PrefixSeq,$1,$3)}
-;
-
-SeqSuffix: ExprLevel3 B_suffixseq Expression {ExprBin(SuffixSeq,$1,$3)}
-;
-
-SeqConcat: ExprLevel3 B_concatseq Expression {ExprBin(ConcatSeq,$1,$3)}
-;
-
-/*
-\parsersubsec{Arithmetic expressions}
-*/
-
-AdditionNats: ExprLevel3 B_plus Expression {ExprBin(Plus,$1,$3)}
-;
-
-DiffNats: ExprLevel3 B_minus Expression {ExprBin(Minus,$1,$3)}
-;
-
-NatSetRange: ExprLevel3 B_natsetrange Expression {ExprBin(NatSetRange,$1,$3)}
-;
-
-Puissance: ExprLevel3 B_power Expression {ExprBin(Puissance,$1,$3)}
-;
-
-ProdSetaOrNats: ExprLevel3 B_mul Expression {ExprBin(Mul,$1,$3)}
-;
-
-DivisionNats: ExprLevel3 B_div Expression {ExprBin(Div,$1,$3)}
-;
-
-RemainderNats: ExprLevel3 B_mod Expression {ExprBin(Mod,$1,$3)}
-;
-
-Predecessor: B_pred ExprParen {ExprUn(Pred,$2)}
-;
-
-Successor: B_succ ExprParen {ExprUn(Succ,$2)}
-;
-
-UnionSets: ExprLevel3 B_unionsets Expression {ExprBin(UnionSets,$1,$3)}
-;
-
-IntersectionSets: ExprLevel3 B_intersectionsets Expression
-  {ExprBin(InterSets,$1,$3)}
-;
-
-DiffSets: ExprLevel3 B_setminus Expression {ExprBin(SetMinus,$1,$3)}
-;
-
-FunctionApplic: ExprLevel3 ExprListParen {ExprFunCall($1,$2)}
-;
-
-RelImage: /* taken from IRIT */
-  ExprLevel3 SequenceEnum
-    { match $2 with
-      | [x] -> ExprBin(Image,$1,x)
-      | _ -> parse_error "RelImage"
-    }
-;
-
-FunctionInverse: ExprLevel3 B_tilde {ExprUn(Tilde,$1)}
-;
-
-SeqExpr: SeqEmpty {ExprSeq($1)}
-;
-
-FunName1:
-  B_minus %prec B_uminus     {UMinus}
-| B_closure    {Closure}
-| B_closureone {ClosureOne}
-| B_perm       {Perm}
-| B_conc       {Conc}
-;
-
-FunName2Unaire:
-  B_min     {Min}
-| B_max     {Max}
-| B_card    {Card}
-| B_POW     {Pow}
-| B_POWONE  {PowOne}
-| B_FIN     {Fin}
-| B_FINONE  {FinOne}
-| B_id      {Identity}
-| B_dom     {Dom}
-| B_ran     {Ran}
-
-| B_seq     {Seq}
-| B_seqone  {SeqOne}
-| B_iseq    {ISeq}
-| B_iseqone {ISeqOne}
-
-| B_fnc     {RelFnc}
-| B_rel     {FncRel}
-
-| B_size    {Size}
-| B_first   {First}
-| B_last    {Last}
-| B_front   {Front}
-| B_tail    {Tail}
-| B_rev     {Rev}
-
-| B_union   {UnionGen}
-| B_inter   {InterGen}
-
-| B_tree    {Tree}
-| B_btree   {Btree}
-
-| B_top     {Top}
-| B_sons    {Sons}
-| B_prefix  {Prefix}
-| B_postfix {Postfix}
-| B_sizet   {SizeT}
-| B_mirror  {Mirror}
-
-| B_left    {Left}
-| B_right   {Right}
-| B_infix   {Infix}
-;
-
-FunName2Binaire:
-| B_power       {Puissance}
-| B_plus        {Plus}
-| B_mul         {Mul}
-| B_div         {Div}
-| B_mod         {Mod}
-| B_natsetrange {NatSetRange}
-
-/* TODO: activate this : | B_iterate     {Iterate} */
-| B_prjone      {Prj1}
-| B_prjtwo      {Prj2}
-
-| B_rank        {Rank}
-| B_father      {Father}
-| B_subtree     {SubTree}
-| B_arity       {Arity}
-;
-
-/* (e1, ..., en) */
 ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
 ;
 
-PointPart: B_point B_PARENOPEN Predicate B_such Expression B_PARENCLOSE {($3,$5)}
+ExprList:
+  NoCommaExpr                  {[$1]}
+| NoCommaExpr B_comma ExprList {$1::$3}
 ;
 
-UnionQ:
-  B_UNION BrackIdentifierList PointPart
-    {let (p,e) = $3 in ExprSet(SetUnionQ($2, p, e))}
-| B_UNION Identifier PointPart
-    {let (p,e) = $3 in ExprSet(SetUnionQ([$2], p, e))}
+VarOrFunCall:
+  Identifier                 {ExprId($1)}
+| VarOrFunCall ExprListParen {ExprFunCall($1, $2)}
 ;
 
-InterQ:
-  B_INTER BrackIdentifierList PointPart
-    {let (p,e) = $3 in ExprSet(SetInterQ($2, p, e))}
-| B_INTER Identifier PointPart
-    {let (p,e) = $3 in ExprSet(SetInterQ([$2], p, e))}
-;
-
-GeneralSum:
-  B_SIGMA BrackIdentifierList PointPart {let (p,e) = $3 in ExprSIGMA($2,p,e)}
-| B_SIGMA Identifier PointPart          {let (p,e) = $3 in ExprSIGMA([$2],p,e)}
-;
-
-GeneralProd: B_PI BrackIdentifierList PointPart
-  {let (p,e) = $3 in ExprPI($2,p,e)}
-;
-
-SequenceEnum: B_BRACKOPEN ExprList B_BRACKCLOSE {$2}
-;
-
-SetComprEnum: B_CURLYOPEN SetComprBody B_CURLYCLOSE {$2}
-;
-
-Lambda:
-  B_lambda IdentifierList PointPart      {let (p,e) = $3 in ExprLambda($2,p,e)}
-| B_lambda BrackIdentifierList PointPart {let (p,e) = $3 in ExprLambda($2,p,e)}
-;
-
-Naturals:
-  B_NAT          {NAT}
-| B_NATONE       {NAT1}
-| B_INT          {INT}
-| B_NATURAL      {NATURAL}
-| B_NATURALONE   {NATURAL1}
-| B_INTEGER      {INTEGER}
-| B_BOOL         {BOOL}
+RelationExpr:
+  Expression B_cartesianprod Expression {ExprBin(CartesianProd, $1, $3)}
+| Expression B_relation Expression {RelSet($1,$3)}
+| Expression B_partialfunc Expression {ExprBin(PartialFunc, $1, $3)}
+| Expression B_totalfunc Expression {ExprBin(TotalFunc, $1, $3)}
+| Expression B_partialinject Expression {ExprBin(PartialInj, $1, $3)}
+| Expression B_totalinject Expression {ExprBin(TotalInj, $1, $3)}
+| Expression B_partialsurject Expression {ExprBin(PartialSurj, $1, $3)}
+| Expression B_totalsurject Expression {ExprBin(TotalSurj, $1, $3)}
+| Expression B_partialbij Expression {ExprBin(PartialBij, $1, $3)}
+| Expression B_bijection Expression {ExprBin(TotalBij, $1, $3)}
 ;
 
 SetEmpty: B_emptyset {SetEmpty}
 ;
 
 SeqEmpty: B_seqempty {SeqEmpty}
-;
-
-ExprList:
-  ExprList B_comma Expression {$1@[$3]}
-| Expression                  {[$1]}
-;
-
-SetComprBody:
-  ExprList B_such Predicate {SetComprPred(List.map expr2id $1,$3)}
-| ExprList                  {SetCompr($1)}
 ;
 
 BrackIdentifierList: B_PARENOPEN IdentifierList B_PARENCLOSE {$2}
@@ -1432,6 +1108,17 @@ BoolConstant:
 ;
 
 String: B_STRING {ExprString($1)}
+;
+
+BasicSets:
+  B_NAT          {NAT}
+| B_NATONE       {NAT1}
+| B_INT          {INT}
+| B_NATURAL      {NATURAL}
+| B_NATURALONE   {NATURAL1}
+| B_INTEGER      {INTEGER}
+| B_BOOL         {BOOL}
+/* TODO : STRING is missing */
 ;
 
 %%
