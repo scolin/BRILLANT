@@ -729,12 +729,6 @@ OperHead:
 \parsersec{Substitutions}
 */
 
-SimpleFunCall:
-  Identifier                        {($1,[])}
-| Identifier ExprListParen          {($1,$2)}
-| B_PARENOPEN SimpleFunCall B_PARENCLOSE {$2}
-;
-
 FunCall:
   Identifier               {(ExprId($1),[])}
 | Identifier ExprListParen {(ExprId($1),$2)}
@@ -770,10 +764,15 @@ AffectMultiple:
     {let (f,l) = $1 in SubstSetEqualFun(f,l,$3)}
 ;
 
+OperCall:
+  Identifier               {($1,[])}
+| Identifier ExprListParen {($1,$2)}
+;
+
 SubstOperCall:
-  IdentifierList B_operationsig SimpleFunCall
+  IdentifierList B_operationsig OperCall
     {let (f,l) = $3 in SubstOperCall($1,f,l)}
-| SimpleFunCall
+| OperCall
     {let (f,l) = $1 in SubstOperCall([],f,l)}
 ;
 
