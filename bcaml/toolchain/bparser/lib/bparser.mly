@@ -1240,6 +1240,7 @@ UnambiguousBinaryExpr:
 | UnambiguousExpr B_mul UnambiguousExpr {ExprBin(Mul,$1,$3)}
 | UnambiguousExpr B_div UnambiguousExpr {ExprBin(Div,$1,$3)}
 | UnambiguousExpr B_mod UnambiguousExpr {ExprBin(Mod,$1,$3)}
+| UnambiguousExpr B_power UnambiguousExpr {ExprBin(Puissance,$1,$3)}
 
 | UnambiguousExpr B_domainrestrict UnambiguousExpr {ExprBin(DomRestrict,$1,$3)}
 | UnambiguousExpr B_rangerestrict UnambiguousExpr {ExprBin(RanRestrict,$1,$3)}
