@@ -10,7 +10,7 @@
     let s = Lexing.lexeme t in
     let size = String.length s in
     let l_beg = (t.lex_curr_p.pos_lnum, t.lex_curr_p.pos_bol) in
-    let l_end = (t.lex_curr_p.pos_lnum, t.lex_curr_p.pos_bol + size) in
+    let l_end = (t.lex_curr_p.pos_lnum, t.lex_curr_p.pos_bol + size - 1) in
     begin
       t.lex_curr_p <- { t.lex_curr_p with pos_bol = t.lex_curr_p.pos_bol + size }
     end;
@@ -19,12 +19,12 @@
       lex_end = l_end
     }
 
-  (* This function is used only for increasing the position from the
-     beginning of the line in the "current position" field of the lexing
-     buffer. For passing a line, just use Lexing.newline () *)
-  let increase_buffer_curr_p t size =
-    t.lex_curr_p <- { t.lex_curr_p with pos_bol = t.lex_curr_p.pos_bol + size }
 
+  let count_new_line t =
+    begin
+      Lexing.new_line t;
+      t.lex_curr_p <- { t.lex_curr_p with pos_bol = 0 }
+    end
 
 
   let contextual_lexeme = ref (default_info "")
@@ -54,7 +54,7 @@
      characters *)
   let get_contextual_lexeme t skip_size =
     begin
-      t.lex_curr_p <- { t.lex_curr_p with pos_bol = t.lex_curr_p.pos_bol + skip_size };
+      t.lex_curr_p <- { t.lex_curr_p with pos_bol = t.lex_curr_p.pos_bol + skip_size - 1};
       !contextual_lexeme
     end
 
@@ -296,11 +296,11 @@
 rule token = parse
   | [' ' '\t']+	{B_formatting(get lexbuf)}
   | ['\n']      { let r = B_formatting(get lexbuf) in
-		  let () = Lexing.new_line lexbuf in
+		  let () = count_new_line lexbuf in
 		  r
 		}
   | "\r\n"      { let r = B_formatting(get lexbuf) in
-		  let () = Lexing.new_line lexbuf in
+		  let () = count_new_line lexbuf in
 		  r
 		}
   | "/*"        {reset_contextual_lexeme lexbuf 2; comment lexbuf}
@@ -384,13 +384,14 @@ rule token = parse
   | eof         {EOF}
 
 and comment = parse
-  | [^ '\n']  {advance_contextual_lexeme lexbuf;  comment lexbuf}
-  | '\n'      {advance_contextual_lexeme lexbuf; Lexing.new_line lexbuf; comment lexbuf}
+  | [^ '\n']  {advance_contextual_lexeme lexbuf; comment lexbuf}
+  | '\n'      {advance_contextual_lexeme lexbuf; count_new_line lexbuf; comment lexbuf}
   | "*/"      {B_comment(get_contextual_lexeme lexbuf 2)}
   | eof       {Error.error "unterminated comment"}
 
 and string = parse
   | [^ '"' '\n']+ {advance_contextual_lexeme lexbuf; string lexbuf}
+  | '\n'          {advance_contextual_lexeme lexbuf; count_new_line lexbuf; string lexbuf}
   | '"'           {B_STRING(get_contextual_lexeme lexbuf 1)}
   | eof	          {Error.error "unterminated string"}
   | _	          {Error.error "illegal char in string"}
@@ -623,6 +624,40 @@ let lexemize_file file =
 
 let lexemize_string str = lexemize (Lexing.from_string str)
 
+
+let remove_comments lexemes =
+  let rec aux_remove lexes acc =
+    match lexes with
+      | B_comment(_)::t -> aux_remove t acc
+      | h::t -> aux_remove t (h::acc)
+      | [] -> List.rev acc
+  in
+  aux_remove lexemes []
+
+
+let remove_formatting lexemes =
+  let rec aux_remove lexes acc =
+    match lexes with
+      | B_formatting(_)::t -> aux_remove t acc
+      | h::t -> aux_remove t (h::acc)
+      | [] -> List.rev acc
+  in
+  aux_remove lexemes []
+
+
+(* Same as both above, but made into a single pass *)
+let remove_meaningless lexemes =
+  let rec aux_remove lexes acc =
+    match lexes with
+      | B_comment(_)::t -> aux_remove t acc
+      | B_formatting(_)::t -> aux_remove t acc
+      | h::t -> aux_remove t (h::acc)
+      | [] -> List.rev acc
+  in
+  aux_remove lexemes []
+
+
+
 (* This function builds a "false" Lexer from a list of lexemes so that
    the parser can be called upon it. This is needed by the somewhat old
    interface of ocamlyacc *)
@@ -639,5 +674,15 @@ let build_dummy_lexer lexemes =
 	end
   in
   (next_token, dummy_lexbuf)
+
+let exhaust_dummy_lexer next_token =
+  let dummy_lexbuf = Lexing.from_string "" in
+  let rec aux_exhaust acc =
+    match (next_token dummy_lexbuf) with
+      | EOF -> List.rev acc
+      | _ as x -> aux_exhaust (x::acc)
+  in
+  aux_exhaust []
+
 
 }

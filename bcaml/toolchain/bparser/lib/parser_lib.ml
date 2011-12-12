@@ -6,23 +6,32 @@ open Definitions
 
 (* open Amn_cache *)
 
-let parse_channel chan=
-  let lexemes = Blexer.lexemize_chan chan in
+
+let call_parser lexemes =
   let (next_token, dummy_lexbuf) = Blexer.build_dummy_lexer lexemes in
-  Bparser.amn next_token dummy_lexbuf
+  try
+    Bparser.amn next_token dummy_lexbuf
+  with
+      err ->
+	let left_lexemes = Blexer.exhaust_dummy_lexer next_token in
+	let str = Blexer.string_of_lexemes left_lexemes in
+	let () = print_endline str in
+	raise err
+
+let parse_channel chan=
+  let lexemes = Blexer.remove_meaningless (Blexer.lexemize_chan chan) in
+  call_parser lexemes
 
 let parse_string str=
-  let lexemes = Blexer.lexemize_string str in
-  let (next_token, dummy_lexbuf) = Blexer.build_dummy_lexer lexemes in
-  Bparser.amn next_token dummy_lexbuf
+  let lexemes = Blexer.remove_meaningless (Blexer.lexemize_string str) in
+  call_parser lexemes
 
 (* TODO: add the machinery for standard (definition) inclusion paths *)
 let parse_file filename =
   let local_dir = Filename.dirname filename in
-  let lexemes = Blexer.lexemize_file filename in
+  let lexemes = Blexer.remove_meaningless (Blexer.lexemize_file filename) in
   let expanded_lexemes = Definitions.expand local_dir [] lexemes in
-  let (next_token, dummy_lexbuf) = Blexer.build_dummy_lexer expanded_lexemes in
-  Bparser.amn next_token dummy_lexbuf
+  call_parser expanded_lexemes
 
 let retrieve_ast_from filename =
   (* Error.debug ("Retrieving : " ^ filename);
