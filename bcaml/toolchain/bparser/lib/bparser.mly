@@ -771,8 +771,15 @@ AffectMultiple:
     {SubstSetEqualIds($1,$3)}
 
 /* f(x) := e */
-| Identifier ExprListParen B_simplesubst UnambiguousExpr
-    {SubstSetEqualFun(ExprId($1),$2,$4)}
+| FakeFunCall B_simplesubst UnambiguousExpr
+    {let (id,parm) = $1 in SubstSetEqualFun(id,parm,$3)}
+;
+
+/* TODO: rework this part for correct handling of f(x)(y)(z) := w */
+FakeFunCall:
+  Identifier ExprListParen  { (ExprId($1), $2) }
+| FakeFunCall ExprListParen
+      { let (eid,parm) = $1 in (eid, [ExprNuplet(parm); ExprNuplet($2)])}
 ;
 
 OperCall:
