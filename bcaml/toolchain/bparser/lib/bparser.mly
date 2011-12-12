@@ -23,6 +23,28 @@ let exprSequence_to_Nuplet es =
   | [] -> failwith "exprSequence_to_Nuplet internal error\n"
   | l -> ExprNuplet l
 
+
+let append_to_Nuple es e =
+  match es with
+    | ExprNuplet(l) -> ExprNuplet(l@[e])
+    | _ -> invalid_arg "append_to_Nuple"
+
+let prepend_to_Nuple es e =
+  match es with
+    | ExprNuplet(l) -> ExprNuplet(e::l)
+    | _ -> invalid_arg "append_to_Nuple"
+
+let single_out_Nuple es =
+  match es with
+    | ExprNuplet([x]) -> x
+    | ExprNuplet([]) -> failwith "single_out_Nuple internal error\n"
+    | _ -> es
+
+let separate_Nuple es =
+  match es with
+    | ExprNuplet(x) -> x
+    | _ -> failwith "single_out_Nuple internal error\n"
+
 let unclosed expected = parse_error  (expected^" expected")
 %}
 
@@ -745,7 +767,7 @@ AffectMultiple:
     {SubstBecomeSuch($1,$3)}
 
 /* a,b,c := e1,e2,e3 */
-| IdentifierList  B_simplesubst UnprotectedExprList
+| IdentifierList  B_simplesubst ExprList
     {SubstSetEqualIds($1,$3)}
 
 /* f(x) := e */
@@ -874,8 +896,8 @@ SubstCase:
 ;
 
 CasePart:
-  CasePart B_OR ProtectedExprList B_THEN Substitution {$1@[($3,$5)]}
-| ProtectedExprList B_THEN Substitution               {[($1,$3)]}
+  CasePart B_OR ExprList B_THEN Substitution {$1@[($3,$5)]}
+| ExprList B_THEN Substitution               {[($1,$3)]}
 ;
 
 /* \parsersubsec{Any} */
@@ -984,13 +1006,13 @@ PredAtom:
 | GreaterThanEqual {$1}
 ;
 
-SetMembership: AmbiguousExpr  B_in  AmbiguousExpr
-  {mk_PredAtom In (exprSequence_to_Nuplet $1) $3}
+SetMembership: AmbiguousExpr B_in AmbiguousExpr
+  {mk_PredAtom In $1 $3}
 /* See the similar rule for x,y,z := E */
 ;
 
 NotSetMembership: AmbiguousExpr B_notin AmbiguousExpr
-  {mk_PredAtom NotIn (exprSequence_to_Nuplet $1) $3}
+  {mk_PredAtom NotIn $1 $3}
 ;
 
 Subset: AmbiguousExpr B_subset AmbiguousExpr {mk_PredAtom SubSet $1 $3}
@@ -1065,16 +1087,25 @@ DelimitedExpr:
 
 UnambiguousExpr:
   DelimitedExpr     {$1}
-| UnambiguousNuplet {$1}
 
 | UnambiguousBinaryExpr       {$1}
 | B_minus UnambiguousExpr %prec B_uminus {ExprUn(UMinus,$2)}
 ;
 
 AmbiguousExpr:
-  UnambiguousExpr                            {$1}
-| AmbiguousExpr B_semicolon AmbiguousExpr    {RelSeqComp($1,$3)}
-| AmbiguousExpr B_parallelcomp AmbiguousExpr {ExprBin(ParallelComp,$1,$3)}
+  CommaExpr                              {single_out_Nuple $1}
+| AmbiguousExpr B_semicolon CommaExpr    {RelSeqComp($1,$3)}
+| AmbiguousExpr B_parallelcomp CommaExpr {ExprBin(ParallelComp,$1,$3)}
+;
+
+CommaExpr:
+  UnambiguousExpr                   {ExprNuplet([$1])}
+| CommaExpr B_comma UnambiguousExpr {append_to_Nuple $1 $3}
+
+ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
+;
+
+ExprList: CommaExpr {separate_Nuple $1}
 ;
 
 RelImage: /* taken from IRIT */
@@ -1244,30 +1275,21 @@ UnambiguousBinaryExpr:
 | UnambiguousExpr B_totalsurject UnambiguousExpr {ExprBin(TotalSurj, $1, $3)}
 | UnambiguousExpr B_partialbij UnambiguousExpr {ExprBin(PartialBij, $1, $3)}
 | UnambiguousExpr B_bijection UnambiguousExpr {ExprBin(TotalBij, $1, $3)}
+/*
+  N-uples are mostly a binary operator (same priority as other binary
+  operators) but they are handled in a particular way because of some
+  optimizations (representation is list-like rather than tree-like).
+  Removing this optimization would allow "smoothing" the grammar a bit here.
+*/
+
+| UnambiguousExpr B_mapletorpair UnambiguousExpr {
+  try
+    append_to_Nuple $1 $3
+  with
+      Invalid_argument _ -> ExprNuplet([$1;$3])
+}
 ;
 
-UnambiguousNuplet:
-  UnambiguousMapletNuplet {ExprNuplet($1)}
-| ExprListParen           {ExprNuplet($1)}
-;
-
-UnambiguousMapletNuplet:
-  UnambiguousExpr B_mapletorpair UnambiguousExpr         {[$1; $3]}
-| UnambiguousMapletNuplet B_mapletorpair UnambiguousExpr {$1@[$3]}
-;
-
-ExprListParen: B_PARENOPEN ProtectedExprList B_PARENCLOSE {$2}
-;
-
-ProtectedExprList:
-  AmbiguousExpr                           {[$1]}
-| ProtectedExprList B_comma AmbiguousExpr {$1@[$3]}
-;
-
-UnprotectedExprList:
-  UnambiguousExpr                             {[$1]}
-| UnprotectedExprList B_comma UnambiguousExpr {$1@[$3]}
-;
 
 FunCall:
   DelimitedExpr ExprListParen   {ExprFunCall($1, $2)}
@@ -1284,11 +1306,11 @@ SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}
   programmatically  restrict what is indeed parsed (expr2id)
 */
 SetComprEnumBody:
-  ProtectedExprList B_such Predicate {SetComprPred(List.map expr2id $1,$3)}
-| ProtectedExprList                  {SetCompr($1)}
+  ExprList B_such Predicate {SetComprPred(List.map expr2id $1,$3)}
+| ExprList                  {SetCompr($1)}
 ;
 
-SequenceEnum: B_BRACKOPEN ProtectedExprList B_BRACKCLOSE {$2}
+SequenceEnum: B_BRACKOPEN ExprList B_BRACKCLOSE {$2}
 ;
 
 SetEmpty: B_emptyset {SetEmpty}
