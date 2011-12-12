@@ -62,6 +62,14 @@ let is_forbidden token =
  | _ -> false
 
 
+let rec is_end_of_component lexemes =
+  match lexemes with
+    | [] -> true
+    | B_formatting(_)::others
+    | B_comment(_)::others -> is_end_of_component others
+    | _ -> false
+
+
 (* Separates the given list of lexemes into (no_defs, only_defs) where
    [no_defs] is the given list without all lexemes belonging to
    definitions and [only_defs] is the list of all lexemes belonging to
@@ -78,7 +86,15 @@ let extract_definitions lexemes =
 	then
 	  if is_forbidden head_lexeme
 	  then aux_extract (head_lexeme::no_defs) only_defs false other_lexemes
-	  else aux_extract no_defs (head_lexeme::only_defs) true other_lexemes
+	  else
+	    (* END can appear in definitions, except when it is the END of the
+	       machine: it should be considered a clause then *)
+	    match head_lexeme with
+	      | B_END(_) -> (* look if it's the end of the machine *)
+		if is_end_of_component other_lexemes
+		then aux_extract (head_lexeme::no_defs) only_defs false other_lexemes
+		else aux_extract no_defs (head_lexeme::only_defs) true other_lexemes
+	      | _ -> aux_extract no_defs (head_lexeme::only_defs) true other_lexemes
 	else
 	  match head_lexeme with
 	    | B_DEFINITIONS(_) ->
