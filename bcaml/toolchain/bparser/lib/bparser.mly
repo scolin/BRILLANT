@@ -1038,6 +1038,8 @@ UnambiguousExpr:
 | BasicSets        {ExprSet(SetPredefined($1))}
 | B_bool PredParen {ExprBool($2)}
 
+| UnambiguousNuplet {$1}
+
 | UnambiguousBinaryExpr       {$1}
 | B_minus UnambiguousExpr %prec B_uminus {ExprUn(UMinus,$2)}
 
@@ -1215,9 +1217,7 @@ PointPart: B_point B_PARENOPEN Predicate B_such AmbiguousExpr B_PARENCLOSE {($3,
 ;
 
 UnambiguousBinaryExpr:
-  UnambiguousExpr B_mapletorpair UnambiguousExpr {ExprNuplet($1::[$3])}
-
-| UnambiguousExpr B_plus UnambiguousExpr {ExprBin(Plus,$1,$3)}
+  UnambiguousExpr B_plus UnambiguousExpr {ExprBin(Plus,$1,$3)}
 | UnambiguousExpr B_minus UnambiguousExpr {ExprBin(Minus,$1,$3)}
 | UnambiguousExpr B_mul UnambiguousExpr {ExprBin(Mul,$1,$3)}
 | UnambiguousExpr B_div UnambiguousExpr {ExprBin(Div,$1,$3)}
@@ -1256,17 +1256,27 @@ UnambiguousBinaryExpr:
 | UnambiguousExpr B_bijection UnambiguousExpr {ExprBin(TotalBij, $1, $3)}
 ;
 
+UnambiguousNuplet:
+  UnambiguousMapletNuplet {ExprNuplet($1)}
+| ExprListParen           {ExprNuplet($1)}
+;
+
+UnambiguousMapletNuplet:
+  UnambiguousExpr B_mapletorpair UnambiguousExpr         {[$1; $3]}
+| UnambiguousMapletNuplet B_mapletorpair UnambiguousExpr {$1@[$3]}
+;
+
 ExprListParen: B_PARENOPEN ProtectedExprList B_PARENCLOSE {$2}
 ;
 
 ProtectedExprList:
-  AmbiguousExpr                           {[$1]}
-| AmbiguousExpr B_comma ProtectedExprList {$1::$3}
+  AmbiguousExpr B_comma AmbiguousExpr     {[$1; $3]}
+| ProtectedExprList B_comma AmbiguousExpr {$1@[$3]}
 ;
 
 UnprotectedExprList:
-  UnambiguousExpr                             {[$1]}
-| UnambiguousExpr B_comma UnprotectedExprList {$1::$3}
+  UnambiguousExpr B_comma UnambiguousExpr     {[$1; $3]}
+| UnprotectedExprList B_comma UnambiguousExpr {$1@[$3]}
 ;
 
 VarOrFunCall:
