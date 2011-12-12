@@ -231,10 +231,10 @@ let unclosed expected = parse_error  (expected^" expected")
 
 /*i*/
 
-%start amn substitution expression
+%start amn
 %type <Blast.amn> amn
-%type <Blast.substitution> substitution
-%type <Blast.expr> expression ExprLevel0
+%type <Blast.substitution> Substitution
+%type <Blast.expr> ExprLevel0
 %type <Blast.predicate> Pred PredLevel0
 
 /* Priorities */
@@ -330,18 +330,18 @@ Entity:
 ;
 
 Machine:
-  B_MACHINE MchHead MchClauseList End {Machine($2,$3)}
-| B_MACHINE MchHead End               {Machine($2,[])}
+  B_MACHINE MchHead MchClauseList B_END {Machine($2,$3)}
+| B_MACHINE MchHead B_END               {Machine($2,[])}
 ;
 
 Refinement:
-  B_REFINEMENT MchHead  Refines RefClauseList End {Refinement($2,$3,$4)}
-| B_REFINEMENT MchHead  Refines End               {Refinement($2,$3,[])}
+  B_REFINEMENT MchHead  Refines RefClauseList B_END {Refinement($2,$3,$4)}
+| B_REFINEMENT MchHead  Refines B_END               {Refinement($2,$3,[])}
 ;
 
 Implementation:
-  B_IMPLEMENTATION MchHead Refines ImpClauseList End {Implementation($2,$3,$4)}
-| B_IMPLEMENTATION MchHead Refines End               {Implementation($2,$3,[])}
+  B_IMPLEMENTATION MchHead Refines ImpClauseList B_END {Implementation($2,$3,$4)}
+| B_IMPLEMENTATION MchHead Refines B_END               {Implementation($2,$3,[])}
 ;
 
 Refines: B_REFINES Refined {$2}
@@ -652,15 +652,9 @@ OperationList:
 | Operation                           {[$1]}
 ;
 
-DefBody:
-  ExprParen      {ExprDefBody($1)}
-| SubstDelimited {SubstDefBody($1)}
-| PredParen      {PredDefBody($1)}
-;
-
 DefHead:
-  Identifier                                  {($1, [])}
-| Identifier B_PARENOPEN DefParams ParenClose {($1, $3)}
+  Identifier                                    {($1, [])}
+| Identifier B_PARENOPEN DefParams B_PARENCLOSE {($1, $3)}
 ;
 
 DefParams: VariableList {$1}
@@ -807,9 +801,6 @@ AffectMultiple:
     {let (f,l) = $1 in SubstSetEqualFun(f,l,$3)}
 ;
 
-substitution: Substitution {$1}
-;
-
 Substitution:
 /* Operation body */
   SubstLevel1   {$1}
@@ -852,7 +843,7 @@ SubstSetIn: PrefixVarSimpleList B_setin ExprLevel0 {SubstSetIn($1,$3)}
 
 /* \parsersubsec{Block} */
 
-SubstBlock: Begin Substitution SubstEnd {make_subst (SubstBlock($2)) $3}
+SubstBlock: B_BEGIN Substitution B_END {make_subst (SubstBlock($2)) $3}
 ;
 
 /* \parsersubsec{Skip} */
@@ -862,18 +853,18 @@ SubstSkip: B_SKIP {SubstSkip}
 
 /* \parsersubsec{Pre} */
 
-SubstPre: B_PRE Pred Then Substitution SubstEnd
+SubstPre: B_PRE Pred B_THEN Substitution B_END
   {make_subst (SubstPrecondition($2,$4)) $5}
 ;
 
 /* \parsersubsec{Assert} */
 
-SubstAssert: B_ASSERT Pred Then Substitution End {SubstAssertion($2,$4)}
+SubstAssert: B_ASSERT Pred B_THEN Substitution B_END {SubstAssertion($2,$4)}
 ;
 
 /* \parsersubsec{Choice} */
 
-SubstChoice: B_CHOICE  OrPart  End {SubstChoice($2)}
+SubstChoice: B_CHOICE  OrPart  B_END {SubstChoice($2)}
 ;
 
 OrPart:
@@ -884,54 +875,54 @@ OrPart:
 /* \parsersubsec{IfThenElse} */
 
 SubstIf:
-  B_IF ThenPart B_ELSE Substitution SubstEnd
+  B_IF ThenPart B_ELSE Substitution B_END
     {make_subst (SubstIf($2,Some($4))) $5}
-| B_IF ThenPart End
+| B_IF ThenPart B_END
     {SubstIf($2,None)}
 ;
 
 ThenPart:
-  ThenPart B_ELSIF Pred Then Substitution {$1@[($3,$5)]}
-| Pred Then Substitution                  {[($1,$3)]}
+  ThenPart B_ELSIF Pred B_THEN Substitution {$1@[($3,$5)]}
+| Pred B_THEN Substitution                  {[($1,$3)]}
 ;
 
 /* \parsersubsec{Select} */
 
 SubstSelect:
-  B_SELECT SelectPart B_ELSE Substitution  SubstEnd
+  B_SELECT SelectPart B_ELSE Substitution  B_END
     {make_subst (SubstSelect($2,Some($4))) $5}
-| B_SELECT SelectPart SubstEnd
+| B_SELECT SelectPart B_END
     {make_subst (SubstSelect($2,None)) $3}
 ;
 
 SelectPart:
-  SelectPart B_WHEN Pred Then Substitution {$1@[($3,$5)]}
-| Pred Then Substitution                   {[($1,$3)]}
+  SelectPart B_WHEN Pred B_THEN Substitution {$1@[($3,$5)]}
+| Pred B_THEN Substitution                   {[($1,$3)]}
 ;
 
 /* \parsersubsec{Case} */
 
 SubstCase:
-  B_CASE ExprLevel0 B_OF B_EITHER CasePart End SubstEnd
+  B_CASE ExprLevel0 B_OF B_EITHER CasePart B_END B_END
     {make_subst (SubstCase($2,$5,None)) $7}
-| B_CASE ExprLevel0 B_OF B_EITHER CasePart B_ELSE Substitution End End
+| B_CASE ExprLevel0 B_OF B_EITHER CasePart B_ELSE Substitution B_END B_END
     {SubstCase($2,$5,Some($7))}
 ;
 
 CasePart:
-  CasePart B_OR ExprList Then Substitution {$1@[($3,$5)]}
-| ExprList Then Substitution               {[($1,$3)]}
+  CasePart B_OR ExprList B_THEN Substitution {$1@[($3,$5)]}
+| ExprList B_THEN Substitution               {[($1,$3)]}
 ;
 
 /* \parsersubsec{Any} */
 
-SubstAny: B_ANY VariableList B_WHERE Pred Then Substitution SubstEnd
+SubstAny: B_ANY VariableList B_WHERE Pred B_THEN Substitution B_END
   {make_subst (SubstAny($2,$4,$6)) $7}
 ;
 
 /* \parsersubsec{Let} */
 
-SubstLet: B_LET VariableList B_BE PredLetList B_IN Substitution End
+SubstLet: B_LET VariableList B_BE PredLetList B_IN Substitution B_END
   {SubstLet($2,$4,$6)}
 ;
 
@@ -945,7 +936,7 @@ PredLet: Identifier B_equal ExprLevel0 {mk_PredAtom Equal (ExprId($1)) $3}
 
 /* \parsersubsec{Var} */
 
-SubstVar: B_VAR VarSimpleList B_IN Substitution End {SubstVar($2,$4)}
+SubstVar: B_VAR VarSimpleList B_IN Substitution B_END {SubstVar($2,$4)}
 ;
 
 /* \parsersubsec{While} */
@@ -955,19 +946,14 @@ SubstWhile:
   B_DO Substitution
   B_INVARIANT Pred
   B_VARIANT ExprLevel0
-  SubstEnd
+  B_END
     {make_subst (SubstWhile($2,$4,$8,$6)) $9}
 | B_WHILE Pred
   B_DO Substitution
   B_VARIANT ExprLevel0
   B_INVARIANT Pred
-  SubstEnd
+  B_END
     {make_subst (SubstWhile($2,$4,$6,$8)) $9}
-;
-
-/* \parsersubsec{SubstEnd} */
-
-SubstEnd: B_END {None}
 ;
 
 /* \parsersubsec{Parallel} */
@@ -979,9 +965,6 @@ SubstParallel: Substitution B_parallelcomp Substitution
 /*
 \parsersec{Expressions}\label{gc:expressions}
 */
-
-expression: ExprLevel0 {$1}
-;
 
 Pred: PredLevel0 {$1}
 ;
@@ -1405,7 +1388,7 @@ FunName2Binaire:
 ;
 
 /* (e1, ..., en) */
-ExprListParen: B_PARENOPEN ExprList ParenClose {$2}
+ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
 ;
 
 PointPart: B_point B_PARENOPEN Pred B_such ExprLevel0 B_PARENCLOSE {($3,$5)}
@@ -1488,24 +1471,6 @@ BoolConstant:
 ;
 
 String: B_STRING {ExprString($1)}
-;
-
-/* Error processing (very primitive...) */
-
-End:
-  B_END {$1}
-|       {parse_error  "END expected"}
-;
-
-Begin:
-  B_BEGIN {$1}
-|         {parse_error "BEGIN expected" }
-;
-
-Then: B_THEN {$1}
-;
-
-ParenClose: B_PARENCLOSE {$1}
 ;
 
 %%
