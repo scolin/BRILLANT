@@ -189,8 +189,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <string>  B_domainsubstract
 %token <string>  B_rangesubstract
 %token <string>  B_overrideforward
-%token <string>  B_overridebackward
-%token <string>  B_relprod
+%token <string>  B_directprod
 %token <string>  B_prependseq
 %token <string>  B_appendseq
 %token <string>  B_prefixseq
@@ -239,120 +238,86 @@ let unclosed expected = parse_error  (expected^" expected")
 %type <Blast.expr> expression ExprLevel0
 %type <Blast.predicate> Pred PredLevel0
 
-
 /* Priorities */
 
-%left B_prjone
-%left B_prjtwo
-%left B_setin
+/* %left B_PARENOPEN
+%left B_PARENCLOSE */
 
-%left B_PARENOPEN
-%left B_PARENCLOSE
+/* 0 */
+/* ::, :=, <-- : these are given left-associativity but no priority in the BRM */
+%left B_setin B_simplesubst B_operationsig
 
 /* 10 */
+/* | */
 %left B_such
 
 /* 20 */
-%left B_semicolon
-%left B_simplesubst
-%left B_parallelcomp
+/* ;, || */
+%left B_semicolon B_parallelcomp
 
 /* 30 */
-%left B_double_equal
+/* => */
 %left B_implies
-%left B_equivalence
-
 
 /* 40 */
-%left B_conjonction
-%left B_or
-
-/* 50 */
-%left B_notequal
-%left B_equal
+/* &, or */
+%left B_conjunction B_or
 
 /* 60 */
-%left B_in
-
-/* 80 */
-%left B_prefix
-
-/* 100 */
-%left B_suffixseq
-%left B_appendseq
+/* :, <=>, = : we left out the ":" as a record field */
+%left B_equivalence B_equal
 
 /* 110 */
-%left B_subset
-%left B_notsubset
-%left B_notstrictsubset
-%left B_strictsubset
+/* /<:, /<<:, <:, <<: */
+%left B_notsubset B_notstrictsubset B_subset B_strictsubset
 
 /* 115 */
+/* , */
 %left B_comma
 
+/* 120 */
+/* : */
+%left B_in
+
 /* 125 */
-%left B_relation
-%left B_partialfunc
-%left B_partialsurject
-%left B_partialinject
-%left B_totalinject
-%left B_bijection
-%left B_partialbij
-%left B_totalfunc
-%left B_totalsurject
-
-/* 130 */
-
-/* 140 */
-%left B_intersectionsets
+/* +->, +->>, -->, -->>, <->, >+>, >->, >->>, >+>> : we added partial bijection */
+%left B_partialfunc B_partialsurject B_totalfunc B_totalsurject B_relation B_partialinject B_totalinject B_bijection B_partialbij
 
 /* 160 */
-%left B_unionsets
-%left B_notin
-%left B_relprod
-%left B_cartesianprod
-
-%left B_mapletorpair
-%left B_domainrestrict
-%left B_rangerestrict
-%left B_domainsubstract
-%left B_rangesubstract
-%left B_overrideforward
-%left B_overridebackward
-
-%left B_closure
-%left B_closureone
-%left B_prependseq
-%left B_prefixseq
-
-%left B_less
-%left B_lessorequal
-%left B_greater
-%left B_greaterorequal
+/* ->, /:, /=, /\, /|\, <, <+, <-, <<|, <=, <|, >, ><, >=, \/, \|/, ^, |->, |>, |>> */
+%left B_prependseq B_notin B_notequal B_intersectionsets B_prefixseq B_less B_overrideforward B_appendseq B_domainsubstract B_lessorequal B_domainrestrict B_greater B_directprod B_greaterorequal B_unionsets B_suffixseq B_concatseq B_mapletorpair B_rangerestrict B_rangesubstract
 
 /* 170 */
+/* .. */
 %left B_natsetrange
 
 /* 180 */
-%left B_plus
-%left B_minus
+/* +, - */
+%left B_plus B_minus
 
 /* 190 */
-%left B_mul
-%left B_mod
-%left B_div
+/* *, /, mod */
+%left B_mul, B_div, B_mod
 
 /* 200 */
-%left B_power
+/* ** */
+%right B_power
+
+/* 210 */
+/* -: unary minus, this priority shall only be used in the rules below */
+%nonassoc B_uminus
 
 /* 220 */
-%left B_tilde
+/* . */
 %right B_point
 
+/* 230 */
+/* ~ */
+%left B_tilde
+
 /* 250 */
-%left B_exists
-%left B_forall
-%left B_lambda
+/* !, #, %, ' : "'" for accessing record fields is left-associative, but not present here because we do not support records (yet, at least) */
+%nonassoc B_forall B_exists B_lambda
 
 
 %%
@@ -1237,9 +1202,8 @@ ExprLevel3:
 | DomainSubstract  {$1}
 | RangeSubstract   {$1}
 | OverRideForward  {$1}
-| OverRideBackward {$1}
-| RelProd          {$1}
-| RelProdParallel  {$1}
+| DirectProd       {$1}
+| ParallelProd     {$1}
 | SeqPrepend       {$1}
 | SeqAppend        {$1}
 | SeqPrefix        {$1}
@@ -1323,15 +1287,11 @@ OverRideForward: ExprLevel3 B_overrideforward ExprLevel0
   {ExprBin(OverRideFwd,$1,$3)}
 ;
 
-OverRideBackward: ExprLevel3 B_overridebackward ExprLevel0
-  {ExprBin(OverRideBck,$1,$3)}
-;
-
-RelProd: ExprLevel3 B_relprod ExprLevel0 {ExprBin(RelProd,$1,$3)}
+DirectProd: ExprLevel3 B_directprod ExprLevel0 {ExprBin(RelProd,$1,$3)}
 ;
 
 /* (r1 || r2) */
-RelProdParallel:
+ParallelProd:
   B_PARENOPEN ExprLevel0 B_parallelcomp ExprLevel0 B_PARENCLOSE
     {ExprBin(ParallelComp,$2,$4)}
 ;

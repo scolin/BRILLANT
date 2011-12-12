@@ -3,10 +3,14 @@
 	* Avoir un 'make install' (racine bcaml) complètement opérationnel.
 
 	
-- bgsl: crÃ©er un outil de manipulation de gsl, ajouter trm,prd,...
+- bgsl: créer un outil de manipulation de gsl, ajouter trm,prd,...
 
-- btyper: rÃ©intÃ©grer au blast actuel
+- btyper: réintégrer au blast actuel
 
-- bcaml: gÃ©nÃ©rer des graphes de dÃ©pendances
+- bcaml: créer un protocole de tests unitaires en liaison avec bbench
 
-- bcaml: crÃ©er un protocole de tests unitaires en liaison avec bbench
+- bcaml:
+  - renommer RelProd en DirectProd
+  - renommer overridebackward en override
+  - ASCII suggéré pour CartesianProd : >*<
+  - ASCII supplémentaire pour DirectProd : (><)

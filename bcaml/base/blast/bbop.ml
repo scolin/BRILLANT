@@ -238,7 +238,7 @@ let op2_ascii = function
   | Mod -> "mod"
   | NatSetRange -> ".."
 (* FunName2 *)
-  | CartesianProd -> "><"
+  | CartesianProd -> "*"
   | PartialFunc -> "+->"
   | TotalFunc -> "-->"
   | PartialInj -> ">+>"
@@ -266,7 +266,7 @@ let op2_ascii = function
   | InterSets -> "/\\"
   | UnionSets -> "\\/"
 
-  | RelProd -> ">-<"
+  | RelProd -> "><"
   | ParallelComp -> "||"
   | Image -> "Im"
 

@@ -164,7 +164,7 @@ rule token = parse
   | ">="        {B_greaterorequal(get lexbuf)}
   | "("         {B_PARENOPEN(get lexbuf)}
   | ")"         {B_PARENCLOSE(get lexbuf)}
-  | "><"        {B_cartesianprod(get lexbuf)}
+  | "><"        {B_directprod(get lexbuf)}
   | "+->"       {B_partialfunc(get lexbuf)}
   | "<->"       {B_relation(get lexbuf)}
   | "-->"       {B_totalfunc(get lexbuf)}
@@ -185,8 +185,6 @@ rule token = parse
   | "<<|"       {B_domainsubstract(get lexbuf)}
   | "|>>"       {B_rangesubstract(get lexbuf)}
   | "<+"        {B_overrideforward(get lexbuf)}
-  | "+>"        {B_overridebackward(get lexbuf)}
-  | "(><)"      {B_relprod(get lexbuf)}
   | "^"         {B_concatseq(get lexbuf)}
   | "->"        {B_prependseq(get lexbuf)}
   | "<-"        {B_appendseq(get lexbuf)}
@@ -392,8 +390,7 @@ and string = parse
       | B_domainsubstract(s) -> "B_domainsubstract: " ^ s
       | B_rangesubstract(s) -> "B_rangesubstract: " ^ s
       | B_overrideforward(s) -> "B_overrideforward: " ^ s
-      | B_overridebackward(s) -> "B_overridebackward: " ^ s
-      | B_relprod(s) -> "B_relprod: " ^ s
+      | B_directprod(s) -> "B_directprod: " ^ s
       | B_prependseq(s) -> "B_prependseq: " ^ s
       | B_appendseq(s) -> "B_appendseq: " ^ s
       | B_prefixseq(s) -> "B_prefixseq: " ^ s
