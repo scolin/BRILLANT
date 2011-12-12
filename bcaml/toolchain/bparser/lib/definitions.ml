@@ -1,5 +1,6 @@
 open Bparser
 open Blexemes
+open Blexer
 
 (* This file contains all machinery for handling definitions *)
 
@@ -112,7 +113,7 @@ let shape_of_definition deflexemes =
     | B_double_equal(_) -> true
     | _ -> false
   in
-  match deflexemes with
+  match (remove_meaningless deflexemes) with
     | [] -> Definition_empty
     | [B_STRING(_)] -> Definition_local_inclusion
     | [B_less(_); B_IDENTIFIER(_); B_greater(_)] ->
@@ -135,25 +136,35 @@ let filename_from_definition lexemes =
 let rec finalize_declaration lexemes =
   match lexemes with
     | B_IDENTIFIER(id)::params_or_dbequal -> parse_after_defid params_or_dbequal id.lex_value
+    | B_formatting(_)::good_lexemes
+    | B_comment(_)::good_lexemes -> finalize_declaration good_lexemes
     | _ -> raise (MalformedDefinition("finalize_declaration", lexemes))
 and parse_after_defid lexemes id =
   match lexemes with
     | B_PARENOPEN(_)::params -> parse_def_parameters params id []
     | B_double_equal(_)::body -> parse_def_body lexemes id []
+    | B_formatting(_)::good_lexemes
+    | B_comment(_)::good_lexemes -> parse_after_defid good_lexemes id
     | _ -> raise (MalformedDefinition("parse_after_defid", lexemes))
 (* Careful : the acc_params must be reversed at the end *)
 and parse_def_parameters lexemes id acc_params =
   match lexemes with
     | B_IDENTIFIER(x)::restparams -> bypass_comma restparams id ((x.lex_value)::acc_params)
+    | B_formatting(_)::good_lexemes
+    | B_comment(_)::good_lexemes -> parse_def_parameters good_lexemes id acc_params
     | _ -> raise (MalformedDefinition("parse_def_parameters", lexemes))
 and bypass_comma lexemes id acc_params =
   match lexemes with
     | B_comma(_)::restparams -> parse_def_parameters restparams id acc_params
     | B_PARENCLOSE(_)::dbeq_body -> parse_def_body dbeq_body id (List.rev acc_params)
+    | B_formatting(_)::good_lexemes
+    | B_comment(_)::good_lexemes -> bypass_comma good_lexemes id acc_params
     | _ -> raise (MalformedDefinition("bypass_comma", lexemes))
 and parse_def_body lexemes id params =
   match lexemes with
     | B_double_equal(_)::body -> { name = id; parameters = params; body = body }
+    | B_formatting(_)::good_lexemes
+    | B_comment(_)::good_lexemes -> parse_def_body good_lexemes id params
     | _ -> raise (MalformedDefinition("parse_def_body", lexemes))
 
 (* This function returns several list of lexemes : each list of
@@ -255,9 +266,11 @@ let obtain_definition definition_list name =
    to what the atelierB seems to do
 *)
 let parse_definition_call definition lexemes =
-  let skip_first_paren lexes =
+  let rec skip_first_paren lexes =
     match lexes with
       | (B_PARENOPEN(_))::t -> t
+      | B_formatting(_)::good_lexes
+      | B_comment(_)::good_lexes -> skip_first_paren good_lexes
       | _ -> raise (MalformedDefinitionCall("parse_definition_call: no opening parenthese", lexes))
   in
   let rec aux_parse done_assocs rem_params current_inst enclosing_stack lexes =
@@ -332,7 +345,7 @@ let instanciate_body instanciations lexemes =
   aux_instanciate [] lexemes
 
 (* We found a definition call to expand : we parse the parameters of
-   the definition in the lexemes, in any, and we return the lexemes
+   the definition in the lexemes, if any, and we return the lexemes
    prepended with body of the definition and the parameters
    instanciated *)
 let do_expansion definition lexemes =

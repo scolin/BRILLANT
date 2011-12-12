@@ -29,6 +29,8 @@ let usage_message =
 let filenames=ref []
 let projectnames=ref []
 let lexemization = ref false
+let expansion = ref false
+let remove_comments = ref false
 let dotnames = ref []
 
 let add_filename str=
@@ -70,6 +72,14 @@ let rec args =
    ("--lexemize",
     Arg.Set(lexemization),
     ", \t\t\t debug mode (default to false)")
+     ;
+   ("--expand",
+    Arg.Set(expansion),
+    ", \t\t\t only expand the (definitions of) the component (default to false)")
+     ;
+   ("--remove_comments",
+    Arg.Set(remove_comments),
+    ", \t\t\t when expanding with --expand, remove comments (default to false)")
      ;
    ("--verbose",
     Arg.Set(verbose),
@@ -160,11 +170,18 @@ let lexemize_files () =
   in
   List.iter print_lexemes !filenames
 
+let expand_files () =
+  let expansions = List.map (Parser_lib.expand_file !remove_comments) !filenames in
+  List.iter print_endline expansions
 
 let do_parsing ()=
-  if !lexemization
-  then lexemize_files ()
-  else parse_files ()
+  if !expansion
+  then
+    expand_files ()
+  else
+    if !lexemization
+    then lexemize_files ()
+    else parse_files ()
 
 let _ =
   try

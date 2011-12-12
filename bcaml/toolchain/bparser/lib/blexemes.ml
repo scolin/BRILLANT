@@ -41,3 +41,5 @@ let string_of_lex_info li =
   ^ " "
   ^ " E(l:" ^ (string_of_int (fst li.lex_end))
   ^ ",c:"^ (string_of_int (snd li.lex_end)) ^ ")"
+
+let to_string li = li.lex_value

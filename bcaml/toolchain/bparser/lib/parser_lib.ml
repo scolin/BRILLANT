@@ -37,6 +37,17 @@ let parse_file filename =
   let expanded_lexemes = Definitions.expand local_dir [] lexemes in
   call_parser expanded_lexemes
 
+
+let expand_file remove_comments filename =
+  let local_dir = Filename.dirname filename in
+  let lexemes =
+    if remove_comments then Blexer.remove_comments (Blexer.lexemize_file filename)
+    else Blexer.lexemize_file filename
+  in
+  let expanded_lexemes = Definitions.expand local_dir [] lexemes in
+  Blexer.lexemes_to_string expanded_lexemes
+
+
 let retrieve_ast_from filename =
   (* Error.debug ("Retrieving : " ^ filename);
      if Hashtbl.mem repository filename *)
