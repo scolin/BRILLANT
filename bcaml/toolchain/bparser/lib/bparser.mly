@@ -285,7 +285,8 @@ let unclosed expected = parse_error  (expected^" expected")
 
 /* 180 */
 /* +, - */
-%left B_plus B_minus
+/* The \ notation for set difference is given the same priority as the difference */
+%left B_setminus B_plus B_minus
 
 /* 190 */
 /* *, /, mod */
@@ -1055,7 +1056,9 @@ AmbiguousExpr:
 ;
 
 BinaryExpr:
-  Expression B_plus Expression {ExprBin(Plus,$1,$3)}
+  Expression B_mapletorpair Expression {ExprNuplet($1::[$3])}
+
+| Expression B_plus Expression {ExprBin(Plus,$1,$3)}
 | Expression B_minus Expression {ExprBin(Minus,$1,$3)}
 | Expression B_mul Expression {ExprBin(Mul,$1,$3)}
 | Expression B_div Expression {ExprBin(Div,$1,$3)}
@@ -1079,6 +1082,9 @@ BinaryExpr:
 
 | Expression B_natsetrange Expression {ExprBin(NatSetRange,$1,$3)}
 
+| Expression B_unionsets Expression {ExprBin(UnionSets,$1,$3)}
+| Expression B_intersectionsets Expression {ExprBin(InterSets,$1,$3)}
+| Expression B_setminus Expression {ExprBin(SetMinus,$1,$3)}
 ;
 
 ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
