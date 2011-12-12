@@ -289,7 +289,7 @@ let unclosed expected = parse_error  (expected^" expected")
 
 /* 190 */
 /* *, /, mod */
-%left B_mul, B_div, B_mod
+%left B_mul B_div B_mod
 
 /* 200 */
 /* ** */
@@ -1061,15 +1061,15 @@ ExprLevel2:
 | ExprLevel3     {$1}
 ;
 
-PartialFunc: Expression B_partialfunc Expression
-  {ExprBin(PartialFunc,$1,$3)}
-;
-
 Relation: Expression B_relation Expression {RelSet($1,$3)}
 ;
 
 CartesianProd: Expression B_cartesianprod Expression
   {ExprBin(CartesianProd,$1,$3)}
+;
+
+PartialFunc: Expression B_partialfunc Expression
+  {ExprBin(PartialFunc,$1,$3)}
 ;
 
 TotalFunc: Expression B_totalfunc Expression {ExprBin(TotalFunc,$1,$3)}
