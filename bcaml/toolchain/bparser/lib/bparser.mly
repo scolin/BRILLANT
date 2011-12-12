@@ -784,7 +784,9 @@ FakeFunCall:
 
 OperCall:
   Identifier               {($1,[])}
+| B_PARENOPEN Identifier B_PARENCLOSE {($2,[])}
 | Identifier ExprListParen {($1,$2)}
+| B_PARENOPEN Identifier B_PARENCLOSE ExprListParen {($2,$4)}
 ;
 
 SubstOperCall:
