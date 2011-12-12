@@ -1,4 +1,5 @@
 open Bparser
+open Blexemes
 
 (* This file contains all machinery for handling definitions *)
 
@@ -45,6 +46,7 @@ let is_forbidden token =
  | B_VISIBLE_CONSTANTS(_)  (* Addition wrt the B reference manual (BRM) *)
  | B_HIDDEN_CONSTANTS(_) (* Addition wrt the BRM *)
  | B_CONSTANTS(_)
+ | B_PROPERTIES(_)
  | B_VALUES(_)
  | B_ABSTRACT_VARIABLES(_)
  | B_VARIABLES(_)
@@ -109,14 +111,14 @@ let shape_of_definition deflexemes =
 
 let filename_from_definition lexemes =
   match lexemes with
-    | [B_less(_); B_IDENTIFIER(filename); B_greater(_)] -> filename
-    | [B_STRING(filename)] -> filename
+    | [B_less(_); B_IDENTIFIER(li); B_greater(_)] -> li.lex_value
+    | [B_STRING(li)] -> li.lex_value
     | _ -> raise (MalformedDefinition("filename_from_definition", lexemes))
 
 
 let rec finalize_declaration lexemes =
   match lexemes with
-    | B_IDENTIFIER(id)::params_or_dbequal -> parse_after_defid params_or_dbequal id
+    | B_IDENTIFIER(id)::params_or_dbequal -> parse_after_defid params_or_dbequal id.lex_value
     | _ -> raise (MalformedDefinition("finalize_declaration", lexemes))
 and parse_after_defid lexemes id =
   match lexemes with
@@ -126,7 +128,7 @@ and parse_after_defid lexemes id =
 (* Careful : the acc_params must be reversed at the end *)
 and parse_def_parameters lexemes id acc_params =
   match lexemes with
-    | B_IDENTIFIER(x)::restparams -> bypass_comma restparams id (x::acc_params)
+    | B_IDENTIFIER(x)::restparams -> bypass_comma restparams id ((x.lex_value)::acc_params)
     | _ -> raise (MalformedDefinition("parse_def_parameters", lexemes))
 and bypass_comma lexemes id acc_params =
   match lexemes with
@@ -305,7 +307,7 @@ let instanciate_body instanciations lexemes =
       | [] -> List.rev acc_instanciated
       | (B_IDENTIFIER(x) as h)::t -> begin
 	try
-	  let inst = List.assoc x instanciations in
+	  let inst = List.assoc x.lex_value instanciations in
 	  aux_instanciate ((List.rev inst)@acc_instanciated) t
 	with Not_found -> aux_instanciate (h::acc_instanciated) t
       end
@@ -339,7 +341,7 @@ let expand_definitions definition_list lexemes =
       | [] -> List.rev expanded
       | (B_IDENTIFIER(x) as lex)::other_lexemes -> begin
 	try
-	  let definition = obtain_definition definition_list x in
+	  let definition = obtain_definition definition_list x.lex_value in
 	  let done_expansion = do_expansion definition other_lexemes in
 	  aux_expand expanded done_expansion
 	with Not_found -> aux_expand (lex::expanded) other_lexemes
