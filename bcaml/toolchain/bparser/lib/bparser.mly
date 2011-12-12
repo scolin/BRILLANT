@@ -289,7 +289,8 @@ let unclosed expected = parse_error  (expected^" expected")
 
 /* 190 */
 /* *, /, mod */
-%left B_mul B_div B_mod
+/* The >*< notation for cartesian product is given the same priority as the multiplication */
+%left B_cartesianprod B_mul B_div B_mod
 
 /* 200 */
 /* ** */
@@ -1054,10 +1055,30 @@ AmbiguousExpr:
 ;
 
 BinaryExpr:
-  Expression B_plus Expression {ExprBin(Plus, $1, $3)}
-| Expression B_minus Expression {ExprBin(Minus, $1, $3)}
-| Expression B_mul Expression {ExprBin(Mul, $1, $3)}
-| Expression B_div Expression {ExprBin(Div, $1, $3)}
+  Expression B_plus Expression {ExprBin(Plus,$1,$3)}
+| Expression B_minus Expression {ExprBin(Minus,$1,$3)}
+| Expression B_mul Expression {ExprBin(Mul,$1,$3)}
+| Expression B_div Expression {ExprBin(Div,$1,$3)}
+| Expression B_mod Expression {ExprBin(Mod,$1,$3)}
+
+| Expression B_domainrestrict Expression {ExprBin(DomRestrict,$1,$3)}
+| Expression B_rangerestrict Expression {ExprBin(RanRestrict,$1,$3)}
+| Expression B_domainsubstract Expression {ExprBin(DomSubstract,$1,$3)}
+| Expression B_rangesubstract Expression {ExprBin(RanSubstract,$1,$3)}
+
+| Expression B_overrideforward Expression {ExprBin(OverRideFwd,$1,$3)}
+
+| Expression B_directprod Expression {ExprBin(RelProd,$1,$3)}
+| Expression B_parallelcomp Expression {ExprBin(ParallelComp,$1,$3)}
+
+| Expression B_prependseq Expression {ExprBin(PrependSeq,$1,$3)}
+| Expression B_appendseq Expression {ExprBin(AppendSeq,$1,$3)}
+| Expression B_prefixseq Expression {ExprBin(PrefixSeq,$1,$3)}
+| Expression B_suffixseq Expression {ExprBin(SuffixSeq,$1,$3)}
+| Expression B_concatseq Expression {ExprBin(ConcatSeq,$1,$3)}
+
+| Expression B_natsetrange Expression {ExprBin(NatSetRange,$1,$3)}
+
 ;
 
 ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
