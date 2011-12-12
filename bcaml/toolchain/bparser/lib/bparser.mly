@@ -795,7 +795,7 @@ SubstSequence: Substitution B_semicolon Substitution {SubstSequence($1,$3)}
 
 /* \parsersubsec{SetIn} */
 
-SubstSetIn: IdentifierList B_setin UnambiguousExpr {SubstSetIn($1,$3)}
+SubstSetIn: IdentifierList B_setin AmbiguousExpr {SubstSetIn($1,$3)}
 ;
 
 /* \parsersubsec{Block} */
@@ -1041,9 +1041,9 @@ UnambiguousExpr:
 
 | RelImage         {$1}
 | Inverse          {$1}
-| SequenceEnum	   {ExprSeq(SeqEnum($1))}
 | SetComprEnum	   {ExprSet($1)}
 | SetEmpty         {ExprSet($1)}
+| SequenceEnum	   {ExprSeq(SeqEnum($1))}
 | SeqEmpty         {ExprSeq($1)}
 | UnionQ           {$1}
 | InterQ           {$1}
@@ -1079,10 +1079,10 @@ InverseOrImageAllowed:
 /* TODO (maybe?) : activate | ReservedTrinExpr {$1}*/
 | RelImage         {$1}
 | Inverse          {$1}
+| SeqEmpty         {ExprSeq($1)}
+| SetEmpty         {ExprSet($1)}
 | SequenceEnum	   {ExprSeq(SeqEnum($1))}
 | SetComprEnum	   {ExprSet($1)}
-| SetEmpty         {ExprSet($1)}
-| SeqEmpty         {ExprSeq($1)}
 | UnionQ           {$1}
 | InterQ           {$1}
 | Lambda	   {$1}
@@ -1266,6 +1266,7 @@ UnprotectedExprList:
 VarOrFunCall:
   Identifier                 {ExprId($1)}
 | VarOrFunCall ExprListParen {ExprFunCall($1, $2)}
+| UnambiguousExpr ExprListParen {ExprFunCall($1, $2)}
 ;
 
 SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}
