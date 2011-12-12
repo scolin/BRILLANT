@@ -662,7 +662,7 @@ ValuationList:
 | Valuation                           {[$1]}
 ;
 
-Valuation: VarSimple B_equal Expression {($1,$3)}
+Valuation: Identifier B_equal Expression {($1,$3)}
 ;
 
 SetList:
@@ -686,7 +686,7 @@ SetDef: B_equal {$1}
 SetName: Identifier {$1}
 ;
 
-ElementList: VarSimpleList {$1}
+ElementList: IdentifierList {$1}
 ;
 
 ConstantList:
@@ -699,32 +699,18 @@ VariableList:
 | Variable                      {[$1]}
 ;
 
-Variable: VarSimple {$1}
+Variable: Identifier {$1}
 ;
 
-Constant: PrefixVarSimple {$1}
+Constant: Identifier {$1}
 ;
 
 Identifier: B_IDENTIFIER {Blast_mk.mk_Id $1}
 ;
 
-VarSimple: Identifier {$1}
-;
-
-VarSimpleList:
-  VarSimpleList B_comma VarSimple    {$1@[$3]}
-| VarSimple                          {[$1]}
-;
-
-PrefixVarSimpleList:
-  PrefixVarSimpleList B_comma PrefixVarSimple {$1@[$3]}
-| PrefixVarSimple                             {[$1]}
-;
-
-/* TODO: introduced some changes for using modules.ml, but I might revert that later on, actually (SC) */
-PrefixVarSimple:
-  VarSimple                           {$1}
-| B_PARENOPEN Identifier B_PARENCLOSE {$2}
+IdentifierList:
+  IdentifierList B_comma Identifier {$1@[$3]}
+| Identifier                        {[$1]}
 ;
 
 Operation:
@@ -752,14 +738,14 @@ OperSig:
 */
 
 SimpleFunCall:
-  PrefixVarSimple                        {($1,[])}
-| PrefixVarSimple ExprListParen          {($1,$2)}
+  Identifier                        {($1,[])}
+| Identifier ExprListParen          {($1,$2)}
 | B_PARENOPEN SimpleFunCall B_PARENCLOSE {$2}
 ;
 
 FunCall:
-  PrefixVarSimple               {(ExprId($1),[])}
-| PrefixVarSimple ExprListParen {(ExprId($1),$2)}
+  Identifier               {(ExprId($1),[])}
+| Identifier ExprListParen {(ExprId($1),$2)}
 | FunCall ExprListParen         {let (f,l) = $1 in (ExprFunCall(f,l),$2)}
 ;
 
@@ -774,20 +760,20 @@ Var:
 ;
 
 VarFunCall:
-  PrefixVarSimple ExprListParen {(ExprId $1,$2)}
+  Identifier ExprListParen {(ExprId $1,$2)}
 | FunCall ExprListParen         {(let (f,l) = $1 in ExprFunCall(f,l),$2)}
 ;
 
 /* Regrouping shapes beginning by VarList */
 AffectMultiple:
-  PrefixVarSimpleList B_in PredParen
+  IdentifierList B_in PredParen
     {SubstBecomeSuch($1,$3)}
 
-| PrefixVarSimpleList B_operationsig SimpleFunCall
+| IdentifierList B_operationsig SimpleFunCall
     {let (f,l) = $3 in SubstOperCall($1,f,l)}
 
 /* a,b,c := e1,e2,e3 */
-| PrefixVarSimpleList  B_simplesubst ExprList
+| IdentifierList  B_simplesubst ExprList
     {SubstSetEqualIds($1,$3)}
 
 /* f(x) := e */
@@ -832,7 +818,7 @@ SubstSequence: Substitution B_semicolon Substitution {SubstSequence($1,$3)}
 
 /* \parsersubsec{SetIn} */
 
-SubstSetIn: PrefixVarSimpleList B_setin Expression {SubstSetIn($1,$3)}
+SubstSetIn: IdentifierList B_setin Expression {SubstSetIn($1,$3)}
 ;
 
 /* \parsersubsec{Block} */
@@ -930,7 +916,7 @@ PredLet: Identifier B_equal Expression {mk_PredAtom Equal (ExprId($1)) $3}
 
 /* \parsersubsec{Var} */
 
-SubstVar: B_VAR VarSimpleList B_IN Substitution B_END {SubstVar($2,$4)}
+SubstVar: B_VAR IdentifierList B_IN Substitution B_END {SubstVar($2,$4)}
 ;
 
 /* \parsersubsec{While} */
@@ -987,13 +973,13 @@ PredNot: B_not PredParen {mk_PredNegation $2}
 ;
 
 PredForAll:
-  B_forall VarSimpleList B_point PredParen      {PredForAll($2,$4)}
-| B_forall BrackVarSimpleList B_point PredParen {PredForAll($2,$4)}
+  B_forall IdentifierList B_point PredParen      {PredForAll($2,$4)}
+| B_forall BrackIdentifierList B_point PredParen {PredForAll($2,$4)}
 ;
 
 PredExists:
-  B_exists VarSimpleList B_point PredParen      {PredExists($2,$4)}
-| B_exists BrackVarSimpleList B_point PredParen {PredExists($2,$4)}
+  B_exists IdentifierList B_point PredParen      {PredExists($2,$4)}
+| B_exists BrackIdentifierList B_point PredParen {PredExists($2,$4)}
 ;
 
 PredParen: B_PARENOPEN Predicate B_PARENCLOSE {$2}
@@ -1376,25 +1362,25 @@ PointPart: B_point B_PARENOPEN Predicate B_such Expression B_PARENCLOSE {($3,$5)
 ;
 
 UnionQ:
-  B_UNION BrackVarSimpleList PointPart
+  B_UNION BrackIdentifierList PointPart
     {let (p,e) = $3 in ExprSet(SetUnionQ($2, p, e))}
 | B_UNION Identifier PointPart
     {let (p,e) = $3 in ExprSet(SetUnionQ([$2], p, e))}
 ;
 
 InterQ:
-  B_INTER BrackVarSimpleList PointPart
+  B_INTER BrackIdentifierList PointPart
     {let (p,e) = $3 in ExprSet(SetInterQ($2, p, e))}
 | B_INTER Identifier PointPart
     {let (p,e) = $3 in ExprSet(SetInterQ([$2], p, e))}
 ;
 
 GeneralSum:
-  B_SIGMA BrackVarSimpleList PointPart {let (p,e) = $3 in ExprSIGMA($2,p,e)}
-| B_SIGMA VarSimple PointPart          {let (p,e) = $3 in ExprSIGMA([$2],p,e)}
+  B_SIGMA BrackIdentifierList PointPart {let (p,e) = $3 in ExprSIGMA($2,p,e)}
+| B_SIGMA Identifier PointPart          {let (p,e) = $3 in ExprSIGMA([$2],p,e)}
 ;
 
-GeneralProd: B_PI BrackVarSimpleList PointPart
+GeneralProd: B_PI BrackIdentifierList PointPart
   {let (p,e) = $3 in ExprPI($2,p,e)}
 ;
 
@@ -1405,9 +1391,8 @@ SetComprEnum: B_CURLYOPEN SetComprBody B_CURLYCLOSE {$2}
 ;
 
 Lambda:
-  B_lambda VarSimpleList PointPart      {let (p,e) = $3 in ExprLambda($2,p,e)}
-
-| B_lambda BrackVarSimpleList PointPart {let (p,e) = $3 in ExprLambda($2,p,e)}
+  B_lambda IdentifierList PointPart      {let (p,e) = $3 in ExprLambda($2,p,e)}
+| B_lambda BrackIdentifierList PointPart {let (p,e) = $3 in ExprLambda($2,p,e)}
 ;
 
 Naturals:
@@ -1436,7 +1421,7 @@ SetComprBody:
 | ExprList                  {SetCompr($1)}
 ;
 
-BrackVarSimpleList: B_PARENOPEN VarSimpleList B_PARENCLOSE {$2}
+BrackIdentifierList: B_PARENOPEN IdentifierList B_PARENCLOSE {$2}
 ;
 
 Number:
