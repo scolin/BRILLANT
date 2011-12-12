@@ -382,6 +382,14 @@ rule token = parse
       }
   |['0'-'9']+	{B_NUMBER(get lexbuf)}
   | eof         {EOF}
+  | _           { let c = get lexbuf in
+		  Error.error (
+		    "Illegal character line "
+		    ^ (string_of_int (fst c.lex_beginning)) ^ " column "
+		    ^ (string_of_int (snd c.lex_beginning)) ^ ": "
+		    ^ c.lex_value
+		  )
+		}
 
 and comment = parse
   | [^ '\n']  {advance_contextual_lexeme lexbuf; comment lexbuf}
