@@ -15,13 +15,10 @@ let expr2id = function
   | _ -> parse_error ("identifier expected")
 
 
-let rec exprSequence_to_exprList es = [es]
-
-let exprSequence_to_Nuplet es =
-  match (exprSequence_to_exprList es) with
-  | [x] -> x
-  | [] -> failwith "exprSequence_to_Nuplet internal error\n"
-  | l -> ExprNuplet l
+let tolerate_parentheses e =
+  match e with
+    | [ExprParen(ExprNuplet(x))] -> List.map expr2id x
+    | _ -> List.map expr2id e
 
 
 let append_to_Nuple es e =
@@ -535,6 +532,7 @@ ImpParams: ExprListParen {$1}
 PrefixMachineNameList:
   PrefixMachineNameList B_comma PrefixMachineName {$1@[$3]}
 | PrefixMachineName                               {[$1]}
+| B_PARENOPEN PrefixMachineName B_PARENCLOSE      {[$2]}
 ;
 
 PrefixMachineName: Identifier {$1}
@@ -559,7 +557,9 @@ PromotedList:
 | Promoted                      {[$1]}
 ;
 
-Promoted: Identifier {$1}
+Promoted:
+  Identifier {$1}
+| B_PARENOPEN Identifier B_PARENCLOSE {$2}
 ;
 
 /*
@@ -1313,7 +1313,7 @@ SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}
   programmatically  restrict what is indeed parsed (expr2id)
 */
 SetComprEnumBody:
-  ExprList B_such Predicate {SetComprPred(List.map expr2id $1,$3)}
+  ExprList B_such Predicate {SetComprPred((tolerate_parentheses $1),$3)}
 | ExprList                  {SetCompr($1)}
 ;
 
