@@ -235,7 +235,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %type <Blast.amn> amn
 %type <Blast.substitution> Substitution
 %type <Blast.expr> ExprLevel0
-%type <Blast.predicate> Pred PredLevel0
+%type <Blast.predicate> Predicate
 
 /* Priorities */
 
@@ -462,7 +462,7 @@ ImpClause:
 /*
 \parsersubsec{CONSTRAINTS}
 */
-Constraints: B_CONSTRAINTS Pred {Constraints $2}
+Constraints: B_CONSTRAINTS Predicate {Constraints $2}
 ;
 
 /*
@@ -585,7 +585,7 @@ ConstantsConcrete: B_CONCRETE_CONSTANTS VariableList {ConstantsConcrete($2)}
 \parsersubsec{PROPERTIES}
 */
 
-Properties: B_PROPERTIES Pred {Properties($2)}
+Properties: B_PROPERTIES Predicate {Properties($2)}
 ;
 
 /*
@@ -614,7 +614,7 @@ VariablesAbstract: B_ABSTRACT_VARIABLES VariableList {VariablesAbstract($2)}
 Invariant: B_INVARIANT InvariantPredicate {Invariant($2)}
 ;
 
-InvariantPredicate: Pred {$1}
+InvariantPredicate: Predicate {$1}
 ;
 
 /*
@@ -625,8 +625,8 @@ Assertions: B_ASSERTIONS AssertionList {Assertions($2)}
 ;
 
 AssertionList:
-  AssertionList B_semicolon Pred {$1@[$3]}
-| Pred                           {[$1]}
+  AssertionList B_semicolon Predicate {$1@[$3]}
+| Predicate                           {[$1]}
 ;
 
 /*
@@ -853,13 +853,13 @@ SubstSkip: B_SKIP {SubstSkip}
 
 /* \parsersubsec{Pre} */
 
-SubstPre: B_PRE Pred B_THEN Substitution B_END
+SubstPre: B_PRE Predicate B_THEN Substitution B_END
   {make_subst (SubstPrecondition($2,$4)) $5}
 ;
 
 /* \parsersubsec{Assert} */
 
-SubstAssert: B_ASSERT Pred B_THEN Substitution B_END {SubstAssertion($2,$4)}
+SubstAssert: B_ASSERT Predicate B_THEN Substitution B_END {SubstAssertion($2,$4)}
 ;
 
 /* \parsersubsec{Choice} */
@@ -882,8 +882,8 @@ SubstIf:
 ;
 
 ThenPart:
-  ThenPart B_ELSIF Pred B_THEN Substitution {$1@[($3,$5)]}
-| Pred B_THEN Substitution                  {[($1,$3)]}
+  ThenPart B_ELSIF Predicate B_THEN Substitution {$1@[($3,$5)]}
+| Predicate B_THEN Substitution                  {[($1,$3)]}
 ;
 
 /* \parsersubsec{Select} */
@@ -896,8 +896,8 @@ SubstSelect:
 ;
 
 SelectPart:
-  SelectPart B_WHEN Pred B_THEN Substitution {$1@[($3,$5)]}
-| Pred B_THEN Substitution                   {[($1,$3)]}
+  SelectPart B_WHEN Predicate B_THEN Substitution {$1@[($3,$5)]}
+| Predicate B_THEN Substitution                   {[($1,$3)]}
 ;
 
 /* \parsersubsec{Case} */
@@ -916,7 +916,7 @@ CasePart:
 
 /* \parsersubsec{Any} */
 
-SubstAny: B_ANY VariableList B_WHERE Pred B_THEN Substitution B_END
+SubstAny: B_ANY VariableList B_WHERE Predicate B_THEN Substitution B_END
   {make_subst (SubstAny($2,$4,$6)) $7}
 ;
 
@@ -942,16 +942,16 @@ SubstVar: B_VAR VarSimpleList B_IN Substitution B_END {SubstVar($2,$4)}
 /* \parsersubsec{While} */
 
 SubstWhile:
-  B_WHILE Pred
+  B_WHILE Predicate
   B_DO Substitution
-  B_INVARIANT Pred
+  B_INVARIANT Predicate
   B_VARIANT ExprLevel0
   B_END
     {make_subst (SubstWhile($2,$4,$8,$6)) $9}
-| B_WHILE Pred
+| B_WHILE Predicate
   B_DO Substitution
   B_VARIANT ExprLevel0
-  B_INVARIANT Pred
+  B_INVARIANT Predicate
   B_END
     {make_subst (SubstWhile($2,$4,$6,$8)) $9}
 ;
@@ -966,35 +966,58 @@ SubstParallel: Substitution B_parallelcomp Substitution
 \parsersec{Expressions}\label{gc:expressions}
 */
 
-Pred: PredLevel0 {$1}
-;
-
-PredLevel0:
+Predicate:
   PredImplies {$1}
-| PredLevel1  {$1}
+| PredAnd     {$1}
+| PredOr      {$1}
+| PredEquiv   {$1}
+| PredNot     {$1}
+| PredForAll  {$1}
+| PredExists  {$1}
+| PredParen   {PredParen($1)} (* This brings some syntactic information into the AST *)
+| PredAtom    {$1}
+
+PredImplies: Predicate B_implies Predicate {mk_PredBin Implies $1 $3}
 ;
 
-PredImplies: PredLevel0 B_implies PredLevel1 {mk_PredBin Implies $1 $3}
+PredAnd: Predicate B_conjunction Predicate {mk_PredBin And $1 $3}
 ;
 
-PredLevel1:
-  PredAnd    {$1}
-| PredOr     {$1}
-| PredLevel2 {$1}
+PredOr: Predicate B_or Predicate {mk_PredBin Ou $1 $3}
 ;
 
-PredAnd: PredLevel1 B_conjunction PredLevel2 {mk_PredBin And $1 $3}
+PredEquiv: Predicate B_equivalence Predicate {mk_PredBin Equiv $1 $3}
 ;
 
-PredOr: PredLevel1 B_or PredLevel2 {mk_PredBin Ou $1 $3}
+PredNot: B_not PredParen {mk_PredNegation $2}
 ;
 
+PredForAll:
+  B_forall VarSimpleList B_point PredParen      {PredForAll($2,$4)}
+| B_forall BrackVarSimpleList B_point PredParen {PredForAll($2,$4)}
+;
 
-PredLevel2:
-  SetMembership {$1}
-| PredEqual     {$1}
-| PredEquiv     {$1}
-| PredLevel3    {$1}
+PredExists:
+  B_exists VarSimpleList B_point PredParen      {PredExists($2,$4)}
+| B_exists BrackVarSimpleList B_point PredParen {PredExists($2,$4)}
+;
+
+PredParen: B_PARENOPEN Predicate B_PARENCLOSE {$2}
+;
+
+PredAtom:
+  SetMembership    {$1}
+| NotSetMembership {$1}
+| Subset           {$1}
+| NotSubset        {$1}
+| StrictSubset     {$1}
+| NotStrictSubset  {$1}
+| PredEqual        {$1}
+| PredNotEqual     {$1}
+| LessThan         {$1}
+| LessThanEqual    {$1}
+| GreaterThan      {$1}
+| GreaterThanEqual {$1}
 ;
 
 SetMembership: ExprLevel0  B_in  ExprLevel0
@@ -1002,28 +1025,8 @@ SetMembership: ExprLevel0  B_in  ExprLevel0
 /* See the similar rule for x,y,z := E */
 ;
 
-PredEqual: ExprLevel0 B_equal ExprLevel0 {mk_PredAtom Equal $1 $3}
-;
-
-PredEquiv: PredLevel2 B_equivalence PredLevel3 {mk_PredBin Equiv $1 $3}
-;
-
-PredLevel3:
-  Subset           {$1}
-| NotSubset        {$1}
-| StrictSubset     {$1}
-| NotStrictSubset  {$1}
-| NotSetMembership {$1}
-| PredNotEqual     {$1}
-| LessThan         {$1}
-| LessThanEqual    {$1}
-| GreaterThan      {$1}
-| GreaterThanEqual {$1}
-| PredNot          {$1}
-| PredForAll       {$1}
-| PredExists       {$1}
-| PredParen        {PredParen($1)}
-
+NotSetMembership: ExprLevel0 B_notin ExprLevel0
+  {mk_PredAtom NotIn (exprSequence_to_Nuplet $1) $3}
 ;
 
 Subset: ExprLevel0 B_subset ExprLevel0 {mk_PredAtom SubSet $1 $3}
@@ -1040,8 +1043,7 @@ NotStrictSubset: ExprLevel0 B_notstrictsubset ExprLevel0
   {mk_PredAtom NotStrictSubSet $1 $3}
 ;
 
-NotSetMembership: ExprLevel0 B_notin ExprLevel0
-  {mk_PredAtom NotIn (exprSequence_to_Nuplet $1) $3}
+PredEqual: ExprLevel0 B_equal ExprLevel0 {mk_PredAtom Equal $1 $3}
 ;
 
 PredNotEqual: ExprLevel0 B_notequal ExprLevel0 {mk_PredAtom NotEqual $1 $3}
@@ -1061,18 +1063,6 @@ GreaterThanEqual: ExprLevel0 B_greaterorequal ExprLevel0
   {mk_PredAtom GreaterEqual $1 $3}
 ;
 
-PredNot: B_not PredLevel3 {mk_PredNegation $2}
-;
-
-PredForAll:
-  B_forall VarSimpleList B_point PredParen      {PredForAll($2,$4)}
-| B_forall BrackVarSimpleList B_point PredParen {PredForAll($2,$4)}
-;
-
-PredExists:
-  B_exists VarSimpleList B_point PredParen      {PredExists($2,$4)}
-| B_exists BrackVarSimpleList B_point PredParen {PredExists($2,$4)}
-;
 
 ExprLevel0:
   BoolEvaluation {$1}
@@ -1133,9 +1123,6 @@ PartialBij: ExprLevel0 B_partialbij ExprLevel0 {ExprBin(PartialBij,$1,$3)}
 ;
 
 ExprParen: B_PARENOPEN ExprLevel0 B_PARENCLOSE {ExprParen($2)}
-;
-
-PredParen: B_PARENOPEN Pred B_PARENCLOSE {$2}
 ;
 
 ExprLevel3:
@@ -1391,7 +1378,7 @@ FunName2Binaire:
 ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
 ;
 
-PointPart: B_point B_PARENOPEN Pred B_such ExprLevel0 B_PARENCLOSE {($3,$5)}
+PointPart: B_point B_PARENOPEN Predicate B_such ExprLevel0 B_PARENCLOSE {($3,$5)}
 ;
 
 UnionQ:
@@ -1451,8 +1438,8 @@ ExprList:
 ;
 
 SetComprBody:
-  ExprList B_such Pred {SetComprPred(List.map expr2id $1,$3)}
-| ExprList             {SetCompr($1)}
+  ExprList B_such Predicate {SetComprPred(List.map expr2id $1,$3)}
+| ExprList                  {SetCompr($1)}
 ;
 
 BrackVarSimpleList: B_PARENOPEN VarSimpleList B_PARENCLOSE {$2}
