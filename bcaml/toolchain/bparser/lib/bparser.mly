@@ -253,6 +253,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <Blexemes.lex_info>  B_infix
 
 %token <Blexemes.lex_info>  B_BOOL
+%token <Blexemes.lex_info>  B_STRINGS
 
 /*i*/
 
@@ -1393,7 +1394,7 @@ BasicSets:
 | B_NATURALONE   {NATURAL1}
 | B_INTEGER      {INTEGER}
 | B_BOOL         {BOOL}
-/* TODO : STRING is missing */
+| B_STRINGS      {STRING}
 ;
 
 %%

@@ -117,6 +117,7 @@
     "DO",                B_DO(default_info "DO");
     "VARIANT",           B_VARIANT(default_info "VARIANT");
     "BOOL",              B_BOOL(default_info "BOOL");
+    "STRING",            B_STRINGS(default_info "STRING");
     "NAT",               B_NAT(default_info "NAT");
     "NAT1",              B_NATONE(default_info "NAT1");
     "NATURAL",           B_NATURAL(default_info "NATURAL");
@@ -256,6 +257,7 @@
       | B_DO(li) -> B_DO(super_impose_position li linfo)
       | B_VARIANT(li) -> B_VARIANT(super_impose_position li linfo)
       | B_BOOL(li) -> B_BOOL(super_impose_position li linfo)
+      | B_STRINGS(li) -> B_STRINGS(super_impose_position li linfo)
       | B_NAT(li) -> B_NAT(super_impose_position li linfo)
       | B_NATONE(li) -> B_NATONE(super_impose_position li linfo)
       | B_NATURAL(li) -> B_NATURAL(super_impose_position li linfo)
@@ -651,6 +653,7 @@ let string_of_lexeme lexeme =
     | B_right(s) -> "B_right: " ^ (string_of_lex_info s)
     | B_infix(s) -> "B_infix: " ^ (string_of_lex_info s)
     | B_BOOL(s) -> "B_BOOL: " ^ (string_of_lex_info s)
+    | B_STRINGS(s) -> "B_STRINGS: " ^ (string_of_lex_info s)
 
 
 let string_of_lexemes lexemes =
@@ -857,7 +860,8 @@ let lexeme_to_string lexeme =
     | B_left(s)
     | B_right(s)
     | B_infix(s)
-    | B_BOOL(s) -> Blexemes.to_string s
+    | B_BOOL(s)
+    | B_STRINGS(s) -> Blexemes.to_string s
     | EOF -> ""
     | B_comment(s) -> "/*" ^ (Blexemes.to_string s) ^ "*/"
     | B_STRING(s) -> "\"" ^ (Blexemes.to_string s) ^ "\""
