@@ -298,7 +298,7 @@ and
     scope_alpha_list scope_clause scope_env sorted_clauses
 and
   scope_head scope_env = 
-  function (id,ids) as c  ->
+  function (id,ids) ->
 (* if the machine is prefixed, we add the prefix to the known modules, so that
    prefixed variables/operations are correctly scoped. When dealing with
    included prefixed machines, as the scope_dec_id_module first attempt to
@@ -388,22 +388,22 @@ and
 	  scope_alpha_list scope_set scope_env setlist
         in 
 	  (Sets(slist),scope_env_new)
-    | ConstantsConcrete(ids) as cl -> 
+    | ConstantsConcrete(ids) -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (ConstantsConcrete(newids), newscope)
-    | ConstantsAbstract(ids) as cl -> 
+    | ConstantsAbstract(ids) -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (ConstantsAbstract(newids), newscope)
-    | ConstantsHidden(ids) as cl -> 
+    | ConstantsHidden(ids) -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (ConstantsHidden(newids), newscope)
-    | VariablesConcrete(ids) as cl -> 
+    | VariablesConcrete(ids) -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (VariablesConcrete(newids), newscope)
-    | VariablesAbstract(ids) as cl -> 
+    | VariablesAbstract(ids) -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (VariablesAbstract(newids), newscope)
-    | VariablesHidden(ids) as cl -> 
+    | VariablesHidden(ids) -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (VariablesHidden(newids), newscope)
 (*MG    | Events(_) -> raise (Error.Not_implemented("bscoping:scope_clause:Events")) *)

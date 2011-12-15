@@ -139,8 +139,6 @@ and
     replace_subst x e subst=
   match subst with
   | SubstOperCall(ids,id,exprlist) ->
-      let fc=funCall_from subst in
-      let varlist=varlist_from subst in
       mk_SubstOperCall 
 	ids
         id

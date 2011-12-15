@@ -824,7 +824,6 @@ let buildProject machinesList=
     in
     let projectNamegraph=List.fold_left Bgraph.merge Bgraph.emptyGraph machines_graphs in
     let withRenamings=addRenamesLinks projectNamegraph in
-    let startContext=Benv.scope_env_basic in
     let rootName=
       if withRenamings=[]
       then 
