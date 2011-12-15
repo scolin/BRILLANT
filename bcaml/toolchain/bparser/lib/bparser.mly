@@ -1147,6 +1147,7 @@ AmbiguousExpr:
 CommaExpr:
   UnambiguousExpr                   {ExprNuplet([$1])}
 | CommaExpr B_comma UnambiguousExpr {append_to_Nuple $1 $3}
+;
 
 ExprListParen: B_PARENOPEN ExprList B_PARENCLOSE {$2}
 ;
@@ -1331,10 +1332,8 @@ UnambiguousBinaryExpr:
 }
 ;
 
-
-FunCall:
-  DelimitedExpr ExprListParen   {ExprFunCall($1, $2)}
-| FunCall ExprListParen         {ExprFunCall($1, $2)}
+/* TODO: change ExprFunCall so that its argument is just an expr (not a list) */
+FunCall: DelimitedExpr B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprFunCall($1, [$3])}
 ;
 
 SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}
