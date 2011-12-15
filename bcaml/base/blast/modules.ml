@@ -345,6 +345,8 @@ module Mod_typing
           then error "type components do not match"
       | (Module_sig(_, mty1), Module_sig(_, mty2)) ->
           modtype_match env mty1 (Mod.subst_modtype mty2 subst)
+      | (_, _) ->
+	  error "specification mismatch"
     and typedecl_match env id decl1 decl2 =
       CT.kind_match env decl1.kind decl2.kind &&
       (match (decl1.manifest, decl2.manifest) with
@@ -451,6 +453,8 @@ module Mod_typing
           then error "kind mismatch in type definition";
           (Type_sig(id, {kind = kind; manifest = Some typ}),
            Ident.name id :: seen)
+      | _ ->
+	  error "names unsupported for \"open\" definitions"
   end
 
 (* Generic ``scoping'' pass for the module language.
@@ -578,4 +582,6 @@ module ModScoping
       | Module_str(id, m) :: rem ->
           Module_str(id, scope_module sc m) ::
           scope_structure (Scope.enter_module id sc) rem
+      | Open_str(_) :: _ ->
+	  error "scoping unsupported for \"open\""
   end
