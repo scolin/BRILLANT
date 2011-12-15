@@ -593,6 +593,11 @@ and
         (ExprFunCall(fst(scope_expr scope_env expr),
 		     fst(scope_alpha_list scope_expr scope_env exprlist)),
 	 scope_env)
+    | ExprTrin(op3,expr1,expr2,expr3) ->
+        (ExprTrin(op3,fst(scope_expr scope_env expr1),
+		 fst(scope_expr scope_env expr2),
+		 fst(scope_expr scope_env expr3)),
+	 scope_env)
     | ExprBin(op2,expr1,expr2) ->
         (ExprBin(op2,fst(scope_expr scope_env expr1),
 		 fst(scope_expr scope_env expr2)),

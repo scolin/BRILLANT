@@ -101,6 +101,7 @@ type op1 =
   | FncRel
   | Tree
   | Btree
+  | Bin1 (* the unary shape of the bin() operator *)
   | Left
   | Right
   | Infix
@@ -163,11 +164,17 @@ type op2 =
   | Prj2
 
 
+  | Consconst
   | Rank
   | Father
   | SubTree
   | Arity
-      ;;
+
+
+type op3 =
+  | Son
+  | Bin3 (* the ternary shape of the bin() operator *)
+
 
 (* *)
 let affixe op =
@@ -176,7 +183,6 @@ let affixe op =
     Dom | Ran | Pow | PowOne | Fin | FinOne | Min | Max
     -> Affix.Prefix
   | _ -> Affix.Infix
-        ;;
 (* *)
 
 let op1_ascii = function
@@ -210,6 +216,7 @@ let op1_ascii = function
 
   | Tree -> "tree"
   | Btree -> "btree"
+  | Bin1 -> "bin"
   | Left -> "left"
   | Right -> "right"
   | Infix -> "infix"
@@ -276,12 +283,16 @@ let op2_ascii = function
   | Prj1 -> "prj1"
   | Prj2 -> "prj2"
 
+  | Consconst -> "consconst"
   | Rank -> "rank"
   | Father -> "father"
   | SubTree -> "subtree"
   | Arity -> "arity"
 
-        ;;
+let op3_ascii = function
+  | Son -> "son"
+  | Bin3 -> "bin"
+
         
 let op1_name = function
   | Closure -> "Closure"
@@ -314,6 +325,7 @@ let op1_name = function
         
   | Tree -> "Tree"
   | Btree -> "Btree"
+  | Bin1 -> "Bin1"
   | Left -> "Left"
   | Right -> "Right"
   | Infix -> "Infix"
@@ -379,12 +391,16 @@ let op2_name = function
   | Prj1 -> "PrjOne"
   | Prj2 -> "PrjTwo"
 
+  | Consconst -> "Consconst"
   | Rank -> "Rank"
   | Father -> "Father"
   | SubTree -> "SubTree"
   | Arity -> "Arity"
 
 
+let op3_name = function
+    Son -> "Son"
+  | Bin3 -> "Bin3"
 
 
 (*i

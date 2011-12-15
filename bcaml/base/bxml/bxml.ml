@@ -74,6 +74,8 @@ let rec expr expression =
       balise (Bbop.op1_name op) [] [(expr_top expr1)]
   | ExprBin(op,expr1,expr2) ->
       balise (Bbop.op2_name op) [] [(expr_top expr1);(expr_top expr2)]
+  | ExprTrin(op,expr1,expr2,expr3) ->
+      balise (Bbop.op3_name op) [] [(expr_top expr1);(expr_top expr2);(expr_top expr3)]
 (*MG
   | ExprSequence(expr1,expr2) ->
       balise "ExprSequence" [] [(expr_top expr1);(expr_top expr2)]

@@ -235,6 +235,7 @@ let unclosed expected = parse_error  (expected^" expected")
 
 %token <Blexemes.lex_info>  B_tree
 %token <Blexemes.lex_info>  B_btree
+%token <Blexemes.lex_info>  B_consconst
 %token <Blexemes.lex_info>  B_top
 %token <Blexemes.lex_info>  B_sons
 %token <Blexemes.lex_info>  B_prefix
@@ -243,8 +244,10 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <Blexemes.lex_info>  B_mirror
 %token <Blexemes.lex_info>  B_rank
 %token <Blexemes.lex_info>  B_father
+%token <Blexemes.lex_info>  B_son
 %token <Blexemes.lex_info>  B_subtree
 %token <Blexemes.lex_info>  B_arity
+%token <Blexemes.lex_info>  B_bin
 %token <Blexemes.lex_info>  B_left
 %token <Blexemes.lex_info>  B_right
 %token <Blexemes.lex_info>  B_infix
@@ -1077,7 +1080,7 @@ DelimitedExpr:
 
 | ReservedUnExpr   {$1}
 | ReservedBinExpr  {$1}
-/* TODO : activate | ReservedTrinExpr {$1}*/
+| ReservedTrinExpr {$1}
 
 | RelImage         {$1}
 | Inverse          {$1}
@@ -1213,6 +1216,7 @@ ReservedUnary:
 | B_sizet   {SizeT}
 | B_mirror  {Mirror}
 
+| B_bin     {Bin1}
 | B_left    {Left}
 | B_right   {Right}
 | B_infix   {Infix}
@@ -1233,21 +1237,20 @@ ReservedBinary:
 | B_prjone      {Prj1}
 | B_prjtwo      {Prj2}
 
-/* TODO : add constconst */
+| B_consconst   {Consconst}
 | B_rank        {Rank}
 | B_father      {Father}
 | B_subtree     {SubTree}
 | B_arity       {Arity}
 ;
 
-/* TODO : activate
 ReservedTrinExpr: ReservedTrinary B_PARENOPEN UnambiguousExpr B_comma UnambiguousExpr B_comma UnambiguousExpr B_PARENCLOSE {ExprTrin($1,$3,$5,$7)}
 ;
 
 ReservedTrinary:
 | B_son {Son}
+| B_bin {Bin3}
 ;
-*/
 
 UnionQ:
   B_UNION BrackIdentifierList PointPart {let (p,e) = $3 in ExprSet(SetUnionQ($2, p, e))}

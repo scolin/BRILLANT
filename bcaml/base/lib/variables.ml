@@ -37,6 +37,15 @@ let rec vars_expr vartype expr=
 	    Idset.union (vars_expr vartype e1) (vars_expr vartype e2) 
 	| Modified -> Idset.empty
       end
+  | ExprTrin(_,e1, e2, e3) ->
+      begin
+	match vartype with
+	| Free | Bound | All -> 
+	    Idset.union
+	      (Idset.union (vars_expr vartype e1) (vars_expr vartype e2))
+	      (vars_expr vartype e3)
+	| Modified -> Idset.empty
+      end
   | ExprParen(e) ->
       begin
 	match vartype with

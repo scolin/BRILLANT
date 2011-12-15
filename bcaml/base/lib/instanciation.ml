@@ -44,6 +44,8 @@ let rec replace_expr x e expression=
       ExprUn(op, replace_expr x e e1)
   | ExprBin(op,e1,e2) ->
       ExprBin(op, replace_expr x e e1, replace_expr x e e2 )
+  | ExprTrin(op,e1,e2, e3) ->
+      ExprTrin(op, replace_expr x e e1, replace_expr x e e2, replace_expr x e e3)
   | ExprParen(exp) ->
       ExprParen(replace_expr x e exp)   
   | ExprId(i) ->
@@ -306,6 +308,8 @@ let rec id_subst_expr x y expression=
 	ExprUn(op, id_subst_expr x y e1)
     | ExprBin(op,e1,e2) ->
 	ExprBin(op, id_subst_expr x y e1, id_subst_expr x y e2 )
+    | ExprTrin(op,e1,e2,e3) ->
+	ExprTrin(op, id_subst_expr x y e1, id_subst_expr x y e2, id_subst_expr x y e3)
     | ExprParen(exp) ->
 	ExprParen(id_subst_expr x y exp)   
     | ExprId(i) ->
@@ -1051,6 +1055,11 @@ and
 and
     map_expr map_id st_table rename_list expr =
   match expr with
+  | ExprTrin(op,expr1,expr2,expr3) -> 
+      ExprTrin(op,
+              map_expr map_id st_table rename_list expr1,
+	      map_expr map_id st_table rename_list expr2,
+	      map_expr map_id st_table rename_list expr3)
   | ExprBin(op,expr1,expr2) -> 
       ExprBin(op,
               map_expr map_id st_table rename_list expr1,
@@ -1420,6 +1429,11 @@ and
 and
     replace_operCall_expr opl e =
   match e with
+  | ExprTrin(op,expr1,expr2,expr3) -> 
+      ExprTrin(op,
+              replace_operCall_expr opl expr1,
+              replace_operCall_expr opl expr2,
+              replace_operCall_expr opl expr3)
   | ExprBin(op,expr1,expr2) -> 
       ExprBin(op,
               replace_operCall_expr opl expr1,

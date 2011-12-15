@@ -164,10 +164,27 @@
     "fnc",               B_fnc(default_info "fnc");
     "rel",               B_rel(default_info "rel");
     "bool",              B_bool(default_info "bool");
+    "tree",              B_tree(default_info "tree");
+    "binbtree",          B_btree(default_info "binbtree");
+    "consconst",         B_consconst(default_info "consconst");
+    "top",               B_top(default_info "top");
+    "sons",              B_sons(default_info "sons");
+    "preprefix",         B_prefix(default_info "preprefix");
+    "postpostfix",       B_postfix(default_info "postpostfix");
+    "sizet",             B_sizet(default_info "sizet");
+    "mirror",            B_mirror(default_info "mirror");
+    "rank",              B_rank(default_info "rank");
+    "father",            B_father(default_info "father");
+    "son",               B_son(default_info "son");
+    "subtree",           B_subtree(default_info "subtree");
+    "arity",             B_arity(default_info "arity");
+    "bin",               B_bin(default_info "bin");
+    "left",              B_left(default_info "left");
+    "right",             B_right(default_info "right");
+    "infix",             B_infix(default_info "infix");
     "END",               B_END(default_info "END");
     "MAXINT",            B_MAXINT(default_info "MAXINT");
     "MININT",            B_MININT(default_info "MININT");
-    "tree",              B_tree(default_info "tree");
     "struct",            B_struct(default_info "struct");
     "rec",               B_rec(default_info "rec");
   ]
@@ -286,10 +303,27 @@
       | B_fnc(li) -> B_fnc(super_impose_position li linfo)
       | B_rel(li) -> B_rel(super_impose_position li linfo)
       | B_bool(li) -> B_bool(super_impose_position li linfo)
+      | B_tree(li) -> B_tree(super_impose_position li linfo)
+      | B_btree(li) -> B_btree(super_impose_position li linfo)
+      | B_consconst(li) -> B_consconst(super_impose_position li linfo)
+      | B_top(li) -> B_top(super_impose_position li linfo)
+      | B_sons(li) -> B_sons(super_impose_position li linfo)
+      | B_prefix(li) -> B_prefix(super_impose_position li linfo)
+      | B_postfix(li) -> B_postfix(super_impose_position li linfo)
+      | B_sizet(li) -> B_sizet(super_impose_position li linfo)
+      | B_mirror(li) -> B_mirror(super_impose_position li linfo)
+      | B_rank(li) -> B_rank(super_impose_position li linfo)
+      | B_father(li) -> B_father(super_impose_position li linfo)
+      | B_son(li) -> B_son(super_impose_position li linfo)
+      | B_subtree(li) -> B_subtree(super_impose_position li linfo)
+      | B_arity(li) -> B_arity(super_impose_position li linfo)
+      | B_bin(li) -> B_bin(super_impose_position li linfo)
+      | B_left(li) -> B_left(super_impose_position li linfo)
+      | B_right(li) -> B_right(super_impose_position li linfo)
+      | B_infix(li) -> B_infix(super_impose_position li linfo)
       | B_END(li) -> B_END(super_impose_position li linfo)
       | B_MAXINT(li) -> B_MAXINT(super_impose_position li linfo)
       | B_MININT(li) -> B_MININT(super_impose_position li linfo)
-      | B_tree(li) -> B_tree(super_impose_position li linfo)
       | B_struct(li) -> B_struct(super_impose_position li linfo)
       | B_rec(li) -> B_rec(super_impose_position li linfo)
       | _ -> invalid_arg "update_keyword_lexeme_pos: not a keyword lexeme"
@@ -600,6 +634,7 @@ let string_of_lexeme lexeme =
     | B_pred(s) -> "B_pred: " ^ (string_of_lex_info s)
     | B_tree(s) -> "B_tree: " ^ (string_of_lex_info s)
     | B_btree(s) -> "B_btree: " ^ (string_of_lex_info s)
+    | B_consconst(s) -> "B_consconst" ^ (string_of_lex_info s)
     | B_top(s) -> "B_top: " ^ (string_of_lex_info s)
     | B_sons(s) -> "B_sons: " ^ (string_of_lex_info s)
     | B_prefix(s) -> "B_prefix: " ^ (string_of_lex_info s)
@@ -608,8 +643,10 @@ let string_of_lexeme lexeme =
     | B_mirror(s) -> "B_mirror: " ^ (string_of_lex_info s)
     | B_rank(s) -> "B_rank: " ^ (string_of_lex_info s)
     | B_father(s) -> "B_father: " ^ (string_of_lex_info s)
+    | B_son(s) -> "B_son: " ^ (string_of_lex_info s)
     | B_subtree(s) -> "B_subtree: " ^ (string_of_lex_info s)
     | B_arity(s) -> "B_arity: " ^ (string_of_lex_info s)
+    | B_bin(s) -> "B_bin" ^ (string_of_lex_info s)
     | B_left(s) -> "B_left: " ^ (string_of_lex_info s)
     | B_right(s) -> "B_right: " ^ (string_of_lex_info s)
     | B_infix(s) -> "B_infix: " ^ (string_of_lex_info s)
@@ -804,6 +841,7 @@ let lexeme_to_string lexeme =
     | B_pred(s)
     | B_tree(s)
     | B_btree(s)
+    | B_consconst(s)
     | B_top(s)
     | B_sons(s)
     | B_prefix(s)
@@ -812,8 +850,10 @@ let lexeme_to_string lexeme =
     | B_mirror(s)
     | B_rank(s)
     | B_father(s)
+    | B_son(s)
     | B_subtree(s)
     | B_arity(s)
+    | B_bin(s)
     | B_left(s)
     | B_right(s)
     | B_infix(s)
