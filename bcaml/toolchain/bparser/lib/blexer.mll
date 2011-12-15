@@ -168,6 +168,8 @@
     "MAXINT",            B_MAXINT(default_info "MAXINT");
     "MININT",            B_MININT(default_info "MININT");
     "tree",              B_tree(default_info "tree");
+    "struct",            B_struct(default_info "struct");
+    "rec",               B_rec(default_info "rec");
   ]
 
 
@@ -288,6 +290,8 @@
       | B_MAXINT(li) -> B_MAXINT(super_impose_position li linfo)
       | B_MININT(li) -> B_MININT(super_impose_position li linfo)
       | B_tree(li) -> B_tree(super_impose_position li linfo)
+      | B_struct(li) -> B_struct(super_impose_position li linfo)
+      | B_rec(li) -> B_rec(super_impose_position li linfo)
       | _ -> invalid_arg "update_keyword_lexeme_pos: not a keyword lexeme"
 
 
@@ -305,6 +309,7 @@ rule token = parse
 		}
   | "/*"        {reset_contextual_lexeme lexbuf 2; comment lexbuf}
   | "\""        {reset_contextual_lexeme lexbuf 1; string lexbuf}
+  | "'"         {B_quote(get lexbuf)}
   | "=="        {B_double_equal(get lexbuf)}
   | "-"         {B_minus(get lexbuf)}
   | "\\"        {B_setminus(get lexbuf)} (* Non-standard notation *)
@@ -516,6 +521,9 @@ let string_of_lexeme lexeme =
     | B_rev(s) -> "B_rev: " ^ (string_of_lex_info s)
     | B_bool(s) -> "B_bool: " ^ (string_of_lex_info s)
     | B_END(s) -> "B_END: " ^ (string_of_lex_info s)
+    | B_struct(s) -> "B_struct: " ^ (string_of_lex_info s)
+    | B_rec(s) -> "B_rec: " ^ (string_of_lex_info s)
+    | B_quote(s) -> "B_quote: " ^ (string_of_lex_info s)
     | B_minus(s) -> "B_minus: " ^ (string_of_lex_info s)
     | B_tilde(s) -> "B_tilde: " ^ (string_of_lex_info s)
     | B_plus(s) -> "B_plus: " ^ (string_of_lex_info s)
@@ -717,6 +725,9 @@ let lexeme_to_string lexeme =
     | B_rev(s)
     | B_bool(s)
     | B_END(s)
+    | B_struct(s)
+    | B_rec(s)
+    | B_quote(s)
     | B_minus(s)
     | B_tilde(s)
     | B_plus(s)

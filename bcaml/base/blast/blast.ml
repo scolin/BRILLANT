@@ -64,6 +64,7 @@ and type_B =
   | TypeProd of type_B * type_B
   | TypeSequence of type_B
   | TypePowerset of type_B
+  | TypeRecords of field list
   | Untyped
 
 and  field = id * type_B
@@ -92,12 +93,17 @@ and  predicate =
    | RelSeqComp of expr * expr
    | ExprNumber of number
    | ExprString of string
+   | ExprRecords of exprRecords
    | ExprNuplet of expr list
    | ExprSIGMA of id list * predicate * expr
    | ExprPI of id list * predicate * expr
    | ExprLambda of id list * predicate * expr
    | ExprBool of predicate (* bool() *)
    | ExprBoolConstant of boolConstant
+
+and exprRecords =
+    | RecordsFields of (id option * expr) list
+    | RecordsAccess of expr * id
 
  and    exprSeq =
    | SeqEnum of expr list
@@ -111,6 +117,7 @@ and  predicate =
    | SetComprPred of id list * predicate
    | SetUnionQ of id list * predicate * expr
    | SetInterQ of id list * predicate * expr
+   | SetRecords of (id * expr) list
  and   setName =
    | NAT
    | NATURAL

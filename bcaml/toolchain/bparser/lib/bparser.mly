@@ -229,6 +229,10 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <Blexemes.lex_info>  B_succ
 %token <Blexemes.lex_info>  B_pred
 
+%token <Blexemes.lex_info>  B_struct
+%token <Blexemes.lex_info>  B_rec
+%token <Blexemes.lex_info>  B_quote
+
 %token <Blexemes.lex_info>  B_tree
 %token <Blexemes.lex_info>  B_btree
 %token <Blexemes.lex_info>  B_top
@@ -335,8 +339,8 @@ let unclosed expected = parse_error  (expected^" expected")
 %left B_tilde
 
 /* 250 */
-/* !, #, %, ' : "'" for accessing record fields is left-associative, but not present here because we do not support records (yet, at least) */
-%nonassoc B_forall B_exists B_lambda
+/* !, #, %, ' */
+%nonassoc B_forall B_exists B_lambda B_quote
 
 
 %%
@@ -1090,9 +1094,39 @@ DelimitedExpr:
 | Identifier       {ExprId($1)}
 | FunCall          {$1}
 
+| ExprStruct       {ExprSet($1)}
+| ExprRec          {ExprRecords($1)}
+| ExprField        {ExprRecords($1)}
+
 | B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprParen($2)}
 ;
 
+ExprStruct: B_struct B_PARENOPEN FieldsDecl B_PARENCLOSE {SetRecords($3)}
+;
+
+FieldsDecl:
+  FieldDecl                    {[$1]}
+| FieldsDecl B_comma FieldDecl {$1@[$3]}
+;
+
+FieldDecl: Identifier B_in UnambiguousExpr {($1,$3)}
+;
+
+ExprRec: B_rec B_PARENOPEN OptFieldVals B_PARENCLOSE {RecordsFields($3)}
+;
+
+OptFieldVals:
+  OptFieldVal                      {[$1]}
+| OptFieldVals B_comma OptFieldVal {$1@[$3]}
+;
+
+OptFieldVal:
+  UnambiguousExpr                 {(None, $1)}
+| Identifier B_in UnambiguousExpr {(Some($1),$3)}
+;
+
+ExprField: DelimitedExpr B_quote Identifier {RecordsAccess($1, $3)}
+;
 
 UnambiguousExpr:
   DelimitedExpr     {$1}

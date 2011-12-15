@@ -69,12 +69,21 @@ let rec replace_expr x e expression=
       ExprPI(idents, replace_pred x e e1, replace_expr x e e2)
   | ExprLambda(idents, e1, e2) ->
       ExprLambda(idents, replace_pred x e e1, replace_expr x e e2)
-
+  | ExprRecords(records) ->
+      ExprRecords(replace_exprRecords x e records)
   | ExprNumber(_) 
   | ExprBoolConstant(_) 
-  | ExprBool(_) (* SC: Warning : should be corrected *)
+  | ExprBool(_) (* TODO: SC: Warning : should be corrected *)
   | ExprString (_) -> expression 
         
+and replace_exprRecords x e records =
+  match records with
+  | RecordsFields(fields) ->
+      let (ids, exprs) = List.split fields in
+      let new_exprs = List.map (replace_expr x e) exprs in
+      RecordsFields(List.combine ids new_exprs)
+  | RecordsAccess(expr,id) ->
+        RecordsAccess(replace_expr x e expr, id)
 and replace_funCall x e (expr,exprlist) =
   let e1 = replace_expr x e expr in
   let e2 = List.map (replace_expr x e ) exprlist in
@@ -108,6 +117,10 @@ and
       let p = replace_pred x e p1 in
       let e = replace_expr x e e2 in
       SetInterQ(idents, p ,e)
+  | SetRecords(fields) ->
+      let (ids, exprs) = List.split fields in
+      let new_exprs = List.map (replace_expr x e) exprs in
+      SetRecords(List.combine ids new_exprs)
         
 and
 
@@ -128,7 +141,7 @@ and
       PredBin(op, (replace_pred x e p1), (replace_pred x e p2))
   | PredAtom(op,e1,e2) ->
       PredAtom(op, (replace_expr x e e1), (replace_expr x e e2))
-(* SC : à investiguer *)
+(* TODO: SC : à investiguer *)
   | SubstApply(_) -> invalid_arg "replace_pred : SubstApply construction"
   | PredCall(_) -> invalid_arg "replace_pred : PredCall construction"
 and 
@@ -325,8 +338,25 @@ let rec id_subst_expr x y expression=
 		    id_subst_expr x y e2)
     | ExprBool(p) -> 
 	ExprBool( id_subst_pred x y p)
+    | ExprRecords(r) ->
+        ExprRecords(id_subst_exprRecords x y r)
     | ExprBoolConstant(_) | ExprNumber(_) | ExprString (_) -> expression 
-
+and 
+  id_subst_exprRecords x y records=
+  match records with
+    | RecordsFields(fields) ->
+      (* FIXME: replacing the names of the field is debatable, but it
+	 is on par with the purpose of the function. Same remark
+         for SetRecords *)
+        let (opt_ids, exprs) = List.split fields in
+	let id_subst_id_opt =
+	  function None -> None | Some(id) -> Some(id_subst_id x y id)
+	in
+	let new_ids = List.map id_subst_id_opt opt_ids in
+	let new_exprs = List.map (id_subst_expr x y) exprs in
+	RecordsFields(List.combine new_ids new_exprs)
+    | RecordsAccess(expr, id) ->
+        RecordsAccess(id_subst_expr x y expr, id_subst_id x y id)
 and 
   id_subst_exprSeq x y expseq=
   match expseq with
@@ -356,6 +386,11 @@ and
 	SetInterQ(id_subst_ids x y idents, 
 		  id_subst_pred x y e1, 
 		  id_subst_expr x y e2)
+    | SetRecords(fields) ->
+      let (ids, exprs) = List.split fields in
+      let new_ids = id_subst_ids x y ids in
+      let new_exprs = List.map (id_subst_expr x y) exprs in
+      SetRecords(List.combine new_ids new_exprs)
         
 and id_subst_pred x y pred=
   match pred with
@@ -380,7 +415,7 @@ and id_subst_pred x y pred=
 	mk_PredBin op (id_subst_pred x y p1) (id_subst_pred x y p2)
     | PredAtom(op,e1,e2) ->
 	mk_PredAtom op (id_subst_expr x y e1) (id_subst_expr x y e2)
-(* SC : à investiguer *)
+(* TODO: SC : à investiguer *)
     | SubstApply(_) -> invalid_arg "id_subst_pred : SubstApply construction"
     | PredCall(_) -> invalid_arg "id_subst_pred : PredCall construction"
 
@@ -712,7 +747,7 @@ let prefix_machine getPrefixables prefix ast=
   let rec prefix_id someprefix id=
     match id with
       | Id(name) -> 
-(* SC : pas forcement la meilleure façon... *)
+(* FIXME: SC : pas forcement la meilleure façon... *)
 	  Blast_mk.mk_Id (someprefix ^ "." ^ (Id_acc.name_of id))
       | IdTy(someid, typeb) ->
 	  Blast_mk.mk_IdTy (prefix_id someprefix someid) typeb
@@ -1067,6 +1102,17 @@ and
       ExprLambda(ids,
 	     map_predicate map_id new_st rename_list pred1,
 	     map_expr map_id new_st rename_list expr2)
+  | ExprRecords(records) ->
+      ExprRecords(map_exprRecords map_id st_table rename_list records)
+and
+(* FIXME: not sure if map_id should apply or not here : I think not *)
+    map_exprRecords map_id st_table rename_list records =
+  match records with
+  | RecordsFields(fields) ->
+    let (oids, exprs) = List.split fields in
+      RecordsFields(List.combine oids (map_exprlist map_id st_table rename_list exprs))
+  | RecordsAccess(expr, id) ->
+      RecordsAccess(map_expr map_id st_table rename_list expr, id)
 and
     map_exprSeq map_id st_table rename_list exprseq = 
   match exprseq with 
@@ -1105,6 +1151,9 @@ and
       SetInterQ(ids,
 		map_predicate map_id new_st rename_list pred1,
 		map_expr map_id new_st rename_list expr2)
+  | SetRecords(fields) ->
+    let (ids, exprs) = List.split fields in
+      SetRecords(List.combine ids (map_exprlist map_id st_table rename_list exprs))
 and
     map_exprlist map_id st_table rename_list exprlist = 
   List.map (fun expr -> map_expr map_id st_table rename_list expr) exprlist
@@ -1414,6 +1463,8 @@ and
       ExprBool(predValue)
   | ExprString(string) -> 
       ExprString(string)
+  | ExprRecords(records) ->
+      ExprRecords(replace_operCall_exprRecords opl records)
   | ExprNuplet(exprList) -> 
       ExprNuplet(replace_operCall_exprList opl exprList)
   | ExprSIGMA(ids,pred1,expr2) -> 
@@ -1450,6 +1501,14 @@ and
   | PredCall(_) -> raise (Error.Not_implemented("instanciation:replace_operCall_predicate:PredCall"))
   | SubstApply(_) -> invalid_arg "instanciation:replace_operCall_predicate:SubstApply"
 and
+    replace_operCall_exprRecords opl records =
+  match records with
+  | RecordsFields(fields) ->
+      let (oids, exprs) = List.split fields in
+      RecordsFields(List.combine oids (replace_operCall_exprList opl exprs))
+  | RecordsAccess(expr, id) ->
+      RecordsAccess(replace_operCall_expr opl expr, id)
+and
     replace_operCall_exprSeq opl exprSeq = 
   match exprSeq with
     SeqEnum(exprList) ->
@@ -1476,6 +1535,9 @@ and
 	SetInterQ(ids,
 		  replace_operCall_predicate opl pred1,
 		  replace_operCall_expr opl expr2)	
+    | SetRecords(fields) ->
+      let (ids, exprs) = List.split fields in
+      SetRecords(List.combine ids (replace_operCall_exprList opl exprs))
         
 let instanciate_operCall (name,ids_out,ids_in,body) opl =
   (name,ids_out,ids_in,replace_operCall_substitution opl body)

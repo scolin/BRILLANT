@@ -482,6 +482,9 @@ and
     | TypePowerset(type_B) -> 
         (TypePowerset(fst(scope_type_B scope_env type_B)),
 	 scope_env)
+    | TypeRecords(fields) ->
+        (TypeRecords(fst (List.split (List.map (scope_field scope_env) fields))),
+	 scope_env)
     | Untyped -> 
 	(Untyped,
 	 scope_env)
@@ -623,6 +626,9 @@ and
     | ExprString(string) as e  ->   
 	(e,
 	 scope_env)
+    | ExprRecords(expr) ->
+        (ExprRecords(fst(scope_exprRecords scope_env expr)),
+         scope_env)
     | ExprNuplet(exprlist) ->       
         (ExprNuplet(fst(scope_alpha_list scope_expr scope_env exprlist)),
 	 scope_env)	  
@@ -650,6 +656,22 @@ and
 		      fst(scope_predicate scope_env_pi pred1),
 		      fst(scope_expr scope_env_pi expr2)),
 	   scope_env)
+and
+  scope_exprRecords scope_env =
+  function
+    | RecordsFields(fields) ->
+      let scope_id_option =
+	function
+	  | None -> None
+	  | Some(id) -> Some(fst(scope_id_value scope_env id))
+      in
+      let scope_field (i,e) = (scope_id_option i, fst(scope_expr scope_env e)) in
+        (RecordsFields(List.map scope_field fields),
+	 scope_env)
+    | RecordsAccess(expr, id) ->
+        (RecordsAccess(fst(scope_expr scope_env expr),
+                      fst(scope_id_value scope_env id)),
+         scope_env)
 and
   scope_exprSeq scope_env = 
   function
@@ -693,6 +715,14 @@ and
 		     fst(scope_predicate scope_env_temp pred1),
 		     fst(scope_expr scope_env_temp expr2)),
 	   scope_env)
+    | SetRecords(fields) ->
+(* TODO: the new_scope is probably not taken into account, because records declarations do not happen in a declaring clause (such as SETS or VARIABLES) but in PROPERTIES, for instance *)
+        let (ids, exprs) = List.split fields in
+        let (new_ids, new_scope) = scope_dec_ids_value scope_env ids in
+        let new_exprs = fst (List.split (List.map (scope_expr scope_env) exprs)) in
+	  (SetRecords(List.combine new_ids new_exprs),
+	   new_scope)
+	  
 and
   scope_exprsubst scope_env = 
   function 

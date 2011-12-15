@@ -100,10 +100,8 @@ let rec expr expression =
       balise "BoolEvaluation" []  [pred_top pred1]
   | ExprString(str) ->
       string str
-(*MG
   | ExprRecords(record) ->
-      exprRecords record 
-*)
+      exprRecords record
   | ExprNuplet(exprlist) ->
       balise "Maplet" [] (List.map (expr_top) exprlist)
   | ExprSIGMA(ids1,pred,expr) ->
@@ -370,10 +368,6 @@ and
 	balise "SetAbstract" [] [(id ident)]
     | SetEnumDec(ident,idlist) ->
 	balise "SetEnumDec" [] ([id ident]@[ids idlist])
-	(*MG
-    | SetRecordsDec(id,recordsItemlist) ->
-	balise "SetRecordDec" [] (List.map recordsItem recordsItemlist)
-	*)
 and 
     instance (ident,exprlist1) =
   balise "instance" []  ([id ident]@[exprlist exprlist1])
@@ -408,19 +402,19 @@ and
     (*MG
 and 
   event (name,ids_in,body) =  operation(name,[],ids_in,body)   
+   *)
 and
     exprRecords record =
-  match record with 
-    RecordsWithField(recordsItemlist) ->
-      balise "RecordWithFields" [] (List.map  recordsItem recordsItemlist)
-  | Records(exprlist) ->
-      balise "Record" [] (List.map expr_top exprlist)
+  match record with
+    RecordsFields(fields) ->
+      balise "RecordsFields" [] (List.map recordsItem_opt fields)
   | RecordsAccess(expr,id1) ->
-      balise "RecordAccess" [] [(expr_top expr); (id id1)]
+      balise "RecordsAccess" [] [(expr_top expr); (id id1)]
 and
-    recordsItem (id1,expr) =
-  balise "RecordItem" [] [(id id1);(expr_top expr)] 
-   *)
+    recordsItem_opt (id_opt,expr) =
+  match id_opt with
+    None -> balise "Field" [] [(expr_top expr)]
+  | Some(id1) -> balise "Field" [] [(id id1);(expr_top expr)] 
 and
     predTyping (ids1,expr1)=
   balise "PredType" [] ([ids ids1]@[(expr expr1)])
@@ -443,6 +437,9 @@ and
       balise "SetUnionQ" [] ([ids ids1]@[(pred_top pred);(expr_top expr)])
   | SetInterQ(ids1,pred,expr) ->
       (balise "SetInterQ") [] ([ids ids1]@[(pred_top pred);(expr_top expr)])
+  | SetRecords(recordsItemlist) ->
+       balise "SetRecords" [] (List.map recordsItem recordsItemlist)
+and recordsItem (id1,expr) = balise "Field" [] [(id id1);(expr_top expr)]
 and
     setName n =
   match n with

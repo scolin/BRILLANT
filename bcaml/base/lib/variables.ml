@@ -100,11 +100,30 @@ let rec vars_expr vartype expr=
 	| Bound | All -> List.fold_right Idset.add idents auxset
 	| Modified -> Idset.empty
       end
+  | ExprRecords(records) ->
+      begin
+        match vartype with
+	  | Free | Bound | All -> vars_exprRecords vartype records
+          | Modified -> Idset.empty
+      end
   | ExprNumber(_) 
   | ExprBoolConstant(_) 
   | ExprBool(_)  (* SC: Warning : no variables are gathered here. Should be corrected *)
   | ExprString (_) -> Idset.empty
 
+and 
+    vars_exprRecords vartype records =
+  match records with
+  | RecordsFields(fields) ->
+(* identifiers are useless, they are not variables per se *)
+      let exps = snd (List.split fields) in
+      List.fold_right Idset.union (List.map (vars_expr vartype) exps) Idset.empty
+  | RecordsAccess(expr,id) ->
+      begin
+	match vartype with
+	  | Free | Bound | All -> vars_expr vartype expr
+	  | Modified -> Idset.empty
+      end
 and 
     vars_funCall vartype (expr, exprlist)=
   let varsparams = union_from_setlist 
@@ -165,6 +184,12 @@ and vars_exprSet vartype expset=
 	| Bound | All -> List.fold_right Idset.add idents auxset
 	| Modified -> auxset
       end
+
+  | SetRecords(fields) ->
+    (* identifiers of the fields are not variables per se *)
+      let exps = snd (List.split fields) in
+      List.fold_right Idset.union (List.map (vars_expr vartype) exps) Idset.empty
+
 and vars_var vartype var=
   match var with
     _ -> invalid_arg "gsl_lib:vars_var"
