@@ -154,10 +154,14 @@ and exprRecords =
    | SubstParallel of substitution * substitution
    | SubstSetEqualIds of id list * expr list
    | SubstSetEqualFun of expr * expr list * expr
+   | SubstSetEqualRecords of fieldchain * expr
    | SubstBecomeSuch of id list * predicate
    | SubstSetIn of id list * expr
    | SubstInstanciation of id list * expr list * substitution
- and
+and   fieldchain =
+   | SetRecVar of id
+   | SetRecField of fieldchain * id
+and 
    ids = id list
  and   id =
    | Id of Modules.path

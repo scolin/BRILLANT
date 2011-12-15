@@ -320,6 +320,8 @@ and
       let fc=funCall_from subst in
       let e=expr_from subst in
       Idset.union (vars_funCall vartype fc) (vars_expr vartype e)
+  | SubstSetEqualRecords(fc, e) ->
+      Idset.union (vars_fieldchain vartype fc) (vars_expr vartype e)
   | SubstBecomeSuch(_) ->
       let idents=allids_from subst in
       let pred=cond_from subst in
@@ -333,6 +335,16 @@ and
   | SubstOperCall (_,opid,_) -> 
       Error.debug ("Operation call detected:" ^ (Id_acc.name_of opid));
       raise (Error.Not_implemented "Variables extraction in substitutions")
+ and 
+    vars_fieldchain vartype fieldchain=
+  match fieldchain with
+  | SetRecVar(id) ->
+      begin
+	match vartype with
+	| Free | All | Modified -> Idset.add id Idset.empty
+	| Bound ->  Idset.empty
+      end
+  | SetRecField(fc, i) -> vars_fieldchain vartype fc
 
         
         

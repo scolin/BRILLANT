@@ -45,8 +45,8 @@ let cond_from subst=
 let expr_from subst=
   match subst with
   | SubstSetEqualFun(_, _, e) -> e
-(*MG
   | SubstSetEqualRecords(_, e) -> e
+(*MG
   | SubstBecomeSuch(_, e) -> e
 *)
   | SubstSetEqualIds([i], [e]) -> e

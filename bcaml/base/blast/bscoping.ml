@@ -842,6 +842,10 @@ and
 			  funmap scope_expr scope_env exprlist,
 			  fst(scope_expr scope_env expr2)),
 	 scope_env)
+    | SubstSetEqualRecords(fieldchain,expr) -> 
+        (SubstSetEqualRecords(fst(scope_fieldchain scope_env fieldchain),
+			      fst(scope_expr scope_env expr)),
+	 scope_env)
     | SubstBecomeSuch(ids,pred) -> 
         (SubstBecomeSuch(fst(scope_ids_value scope_env ids),
 			 fst(scope_predicate scope_env pred)),
@@ -851,4 +855,12 @@ and
 		    fst(scope_expr scope_env expr)),
 	 scope_env)
     | SubstInstanciation(_) -> invalid_arg "bscoping:scope_substitution:SubstInstanciation"
-
+and scope_fieldchain scope_env =
+  function
+    | SetRecVar(id) ->
+        (SetRecVar(fst(scope_id_value scope_env id)),
+	 scope_env)
+    | SetRecField(fc, id) ->
+        (SetRecField(fst(scope_fieldchain scope_env fc),
+		     fst(scope_id_value scope_env id)),
+	 scope_env)

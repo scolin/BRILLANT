@@ -47,7 +47,6 @@ let mk_defBody _x = _x
 
 let mk_SetAbstDec _x1 = SetAbstDec(_x1)
 let mk_SetEnumDec _x1 _x2 = SetEnumDec(_x1, _x2)
-(*MG let mk_SetRecordsDec _x1 _x2 = SetRecordsDec(_x1, _x2) *)
 let mk_set _x = _x
 
 let mk_instance _x1 _x2 = (_x1, _x2)

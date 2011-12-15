@@ -169,6 +169,9 @@ and
         (replace_expr x e expr1)
 	(List.map (replace_expr x e) exprlist)
 	(replace_expr x e expr2)
+  | SubstSetEqualRecords(fieldchain,expr) ->
+      SubstSetEqualRecords((replace_fieldchain x e fieldchain),
+			   (replace_expr x e expr))
   | SubstBecomeSuch(ids,p) ->
       let vars=allids_from subst in
       let p=cond_from subst in
@@ -287,7 +290,12 @@ and
 
   | SubstInstanciation(_) -> 
       invalid_arg "replace_subst : SubstInstanciation construction" 
-
+and replace_fieldchain x e fieldchain=
+  match fieldchain with
+    | SetRecVar(id) ->
+      SetRecVar(replace_id x e id)
+    | SetRecField(fc, i) -> (* normally we should never have to rename fields *)
+      SetRecField(replace_fieldchain x e fc, i)
 and replace_id x e i=
   match e with
     | ExprId(j) -> 
@@ -445,6 +453,10 @@ and
         (id_subst_expr x y expr1)
 	(List.map (id_subst_expr x y) exprlist)
 	(id_subst_expr x y expr2)
+    | SubstSetEqualRecords(fieldchain,expr) ->
+	SubstSetEqualRecords(
+          (id_subst_fieldchain x y fieldchain),
+	  (id_subst_expr x y expr))
     | SubstBecomeSuch(_) ->
 	let vars=allids_from subst in
 	let p=cond_from subst in
@@ -565,6 +577,12 @@ and
    defining replacement of replacement of replacement... is complicated *)
 
     | SubstInstanciation(_) -> invalid_arg "id_subst_subst : SubstInstanciation construction"
+
+and 
+  id_subst_fieldchain x y fieldchain=
+  match fieldchain with
+    | SetRecVar(id) -> SetRecVar(id_subst_id x y id)
+    | SetRecField(fc, id) -> SetRecField(id_subst_fieldchain x y fc, id_subst_id x y id)
 
 and id_subst_ids x y idents=
   List.map (id_subst_id x y) idents
@@ -771,6 +789,7 @@ let rec apply_inner_instanciations subst=
     | SubstOperCall(_)
     | SubstSetEqualIds(_)
     | SubstSetEqualFun(_)
+    | SubstSetEqualRecords(_)
     | SubstBecomeSuch(_)
     | SubstSetIn(_) 
     | SubstSkip -> subst
@@ -1188,6 +1207,8 @@ and
       List.map (map_expr map_id st_table rename_list) exprlist,
       map_expr map_id st_table rename_list expr2
      )
+  | SubstSetEqualRecords(fieldchain,expr) ->
+      SubstSetEqualRecords(fieldchain, map_expr map_id st_table rename_list expr)
   | SubstBecomeSuch(ids,pred) -> 
       SubstBecomeSuch(ids,
 		      map_predicate map_id st_table rename_list pred)
@@ -1357,6 +1378,8 @@ and
       SubstSetEqualFun(replace_operCall_expr opl expr1,
                        exprList,
                        replace_operCall_expr opl expr2)
+  | SubstSetEqualRecords(fieldchain,expr) -> 
+      SubstSetEqualRecords(fieldchain,replace_operCall_expr opl expr)
   | SubstBecomeSuch(ids,pred) -> 
       SubstBecomeSuch(ids,replace_operCall_predicate opl pred)
   | SubstSetIn(ids,expr) -> 
