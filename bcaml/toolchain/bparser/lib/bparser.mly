@@ -1216,7 +1216,6 @@ ReservedUnary:
 | B_sizet   {SizeT}
 | B_mirror  {Mirror}
 
-| B_bin     {Bin1}
 | B_left    {Left}
 | B_right   {Right}
 | B_infix   {Infix}
@@ -1244,12 +1243,10 @@ ReservedBinary:
 | B_arity       {Arity}
 ;
 
-ReservedTrinExpr: ReservedTrinary B_PARENOPEN UnambiguousExpr B_comma UnambiguousExpr B_comma UnambiguousExpr B_PARENCLOSE {ExprTrin($1,$3,$5,$7)}
-;
-
-ReservedTrinary:
-| B_son {Son}
-| B_bin {Bin3}
+ReservedTrinExpr:
+  B_son B_PARENOPEN UnambiguousExpr B_comma UnambiguousExpr B_comma UnambiguousExpr B_PARENCLOSE {ExprTrin(Son,$3,$5,$7)}
+| B_bin B_PARENOPEN UnambiguousExpr B_comma UnambiguousExpr B_comma UnambiguousExpr B_PARENCLOSE {ExprTrin(Bin3,$3,$5,$7)}
+| B_bin B_PARENOPEN UnambiguousExpr B_PARENCLOSE {ExprUn(Bin1,$3)}
 ;
 
 UnionQ:
