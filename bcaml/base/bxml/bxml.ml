@@ -86,8 +86,8 @@ let rec expr expression =
       balise "ExprParen" [] [expr expr1]
   | ExprId(id1) ->
       id id1 
-  | ExprFunCall(expr1,exprlist1) ->
-      balise "ExprFunCall" [] [(expr_top expr1);(exprlist exprlist1)]
+  | ExprFunCall(expr1,expr2) ->
+      balise "ExprFunCall" [] [(expr_top expr1);(expr_top expr2)]
   | ExprSeq(seq) ->
       exprSeq seq
   | ExprSet(set) ->

@@ -11,7 +11,7 @@ let parse_error msg  =
 
 let expr2id = function
     ExprId id -> id
-  | ExprFunCall (ExprId id,[]) -> id
+  | ExprFunCall (ExprId id,_) -> id
   | _ -> parse_error ("identifier expected")
 
 
@@ -1339,8 +1339,7 @@ UnambiguousBinaryExpr:
 }
 ;
 
-/* TODO: change ExprFunCall so that its argument is just an expr (not a list) */
-FunCall: DelimitedExpr B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprFunCall($1, [$3])}
+FunCall: DelimitedExpr B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprFunCall($1, $3)}
 ;
 
 SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}

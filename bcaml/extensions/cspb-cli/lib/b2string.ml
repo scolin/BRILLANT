@@ -90,8 +90,7 @@ and expr2string expression = match expression with
    | ExprPI (id_lst,pred, expr) -> "ExprPI"
    | ExprLambda (id_lst, pred, expr) -> "ExprLambda"
 
-   | ExprFunCall (expr, expr_lst) -> ((expr2string expr) ^
-					"(" ^ (list2string ", " expr2string expr_lst) ^ ")")
+   | ExprFunCall (expr1, expr2) -> ((expr2string expr1) ^ "(" ^ (expr2string expr2) ^ ")")
 
 
 

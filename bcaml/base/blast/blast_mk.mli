@@ -63,7 +63,7 @@ val mk_predicate : 'a -> 'a
 val mk_operation : 'a -> 'b -> 'c -> 'd -> 'a * 'b * 'c * 'd
 val mk_ExprParen : Blast.expr -> Blast.expr
 val mk_ExprId : Blast.id -> Blast.expr
-val mk_ExprFunCall : Blast.expr -> Blast.expr list -> Blast.expr
+val mk_ExprFunCall : Blast.expr -> Blast.expr -> Blast.expr
 val mk_ExprBin : Bbop.op2 -> Blast.expr -> Blast.expr -> Blast.expr
 val mk_ExprUn : Bbop.op1 -> Blast.expr -> Blast.expr
 val mk_ExprSeq : Blast.exprSeq -> Blast.expr

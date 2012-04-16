@@ -401,16 +401,15 @@ and type_expr tyenv = function
   | ExprId(id) ->
       let (x, ty_found) = type_id tyenv id in
 	(ExprId(x), ty_found)
-  | ExprFunCall(efun, el) ->
+  | ExprFunCall(efun, expr) ->
       let (efun', efuntype) = type_expr tyenv efun
-      and el', eltypes' = List.split (List.map (type_expr tyenv) el) in
+      and (expr', exprtype) = type_expr tyenv expr in
 	begin
 	  match (super efuntype) with
 	    | TypePowerset(TypeProd(ty1, ty2)) ->
-		let efun_argtype = prod_of_types eltypes' in
-		  if super efun_argtype = ty1
-		  then (ExprFunCall(efun',el'), ty2)
-		  else raise (TypeMismatchExpr(ExprNuplet(el'), efun_argtype, ty1))
+	        if types_correspond ty1 exprtype
+		then (ExprFunCall(efun',expr'), ty2)
+		else raise (TypeMismatchExpr(expr', exprtype, ty1))
 	    | _ -> raise (NotFunType(efun, efuntype))
 	end
 

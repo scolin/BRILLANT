@@ -119,11 +119,13 @@ let varlist_from subst=
 
 let funCall_from subst=
   match subst with
-  | SubstOperCall(_, id, elist) -> (Blast_mk.mk_ExprId(id),elist)
+  | SubstOperCall(_, id, elist) ->
+      let called_nuple = ExprNuplet(elist) in
+      (Blast_mk.mk_ExprId(id),called_nuple)
   | SubstSetEqualFun(fc, _) ->
     begin
       match fc with
-	| SetFunExpr(SetFunVar(id),e) -> (Blast_mk.mk_ExprId(id),[e])
+	| SetFunExpr(SetFunVar(id),e) -> (Blast_mk.mk_ExprId(id),e)
 	| _ -> invalid_arg "funCall_from"
     end
   | _ -> raise (Invalid_argument "funCall_from")
@@ -266,4 +268,4 @@ and normalize_funchain funchain expression =
 and to_funcall funchain =
   match funchain with
     | SetFunVar(id) -> ExprId(id)
-    | SetFunExpr(fc, expr) -> ExprFunCall(to_funcall fc, [expr])
+    | SetFunExpr(fc, expr) -> ExprFunCall(to_funcall fc, expr)

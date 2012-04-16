@@ -50,9 +50,9 @@ let rec replace_expr x e expression=
       ExprParen(replace_expr x e exp)   
   | ExprId(i) ->
       if x=i then e else expression
-  | ExprFunCall(expr,exprlist) ->
-      let e1 = replace_expr x e expr in
-      let e2 = (List.map (replace_expr x e)  exprlist) in
+  | ExprFunCall(expr1,expr2) ->
+      let e1 = replace_expr x e expr1 in
+      let e2 = replace_expr x e expr2 in
       ExprFunCall(e1,e2)
   | ExprSeq(expseq) ->
       ExprSeq( replace_exprSeq x e expseq )
@@ -326,9 +326,9 @@ let rec id_subst_expr x y expression=
 	ExprParen(id_subst_expr x y exp)   
     | ExprId(i) ->
 	ExprId( id_subst_id x y i)
-    | ExprFunCall(expr,exprlist) ->
-	let e1 = id_subst_expr x y expr in
-	let e2 = List.map (id_subst_expr x y) exprlist in
+    | ExprFunCall(expr1,expr2) ->
+	let e1 = id_subst_expr x y expr1 in
+	let e2 = id_subst_expr x y expr2 in
 	  ExprFunCall(e1,e2)
     | ExprSeq(expseq) ->
 	ExprSeq( id_subst_exprSeq x y expseq )
@@ -1098,11 +1098,10 @@ and
       ExprParen(map_expr map_id st_table rename_list expr)
   | ExprId(id) -> 
       ExprId(map_id st_table rename_list id)
-  | ExprFunCall(expr, exprlist) -> 
+  | ExprFunCall(expr1, expr2) -> 
       ExprFunCall(
-      map_expr map_id st_table rename_list expr,
-      List.map (map_expr map_id st_table rename_list) exprlist
-     )
+	map_expr map_id st_table rename_list expr1,
+	map_expr map_id st_table rename_list expr2)
   | ExprSeq(exprSeq) -> 
       ExprSeq(map_exprSeq map_id st_table rename_list exprSeq)
   | ExprSet(exprSet) -> 
@@ -1487,7 +1486,8 @@ and
   | ExprId(id) -> 
       ExprId(id)
 (*DP Essai: *)
-   | ExprFunCall(expr,exprList) -> ExprFunCall(replace_operCall_expr opl expr, replace_operCall_exprList opl exprList )
+  | ExprFunCall(expr1,expr2) -> 
+      ExprFunCall(replace_operCall_expr opl expr1, replace_operCall_expr opl expr2)
 (*       (match expr with 
          ExprId(id) ->
            (try

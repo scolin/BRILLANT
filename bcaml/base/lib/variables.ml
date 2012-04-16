@@ -58,12 +58,12 @@ let rec vars_expr vartype expr=
 	| Free | All -> Idset.singleton i
 	| Bound | Modified -> Idset.empty
       end
-  | ExprFunCall(expr,exprlist) ->
+  | ExprFunCall(expr1,expr2) ->
       begin
 	match vartype with
 	| Free 
         | Bound 
-        | All -> vars_funCall vartype (expr,exprlist)
+        | All -> vars_funCall vartype (expr1,expr2)
 	| Modified -> Idset.empty
       end
   | ExprSeq(aseq) ->
@@ -134,10 +134,8 @@ and
 	  | Modified -> Idset.empty
       end
 and 
-    vars_funCall vartype (expr, exprlist)=
-  let varsparams = union_from_setlist 
-      (List.map (vars_expr vartype) exprlist) in
-  Idset.union (vars_expr vartype expr) varsparams
+    vars_funCall vartype (expr1, expr2)=
+  Idset.union (vars_expr vartype expr1) (vars_expr vartype expr2)
 
 and vars_funName vartype fname=
   match fname with 

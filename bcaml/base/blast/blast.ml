@@ -84,7 +84,7 @@ and  predicate =
  and   expr =
    | ExprParen of expr
    | ExprId of id
-   | ExprFunCall of expr * expr list
+   | ExprFunCall of expr * expr
    | ExprTrin of Bbop.op3 * expr * expr * expr
    | ExprBin of Bbop.op2 * expr * expr
    | ExprUn  of Bbop.op1 * expr
