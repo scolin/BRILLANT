@@ -309,8 +309,6 @@ match option with
 and
     clause clauseAMN =
   match clauseAMN with
-    Definitions(deflist) ->
-      balise  "DEFINITIONS" [] (List.map def deflist)
   |  Constraints(pred) ->
       balise  "CONSTRAINTS" [] [(pred_top pred)]
   |  Invariant(pred) ->
@@ -360,23 +358,6 @@ and
 and 
     valuation (ident,expression) =
   balise "Valuation" [] [(id ident);(expr_top expression)]
-and 
-    def definition =
-  match definition with 
-    Def(id1,ids1,body) ->
-      let defhead = 
-	(balise "DefHead" [] ([id id1]@[ids ids1])) in
-      let defbody = 
-	(balise "DefBody" [] [defBody body]) in
-      balise "Definition" [] ([defhead]@[defbody])
-  | FileDef(path) ->
-      balise "DefFile" [] [string path]
-and
-    defBody body =  match body 
-    with
-    | PredDefBody(p) -> pred_top p
-    | ExprDefBody(e) -> expr_top e
-    | SubstDefBody(s) -> substitution s
 and 
     set ens = match ens with
       SetAbstDec(ident) ->

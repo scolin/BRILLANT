@@ -15,8 +15,8 @@ type amn =
   | EmptyTree
 
 and head = id * id list
+
 and clause =
-  | Definitions of def list
   | Constraints of predicate
   | Invariant of predicate
   | Variant of expr
@@ -39,15 +39,6 @@ and clause =
   | Extends of instance list
   | Includes of instance list
   | Imports of instance list
-
-and def =
-  | Def of id * id list * defBody
-  | FileDef of string
-
-and defBody =
-  | PredDefBody of predicate
-  | ExprDefBody of expr
-  | SubstDefBody of substitution
 
 and set =
   | SetAbstDec of id

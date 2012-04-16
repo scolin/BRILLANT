@@ -80,18 +80,6 @@ let predicate_of_values values=
  *)
 
 
-let mergeDefinitions machine1 machine2=
-  Error.debug ("Merging Definitions for " ^ (Id_acc.name_of (Blast_acc.get_name machine1)) 
-	       ^ " and " ^ (Id_acc.name_of (Blast_acc.get_name machine2)));
-  let cllist1=Blast_acc.get_clause_list machine1 in
-  let cllist2=Blast_acc.get_clause_list machine2 in
-  let result=
-    (Clause_acc.get_Definitions cllist1)@(Clause_acc.get_Definitions cllist2) 
-  in
-    if result=[] then invalid_arg "mergeDefinitions"
-    else Blast_mk.mk_Definitions result
-
-
 let mergeConstraints machine1 machine2=
   Error.debug ("Merging Constraints for " ^ (Id_acc.name_of (Blast_acc.get_name machine1)) 
 	       ^ " and " ^ (Id_acc.name_of (Blast_acc.get_name machine2)));
@@ -770,8 +758,7 @@ let mergeOperations_ref machine refinement=
 
 
 let mergeRefFunctions=
-  [ mergeDefinitions
-  ; mergeConstraints
+  [ mergeConstraints
   ; mergeInvariant_ref
   ; mergeSets
   ; mergeInitialisation_ref
@@ -788,8 +775,7 @@ let mergeRefFunctions=
 (* Note there is no Operations in this list : the function requires
    \emph{several} imported machines to be able to do the instanciation *)
 let mergeIncFunctions=
-  [ mergeDefinitions
-  ; mergeConstraints
+  [ mergeConstraints
   ; mergeInvariant_inc
   ; mergeSets
   ; mergeInitialisation_inc

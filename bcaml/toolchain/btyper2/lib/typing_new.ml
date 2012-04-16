@@ -9,7 +9,6 @@ type typing_env = {
 
 let value_of clause=
   match clause with
-    | Definitions(_) -> 0 (* Definitions are broken anyway *)
     | Constraints(_) -> 1
     | Sees(_) -> 2
     | Includes(_) -> 3

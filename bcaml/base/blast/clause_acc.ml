@@ -2,18 +2,6 @@ open Blast_mk
 open Blast
 
 
-let get_Definitions cl =
-  let l =
-    List.fold_left 
-      (fun deflist clause -> 
-      	match clause with
-	  Definitions(d) -> d::deflist
-      	|	_ -> deflist)
-      []
-      cl
-  in
-  List.flatten (List.rev l)
-
 let get_Constraints cl =
   try
     let l =

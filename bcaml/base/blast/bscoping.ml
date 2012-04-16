@@ -44,7 +44,6 @@ open Modules
    see the parameters, the sets, the constants and the variables *)
 let value_of clause=
   match clause with
-    | Definitions(_) -> 0 (* Definitions are broken anyway *)
     | Constraints(_) -> 1
     | Sees(_) -> 2
     | Includes(_) -> 3
@@ -314,9 +313,6 @@ and
     let (newhead,new_env)=scope_dec_id_module scope_env id in
       ((newhead, ids), snd(scope_dec_ids_value new_env ids))
 and
-  scope_deflist scope_env dlist = 
-  scope_alpha_list scope_def scope_env dlist
-and
   scope_idexpr scope_env = 
   function (id,expr) -> 
     (
@@ -368,11 +364,6 @@ and
 	  (Imports(instancelist_new),scope_env_new)            
     | Promotes(ids) -> 
 	(Promotes(fst(scope_ids_value scope_env ids)),scope_env)            
-    | Definitions(deflist) -> 
-        let (dlist,scope_env_new) = 
-	  scope_deflist scope_env deflist
-        in
-          (Definitions(dlist),scope_env_new)
     | LocalOperations(operationlist) -> 
         let (oplist,scope_env_new) = 
 	  scope_alpha_list scope_local_operation scope_env operationlist
@@ -408,29 +399,6 @@ and
 	  (VariablesHidden(newids), newscope)
 (*MG    | Events(_) -> raise (Error.Not_implemented("bscoping:scope_clause:Events")) *)
     | Variant(_) -> invalid_arg "bscoping:scope_clause:Variant"
-and 
-  scope_def scope_env = 
-  function Def(id,ids,defBody) ->  
-    let (_,scope_env_new) = 
-      scope_dec_id_value scope_env id
-    in 
-      (
-	Def(id,
-	    ids,
-	    fst(scope_defBody (snd(scope_dec_ids_value scope_env_new ids)) defBody)
-	   ), 
-	scope_env_new
-      )
-    | FileDef(string) as d -> 
-	(d,scope_env) (* Pas de traitement pour le moment dans ce cas *)
-and 
-  scope_defBody scope_env = 
-  function 
-    | ExprDefBody(expr) -> 
-	(ExprDefBody(fst(scope_expr scope_env expr)),scope_env)
-    | SubstDefBody(substitution) -> 
-	(SubstDefBody(fst(scope_substitution scope_env substitution)),scope_env)
-    | PredDefBody(expr) -> raise (Error.Not_implemented("bscoping:scope_defBody:PredDefBody"))
 and
   scope_set scope_env = 
   function

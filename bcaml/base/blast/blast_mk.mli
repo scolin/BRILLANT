@@ -5,7 +5,6 @@ val mk_Implementation :
 val mk_EmptyTree : Blast.amn
 val mk_amn : 'a -> 'a
 val mk_head : 'a -> 'b -> 'a * 'b
-val mk_Definitions : Blast.def list -> Blast.clause
 val mk_Constraints : Blast.predicate -> Blast.clause
 val mk_Invariant : Blast.predicate -> Blast.clause
 val mk_Variant : Blast.expr -> Blast.clause
@@ -29,13 +28,6 @@ val mk_Extends : Blast.instance list -> Blast.clause
 val mk_Includes : Blast.instance list -> Blast.clause
 val mk_Imports : Blast.instance list -> Blast.clause
 val mk_clause : 'a -> 'a
-val mk_Def : Blast.id -> Blast.id list -> Blast.defBody -> Blast.def
-val mk_FileDef : string -> Blast.def
-val mk_def : 'a -> 'a
-val mk_ExprDefBody : Blast.expr -> Blast.defBody
-val mk_SubstDefBody : Blast.substitution -> Blast.defBody
-val mk_PredDefBody : Blast.predicate -> Blast.defBody
-val mk_defBody : 'a -> 'a
 val mk_SetAbstDec : Blast.id -> Blast.set
 val mk_SetEnumDec : Blast.id -> Blast.id list -> Blast.set
 val mk_set : 'a -> 'a

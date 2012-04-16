@@ -11,7 +11,6 @@ let mk_amn _x = _x
 
 let mk_head _x1 _x2 = (_x1, _x2)
 
-let mk_Definitions _x1 = Definitions(_x1)
 let mk_Constraints _x1 = Constraints(_x1)
 let mk_Invariant _x1 = Invariant(_x1)
 let mk_Variant _x1 = Variant(_x1)
@@ -35,15 +34,6 @@ let mk_Extends _x1 = Extends(_x1)
 let mk_Includes _x1 = Includes(_x1)
 let mk_Imports _x1 = Imports(_x1)
 let mk_clause _x = _x
-
-let mk_Def _x1 _x2 _x3 = Def(_x1, _x2, _x3)
-let mk_FileDef _x1 = FileDef(_x1)
-let mk_def _x = _x
-
-let mk_ExprDefBody _x1 = ExprDefBody(_x1)
-let mk_SubstDefBody _x1 = SubstDefBody(_x1)
-let mk_PredDefBody _x1 = PredDefBody(_x1)
-let mk_defBody _x = _x
 
 let mk_SetAbstDec _x1 = SetAbstDec(_x1)
 let mk_SetEnumDec _x1 _x2 = SetEnumDec(_x1, _x2)

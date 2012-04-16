@@ -611,25 +611,6 @@ let id_subst_instance x y (mchid, exprs)=
     (id_subst_id x y mchid)
     (List.map (id_subst_expr x y) exprs)
 
-let id_subst_defBody x y body=
-match body with
-  | PredDefBody(pred) -> 
-      Blast_mk.mk_PredDefBody (id_subst_pred x y pred)
-  | ExprDefBody(expr) -> 
-      Blast_mk.mk_ExprDefBody (id_subst_expr x y expr)
-  | SubstDefBody(subst) -> 
-      Blast_mk.mk_SubstDefBody (id_subst_subst x y subst)
-
-let id_subst_def x y defin=
-  match defin with
-    | Def(name, ids, body) -> 
-	Blast_mk.mk_Def 
-	(id_subst_id x y name) 
-	(id_subst_ids x y ids) 
-	(id_subst_defBody x y body)
-    | FileDef(_) -> defin
-
-
 let id_subst_set x y set=
   match set with
   | SetAbstDec(id) -> Blast_mk.mk_SetAbstDec (id_subst_id x y id)
@@ -640,8 +621,6 @@ let id_subst_set x y set=
 
 let id_subst_clause x y clause=
   match clause with
-    | Definitions(deflist) -> 
-	Blast_mk.mk_Definitions (List.map (id_subst_def x y) deflist)
     | Constraints(pred) -> Blast_mk.mk_Constraints (id_subst_pred x y pred)
     | Invariant(pred) -> Blast_mk.mk_Invariant (id_subst_pred x y pred)
 (* SC: Variant?... *)
@@ -728,7 +707,6 @@ to-be-instanciated by another including machine *)
       | Operations(oplist) ->
 	  set_from_ids (List.map Clause_acc.get_operation_id oplist)
 
-      | Definitions(_)
       | Constraints(_)
       | Invariant(_)
       | Variant(_)
@@ -931,9 +909,6 @@ let rec map_clause_list map_id st_table rename_list clauselist =
     [] -> []
   | cl::t ->
       (match cl with 
-      | Definitions(deflist) -> 
-	  Definitions(map_deflist map_id st_table rename_list deflist)
-	  ::map_clause_list map_id st_table rename_list t
       | Constraints(pred) -> 
 	  Constraints(map_predicate map_id st_table rename_list pred)
 	  ::map_clause_list map_id st_table rename_list t
@@ -1008,25 +983,6 @@ and
 and
     map_value map_id st_table rename_list (id,expr) =
   (map_id st_table rename_list id, map_expr map_id st_table rename_list expr)
-and
-    map_deflist map_id st_table rename_list deflist = 
-  match deflist with
-    [] -> []
-  | def::t -> 
-      (map_def map_id st_table rename_list def)
-      ::(map_deflist map_id st_table rename_list t)
-and
-    map_def map_id st_table rename_list def = 
-  match def with
-  | Def(id,ids,defBody) -> 
-      Def(id,ids, map_defBody map_id (add_ids st_table ids) rename_list defBody)
-  | FileDef(string) as d -> d
-and
-    map_defBody map_id st_table rename_list defbody = 
-  match defbody with
-  | ExprDefBody(expr) -> ExprDefBody(map_expr map_id st_table rename_list expr)
-  | SubstDefBody(subst) -> SubstDefBody(map_substitution map_id st_table rename_list subst)
-  | PredDefBody(_) -> raise (Error.Not_implemented("instanciation:map_defBody:PredDefBody"))
 and
     map_setlist map_id st_table rename_list setlist = 
   match setlist with

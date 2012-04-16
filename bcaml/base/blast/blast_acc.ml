@@ -221,7 +221,6 @@ let clause_number clause=
     | VariablesAbstract(_) -> 6
     | VariablesHidden(_) -> 7
     | Values(_) -> 8
-    | Definitions(_) -> 9
     | Constraints(_) -> 10
     | Properties(_) -> 11
     | Assertions(_) -> 12
