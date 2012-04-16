@@ -31,6 +31,7 @@ let projectnames=ref []
 let lexemization = ref false
 let expansion = ref false
 let remove_comments = ref false
+let xml2 = ref false
 let dotnames = ref []
 
 let add_filename str=
@@ -81,6 +82,10 @@ let rec args =
     Arg.Set(remove_comments),
     ", \t\t\t when expanding with --expand, remove comments (default to false)")
      ;
+   ("--xml2",
+    Arg.Set(xml2),
+    ", \t\t\t use the xmlm-based library with the new xml format instead of the old one (default to false)")
+     ;
    ("--verbose",
     Arg.Set(verbose),
     ", \t\t\t display statistical information")
@@ -95,6 +100,10 @@ let rec args =
      ;
 ]
 
+let xml_output out ast =
+  if !xml2 then Bxml2.output out ast
+  else Bxml.to_chan out ast
+
 
 let save_ast dir ast=
   let mchname=Id_acc.name_of (Blast_acc.get_name ast) in
@@ -102,7 +111,7 @@ let save_ast dir ast=
     Bfile.mkpath dir;
     let out=open_out filename in
       try
-	Bxml2.output out ast;
+	xml_output out ast;
 	close_out out
       with
 	  err -> close_out out; raise err
@@ -110,7 +119,7 @@ let save_ast dir ast=
 
 let out_ast ast=
   if !to_stdout
-  then Bxml2.output stdout ast
+  then xml_output stdout ast
   else
     save_ast !output_directory ast
 
