@@ -184,7 +184,7 @@ and
       (*print_string ("\n" ^ name ^ ": ");
       List.iter2 (fun x->fun y->print_string (y ^ " " ^ (string_of_bool x) ^ ", ")) lst2 lst1;
                                                 *)                                         
-      let b = List.fold_left (or) false lst2 in
+      let b = List.fold_left (fun p q -> p or q) false lst2 in
       if (b = false) then
         (*let t = print_string ("\nBỏ " ^ name) in t;*) []
       else
