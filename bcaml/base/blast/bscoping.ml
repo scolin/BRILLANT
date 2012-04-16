@@ -837,10 +837,9 @@ and
         (SubstSetEqualIds(fst(scope_ids_value scope_env ids),
 			  funmap scope_expr scope_env exprlist),
 	 scope_env)
-    | SubstSetEqualFun(expr1,exprlist,expr2) -> 
-        (SubstSetEqualFun(fst(scope_expr scope_env expr1),
-			  funmap scope_expr scope_env exprlist,
-			  fst(scope_expr scope_env expr2)),
+    | SubstSetEqualFun(funchain, expr) -> 
+        (SubstSetEqualFun(fst(scope_funchain scope_env funchain),
+			  fst(scope_expr scope_env expr)),
 	 scope_env)
     | SubstSetEqualRecords(fieldchain,expr) -> 
         (SubstSetEqualRecords(fst(scope_fieldchain scope_env fieldchain),
@@ -863,4 +862,13 @@ and scope_fieldchain scope_env =
     | SetRecField(fc, id) ->
         (SetRecField(fst(scope_fieldchain scope_env fc),
 		     fst(scope_id_value scope_env id)),
+	 scope_env)
+and scope_funchain scope_env =
+  function
+    | SetFunVar(id) ->
+        (SetFunVar(fst(scope_id_value scope_env id)),
+	 scope_env)
+    | SetFunExpr(fc, expr) ->
+        (SetFunExpr(fst(scope_funchain scope_env fc),
+		    fst(scope_expr scope_env expr)),
 	 scope_env)

@@ -164,11 +164,9 @@ and
       let idents=allids_from subst in
       let exprs=allexprs_from subst in
       mk_SubstSetEqualIds (List.map (replace_id x e ) idents) (List.map (replace_expr x e) exprs)
-  | SubstSetEqualFun(expr1,exprlist,expr2) ->
-      mk_SubstSetEqualFun
-        (replace_expr x e expr1)
-	(List.map (replace_expr x e) exprlist)
-	(replace_expr x e expr2)
+  | SubstSetEqualFun(funchain,expr) ->
+      SubstSetEqualFun((replace_funchain x e funchain),
+		       (replace_expr x e expr))
   | SubstSetEqualRecords(fieldchain,expr) ->
       SubstSetEqualRecords((replace_fieldchain x e fieldchain),
 			   (replace_expr x e expr))
@@ -290,6 +288,12 @@ and
 
   | SubstInstanciation(_) -> 
       invalid_arg "replace_subst : SubstInstanciation construction" 
+and replace_funchain x e funchain=
+  match funchain with
+    | SetFunVar(id) ->
+      SetFunVar(replace_id x e id)
+    | SetFunExpr(fc, expr) ->
+      SetFunExpr(replace_funchain x e fc, replace_expr x e expr)
 and replace_fieldchain x e fieldchain=
   match fieldchain with
     | SetRecVar(id) ->
@@ -448,11 +452,10 @@ and
 	  mk_SubstSetEqualIds 
 	    (id_subst_ids x y idents )
 	    (List.map (id_subst_expr x y) exprs)
-    | SubstSetEqualFun(expr1,exprlist,expr2) ->
-	mk_SubstSetEqualFun
-        (id_subst_expr x y expr1)
-	(List.map (id_subst_expr x y) exprlist)
-	(id_subst_expr x y expr2)
+    | SubstSetEqualFun(funchain,expr) ->
+	SubstSetEqualFun(
+          (id_subst_funchain x y funchain),
+	  (id_subst_expr x y expr))
     | SubstSetEqualRecords(fieldchain,expr) ->
 	SubstSetEqualRecords(
           (id_subst_fieldchain x y fieldchain),
@@ -577,6 +580,12 @@ and
    defining replacement of replacement of replacement... is complicated *)
 
     | SubstInstanciation(_) -> invalid_arg "id_subst_subst : SubstInstanciation construction"
+
+and 
+  id_subst_funchain x y funchain=
+  match funchain with
+    | SetFunVar(id) -> SetFunVar(id_subst_id x y id)
+    | SetFunExpr(fc, e) -> SetFunExpr(id_subst_funchain x y fc, id_subst_expr x y e)
 
 and 
   id_subst_fieldchain x y fieldchain=
@@ -1201,12 +1210,9 @@ and
   | SubstSetEqualIds(ids,exprList) -> 
       SubstSetEqualIds(ids,
 		       map_exprlist map_id st_table rename_list exprList)
-  | SubstSetEqualFun(expr1,exprlist,expr2) -> 
-      SubstSetEqualFun(
-      map_expr map_id st_table rename_list expr1,
-      List.map (map_expr map_id st_table rename_list) exprlist,
-      map_expr map_id st_table rename_list expr2
-     )
+  | SubstSetEqualFun(funchain,expr) ->
+      SubstSetEqualFun(map_funchain map_id st_table rename_list funchain,
+		       map_expr map_id st_table rename_list expr)
   | SubstSetEqualRecords(fieldchain,expr) ->
       SubstSetEqualRecords(fieldchain, map_expr map_id st_table rename_list expr)
   | SubstBecomeSuch(ids,pred) -> 
@@ -1266,6 +1272,13 @@ and
   | SubstSkip -> 
       SubstSkip
   | SubstInstanciation(_) -> invalid_arg "instanciation:map_substitution:SubstInstanciation"
+and
+    map_funchain map_id st_table rename_list funchain =
+  match funchain with
+  | SetFunVar(id) -> funchain (* We do as in SubstSetEqualIds *)
+  | SetFunExpr(fc, expr) ->
+    SetFunExpr(map_funchain map_id st_table rename_list fc,
+	       map_expr map_id st_table rename_list expr)
 and 
     map_substitution_option map_id st_table rename_list substOption =
   match substOption with
@@ -1374,10 +1387,9 @@ and
       SubstBlock(replace_operCall_substitution opl subst)
   | SubstSetEqualIds(ids,exprList) -> 
       SubstSetEqualIds(ids,replace_operCall_exprList opl exprList)
-  | SubstSetEqualFun(expr1,exprList,expr2)  -> 
-      SubstSetEqualFun(replace_operCall_expr opl expr1,
-                       exprList,
-                       replace_operCall_expr opl expr2)
+  | SubstSetEqualFun(funchain,expr) -> 
+      SubstSetEqualFun(replace_operCall_funchain opl funchain,
+		       replace_operCall_expr opl expr)
   | SubstSetEqualRecords(fieldchain,expr) -> 
       SubstSetEqualRecords(fieldchain,replace_operCall_expr opl expr)
   | SubstBecomeSuch(ids,pred) -> 
@@ -1425,6 +1437,13 @@ and
                     replace_operCall_substitution opl subst2)
   | SubstSkip -> SubstSkip
   | SubstInstanciation(_) -> invalid_arg "instanciation:replace_operCall_substitution:SubstInstanciation"
+and
+    replace_operCall_funchain opl funchain =
+  match funchain with
+    SetFunVar(id) -> funchain
+  | SetFunExpr(fc, expr) ->
+      SetFunExpr(replace_operCall_funchain opl fc,
+		 replace_operCall_expr opl expr)
 and
     replace_operCall_substitution_option opl substOption =
   match substOption with

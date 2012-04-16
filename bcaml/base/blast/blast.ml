@@ -153,7 +153,7 @@ and exprRecords =
    | SubstSequence of substitution * substitution
    | SubstParallel of substitution * substitution
    | SubstSetEqualIds of id list * expr list
-   | SubstSetEqualFun of expr * expr list * expr
+   | SubstSetEqualFun of funchain * expr
    | SubstSetEqualRecords of fieldchain * expr
    | SubstBecomeSuch of id list * predicate
    | SubstSetIn of id list * expr
@@ -161,6 +161,9 @@ and exprRecords =
 and   fieldchain =
    | SetRecVar of id
    | SetRecField of fieldchain * id
+and   funchain =
+   | SetFunVar of id
+   | SetFunExpr of funchain * expr
 and 
    ids = id list
  and   id =

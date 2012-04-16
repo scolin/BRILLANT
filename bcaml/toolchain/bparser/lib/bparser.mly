@@ -780,17 +780,15 @@ AffectMultiple:
 
 /* f(x)(y) := e */
 | FakeFunCall B_simplesubst UnambiguousExpr
-    {let (id,parm) = $1 in SubstSetEqualFun(id,parm,$3)}
+    {SubstSetEqualFun($1,$3)}
 
 | FieldSet B_simplesubst UnambiguousExpr
     {SubstSetEqualRecords($1, $3)}
 ;
 
-/* TODO: rework this part for correct handling of f(x)(y)(z) := w */
 FakeFunCall:
-  Identifier ExprListParen  { (ExprId($1), $2) }
-| FakeFunCall ExprListParen
-      { let (eid,parm) = $1 in (eid, [ExprNuplet(parm); ExprNuplet($2)])}
+  Identifier B_PARENOPEN AmbiguousExpr B_PARENCLOSE  { SetFunExpr(SetFunVar($1),$3) }
+| FakeFunCall B_PARENOPEN AmbiguousExpr B_PARENCLOSE { SetFunExpr($1,$3) }
 ;
 
 FieldSet:

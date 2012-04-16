@@ -44,7 +44,7 @@ let cond_from subst=
 
 let expr_from subst=
   match subst with
-  | SubstSetEqualFun(_, _, e) -> e
+  | SubstSetEqualFun(_, e) -> e
   | SubstSetEqualRecords(_, e) -> e
 (*MG
   | SubstBecomeSuch(_, e) -> e
@@ -120,7 +120,12 @@ let varlist_from subst=
 let funCall_from subst=
   match subst with
   | SubstOperCall(_, id, elist) -> (Blast_mk.mk_ExprId(id),elist)
-  | SubstSetEqualFun(e, elist, _) -> (e,elist)
+  | SubstSetEqualFun(fc, _) ->
+    begin
+      match fc with
+	| SetFunExpr(SetFunVar(id),e) -> (Blast_mk.mk_ExprId(id),[e])
+	| _ -> invalid_arg "funCall_from"
+    end
   | _ -> raise (Invalid_argument "funCall_from")
 
 (*MG
@@ -243,20 +248,22 @@ let case_to_select subst=
 let rec to_SubstSetEqualIds subst=
   match subst with
     | SubstSetEqualIds(_) -> subst
-    | SubstSetEqualFun( fcall, fparams, e) ->
-(* SC : cette construction peut se transformer. Pourquoi avoir enlevé la
-   transformation ? Je remets l'ancien code en commentaire*)
-	begin
-	  let newassoc=Blast_mk.mk_ExprSet 
-			 (Blast_mk.mk_SetEnum [(Blast_mk.mk_ExprNuplet (fparams@[e]))]) in
-	  let rightMember= Blast_mk.mk_ExprBin Bbop.OverRideFwd fcall newassoc in
-	    match fcall with
-	      | ExprId(fid) ->
-		  Blast_mk.mk_SubstSetEqualIds [fid] [rightMember]
-	      | ExprFunCall(ecall, eparams) ->
-		  let newEqualFun=Blast_mk.mk_SubstSetEqualFun ecall eparams rightMember in
-		    to_SubstSetEqualIds newEqualFun
-	      | _ -> raise (Invalid_argument "to_SubstSetEqualIds") 
-	end
+    | SubstSetEqualFun(fc, e) -> normalize_funchain fc e
     | _ -> raise (Invalid_argument "to_SubstSetEqualIds") 
-
+(* Function for doing the following transformation:
+      f(x)(y) := E
+      f(x) := f(x) <+ { y |-> E}
+      f := f <+ {x |-> (f(x) <+ { y |-> E})}
+      *)
+and normalize_funchain funchain expression =
+  match funchain with
+    | SetFunVar(id) -> Blast_mk.mk_SubstSetEqualIds [id] [expression]
+    | SetFunExpr(fc, expr) ->
+      let relation = to_funcall fc in
+      let newassoc = ExprSet(SetEnum([ExprNuplet([expr; expression])])) in
+      let right_member = ExprBin(Bbop.OverRideFwd, relation, newassoc) in
+      normalize_funchain fc right_member
+and to_funcall funchain =
+  match funchain with
+    | SetFunVar(id) -> ExprId(id)
+    | SetFunExpr(fc, expr) -> ExprFunCall(to_funcall fc, [expr])

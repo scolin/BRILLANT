@@ -135,9 +135,9 @@ and
 	balise "SetEqualIds" [] 
 	[(ids idlist);(exprlist exprlist1)]
 
-    | SubstSetEqualFun(expr1,exprlist,expr2) ->      
+    | SubstSetEqualFun(fc,expr) ->      
 	balise "SetEqualFun" [] 
-        [(expr (ExprFunCall(expr1,exprlist)));(expr_top expr2)]
+        [(funchain fc);(expr_top expr)]
     | SubstSetEqualRecords(fc,expr) ->      
 	balise "SetEqualRecords" []
 	[(fieldchain fc); (expr_top expr)]
@@ -219,6 +219,11 @@ and
   match fc with
     SetRecVar(i) -> id i
   | SetRecField(f,i) -> balise "RecField" [] [(fieldchain f);(id i)]
+and
+    funchain fc =
+  match fc with
+    SetFunVar(i) -> id i
+  | SetFunExpr(f,e) -> balise "FunExpr" [] [(funchain f);(expr_top e)]
 and
     substitution_option substOption =
   match substOption with

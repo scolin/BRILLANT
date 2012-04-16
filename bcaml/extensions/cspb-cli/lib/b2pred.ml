@@ -103,7 +103,8 @@ and
 
    | SubstSetEqualIds (id_lst, expr_lst) -> (setEqualIds2predicat id_lst expr_lst)
 
-   | SubstSetEqualFun (expr1, expr_lst, expr2) -> PredAtom (Bbop.Equal, ExprFunCall(expr1, expr_lst), expr2)
+   | SubstSetEqualFun (_, _) -> 
+       substitution2predicat (Subst_acc.to_SubstSetEqualIds sub)
 
 (*   | SubstBecomeSuch (id_list, pred)
 *)

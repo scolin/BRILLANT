@@ -146,7 +146,7 @@ val mk_SubstParallel :
 val mk_SubstSetEqualIds :
   Blast.id list -> Blast.expr list -> Blast.substitution
 val mk_SubstSetEqualFun :
-  Blast.expr -> Blast.expr list -> Blast.expr -> Blast.substitution
+  Blast.funchain -> Blast.expr -> Blast.substitution
 val mk_SubstBecomeSuch :
   Blast.id list -> Blast.predicate -> Blast.substitution
 val mk_SubstSetIn : Blast.id list -> Blast.expr -> Blast.substitution

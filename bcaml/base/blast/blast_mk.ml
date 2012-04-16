@@ -155,7 +155,7 @@ let mk_SubstSequence _x1 _x2 = SubstSequence(_x1, _x2)
 let mk_SubstParallel _x1 _x2 = SubstParallel(_x1, _x2)
 let mk_SubstSetEqualIds _x1 _x2 = SubstSetEqualIds(_x1, _x2)
 (* MG *)
-let mk_SubstSetEqualFun _x1 _x2 _x3 = SubstSetEqualFun(_x1, _x2, _x3)
+let mk_SubstSetEqualFun _x1 _x2 = SubstSetEqualFun(_x1, _x2)
 (*MG  
 let mk_SubstSetEqualRecords _x1 _x2 = SubstSetEqualRecords(_x1, _x2)
 *)
