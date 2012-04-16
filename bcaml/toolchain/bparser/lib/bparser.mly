@@ -34,13 +34,13 @@ let prepend_to_Nuple es e =
 let single_out_Nuple es =
   match es with
     | ExprNuplet([x]) -> x
-    | ExprNuplet([]) -> failwith "single_out_Nuple internal error\n"
+    | ExprNuplet([]) -> invalid_arg "single_out_Nuple: empty n-uple"
     | _ -> es
 
 let separate_Nuple es =
   match es with
     | ExprNuplet(x) -> x
-    | _ -> failwith "single_out_Nuple internal error\n"
+    | _ -> invalid_arg "separate_Nuple: not a n-uple"
 
 let unclosed expected = parse_error  (expected^" expected")
 %}
@@ -796,11 +796,23 @@ FieldSet:
 | FieldSet B_quote Identifier   {SetRecField($1, $3)}
 ;
 
+
+/*
+  Normally the rule with parameters should be "Identifier ExprListParen".
+  Unfortunately this causes a reduce/reduce with the FakeFunCall production.
+  Hence we do as if we were expecting a single expression : if it is a
+  tuple, then we separate it into several terms which are expected to be
+  the parameters of the operation call.
+ */
 OperCall:
   Identifier               {($1,[])}
 | B_PARENOPEN Identifier B_PARENCLOSE {($2,[])}
-| Identifier ExprListParen {($1,$2)}
-| B_PARENOPEN Identifier B_PARENCLOSE ExprListParen {($2,$4)}
+| Identifier B_PARENOPEN AmbiguousExpr B_PARENCLOSE
+    {let params = try separate_Nuple $3 with Invalid_argument(_) -> [$3] in
+     ($1, params)}
+| B_PARENOPEN Identifier B_PARENCLOSE B_PARENOPEN AmbiguousExpr B_PARENCLOSE
+    {let params = try separate_Nuple $5 with Invalid_argument(_) -> [$5] in
+     ($2, params)}
 ;
 
 SubstOperCall:
