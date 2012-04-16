@@ -30,7 +30,7 @@
    \end{itemize}
  *)
 
-
+open Blast
 open Project
 
 let rec applyMergeFunctions mergefunlist mch1 mch2=
@@ -54,14 +54,12 @@ let enrich_ref machine refinement=
   let mchHead=Blast_acc.get_head machine in
   let mchName=Blast_acc.get_name machine in
   let refName=Blast_acc.get_name refinement in
-  let oldOperations=
-    Blast_mk.mk_Operations
-      (Clause_acc.get_Operations
-	 (Blast_acc.get_clause_list machine))
+  let oldOperations =
+    Operations(Clause_acc.get_Operations (Blast_acc.get_clause_list machine))
   in
-  let almostDone=Blast_mk.mk_Machine mchHead (oldOperations::newClauses) in
+  let almostDone = Machine(mchHead, oldOperations::newClauses) in
   let newOperations=Unfold_lib2.mergeOperations_ref almostDone refinement in
-  let doneMachine=Blast_mk.mk_Machine mchHead (newOperations::newClauses) in
+  let doneMachine = Machine(mchHead, newOperations::newClauses) in
   let niceMachine=Blast_acc.sortClauses doneMachine in
   let _=Error.debug ("Just built Refinement enrichment for:" ^ (Id_acc.name_of (Blast_acc.get_name niceMachine)) ) in
     niceMachine
@@ -74,18 +72,18 @@ let enrich_inc machine modedMachines visibleMachines=
   (* we have to keep the Includes or Imports clause as long as the
      merging is not complete : some merging functions need the
      instanciation parameters of the included machines*)
-  let oldIncludes=Blast_mk.mk_Includes (Clause_acc.get_Includes clauseList) in
-  let oldImports=Blast_mk.mk_Imports (Clause_acc.get_Imports clauseList) in
-  let oldOperations=Blast_mk.mk_Operations (Clause_acc.get_Operations clauseList) in
+  let oldIncludes = Includes(Clause_acc.get_Includes clauseList) in
+  let oldImports = Imports(Clause_acc.get_Imports clauseList) in
+  let oldOperations = Operations(Clause_acc.get_Operations clauseList) in
     
   let buildMachine=
     match machine with
       | Blast.EmptyTree -> invalid_arg "enrich_inc"
-      | Blast.Machine(_) -> Blast_mk.mk_Machine mchHead
+      | Blast.Machine(_) -> fun clauses -> Machine(mchHead, clauses)
       | Blast.Refinement(_)
       | Blast.Implementation(_) ->
 	  let refName=Blast_acc.get_refined_name machine in
-	    Blast_mk.mk_Refinement mchHead refName
+	    fun clauses -> Refinement(mchHead, refName, clauses)
   in
 
   let enrichSingle mchBase mchInc=

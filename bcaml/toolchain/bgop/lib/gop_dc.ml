@@ -3,7 +3,7 @@
 
 (*i*)
 
-
+open Blast
 open Po
 
 (*Fonction de passage vers du XML*)
@@ -11,10 +11,10 @@ let xml isProofTarget po=
   let all=
     match po.hypos with
       | None -> po.goal 
-      | Some(preds) -> Blast_mk.mk_PredBin 
-	  Bbop.Implies 
-	  (Blast_mk.mk_PredParen preds) 
-	  po.goal
+      | Some(preds) -> PredBin(
+	  Bbop.Implies,
+	  PredParen(preds),
+	  po.goal)
   in
   let formulaTag=Bxml.pred_top all in
     if isProofTarget 

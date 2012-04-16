@@ -296,7 +296,7 @@ and
         let wtlist=normalize_select subst in
         let (conds, substs)=List.split wtlist in
           vars_subst vartype 
-	    (mk_SubstChoice (List.map2 mk_SubstSelectbasic conds substs) )
+	    (SubstChoice (List.map2 mk_SubstSelectbasic conds substs) )
   | SubstCase(_) ->
       vars_subst vartype (Subst_acc.case_to_select subst)
   | SubstWhile(_) ->

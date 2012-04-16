@@ -11,6 +11,7 @@
 
 *)
 
+open Blast
 open Blast_mk
 open Po
 open Bbop 
@@ -20,8 +21,8 @@ open Project
 (* x : POW1 (INT) *)
 let mk_PowOne_predtyping paramid=
   mk_PredIn
-    (mk_ExprId paramid)
-    (mk_ExprUn Bbop.PowOne (mk_ExprSet (mk_SetPredefined mk_INT)))
+    (ExprId(paramid))
+    (ExprUn(Bbop.PowOne, ExprSet(SetPredefined(INT))))
 
 (*Donne le typage des paramétres de la machine
 @param mchhead la machine dont on veut typer les paramétres*)
@@ -35,20 +36,20 @@ let typings_of_mchparams mchhead=
 @param id l'ID qui doit être distinct de la liste
 @param idlist la liste d'ID de reference*)
 let setEnumDec_to_pred id idlist=
-  let set_id=mk_ExprId id in
-  let expridlist=List.map mk_ExprId idlist in
-  let set_enum=mk_ExprSet (mk_SetEnum expridlist) in
-  mk_PredAtom Bbop.Equal set_id set_enum
+  let set_id=ExprId(id) in
+  let expridlist=List.map (fun i -> ExprId(i)) idlist in
+  let set_enum=ExprSet(SetEnum(expridlist)) in
+    PredAtom(Bbop.Equal, set_id, set_enum)
     
 (* Return predicates that ID are distinct
 @param idlist liste of IDs to be check *)
 let mkDistinctsIdsPred idlist=
   
   let diff_from_all oneid otherids=
-    let exproneid=mk_ExprId oneid in
-    let exprotherids=List.map mk_ExprId otherids in
-      List.map 
-	(mk_PredAtom Bbop.NotEqual exproneid) 
+    let exproneid=ExprId(oneid) in
+    let exprotherids=List.map (fun i -> ExprId(i)) otherids in
+      List.map
+	(fun eid -> PredAtom(Bbop.NotEqual, exproneid, eid))
 	exprotherids
   in
     
@@ -79,8 +80,8 @@ let typings_of_setclause mchclauses=
   settyping
   (Pred_acc.mkPredAnd setequality setpred)
  *)
-(* SC: C'est très mal... *)
-	    Blast_mk.mk_PredBin Bbop.And settyping setequality
+(* TODO: SC: C'est très mal... *)
+	    PredBin(Bbop.And, settyping, setequality)
 	        in
     
     List.map typing_of_set allsets
@@ -208,9 +209,9 @@ let get_component_from_graph comp project mchid=
 			| Constraints(_) 
 			| Invariant(_) 
 			| Assertions(_) -> 
-			    Blast_mk.mk_SubstApply 
-			    (Blast_mk.mk_SubstSetEqualIds params instanciations) 
-			    realcomp
+			    SubstApply(
+			      SubstSetEqualIds(params, instanciations),
+			      realcomp)
 			| Sets(_)
 			| Properties(_) -> realcomp
 		      with 

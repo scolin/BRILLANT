@@ -4,6 +4,7 @@
 @author Samuel Colin*)
 
 (*i*)
+open Blast
 open Po
 open Gop_lib
 open Project
@@ -132,7 +133,7 @@ let po_initialization project mchid=
     let hyprequest=(hypACreq mchid)@wholeseqreq@seenhyps in
 
 
-    let not_invgoal=Blast_mk.mk_PredNegation invgoal in
+    let not_invgoal = PredNegation(invgoal) in
     let previnit_notinv=
       try
 	let beforelastid=List.hd (List.tl refid_sequence) in
@@ -140,12 +141,12 @@ let po_initialization project mchid=
 	let prevmchinit=
 	  Clause_acc.get_Initialisation (Blast_acc.get_clause_list prevmch)
 	in
-	  Blast_mk.mk_SubstApply prevmchinit not_invgoal
+	  SubstApply(prevmchinit, not_invgoal)
       with
 	  Invalid_argument "get_Initialisation" -> not_invgoal
     in
 
-    let npini_goal=Blast_mk.mk_PredNegation previnit_notinv in
+    let npini_goal = PredNegation(previnit_notinv) in
 
 (* SC: il peut ne pas y avoir d'init... *)
     let mchinit=Gop_lib.get_initialization project mchid in
@@ -157,12 +158,11 @@ let po_initialization project mchid=
 
     let build_po id=
       { hypos = Po_acc.mkHypothesis (hyprequest@(increq id)) project mchid ;
-	goal = Blast_mk.mk_SubstApply
-		 (Blast_mk.mk_SubstSequence
-		    (List.assoc id allinstanciations)
-		    mchinit
-		 )
-		 npini_goal ;
+	goal = SubstApply(
+		 SubstSequence(
+		    List.assoc id allinstanciations,
+		    mchinit),
+		 npini_goal);
 	filename = (Id_acc.name_of mchid) ^ ".ref";
 	trace="Refines_invariant";
       } 
@@ -170,7 +170,7 @@ let po_initialization project mchid=
     let allpos=List.map build_po (fst (List.split allinstanciations)) in
       if allpos=[] then (* there are no included machines *)
 	[{ hypos = Po_acc.mkHypothesis hyprequest project mchid ;
-	  goal = Blast_mk.mk_SubstApply mchinit npini_goal ;
+	  goal = SubstApply(mchinit, npini_goal) ;
 	  filename = (Id_acc.name_of mchid) ^ ".ref";
 	  trace="Refines_invariant";
 	}] 

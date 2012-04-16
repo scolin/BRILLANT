@@ -45,7 +45,7 @@ let subst_to_gsl ids_to_avoid_set substB=
       	let (i, t, e) = ite_from subst in
       	mkGsl_bChoice 
           (mkGsl_Guard i (auxsubst_to_gsl t) )
-          (mkGsl_Guard (Blast_mk.mk_PredNegation i) (auxsubst_to_gsl e) )
+          (mkGsl_Guard (PredNegation(i)) (auxsubst_to_gsl e) )
 
 (* \gsltab{CHOICE} *)
     | SubstChoice(substlist) ->
@@ -93,7 +93,7 @@ let subst_to_gsl ids_to_avoid_set substB=
           let wtlist=normalize_select subst in
           let (conds, substs)=List.split wtlist in
           auxsubst_to_gsl ( 
-	    Blast_mk.mk_SubstChoice (
+	    SubstChoice (
 	      List.map2 Blast_mk.mk_SubstSelectbasic conds substs) 
 	  )
 	    
@@ -121,13 +121,12 @@ let subst_to_gsl ids_to_avoid_set substB=
 		    | _ -> invalid_arg "subst_to_gsl: Bad number of left variables"
 		in
       		mkGsl_bChoice 
-		  (mkGsl_Guard predValue (Gsl_acc.mkGsl_Affect [(x, (Blast_mk.mk_ExprBoolConstant 
-								     (Blast_mk.mk_boolConstant 
-									Blast_mk.mk_TrueConstant)))]) )
-		  (mkGsl_Guard (Blast_mk.mk_PredNegation predValue) (Gsl_acc.mkGsl_Affect [(x,  
-								       (Blast_mk.mk_ExprBoolConstant 
-									   (Blast_mk.mk_boolConstant 
-									      Blast_mk.mk_FalseConstant)))]) )
+		  (mkGsl_Guard
+		     predValue 
+		     (Gsl_acc.mkGsl_Affect [(x, ExprBoolConstant(TrueConstant))]) )
+		  (mkGsl_Guard
+		     (PredNegation(predValue))
+		     (Gsl_acc.mkGsl_Affect [(x, ExprBoolConstant(FalseConstant))]) )
 	    | _ ->
 		Gsl_acc.mkGsl_Affect (List.combine v e)
 	end
@@ -135,12 +134,12 @@ let subst_to_gsl ids_to_avoid_set substB=
     | SubstSetIn(v,e) ->
 	let (realids, newids)=
 	  List.split (Id_handling.rename_ids v !forbidden_set) in
-	let newexprs=(List.map Blast_mk.mk_ExprId newids) in
+	let newexprs=(List.map (fun i -> ExprId(i)) newids) in
         let transformed_subst=
 	  SubstAny(
-	  newids,
-          (Blast_mk.mk_PredIn (Blast_mk.mk_ExprNuplet newexprs) e),
-          (Blast_mk.mk_SubstSetEqualIds realids newexprs))
+	    newids,
+            Blast_mk.mk_PredIn (ExprNuplet(newexprs)) e,
+            SubstSetEqualIds(realids, newexprs))
 	in
 	forbidden_set:= List.fold_right Id_handling.Idset.add newids !forbidden_set
 	    ;
@@ -170,12 +169,12 @@ let subst_to_gsl ids_to_avoid_set substB=
 	    hugerenaming
 	    pred
 	in
-	let newexprs=List.map Blast_mk.mk_ExprId newids in
+	let newexprs=List.map (fun i -> ExprId(i)) newids in
 	let transformed_becomesuch=
-	  Blast_mk.mk_SubstAny
-	    newids
-	    newpred
-	    (Blast_mk.mk_SubstSetEqualIds idents newexprs)
+	  SubstAny(
+	    newids,
+	    newpred,
+	    SubstSetEqualIds( idents, newexprs))
 	in
 	auxsubst_to_gsl transformed_becomesuch
     | _ -> raise (Error.Not_implemented "subst_to_gsl")
@@ -249,25 +248,25 @@ let apply substgsl predicate=
 		   (auxapply s pred)
 		) in	
         let sdone=PredParen( p ) in
-	((Blast_mk.mk_PredBin Bbop.And  c sdone), None)
+	(PredBin(Bbop.And, c, sdone), None)
 
     | Gsl_bChoice(_) -> 
       	let (s1, s2)=Gsl_acc.twosubsts_from substgen in
 	let s1done=rebuild (auxapply s1 pred) in
 	let s2done=rebuild (auxapply s2 pred) in
-      	((Blast_mk.mk_PredBin Bbop.And s1done s2done), None )
+      	(PredBin(Bbop.And, s1done, s2done), None )
 
     | Gsl_guard(_) ->
       	let c=Gsl_acc.cond_from substgen in
       	let s=Gsl_acc.gsl_from substgen in
-	let sdone=Blast_mk.mk_PredParen (rebuild (auxapply s pred)) in	
-	((Blast_mk.mk_PredBin Bbop.Implies c sdone), None)
+	let sdone=PredParen(rebuild (auxapply s pred)) in	
+	(PredBin(Bbop.Implies, c, sdone), None)
 
     | Gsl_uChoice(_) ->
       	let z=Gsl_acc.allids_from substgen in
       	let s=Gsl_acc.gsl_from substgen in
-	let sdone=Blast_mk.mk_PredParen (rebuild (auxapply s pred)) in
-      	( (Blast_mk.mk_PredForAll z sdone), None )
+	let sdone=PredParen(rebuild (auxapply s pred)) in
+      	(PredForAll(z, sdone), None )
 
     | Gsl_sequence(_) ->
       	let (s1, s2)=Gsl_acc.twosubsts_from substgen in
@@ -287,47 +286,23 @@ let apply substgsl predicate=
         let si=rebuild (auxapply s i) in
 	
         let vinnat=
-	  Blast_mk.mk_PredIn
-	    v
-	    (Blast_mk.mk_ExprSet (Blast_mk.mk_SetPredefined(Blast_mk.mk_NAT)))
+	  PredAtom(In, v, ExprSet(SetPredefined(NAT)))
 	in
 	
-        let vinfn=Blast_mk.mk_PredAtom Bbop.Less v (Blast_mk.mk_ExprId n) in
+        let vinfn=PredAtom(Less, v, ExprId(n)) in
    	let ngetv=Gsl_acc.mkGsl_Affect [(n,v)] in
    	let svn=rebuild (auxapply s vinfn) in
    	let donevinfn=rebuild (auxapply ngetv svn) in
-   	let iandc=  Blast_mk.mk_PredBin And i c in
 	
-   	let prop1=i in
+   	let prop1 = i in
 	(* i and c => si *)
-   	let prop2=
-	  Blast_mk.mk_PredBin 
-	    Implies
-	    (Blast_mk.mk_PredBin 
-	       Bbop.And 
-	       i 
-	       c)
-	    si
-   	in
+   	let prop2 = PredBin(Implies, PredBin(And, i, c), si) in
 	(* i => v : NAT *)
-   	let prop3=
-	  Blast_mk.mk_PredBin 
-	    Bbop.Implies 
-	    i 
-	    vinnat in
+   	let prop3 = PredBin(Implies, i, vinnat) in
 	(* i and c => [n:=v]([s] (v<n)) *)
-   	let prop4=
-	  Blast_mk.mk_PredBin Implies
-	    (Blast_mk.mk_PredBin And i c)
-	    donevinfn
-   	in
+   	let prop4 = PredBin(Implies, PredBin(And, i, c), donevinfn) in
 	(* i and not(c) => pred *)
-   	let prop5=
-	  Blast_mk.mk_PredBin 
-	    Bbop.Implies
-	    (Blast_mk.mk_PredBin And i (Blast_mk.mk_PredNegation c))
-	    pred
-   	in
+   	let prop5 = PredBin(Implies, PredBin(And, i, PredNegation(c)), pred) in
    	(prop1, Some(Blast_mk.mk_Conjunction [prop2; prop3; prop4; prop5]) )
 	  
   and 
@@ -397,12 +372,12 @@ let apply substgsl predicate=
     
 let rec calculate pred=
   match pred with
-      Blast.PredParen(p) -> Blast_mk.mk_PredParen (calculate p)
-    | Blast.PredNegation(p) -> Blast_mk.mk_PredNegation (calculate p)
-    | Blast.PredExists(ids,p) -> Blast_mk.mk_PredExists ids (calculate p)
-    | Blast.PredForAll(ids,p) -> Blast_mk.mk_PredForAll ids (calculate p)
+      Blast.PredParen(p) -> PredParen(calculate p)
+    | Blast.PredNegation(p) -> PredNegation(calculate p)
+    | Blast.PredExists(ids,p) -> PredExists(ids, calculate p)
+    | Blast.PredForAll(ids,p) -> PredForAll(ids, calculate p)
     | Blast.PredBin(bin, p1, p2) -> 
-	Blast_mk.mk_PredBin bin (calculate p1) (calculate p2)
+	PredBin(bin, calculate p1, calculate p2)
     | Blast.PredAtom(_, _, _) -> pred 
     | Blast.PredCall(_, _) -> pred 
     | Blast.SubstApply(s, p) -> 

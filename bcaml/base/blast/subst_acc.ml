@@ -121,11 +121,11 @@ let funCall_from subst=
   match subst with
   | SubstOperCall(_, id, elist) ->
       let called_nuple = ExprNuplet(elist) in
-      (Blast_mk.mk_ExprId(id),called_nuple)
+      (ExprId(id),called_nuple)
   | SubstSetEqualFun(fc, _) ->
     begin
       match fc with
-	| SetFunExpr(SetFunVar(id),e) -> (Blast_mk.mk_ExprId(id),e)
+	| SetFunExpr(SetFunVar(id),e) -> (ExprId(id),e)
 	| _ -> invalid_arg "funCall_from"
     end
   | _ -> raise (Invalid_argument "funCall_from")
@@ -144,8 +144,8 @@ let ite_from subst=
         match ifthenlist with
         | (cond,instr)::ifthentail -> 
             if ifthentail = [] 
-            then (cond, instr, mk_SubstSkip)
-            else (cond, instr, (mk_SubstIf ifthentail None) )
+            then (cond, instr, SubstSkip)
+            else (cond, instr, SubstIf(ifthentail, None) )
         | [] -> raise ( Invalid_argument "ite_from : no <<if then>> part")
       end
   | SubstIf( ifthenlist, Some(elsepart)) -> 
@@ -154,7 +154,7 @@ let ite_from subst=
         | (cond,instr)::ifthentail -> 
             if ifthentail = [] 
             then (cond, instr, elsepart)
-            else (cond, instr, (mk_SubstIf ifthentail (Some(elsepart))) )
+            else (cond, instr, SubstIf(ifthentail, (Some(elsepart))) )
         | [] -> raise (Invalid_argument "ite_from : no <<if then>> part")
       end
   |  _ -> raise (Invalid_argument "ite_from")
@@ -170,7 +170,7 @@ let twosubsts_from subst=
               match stail with
               | [] -> raise (Invalid_argument "twosubsts_from")
               | [s] -> (shead, s)
-              | _ -> (shead, (mk_SubstChoice stail) )
+              | _ -> (shead, (SubstChoice(stail)) )
             end
         | [] -> raise (Invalid_argument "twosubsts_from")
       end
@@ -190,7 +190,7 @@ let affect_from subst=
     | SubstSetEqualIds(vars, exprs) -> 
 	begin
           match (vars, exprs) with
-            | (v::vtail, e::etail) -> (v, e, (mk_SubstSetEqualIds vtail etail))
+            | (v::vtail, e::etail) -> (v, e, (SubstSetEqualIds(vtail, etail)))
             | _ -> raise (Invalid_argument "affect_from")
 	end
     | _ -> raise (Invalid_argument "affect_from ")
@@ -212,7 +212,7 @@ let normalize_select subst=
   match subst with
     | SubstSelect(w_t_list,None) -> w_t_list
     | SubstSelect(w_t_list,Some(elsesubst)) -> 
-	let elsecond=mk_PredNegation (mk_Disjunction (List.map fst w_t_list)) in
+	let elsecond = PredNegation(mk_Disjunction (List.map fst w_t_list)) in
 	  w_t_list@[(elsecond, elsesubst)]
     | _ -> raise (Invalid_argument "normalize_select")
 	
@@ -224,7 +224,7 @@ Conversion LET into ANY
 let let_to_any subst=
   match subst with
     | SubstLet(vars, cond, insubst) -> 
-	mk_SubstAny vars cond insubst 
+	SubstAny(vars, cond, insubst)
 (*MG !!*)
 (* SC: et si!! BBook p.269 *)
     | _ -> raise (Invalid_argument "let_to_any")
@@ -238,7 +238,7 @@ let case_to_select subst=
     | SubstCase(caseexpr, eitherthenlist, elsepart) -> 
 	let (eithers,thens)=List.split eitherthenlist in
 	let sets=List.map 
-		   (fun e -> mk_ExprSet (mk_SetEnum e)) 
+		   (fun e ->  ExprSet(SetEnum(e)))
 		      eithers 
 		    in
 	let whens=List.map (mk_PredIn caseexpr) sets in
@@ -259,7 +259,7 @@ let rec to_SubstSetEqualIds subst=
       *)
 and normalize_funchain funchain expression =
   match funchain with
-    | SetFunVar(id) -> Blast_mk.mk_SubstSetEqualIds [id] [expression]
+    | SetFunVar(id) -> SubstSetEqualIds([id], [expression])
     | SetFunExpr(fc, expr) ->
       let relation = to_funcall fc in
       let newassoc = ExprSet(SetEnum([ExprNuplet([expr; expression])])) in

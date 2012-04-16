@@ -1,6 +1,6 @@
 (* $Id$ *)
 
-
+open Blast
 
 let debugOpers = 
   fun msg oper -> 
@@ -19,9 +19,9 @@ let instanciate_predicate pred mchparams paramvalues=
     if mchparams <> [] && paramvalues<>[]
     then     
       let created=
-	Blast_mk.mk_SubstApply 
-	  (Blast_mk.mk_SubstSetEqualIds mchparams paramvalues) 
-	  pred
+	SubstApply(
+	  SubstSetEqualIds(mchparams, paramvalues),
+	  pred)
       in
 	Gsl.calculate created
     else invalid_arg "instanciate_predicate : parameters number"
@@ -32,12 +32,7 @@ let instanciate_substitution subst mchparams paramvalues=
   else 
     if mchparams <> [] && paramvalues<>[]
     then     
-      let created=
-	Blast_mk.mk_SubstInstanciation
-	  mchparams
-	  paramvalues
-	  subst
-      in
+      let created = SubstInstanciation(mchparams, paramvalues, subst) in
 	Instanciation.apply_inner_instanciations created
     else invalid_arg "instanciate_substitution : parameters number"
 
@@ -46,8 +41,8 @@ let predicate_of_values values=
   if values=[] then invalid_arg "predicate_of_values"
   else
     let (ids, exprs)=List.split values in
-    let exprids=List.map Blast_mk.mk_ExprId ids in
-    let equalities=List.map2 (Blast_mk.mk_PredAtom Bbop.Equal) exprids exprs in
+    let exprids=List.map (fun i -> ExprId(i)) ids in
+    let equalities=List.map2 (fun e1 e2 -> PredAtom(Bbop.Equal, e1, e2)) exprids exprs in
       Blast_mk.mk_Conjunction equalities
 
 
@@ -89,15 +84,15 @@ let mergeConstraints machine1 machine2=
       let p1=Clause_acc.get_Constraints cllist1 in
 	try
 	  let p2=Clause_acc.get_Constraints cllist2 in
-	    Blast_mk.mk_Constraints (Blast_mk.mk_PredBin Bbop.And p1 p2)
+	    Constraints(PredBin(Bbop.And, p1, p2))
 	with 
 	    Invalid_argument "get_Constraints" -> 
-	      Blast_mk.mk_Constraints p1
+	      Constraints(p1)
 	with
 	    Invalid_argument "get_Constraints" ->
 	      try
 		let p2=Clause_acc.get_Constraints cllist2 in
-		  Blast_mk.mk_Constraints p2
+		 Constraints(p2)
 	      with 
 		  Invalid_argument "get_Constraints" -> 
 		    invalid_arg "mergeConstraints"
@@ -119,16 +114,16 @@ let mergeInvariant_inc machine impMachine=
 	try 
 	  let p=Clause_acc.get_Invariant cllist in
 	  let doneCalledInvariant=instanciate_predicate pImp mchparams paramvalues in
-	    Blast_mk.mk_Invariant (Blast_mk.mk_PredBin Bbop.And p doneCalledInvariant)
+	    Invariant(PredBin(Bbop.And, p, doneCalledInvariant))
 	with (* p doesn't exist *)
 	    Invalid_argument "get_Invariant" -> 
 	      let doneCalledInvariant=instanciate_predicate pImp mchparams paramvalues in
-		Blast_mk.mk_Invariant doneCalledInvariant
+		Invariant(doneCalledInvariant)
     with (*pImp doesn't exist *)
 	Invalid_argument "get_Invariant" -> 
 	  try
 	    let p=Clause_acc.get_Invariant cllist in
-	      Blast_mk.mk_Invariant p
+	      Invariant(p)
 	  with
 	    Invalid_argument "get_Invariant" ->   invalid_arg "merge_Invariant : no invariants"
 
@@ -149,20 +144,20 @@ let mergeInvariant_ref machine refinement=
       let p=Clause_acc.get_Invariant cllist in
 	try
 	  let pRef=Clause_acc.get_Invariant refCllist in
-	  let almostInvariant=Blast_mk.mk_PredBin Bbop.And p pRef in
-	    if refinedVars=[] then Blast_mk.mk_Invariant almostInvariant
+	  let almostInvariant = PredBin(Bbop.And, p, pRef) in
+	    if refinedVars=[] then Invariant(almostInvariant)
 	    else 
-	      Blast_mk.mk_Invariant (Blast_mk.mk_PredExists refinedVars almostInvariant)
+	      Invariant(PredExists(refinedVars, almostInvariant))
 	with 
 	    Invalid_argument "get_Invariant" -> 
-	      if refinedVars=[] then Blast_mk.mk_Invariant p
-	      else Blast_mk.mk_Invariant (Blast_mk.mk_PredExists refinedVars p)
+	      if refinedVars=[] then Invariant(p)
+	      else Invariant(PredExists(refinedVars, p))
 	with
 	    Invalid_argument "get_Invariant" ->
 	      try
 		let pRef=Clause_acc.get_Invariant refCllist in
-		  if refinedVars=[] then Blast_mk.mk_Invariant pRef
-		  else Blast_mk.mk_Invariant (Blast_mk.mk_PredExists refinedVars pRef)
+		  if refinedVars=[] then Invariant(pRef)
+		  else Invariant(PredExists(refinedVars, pRef))
      with 
 	 Invalid_argument "get_Invariant" -> 
 	   invalid_arg "mergeInvariant_ref" 
@@ -178,26 +173,26 @@ let mergeProperties_inc machine impMachine=
       let p=Clause_acc.get_Properties cllist in
 	try
 	  let pImp=Clause_acc.get_Properties impCllist in
-	  let allProps=Blast_mk.mk_PredBin Bbop.And p pImp in
+	  let allProps = PredBin(Bbop.And, p, pImp) in
 	    if values=[]
-	    then Blast_mk.mk_Properties allProps
+	    then Properties(allProps)
 	    else 
-	      let newProps=Blast_mk.mk_PredBin Bbop.And allProps (predicate_of_values values) in
-		Blast_mk.mk_Properties newProps
+	      let newProps = PredBin(Bbop.And, allProps, predicate_of_values values) in
+		Properties(newProps)
 	with  (* No properties for the imported machine *)
 	    Invalid_argument "get_Properties" -> 
 	      if values=[]
-	      then Blast_mk.mk_Properties p
+	      then Properties(p)
 	      else 
-		Blast_mk.mk_Properties (Blast_mk.mk_PredBin Bbop.And p (predicate_of_values values))
+		Properties(PredBin(Bbop.And, p, predicate_of_values values))
 	with (* No properties for the machines*)
 	    Invalid_argument "get_Properties" ->
 	      try
 		let pImp=Clause_acc.get_Properties impCllist in
 		  if values=[]
-		  then Blast_mk.mk_Properties pImp
+		  then Properties(pImp)
 		  else 
-		    Blast_mk.mk_Properties (Blast_mk.mk_PredBin Bbop.And pImp (predicate_of_values values))
+		    Properties(PredBin(Bbop.And, pImp, predicate_of_values values))
 	      with 
 		  Invalid_argument "get_Properties" -> 
 		    invalid_arg "mergeProperties_inc"
@@ -212,15 +207,15 @@ let mergeProperties_ref machine refinement=
       let p=Clause_acc.get_Properties cllist in
 	try
 	  let pRef=Clause_acc.get_Properties refCllist in
-	    Blast_mk.mk_Properties (Blast_mk.mk_PredBin Bbop.And p pRef)
+	    Properties (PredBin(Bbop.And, p, pRef))
 	with 
 	    Invalid_argument "get_Properties" -> 
-	      Blast_mk.mk_Properties p
+	      Properties(p)
 	with
 	    Invalid_argument "get_Properties" ->
 	      try
 		let pRef=Clause_acc.get_Properties refCllist in
-		  Blast_mk.mk_Properties pRef
+		  Properties(pRef)
 	      with 
 		  Invalid_argument "get_Properties" -> 
 		    invalid_arg "mergeProperties_ref"
@@ -235,7 +230,7 @@ let mergeSets machine1 machine2=
     (Clause_acc.get_Sets cllist1)@(Clause_acc.get_Sets cllist2) 
   in
     if result=[] then invalid_arg "merge_Sets"
-    else Blast_mk.mk_Sets result
+    else Sets(result)
 
 
 
@@ -255,16 +250,16 @@ let mergeInitialisation_inc machine impMachine=
 	try
 	  let sImp=Clause_acc.get_Initialisation impCllist in
 	  let sImpDone=instanciate_substitution sImp mchparams paramvalues in
-	    Blast_mk.mk_Initialisation (Blast_mk.mk_SubstSequence sImpDone s)
+	    Initialisation(SubstSequence(sImpDone, s))
 	with 
 	    Invalid_argument "get_Initialisation" -> 
-	      Blast_mk.mk_Initialisation s
+	      Initialisation(s)
     with
 	Invalid_argument "get_Initialisation" ->
 	  try
 	    let sImp=Clause_acc.get_Initialisation impCllist in
 	    let sImpDone=instanciate_substitution sImp mchparams paramvalues in
-	      Blast_mk.mk_Initialisation sImpDone
+	      Initialisation(sImpDone)
 	  with 
 	      Invalid_argument "get_Initialisation" -> 
 		invalid_arg "mergeInitialisation_inc"
@@ -276,7 +271,7 @@ let mergeInitialisation_ref machine refinement=
   let refCllist=Blast_acc.get_clause_list refinement in
     try
       let s=Clause_acc.get_Initialisation refCllist in
-	Blast_mk.mk_Initialisation s
+	Initialisation(s)
     with
 	Invalid_argument "get_Initialisation" ->
 	  invalid_arg "mergeInitialisation_ref"
@@ -293,7 +288,7 @@ let mergeConstantsConcrete machine1 machine2=
   in
     if result=[]
     then invalid_arg "mergeConstantsConcrete"
-    else Blast_mk.mk_ConstantsConcrete result
+    else ConstantsConcrete(result)
 
 
 let mergeConstantsAbstract machine1 machine2=
@@ -307,7 +302,7 @@ let mergeConstantsAbstract machine1 machine2=
   in
     if result=[]
     then invalid_arg "mergeConstantsAbstract"
-    else Blast_mk.mk_ConstantsAbstract result
+    else ConstantsAbstract(result)
 
 
 let mergeConstantsHidden machine1 machine2=
@@ -321,7 +316,7 @@ let mergeConstantsHidden machine1 machine2=
   in
     if result=[]
     then invalid_arg "mergeConstantsHidden"
-    else Blast_mk.mk_ConstantsHidden result
+    else ConstantsHidden(result)
 
 
 let mergeVariablesConcrete_inc machine impMachine=
@@ -335,7 +330,7 @@ let mergeVariablesConcrete_inc machine impMachine=
   in
     if result=[]
     then invalid_arg "mergeVariablesConcrete_inc"
-    else Blast_mk.mk_VariablesConcrete result
+    else VariablesConcrete(result)
 
 
 (*Hypothesis : the variable renaming has already been done *)
@@ -346,7 +341,7 @@ let mergeVariablesConcrete_ref machine refinement=
   let result=Clause_acc.get_VariablesConcrete refCllist in
     if result=[]
     then invalid_arg "mergeVariablesConcrete_ref"
-    else Blast_mk.mk_VariablesConcrete result
+    else VariablesConcrete(result)
 
 
 let mergeVariablesAbstract_inc machine impMachine=
@@ -360,7 +355,7 @@ let mergeVariablesAbstract_inc machine impMachine=
   in
     if result=[]
     then invalid_arg "mergeVariablesAbstract_inc"
-    else Blast_mk.mk_VariablesAbstract result
+    else VariablesAbstract(result)
 
 
 (*Hypothesis : the variable renaming has already been done *)
@@ -371,7 +366,7 @@ let mergeVariablesAbstract_ref machine refinement=
   let result=Clause_acc.get_VariablesAbstract refCllist in
     if result=[]
     then invalid_arg "mergeVariablesAbstract_ref"
-    else Blast_mk.mk_VariablesAbstract result
+    else VariablesAbstract(result)
 
 
 let mergeVariablesHidden_inc machine impMachine=
@@ -385,7 +380,7 @@ let mergeVariablesHidden_inc machine impMachine=
   in
     if result=[]
     then invalid_arg "mergeVariablesHidden_inc"
-    else Blast_mk.mk_VariablesHidden result
+    else VariablesHidden(result)
 
 
 (*Hypothesis : the variable renaming has already been done *)
@@ -396,7 +391,7 @@ let mergeVariablesHidden_ref machine refinement=
   let result=Clause_acc.get_VariablesHidden refCllist in
     if result=[]
     then invalid_arg "mergeVariablesHidden_ref"
-    else Blast_mk.mk_VariablesHidden result
+    else VariablesHidden(result)
 
 
 
@@ -444,7 +439,7 @@ let expandOperationCalls machine neededMachines visibleMachines=
     let newbody=
       expandSubstitution (Clause_acc.get_operation_body operation)
     in
-      Blast_mk.mk_operation opid outparams inparams newbody
+      (opid, outparams, inparams, newbody)
 
   and expandSubstitution subst=
     match subst with
@@ -467,10 +462,7 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	let replaced_outs=List.fold_left2 changeid_subst calledBody calledOuts vars 
 	in
 	let replaced_ins=
-	  let prepare_inst=Blast_mk.mk_SubstInstanciation
-			     calledIns
-			     exprs
-			     replaced_outs 
+	  let prepare_inst=SubstInstanciation(calledIns, exprs, replaced_outs)
 	  in
 (* yes, all instanciations must be done "at the same time", so we use the
    little trick of defining a to-be-done instanciations. Note this trick has
@@ -487,7 +479,7 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	      List.assoc calledMchId 
 		((Clause_acc.get_Imports machineClauses)@(Clause_acc.get_Includes machineClauses))
 	    in
-	    let withParams=Blast_mk.mk_SubstInstanciation machineParams machineInsts replaced_ins in
+	    let withParams=SubstInstanciation(machineParams, machineInsts, replaced_ins) in
 	      Instanciation.apply_inner_instanciations withParams
 	  with
 	      Not_found -> (* List.assoc raised an exception *)
@@ -496,7 +488,7 @@ let expandOperationCalls machine neededMachines visibleMachines=
 (* all instanciations have been made? So we return the substitution
    as a block (to ease reading in case POs are generated without having been
    calculated) *)
-	Blast_mk.mk_SubstBlock finalBlock
+	SubstBlock(finalBlock)
 
 	    
     | Blast.SubstSetEqualIds(_)
@@ -507,28 +499,28 @@ let expandOperationCalls machine neededMachines visibleMachines=
     | Blast.SubstSkip -> subst
 
     | Blast.SubstBlock(_) ->
-	Blast_mk.mk_SubstBlock (expandSubstitution (Subst_acc.subst_from subst))
+	SubstBlock(expandSubstitution (Subst_acc.subst_from subst))
     | Blast.SubstPrecondition(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstPrecondition c (expandSubstitution s)
+	  SubstPrecondition(c, (expandSubstitution s))
     | Blast.SubstAssertion(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstAssertion c (expandSubstitution s)
+	  SubstAssertion(c, (expandSubstitution s))
     | Blast.SubstChoice(_) ->
 	let sl=Subst_acc.allsubsts_from subst in
-	  Blast_mk.mk_SubstChoice (List.map expandSubstitution sl)
+	  SubstChoice(List.map expandSubstitution sl)
     | Blast.SubstSequence(_) ->
 	let (s1, s2)=Subst_acc.twosubsts_from subst in
-	  Blast_mk.mk_SubstSequence
-	    (expandSubstitution s1)
-	    (expandSubstitution s2)
+	  SubstSequence(
+	    expandSubstitution s1,
+	    expandSubstitution s2)
     | Blast.SubstParallel(_) ->
 	let (s1, s2)=Subst_acc.twosubsts_from subst in
-	  Blast_mk.mk_SubstParallel
-	    (expandSubstitution s1)
-	    (expandSubstitution s2)
+	  SubstParallel(
+	    expandSubstitution s1,
+	    expandSubstitution s2)
     | Blast.SubstIf(_) ->
 	let conds=Subst_acc.allconds_from subst in
 	let thens=Subst_acc.allsubsts_from subst in
@@ -537,12 +529,11 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	    | None -> None
 	    | Some(s) -> Some( expandSubstitution s)
 	in
-	  Blast_mk.mk_SubstIf
-	    ( List.combine
-		conds
-		(List.map expandSubstitution thens)
-	    )
-	    newelse
+	  SubstIf(
+	    List.combine
+	      conds
+	      (List.map expandSubstitution thens),
+	    newelse)
     | Blast.SubstSelect(_) ->
 	let whens=Subst_acc.allconds_from subst in
 	let thens=Subst_acc.allsubsts_from subst in
@@ -551,12 +542,11 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	    | None -> None
 	    | Some(s) -> Some( expandSubstitution s)
 	in
-	  Blast_mk.mk_SubstSelect
-	    ( List.combine
-		whens
-		(List.map expandSubstitution thens)
-	    )
-	    newelse
+	  SubstSelect(
+	    List.combine
+	      whens
+	      (List.map expandSubstitution thens),
+	    newelse)
     | Blast.SubstCase(_) ->
 	let caseexpr=Subst_acc.expr_from subst in
 	let eithers=Subst_acc.allexprLists_from subst in
@@ -567,49 +557,45 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	    | None -> None
 	    | Some(s) -> Some( expandSubstitution s)
 	in
-	  Blast_mk.mk_SubstCase
-	    caseexpr
-	    (List.combine eithers newthens)
-	    newelse
+	  SubstCase(
+	    caseexpr,
+	    List.combine eithers newthens,
+	    newelse)
     | Blast.SubstAny(_) ->
 	let idents=Subst_acc.allids_from subst in
 	let cond=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstAny idents cond (expandSubstitution s)
+	 SubstAny(idents, cond, expandSubstitution s)
     | Blast.SubstLet(_) ->
 	let idents=Subst_acc.allids_from subst in
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstLet idents c (expandSubstitution s)
+	  SubstLet(idents, c, expandSubstitution s)
 
     | Blast.SubstVar(_) ->
 	let idents=Subst_acc.allids_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstVar idents (expandSubstitution s)
+	  SubstVar(idents, expandSubstitution s)
     | Blast.SubstWhile(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
 	let (i,v)=Subst_acc.whilepreds_from subst in
-	  Blast_mk.mk_SubstWhile
-	    c
-	    (expandSubstitution s)
-	    i
-	    v
+	  SubstWhile(c, expandSubstitution s, i, v)
     | Blast.SubstInstanciation(_) -> 
 	let s=Subst_acc.subst_from subst in
 	let instids=Subst_acc.allids_from subst in
 	let instexprs=Subst_acc.allexprs_from subst in
-	  Blast_mk.mk_SubstInstanciation 
-	    instids
-	    instexprs
-	    (expandSubstitution s)
+	  SubstInstanciation(
+	    instids,
+	    instexprs,
+	    expandSubstitution s)
   in
 
   let expandedOperations=
     List.map expandOperation operations
   in
     List.iter (debugOpers "Expanded : ") expandedOperations;
-    Blast_mk.mk_Operations expandedOperations
+    Operations(expandedOperations)
 
 
 
@@ -617,11 +603,11 @@ let renameDuplicateVariables variableClause machine refinement=
   let (getVars, setVars)=
     match variableClause with
       | Blast.VariablesConcrete(_) -> 
-	  (Clause_acc.get_VariablesConcrete, Blast_mk.mk_VariablesConcrete)
+	  (Clause_acc.get_VariablesConcrete, fun c -> VariablesConcrete(c))
       | Blast.VariablesAbstract(_) -> 
-	  (Clause_acc.get_VariablesAbstract, Blast_mk.mk_VariablesAbstract)
+	  (Clause_acc.get_VariablesAbstract, fun c -> VariablesAbstract(c))
       | Blast.VariablesHidden(_) -> 
-	  (Clause_acc.get_VariablesHidden, Blast_mk.mk_VariablesHidden)
+	  (Clause_acc.get_VariablesHidden,  fun c -> VariablesHidden(c))
       | _ -> invalid_arg "renameDuplicateVariables : not a variable clause"
   in
   let mchVars=getVars (Blast_acc.get_clause_list machine) in
@@ -635,9 +621,11 @@ let renameDuplicateVariables variableClause machine refinement=
     if renaming=[] then machine
     else
       let (renamed, newnames)=List.split renaming in
-      let exprRenamed=List.map Blast_mk.mk_ExprId renamed in
-      let exprNewnames=List.map Blast_mk.mk_ExprId newnames in
-      let renamings=List.map2 (Blast_mk.mk_PredAtom Bbop.Equal) exprRenamed exprNewnames in
+      let exprRenamed=List.map (fun i -> ExprId(i)) renamed in
+      let exprNewnames=List.map (fun i -> ExprId(i)) newnames in
+      let renamings =
+	List.map2 (fun e1 e2 -> PredAtom(Bbop.Equal, e1, e2)) exprRenamed exprNewnames
+      in
       let predRenaming=Blast_mk.mk_Conjunction renamings in
       let changeid_machine ast id1 id2=Instanciation.id_subst_machine id1 id2 ast in
       let renamedMachine=List.fold_left2 changeid_machine refinement renamed newnames in
@@ -647,11 +635,11 @@ let renameDuplicateVariables variableClause machine refinement=
 	with 
 	    Invalid_argument "get_Invariant" -> Blast_mk.mk_PredTrue ()
       in
-      let newInvariant=Blast_mk.mk_PredBin Bbop.And oldInvariant predRenaming in
+      let newInvariant = PredBin(Bbop.And, oldInvariant, predRenaming) in
 	Blast_acc.replace_clause 
 	  renamedMachine 
-	  (Blast_mk.mk_Invariant oldInvariant)
-	  (Blast_mk.mk_Invariant newInvariant)
+	  (Invariant(oldInvariant))
+	  (Invariant(newInvariant))
 
 
 let renameAllDuplicateVariables machine refinement=
@@ -670,12 +658,12 @@ let extendPrecondition operation predicate=
       | Blast.SubstPrecondition(_) ->
 	  let cond=Subst_acc.cond_from opbody in
 	  let subst=Subst_acc.subst_from opbody in
-	  let newcond=Blast_mk.mk_PredBin Bbop.And cond predicate in
-	    Blast_mk.mk_SubstPrecondition newcond subst
+	  let newcond = PredBin(Bbop.And, cond, predicate) in
+	    SubstPrecondition(newcond, subst)
       | _ -> 
-	  Blast_mk.mk_SubstPrecondition predicate opbody
+	  SubstPrecondition(predicate, opbody)
   in
-    Blast_mk.mk_operation opid outparams inparams newbody
+    (opid, outparams, inparams, newbody)
       
 
 (* Hypothesis : the machine variables have already been renamed, and the
@@ -712,16 +700,15 @@ let mergeOperations_ref machine refinement=
 	  let addedPred=
 	    if refVariables=[]
 	    then 
-	      Blast_mk.mk_PredBin Bbop.And newInvariant abstractPreCond 
+	      PredBin(Bbop.And, newInvariant, abstractPreCond)
 	    else
-	      Blast_mk.mk_PredExists refVariables
-		(Blast_mk.mk_PredBin Bbop.And newInvariant abstractPreCond)
+	      PredExists(refVariables, PredBin(Bbop.And, newInvariant, abstractPreCond))
 	  in
 	    extendPrecondition refOperation addedPred
       | _ -> 
 	  let addedPred=
 	    if refVariables=[] then newInvariant 
-	    else Blast_mk.mk_PredExists refVariables newInvariant
+	    else PredExists(refVariables, newInvariant)
 	  in
 	    extendPrecondition refOperation addedPred
   in
@@ -754,7 +741,7 @@ let mergeOperations_ref machine refinement=
   in
   let allOperations=unfoldedOperations@missingOperations in
     List.iter (debugOpers "All : ") allOperations;
-    Blast_mk.mk_Operations allOperations
+    Operations(allOperations)
 
 
 let mergeRefFunctions=

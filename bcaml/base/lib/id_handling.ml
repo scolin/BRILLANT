@@ -187,10 +187,9 @@ let new_ids_from_renaming renlist=
 
 let rec id_before ident=
   match ident with
-    | Blast.Id(i) -> 
-	Blast_mk.mk_Id ((Id_acc.name_of ident) ^ "$0")
-    | Blast.IdTy(i,j) -> 
-	Blast_mk.mk_IdTy (id_before i) j
+    | Blast.Id(i) -> Blast_mk.mk_Id ((Id_acc.name_of ident) ^ "$0")
+    | Blast.IdTy(i,j) -> IdTy((id_before i), j)
+
 
 let find_by_name name ids=
   try

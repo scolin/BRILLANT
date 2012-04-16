@@ -936,11 +936,11 @@ SubstLet: B_LET VariableList B_BE PredLetList B_IN Substitution B_END
 ;
 
 PredLetList:
-  PredLetList B_conjunction PredLet {mk_PredBin And $1 $3}
+  PredLetList B_conjunction PredLet {PredBin(And, $1, $3)}
 | PredLet                           {$1}
 ;
 
-PredLet: Identifier B_equal AmbiguousExpr {mk_PredAtom Equal (ExprId($1)) $3}
+PredLet: Identifier B_equal AmbiguousExpr {PredAtom(Equal, ExprId($1), $3)}
 ;
 
 /* \parsersubsec{Var} */
@@ -986,19 +986,19 @@ Predicate:
 | PredParen   {PredParen($1)} /* This brings some syntactic information into the AST */
 | PredAtom    {$1}
 
-PredImplies: Predicate B_implies Predicate {mk_PredBin Implies $1 $3}
+PredImplies: Predicate B_implies Predicate {PredBin(Implies, $1, $3)}
 ;
 
-PredAnd: Predicate B_conjunction Predicate {mk_PredBin And $1 $3}
+PredAnd: Predicate B_conjunction Predicate {PredBin(And, $1, $3)}
 ;
 
-PredOr: Predicate B_or Predicate {mk_PredBin Ou $1 $3}
+PredOr: Predicate B_or Predicate {PredBin(Ou, $1, $3)}
 ;
 
-PredEquiv: Predicate B_equivalence Predicate {mk_PredBin Equiv $1 $3}
+PredEquiv: Predicate B_equivalence Predicate {PredBin(Equiv, $1, $3)}
 ;
 
-PredNot: B_not PredParen {mk_PredNegation $2}
+PredNot: B_not PredParen {PredNegation($2)}
 ;
 
 PredForAll:
@@ -1030,46 +1030,46 @@ PredAtom:
 ;
 
 SetMembership: AmbiguousExpr B_in AmbiguousExpr
-  {mk_PredAtom In $1 $3}
+  {PredAtom(In, $1, $3)}
 /* See the similar rule for x,y,z := E */
 ;
 
 NotSetMembership: AmbiguousExpr B_notin AmbiguousExpr
-  {mk_PredAtom NotIn $1 $3}
+  {PredAtom(NotIn, $1, $3)}
 ;
 
-Subset: AmbiguousExpr B_subset AmbiguousExpr {mk_PredAtom SubSet $1 $3}
+Subset: AmbiguousExpr B_subset AmbiguousExpr {PredAtom(SubSet, $1, $3)}
 ;
 
-NotSubset: AmbiguousExpr B_notsubset AmbiguousExpr {mk_PredAtom NotSubSet $1 $3}
+NotSubset: AmbiguousExpr B_notsubset AmbiguousExpr {PredAtom(NotSubSet, $1, $3)}
 ;
 
 StrictSubset: AmbiguousExpr B_strictsubset AmbiguousExpr
-  {mk_PredAtom StrictSubSet $1 $3}
+  {PredAtom(StrictSubSet, $1, $3)}
 ;
 
 NotStrictSubset: AmbiguousExpr B_notstrictsubset AmbiguousExpr
-  {mk_PredAtom NotStrictSubSet $1 $3}
+  {PredAtom(NotStrictSubSet, $1, $3)}
 ;
 
-PredEqual: AmbiguousExpr B_equal AmbiguousExpr {mk_PredAtom Equal $1 $3}
+PredEqual: AmbiguousExpr B_equal AmbiguousExpr {PredAtom(Equal, $1, $3)}
 ;
 
-PredNotEqual: AmbiguousExpr B_notequal AmbiguousExpr {mk_PredAtom NotEqual $1 $3}
+PredNotEqual: AmbiguousExpr B_notequal AmbiguousExpr {PredAtom(NotEqual, $1, $3)}
 ;
 
-LessThan: AmbiguousExpr B_less AmbiguousExpr {mk_PredAtom Less $1 $3}
+LessThan: AmbiguousExpr B_less AmbiguousExpr {PredAtom(Less, $1, $3)}
 ;
 
 LessThanEqual: AmbiguousExpr B_lessorequal AmbiguousExpr
-  {mk_PredAtom LessEqual $1 $3}
+  {PredAtom(LessEqual, $1, $3)}
 ;
 
-GreaterThan: AmbiguousExpr B_greater AmbiguousExpr {mk_PredAtom Greater $1 $3}
+GreaterThan: AmbiguousExpr B_greater AmbiguousExpr {PredAtom(Greater, $1, $3)}
 ;
 
 GreaterThanEqual: AmbiguousExpr B_greaterorequal AmbiguousExpr
-  {mk_PredAtom GreaterEqual $1 $3}
+  {PredAtom(GreaterEqual, $1, $3)}
 ;
 
 /*

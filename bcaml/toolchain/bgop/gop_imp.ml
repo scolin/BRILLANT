@@ -3,8 +3,9 @@
 (*Cette section regroupe les fonctions qui créent les POs liée à l'implémentation*)
  
 (*i*)
+open Blast
 open Po
-open Project  (*TO BE REMOVED... *)
+open Project  (* TODO: TO BE REMOVED... *)
 
   
 (*i*)
@@ -143,7 +144,7 @@ let po_initialization project mchid=
     let hyprequest=(hypACreq mchid)@wholeseqreq@seenhyps in
 
 
-    let not_invgoal=Blast_mk.mk_PredNegation invgoal in
+    let not_invgoal = PredNegation invgoal in
     let previnit_notinv=
        try
 	let beforelastid=List.hd (List.tl refid_sequence) in
@@ -151,12 +152,12 @@ let po_initialization project mchid=
 	let prevmchinit=
 	  Clause_acc.get_Initialisation (Blast_acc.get_clause_list prevmch)
 	in
-	  Blast_mk.mk_SubstApply prevmchinit not_invgoal
+	  SubstApply(prevmchinit, not_invgoal)
       with
 	  Invalid_argument "get_Initialisation" -> not_invgoal
     in
       
-    let npini_goal=Blast_mk.mk_PredNegation previnit_notinv in
+    let npini_goal = PredNegation(previnit_notinv) in
 
 (* SC: Il peut ne pas y avoir d'init... *)
     let mchinit=Gop_lib.get_initialization project mchid in
@@ -169,12 +170,11 @@ let po_initialization project mchid=
 
     let build_po id=
       { hypos = Po_acc.mkHypothesis (hyprequest@(impreq id)) project mchid ;
-	goal = Blast_mk.mk_SubstApply
-		 (Blast_mk.mk_SubstSequence
-		    (List.assoc id allinstanciations)
-		    mchinit
-		 )
-		 npini_goal ;
+	goal = SubstApply(
+		 SubstSequence(
+		   List.assoc id allinstanciations,
+		   mchinit),
+		 npini_goal);
 	filename = (Id_acc.name_of mchid) ^ ".imp";
 	trace="Implements_initialization";
       } 
@@ -182,7 +182,7 @@ let po_initialization project mchid=
     let allpos=List.map build_po (fst (List.split allinstanciations)) in
       if allpos=[] then (* there are no imported machines *)
 	[{ hypos = Po_acc.mkHypothesis hyprequest project mchid ;
-	  goal = Blast_mk.mk_SubstApply mchinit npini_goal ;
+	  goal = SubstApply(mchinit, npini_goal) ;
 	  filename = (Id_acc.name_of mchid) ^ ".imp";
 	  trace="Implements_initialization";
 	}] 
@@ -285,14 +285,14 @@ let po_values project mchid=
 
     let (idents, exprs)=List.split impvalues in
     let appliedgoal=
-      Blast_mk.mk_SubstApply 
-	(Blast_mk.mk_SubstSetEqualIds idents exprs) 
-	basegoal 
+      SubstApply(
+	SubstSetEqualIds(idents, exprs),
+	basegoal)
     in 
     let finalgoal=
       if abst_consts = []
       then appliedgoal
-      else Blast_mk.mk_PredExists abst_consts appliedgoal
+      else PredExists(abst_consts, appliedgoal)
     in
     let finalpo=
     { 

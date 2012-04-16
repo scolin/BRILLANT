@@ -2,6 +2,7 @@
   
 (*Librairie des fonctions utilitaires utilisé par le gop*)
   
+open Blast
 open Po
 open Expr_acc
 open Pred_acc
@@ -48,9 +49,7 @@ let amn_params_ids ast=
 
 (*Renvoie le prédicat disant l'égalité des deux arguments*)
 let mkequalids id1 id2=
-  Blast_mk.mk_PredAtom Equal
-    (Blast_mk.mk_ExprId id1)
-    (Blast_mk.mk_ExprId id2)
+  PredAtom(Equal, ExprId(id1), ExprId(id2))
     
 
 
@@ -129,10 +128,7 @@ let rec expand_substitution project mchid subst=
 	let replaced_outs=List.fold_left2 changeid_subst calcbody parout vars 
 	in
 	let replaced_ins=
-	  let prepare_inst=Blast_mk.mk_SubstInstanciation
-			     parin
-			     exprs
-			     replaced_outs 
+	  let prepare_inst=SubstInstanciation(parin, exprs, replaced_outs)
 	  in
 (* yes, all instanciations must be done "at the same time", so we use the
    little trick of defining a to-be-done instanciations. Note this trick has
@@ -144,7 +140,7 @@ let rec expand_substitution project mchid subst=
 (* all instanciations have been made? So we return the substitution
    as a block (to ease reading in case POs are generated without having been
    calculated) *)
-	  Blast_mk.mk_SubstBlock replaced_ins
+	  SubstBlock(replaced_ins)
 	    
     | Blast.SubstSetEqualIds(_)
     | Blast.SubstSetEqualFun(_)
@@ -153,28 +149,28 @@ let rec expand_substitution project mchid subst=
     | Blast.SubstSkip -> subst
 
     | Blast.SubstBlock(_) ->
-	Blast_mk.mk_SubstBlock (expand_substitution project mchid (Subst_acc.subst_from subst))
+	SubstBlock(expand_substitution project mchid (Subst_acc.subst_from subst))
     | Blast.SubstPrecondition(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstPrecondition c (expand_substitution project mchid s)
+	  SubstPrecondition(c, expand_substitution project mchid s)
     | Blast.SubstAssertion(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstAssertion c (expand_substitution project mchid s)
+	  SubstAssertion(c, expand_substitution project mchid s)
     | Blast.SubstChoice(_) ->
 	let sl=Subst_acc.allsubsts_from subst in
-	  Blast_mk.mk_SubstChoice (List.map (expand_substitution project mchid) sl)
+	  SubstChoice(List.map (expand_substitution project mchid) sl)
     | Blast.SubstSequence(_) ->
 	let (s1, s2)=Subst_acc.twosubsts_from subst in
-	  Blast_mk.mk_SubstSequence
-	    (expand_substitution project mchid s1)
-	    (expand_substitution project mchid s2)
+	  SubstSequence(
+	    expand_substitution project mchid s1,
+	    expand_substitution project mchid s2)
     | Blast.SubstParallel(_) ->
 	let (s1, s2)=Subst_acc.twosubsts_from subst in
-	  Blast_mk.mk_SubstParallel
-	    (expand_substitution project mchid s1)
-	    (expand_substitution project mchid s2)
+	 SubstParallel(
+	    expand_substitution project mchid s1,
+	    expand_substitution project mchid s2)
     | Blast.SubstIf(_) ->
 	let conds=Subst_acc.allconds_from subst in
 	let thens=Subst_acc.allsubsts_from subst in
@@ -183,12 +179,11 @@ let rec expand_substitution project mchid subst=
 	    | None -> None
 	    | Some(s) -> Some( expand_substitution project mchid s)
 	in
-	  Blast_mk.mk_SubstIf
-	    ( List.combine
-		conds
-		(List.map (expand_substitution project mchid) thens)
-	    )
-	    newelse
+	  SubstIf(
+	    List.combine
+	      conds
+	      (List.map (expand_substitution project mchid) thens),
+	    newelse)
     | Blast.SubstSelect(_) ->
 	let whens=Subst_acc.allconds_from subst in
 	let thens=Subst_acc.allsubsts_from subst in
@@ -197,12 +192,11 @@ let rec expand_substitution project mchid subst=
 	    | None -> None
 	    | Some(s) -> Some( expand_substitution project mchid s)
 	in
-	  Blast_mk.mk_SubstSelect
-	    ( List.combine
-		whens
-		(List.map (expand_substitution project mchid) thens)
-	    )
-	    newelse
+	  SubstSelect(
+	    List.combine
+	      whens
+	      (List.map (expand_substitution project mchid) thens),
+	    newelse)
     | Blast.SubstCase(_) ->
 	let caseexpr=Subst_acc.expr_from subst in
 	let eithers=Subst_acc.allexprLists_from subst in
@@ -213,42 +207,38 @@ let rec expand_substitution project mchid subst=
 	    | None -> None
 	    | Some(s) -> Some( expand_substitution project mchid s)
 	in
-	  Blast_mk.mk_SubstCase
-	    caseexpr
-	    (List.combine eithers newthens)
-	    newelse
+	  SubstCase(
+	    caseexpr,
+	    List.combine eithers newthens,
+	    newelse)
     | Blast.SubstAny(_) ->
 	let idents=Subst_acc.allids_from subst in
 	let cond=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstAny idents cond (expand_substitution project mchid s)
+	  SubstAny(idents, cond, expand_substitution project mchid s)
     | Blast.SubstLet(_) ->
 	let idents=Subst_acc.allids_from subst in
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstLet idents c (expand_substitution project mchid s)
+	  SubstLet(idents, c, expand_substitution project mchid s)
 
     | Blast.SubstVar(_) ->
 	let idents=Subst_acc.allids_from subst in
 	let s=Subst_acc.subst_from subst in
-	  Blast_mk.mk_SubstVar idents (expand_substitution project mchid s)
+	  SubstVar(idents, expand_substitution project mchid s)
     | Blast.SubstWhile(_) ->
 	let c=Subst_acc.cond_from subst in
 	let s=Subst_acc.subst_from subst in
 	let (i,v)=Subst_acc.whilepreds_from subst in
-	  Blast_mk.mk_SubstWhile
-	    c
-	    (expand_substitution project mchid s)
-	    i
-	    v
+	  SubstWhile(c, expand_substitution project mchid s, i, v)
     | Blast.SubstInstanciation(_) -> 
 	let s=Subst_acc.subst_from subst in
 	let instids=Subst_acc.allids_from subst in
 	let instexprs=Subst_acc.allexprs_from subst in
-	  Blast_mk.mk_SubstInstanciation 
-	    instids
-	    instexprs
-	    (expand_substitution project mchid s)
+	 SubstInstanciation(
+	   instids,
+	   instexprs,
+	   expand_substitution project mchid s)
 
 
 
@@ -262,34 +252,34 @@ let rec expand_predicate project mchid pred=
     | Blast.PredParen(_) ->
 	let p=Pred_acc.pred_from pred in
 	let newp=expand_predicate project mchid p in
-	  Blast_mk.mk_PredParen newp
+	  PredParen(newp)
     | Blast.PredNegation(_) ->
 	let p=Pred_acc.pred_from pred in
 	let newp=expand_predicate project mchid p in
-	  Blast_mk.mk_PredNegation newp
+	  PredNegation(newp)
     | Blast.PredExists(_) ->
 	let vars=Pred_acc.vars_from pred in
 	let p=Pred_acc.pred_from pred in
 	let newp=expand_predicate project mchid p in
-	  Blast_mk.mk_PredExists vars newp
+	  PredExists(vars, newp)
     | Blast.PredForAll(_) ->
 	let vars=Pred_acc.vars_from pred in
 	let p=Pred_acc.pred_from pred in
 	let newp=expand_predicate project mchid p in
-	  Blast_mk.mk_PredForAll vars newp
+	  PredForAll(vars, newp)
     | Blast.PredBin(_) ->
 	let c=Pred_acc.connector_from pred in
 	let (p1,p2)=Pred_acc.twopreds_from pred in
 	let newp1=expand_predicate project mchid p1 in
 	let newp2=expand_predicate project mchid p2 in
-	  Blast_mk.mk_PredBin c newp1 newp2
+	  PredBin(c, newp1, newp2)
     | Blast.PredAtom(_) -> pred
     | Blast.SubstApply(_) ->
 	let s=Pred_acc.subst_from pred in
 	let news=expand_substitution project mchid s in
 	let p=Pred_acc.pred_from pred in
 	let newp=expand_predicate project mchid p in
-	  Blast_mk.mk_SubstApply news newp
+	  SubstApply(news, newp)
     | Blast.PredCall(_) -> invalid_arg "expand_predicate: Don't expand predcall yet"	 
 
 
@@ -385,15 +375,15 @@ let explode po=
 	(explode_pred p1)@(explode_pred p2)			  
     | Blast.PredBin(Implies, p1, p2) ->
 	List.map
-	(fun p -> Blast_mk.mk_PredBin Implies p1 p)
+	(fun p -> PredBin(Implies, p1, p))
 	(explode_pred p2)
     | Blast.PredForAll(ids, p1) ->
 	List.map
-	(fun p -> Blast_mk.mk_PredForAll ids p)
+	(fun p -> PredForAll(ids, p))
 	(explode_pred p1)
     | Blast.PredParen(p1) ->
 	List.map
-	(fun p -> Blast_mk.mk_PredParen p)
+	(fun p -> PredParen(p))
 	(explode_pred p1)
     | _ -> [blast_pred]
   in
@@ -459,10 +449,10 @@ let initializations_instanciations project modclause mchid=
     try
       List.map 
 	(fun id -> (id, 
-		    (Blast_mk.mk_SubstInstanciation
-		       (List.assoc id incorted_params)
-		       (List.assoc id clause_insts)
-		       (get_initialization (Project.find project id)))
+		    SubstInstanciation(
+		      List.assoc id incorted_params,
+		      List.assoc id clause_insts,
+		      get_initialization (Project.find project id))
 		   )
 	)
 	idlist
@@ -479,7 +469,6 @@ let get_Variables mch=
     
 (*Recupére toute les variables de la machine*)
 let retrieve_used_variables project mchid=
-  let (_,machcont)=Project.get_root_machine project in
 
   let get_used_machine id=
     let imc=Project.find project id in
@@ -570,10 +559,10 @@ let add_to_po_preds comp hypos=
   match hypos with
     | None -> Some(comp)
     | Some(oldhypos) ->
-	Some((Blast_mk.mk_PredBin And oldhypos comp))
+	Some(PredBin(And, oldhypos, comp))
 
 (*Ajoute un prédicat aux buts d'une PO*)	
-let add_to_po_goals comp hypos= (Blast_mk.mk_PredBin And hypos comp)
+let add_to_po_goals comp hypos= PredBin(And, hypos, comp)
 
 (*Ajoute les préconditions d'une opération aux hypotheses d'une PO*)	
 let complete_po_with_operation po (n,q,v)=
@@ -584,7 +573,7 @@ let complete_po_with_operation po (n,q,v)=
       | Some(comp) 
 	-> add_to_po_preds comp po.hypos  
   in
-  let newgoal= Blast_mk.mk_SubstApply v po.goal  in
+  let newgoal= SubstApply(v, po.goal)  in
     { 
       hypos=newhypos;
       goal=newgoal;
@@ -666,23 +655,23 @@ let complete_po_with_refined_operation basepo opid project mchid=
     if equalitylist=[]
     then basepo.goal
     else 
-      Blast_mk.mk_PredBin And basepo.goal (Blast_mk.mk_Conjunction equalitylist)
+      PredBin(And, basepo.goal, Blast_mk.mk_Conjunction equalitylist)
   in  
   let (oldids,newids)=List.split renaming_outparams in
-  let renamevn=Blast_mk.mk_SubstInstanciation 
-		 oldids 
-		 (List.map Blast_mk.mk_ExprId newids)
-		 vn 
+  let renamevn=SubstInstanciation(
+		 oldids,
+		 List.map (fun i -> ExprId(i)) newids,
+		 vn)
   in
-  let notgoal= Blast_mk.mk_PredNegation newgoal in
+  let notgoal = PredNegation(newgoal) in
   let notrefinedgoal=
-    Blast_mk.mk_PredNegation (Blast_mk.mk_SubstApply vi notgoal)
+    PredNegation (SubstApply(vi, notgoal))
   in
-  let fullsubstgoal=Blast_mk.mk_SubstApply renamevn notrefinedgoal in
+  let fullsubstgoal = SubstApply(renamevn, notrefinedgoal) in
   let fullgoal=
     match qn with
       |	None -> fullsubstgoal
-      |	Some(precond) -> Blast_mk.mk_PredBin And precond fullsubstgoal
+      |	Some(precond) -> PredBin(And, precond, fullsubstgoal)
   in
   let newhypos= Po_acc.concat_po_hypos basepo.hypos q1 in
     { 
@@ -730,23 +719,23 @@ operation at last position *)
     if equalitylist=[]
     then basepo.goal
     else 
-      Blast_mk.mk_PredBin And basepo.goal (Blast_mk.mk_Conjunction equalitylist)
+      PredBin(And, basepo.goal, (Blast_mk.mk_Conjunction equalitylist))
   in  
   let (oldids,newids)=List.split renaming_outparams in
-  let renamevn=Blast_mk.mk_SubstInstanciation 
-		 oldids 
-		 (List.map Blast_mk.mk_ExprId newids)
-		 vn 
+  let renamevn = SubstInstanciation(
+                   oldids,
+		   List.map (fun i -> ExprId(i)) newids,
+		   vn)
   in
-  let notgoal= Blast_mk.mk_PredNegation newgoal in
+  let notgoal= PredNegation(newgoal) in
   let notrefinedgoal=
-    Blast_mk.mk_PredNegation (Blast_mk.mk_SubstApply vi notgoal)
+    PredNegation(SubstApply(vi, notgoal))
   in
-  let fullsubstgoal=Blast_mk.mk_SubstApply renamevn notrefinedgoal in
+  let fullsubstgoal = SubstApply(renamevn, notrefinedgoal) in
   let fullgoal=
     match qn with
       |	None -> fullsubstgoal
-      |	Some(precond) -> Blast_mk.mk_PredBin And precond fullsubstgoal
+      |	Some(precond) -> PredBin(And, precond, fullsubstgoal)
   in
     { hypos = newhypos;
       goal = fullgoal;

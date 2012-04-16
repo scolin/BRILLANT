@@ -68,17 +68,17 @@ let get_params ast = get_head_var_list (get_head ast)
    \section{Concatenation de clauses}
  *)
 
-(* SC : accesseurs ! *)
+(* TODO: SC : accesseurs ! *)
 let append_list l1 l2 = 
   l1@l2
 
 
 let append_predicate p1 p2 =
-  mk_PredBin Bbop.And p1 p2
+  PredBin(Bbop.And, p1, p2)
 
 
 let append_substitution subst1 subst2 =
-  mk_SubstSequence subst1 subst2
+  SubstSequence(subst1, subst2)
 
 
 let append_SEES = append_list

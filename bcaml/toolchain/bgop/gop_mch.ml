@@ -8,6 +8,7 @@
    La dépendance sur Po_adt devrait etre éliminée 
 *)
 
+open Blast
 open Po
 open Gop_lib
 open Project
@@ -44,11 +45,10 @@ let po_initialization project mchid =
 	with  Not_found -> Blast_mk.mk_PredTrue ()
 	in
 	  try 
-	    Blast_mk.mk_SubstApply 
-	      (Clause_acc.get_Initialisation 
-		 (Blast_acc.get_clause_list machine)
-	      ) 
-	      inv
+	    SubstApply(
+	      Clause_acc.get_Initialisation 
+		 (Blast_acc.get_clause_list machine),
+	      inv)
 	  with Not_found -> inv
       end
     in
@@ -276,12 +276,11 @@ let po_includes_invariant project mchid=
     let finalpo=
       { 
 	hypos = Po_acc.mkHypothesis (hyprequest@allincreqs) project mchid;
-	goal = Blast_mk.mk_SubstApply
-		 (Blast_mk.mk_SubstSequence
-		    totalInstanciation
-		    mchinit
-		 )
-		 invgoal ;      
+	goal = SubstApply(
+		 SubstSequence(
+		   totalInstanciation,
+		   mchinit),
+		 invgoal);
 	trace = "Includes_invariant";
 	filename = (Id_acc.name_of mchid) ^ ".mch";
       }
@@ -314,10 +313,10 @@ let po_uses_invariant project mchid=
     in
     let g=
       try 
-	Blast_mk.mk_SubstApply 
-	  (Clause_acc.get_Initialisation 
-	     (Blast_acc.get_clause_list machine)) 
-	  goalpred
+	SubstApply(
+	  Clause_acc.get_Initialisation 
+	    (Blast_acc.get_clause_list machine),
+	  goalpred)
       with Not_found -> goalpred
     in
     let mchreq=

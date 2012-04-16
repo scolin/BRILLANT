@@ -29,7 +29,7 @@ let rec multiple_affect_to_list refidset idexplist=
 	begin
 	  let alreadyseq=multiple_affect_to_list refidset others in
 	  let xfresh=create_id_from_id x !refidset in
-	  let renaming=(x, (Blast_mk.mk_ExprId xfresh)) in
+	  let renaming=(x, ExprId(xfresh)) in
 	  let renamed=(xfresh, e) in
 	    refidset:= Idset.add xfresh !refidset;
 	    renaming::( alreadyseq @ [renamed])   
@@ -154,16 +154,14 @@ and
     replace_subst x e subst=
   match subst with
   | SubstOperCall(ids,id,exprlist) ->
-      mk_SubstOperCall 
-	ids
-        id
-	(List.map (replace_expr x e) exprlist)
+      SubstOperCall(ids, id, (List.map (replace_expr x e) exprlist))
   | SubstBlock(_) ->
-      mk_SubstBlock (replace_subst x e (subst_from subst))
+      SubstBlock(replace_subst x e (subst_from subst))
   | SubstSetEqualIds(_) ->
       let idents=allids_from subst in
       let exprs=allexprs_from subst in
-      mk_SubstSetEqualIds (List.map (replace_id x e ) idents) (List.map (replace_expr x e) exprs)
+      SubstSetEqualIds((List.map (replace_id x e ) idents), 
+		       (List.map (replace_expr x e) exprs))
   | SubstSetEqualFun(funchain,expr) ->
       SubstSetEqualFun((replace_funchain x e funchain),
 		       (replace_expr x e expr))
@@ -173,37 +171,29 @@ and
   | SubstBecomeSuch(ids,p) ->
       let vars=allids_from subst in
       let p=cond_from subst in
-      mk_SubstBecomeSuch vars (replace_pred x e p)
+      SubstBecomeSuch(vars, (replace_pred x e p))
   | SubstSetIn(_) ->
       let vars=allids_from subst in
       let exp=expr_from subst in 
-      mk_SubstSetIn
-	vars
-	(replace_expr x e exp)
+      SubstSetIn(vars, (replace_expr x e exp))
   | SubstPrecondition(_) ->
       let c=cond_from subst in
       let s=subst_from subst in
-	mk_SubstPrecondition (replace_pred x e c) (replace_subst x e s)
+	SubstPrecondition((replace_pred x e c), (replace_subst x e s))
   | SubstAssertion(c,s) ->
       let c=cond_from subst in
       let s=subst_from subst in
-	mk_SubstAssertion (replace_pred x e c) (replace_subst x e s)
-
+	SubstAssertion((replace_pred x e c), (replace_subst x e s))
   | SubstChoice(_) ->
       let sl=allsubsts_from subst in
-      mk_SubstChoice (List.map (replace_subst x e) sl)
-  | SubstSkip ->
-      mk_SubstSkip
+      SubstChoice(List.map (replace_subst x e) sl)
+  | SubstSkip -> SubstSkip
   | SubstSequence(_) ->
       let (s1, s2)=twosubsts_from subst in
-      mk_SubstSequence
-	(replace_subst x e s1)
-	(replace_subst x e s2)
+      SubstSequence((replace_subst x e s1), (replace_subst x e s2))
   | SubstParallel(_) ->
       let (s1, s2)=twosubsts_from subst in
-      mk_SubstParallel
-	(replace_subst x e s1)
-	(replace_subst x e s2)
+      SubstParallel((replace_subst x e s1), (replace_subst x e s2))
   | SubstIf(_) ->
       let exprs=allconds_from subst in
       let thens=allsubsts_from subst in
@@ -212,12 +202,11 @@ and
 	| None -> None
 	| Some(s) -> Some( replace_subst x e s)
       in
-      mk_SubstIf
-	( List.combine
+      SubstIf(
+	(List.combine
 	   (List.map (replace_pred x e) exprs)
-	   (List.map (replace_subst x e) thens)
-	   )
-	newelse
+	   (List.map (replace_subst x e) thens)),
+	newelse)
   | SubstSelect(_) ->
       let whens=allconds_from subst in
       let thens=allsubsts_from subst in
@@ -226,12 +215,11 @@ and
 	| None -> None
 	| Some(s) -> Some( replace_subst x e s)
       in
-      mk_SubstSelect
-	( List.combine
+      SubstSelect(
+	(List.combine
 	   (List.map (replace_pred x e) whens)
-	   (List.map (replace_subst x e) thens)
-	   )
-	newelse
+	   (List.map (replace_subst x e) thens)),
+	newelse)
   | SubstCase(_) ->
       let newcaseexpr=
 	replace_expr x e (expr_from subst) in
@@ -246,41 +234,36 @@ and
 	| None -> None
 	| Some(s) -> Some( replace_subst x e s)
       in
-      mk_SubstCase
-	newcaseexpr
-	(List.combine neweithers newthens)
-	newelse
+      SubstCase(newcaseexpr,
+		(List.combine neweithers newthens),
+		newelse)
   | SubstAny(_) ->
       let idents=allids_from subst in
       let cond=cond_from subst in
       let s=subst_from subst in
-      mk_SubstAny
-	idents
-	(replace_pred x e cond)
-	(replace_subst x e s)
+      SubstAny(idents,
+	       (replace_pred x e cond),
+	       (replace_subst x e s))
   | SubstLet(_) ->
       let idents=allids_from subst in
       let c=cond_from subst in
       let s=subst_from subst in
-      mk_SubstLet
-	idents
-	(replace_pred x e c)
-	(replace_subst x e s)
+      SubstLet(idents,
+	       (replace_pred x e c),
+	       (replace_subst x e s))
   | SubstVar(_) ->
       let idents=allids_from subst in
       let s=subst_from subst in
-      mk_SubstVar
-	idents
-	(replace_subst x e s)
+      SubstVar(idents,
+	       (replace_subst x e s))
   | SubstWhile(_) ->
       let c=cond_from subst in
       let s=subst_from subst in
       let (i,v)=whilepreds_from subst in
-      mk_SubstWhile
-	(replace_pred x e c)
-	(replace_subst x e s)
-	(replace_expr x e i)
-	(replace_pred x e v)
+      SubstWhile((replace_pred x e c),
+		 (replace_subst x e s),
+		 (replace_expr x e i),
+		 (replace_pred x e v))
 
 (* We can do replacement in such a construction, but we choose not to do it,
    because it makes rules unclear : it already denotes a replacement, and
@@ -411,26 +394,22 @@ and
 and id_subst_pred x y pred=
   match pred with
     | PredParen(p) ->
-	mk_PredParen (id_subst_pred x y p)
+	PredParen(id_subst_pred x y p)
     | PredNegation(_) ->
 	let p=Pred_acc.pred_from pred in
-	  mk_PredNegation (id_subst_pred x y p)
+	  PredNegation(id_subst_pred x y p)
     | PredExists(_) ->
 	let v=Pred_acc.vars_from pred in
 	let p=Pred_acc.pred_from pred in
-	  mk_PredExists 
-   	    (id_subst_ids x y v )
-   	    (id_subst_pred x y p)
+	  PredExists((id_subst_ids x y v ), (id_subst_pred x y p))
     | PredForAll(_) ->
 	let v=Pred_acc.vars_from pred in
 	let p=Pred_acc.pred_from pred in
-	  mk_PredForAll 
-   	    (id_subst_ids x y v )
-   	    (id_subst_pred x y p)
+	  PredForAll((id_subst_ids x y v ), (id_subst_pred x y p))
     | PredBin(op,p1,p2) ->
-	mk_PredBin op (id_subst_pred x y p1) (id_subst_pred x y p2)
+	PredBin(op, (id_subst_pred x y p1), (id_subst_pred x y p2))
     | PredAtom(op,e1,e2) ->
-	mk_PredAtom op (id_subst_expr x y e1) (id_subst_expr x y e2)
+        PredAtom(op, (id_subst_expr x y e1), (id_subst_expr x y e2))
 (* TODO: SC : à investiguer *)
     | SubstApply(_) -> invalid_arg "id_subst_pred : SubstApply construction"
     | PredCall(_) -> invalid_arg "id_subst_pred : PredCall construction"
@@ -439,19 +418,16 @@ and
   id_subst_subst x y subst=
   match subst with
     | SubstOperCall(ids,id,exprlist) ->
-	mk_SubstOperCall 
-        (id_subst_ids x y ids)
-        (id_subst_id x y id)
-        (List.map (id_subst_expr x y) exprlist)
-
+	SubstOperCall((id_subst_ids x y ids),
+		      (id_subst_id x y id),
+		      (List.map (id_subst_expr x y) exprlist))
     | SubstBlock(_) ->
-	mk_SubstBlock (id_subst_subst x y (subst_from subst))
+	SubstBlock(id_subst_subst x y (subst_from subst))
     | SubstSetEqualIds(_) ->
 	let idents=allids_from subst in
 	let exprs=allexprs_from subst in
-	  mk_SubstSetEqualIds 
-	    (id_subst_ids x y idents )
-	    (List.map (id_subst_expr x y) exprs)
+	  SubstSetEqualIds((id_subst_ids x y idents),
+			   (List.map (id_subst_expr x y) exprs))
     | SubstSetEqualFun(funchain,expr) ->
 	SubstSetEqualFun(
           (id_subst_funchain x y funchain),
@@ -463,42 +439,29 @@ and
     | SubstBecomeSuch(_) ->
 	let vars=allids_from subst in
 	let p=cond_from subst in
-	  mk_SubstBecomeSuch
-	    (id_subst_ids x y vars)
-	    (id_subst_pred x y p)
+	  SubstBecomeSuch((id_subst_ids x y vars), (id_subst_pred x y p))
     | SubstSetIn(_) ->
 	let vars=allids_from subst in
 	let exp=expr_from subst in 
-	  mk_SubstSetIn
-	    (id_subst_ids x y vars)
-	    (id_subst_expr x y exp)
+	  SubstSetIn((id_subst_ids x y vars), (id_subst_expr x y exp))
     | SubstPrecondition(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
-	  mk_SubstPrecondition
-	    (id_subst_pred x y c)
-	    (id_subst_subst x y s)
+	  SubstPrecondition((id_subst_pred x y c), (id_subst_subst x y s))
     | SubstAssertion(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
-	  mk_SubstAssertion
-	    (id_subst_pred x y c)
-	    (id_subst_subst x y s)
+	  SubstAssertion((id_subst_pred x y c), (id_subst_subst x y s))
     | SubstChoice(_) ->
 	let sl=allsubsts_from subst in
-	  mk_SubstChoice (List.map (id_subst_subst x y) sl)
-    | SubstSkip ->
-	mk_SubstSkip
+	  SubstChoice(List.map (id_subst_subst x y) sl)
+    | SubstSkip -> SubstSkip
     | SubstSequence(_) ->
 	let (s1, s2)=twosubsts_from subst in
-	  mk_SubstSequence
-	    (id_subst_subst x y s1)
-	    (id_subst_subst x y s2)
+	  SubstSequence((id_subst_subst x y s1), (id_subst_subst x y s2))
     | SubstParallel(_) ->
 	let (s1, s2)=twosubsts_from subst in
-	  mk_SubstParallel
-	    (id_subst_subst x y s1)
-	    (id_subst_subst x y s2)
+	  SubstParallel((id_subst_subst x y s1), (id_subst_subst x y s2))
     | SubstIf(_) ->
 	let conds=allconds_from subst in
 	let thens=allsubsts_from subst in
@@ -507,12 +470,11 @@ and
 	    | None -> None
 	    | Some(s) -> Some( id_subst_subst x y s)
 	in
-	  mk_SubstIf
-	    ( List.combine
-		(List.map (id_subst_pred x y) conds)
-		(List.map (id_subst_subst x y) thens)
-	    )
-	    newelse
+	  SubstIf(
+	    (List.combine
+	       (List.map (id_subst_pred x y) conds)
+	       (List.map (id_subst_subst x y) thens)),
+	    newelse)
     | SubstSelect(_) ->
 	let whens=allconds_from subst in
 	let thens=allsubsts_from subst in
@@ -521,12 +483,11 @@ and
 	    | None -> None
 	    | Some(s) -> Some( id_subst_subst x y s)
 	in
-	  mk_SubstSelect
-	    ( List.combine
-		(List.map (id_subst_pred x y) whens)
-		(List.map (id_subst_subst x y) thens)
-	    )
-	    newelse
+	  SubstSelect(
+	    (List.combine
+	       (List.map (id_subst_pred x y) whens)
+	       (List.map (id_subst_subst x y) thens)),
+	    newelse)
     | SubstCase(_) ->
 	let newcaseexpr=
 	  id_subst_expr x y (expr_from subst) in
@@ -541,39 +502,36 @@ and
 	    | None -> None
 	    | Some(s) -> Some( id_subst_subst x y s)
 	in
-	  mk_SubstCase
-	    newcaseexpr
-	    (List.combine neweithers newthens)
-	    newelse
+	  SubstCase(
+	    newcaseexpr,
+	    (List.combine neweithers newthens),
+	    newelse)
     | SubstAny(_) ->
 	let idents=allids_from subst in
 	let cond=cond_from subst in
 	let s=subst_from subst in
-	  mk_SubstAny
-	    (id_subst_ids x y idents)
-	    (id_subst_pred x y cond)
-	    (id_subst_subst x y s)
+	  SubstAny(
+	    (id_subst_ids x y idents),
+	    (id_subst_pred x y cond),
+	    (id_subst_subst x y s))
     | SubstLet(idents,conds,s) ->
-	mk_SubstLet
-	(id_subst_ids x y idents)
-        (id_subst_pred x y conds)
-	(id_subst_subst x y s)
-
+	SubstLet(
+	  (id_subst_ids x y idents),
+          (id_subst_pred x y conds),
+	  (id_subst_subst x y s))
     | SubstVar(_) ->
 	let idents=allids_from subst in
 	let s=subst_from subst in
-	  mk_SubstVar
-	    (id_subst_ids x y idents)
-	    (id_subst_subst x y s)
+	  SubstVar((id_subst_ids x y idents), (id_subst_subst x y s))
     | SubstWhile(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
 	let (i,v)=whilepreds_from subst in
-	  mk_SubstWhile
-	    (id_subst_pred x y c)
-	    (id_subst_subst x y s)
-	    (id_subst_expr x y i)
-	    (id_subst_pred x y v)
+	  SubstWhile(
+	    (id_subst_pred x y c),
+	    (id_subst_subst x y s),
+	    (id_subst_expr x y i),
+	    (id_subst_pred x y v))
 
 (* We can do replacement in such a construction, but we choose not to do it,
    because it makes rules unclear : it already denotes a replacement, and
@@ -600,92 +558,88 @@ and id_subst_id x y i=
   if x=i then y else i
 
 let id_subst_operation x y (name, params_out, params_ini, body)=
-    Blast_mk.mk_operation
-      (id_subst_id x y name)
-      (id_subst_ids x y params_out)
-      (id_subst_ids x y params_ini)
-      (id_subst_subst x y body)
+    ((id_subst_id x y name),
+     (id_subst_ids x y params_out),
+     (id_subst_ids x y params_ini),
+      (id_subst_subst x y body))
 
 let id_subst_instance x y (mchid, exprs)=
-  Blast_mk.mk_instance
-    (id_subst_id x y mchid)
-    (List.map (id_subst_expr x y) exprs)
+    ((id_subst_id x y mchid),
+     (List.map (id_subst_expr x y) exprs))
 
 let id_subst_set x y set=
   match set with
-  | SetAbstDec(id) -> Blast_mk.mk_SetAbstDec (id_subst_id x y id)
+  | SetAbstDec(id) -> SetAbstDec(id_subst_id x y id)
   | SetEnumDec(id, idlist) ->
-      Blast_mk.mk_SetEnumDec
-      (id_subst_id x y id)
-      (id_subst_ids x y idlist)
+      SetEnumDec((id_subst_id x y id), (id_subst_ids x y idlist))
 
 let id_subst_clause x y clause=
   match clause with
-    | Constraints(pred) -> Blast_mk.mk_Constraints (id_subst_pred x y pred)
-    | Invariant(pred) -> Blast_mk.mk_Invariant (id_subst_pred x y pred)
+    | Constraints(pred) -> Constraints(id_subst_pred x y pred)
+    | Invariant(pred) -> Invariant(id_subst_pred x y pred)
 (* SC: Variant?... *)
-    | Variant(expr) -> Blast_mk.mk_Variant (id_subst_expr x y expr)
-    | Sets(sets)-> Blast_mk.mk_Sets  (List.map (id_subst_set x y) sets)
+    | Variant(expr) -> Variant(id_subst_expr x y expr)
+    | Sets(sets)-> Sets(List.map (id_subst_set x y) sets)
     | Initialisation(subst) -> 
-	Blast_mk.mk_Initialisation (id_subst_subst x y subst)
+	Initialisation(id_subst_subst x y subst)
     | ConstantsConcrete(ids) -> 
-	Blast_mk.mk_ConstantsConcrete (id_subst_ids x y ids) 
+	ConstantsConcrete(id_subst_ids x y ids) 
     | ConstantsAbstract(ids) -> 
-	Blast_mk.mk_ConstantsAbstract (id_subst_ids x y ids) 
+	ConstantsAbstract(id_subst_ids x y ids) 
     | ConstantsHidden(ids) -> 
-	Blast_mk.mk_ConstantsHidden (id_subst_ids x y ids) 
-    | Properties(pred) -> Blast_mk.mk_Properties (id_subst_pred x y pred)
+	ConstantsHidden(id_subst_ids x y ids) 
+    | Properties(pred) -> Properties(id_subst_pred x y pred)
     | Values(idexprs) ->
 	let (ids, exprs)=List.split idexprs in
-	  Blast_mk.mk_Values 
-	    (List.combine 
-	       (id_subst_ids x y ids) 
-	       (List.map (id_subst_expr x y) exprs))
+	  Values(
+	    List.combine
+	      (id_subst_ids x y ids)
+	      (List.map (id_subst_expr x y) exprs))
     | VariablesConcrete(ids) -> 
-	Blast_mk.mk_VariablesConcrete (id_subst_ids x y ids)
+	VariablesConcrete(id_subst_ids x y ids)
     | VariablesAbstract(ids) -> 
-	Blast_mk.mk_VariablesAbstract (id_subst_ids x y ids)
+	VariablesAbstract(id_subst_ids x y ids)
     | VariablesHidden(ids) -> 
-	Blast_mk.mk_VariablesHidden (id_subst_ids x y ids)
+	VariablesHidden(id_subst_ids x y ids)
     | Assertions(preds) -> 
-	Blast_mk.mk_Assertions (List.map (id_subst_pred x y) preds)
-    | Sees(ids) -> Blast_mk.mk_Sees (id_subst_ids x y ids)
-    | Uses(ids) -> Blast_mk.mk_Uses (id_subst_ids x y ids)
+	Assertions(List.map (id_subst_pred x y) preds)
+    | Sees(ids) -> Sees(id_subst_ids x y ids)
+    | Uses(ids) -> Uses(id_subst_ids x y ids)
     | Includes(insts) -> 
-	Blast_mk.mk_Includes (List.map (id_subst_instance x y) insts)
+	Includes(List.map (id_subst_instance x y) insts)
     | Imports(insts) ->
-	Blast_mk.mk_Imports (List.map (id_subst_instance x y) insts)
+	Imports(List.map (id_subst_instance x y) insts)
     | LocalOperations(ops) -> 
-	Blast_mk.mk_LocalOperations (List.map (id_subst_operation x y) ops)
+	LocalOperations(List.map (id_subst_operation x y) ops)
     | Operations(ops) -> 
-	Blast_mk.mk_Operations (List.map (id_subst_operation x y) ops)
+	Operations(List.map (id_subst_operation x y) ops)
 (*MG
     | Events(_) -> invalid_arg "id_subst_clause : got events. Is it formally defined then, or are you only giving BCaml a try?" 
 *)
-    | Promotes(ids) -> Blast_mk.mk_Promotes (id_subst_ids x y ids)
+    | Promotes(ids) -> Promotes(id_subst_ids x y ids)
     | Extends(insts) ->
-	Blast_mk.mk_Extends (List.map (id_subst_instance x y) insts)
+	Extends(List.map (id_subst_instance x y) insts)
 
 let id_subst_head x y (id_head, ids)=
-  Blast_mk.mk_head (id_subst_id x y id_head) (id_subst_ids x y ids)
+  ((id_subst_id x y id_head), (id_subst_ids x y ids))
 
 let id_subst_machine x y ast=
   match ast with
     | Machine(head, cl) -> 
 	let newhead=id_subst_head x y head in
 	let newclauses=List.map (id_subst_clause x y) cl in
-	  Blast_mk.mk_Machine newhead newclauses
+	  Machine(newhead, newclauses)
     | Refinement(head, refining, cl) ->
 	let newhead=id_subst_head x y head in
 	let newrefining=id_subst_id x y refining in
 	let newclauses=List.map (id_subst_clause x y) cl in
-	  Blast_mk.mk_Refinement newhead newrefining newclauses
+	  Refinement(newhead, newrefining, newclauses)
     | Implementation(head, implementing, cl) ->
 	let newhead=id_subst_head x y head in
 	let newimplementing=id_subst_id x y implementing in
 	let newclauses=List.map (id_subst_clause x y) cl in
-	  Blast_mk.mk_Implementation newhead newimplementing newclauses
-    | EmptyTree -> Blast_mk.mk_EmptyTree
+	  Implementation(newhead, newimplementing, newclauses)
+    | EmptyTree -> EmptyTree
 
 
 (* This function creates the set of potentially accessed by an including,
@@ -759,7 +713,7 @@ let prefix_machine getPrefixables prefix ast=
 (* FIXME: SC : pas forcement la meilleure façon... *)
 	  Blast_mk.mk_Id (someprefix ^ "." ^ (Id_acc.name_of id))
       | IdTy(someid, typeb) ->
-	  Blast_mk.mk_IdTy (prefix_id someprefix someid) typeb
+	  IdTy((prefix_id someprefix someid), typeb)
   in
 
   let update_machine aprefix someast id=
@@ -782,28 +736,28 @@ let rec apply_inner_instanciations subst=
     | SubstSkip -> subst
 
     | SubstBlock(_) ->
-	mk_SubstBlock (apply_inner_instanciations (subst_from subst))
+	SubstBlock(apply_inner_instanciations (subst_from subst))
     | SubstPrecondition(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
-	  mk_SubstPrecondition c (apply_inner_instanciations s)
+	  SubstPrecondition(c, apply_inner_instanciations s)
     | SubstAssertion(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
-	  mk_SubstAssertion c (apply_inner_instanciations s)
+	  SubstAssertion(c, apply_inner_instanciations s)
     | SubstChoice(_) ->
 	let sl=allsubsts_from subst in
-	  mk_SubstChoice (List.map apply_inner_instanciations sl)
+	  SubstChoice(List.map apply_inner_instanciations sl)
     | SubstSequence(_) ->
 	let (s1, s2)=twosubsts_from subst in
-	  mk_SubstSequence
-	    (apply_inner_instanciations s1)
-	    (apply_inner_instanciations s2)
+	  SubstSequence(
+	    apply_inner_instanciations s1,
+	    apply_inner_instanciations s2)
     | SubstParallel(_) ->
 	let (s1, s2)=twosubsts_from subst in
-	  mk_SubstParallel
-	    (apply_inner_instanciations s1)
-	    (apply_inner_instanciations s2)
+	  SubstParallel(
+	    apply_inner_instanciations s1,
+	    apply_inner_instanciations s2)
     | SubstIf(_) ->
 	let conds=allconds_from subst in
 	let thens=allsubsts_from subst in
@@ -812,12 +766,11 @@ let rec apply_inner_instanciations subst=
 	    | None -> None
 	    | Some(s) -> Some( apply_inner_instanciations s)
 	in
-	  mk_SubstIf
-	    ( List.combine
-		conds
-		(List.map apply_inner_instanciations thens)
-	    )
-	    newelse
+	  SubstIf(
+	    List.combine
+	      conds
+	      (List.map apply_inner_instanciations thens),
+	    newelse)
     | SubstSelect(_) ->
 	let whens=allconds_from subst in
 	let thens=allsubsts_from subst in
@@ -826,12 +779,11 @@ let rec apply_inner_instanciations subst=
 	    | None -> None
 	    | Some(s) -> Some( apply_inner_instanciations s)
 	in
-	  mk_SubstSelect
-	    ( List.combine
-		whens
-		(List.map apply_inner_instanciations thens)
-	    )
-	    newelse
+	  SubstSelect(
+	    List.combine
+	      whens
+	      (List.map apply_inner_instanciations thens),
+	    newelse)
     | SubstCase(_) ->
 	let caseexpr=expr_from subst in
 	let eithers=allexprLists_from subst in
@@ -842,34 +794,30 @@ let rec apply_inner_instanciations subst=
 	    | None -> None
 	    | Some(s) -> Some( apply_inner_instanciations s)
 	in
-	  mk_SubstCase
-	    caseexpr
-	    (List.combine eithers newthens)
-	    newelse
+	  SubstCase(
+	    caseexpr,
+	    List.combine eithers newthens,
+	    newelse)
     | SubstAny(_) ->
 	let idents=allids_from subst in
 	let cond=cond_from subst in
 	let s=subst_from subst in
-	  mk_SubstAny idents cond (apply_inner_instanciations s)
+	  SubstAny(idents, cond, apply_inner_instanciations s)
     | SubstLet(_) ->
 	let idents=allids_from subst in
 	let c=cond_from subst in
 	let s=subst_from subst in
-	mk_SubstLet idents c (apply_inner_instanciations s)
+	  SubstLet(idents, c, apply_inner_instanciations s)
 
     | SubstVar(_) ->
 	let idents=allids_from subst in
 	let s=subst_from subst in
-	  mk_SubstVar idents (apply_inner_instanciations s)
+	  SubstVar(idents, apply_inner_instanciations s)
     | SubstWhile(_) ->
 	let c=cond_from subst in
 	let s=subst_from subst in
 	let (i,v)=whilepreds_from subst in
-	  mk_SubstWhile
-	    c
-	    (apply_inner_instanciations s)
-	    i
-	    v
+	  SubstWhile(c, apply_inner_instanciations s, i, v)
     | SubstInstanciation(_) -> 
 	let s=subst_from subst in
 	let instids=allids_from subst in
