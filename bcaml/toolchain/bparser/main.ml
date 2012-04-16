@@ -102,7 +102,7 @@ let save_ast dir ast=
     Bfile.mkpath dir;
     let out=open_out filename in
       try
-	Bxml.to_chan out ast;
+	Bxml2.output out ast;
 	close_out out
       with
 	  err -> close_out out; raise err
@@ -110,7 +110,7 @@ let save_ast dir ast=
 
 let out_ast ast=
   if !to_stdout
-  then Bxml.to_chan stdout ast
+  then Bxml2.output stdout ast
   else
     save_ast !output_directory ast
 

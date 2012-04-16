@@ -28,11 +28,11 @@ let na_tag name children_and_data =
 let rec id ident =
   match ident with
     | Id(path) ->
-      tag
+      leaf_tag
 	"BoundIdent"
-	[("idref", Id_acc.debug_id ident);
-	 ("prefix", Id_acc.name_of_path path)]
-	[data (Id_acc.name_of ident)]
+	[("name", Id_acc.name_of ident);
+	 ("idref", string_of_int (Id_acc.number_of_path path));
+	 ("prefix", Id_acc.prefix_of ident)]
     | IdTy(id2, _) -> id id2
 
 let ids idents = List.map id idents
@@ -308,8 +308,8 @@ let frag_of_tree = function
   | D(d) -> `Data(d)
 
 
-let output ast =
-  let out_options = make_output ~indent:(Some(2)) (`Channel(stdout)) in
+let output out_chan ast =
+  let out_options = make_output ~indent:(Some(2)) (`Channel(out_chan)) in
   let tree_ast = amn ast in
-  output_tree frag_of_tree out_options tree_ast
+  output_doc_tree frag_of_tree out_options (None, tree_ast)
 
