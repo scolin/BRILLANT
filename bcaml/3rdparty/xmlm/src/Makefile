@@ -1,9 +1,6 @@
-# $Id$
-
-# Setting default values for variables, allowing work in a single directory
 
 SOURCES =
-SOURCES += src/xmlm.ml
+SOURCES += xmlm.ml
 
 ############################################################################
 
@@ -21,7 +18,6 @@ all-native: ncl
 
 ############################################################################
 
-install: # void target (GM)
+install:
 
-#OCAMLMAKEFILE=OCamlMakefile
 include OCamlMakefile
