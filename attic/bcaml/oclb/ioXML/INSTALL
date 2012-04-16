@@ -1,0 +1,7 @@
+You need OCaml and Camlp5 to compile
+- Do:
+     make 
+- if the native OCaml compiler is installed:
+     make opt
+- Then do:
+     make install

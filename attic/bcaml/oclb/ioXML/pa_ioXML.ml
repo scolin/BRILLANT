@@ -1,11 +1,11 @@
 (* camlp5r *)
-(* $Id: pa_ioXML.ml,v 1.26 2007/11/14 09:11:59 deraugla Exp $ *)
-(* Copyright (c) 2002 INRIA *)
+(* $Id: pa_ioXML.ml,v 1.28 2010-12-16 09:41:05 deraugla Exp $ *)
+(* Copyright (c) 2002-2010 INRIA *)
 
 #load "pa_extend.cmo";
 #load "q_MLast.cmo";
 
-value version = "0.8";
+value version = "0.9";
 
 value unit = ref False;
 Pcaml.add_option "-unit" (Arg.Set unit)
@@ -153,9 +153,15 @@ value gen_xprint_cons loc c tl =
           <:expr< do { $list:el$ } >> ]
 ;
 
-value unvala x = IFDEF CAMLP5 THEN Pcaml.unvala x ELSE x END;
+value unvala x = Pcaml.unvala x;
 
-value gen_output_cons (loc, c, tl) =
+value get_cons_args =
+  IFDEF CAMLP5_6_00 THEN fun (loc, c, tl, _) -> (loc, c, tl)
+  ELSE fun (loc, c, tl) -> (loc, c, tl) END
+;
+
+value gen_output_cons args =
+  let (loc, c, tl) = get_cons_args args in
   let c = unvala c in
   let tl = unvala tl in
   let p =
@@ -231,14 +237,25 @@ value gen_output_abstract loc n =
   <:expr< fun ppf -> failwith $str:txt$ >>
 ;
 
+value type_param =
+  IFDEF CAMLP5_6_00 THEN
+    fun
+    [ Some v -> v
+    | None -> "_" ]
+  ELSE fun v -> v END
+;
+
+value unvala_tdnam tdnam =
+  IFDEF CAMLP5_6_00 THEN unvala tdnam ELSE tdnam END
+;
+
 value gen_output_funs loc tdl sil =
   let pel =
     List.fold_right
       (fun td pel ->
          let ((loc, n), tpl, tk, cl) =
-           IFDEF CAMLP5 THEN
-             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
-           ELSE td END
+           (unvala_tdnam td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef,
+            td.MLast.tdCon)
          in
          let body =
            loop tk where rec loop =
@@ -256,7 +273,7 @@ value gen_output_funs loc tdl sil =
          let body =
            List.fold_right
              (fun (v, _) e ->
-                let v = unvala v in
+                let v = type_param (unvala v) in
                 <:expr< fun $lid:"pr_" ^ v$ -> $e$ >>)
              (unvala tpl) body
          in
@@ -269,7 +286,8 @@ value gen_output_funs loc tdl sil =
 
 (* xparse type *)
 
-value gen_input_cons (loc, c, tl) =
+value gen_input_cons args =
+  let (loc, c, tl) = get_cons_args args in
   let c = unvala c in
   let tl = unvala tl in
   let p =
@@ -348,9 +366,8 @@ value gen_input_funs loc tdl sil =
     List.fold_right
       (fun td pel ->
          let ((loc, n), tpl, tk, cl) =
-           IFDEF CAMLP5 THEN
-             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
-           ELSE td END
+           (unvala_tdnam td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef,
+            td.MLast.tdCon)
          in
          let n = unvala n in
          let body =
@@ -369,7 +386,7 @@ value gen_input_funs loc tdl sil =
          let body =
            List.fold_right
              (fun (v, _) e ->
-                let v = unvala v in
+                let v = type_param (unvala v) in
                 <:expr< fun $lid:"pa_" ^ v$ -> $e$ >>)
              (unvala tpl) body
          in
@@ -398,7 +415,8 @@ value gen_ioxml_impl loc tdl =
 (* Interface *)
 
 value make_type_with_params loc n tpl =
-  List.fold_left (fun t (tp, _) -> <:ctyp< $t$ '$unvala tp$ >>)
+  List.fold_left
+    (fun t (tp, _) -> <:ctyp< $t$ '$type_param (unvala tp)$ >>)
     <:ctyp< $lid:n$ >> tpl
 ;
 
@@ -407,9 +425,8 @@ value gen_output_funs_intf loc tdl sil =
     List.fold_right
       (fun td itl ->
          let ((loc, n), tpl, tk, cl) =
-           IFDEF CAMLP5 THEN
-             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
-           ELSE td END
+           (unvala_tdnam td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef,
+            td.MLast.tdCon)
          in
          let n = unvala n in
          let tpl = unvala tpl in
@@ -418,7 +435,7 @@ value gen_output_funs_intf loc tdl sil =
          let t =
            List.fold_right
              (fun (tp, _) t ->
-                let tp = unvala tp in
+                let tp = type_param (unvala tp) in
                 <:ctyp< (Format.formatter -> '$tp$ -> unit) -> $t$ >>)
              tpl t
          in
@@ -435,9 +452,8 @@ value gen_input_funs_intf loc tdl sil =
     List.fold_right
       (fun td itl ->
          let ((loc, n), tpl, tk, cl) =
-           IFDEF CAMLP5 THEN
-             (td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef, td.MLast.tdCon)
-           ELSE td END
+           (unvala_tdnam td.MLast.tdNam, td.MLast.tdPrm, td.MLast.tdDef,
+            td.MLast.tdCon)
          in
          let n = unvala n in
          let tpl = unvala tpl in
@@ -446,7 +462,7 @@ value gen_input_funs_intf loc tdl sil =
          let t =
            List.fold_right
              (fun (tp, _) t ->
-                let tp = unvala tp in
+                let tp = type_param (unvala tp) in
                 <:ctyp< (IoXML.ast -> '$tp$) -> $t$ >>)
              tpl t
          in
@@ -472,12 +488,16 @@ value gen_ioxml_intf loc tdl =
       } ]
 ;
 
+value pcaml_type_decl =
+  IFDEF CAMLP5_6_00 THEN Pcaml.type_decl ELSE Pcaml.type_declaration END
+;
+
 EXTEND
   Pcaml.str_item:
     [ [ "type"; LIDENT "nogen";
-        tdl = LIST1 Pcaml.type_declaration SEP "and" ->
+        tdl = LIST1 pcaml_type_decl SEP "and" ->
           <:str_item< type $list:tdl$ >>
-      | "type"; tdl = LIST1 Pcaml.type_declaration SEP "and" ->
+      | "type"; tdl = LIST1 pcaml_type_decl SEP "and" ->
           let sil = gen_ioxml_impl loc tdl in
           let sil =
             if notyp.val then sil
@@ -487,9 +507,9 @@ EXTEND
   ;
   Pcaml.sig_item:
     [ [ "type"; LIDENT "nogen";
-        tdl = LIST1 Pcaml.type_declaration SEP "and" ->
+        tdl = LIST1 pcaml_type_decl SEP "and" ->
           <:sig_item< type $list:tdl$ >>
-      | "type"; tdl = LIST1 Pcaml.type_declaration SEP "and" ->
+      | "type"; tdl = LIST1 pcaml_type_decl SEP "and" ->
           let sil = gen_ioxml_intf loc tdl in
           let sil = [<:sig_item< type $list:tdl$ >> :: sil] in
           <:sig_item< declare $list:sil$ end >> ] ]
@@ -524,6 +544,4 @@ Pcaml.parse_interf.val :=
     (sil, stopped)
 ;
 
-IFDEF OCAML_305 THEN
-  Pcaml.inter_phrases.val := Some "\n\n"
-END;
+Pcaml.inter_phrases.val := Some "\n\n";
