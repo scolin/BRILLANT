@@ -779,10 +779,10 @@ AffectMultiple:
     {SubstSetEqualIds($1,$3)}
 
 /* f(x)(y) := e */
-| FakeFunCall B_simplesubst UnambiguousExpr
+| FakeFunCall B_simplesubst CommaExpr
     {SubstSetEqualFun($1,$3)}
 
-| FieldSet B_simplesubst UnambiguousExpr
+| FieldSet B_simplesubst CommaExpr
     {SubstSetEqualRecords($1, $3)}
 ;
 
