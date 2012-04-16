@@ -280,7 +280,6 @@ let rec expand_predicate project mchid pred=
 	let p=Pred_acc.pred_from pred in
 	let newp=expand_predicate project mchid p in
 	  SubstApply(news, newp)
-    | Blast.PredCall(_) -> invalid_arg "expand_predicate: Don't expand predcall yet"	 
 
 
 (* This function looks for substitution applications in the predicate, and

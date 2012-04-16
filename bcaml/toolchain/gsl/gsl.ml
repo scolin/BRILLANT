@@ -379,7 +379,6 @@ let rec calculate pred=
     | Blast.PredBin(bin, p1, p2) -> 
 	PredBin(bin, calculate p1, calculate p2)
     | Blast.PredAtom(_, _, _) -> pred 
-    | Blast.PredCall(_, _) -> pred 
     | Blast.SubstApply(s, p) -> 
 	let donepred=calculate p in 
 	let donesubst=Instanciation.apply_inner_instanciations s in

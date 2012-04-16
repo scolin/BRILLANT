@@ -106,8 +106,6 @@ and
       expset
   | SetEnum(exps) ->
       SetEnum( List.map (replace_expr x e) exps )
-  | SetCompr(exps) ->
-      SetCompr( List.map (replace_expr x e) exps )
   | SetUnionQ(idents, e1, e2) ->
       let p = replace_pred x e e1 in
       let e = replace_expr x e e2 in
@@ -145,7 +143,6 @@ and
       PredAtom(op, (replace_expr x e e1), (replace_expr x e e2))
 (* TODO: SC : à investiguer *)
   | SubstApply(_) -> invalid_arg "replace_pred : SubstApply construction"
-  | PredCall(_) -> invalid_arg "replace_pred : PredCall construction"
 and 
 
     (*
@@ -371,8 +368,6 @@ and
 	expset
     | SetEnum(exps) ->
 	SetEnum( List.map (id_subst_expr x y) exps )
-    | SetCompr(exps) ->
-	SetCompr( List.map (id_subst_expr x y) exps )
     | SetComprPred(ids, e1) ->
 	SetComprPred( id_subst_ids x y ids , id_subst_pred x y e1)
     | SetEmpty ->
@@ -412,7 +407,6 @@ and id_subst_pred x y pred=
         PredAtom(op, (id_subst_expr x y e1), (id_subst_expr x y e2))
 (* TODO: SC : à investiguer *)
     | SubstApply(_) -> invalid_arg "id_subst_pred : SubstApply construction"
-    | PredCall(_) -> invalid_arg "id_subst_pred : PredCall construction"
 
 and 
   id_subst_subst x y subst=
@@ -577,8 +571,6 @@ let id_subst_clause x y clause=
   match clause with
     | Constraints(pred) -> Constraints(id_subst_pred x y pred)
     | Invariant(pred) -> Invariant(id_subst_pred x y pred)
-(* SC: Variant?... *)
-    | Variant(expr) -> Variant(id_subst_expr x y expr)
     | Sets(sets)-> Sets(List.map (id_subst_set x y) sets)
     | Initialisation(subst) -> 
 	Initialisation(id_subst_subst x y subst)
@@ -663,7 +655,6 @@ to-be-instanciated by another including machine *)
 
       | Constraints(_)
       | Invariant(_)
-      | Variant(_)
       | Sets(_)
       | Initialisation(_)
       | ConstantsConcrete(_)
@@ -920,10 +911,6 @@ let rec map_clause_list map_id st_table rename_list clauselist =
       |  Imports(instancelist) -> 
 	  Imports(map_instancelist map_id st_table rename_list instancelist)
 	  ::map_clause_list map_id st_table rename_list t
-(*MG
-      | Events(_) -> raise (Error.Not_implemented("instanciation:map_clause_list:Events"))
-*)
-      | Variant(_) -> invalid_arg "instanciation:map_clause_list:Variant"
 	      )
 and 
     map_valuelist map_id st_table rename_list valuelist =
@@ -975,7 +962,6 @@ and
       PredExists(ids,map_predicate map_id (add_ids st_table ids) rename_list pred)
   | PredForAll(ids,pred) -> 
       PredForAll(ids,map_predicate map_id (add_ids st_table ids) rename_list pred)
-  | PredCall(_) -> raise (Error.Not_implemented("instanciation:map_predicate:PredCall"))
   | SubstApply(_) -> invalid_arg "instanciation:map_predicate:SubstApply"
 and
     map_funDeflist map_id st_table rename_list fdeflist = 
@@ -1070,8 +1056,6 @@ and
       SetPredefined(setName)
   | SetEnum(exprList) -> 
       SetEnum(map_exprlist map_id st_table rename_list exprList)
-  | SetCompr(exprList) -> 
-      SetCompr(map_exprlist map_id st_table rename_list exprList)
   | SetComprPred(ids,pred) -> 
       SetComprPred(
       map_ids map_id st_table rename_list ids,
@@ -1458,7 +1442,6 @@ and
       PredAtom(bbop,
                replace_operCall_expr opl expr1,
                replace_operCall_expr opl expr2)
-  | PredCall(_) -> raise (Error.Not_implemented("instanciation:replace_operCall_predicate:PredCall"))
   | SubstApply(_) -> invalid_arg "instanciation:replace_operCall_predicate:SubstApply"
 and
     replace_operCall_exprRecords opl records =
@@ -1481,8 +1464,6 @@ and
 	s
     | SetEnum(exprList) -> 
 	SetEnum(replace_operCall_exprList opl exprList)
-    | SetCompr(exprList) -> 
-	SetCompr(replace_operCall_exprList opl exprList)
     | SetComprPred(ids,pred) -> 
 	SetComprPred(ids,replace_operCall_predicate opl pred)
     | SetEmpty -> 

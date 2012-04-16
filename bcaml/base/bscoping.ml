@@ -60,7 +60,6 @@ let value_of clause=
     | VariablesConcrete(_) -> 9
     | VariablesAbstract(_) -> 9
     | VariablesHidden(_) -> 9
-    | Variant(_) -> 10
     | Invariant(_) -> 10
     | Assertions(_) -> 10
     | Initialisation(_) -> 11
@@ -397,8 +396,6 @@ and
     | VariablesHidden(ids) -> 
 	let (newids, newscope)=scope_dec_ids_value scope_env ids in
 	  (VariablesHidden(newids), newscope)
-(*MG    | Events(_) -> raise (Error.Not_implemented("bscoping:scope_clause:Events")) *)
-    | Variant(_) -> invalid_arg "bscoping:scope_clause:Variant"
 and
   scope_set scope_env = 
   function
@@ -490,7 +487,6 @@ and
 		  fst(scope_expr scope_env expr2)),
 	 scope_env)
     | SubstApply(_) -> invalid_arg "bscoping:scope_predicate:SubstApply"
-    | PredCall(_) -> raise (Error.Not_implemented("bscoping:scope_predicate:PredCall"))
 and
   scope_local_operation scope_env =
   function
@@ -660,9 +656,6 @@ and
 	 scope_env)
     | SetEnum(exprlist) -> 
         (SetEnum(funmap scope_expr scope_env exprlist),
-	 scope_env)
-    | SetCompr(exprlist) -> 
-        (SetCompr(funmap scope_expr scope_env exprlist),
 	 scope_env)
     | SetComprPred(ids,pred) -> 
         (SetComprPred(ids,

@@ -100,7 +100,6 @@ and clause clauseAMN =
       na_tag "Includes" (List.fold_right (fun i l -> (instance i) @ l) instancelist [])
     | Imports(instancelist) ->
       na_tag "Imports" (List.fold_right (fun i l -> (instance i) @ l) instancelist [])
-    | Variant(_) -> invalid_arg "clauses: Variant unsupported" (* TODO: remove *)
 and set s =
   match s with
     | SetAbstDec(ident) -> na_tag "AbstractSet" [id ident]
@@ -165,8 +164,6 @@ and exprSet set =
       na_tag "SetExtension" (List.map expression exprlist)
     | SetEmpty ->
       na_tag "SetExtension" []
-    | SetCompr(exprlist) -> (* TODO: SetCompr and SetEnum seem to be the same thing *)
-      na_tag "SetExtension" (List.map expression exprlist)
     | SetComprPred(ids1,pred) ->
       na_tag "SetComprehension" ((ids ids1) @ [predicate pred])
     | SetUnionQ(ids1,pred,expr) ->
@@ -222,7 +219,6 @@ and predicate p =
       na_tag "Forall" ((ids ids1) @ [predicate pred])
     | SubstApply(subst, pred) ->
       na_tag "SubstApply" [substitution subst; predicate pred]
-    | PredCall(_) -> invalid_arg "predicate: PredCall" (* TODO: remove *)
 and substitution subs =
   match subs with
     | SubstBlock(subst) ->

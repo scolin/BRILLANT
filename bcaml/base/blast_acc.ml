@@ -230,13 +230,11 @@ let clause_number clause=
     | Imports(_) -> 16
     | Promotes(_) -> 17
     | Extends(_) -> 18
-    | Variant(_) -> 19
     | Invariant(_) -> 20
     | Initialisation(_) -> 21
     | LocalOperations(_) -> 22
     | Operations(_) -> 23
-(*MG    | Events(_) -> 23 *)
-	
+
 
 let rec removeClause clause clauseList=
   match clauseList with

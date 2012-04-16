@@ -262,7 +262,6 @@ and
 (* SC : à discuter également *)
   | SubstApply(subst, pred) -> 
       balise "SubstApply" [] [(substitution subst); (pred_top pred)]
-  | PredCall(_) -> invalid_arg "predicat : PredCall construction" 
 and
     pred_top pred1 = (balise "Predicate" [] [(predicat pred1)])
 
@@ -313,8 +312,6 @@ and
       balise  "CONSTRAINTS" [] [(pred_top pred)]
   |  Invariant(pred) ->
       balise  "INVARIANT" [] [(pred_top pred)]
-  |  Variant(expr) ->
-      balise  "VARIANT" [] [(expr_top expr)]
   |  Sets (setlist) ->
       balise  "SETS"  [] (List.map set setlist)
   |  Initialisation(subst) ->
@@ -345,8 +342,6 @@ and
       balise  "LOCAL_OPERATIONS"  [] (List.map operation operationlist)
   |  Operations(operationlist) ->
       balise  "OPERATIONS"  [] (List.map operation operationlist)
-(*  |  Events(eventlist) ->
-      balise  "EVENTS"  [] (List.map event eventlist) *)
   |  Sees(idlist) ->
       balise "SEES"  [] (List.map id idlist)
   |  Uses(idlist) ->
@@ -417,14 +412,10 @@ and
 and
     exprSet set =
   match set with
-(*    SetRange(expr1,expr2) ->
-      balise "SetRange"  [] [(expr_top expr1);(expr_top expr2)] *)
   | SetPredefined(setName1) ->
       balise "SetPredefined" [] [setName setName1]
   | SetEnum(exprlist) ->
       balise "SetEnum" [] (List.map expr_top exprlist)
-  | SetCompr(exprlist) ->
-      balise "SetCompr" [] (List.map expr_top exprlist)
   | SetComprPred(ids1,pred) ->
       balise "SetComprPred" [] ([ids ids1]@[(pred_top pred)])
   | SetEmpty -> 

@@ -19,7 +19,6 @@ and head = id * id list
 and clause =
   | Constraints of predicate
   | Invariant of predicate
-  | Variant of expr
   | Sets of set list
   | Initialisation of substitution
   | ConstantsConcrete of id list
@@ -67,7 +66,6 @@ and predicate =
   | PredForAll of id list * predicate
   | PredBin of Bbop.bop2 * predicate * predicate
   | PredAtom of Bbop.bop2 * expr * expr
-  | PredCall of id * expr list
   | SubstApply of substitution * predicate
 
 and operation = id * id list * id list * substitution
@@ -105,7 +103,6 @@ and exprSet =
   | SetEmpty
   | SetPredefined of setName
   | SetEnum of expr list
-  | SetCompr of expr list
   | SetComprPred of id list * predicate
   | SetUnionQ of id list * predicate * expr
   | SetInterQ of id list * predicate * expr

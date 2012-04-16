@@ -25,7 +25,6 @@ let value_of clause=
     | VariablesConcrete(_) -> 9
     | VariablesAbstract(_) -> 9
     | VariablesHidden(_) -> 9
-    | Variant(_) -> 10
     | Invariant(_) -> 10
     | Assertions(_) -> 10
     | Initialisation(_) -> 11
@@ -237,8 +236,6 @@ let rec type_pred tyenv (pos,neg) = function
 		 tyenv')
 	  | _ -> invalid_arg "type_pred: malformed predicate (PredAtom)"
       end
-  | PredCall(_) ->
-      invalid_arg "type_pred:PredCall: irrelevant"
   | SubstApply(_) ->
       invalid_arg "type_pred:SubstApply: irrelevant"
 

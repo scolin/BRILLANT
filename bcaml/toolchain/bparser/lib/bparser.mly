@@ -1365,7 +1365,7 @@ SetComprEnum: B_CURLYOPEN SetComprEnumBody B_CURLYCLOSE {$2}
 */
 SetComprEnumBody:
   ExprList B_such Predicate {SetComprPred((tolerate_parentheses $1),$3)}
-| ExprList                  {SetCompr($1)}
+| ExprList                  {SetEnum($1)}
 ;
 
 SequenceEnum: B_BRACKOPEN ExprList B_BRACKCLOSE {$2}

@@ -157,9 +157,6 @@ and vars_exprSet vartype expset=
   | SetEnum(exps) ->
       List.fold_right Idset.union (List.map (vars_expr vartype) exps) Idset.empty
 
-  | SetCompr(exps) ->
-      List.fold_right Idset.union (List.map (vars_expr vartype) exps) Idset.empty
-
   | SetComprPred(ids, e1) ->
       let exps = List.map (fun s -> ExprId(s)) ids in
       let auxset=List.fold_right Idset.union (List.map (vars_expr vartype) exps) Idset.empty in
@@ -228,7 +225,6 @@ and
       Idset.union (vars_expr vartype e1) (vars_expr vartype e2)
 (* SC : à "investiguer" *)
   | SubstApply(_) -> invalid_arg "vars_pred : SubstApply construction"
-  | PredCall(_) -> invalid_arg "vars_pred : PredCall construction"
 and 
     vars_subst vartype subst=
   match subst with

@@ -44,8 +44,6 @@ let rec predicat2string pred =  match pred with
   
   | SubstApply(subst, pred) -> "PredApply"
 
-  | PredCall(_) -> invalid_arg "predicat : PredCall construction" 
-
 
 and expr2string expression = match expression with
       ExprUn(op,expr1) ->
@@ -118,8 +116,6 @@ and
 	(setName2string setName1)
 
     | SetEnum(expr_lst) -> ("{" ^ (list2string "," expr2string expr_lst) ^ "}")
-
-    | SetCompr(expr_lst) -> ("{" ^ (list2string "," expr2string expr_lst) ^ "}")
 
     | SetComprPred(ids1,pred) -> "setComprRed"
 
