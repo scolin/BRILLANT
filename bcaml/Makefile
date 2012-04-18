@@ -62,30 +62,64 @@ else
 $(foreach d,$(DEPENDS_ON_$(TOP)),$(eval $(call finally_include,$(d))))
 endif
 
-# The following are the targets supposed to be found in any Makefile
-# for a GNU project
-# all
-# install
-# install-html
-# install-dvi
-# install-ps
-# install-pdf
-# uninstall
-# install-strip
-# clean
-# distclean
-# mostlyclean
-# maintainerclean
-# TAGS
-# info
-# dvi
-# html
-# pdf
-# ps
-# dist
-# check
-# installcheck
-# installdirs
+# Now for the targets supposed to be found in any GNU project:
+all: sub_dir
+
+install: sub_install_nati
+
+dvi: sub_dvi
+
+html: sub_html
+
+pdf: sub_pdf
+
+ps: sub_ps
+
+install-html: sub_install_html
+
+install-dvi: sub_install_dvi
+
+install-ps: sub_install_ps
+
+install-pdf: sub_install_pdf
+
+# TODO
+# graph: depgraph
+
+uninstall: sub_uninstall_nati
+
+# Bad idea for bytecode executables, thus it does nothing
+install_strip:
+
+## Cleaning (cleans everything built, except configuration)
+clean: sub_clean
+
+# Cleaning and purging (deletes even configuration, keeps only sources)
+distclean: clean
+
+# like distclean, but keep libraries/binaries. Not correct at the moment
+mostlyclean: clean
+
+# clean all that can be rebuilt, thus distclean plus more
+maintainerclean: distclean
+
+## Generates a TAGS file for use with emacs/vi
+TAGS: sub_TAGS
+
+# Oops, not provided at the moment
+info:
+
+# Builds a tarball of the sources (not relevant here)
+dist:
+
+# Unit tests go here, should work even when not installed
+check:
+
+# like check, but once installed. $bindir not in path
+installcheck:
+
+# build install dirs
+installdirs:
 
 
 # This is just a convenience - to let you know when make has stopped
