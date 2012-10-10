@@ -51,7 +51,7 @@ Requirements
 ============
 bcaml is known to compile with the following versions of OCaml:
 - OCaml 3.09.2
-
+- OCaml 4.00
 
 Building
 =========

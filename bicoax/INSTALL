@@ -1,7 +1,9 @@
 
 Requirements:
 - make
-- coq 8.2
+- coq 8.3
+  or
+  coq 8.4 and applying the supplied patch in the patches/ directory
 
 Installing:
 - If you read this file, it means you downloaded it and decompressed it, so
