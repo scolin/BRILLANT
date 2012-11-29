@@ -3,99 +3,101 @@
 Require Import Blib.
 
 Theorem op:
-forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX acq_lfam acq_lim acq_lrm acq_pcl_0 acq_pop_0 acq_pr acq_qr acq_rfam acq_rim acq_rr acq_rrm acq_sfam acq_sim acq_srm acq_vr acq_wfam acq_wim acq_wpcl_0 acq_wpop_1 acq_wrm controller_number pa1 pa2 pc1 pc2 pr unknown_state wfam wfm wim wok wpcl_0 wpop_1 wram wrm wtk, ( 
- (In BN controller_number) -> 
-(In BBOOL unknown_state) -> 
-(In BBOOL wim) -> 
-(In BBOOL wrm) -> 
-(In BBOOL wfam) -> 
-(In {= 0, PNOMINAL =} pr) -> 
-(In BBOOL wpop_1) -> 
-(In BBOOL wpcl_0) -> 
-(In {= 0, PNOMINAL =} pa1) -> 
-(In {= 0, PNOMINAL =} pa2) -> 
-(pa1 <= pa2) -> 
-(In {= 0, PNOMINAL =} pc1) -> 
-(In {= 0, PNOMINAL =} pc2) -> 
-(pc1 <= pc2) -> 
-(In BBOOL wfm) -> 
-(In BBOOL wram) -> 
-(In BBOOL wok) -> 
-(In BBOOL wtk) -> 
-(In BN1 N1) -> 
-(In BN1 N2) -> 
-(In BN1 M1) -> 
-(In BN1 M2) -> 
-(In BN1 CAP) -> 
-(N1 < N2) -> 
-(M1 < M2) -> 
-(M1 < N1) -> 
-(N2 < M2) -> 
-(M2 < CAP) -> 
-(In BN NB_PUMP) -> 
-(NB_PUMP = 4) -> 
-(In BN PUMP1) -> 
-(In BN PUMP2) -> 
-(In BN PUMP3) -> 
-(In BN PUMP4) -> 
-(PUMP1 = 1) -> 
-(PUMP2 = 2) -> 
-(PUMP3 = 3) -> 
-(PUMP4 = 4) -> 
-(In (interval 1 NB_PUMP) PUMP1) -> 
-(In (interval 1 NB_PUMP) PUMP2) -> 
-(In (interval 1 NB_PUMP) PUMP3) -> 
-(In (interval 1 NB_PUMP) PUMP4) -> 
-(In BN1 WMAX) -> 
-(In BN1 U1) -> 
-(In BN1 U2) -> 
-(In BN1 DT) -> 
-(In BN1 PNOMINAL) -> 
-(In BN1 (PNOMINAL + (PNOMINAL + (PNOMINAL + PNOMINAL)))) -> 
-(In BN1 ((PNOMINAL + (PNOMINAL + (PNOMINAL + PNOMINAL))) * DT)) -> 
-(In BN1 (U2 * DT)) -> 
-(In BN1 (U1 * DT)) -> 
-(In BN1 (U1 * (DT + WMAX))) -> 
-((U2 * DT) <= WMAX) -> 
-(In BN1 (2 * WMAX)) -> 
-(In BN1 (WMAX * DT)) -> 
-(In BN1 (U1 * (DT * DT))) -> 
-(In BN1 (U2 * (DT * DT))) -> 
-(In BN1 ((U1 * (DT * (DT + 1))) / 2)) -> 
-(In BN1 ((U2 * (DT * (DT + 1))) / 2)) -> 
-(In BN1 (4 * (PNOMINAL + ((1 + (U2 * (DT * DT))) / 2)))) -> 
-(In BN1 (CAP + (4 * (PNOMINAL * (DT + ((1 + (U2 * (DT * DT))) / 2)))))) -> 
-(In BZ ((1 + (U2 * (DT * DT))) / (2 - (WMAX * DT)))) -> 
-(In BN1 (CAP + (4 * (PNOMINAL * DT)))) -> 
-(In BZ (- (WMAX * (DT + ((1 + (U2 * (DT * DT))) / 2))))) -> 
-(In BBOOL acq_lim) -> 
-(In BBOOL acq_lfam) -> 
-(In BBOOL acq_lrm) -> 
-(In BN acq_qr) -> 
-(In BBOOL acq_sim) -> 
-(In BBOOL acq_sfam) -> 
-(In BBOOL acq_srm) -> 
-(In BN acq_vr) -> 
-(In (total_function (interval 1 NB_PUMP) BBOOL ) acq_wim) -> 
-(In (total_function (interval 1 NB_PUMP) BBOOL ) acq_wfam) -> 
-(In (total_function (interval 1 NB_PUMP) BBOOL ) acq_wrm) -> 
-(In (total_function (interval 1 NB_PUMP) BN ) acq_pr) -> 
-(In {= 0, PNOMINAL =} (app acq_pr (1) _)) -> 
-(In {= 0, PNOMINAL =} (app acq_pr (2) _)) -> 
-(In {= 0, PNOMINAL =} (app acq_pr (3) _)) -> 
-(In {= 0, PNOMINAL =} (app acq_pr (4) _)) -> 
-(In (total_function (interval 1 NB_PUMP) BBOOL ) acq_rim) -> 
-(In (total_function (interval 1 NB_PUMP) BBOOL ) acq_rfam) -> 
-(In (total_function (interval 1 NB_PUMP) BBOOL ) acq_rrm) -> 
-(In (total_function (interval 1 NB_PUMP) BBOOL ) acq_rr) -> 
-(In BBOOL acq_pop_0) -> 
-(In BBOOL acq_pcl_0) -> 
-(In BBOOL acq_wpop_1) -> 
-(In BBOOL acq_wpcl_0) -> 
-(In (interval 1 NB_PUMP) controller_number)
+forall _CAP _DT _M1 _M2 _N1 _N2 _NB_PUMP _PNOMINAL _PUMP1 _PUMP2 _PUMP3 _PUMP4 _U1 _U2 _WMAX _acq_lfam _acq_lim _acq_lrm _acq_pcl_0 _acq_pop_0 _acq_pr _acq_qr _acq_rfam _acq_rim _acq_rr _acq_rrm _acq_sfam _acq_sim _acq_srm _acq_vr _acq_wfam _acq_wim _acq_wpcl_0 _acq_wpop_1 _acq_wrm _controller_number _pa1 _pa2 _pc1 _pc2 _pr _unknown_state _wfam _wfm _wim _wok _wpcl_0 _wpop_1 _wram _wrm _wtk, ( 
+ (In BN _controller_number) -> 
+(In BBOOL _unknown_state) -> 
+(In BBOOL _wim) -> 
+(In BBOOL _wrm) -> 
+(In BBOOL _wfam) -> 
+(In {= 0, _PNOMINAL =} _pr) -> 
+(In BBOOL _wpop_1) -> 
+(In BBOOL _wpcl_0) -> 
+(In {= 0, _PNOMINAL =} _pa1) -> 
+(In {= 0, _PNOMINAL =} _pa2) -> 
+(_pa1 <= _pa2) -> 
+(In {= 0, _PNOMINAL =} _pc1) -> 
+(In {= 0, _PNOMINAL =} _pc2) -> 
+(_pc1 <= _pc2) -> 
+(In BBOOL _wfm) -> 
+(In BBOOL _wram) -> 
+(In BBOOL _wok) -> 
+(In BBOOL _wtk) -> 
+(In BN1 _N1) -> 
+(In BN1 _N2) -> 
+(In BN1 _M1) -> 
+(In BN1 _M2) -> 
+(In BN1 _CAP) -> 
+(_N1 < _N2) -> 
+(_M1 < _M2) -> 
+(_M1 < _N1) -> 
+(_N2 < _M2) -> 
+(_M2 < _CAP) -> 
+(In BN _NB_PUMP) -> 
+(_NB_PUMP = 4) -> 
+(In BN _PUMP1) -> 
+(In BN _PUMP2) -> 
+(In BN _PUMP3) -> 
+(In BN _PUMP4) -> 
+(_PUMP1 = 1) -> 
+(_PUMP2 = 2) -> 
+(_PUMP3 = 3) -> 
+(_PUMP4 = 4) -> 
+(In (interval 1 _NB_PUMP) _PUMP1) -> 
+(In (interval 1 _NB_PUMP) _PUMP2) -> 
+(In (interval 1 _NB_PUMP) _PUMP3) -> 
+(In (interval 1 _NB_PUMP) _PUMP4) -> 
+(In BN1 _WMAX) -> 
+(In BN1 _U1) -> 
+(In BN1 _U2) -> 
+(In BN1 _DT) -> 
+(In BN1 _PNOMINAL) -> 
+(In BN1 (((_PNOMINAL + _PNOMINAL) + _PNOMINAL) + _PNOMINAL)) -> 
+(In BN1 ((((_PNOMINAL + _PNOMINAL) + _PNOMINAL) + _PNOMINAL) * _DT)) -> 
+(In BN1 (_U2 * _DT)) -> 
+(In BN1 (_U1 * _DT)) -> 
+(In BN1 ((_U1 * _DT) + _WMAX)) -> 
+((_U2 * _DT) <= _WMAX) -> 
+(In BN1 (2 * _WMAX)) -> 
+(In BN1 (_WMAX * _DT)) -> 
+(In BN1 ((_U1 * _DT) * _DT)) -> 
+(In BN1 ((_U2 * _DT) * _DT)) -> 
+(In BN1 ((((_U1 * _DT) * _DT) + 1) / 2)) -> 
+(In BN1 ((((_U2 * _DT) * _DT) + 1) / 2)) -> 
+(In BN1 ((4 * _PNOMINAL) + ((1 + ((_U2 * _DT) * _DT)) / 2))) -> 
+(In BN1 ((_CAP + ((4 * _PNOMINAL) * _DT)) + ((1 + ((_U2 * _DT) * _DT)) / 2))) -> 
+(In BZ (((1 + ((_U2 * _DT) * _DT)) / 2) - (_WMAX * _DT))) -> 
+(In BN1 (_CAP + ((4 * _PNOMINAL) * _DT))) -> 
+(In BZ (- ((_WMAX * _DT) + ((1 + ((_U2 * _DT) * _DT)) / 2)))) -> 
+(In BBOOL _acq_lim) -> 
+(In BBOOL _acq_lfam) -> 
+(In BBOOL _acq_lrm) -> 
+(In BN _acq_qr) -> 
+(In BBOOL _acq_sim) -> 
+(In BBOOL _acq_sfam) -> 
+(In BBOOL _acq_srm) -> 
+(In BN _acq_vr) -> 
+(In (total_function (interval 1 _NB_PUMP) BBOOL ) _acq_wim) -> 
+(In (total_function (interval 1 _NB_PUMP) BBOOL ) _acq_wfam) -> 
+(In (total_function (interval 1 _NB_PUMP) BBOOL ) _acq_wrm) -> 
+(In (total_function (interval 1 _NB_PUMP) BN ) _acq_pr) -> 
+(In {= 0, _PNOMINAL =} (app _acq_pr (1) _)) -> 
+(In {= 0, _PNOMINAL =} (app _acq_pr (2) _)) -> 
+(In {= 0, _PNOMINAL =} (app _acq_pr (3) _)) -> 
+(In {= 0, _PNOMINAL =} (app _acq_pr (4) _)) -> 
+(In (total_function (interval 1 _NB_PUMP) BBOOL ) _acq_rim) -> 
+(In (total_function (interval 1 _NB_PUMP) BBOOL ) _acq_rfam) -> 
+(In (total_function (interval 1 _NB_PUMP) BBOOL ) _acq_rrm) -> 
+(In (total_function (interval 1 _NB_PUMP) BBOOL ) _acq_rr) -> 
+(In BBOOL _acq_pop_0) -> 
+(In BBOOL _acq_pcl_0) -> 
+(In BBOOL _acq_wpop_1) -> 
+(In BBOOL _acq_wpcl_0) -> 
+(In (interval 1 _NB_PUMP) _controller_number)
   -> (
- ((((wok = false) \/ (wpop_1 = true)) \/ ((wpcl_0 = false) /\ (pa2 = PNOMINAL))) -> (~ ((((wok = false) \/ (wpcl_0 = true)) \/ ((wpop_1 = false) /\ (pa1 = 0)))) -> (In BBOOL wok))) ) )
+ ((((_wok = false) \/ (_wpop_1 = true)) \/ ((_wpcl_0 = false) /\ (_pa2 = _PNOMINAL))) -> (~ ((((_wok = false) \/ (_wpcl_0 = true)) \/ ((_wpop_1 = false) /\ (_pa1 = 0)))) -> (In BBOOL _wok))) ) )
  .
-try intuition || red ;  red ; red ; omega.
+try intuition 
+   || unfold BBOOL ; intuition ; apply Full_intro
+   || red ;  red ; red ; omega.
 Qed.
  

@@ -3,71 +3,73 @@
 Require Import Blib.
 
 Theorem op:
-forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX acq_pcl_0 acq_pop_0 acq_rfam acq_rim acq_rr acq_rrm pump_number rc rfam rfm rim rok rpcl_0 rpop_0 rr rram rrm rtk, ( 
- (In BN pump_number) -> 
-(In BBOOL rtk) -> 
-(In BBOOL rok) -> 
-(In BN1 N1) -> 
-(In BN1 N2) -> 
-(In BN1 M1) -> 
-(In BN1 M2) -> 
-(In BN1 CAP) -> 
-(N1 < N2) -> 
-(M1 < M2) -> 
-(M1 < N1) -> 
-(N2 < M2) -> 
-(M2 < CAP) -> 
-(In BN NB_PUMP) -> 
-(NB_PUMP = 4) -> 
-(In BN PUMP1) -> 
-(In BN PUMP2) -> 
-(In BN PUMP3) -> 
-(In BN PUMP4) -> 
-(PUMP1 = 1) -> 
-(PUMP2 = 2) -> 
-(PUMP3 = 3) -> 
-(PUMP4 = 4) -> 
-(In (interval 1 NB_PUMP) PUMP1) -> 
-(In (interval 1 NB_PUMP) PUMP2) -> 
-(In (interval 1 NB_PUMP) PUMP3) -> 
-(In (interval 1 NB_PUMP) PUMP4) -> 
-(In BN1 WMAX) -> 
-(In BN1 U1) -> 
-(In BN1 U2) -> 
-(In BN1 DT) -> 
-(In BN1 PNOMINAL) -> 
-(In BN1 (PNOMINAL + (PNOMINAL + (PNOMINAL + PNOMINAL)))) -> 
-(In BN1 ((PNOMINAL + (PNOMINAL + (PNOMINAL + PNOMINAL))) * DT)) -> 
-(In BN1 (U2 * DT)) -> 
-(In BN1 (U1 * DT)) -> 
-(In BN1 (U1 * (DT + WMAX))) -> 
-((U2 * DT) <= WMAX) -> 
-(In BN1 (2 * WMAX)) -> 
-(In BN1 (WMAX * DT)) -> 
-(In BN1 (U1 * (DT * DT))) -> 
-(In BN1 (U2 * (DT * DT))) -> 
-(In BN1 ((U1 * (DT * (DT + 1))) / 2)) -> 
-(In BN1 ((U2 * (DT * (DT + 1))) / 2)) -> 
-(In BN1 (4 * (PNOMINAL + ((1 + (U2 * (DT * DT))) / 2)))) -> 
-(In BN1 (CAP + (4 * (PNOMINAL * (DT + ((1 + (U2 * (DT * DT))) / 2)))))) -> 
-(In BZ ((1 + (U2 * (DT * DT))) / (2 - (WMAX * DT)))) -> 
-(In BN1 (CAP + (4 * (PNOMINAL * DT)))) -> 
-(In BZ (- (WMAX * (DT + ((1 + (U2 * (DT * DT))) / 2))))) -> 
-(In BBOOL rim) -> 
-(In BBOOL rrm) -> 
-(In BBOOL rr) -> 
-(In BBOOL rpop_0) -> 
-(In BBOOL rpcl_0) -> 
-(In BBOOL rc) -> 
-(In BBOOL rfm) -> 
-(In BBOOL rram) -> 
-(In BBOOL rfam) -> 
-(In BBOOL rok) -> 
-(In BBOOL rtk) -> 
-(In (interval 1 NB_PUMP) pump_number)
+forall _CAP _DT _M1 _M2 _N1 _N2 _NB_PUMP _PNOMINAL _PUMP1 _PUMP2 _PUMP3 _PUMP4 _U1 _U2 _WMAX _acq_pcl_0 _acq_pop_0 _acq_rfam _acq_rim _acq_rr _acq_rrm _pump_number _pump_number _rc _rfam _rfm _rim _rok _rok _rpcl_0 _rpop_0 _rr _rram _rrm _rtk _rtk, ( 
+ (In BN _pump_number) -> 
+(In BBOOL _rtk) -> 
+(In BBOOL _rok) -> 
+(In BN1 _N1) -> 
+(In BN1 _N2) -> 
+(In BN1 _M1) -> 
+(In BN1 _M2) -> 
+(In BN1 _CAP) -> 
+(_N1 < _N2) -> 
+(_M1 < _M2) -> 
+(_M1 < _N1) -> 
+(_N2 < _M2) -> 
+(_M2 < _CAP) -> 
+(In BN _NB_PUMP) -> 
+(_NB_PUMP = 4) -> 
+(In BN _PUMP1) -> 
+(In BN _PUMP2) -> 
+(In BN _PUMP3) -> 
+(In BN _PUMP4) -> 
+(_PUMP1 = 1) -> 
+(_PUMP2 = 2) -> 
+(_PUMP3 = 3) -> 
+(_PUMP4 = 4) -> 
+(In (interval 1 _NB_PUMP) _PUMP1) -> 
+(In (interval 1 _NB_PUMP) _PUMP2) -> 
+(In (interval 1 _NB_PUMP) _PUMP3) -> 
+(In (interval 1 _NB_PUMP) _PUMP4) -> 
+(In BN1 _WMAX) -> 
+(In BN1 _U1) -> 
+(In BN1 _U2) -> 
+(In BN1 _DT) -> 
+(In BN1 _PNOMINAL) -> 
+(In BN1 (((_PNOMINAL + _PNOMINAL) + _PNOMINAL) + _PNOMINAL)) -> 
+(In BN1 ((((_PNOMINAL + _PNOMINAL) + _PNOMINAL) + _PNOMINAL) * _DT)) -> 
+(In BN1 (_U2 * _DT)) -> 
+(In BN1 (_U1 * _DT)) -> 
+(In BN1 ((_U1 * _DT) + _WMAX)) -> 
+((_U2 * _DT) <= _WMAX) -> 
+(In BN1 (2 * _WMAX)) -> 
+(In BN1 (_WMAX * _DT)) -> 
+(In BN1 ((_U1 * _DT) * _DT)) -> 
+(In BN1 ((_U2 * _DT) * _DT)) -> 
+(In BN1 ((((_U1 * _DT) * _DT) + 1) / 2)) -> 
+(In BN1 ((((_U2 * _DT) * _DT) + 1) / 2)) -> 
+(In BN1 ((4 * _PNOMINAL) + ((1 + ((_U2 * _DT) * _DT)) / 2))) -> 
+(In BN1 ((_CAP + ((4 * _PNOMINAL) * _DT)) + ((1 + ((_U2 * _DT) * _DT)) / 2))) -> 
+(In BZ (((1 + ((_U2 * _DT) * _DT)) / 2) - (_WMAX * _DT))) -> 
+(In BN1 (_CAP + ((4 * _PNOMINAL) * _DT))) -> 
+(In BZ (- ((_WMAX * _DT) + ((1 + ((_U2 * _DT) * _DT)) / 2)))) -> 
+(In BBOOL _rim) -> 
+(In BBOOL _rrm) -> 
+(In BBOOL _rr) -> 
+(In BBOOL _rpop_0) -> 
+(In BBOOL _rpcl_0) -> 
+(In BBOOL _rc) -> 
+(In BBOOL _rfm) -> 
+(In BBOOL _rram) -> 
+(In BBOOL _rfam) -> 
+(In BBOOL _rok) -> 
+(In BBOOL _rtk) -> 
+(In (interval 1 _NB_PUMP) _pump_number)
   -> (
- (~ (((rok = false) /\ ((app acq_rrm (pump_number) _) = true))) -> (~ ((acq_pop_0 = true)) -> ((acq_pcl_0 = true) -> (~ ((((app acq_rr (pump_number) _) = false) /\ ((rok = true) \/ ((app acq_rrm (pump_number) _) = true)))) -> (((((app acq_rr (pump_number) _) <> false) /\ ((rok = true) \/ ((app acq_rrm (pump_number) _) = true))) \/ ((rfm = true) /\ ((app acq_rfam (pump_number) _) = false))) -> (((((app acq_rim (pump_number) _) = true) /\ ((rok = false) \/ ((app acq_rrm (pump_number) _) = false))) /\ (((app acq_rfam (pump_number) _) = false) \/ (rfm = true))) -> ~ (forall rok_fresh_0000, ((((In BBOOL rok_fresh_0000) -> forall rtk_fresh_0000, ((((In BBOOL rtk_fresh_0000) -> ~ ((true = true))))))))))))))) ) )
+ (~ (((_rok = false) /\ ((app _acq_rrm (_pump_number) _) = true))) -> (~ ((_acq_pop_0 = true)) -> ((_acq_pcl_0 = true) -> (~ ((((app _acq_rr (_pump_number) _) = false) /\ ((_rok = true) \/ ((app _acq_rrm (_pump_number) _) = true)))) -> (((((app _acq_rr (_pump_number) _) <> false) /\ ((_rok = true) \/ ((app _acq_rrm (_pump_number) _) = true))) \/ ((_rfm = true) /\ ((app _acq_rfam (_pump_number) _) = false))) -> (((((app _acq_rim (_pump_number) _) = true) /\ ((_rok = false) \/ ((app _acq_rrm (_pump_number) _) = false))) /\ (((app _acq_rfam (_pump_number) _) = false) \/ (_rfm = true))) -> ~ (forall _rok_fresh_0000, ((((In BBOOL _rok_fresh_0000) -> forall _rtk_fresh_0000, ((((In BBOOL _rtk_fresh_0000) -> ~ ((1 = 1))))))))))))))) ) )
  .
-try intuition || red ;  red ; red ; omega.
+try intuition 
+   || unfold BBOOL ; intuition ; apply Full_intro
+   || red ;  red ; red ; omega.
 Qed.
  

@@ -3,56 +3,58 @@
 Require Import Blib.
 
 Theorem op:
-forall CAP DT M1 M2 N1 N2 NB_PUMP PNOMINAL PUMP1 PUMP2 PUMP3 PUMP4 U1 U2 WMAX, ( 
- (In BN1 N1) -> 
-(In BN1 N2) -> 
-(In BN1 M1) -> 
-(In BN1 M2) -> 
-(In BN1 CAP) -> 
-(N1 < N2) -> 
-(M1 < M2) -> 
-(M1 < N1) -> 
-(N2 < M2) -> 
-(M2 < CAP) -> 
-(In BN NB_PUMP) -> 
-(NB_PUMP = 4) -> 
-(In BN PUMP1) -> 
-(In BN PUMP2) -> 
-(In BN PUMP3) -> 
-(In BN PUMP4) -> 
-(PUMP1 = 1) -> 
-(PUMP2 = 2) -> 
-(PUMP3 = 3) -> 
-(PUMP4 = 4) -> 
-(In (interval 1 NB_PUMP) PUMP1) -> 
-(In (interval 1 NB_PUMP) PUMP2) -> 
-(In (interval 1 NB_PUMP) PUMP3) -> 
-(In (interval 1 NB_PUMP) PUMP4) -> 
-(In BN1 WMAX) -> 
-(In BN1 U1) -> 
-(In BN1 U2) -> 
-(In BN1 DT) -> 
-(In BN1 PNOMINAL) -> 
-(In BN1 (PNOMINAL + (PNOMINAL + (PNOMINAL + PNOMINAL)))) -> 
-(In BN1 ((PNOMINAL + (PNOMINAL + (PNOMINAL + PNOMINAL))) * DT)) -> 
-(In BN1 (U2 * DT)) -> 
-(In BN1 (U1 * DT)) -> 
-(In BN1 (U1 * (DT + WMAX))) -> 
-((U2 * DT) <= WMAX) -> 
-(In BN1 (2 * WMAX)) -> 
-(In BN1 (WMAX * DT)) -> 
-(In BN1 (U1 * (DT * DT))) -> 
-(In BN1 (U2 * (DT * DT))) -> 
-(In BN1 ((U1 * (DT * (DT + 1))) / 2)) -> 
-(In BN1 ((U2 * (DT * (DT + 1))) / 2)) -> 
-(In BN1 (4 * (PNOMINAL + ((1 + (U2 * (DT * DT))) / 2)))) -> 
-(In BN1 (CAP + (4 * (PNOMINAL * (DT + ((1 + (U2 * (DT * DT))) / 2)))))) -> 
-(In BZ ((1 + (U2 * (DT * DT))) / (2 - (WMAX * DT)))) -> 
-(In BN1 (CAP + (4 * (PNOMINAL * DT)))) -> 
-(In BZ (- (WMAX * (DT + ((1 + (U2 * (DT * DT))) / 2)))))
+forall _CAP _DT _M1 _M2 _N1 _N2 _NB_PUMP _PNOMINAL _PUMP1 _PUMP2 _PUMP3 _PUMP4 _U1 _U2 _WMAX, ( 
+ (In BN1 _N1) -> 
+(In BN1 _N2) -> 
+(In BN1 _M1) -> 
+(In BN1 _M2) -> 
+(In BN1 _CAP) -> 
+(_N1 < _N2) -> 
+(_M1 < _M2) -> 
+(_M1 < _N1) -> 
+(_N2 < _M2) -> 
+(_M2 < _CAP) -> 
+(In BN _NB_PUMP) -> 
+(_NB_PUMP = 4) -> 
+(In BN _PUMP1) -> 
+(In BN _PUMP2) -> 
+(In BN _PUMP3) -> 
+(In BN _PUMP4) -> 
+(_PUMP1 = 1) -> 
+(_PUMP2 = 2) -> 
+(_PUMP3 = 3) -> 
+(_PUMP4 = 4) -> 
+(In (interval 1 _NB_PUMP) _PUMP1) -> 
+(In (interval 1 _NB_PUMP) _PUMP2) -> 
+(In (interval 1 _NB_PUMP) _PUMP3) -> 
+(In (interval 1 _NB_PUMP) _PUMP4) -> 
+(In BN1 _WMAX) -> 
+(In BN1 _U1) -> 
+(In BN1 _U2) -> 
+(In BN1 _DT) -> 
+(In BN1 _PNOMINAL) -> 
+(In BN1 (((_PNOMINAL + _PNOMINAL) + _PNOMINAL) + _PNOMINAL)) -> 
+(In BN1 ((((_PNOMINAL + _PNOMINAL) + _PNOMINAL) + _PNOMINAL) * _DT)) -> 
+(In BN1 (_U2 * _DT)) -> 
+(In BN1 (_U1 * _DT)) -> 
+(In BN1 ((_U1 * _DT) + _WMAX)) -> 
+((_U2 * _DT) <= _WMAX) -> 
+(In BN1 (2 * _WMAX)) -> 
+(In BN1 (_WMAX * _DT)) -> 
+(In BN1 ((_U1 * _DT) * _DT)) -> 
+(In BN1 ((_U2 * _DT) * _DT)) -> 
+(In BN1 ((((_U1 * _DT) * _DT) + 1) / 2)) -> 
+(In BN1 ((((_U2 * _DT) * _DT) + 1) / 2)) -> 
+(In BN1 ((4 * _PNOMINAL) + ((1 + ((_U2 * _DT) * _DT)) / 2))) -> 
+(In BN1 ((_CAP + ((4 * _PNOMINAL) * _DT)) + ((1 + ((_U2 * _DT) * _DT)) / 2))) -> 
+(In BZ (((1 + ((_U2 * _DT) * _DT)) / 2) - (_WMAX * _DT))) -> 
+(In BN1 (_CAP + ((4 * _PNOMINAL) * _DT))) -> 
+(In BZ (- ((_WMAX * _DT) + ((1 + ((_U2 * _DT) * _DT)) / 2))))
   -> (
- forall acq_vr_fresh_0000, ((((In BN acq_vr_fresh_0000) -> forall acq_srm_fresh_0000, ((((In BBOOL acq_srm_fresh_0000) -> forall acq_sfam_fresh_0000, ((((In BBOOL acq_sfam_fresh_0000) -> forall acq_sim_fresh_0000, ((((In BBOOL acq_sim_fresh_0000) -> forall acq_qr_fresh_0000, ((((In BN acq_qr_fresh_0000) -> forall acq_lrm_fresh_0000, ((((In BBOOL acq_lrm_fresh_0000) -> forall acq_lfam_fresh_0000, ((((In BBOOL acq_lfam_fresh_0000) -> forall acq_lim_fresh_0000, ((((In BBOOL acq_lim_fresh_0000) -> (In BBOOL acq_lrm_fresh_0000))))))))))))))))))))))))) ) )
+ forall _acq_vr_fresh_0000, ((((In BN _acq_vr_fresh_0000) -> forall _acq_srm_fresh_0000, ((((In BBOOL _acq_srm_fresh_0000) -> forall _acq_sfam_fresh_0000, ((((In BBOOL _acq_sfam_fresh_0000) -> forall _acq_sim_fresh_0000, ((((In BBOOL _acq_sim_fresh_0000) -> forall _acq_qr_fresh_0000, ((((In BN _acq_qr_fresh_0000) -> forall _acq_lrm_fresh_0000, ((((In BBOOL _acq_lrm_fresh_0000) -> forall _acq_lfam_fresh_0000, ((((In BBOOL _acq_lfam_fresh_0000) -> forall _acq_lim_fresh_0000, ((((In BBOOL _acq_lim_fresh_0000) -> (In BBOOL _acq_lrm_fresh_0000))))))))))))))))))))))))) ) )
  .
-try intuition || red ;  red ; red ; omega.
+try intuition 
+   || unfold BBOOL ; intuition ; apply Full_intro
+   || red ;  red ; red ; omega.
 Qed.
  
