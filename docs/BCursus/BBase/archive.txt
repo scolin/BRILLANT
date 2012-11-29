@@ -1,0 +1,4 @@
+poste         pseudolarix
+tag           pseudolarix_2011-01-27
+localisation  /users/estas/mariano/svnvda/ESTAS/GMr/BCursus/Base
+compilation   pdflatex

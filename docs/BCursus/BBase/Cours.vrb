@@ -1,0 +1,22 @@
+\footnotesize {%
+\begin{verbatim}
+MACHINE           CPT
+CONSTANTS         seuil       , TMAX
+PROPERTIES        seuil = 100 & TMAX  = 1000
+VARIABLES         ALARME      , TIMEOUT
+INVARIANT
+                  ALARME : BOOL
+             &    TIMEOUT:NAT   & TIMEOUT<=TMAX
+             &    ((TIMEOUT > seuil) => (ALARME=TRUE))
+INITIALISATION    ALARME,TIMEOUT := TRUE,0
+OPERATIONS
+INC = PRE TIMEOUT < TMAX
+      THEN
+        IF TIMEOUT < seuil
+          THEN TIMEOUT := TIMEOUT +1
+          ELSE TIMEOUT := TIMEOUT +1 || ALARME  := TRUE
+        END
+     END
+END
+\end{verbatim}
+}

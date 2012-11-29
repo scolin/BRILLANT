@@ -1,0 +1,34 @@
+This is pdfTeX, Version 3.1415926-1.40.10 (TeX Live 2009/Debian) (format=latex 2010.11.22)  31 JAN 2011 14:35
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**\input c-macros.sty
+(./c-macros.sty
+
+! LaTeX Error: \usepackage before \documentclass.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.2 \usepackage{
+                B1}
+\usepackage may only appear in the document preamble, i.e.,
+between \documentclass and \begin{document}.
+
+)
+! Emergency stop.
+<*> \input c-macros.sty
+                       
+*** (job aborted, no legal \end found)
+
+ 
+Here is how much of TeX's memory you used:
+ 29 strings out of 495029
+ 321 string characters out of 1181251
+ 45133 words of memory out of 3000000
+ 3314 multiletter control sequences out of 15000+50000
+ 3640 words of font info for 14 fonts, out of 3000000 for 9000
+ 28 hyphenation exceptions out of 8191
+ 7i,0n,6p,100b,14s stack positions out of 5000i,500n,10000p,200000b,50000s
+No pages of output.

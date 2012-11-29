@@ -1,0 +1,71 @@
+\slidetitle {Exemple de machine}
+  \footnotesize{
+\begin{verbatim}
+MACHINE        SquareRoot_0
+DEFINITIONS    square (x)      ==      x*x
+OPERATIONS
+sqrt <-- SquareRoot (xx) =
+PRE        xx : NAT
+THEN
+      ANY
+              yy
+      WHERE
+             (yy : NAT) & (square(yy) <= xx) & (yy <= square(xx+1))
+      THEN
+             sqrt := yy
+      END
+END
+\end{verbatim}
+    }
+  \vfill
+  \end{frame}
+
+
+\section{Raffinement}
+
+Le {\em raffinement} $SP_{1}$ doit permettre d'introduire la définition
+opérationnelle d'une spécification $SP_0$.
+
+Cette définition doit \^etre cohérente.
+
+Le raffinement {\tt $SP_{n+1}$} d'un composant {\tt $SP_n$}
+doit permettre de préciser
+
+\begin{itemize}
+\item La représentation des données,
+\item Les choix des algorithmiques,
+\item La décomposition des opérations,
+\item Les contraintes globales.
+\end{itemize}
+
+On peut distinguer différentes formes de raffinement :
+\begin{itemize}
+\item Raffinement qui précise le composant précédant.
+\item Raffinement qui introduit un nouvel objet, on économise
+  l'introduction d'une spécification.
+\end{itemize}
+
+
+\begin{frame}
+  \slidetitle{Raffinement}
+
+  Le raffinement a été défini par C. Morgan
+
+  {
+    \footnotesize{
+      \begin{center}
+        C. Morgan
+
+        Deriving programs from specifications
+
+        Prentice Hall International, 1990
+      \end{center}
+      }
+    }
+
+
+  \textbf{Idée :} Le raffinement consiste à transformer un modéle \textit{abstrait} en
+  un autre fonctionnellement équivalent mais plus concret.
+
+  \vfill
+
