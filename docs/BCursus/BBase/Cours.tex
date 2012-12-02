@@ -4,6 +4,9 @@
 %\documentclass[draft,a4paper,notes]{beamer}
 %
 \documentclass[a4paper,notes]{beamer}
+
+% Plain notes
+\setbeamertemplate{note page}[plain]
 %
 \usepackage{ifsttar}
 %\usepackage{ifsttar-2012}
@@ -43,7 +46,8 @@
                                 %
 %\usepackage{oz}
                                 %
-%\usepackage{makeidx} 
+%
+\usepackage{makeidx} 
                                 %
 \usepackage{graphicx}
                                 %
@@ -76,6 +80,8 @@
 
 \renewcommand{\subsection}[1]{\relax}
 
+\usepackage{hyperref}
+
 \begin{document}
 
 %\pagestyle{fancy}
@@ -98,24 +104,22 @@
 
 %http://itee.uq.edu.au/~comp4600/lecture2.pdf
 
-\section{Méthodes formelles : pourquoi?}
-
-\input{c01-body}
+%\section{Méthodes formelles : pourquoi?}
+%\input{c01-body}
 
 
 %\input{c01-hoare}% apparemment inutile ...
 
-%
-\input{c02-body}% Préliminaires historiques B
+%\input{c02-body}% Préliminaires historiques B
 
 
 
 %\input{sld-B-Ackermann}
 
-%\input{c00-exemples} % Exemples de specs simples
-
 %
-\input{c03-body} % Abstract Machine Notation
+\input{c00-exemples} % Exemples de specs simples
+
+%\input{c03-body} % Abstract Machine Notation
 
 %\input{td02-body}
 % \input{c04-body} % Raffinement et implémentation
@@ -123,10 +127,12 @@
 %\input{c05-body} % Explicitations des obligations de preuves
 
 
-%
-\input{c06-body} % Bon développement B % Bof
+%\input{c06-body} % Bon développement B % Bof
 
-%\printindex
+{\catcode`\_=8
+\printindex
+\catcode`\_=11
+}
 
 \bibliographystyle{plain}
 

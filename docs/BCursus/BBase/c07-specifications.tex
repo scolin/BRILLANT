@@ -1,8 +1,104 @@
 
+% Insertion d'un code B/LaTeX
+\newcommand{\Bspec}[1]{%
+\begin{multicols}{2}
+{\tiny\input{#1}}    
+\end{multicols}
+}
+
 \section{Exemples}
 
 Des exemples / suggestions de petites spécifications à réaliser.
 
+
+\begin{frame}{Exemples}
+  \begin{block}{Mémoire paginée}
+    \begin{itemize}
+    \item Inspirée du BBOOK
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+  \item Une zone mémoire permettant de stocker des valeurs de type VALUE
+  \item est décomposée en pages.
+  \item Une adresse mémoire est donc composée par un numéro de page et un index dans cette page
+  \end{itemize}
+\end{frame}
+
+\note{%
+\Bspec{Paged_Memory.mch}
+}
+
+
+\begin{frame}{Exemples}
+
+  \begin{block}{Réservation de places}
+    \begin{itemize}
+    \item Inspiré du BBOOK (4.2)
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+  \item Possibilité de poser ou annuler des réservations de places
+  \item Proposer une version paramétrée (nombre de places max, nombre de places réservées/libérées
+  \item Spécifier en mode défensif 
+  \end{itemize}
+\end{frame}
+
+\note{%
+\Bspec{Booking.mch}
+}
+
+\begin{frame}{Exemples}
+  \begin{block}{Gestion de clients}
+    \begin{itemize}
+    \item inspiré du BBOOK
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+  \item Les clients sont classés par type (selon le degrès de «confiance»)
+  \item Selon les types, des réductions sont accordées
+  \item Pour chaque client, une autorisation (valeur maximale de commande) est autorisée
+  \end{itemize}
+\end{frame}
+
+\note{%
+\Bspec{Client.mch}
+}
+
+
+\begin{frame}{Exemples}
+  \begin{block}{Base de donnée de personnes}
+    \begin{itemize}
+    \item inspiré du BBOOK
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+  \item La base de donnée contient des personnes
+  \item vivantes ou mortes !
+  \item de sexe M ou F
+  \item il peut y avoir des marriages, des naissances, des décès
+  \end{itemize}
+
+\end{frame}
+
+\note{%
+\Bspec{Data_Base.mch}
+}
+
+\begin{frame}{Exemples}
+  \begin{block}{Feux tricolores à un carrefour}
+    \begin{itemize}
+    \item À faire
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Exemples}
+  \begin{block}{Division euclidienne}
+    \begin{itemize}
+    \item À faire
+    \end{itemize}
+  \end{block}
+\end{frame}
 
 \begin{frame}{Exemples}
 %
@@ -24,7 +120,6 @@ Des exemples / suggestions de petites spécifications à réaliser.
 \begin{itemize}
 \item \ldots{}
 \end{itemize}
-
 }
 
 \begin{frame}{Exemples}
@@ -44,15 +139,3 @@ Des exemples / suggestions de petites spécifications à réaliser.
 \item Les droits d'accès pour un badge peuvent être changés
 \end{itemize}
 }
-
-\begin{frame}{Exemples}
-  \begin{block}{Feux tricolores à un carrefour}
-    
-  \end{block}
-\end{frame}
-
-\begin{frame}{Exemples}
-  \begin{block}{Division euclidienne}
-    
-  \end{block}
-\end{frame}
