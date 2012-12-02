@@ -238,7 +238,7 @@
     \expandafter\def\csname #1\endcsname{%
 %\vspace{1mm}%
 \vfill{}% Dans un rendu multicol, tasse vers le haut...
-\BFormClause{#1}
+\noindent{}\BFormClause{#1}
 }%
 }
 
@@ -498,8 +498,7 @@
 %%%%%%
 %%%%%% functions
 %%%%%%
-
-\newcommand{\Bexpo}{\ensuremath{expon}}
+\newcommand{\Bexpo}{**}
 \newcommand{\BProd}{\ensuremath{*}}
 \newcommand{\BDiv}{\ensuremath{\div}}
 \newcommand{\BMod}{\ensuremath{mod}}
@@ -620,7 +619,7 @@
 % AMNPO : For now, just a wrapper around AMN
 % 
 \newenvironment{AMNPO}{
-  \begin{boxedminipage}{.9\linewidth}
+  \begin{boxedminipage}{.9\columnwidth}
     \begin{AMN}%
     }{%    
     \end{AMN}%
@@ -659,8 +658,8 @@
 %% TODO : Find an easy way to protect _ in indexes
 %% DONE : protecting before \printindex seems to a solution
 
-\newenvironment{Operation}{
-\noindent\begin{boxedminipage}{.9\linewidth}%
+\newenvironment{Operation}{%
+\noindent\begin{boxedminipage}{.9\columnwidth}%
 }{%
 \end{boxedminipage}
 }
