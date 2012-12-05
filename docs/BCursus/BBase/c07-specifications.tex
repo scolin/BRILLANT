@@ -8,26 +8,16 @@
 
 \section{Exemples}
 
+\note{
 Des exemples / suggestions de petites spécifications à réaliser.
 
+On donne :
+\begin{itemize}
+\item Une spécification informelle, en langage naturel donc exprimant les principales fonctionnalités attendues
+\item (éventuellement) une solution B, généralement reprise de documents de références
+\end{itemize}
 
-\begin{frame}{Exemples}
-  \begin{block}{Mémoire paginée}
-    \begin{itemize}
-    \item Inspirée du BBOOK
-    \end{itemize}
-  \end{block}
-  \begin{itemize}
-  \item Une zone mémoire permettant de stocker des valeurs de type VALUE
-  \item est décomposée en pages.
-  \item Une adresse mémoire est donc composée par un numéro de page et un index dans cette page
-  \end{itemize}
-\end{frame}
-
-\note{%
-\Bspec{Paged_Memory.mch}
 }
-
 
 \begin{frame}{Exemples}
 
@@ -123,6 +113,35 @@ Des exemples / suggestions de petites spécifications à réaliser.
     \end{itemize}
   \end{block}
 \end{frame}
+
+
+\begin{frame}{Exemples}
+  \begin{block}{Mémoire paginée}
+    \begin{itemize}
+    \item Inspirée du BBOOK
+    \end{itemize}
+  \end{block}
+  \begin{itemize}
+  \item Une zone mémoire permettant de stocker des valeurs de type VALUE
+  \item est décomposée en pages.
+  \item Une adresse \textsl{logique} de case mémoire est donc composée par un numéro de page et un index dans cette page, à partir desquels on recalcule l'adresse \textsl{physique} de la case mémoire.
+  \end{itemize}
+\end{frame}
+
+\note{%
+\Bspec{Paged_Memory.mch}
+}
+
+\note{
+  \begin{itemize}
+  \item La zone mémoire est définie comme une relation de l'intervalle 0..memorysize vers VALUE, ennsemble représentant les valeurs autorisées. Il est possible d'indiquer simplement NAT pour une version plus simple de la spécification.
+  \item La taille des pages et la taille de la mémoire sont liées par une propriété de modulo nul.
+  \item L'accès à une case mémoire se fait indirectement par un calcul linéaire sur le numéro et l'index dans la page pour la case mémoire souhaitée.
+  \item L'initialisation est non déterministe , utilisation de :( Propriété )
+  \item Ce composant est paramétré par l'ensemble définissant les valeurs stockées et les tailles respectives de mémoire globale et de taille des pages.
+  \end{itemize}
+}
+
 
 \begin{frame}{Exemples}
 %

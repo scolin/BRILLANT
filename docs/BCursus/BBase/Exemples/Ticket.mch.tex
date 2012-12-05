@@ -1,13 +1,20 @@
 \begin{AMNtwo}%
   \BMACHINE 
   Ticket
-\pause  \VARIABLES
-  serve, next
-\pause  \INVARIANT
-  serve : \BNAT  \Band next : \BNAT  \Band serve \Blesseq next
-\pause  \INITIALISATION      
+\pause  
+
+\VARIABLES
+  serve, next \pause  
+
+\INVARIANT
+  serve : \BNAT  \Band next : \BNAT  \Band serve \Blesseq next  
+\pause  
+
+\INITIALISATION      
   serve, next := 0, 0
-\pause  \OPERATIONS
+\pause  
+
+\OPERATIONS
 
 \pause  \noindent\begin{boxedminipage}{.9\columnwidth}
     ss \Breturn serve_next     \Boperdef               

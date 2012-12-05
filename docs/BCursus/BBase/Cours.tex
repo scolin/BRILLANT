@@ -2,8 +2,9 @@
 %%
 \listfiles{}
 %\documentclass[draft,a4paper,notes]{beamer}
+%\documentclass[a4paper,notes]{beamer}% Affichage des notes 
 %
-\documentclass[a4paper,notes]{beamer}
+\documentclass[a4paper,handout,notes]{beamer}% Sans les pauses
 
 % Plain notes
 \setbeamertemplate{note page}[plain]
@@ -32,6 +33,9 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+
 \usepackage{boxedminipage}
 
 %\usepackage{semcolor}                                %
@@ -40,7 +44,8 @@
                             %
 
 \usepackage{multicol}
-%\usepackage{times}
+%
+\usepackage{times}
 %
 \usepackage{bookman}
                                 %
@@ -93,10 +98,7 @@
 
 \frame{\titlepage}
 
-%
-\frame{\frametitle{Plan}
-\tableofcontents
-}
+%\frame{\frametitle{Plan} \tableofcontents }
 %\listofslides
 %
 %\slidecontents

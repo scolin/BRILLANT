@@ -1,10 +1,9 @@
 
 \begin{AMN}%
-(serve : \BNAT  \Band next : \BNAT  \Band serve \Blesseq next \Band next \Bless  MAXINT ) 
+(serve : \BNAT  ~$\wedge$~ next : \BNAT  ~$\wedge$~ serve \Blesseq next ~$\wedge$~ \mbox{next ~\Bless~  MAXINT}
+) 
 
-\Bimplies  
+\Bimplies [ tt, next := next, next + 1 ] 
 
-[ tt, next := next, next + 1 ] 
-
-( serve : \BNAT  \Band next : \BNAT  \Band serve \Blesseq next ) 
+( serve : \BNAT  ~$\wedge$~ next : \BNAT  ~$\wedge$~ serve \Blesseq next ) 
 \end{AMN}%

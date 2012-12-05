@@ -3,18 +3,21 @@
 
    \BMACHINE 
 	\Bcomponent{Fibonacci}
+
 \CONSTANTS
       fibo
+
 \PROPERTIES
-      fibo : \BNAT  \Btfun \BNAT  \Band fibo(0) = 0 \Band fibo(1) = 1 \Band  \Bforall nn . ( nn : \BNAT  \Band nn \Bgreateq 0 \Bimplies fibo(nn + 2) = fibo(nn + 1) + fibo(nn))
+      fibo : \BNAT  \Btfun \BNAT  
+\Band fibo(0) = 0 
+\Band fibo(1) = 1 
+\Band  \Bforall nn . ( nn : \BNAT $\wedge$ nn \Bgreateq 0 \Bimplies fibo(nn+2) = fibo(nn+1) + fibo(nn))
+
 \OPERATIONS
-      res \Breturn \Bopername{fibonacci}(nn) \Boperdef 
-              
-    \BPRE
-  nn : \BNAT 
-              
-    \BTHEN
-  res := fibo(nn)
-    \BEND %% of THEN
-  \BENDC %% of component 
+res \Breturn \Bopername{fibonacci}(nn) \Boperdef      
+\BPRE  nn : \BNAT               
+\BTHEN
+res := fibo(nn)
+\BEND %% of THEN
+\BENDC %% of component 
 \end{AMNtwo}%

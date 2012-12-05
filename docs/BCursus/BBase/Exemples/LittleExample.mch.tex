@@ -2,17 +2,19 @@
 \begin{AMNtwo}%
   \BMACHINE 
   \Bcomponent{LittleExample}
+
   \VARIABLES
   yy
+
   \INVARIANT
   yy :  FIN(\BNAT1 )
+
   \INITIALISATION
-  
   yy :=  \{\} 
   
   \OPERATIONS
 
-  \begin{minipage}{1.0\linewidth}
+  \begin{minipage}{.9\columnwidth}
     \Bopername{read}(nn) \Boperdef  
     \BPRE   nn : \BNAT1   
     \BTHEN
@@ -22,7 +24,7 @@
   
   % \Bopersep 
   
-  \begin{minipage}{1.0\linewidth}
+  \begin{minipage}{.9\columnwidth}
     mm \Breturn \Bopername{maximum} \Boperdef 
     \BPRE
     yy \Bneq  \{\} 
