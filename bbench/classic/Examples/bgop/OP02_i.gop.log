@@ -1,0 +1,15 @@
+Adding to filenames : OP02_i.imp
+do_generate
+Processing file : OP02_i.imp
+Building dependency graph for : OP02_i
+Building dependency graph for : OP02_i
+Building dependency graph for : OP02
+Building dependency graph for : OP02_i
+Building project:OP02
+Building machines depended on for:OP02
+Preparing scoping context of:OP02
+Found refinement:OP02_i
+Building project:OP02_i
+Building machines depended on for:OP02_i
+Preparing scoping context of:OP02_i
+Fatal error: exception Modules.Error("unbound value v2")

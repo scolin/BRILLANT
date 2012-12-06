@@ -1,0 +1,85 @@
+Adding to filenames : OP01_1.imp
+do_generate
+Processing file : OP01_1.imp
+Building dependency graph for : OP01_1
+Building dependency graph for : OP01_1
+Building dependency graph for : OP01
+Building dependency graph for : OP01_1
+Building project:OP01
+Building machines depended on for:OP01
+Preparing scoping context of:OP01
+Found refinement:OP01_1
+Building project:OP01_1
+Building machines depended on for:OP01_1
+Preparing scoping context of:OP01_1
+(gop.gop_machine) Entering
+[3.1] Checking Initialization
+(gop.generate_po) Treated machine:OP01_1
+No PO:[3.1] Checking Initialization
+[3.2] Checking Assertions
+(gop.generate_po) Treated machine:OP01_1
+No PO:[3.2] Checking Assertions
+[3.3] Checking Operations
+(gop.generate_po) Treated machine:OP01_1
+No PO:[3.3] Checking Operations
+[?.?] Checking Initialisation for Included Components
+(gop.generate_po) Treated machine:OP01_1
+No PO:[?.?] Checking Initialisation for Included Components
+[?.?] Checking Parameters for Included Components
+(gop.generate_po) Treated machine:OP01_1
+No PO:[?.?] Checking Parameters for Included Components
+[?.?] Checking Assertions of Included Components
+(gop.generate_po) Treated machine:OP01_1
+No PO:[?.?] Checking Assertions of Included Components
+[?.?] Checking Operations of Included Components
+(gop.generate_po) Treated machine:OP01_1
+No PO:[?.?] Checking Operations of Included Components
+[?.?] Checking Initialisations of Used Components
+(gop.generate_po) Treated machine:OP01_1
+No PO:[?.?] Checking Initialisations of Used Components
+[?.?] Checking Operations of Used Components
+(gop.generate_po) Treated machine:OP01_1
+No PO:[?.?] Checking Operations of Used Components
+[?.?] Checking Assertions of Used Components
+(gop.generate_po) Treated machine:OP01_1
+No PO:[?.?] Checking Assertions of Used Components
+gop.gop_refinement Entering
+[4.1] Checking Parameters refinement
+(gop.generate_po) Treated machine:OP01_1
+No PO:[4.1] Checking Parameters refinement
+[4.2] Checking Assertion refinement
+(gop.generate_po) Treated machine:OP01_1
+No PO:[4.2] Checking Assertion refinement
+[4.3] Checking Initialization refinement
+(gop.generate_po) Treated machine:OP01_1
+No PO:[4.3] Checking Initialization refinement
+[4.4] Checking Operations refinement
+(gop.generate_po) Treated machine:OP01_1
+No PO:[4.4] Checking Operations refinement
+(gop.gop_implementation) Entering 
+[] Checking Parameters of Implementation
+(gop.generate_po) Treated machine:OP01_1
+No PO:[] Checking Parameters of Implementation
+[5.2] Checking Valuations of Implementation
+(gop.generate_po) Treated machine:OP01_1
+PO calculated : Implements_values
+Saving in : .././bgop/
+PO saved in : .././bgop/
+[5.3] Checking Assertions of Implementation
+(gop.generate_po) Treated machine:OP01_1
+No PO:[5.3] Checking Assertions of Implementation
+[5.4] Checking Initialization of Implementation
+(gop.generate_po) Treated machine:OP01_1
+Can't generate PO:[5.4] Checking Initialization of Implementation:get_initialization
+[??] Checking Operations of Implementation
+(gop.generate_po) Treated machine:OP01_1
+get_component_from_graph : Something not found : Parameters OP01|25|
+get_component_from_graph : Something not found : Constraints OP01|25|
+get_component_from_graph : Something not found : Sets OP01|25|
+get_component_from_graph : Something not found : Invariant OP01|25|
+get_component_from_graph : Something not found : Assertions OP01|25|
+get_component_from_graph : Component not found : Sets OP01_1|21|
+get_component_from_graph : Component not found : Properties OP01_1|21|
+get_component_from_graph : Component not found : Invariant OP01_1|21|
+get_component_from_graph : Component not found : Assertions OP01_1|21|
+No PO:[??] Checking Operations of Implementation

@@ -1,0 +1,9 @@
+/* Manuel OP v3.7 p.27 */
+IMPLEMENTATION
+	OP01_1
+REFINES
+	OP01
+VALUES
+	S1 = 1..5
+;	c1=0
+END
