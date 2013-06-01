@@ -128,6 +128,7 @@ type op2 =
   | NatSetRange
   
   | CartesianProd
+  | Relation
   | PartialFunc
   | TotalFunc
   | PartialInj
@@ -246,6 +247,7 @@ let op2_ascii = function
   | NatSetRange -> ".."
 (* FunName2 *)
   | CartesianProd -> "*"
+  | Relation -> "<->"
   | PartialFunc -> "+->"
   | TotalFunc -> "-->"
   | PartialInj -> ">+>"
@@ -354,6 +356,7 @@ let op2_name = function
   | Mod -> "Modulo"
 (* FunName2 *)
   | CartesianProd -> "CartesianProd"
+  | Relation -> "Relation"
   | PartialFunc -> "PartialFunc"
   | TotalFunc -> "TotalFunc"
   | PartialInj -> "PartialInj"

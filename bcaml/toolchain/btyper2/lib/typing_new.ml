@@ -512,6 +512,18 @@ and type_ExprBin tyenv binop e1 e2 =
 	 else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
        else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
 
+  | Bbop.Relation ->
+     begin
+       match super e1type, super e2type with
+       | TypePowerset(ty1), TypePowerset(ty2) ->
+	  (ExprBin(binop, e1', e2'),
+	   TypePowerset(TypePowerset(TypeProd(ty1, ty2))))
+       | TypePowerset(_), _ ->
+	  raise (TypeMismatchExpr(e2, e2type, TypePowerset(e2type)))
+       | _, _ ->
+	  raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
+     end
+
   | Bbop.PartialFunc
   | Bbop.PartialInj
   | Bbop.PartialSurj
