@@ -413,6 +413,9 @@ and type_expr tyenv = function
      type_ExprBin tyenv binop e1 e2
   | ExprUn(unop, e1) ->
      type_ExprUn tyenv unop e1
+  | ExprTrin(_,_,_,_)
+  | ExprRecords(_)
+  | ExprBefore(_)
   | ExprSeq(_)
   | ExprSet(_)
   | RelSet(_, _)
@@ -424,8 +427,7 @@ and type_expr tyenv = function
   | ExprPI(_, _, _)
   | ExprLambda(_, _, _)
   | ExprBool(_)
-  | ExprBoolConstant(_)
-  | _ -> invalid_arg "In being implemented"
+  | ExprBoolConstant(_)-> invalid_arg "In being implemented"
 
 
 (*
@@ -756,6 +758,8 @@ and type_ExprBin tyenv binop e1 e2 =
 		TypeBaseSet(INTEGER))
 	  else raise (NotSequenceExpr(e2, e2type))
      else raise (NotTreeExpr(e1, e1type))
+  | Bbop.Consconst
+  | Bbop.Iterate -> invalid_arg "In being implemented"
 
 and type_ExprUn tyenv unop e1 =
   let (e1', e1type) = type_expr tyenv e1 in
