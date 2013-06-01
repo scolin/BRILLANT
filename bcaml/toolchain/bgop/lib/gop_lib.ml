@@ -145,6 +145,7 @@ let rec expand_substitution project mchid subst=
     | Blast.SubstSetEqualIds(_)
     | Blast.SubstSetEqualFun(_)
     | Blast.SubstBecomeSuch(_)
+    | Blast.SubstSetEqualRecords(_)
     | Blast.SubstSetIn(_)
     | Blast.SubstSkip -> subst
 
