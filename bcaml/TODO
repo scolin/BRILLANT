@@ -10,8 +10,6 @@
 - bcaml: créer un protocole de tests unitaires en liaison avec bbench
 
 - bcaml:
-  - ASCII suggéré pour CartesianProd : >*<
-  - ASCII supplémentaire pour DirectProd : (><)
   - Faire du x$0 une expression à part (ExprBefore(x)): fait
     -> Refléter le changement dans le BGop: à faire
   - Réintégrer Rel aux expressions binaires

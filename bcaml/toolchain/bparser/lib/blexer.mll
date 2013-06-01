@@ -375,6 +375,7 @@ rule token = parse
   | ")"         {B_PARENCLOSE(get lexbuf)}
   | ">*<"       {B_cartesianprod(get lexbuf)} (* Non-standard notation *)
   | "><"        {B_directprod(get lexbuf)}
+  | "(><)"      {B_directprod(get lexbuf)} (* Non-standard notation *)
   | "+->"       {B_partialfunc(get lexbuf)}
   | "<->"       {B_relation(get lexbuf)}
   | "-->"       {B_totalfunc(get lexbuf)}
