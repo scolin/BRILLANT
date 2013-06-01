@@ -80,7 +80,6 @@ and expr =
   | ExprUn of Bbop.op1 * expr
   | ExprSeq of exprSeq
   | ExprSet of exprSet
-  | RelSeqComp of expr * expr
   | ExprNumber of number
   | ExprString of string
   | ExprRecords of exprRecords

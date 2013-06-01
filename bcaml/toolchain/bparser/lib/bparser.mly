@@ -1165,7 +1165,7 @@ UnambiguousExpr:
 
 AmbiguousExpr:
   CommaExpr                              {single_out_Nuple $1}
-| AmbiguousExpr B_semicolon CommaExpr    {RelSeqComp($1,single_out_Nuple $3)}
+| AmbiguousExpr B_semicolon CommaExpr    {ExprBin(Composition, $1,single_out_Nuple $3)}
 | AmbiguousExpr B_parallelcomp CommaExpr {ExprBin(ParallelComp,$1,single_out_Nuple $3)}
 ;
 

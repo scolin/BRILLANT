@@ -418,7 +418,6 @@ and type_expr tyenv = function
   | ExprBefore(_)
   | ExprSeq(_)
   | ExprSet(_)
-  | RelSeqComp(_, _)
   | ExprNumber(_)
   | ExprString(_)
   | ExprNuplet(_)
@@ -431,11 +430,13 @@ and type_expr tyenv = function
 
 (*
   FIXME: do for these expressions
+  | ExprBefore of id
+  | ExprTrin of Bbop.op3 * expr * expr * expr
   | ExprSeq of exprSeq
   | ExprSet of exprSet
-  | RelSeqComp of expr * expr
   | ExprNumber of number
   | ExprString of string
+  | ExprRecords of exprRecords
   | ExprNuplet of expr list
   | ExprSIGMA of id list * predicate * expr
   | ExprPI of id list * predicate * expr

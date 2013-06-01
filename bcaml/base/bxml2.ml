@@ -122,8 +122,6 @@ and expression expr =
       na_tag (Bbop.op2_name op) [top_expression expr1; top_expression expr2]
     | ExprTrin(op,expr1,expr2,expr3) ->
       na_tag (Bbop.op3_name op) [top_expression expr1; top_expression expr2; top_expression expr3]
-    | RelSeqComp(expr1,expr2) ->
-      na_tag "ForwardComposition" [top_expression expr1; top_expression expr2]
     | ExprParen(expr1) -> (* TODO: make ExprParen an attribute *)
       na_tag "Parentheses" [top_expression expr1]
     | ExprId(id1) ->

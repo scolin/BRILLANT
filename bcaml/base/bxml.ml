@@ -80,8 +80,6 @@ let rec expr expression =
   | ExprSequence(expr1,expr2) ->
       balise "ExprSequence" [] [(expr_top expr1);(expr_top expr2)]
 *)
-  | RelSeqComp(expr1,expr2) ->
-      balise "RelSeqComp" [] [(expr_top expr1);(expr_top expr2)]
   | ExprParen(expr1) ->
       balise "ExprParen" [] [expr expr1]
   | ExprId(id1) ->

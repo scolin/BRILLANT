@@ -53,9 +53,6 @@ and expr2string expression = match expression with
     | ExprBin(op,expr1,expr2) ->
 	 (expr2string expr1) ^ " " ^ (Bbop.op2_ascii op) ^ " " ^ (expr2string expr2)
 
-    | RelSeqComp(expr1,expr2) ->
-	(expr2string expr1) ^ " = " ^ (expr2string expr2)
-
     | ExprParen(expr1) ->
 	("(" ^ (expr2string expr1) ^ ")")
 

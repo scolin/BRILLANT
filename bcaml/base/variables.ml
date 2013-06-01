@@ -28,7 +28,6 @@ let rec vars_expr vartype expr=
 	| Modified -> Idset.empty
       end
   | ExprBin(_,e1, e2) 
-  | RelSeqComp(e1,e2) 
     ->
       begin
 	match vartype with
