@@ -10,9 +10,9 @@
 - bcaml: créer un protocole de tests unitaires en liaison avec bbench
 
 - bcaml:
-  - renommer RelProd en DirectProd
   - renommer overridebackward en override
   - ASCII suggéré pour CartesianProd : >*<
   - ASCII supplémentaire pour DirectProd : (><)
   - Faire du x$0 une expression à part (ExprBefore(x))
+    -> Refléter le changement dans le BGop
   - Réintégrer Rel aux expressions binaires

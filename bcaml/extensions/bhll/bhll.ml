@@ -791,7 +791,7 @@ struct
 		  (Fin t1, Fin t2) -> Fin (FunType(asType expr1,asType expr2))
 		| (t1,t2) -> raise (InvalidApplication ("-->",[t1;t2]))
 	      end
-	  | Bbop.RelProd ->
+	  | Bbop.DirectProd ->
 	      let dom1 = get_dom (snd expr1) and
 		ran1 = get_ran (snd expr1) and
 		dom2 = get_dom (snd expr2) and

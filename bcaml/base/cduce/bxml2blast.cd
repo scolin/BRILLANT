@@ -313,7 +313,7 @@ type op2 =
   | `SetMinus
   | `SetMul
  
-  | `RelProd
+  | `DirectProd
   | `ParallelComp
   | `Image
 
@@ -630,7 +630,7 @@ let genOp2 (Any -> (op2, expr, expr))
 	| <RanSubstract ..>[ c1 c2 ] -> (`RanSubstract, genExpr(c1), genExpr(c2))
 	| <InterSets ..>[ c1 c2 ] -> (`InterSets, genExpr(c1), genExpr(c2))
 	| <UnionSets ..>[ c1 c2 ] -> (`UnionSets, genExpr(c1), genExpr(c2))
-	| <RelProd ..>[ c1 c2 ] -> (`RelProd, genExpr(c1), genExpr(c2))
+	| <DirectProd ..>[ c1 c2 ] -> (`DirectProd, genExpr(c1), genExpr(c2))
 	| <ParallelComp ..>[ c1 c2 ] -> (`ParallelComp, genExpr(c1), genExpr(c2))
 	| <Image ..>[ c1 c2 ] -> (`Image, genExpr(c1), genExpr(c2))
 	| <Iterate ..>[ c1 c2 ] -> (`Iterate, genExpr(c1), genExpr(c2))

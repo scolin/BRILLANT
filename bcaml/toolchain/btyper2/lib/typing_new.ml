@@ -676,7 +676,7 @@ and type_ExprBin tyenv binop e1 e2 =
 	 else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
        else raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
 
-  | Bbop.RelProd ->
+  | Bbop.DirectProd ->
      begin
        match super e1type, super e2type with
        | TypePowerset(TypeProd(domty1,ranty1)),

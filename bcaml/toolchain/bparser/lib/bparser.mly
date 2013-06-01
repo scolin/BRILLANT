@@ -1312,7 +1312,7 @@ UnambiguousBinaryExpr:
 
 | UnambiguousExpr B_overrideforward UnambiguousExpr {ExprBin(OverRideFwd,$1,$3)}
 
-| UnambiguousExpr B_directprod UnambiguousExpr {ExprBin(RelProd,$1,$3)}
+| UnambiguousExpr B_directprod UnambiguousExpr {ExprBin(DirectProd,$1,$3)}
 
 | UnambiguousExpr B_prependseq UnambiguousExpr {ExprBin(PrependSeq,$1,$3)}
 | UnambiguousExpr B_appendseq UnambiguousExpr {ExprBin(AppendSeq,$1,$3)}

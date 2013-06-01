@@ -291,7 +291,7 @@ and
   | InterSets
   | UnionSets
   | SetMinus
-  | RelProd
+  | DirectProd
   | ParallelComp
   | Image
   | Prj1

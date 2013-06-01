@@ -155,7 +155,7 @@ type op2 =
   | UnionSets
   | SetMinus
 
-  | RelProd
+  | DirectProd
   | ParallelComp
   | Image
 
@@ -274,7 +274,7 @@ let op2_ascii = function
   | InterSets -> "/\\"
   | UnionSets -> "\\/"
 
-  | RelProd -> "><"
+  | DirectProd -> "><"
   | ParallelComp -> "||"
   | Image -> "Im"
 
@@ -382,7 +382,7 @@ let op2_name = function
   | InterSets ->  "InterSets"
   | UnionSets ->  "UnionSets"
 
-  | RelProd -> "RelProd"
+  | DirectProd -> "DirectProd"
   | ParallelComp -> "ParallelComp"
   | Image -> "Image"
 
