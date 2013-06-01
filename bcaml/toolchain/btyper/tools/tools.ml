@@ -2,7 +2,7 @@
 
 let _ =
   let cmd = Filename.basename (Sys.argv.(0)) in
-  Arg.parse [] Typer.typed_print "usage: btyper <file>"
+  Arg.parse [] Typer.typed_print ("usage: " ^ cmd ^ " <file>")
 (*
   match cmd with
     "btyper" -> 

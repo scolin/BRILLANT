@@ -610,9 +610,9 @@ let rec in_env ()=
       let mk_SubType self t1 e2 =
 	SubType (t1,  (untype mk_pred (e2 mk_empty)))
 
-      (*YP MRB 5.7 p 46 
-      let Fin_B self t =
-	Fin_B t *)
+      (*YP MRB 5.7 p 46*)
+      let mk_Fin self t =
+	Fin_B t
 
       (*YP MRB ???*)
       let mk_Untyped self = 
@@ -1249,7 +1249,7 @@ let rec in_env ()=
 
 
       (*YP MRB ???*)
-      let check_tyassigns ((ep,en) as e) (Id(p,n,t,k) as id_ty) t2 =
+      let check_tyassigns (ep,en) (Id(p,n,t,k) as id_ty) t2 =
 	let t1 = typeof_id id_ty in
 	  begin
 	    match t1 with

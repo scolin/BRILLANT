@@ -70,7 +70,7 @@ module type BlastSig = sig
   val mk_ProdType: Blast.type_B -> type_B_ty ->  type_B_ty -> type_B_ty
   val mk_Sequence: Blast.type_B -> type_B_ty -> type_B_ty
   val mk_SubType: Blast.type_B -> type_B_ty ->  expr_ty -> type_B_ty
-(*  val mk_Fin: Blast.type_B -> type_B_ty -> type_B_ty *)
+  val mk_Fin: Blast.type_B -> type_B_ty -> type_B_ty
   val mk_Untyped: Blast.type_B -> type_B_ty
   val mk_field: Blast.field -> id_ty ->  type_B_ty -> field_ty
   val mk_PredParen: Blast.predicate -> predicate_ty -> predicate_ty
@@ -287,9 +287,9 @@ module Blast_it =
         let _y1 = (it_type_B _x1) in
         let _y2 = (it_expr _x2) in
         MS_.mk_SubType self _y1 _y2
-(*      | Fin_B(_x1) ->
+      | Fin_B(_x1) ->
         let _y1 = (it_type_B _x1) in
-        MS_.mk_Fin self _y1 *)
+        MS_.mk_Fin self _y1
       | Untyped ->
         MS_.mk_Untyped self
     and it_field ((_x1, _x2) as self) = let _y1 = (it_id _x1) in

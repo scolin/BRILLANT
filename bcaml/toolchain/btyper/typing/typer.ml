@@ -140,14 +140,14 @@ let typed_print_err ast  =
 	  print_ctx ();
 	  Location.oloc_print s;
 	  Format.print_newline ();
-	  EmptyTree
+	  ignore (EmptyTree)
 	  ; 
 	  (*MG insertion d'un code de sortie non nul *)
 	  exit 1
 ;;
 
 let typed_print f =
-  let bf = Filename.chop_extension f in
+  begin
     Options.expansion := true;
     let (_,ast) = Lecteur.analyse f in
     let tyast = typed_print_err ast in
@@ -161,4 +161,5 @@ let typed_print f =
 	(* YP (ast); *)
 	Format.print_flush (); 
 	close_out fd
+  end
 ;;
