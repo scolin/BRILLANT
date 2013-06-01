@@ -411,12 +411,25 @@ and type_expr tyenv = function
 
   | ExprBin(binop, e1, e2) ->
      type_ExprBin tyenv binop e1 e2
+  | ExprUn(unop, e1) ->
+     type_ExprUn tyenv unop e1
+  | ExprSeq(_)
+  | ExprSet(_)
+  | RelSet(_, _)
+  | RelSeqComp(_, _)
+  | ExprNumber(_)
+  | ExprString(_)
+  | ExprNuplet(_)
+  | ExprSIGMA(_, _, _)
+  | ExprPI(_, _, _)
+  | ExprLambda(_, _, _)
+  | ExprBool(_)
+  | ExprBoolConstant(_)
   | _ -> invalid_arg "In being implemented"
 
 
 (*
   FIXME: do for these expressions
-  | ExprUn  of Bbop.op1 * expr
   | ExprSeq of exprSeq
   | ExprSet of exprSet
   | RelSet of expr * expr
@@ -700,6 +713,7 @@ and type_ExprBin tyenv binop e1 e2 =
 	    (ExprBin(binop, e1', e2'), TypePowerset(ranty1))
 	  else raise (TypeMismatchExpr(e2, e2type, TypePowerset(domty1)))
        | TypePowerset(_) -> raise (NotProduct(e1type))
+       | _ -> raise (NotPowerSet(e1type))
      end
 
   | Bbop.Prj1 ->
@@ -753,3 +767,76 @@ and type_ExprBin tyenv binop e1 e2 =
 		TypeBaseSet(INTEGER))
 	  else raise (NotSequenceExpr(e2, e2type))
      else raise (NotTreeExpr(e1, e1type))
+
+and type_ExprUn tyenv unop e1 =
+  let (e1', e1type) = type_expr tyenv e1 in
+  match unop with
+  | Bbop.Closure
+  | Bbop.ClosureOne ->
+     begin
+       match super e1type with
+       | TypePowerset(TypeProd(ty1dom, ty1ran)) ->
+	  if types_correspond ty1dom ty1ran
+	  then (ExprUn(unop, e1'),
+		e1type)
+	  else raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypeProd(ty1dom, ty1dom))))
+       | TypePowerset(ty1) -> raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypeProd(e1type, e1type))))
+       | _ -> raise (NotPowerSetExpr(e1, e1type))
+     end
+  | Bbop.Seq
+  | Bbop.SeqOne
+  | Bbop.ISeq
+  | Bbop.ISeqOne
+  | Bbop.Perm ->
+     begin
+       match super e1type with
+       | TypePowerset(TypePowerset(TypeProd(ty1dom, ty1ran))) ->
+	  if types_correspond ty1dom (TypeBaseSet(INTEGER))
+	  then (ExprUn(unop, e1'),
+		e1type)
+	  else raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypePowerset(TypeProd(TypeBaseSet(INTEGER), ty1ran)))))
+       | TypePowerset(TypePowerset(ty1)) ->
+	  raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypePowerset(TypeProd(TypeBaseSet(INTEGER), ty1)))))
+       | TypePowerset(ty1) ->
+	  raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypePowerset(TypeProd(TypeBaseSet(INTEGER), ty1)))))
+       | _ -> raise (NotPowerSetExpr(e1, e1type))
+     end
+  | Bbop.Min
+  | Bbop.Max
+  | Bbop.Card
+  | Bbop.Pow
+  | Bbop.PowOne
+  | Bbop.Fin
+  | Bbop.FinOne
+  | Bbop.Identity
+  | Bbop.Dom
+  | Bbop.Ran
+  | Bbop.UnionGen
+  | Bbop.InterGen
+  | Bbop.Size
+  | Bbop.First
+  | Bbop.Last
+  | Bbop.Front
+  | Bbop.Tail
+  | Bbop.Rev
+  | Bbop.Conc
+  | Bbop.RelFnc
+  | Bbop.FncRel
+  | Bbop.Tree
+  | Bbop.Btree
+  | Bbop.Bin1 (* the unary shape of the bin() operator *)
+  | Bbop.Left
+  | Bbop.Right
+  | Bbop.Infix
+  | Bbop.Top
+  | Bbop.Sons
+  | Bbop.Prefix
+  | Bbop.Postfix
+  | Bbop.SizeT
+  | Bbop.Mirror
+  | Bbop.Bool
+  | Bbop.Pred
+  | Bbop.Succ
+  | Bbop.Tilde
+  | Bbop.UMinus -> invalid_arg "In being implemented"
+  | Bbop.Cod -> invalid_arg "Cod is deprecated and should be removed soon"

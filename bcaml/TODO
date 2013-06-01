@@ -14,3 +14,5 @@
   - renommer overridebackward en override
   - ASCII suggéré pour CartesianProd : >*<
   - ASCII supplémentaire pour DirectProd : (><)
+  - Faire du x$0 une expression à part (ExprBefore(x))
+  - Réintégrer Rel aux expressions binaires

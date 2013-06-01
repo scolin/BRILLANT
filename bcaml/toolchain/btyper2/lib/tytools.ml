@@ -8,6 +8,7 @@ exception TypeMismatchExpr of Blast.expr * type_B * type_B
 exception NotSet of type_B
 exception NotSetExpr of Blast.expr * type_B
 exception NotPowerSet of type_B
+exception NotPowerSetExpr of Blast.expr * type_B
 exception NotFunType of Blast.expr * type_B
 exception NotRelation of type_B
 exception NotProduct of type_B
