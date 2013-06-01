@@ -123,7 +123,6 @@ let po_initialization project mchid=
  
     let refid_sequence=Gop_lib.create_refid_sequence project mchid in
     let reverse_refids=List.rev refid_sequence in
-    let firstmchid=List.hd reverse_refids in
 
     let hypACreq=(fun id -> [Parameters(id); Constraints(id)]) in
     let seqreq=(fun id -> [Sets(id); Properties(id)]) in
@@ -207,7 +206,6 @@ let po_operations project mchid=
 		   (List.flatten (List.map allmchreq reverse_refids)) @ 
 		   seenhyps @ includedreqs
     in
-    let base_hypos=Po_acc.mkHypothesis hyprequest project mchid in
     
     let basepo=
       { hypos = Po_acc.mkHypothesis hyprequest project mchid ;
