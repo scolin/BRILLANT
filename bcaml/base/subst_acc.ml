@@ -263,7 +263,7 @@ and normalize_funchain funchain expression =
     | SetFunExpr(fc, expr) ->
       let relation = to_funcall fc in
       let newassoc = ExprSet(SetEnum([ExprNuplet([expr; expression])])) in
-      let right_member = ExprBin(Bbop.OverRideFwd, relation, newassoc) in
+      let right_member = ExprBin(Bbop.OverRide, relation, newassoc) in
       normalize_funchain fc right_member
 and to_funcall funchain =
   match funchain with

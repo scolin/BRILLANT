@@ -206,7 +206,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <Blexemes.lex_info>  B_rangerestrict
 %token <Blexemes.lex_info>  B_domainsubstract
 %token <Blexemes.lex_info>  B_rangesubstract
-%token <Blexemes.lex_info>  B_overrideforward
+%token <Blexemes.lex_info>  B_override
 %token <Blexemes.lex_info>  B_directprod
 %token <Blexemes.lex_info>  B_prependseq
 %token <Blexemes.lex_info>  B_appendseq
@@ -311,7 +311,7 @@ let unclosed expected = parse_error  (expected^" expected")
 
 /* 160 */
 /* ->, /:, /=, /\, /|\, <, <+, <-, <<|, <=, <|, >, ><, >=, \/, \|/, ^, |->, |>, |>> */
-%left B_prependseq B_notin B_notequal B_intersectionsets B_prefixseq B_less B_overrideforward B_appendseq B_domainsubstract B_lessorequal B_domainrestrict B_greater B_directprod B_greaterorequal B_unionsets B_suffixseq B_concatseq B_mapletorpair B_rangerestrict B_rangesubstract
+%left B_prependseq B_notin B_notequal B_intersectionsets B_prefixseq B_less B_override B_appendseq B_domainsubstract B_lessorequal B_domainrestrict B_greater B_directprod B_greaterorequal B_unionsets B_suffixseq B_concatseq B_mapletorpair B_rangerestrict B_rangesubstract
 
 /* 170 */
 /* .. */
@@ -1319,7 +1319,7 @@ UnambiguousBinaryExpr:
 | UnambiguousExpr B_domainsubstract UnambiguousExpr {ExprBin(DomSubstract,$1,$3)}
 | UnambiguousExpr B_rangesubstract UnambiguousExpr {ExprBin(RanSubstract,$1,$3)}
 
-| UnambiguousExpr B_overrideforward UnambiguousExpr {ExprBin(OverRideFwd,$1,$3)}
+| UnambiguousExpr B_override UnambiguousExpr {ExprBin(OverRide,$1,$3)}
 
 | UnambiguousExpr B_directprod UnambiguousExpr {ExprBin(DirectProd,$1,$3)}
 

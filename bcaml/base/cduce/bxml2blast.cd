@@ -293,8 +293,7 @@ type op2 =
   | `PartialBij
   | `TotalBij
 
-  | `OverRideFwd
-  | `OverRideBck
+  | `OverRide
 	
   | `AppendSeq
   | `PrependSeq
@@ -617,8 +616,7 @@ let genOp2 (Any -> (op2, expr, expr))
 	| <TotalSurj ..>[ c1 c2 ] -> (`TotalSurj, genExpr(c1), genExpr(c2))
 	| <PartialBij ..>[ c1 c2 ] -> (`PartialBij, genExpr(c1), genExpr(c2))
 	| <TotalBij ..>[ c1 c2 ] -> (`TotalBij, genExpr(c1), genExpr(c2))
-	| <OverRideFwd ..>[ c1 c2 ] -> (`OverRideFwd, genExpr(c1), genExpr(c2))
-	| <OverRideBck ..>[ c1 c2 ] -> (`OverRideBck, genExpr(c1), genExpr(c2))
+	| <OverRide ..>[ c1 c2 ] -> (`OverRide, genExpr(c1), genExpr(c2))
 	| <AppendSeq ..>[ c1 c2 ] -> (`AppendSeq, genExpr(c1), genExpr(c2))
 	| <PrependSeq ..>[ c1 c2 ] -> (`PrependSeq, genExpr(c1), genExpr(c2))
 	| <PrefixSeq ..>[ c1 c2 ] -> (`PrefixSeq, genExpr(c1), genExpr(c2))

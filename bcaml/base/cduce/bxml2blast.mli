@@ -277,8 +277,7 @@ and
   | TotalSurj
   | PartialBij
   | TotalBij      
-  | OverRideFwd
-  | OverRideBck	      
+  | OverRide
   | AppendSeq
   | PrependSeq
   | PrefixSeq

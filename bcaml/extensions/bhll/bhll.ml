@@ -748,7 +748,7 @@ struct
 	      and t2 = asType expr2 in
 		btype_match env t1 t2;
 		Fin t1
-	  | Bbop.OverRideFwd ->
+	  | Bbop.OverRide ->
 	      begin
 	    	match (super (snd expr1), super (snd expr2)) with 
 		    (Fin ((ProdType (t1,t2)) as ty1), Fin ty2) ->

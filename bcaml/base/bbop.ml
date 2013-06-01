@@ -137,8 +137,7 @@ type op2 =
   | PartialBij
   | TotalBij
       
-  | OverRideFwd
-  | OverRideBck	
+  | OverRide
       
   | AppendSeq
   | PrependSeq
@@ -256,8 +255,7 @@ let op2_ascii = function
   | PartialBij -> ">+>>"
   | TotalBij -> ">->>"
         
-  | OverRideFwd -> "<+"
-  | OverRideBck -> "+>"
+  | OverRide -> "<+"
 
   | AppendSeq -> "<-"
   | PrependSeq -> "->"
@@ -365,8 +363,7 @@ let op2_name = function
   | PartialBij -> "PartialBij"
   | TotalBij -> "TotalBij"
         
-  | OverRideFwd -> "OverRideFwd"
-  | OverRideBck -> "OverRideBck"
+  | OverRide -> "OverRide"
         
   | AppendSeq -> "AppendSeq"
   | PrependSeq -> "PrependSeq"

@@ -539,7 +539,7 @@ and type_ExprBin tyenv binop e1 e2 =
 	  raise (TypeMismatchExpr(e1, e1type, TypePowerset(e1type)))
      end
 
-  | Bbop.OverRideFwd ->
+  | Bbop.OverRide ->
      begin
        match super e1type, super e2type with
        | TypePowerset(TypeProd(_,_)), TypePowerset(_) ->
@@ -549,17 +549,6 @@ and type_ExprBin tyenv binop e1 e2 =
 	  else raise (TypeMismatchExpr(e2, e2type, e1type))
        | _, _ ->
 	  raise (TypeMismatchExpr(e2, e2type, e1type))
-     end
-  | Bbop.OverRideBck ->
-     begin
-       match super e1type, super e2type with
-       | TypePowerset(_), TypePowerset(TypeProd(_,_)) ->
-	  if types_correspond e1type e2type
-	  then (ExprBin(binop, e1', e2'),
-		e2type)
-	  else raise (TypeMismatchExpr(e1, e1type, e2type))
-       | _, _ ->
-	  raise (TypeMismatchExpr(e1, e1type, e2type))
      end
 
   | Bbop.AppendSeq ->

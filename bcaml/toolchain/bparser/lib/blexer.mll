@@ -394,7 +394,7 @@ rule token = parse
   | "|>"        {B_rangerestrict(get lexbuf)}
   | "<<|"       {B_domainsubstract(get lexbuf)}
   | "|>>"       {B_rangesubstract(get lexbuf)}
-  | "<+"        {B_overrideforward(get lexbuf)}
+  | "<+"        {B_override(get lexbuf)}
   | "^"         {B_concatseq(get lexbuf)}
   | "->"        {B_prependseq(get lexbuf)}
   | "<-"        {B_appendseq(get lexbuf)}
@@ -613,7 +613,7 @@ let string_of_lexeme lexeme =
     | B_rangerestrict(s) -> "B_rangerestrict: " ^ (string_of_lex_info s)
     | B_domainsubstract(s) -> "B_domainsubstract: " ^ (string_of_lex_info s)
     | B_rangesubstract(s) -> "B_rangesubstract: " ^ (string_of_lex_info s)
-    | B_overrideforward(s) -> "B_overrideforward: " ^ (string_of_lex_info s)
+    | B_override(s) -> "B_override: " ^ (string_of_lex_info s)
     | B_directprod(s) -> "B_directprod: " ^ (string_of_lex_info s)
     | B_prependseq(s) -> "B_prependseq: " ^ (string_of_lex_info s)
     | B_appendseq(s) -> "B_appendseq: " ^ (string_of_lex_info s)
@@ -822,7 +822,7 @@ let lexeme_to_string lexeme =
     | B_rangerestrict(s)
     | B_domainsubstract(s)
     | B_rangesubstract(s)
-    | B_overrideforward(s)
+    | B_override(s)
     | B_directprod(s)
     | B_prependseq(s)
     | B_appendseq(s)
