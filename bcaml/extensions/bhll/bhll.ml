@@ -751,7 +751,7 @@ struct
 	  | Bbop.OverRide ->
 	      begin
 	    	match (super (snd expr1), super (snd expr2)) with 
-		    (Fin ((ProdType (t1,t2)) as ty1), Fin ty2) ->
+		    (Fin (ProdType (t1,t2)), Fin ty2) ->
 		    btype_match env (snd expr1) (snd expr2); Fin (snd expr1)
 	    	  | (t1,t2) -> raise (InvalidApplication ("<+",[t1;t2]))
 	      end
@@ -1001,19 +1001,6 @@ struct
       match subst with
           SubstOperCall (paths,f,args) ->
 	    let args' = List.map (type_expr env) args in
-	    let ftype = btype_of_valtype(Env.find_value f env) in
-	    let sres = if args' = [] then ftype
-            else ty_apply env ftype (list_mk_prod (List.map snd args')) in
-	    let res =
-	      let t = (TypeIdentifier ((Pident (Ident.create "!SUBST"),[]))) in
-	      match sres with
-		  i when i = t -> []
-		| ProdType(i,r) when i = t -> dest_prod_ty r
-		| _ -> raise (Invalid_argument "type_substitution") in
-	    let nids =
-	      try
-                List.map2 (check_tyassigns env) paths res;
-	      with _ -> raise (Invalid_argument "type_substitution") in
 (* chez l'irit, le f est env_id f ... ??? *)
 	      SubstOperCall (paths,f,(List.map fst args'))
 	| SubstBlock subst ->
@@ -1101,7 +1088,6 @@ struct
 	      SubstParallel (t1,t2)
         | SubstSetEqualIds (paths,exprlist) ->
             let lt = List.map (type_expr env ) exprlist in
-            let new_env = List.fold_left2 (check_tyassignlist) env paths (List.map snd lt) in
 	       SubstSetEqualIds (paths, List.map fst lt)
 	| SubstSetEqualFun (expr1,exprlist,expr2) ->
 	    let t1 = type_expr env expr1 in
@@ -1132,7 +1118,6 @@ struct
 	| ConstantAbstract valtyp -> check_valtype env valtyp ; valtyp
 	| ConstantHidden valtyp -> check_valtype env valtyp ; valtyp
 	| Properties p -> 
-	    let t = type_of_predicate env p in
             Predicate
 (*	| VariablesConcrete (valtyp,subst) ->
 	    let t = type_substitution env subst in
@@ -1157,8 +1142,8 @@ struct
 *)	| Operations (l1,l2,sub) ->
             let l1' = List.map (fun (_,t) -> check_valtype env t ; btype_of_valtype(t)) l1 in
             let l2' = List.map (fun (_,t) -> check_valtype env t ; btype_of_valtype(t)) l2 in
-            let t = type_substitution env sub in
-(*	      check_valtype env (snd t); *)
+(*            let t = type_substitution env sub in
+	      check_valtype env (snd t); *)
 	    Operation (l1',l2')
       | _ -> raise(NotImplemented "type_term")
 
