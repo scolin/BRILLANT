@@ -754,10 +754,11 @@ t_f)$ instead of $\mathbb{P}((t_e \times t_f) \times t_e)$.
   \AxiomC{$\overline{\Gamma} \vdash S: ?$ \fCenter%
           $\overline{\Gamma} \vdash S': t_S$}
   \AxiomC{$\vdash t_R\uparrow = \mathbb{P}(t_e \times t_f) \land
-                  t_S\uparrow = \mathbb{P}(t_f \times t_g)$}
+                  t_S\uparrow = \mathbb{P}(t_g \times t_h) \land
+                  t_f\uparrow = t_g\uparrow$}
   \TrinaryInfC{$\Gamma \vdash R ; S: ?$ \fCenter%
                $\Gamma \vdash R' ; S':
-                   \mathbb{P}(t_e \times t_g)$}
+                   \mathbb{P}(t_e \times t_h)$}
 \end{prooftree}
 
 \begin{prooftree}

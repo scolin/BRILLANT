@@ -692,6 +692,21 @@ and type_ExprBin tyenv binop e1 e2 =
 	  raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypeProd(e1type, e1type))))
      end
 
+  | Bbop.Composition ->
+     begin
+       match super e1type, super e2type with
+       | TypePowerset(TypeProd(domty1,ranty1)),
+	 TypePowerset(TypeProd(domty2,ranty2)) ->
+	  if types_correspond ranty1 domty2
+	  then (ExprBin(binop, e1', e2'),
+		TypePowerset(TypeProd(domty1, ranty2)))
+	  else raise (TypeMismatchExpr(e2, e2type, TypePowerset(TypeProd(ranty1,ranty2))))
+       | TypePowerset(TypeProd(_,ranty1)), _ ->
+	  raise (TypeMismatchExpr(e2, e2type, TypePowerset(TypeProd(ranty1, e2type))))
+       | _, _ ->
+	  raise (TypeMismatchExpr(e1, e1type, TypePowerset(TypeProd(e1type, e1type))))
+     end
+
   | Bbop.ParallelComp ->
      begin
        match super e1type, super e2type with
