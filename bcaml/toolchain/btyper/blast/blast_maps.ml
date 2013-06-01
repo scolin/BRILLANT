@@ -46,7 +46,6 @@ let rec map_amn_amn f  = fun _x -> f((function
     Def(_x1, _x2, _x3) -> Def((map_amn_id f _x1), (map_amn_ids f _x2), (map_amn_defBody f _x3))
   | FileDef(_x1) -> FileDef((map_amn_string f _x1))
   and map_amn_defBody f  = function
-    | PredDefBody(_x1) -> PredDefBody((map_amn_predicate f _x1))
     | ExprDefBody(_x1) -> ExprDefBody((map_amn_expr f _x1))
     | SubstDefBody(_x1) -> SubstDefBody((map_amn_substitution f _x1))
   and map_amn_set f  = function
@@ -173,7 +172,6 @@ let rec map_head_amn f  = function
     Def(_x1, _x2, _x3) -> Def((map_head_id f _x1), (map_head_ids f _x2), (map_head_defBody f _x3))
   | FileDef(_x1) -> FileDef((map_head_string f _x1))
   and map_head_defBody f  = function
-    |  PredDefBody(_x1) -> PredDefBody((map_head_predicate f _x1))
     |  ExprDefBody(_x1) -> ExprDefBody((map_head_expr f _x1))
   | SubstDefBody(_x1) -> SubstDefBody((map_head_substitution f _x1))
   and map_head_set f  = function
@@ -301,7 +299,6 @@ let rec map_clause_amn f  = function
     Def(_x1, _x2, _x3) -> Def((map_clause_id f _x1), (map_clause_ids f _x2), (map_clause_defBody f _x3))
   | FileDef(_x1) -> FileDef((map_clause_string f _x1))
   and map_clause_defBody f  = function
-    | PredDefBody(_x1) -> PredDefBody((map_clause_predicate f _x1))
     | ExprDefBody(_x1) -> ExprDefBody((map_clause_expr f _x1))
     | SubstDefBody(_x1) -> SubstDefBody((map_clause_substitution f _x1))
   and map_clause_set f  = function
@@ -432,7 +429,6 @@ let rec map_def_amn f  = function
     Def(_x1, _x2, _x3) -> Def((map_def_id f _x1), (map_def_ids f _x2), (map_def_defBody f _x3))
   | FileDef(_x1) -> FileDef((map_def_string f _x1)))_x)
   and map_def_defBody f  = function
-    | PredDefBody(_x1) -> PredDefBody((map_def_predicate f _x1))
     | ExprDefBody(_x1) -> ExprDefBody((map_def_expr f _x1))
   | SubstDefBody(_x1) -> SubstDefBody((map_def_substitution f _x1))
   and map_def_set f  = function

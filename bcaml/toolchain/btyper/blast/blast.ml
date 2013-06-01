@@ -44,7 +44,7 @@ and def =
   | FileDef of string
 
 and defBody =
-  | PredDefBody of predicate
+(*  | PredDefBody of predicate *)
   | ExprDefBody of expr
   | SubstDefBody of substitution
 
