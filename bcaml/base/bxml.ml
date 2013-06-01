@@ -94,8 +94,6 @@ let rec expr expression =
       exprSeq seq
   | ExprSet(set) ->
 	exprSet set
-  | RelSet(expr1,expr2) ->
-      balise "RelSet" [] [(expr_top expr1);(expr_top expr2)]
   | ExprNumber(num) ->
       number num
   | ExprBoolConstant(bcst) ->

@@ -1336,7 +1336,7 @@ UnambiguousBinaryExpr:
 | UnambiguousExpr B_setminus UnambiguousExpr {ExprBin(SetMinus,$1,$3)}
 
 | UnambiguousExpr B_cartesianprod UnambiguousExpr {ExprBin(CartesianProd, $1, $3)}
-| UnambiguousExpr B_relation UnambiguousExpr {RelSet($1,$3)}
+| UnambiguousExpr B_relation UnambiguousExpr {ExprBin(Relation, $1, $3)}
 | UnambiguousExpr B_partialfunc UnambiguousExpr {ExprBin(PartialFunc, $1, $3)}
 | UnambiguousExpr B_totalfunc UnambiguousExpr {ExprBin(TotalFunc, $1, $3)}
 | UnambiguousExpr B_partialinject UnambiguousExpr {ExprBin(PartialInj, $1, $3)}

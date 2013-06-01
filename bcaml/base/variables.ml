@@ -29,7 +29,6 @@ let rec vars_expr vartype expr=
       end
   | ExprBin(_,e1, e2) 
   | RelSeqComp(e1,e2) 
-  | RelSet(e1, e2) 
     ->
       begin
 	match vartype with

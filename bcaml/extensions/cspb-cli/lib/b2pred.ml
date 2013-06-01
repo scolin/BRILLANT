@@ -247,9 +247,6 @@ and expr2string expression = match expression with
     | ExprSet(set) ->
 	(exprSet2string set)
 
-    | RelSet(expr1,expr2) ->
-	(expr2string expr1) ^ " = " ^ (expr2string expr2)
-
     | ExprNumber(num) ->
 	(number2string num)
 

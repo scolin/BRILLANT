@@ -60,8 +60,6 @@ let rec replace_expr x e expression=
       ExprSeq( replace_exprSeq x e expseq )
   | ExprSet(expset) ->
       ExprSet( replace_exprSet x e expset )
-  | RelSet(e1, e2) ->
-      RelSet( replace_expr x e e1, replace_expr x e e2 )
   | RelSeqComp(e1,e2) -> 
       RelSeqComp( replace_expr x e e1, replace_expr x e e2 )
   | ExprNuplet(exprs) ->
@@ -318,8 +316,6 @@ let rec id_subst_expr x y expression=
 	ExprSeq( id_subst_exprSeq x y expseq )
     | ExprSet(expset) ->
 	ExprSet( id_subst_exprSet x y expset )
-    | RelSet(e1, e2) ->
-	RelSet( id_subst_expr x y e1, id_subst_expr x y e2 )
     | RelSeqComp(e1,e2) -> 
 	RelSeqComp( id_subst_expr x y e1, id_subst_expr x y e2 )
     | ExprNuplet(exprs) ->
@@ -1002,9 +998,6 @@ and
       ExprSeq(map_exprSeq map_id st_table rename_list exprSeq)
   | ExprSet(exprSet) -> 
       ExprSet(map_exprSet map_id st_table rename_list exprSet)
-  | RelSet(expr1,expr2) -> 
-      RelSet(map_expr map_id st_table rename_list expr1,
-	     map_expr map_id st_table rename_list expr2)
   | RelSeqComp(expr1,expr2) -> 
       RelSeqComp(
       map_expr map_id st_table rename_list expr1,
@@ -1402,8 +1395,6 @@ and
       ExprSeq(replace_operCall_exprSeq opl exprSeq)
   | ExprSet(exprSet) -> 
       ExprSet(replace_operCall_exprSet opl exprSet)
-  | RelSet(expr1,expr2) -> 
-      RelSet(replace_operCall_expr opl expr1,replace_operCall_expr opl expr2)
   | RelSeqComp(expr1,expr2) -> 
       RelSeqComp(replace_operCall_expr opl expr1,replace_operCall_expr opl expr2)
   | ExprNumber(number) -> 

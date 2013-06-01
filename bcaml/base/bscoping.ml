@@ -578,10 +578,6 @@ and
     | ExprSet(exprSet) ->           
         (ExprSet(fst(scope_exprSet scope_env exprSet)),
 	 scope_env)
-    | RelSet(expr1,expr2) ->        
-        (RelSet(fst(scope_expr scope_env expr1),
-		fst(scope_expr scope_env expr2)),
-	 scope_env)
     | RelSeqComp(expr1,expr2) ->    
         (RelSeqComp(fst(scope_expr scope_env expr1),
 		    fst(scope_expr scope_env expr2)),

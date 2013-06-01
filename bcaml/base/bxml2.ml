@@ -136,8 +136,6 @@ and expression expr =
       exprSeq seq
     | ExprSet(set) ->
       exprSet set
-    | RelSet(expr1,expr2) ->
-      na_tag "Relation" [top_expression expr1; top_expression expr2]
     | ExprNumber(num) ->
       na_tag "Number" [number num]
     | ExprBoolConstant(bcst) ->

@@ -418,7 +418,6 @@ and type_expr tyenv = function
   | ExprBefore(_)
   | ExprSeq(_)
   | ExprSet(_)
-  | RelSet(_, _)
   | RelSeqComp(_, _)
   | ExprNumber(_)
   | ExprString(_)
@@ -434,7 +433,6 @@ and type_expr tyenv = function
   FIXME: do for these expressions
   | ExprSeq of exprSeq
   | ExprSet of exprSet
-  | RelSet of expr * expr
   | RelSeqComp of expr * expr
   | ExprNumber of number
   | ExprString of string
