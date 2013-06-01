@@ -41,6 +41,8 @@ let rec super ty =
     | TypeProd(ty1,ty2) ->
 	TypeProd(super ty1, super ty2)
     | TypePowerset(t) -> TypePowerset(super t)
+    | TypeRecords(fields) ->
+       TypeRecords(List.map super_field fields)
     | Untyped -> ty
 and super_setName s =
   match s with
@@ -52,6 +54,8 @@ and super_setName s =
     | INTEGER -> INTEGER
     | STRING -> STRING
     | BOOL -> BOOL
+and super_field (field, ty) =
+  (field, super ty)
 
 
 (* [compare_types ty1 ty2] tells if [ty1] and [ty2] are the same
@@ -73,6 +77,22 @@ let rec compare_types ty1 ty2 =
     | TypePowerset(t1), TypePowerset(t2) ->
 	(compare_types t1 t2)
 	  (* This exception is then used for performing type unification *)
+    | TypeRecords(fields1), TypeRecords(fields2) ->
+       (* Beware : as we don't know if fields can be reordered, we
+       must assume that. Hence we have to check that the same fields
+       appear for both types ty1 and ty2 and that they have the same types *)
+       begin
+	 let is_among_fields fields (f, t) =
+	   try
+	     let found_t = List.assoc f fields in
+	     compare_types t found_t
+	   with
+	     Not_found -> false
+	 in
+	 let included_1_2 = List.for_all (is_among_fields fields2) fields1 in
+	 let included_2_1 = List.for_all (is_among_fields fields1) fields2 in
+	 included_1_2 && included_2_1
+       end
     | Untyped ,_
     | _, Untyped -> raise PartiallyUntyped
     | _ -> false
@@ -258,6 +278,25 @@ let rec smart_unify t1 t2 =
 	    | Untyped -> t1
 	    | _ -> raise IncompatibleTypes
 	end
+    | TypeRecords(fields1) ->
+       begin
+	 match t2 with
+	 | TypeRecords(fields2) ->
+	    let same_fields =
+	      begin
+		let is_among_fields fields (f, _) = List.mem_assoc f fields in
+		let included_1_2 = List.for_all (is_among_fields fields2) fields1 in
+		let included_2_1 = List.for_all (is_among_fields fields1) fields2 in
+		included_1_2 && included_2_1
+	      end
+	    in
+	    if same_fields then
+	      let unify_field fields (f, t) = (f, smart_unify t (List.assoc f fields)) in
+	      TypeRecords(List.map (unify_field fields2) fields1)
+	    else raise IncompatibleTypes
+	 | Untyped -> t1
+	 | _ -> raise IncompatibleTypes
+       end
     | Untyped -> t2
 and smart_unify_base_sets s1 s2 =
   match s1 with
@@ -589,6 +628,8 @@ let rec has_untyped_part ty =
     | TypeProd(ty1,ty2) ->
 	(has_untyped_part ty1) or (has_untyped_part ty2)
     | TypePowerset(ty1) -> has_untyped_part ty1
+    | TypeRecords(fields) ->
+       List.exists (fun (f,t) -> has_untyped_part t) fields
     | Untyped -> true
 
 
