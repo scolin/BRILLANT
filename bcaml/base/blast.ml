@@ -73,6 +73,7 @@ and operation = id * id list * id list * substitution
 and expr =
   | ExprParen of expr
   | ExprId of id
+  | ExprBefore of id
   | ExprFunCall of expr * expr
   | ExprTrin of Bbop.op3 * expr * expr * expr
   | ExprBin of Bbop.op2 * expr * expr

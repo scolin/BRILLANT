@@ -50,6 +50,8 @@ let rec replace_expr x e expression=
       ExprParen(replace_expr x e exp)   
   | ExprId(i) ->
       if x=i then e else expression
+  | ExprBefore(i) -> (* A "before" expression is likely never to be replaced *)
+      expression
   | ExprFunCall(expr1,expr2) ->
       let e1 = replace_expr x e expr1 in
       let e2 = replace_expr x e expr2 in
@@ -306,6 +308,8 @@ let rec id_subst_expr x y expression=
 	ExprParen(id_subst_expr x y exp)   
     | ExprId(i) ->
 	ExprId( id_subst_id x y i)
+    | ExprBefore(i) ->
+	ExprBefore( id_subst_id x y i)
     | ExprFunCall(expr1,expr2) ->
 	let e1 = id_subst_expr x y expr1 in
 	let e2 = id_subst_expr x y expr2 in
@@ -988,6 +992,8 @@ and
       ExprParen(map_expr map_id st_table rename_list expr)
   | ExprId(id) -> 
       ExprId(map_id st_table rename_list id)
+  | ExprBefore(id) -> 
+      ExprBefore(map_id st_table rename_list id)
   | ExprFunCall(expr1, expr2) -> 
       ExprFunCall(
 	map_expr map_id st_table rename_list expr1,
@@ -1373,6 +1379,8 @@ and
       ExprParen(replace_operCall_expr opl expr)
   | ExprId(id) -> 
       ExprId(id)
+  | ExprBefore(id) -> 
+      ExprBefore(id)
 (*DP Essai: *)
   | ExprFunCall(expr1,expr2) -> 
       ExprFunCall(replace_operCall_expr opl expr1, replace_operCall_expr opl expr2)

@@ -86,6 +86,8 @@ let rec expr expression =
       balise "ExprParen" [] [expr expr1]
   | ExprId(id1) ->
       id id1 
+  | ExprBefore(id1) ->
+      balise "ExprBefore" [] [(id id1)]
   | ExprFunCall(expr1,expr2) ->
       balise "ExprFunCall" [] [(expr_top expr1);(expr_top expr2)]
   | ExprSeq(seq) ->

@@ -553,6 +553,9 @@ and
     | ExprId(id) ->                 
       (ExprId(fst(scope_id_value scope_env id)),
 	 scope_env)
+    | ExprBefore(id) ->                 
+      (ExprBefore(fst(scope_id_value scope_env id)),
+	 scope_env)
     | ExprFunCall(expr1,expr2) -> 
         (ExprFunCall(fst(scope_expr scope_env expr1),
 		     fst(scope_expr scope_env expr2)),

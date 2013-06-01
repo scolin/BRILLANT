@@ -58,6 +58,12 @@ let rec vars_expr vartype expr=
 	| Free | All -> Idset.singleton i
 	| Bound | Modified -> Idset.empty
       end
+  | ExprBefore(i) ->
+      begin
+	match vartype with
+	| Free | All -> Idset.singleton i
+	| Bound | Modified -> Idset.empty
+      end
   | ExprFunCall(expr1,expr2) ->
       begin
 	match vartype with

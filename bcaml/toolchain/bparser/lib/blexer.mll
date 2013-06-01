@@ -414,7 +414,8 @@ rule token = parse
   | "~"         {B_tilde(get lexbuf)}
   | "{"         {B_CURLYOPEN(get lexbuf)}
   | "}"         {B_CURLYCLOSE(get lexbuf)}
-  | ['a'-'z' 'A'-'Z' '_'] (['a'-'z' 'A'-'Z' '_' '0'-'9' '$'] | '.'['a'-'z' 'A'-'Z' '_' '0'-'9' '$']) *
+  | "$0"        {B_before(get lexbuf)}
+  | ['a'-'z' 'A'-'Z' '_'] (['a'-'z' 'A'-'Z' '_' '0'-'9'] | '.'['a'-'z' 'A'-'Z' '_' '0'-'9']) *
       {   let s = get lexbuf in
 	  try
 	    let found_lexeme = Hashtbl.find keyword_table s.lex_value in
@@ -562,6 +563,7 @@ let string_of_lexeme lexeme =
     | B_quote(s) -> "B_quote: " ^ (string_of_lex_info s)
     | B_minus(s) -> "B_minus: " ^ (string_of_lex_info s)
     | B_tilde(s) -> "B_tilde: " ^ (string_of_lex_info s)
+    | B_before(s) -> "B_before: " ^ (string_of_lex_info s)
     | B_plus(s) -> "B_plus: " ^ (string_of_lex_info s)
     | B_power(s) -> "B_power: " ^ (string_of_lex_info s)
     | B_concatseq(s) -> "B_concatseq: " ^ (string_of_lex_info s)
@@ -770,6 +772,7 @@ let lexeme_to_string lexeme =
     | B_quote(s)
     | B_minus(s)
     | B_tilde(s)
+    | B_before(s)
     | B_plus(s)
     | B_power(s)
     | B_concatseq(s)

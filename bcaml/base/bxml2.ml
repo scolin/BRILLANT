@@ -128,6 +128,8 @@ and expression expr =
       na_tag "Parentheses" [top_expression expr1]
     | ExprId(id1) ->
       id id1
+    | ExprBefore(id1) ->
+      na_tag "Before" [(id id1)]
     | ExprFunCall(expr1,expr2) ->
       na_tag "FunctionCall" [top_expression expr1; top_expression expr2]
     | ExprSeq(seq) ->

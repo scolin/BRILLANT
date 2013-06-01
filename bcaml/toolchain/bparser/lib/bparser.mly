@@ -156,6 +156,7 @@ let unclosed expected = parse_error  (expected^" expected")
 %token <Blexemes.lex_info>  B_END
 %token <Blexemes.lex_info>  B_minus
 %token <Blexemes.lex_info>  B_tilde
+%token <Blexemes.lex_info>  B_before
 %token <Blexemes.lex_info>  B_plus
 %token <Blexemes.lex_info>  B_power
 %token <Blexemes.lex_info>  B_concatseq
@@ -341,6 +342,10 @@ let unclosed expected = parse_error  (expected^" expected")
 /* 230 */
 /* ~ */
 %left B_tilde
+
+/* 240 */
+/* $0 */
+%left B_before
 
 /* 250 */
 /* !, #, %, ' */
@@ -1114,6 +1119,7 @@ DelimitedExpr:
 | Lambda	   {$1}
 
 | Identifier       {ExprId($1)}
+| Before           {$1}
 | FunCall          {$1}
 
 | ExprStruct       {ExprSet($1)}
@@ -1183,6 +1189,9 @@ RelImage: /* taken from IRIT */
 ;
 
 Inverse: DelimitedExpr B_tilde {ExprUn(Tilde,$1)}
+;
+
+Before: Identifier B_before {ExprBefore($1)}
 ;
 
 ReservedUnExpr: ReservedUnary B_PARENOPEN AmbiguousExpr B_PARENCLOSE {ExprUn($1,$3)}
