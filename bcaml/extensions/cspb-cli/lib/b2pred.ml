@@ -119,11 +119,13 @@ and
   choice2predicat lst = match lst with
       h::[t] -> PredBin (Bbop.Ou, (substitution2predicat h), (substitution2predicat t))
     | h::t   -> PredBin (Bbop.Ou, (substitution2predicat h), (choice2predicat t))
+    | [] -> invalid_arg "choice2predicat: choice with only one option"
 
 and
   if2predicat pred_sub_lst = match pred_sub_lst with
       [pred, sub] -> PredParen (PredBin (Bbop.Implies, pred, substitution2predicat sub))
     | h::t        -> PredBin (Bbop.Ou, (if2predicat [h]), (if2predicat t))
+    | [] -> invalid_arg "if2predicat: empty if_then list"
 
 and
   else2predicat pred_sub_lst sub =
@@ -135,6 +137,7 @@ and
   let rec lst_pred2predicat lst = match lst with
       [h]  -> h
     | h::t -> PredBin (Bbop.And, h, (lst_pred2predicat t))    
+    | [] -> invalid_arg "lst_pred2predicat: empty list of predicates"
   in
   let pred_lst = (get_pred pred_sub_lst) in
   let pred = (lst_pred2predicat pred_lst) in
@@ -151,6 +154,7 @@ and
     match lst with
 	[(i,e)] -> PredAtom(Bbop.Equal, ExprId i, e)
       | h::t    -> PredBin (Bbop.And, get_pred [h], get_pred t)
+      | [] -> invalid_arg "setEqualIds2predicat: empty list of (id, expr) couples"
   in
     get_pred lst
 
@@ -158,6 +162,7 @@ and
   setIn2predicat id_lst expr = match id_lst with
       [h]  ->  PredAtom(Bbop.In, ExprId h, expr)
     | h::t ->  PredBin (Bbop.And, (setIn2predicat [h] expr), (setIn2predicat t expr))
+    | [] -> invalid_arg "setIn2predicat: empty list of identifier"
 
 and 
   operCall2predicat (id_lst, id, expr_lst)  = 
@@ -167,6 +172,7 @@ and
     match lst with
 	[(i,e)] -> PredAtom(Bbop.Equal, ExprId i, ExprId e)
       | h::t    -> PredBin (Bbop.And, get_pred [h], get_pred t)
+      | [] -> invalid_arg "operCall2predicat: empty list of assignments"
   in
 
   let pred_body = substitution2predicat b in
@@ -263,7 +269,9 @@ and expr2string expression = match expression with
    | ExprLambda (id_lst, pred, expr) -> "ExprLambda"
 
    | ExprFunCall (expr1, expr2) -> ((expr2string expr1) ^ "(" ^ (expr2string expr2) ^ ")")
-
+   | ExprRecords(_) -> "ExprRecords"
+   | ExprTrin(_,_,_,_) -> "ExprTrin"
+   | ExprBefore(id) -> (id2string id) ^ "$0"
 
 
 and  
@@ -299,6 +307,7 @@ and
 
     | SetInterQ(ids1,pred,expr) -> "setInterQ"
 
+    | SetRecords(_) -> "SetRecords"
 
 and
   setName2string n =  match n with

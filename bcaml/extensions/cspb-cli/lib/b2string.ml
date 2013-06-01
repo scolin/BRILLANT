@@ -45,6 +45,7 @@ let rec predicat2string pred =  match pred with
   | SubstApply(subst, pred) -> "PredApply"
 
 
+(* FIXME: code duplication with some parts of b2pred.ml *)
 and expr2string expression = match expression with
       ExprUn(op,expr1) ->
 	 (Bbop.op1_ascii op) ^ " " ^ (expr2string expr1)
@@ -90,7 +91,9 @@ and expr2string expression = match expression with
 
    | ExprFunCall (expr1, expr2) -> ((expr2string expr1) ^ "(" ^ (expr2string expr2) ^ ")")
 
-
+   | ExprRecords(_) -> "ExprRecords"
+   | ExprTrin(_,_,_,_) -> "ExprTrin"
+   | ExprBefore(id) -> (id2string id) ^ "$0"
 
 and  
   id2string ident =   match ident with
@@ -125,7 +128,7 @@ and
 
     | SetInterQ(ids1,pred,expr) -> "setInterQ"
 
-
+    | SetRecords(_) -> "SetRecords"
 and
   setName2string n =  match n with
 	NAT ->  "NAT"
