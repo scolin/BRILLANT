@@ -52,8 +52,6 @@ let enrich_ref machine refinement=
   let newRefinement=Unfold_lib2.renameAllDuplicateVariables machine refinement in
   let newClauses=applyMergeFunctions Unfold_lib2.mergeRefFunctions machine newRefinement in
   let mchHead=Blast_acc.get_head machine in
-  let mchName=Blast_acc.get_name machine in
-  let refName=Blast_acc.get_name refinement in
   let oldOperations =
     Operations(Clause_acc.get_Operations (Blast_acc.get_clause_list machine))
   in
