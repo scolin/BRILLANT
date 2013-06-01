@@ -244,6 +244,7 @@ let subst_valtype vty subst =
     | Cons_Abstract(btype) -> Cons_Abstract(subst_btype subst btype)
     | Predicate -> Predicate 
     | Operation(btypelist1,btypelist2) -> Operation(List.map (subst_btype subst) btypelist1,List.map (subst_btype subst) btypelist2)
+    | Enumerate(_) -> raise (NotImplemented("subst_valtype: Enumerate"))
 	
 	
 (* \subsection{fonction subst\_deftype} *)
@@ -292,6 +293,7 @@ struct
     | Predicate -> Bool
     | Operation(_,_) -> 
 	raise (Invalid_argument "btype_of_valtype : can't get the btype of an operation")
+    | Enumerate(_) -> raise (NotImplemented("btype_of_valtype: Enumerate"))
 	  
 	  
   let rec type_of_expr env expr =
@@ -351,6 +353,7 @@ struct
     | Operation(btypelistout,btypelistin) -> 
         (List.iter (check_btype env) btypelistout) ; 
         (List.iter (check_btype env) btypelistin)
+    | Enumerate(_) -> raise (NotImplemented("check_valtype: Enumerate"))
           
           
           
@@ -557,7 +560,7 @@ struct
 	  
     let check_tyassigns env p t2 =
       let t1 = btype_of_valtype(Env.find_value (p) env) in
-	btype_match env t1 t2; t1
+	ignore (btype_match env t1 t2); t1
 	  (*	begin
 		match t1 with
 	  (*i	      Untyped  ->
@@ -574,7 +577,7 @@ struct
     let list_unique_ty env l =
       match l with
 	| [] -> raise (Invalid_argument "list_unique_ty")
-	| t::tl -> List.for_all (btype_match env t) tl; t
+	| t::tl -> ignore (List.for_all (btype_match env t) tl); t
 	    (* typeof equivaut à snd et valueof à fst ... *)
 	    
 	    
@@ -685,36 +688,36 @@ struct
 	| Bbop.Seq 
 	| Bbop.ISeq -> Fin (Sequence (asType expr))
 	| Bbop.Size -> 
-	    let ty = get_dom (snd expr) in btype_match env ty (TypeIdentifier ((Pident (Ident.create "INTEGER")),[])); ty
+	    let ty = get_dom (snd expr) in ignore (btype_match env ty (TypeIdentifier ((Pident (Ident.create "INTEGER")),[]))); ty
 	  | Bbop.First 
 	  | Bbop.Last -> 
-	      btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[])); 
+	      ignore (btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[]))); 
 	      get_ran (snd expr)
 	  | Bbop.Perm 
 	  | Bbop.Rev -> 
-	      btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[])); 
+	      ignore (btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[]))); 
 	      snd expr
 	  | Bbop.Conc -> 
-	      btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[])); 
+	      ignore (btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[]))); 
 	      let ty = get_ran (snd expr) in
-	      btype_match env (get_dom ty) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[]));
+	      ignore (btype_match env (get_dom ty) (TypeIdentifier ((Pident (Ident.create "NATURAL")),[])));
 	      ty
 	  | Bbop.Front 
 	  | Bbop.Tail -> 
-	      btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL"),[]))); snd expr
+	      ignore (btype_match env (get_dom (snd expr)) (TypeIdentifier ((Pident (Ident.create "NATURAL"),[])))); snd expr
 	  | Bbop.Card -> 
 	      if check_is_set (snd expr) then (TypeIdentifier ((Pident (Ident.create "NATURAL"),[])))
 	      else raise (InvalidApplication ("card",[snd expr]))
 	  | Bbop.Min 
 	  | Bbop.Max ->
 	      let nat = (TypeIdentifier ((Pident (Ident.create "NATURAL")),[])) in
-		btype_match env (Fin nat) (snd expr); nat
+		ignore (btype_match env (Fin nat) (snd expr)); nat
 	  | Bbop.Dom -> Fin (get_dom (snd expr))
 	  | Bbop.Ran -> Fin (get_ran (snd expr))
-	  | Bbop.Bool -> btype_match env (TypeIdentifier ((Pident (Ident.create "PREDICATE"),[]))) (snd expr); (TypeIdentifier ((Pident (Ident.create "BOOL"),[])))
+	  | Bbop.Bool -> ignore (btype_match env (TypeIdentifier ((Pident (Ident.create "PREDICATE"),[]))) (snd expr)); (TypeIdentifier ((Pident (Ident.create "BOOL"),[])))
 	  | Bbop.UMinus -> 
 	      let integer = (TypeIdentifier ((Pident (Ident.create "INTEGER"),[]))) in
-		btype_match env integer (snd expr); integer
+		ignore (btype_match env integer (snd expr)); integer
 	  | Bbop.Tilde -> 
 	      Fin (ProdType (get_ran (snd expr),get_dom (snd expr)))
 (*DP deplacement de type_opBin vers ici, a completer
@@ -731,8 +734,8 @@ struct
       match op with
 	| Bbop.NatSetRange ->
 	    let integer = (TypeIdentifier ((Pident (Ident.create "INTEGER"),[]))) in
-	      btype_match env (list_mk_prod [integer;integer]) 
-	      (list_mk_prod [snd expr1;snd expr2]);
+	      ignore (btype_match env (list_mk_prod [integer;integer]) 
+	      (list_mk_prod [snd expr1;snd expr2]));
 	      Fin (TypeNatSetRange(fst expr1, fst expr2))
 	| Bbop.Mul 
 	      when check_is_set (snd expr1) && check_is_set (snd expr2) -> 
@@ -740,19 +743,19 @@ struct
 	  | Bbop.Minus 
 	      when check_is_set (snd expr1) && check_is_set (snd expr2) ->
 	      let t1 = asType expr1 and t2 = asType expr2 in
-		btype_match env t1 t2;
+		ignore (btype_match env t1 t2);
 		Fin t1
 	  | Bbop.InterSets 
 	  | Bbop.UnionSets ->
 	      let t1 = asType expr1 
 	      and t2 = asType expr2 in
-		btype_match env t1 t2;
+		ignore (btype_match env t1 t2);
 		Fin t1
 	  | Bbop.OverRide ->
 	      begin
 	    	match (super (snd expr1), super (snd expr2)) with 
 		    (Fin (ProdType (t1,t2)), Fin ty2) ->
-		    btype_match env (snd expr1) (snd expr2); Fin (snd expr1)
+		    ignore (btype_match env (snd expr1) (snd expr2)); Fin (snd expr1)
 	    	  | (t1,t2) -> raise (InvalidApplication ("<+",[t1;t2]))
 	      end
 	  | Bbop.DomRestrict 
@@ -760,7 +763,7 @@ struct
 	      begin
 	    	match (super (snd expr1), super (snd expr2)) with 
 		    (ty1, Fin (ProdType (t1,t2))) ->
-		      btype_match env ty1 (Fin t1); snd expr2
+		      ignore (btype_match env ty1 (Fin t1)); snd expr2
 	    	  | (t1,t2) -> raise (InvalidApplication ("<|",[t1;t2]))
 	      end
 	  | Bbop.Mul 
@@ -770,8 +773,8 @@ struct
 	  | Bbop.Mod 
 	  | Bbop.Puissance ->
 	      let integer = (TypeIdentifier ((Pident (Ident.create "INTEGER"),[]))) in
-		btype_match env (list_mk_prod [integer;integer]) 
-		(list_mk_prod [snd expr1;snd expr2]);
+		ignore (btype_match env (list_mk_prod [integer;integer]) 
+		(list_mk_prod [snd expr1;snd expr2]));
 		integer
 	  | Bbop.PartialFunc 
 	  | Bbop.PartialInj 
@@ -796,32 +799,32 @@ struct
 		ran1 = get_ran (snd expr1) and
 		dom2 = get_dom (snd expr2) and
 		ran2 = get_ran (snd expr2) in
-		btype_match env dom1 dom2;
+		ignore (btype_match env dom1 dom2);
 		Fin(ProdType (dom1,ProdType(ran1,ran2)))
 (*	  | Bbop.Image ->
 	      valtype_match env (get_dom (snd expr1)) (asType expr2);
 	      Fin (get_ran (snd expr1)) *)
 	  | Bbop.ConcatSeq ->
 	      let nat = (TypeIdentifier ((Pident (Ident.create "NATURAL"),[]))) in
-	      btype_match env (get_ran (snd expr1)) (get_ran (snd expr2));
-	      btype_match env (get_dom (snd expr1)) nat;
-	      btype_match env (get_dom (snd expr2)) nat;
+	      ignore (btype_match env (get_ran (snd expr1)) (get_ran (snd expr2)));
+	      ignore (btype_match env (get_dom (snd expr1)) nat);
+	      ignore (btype_match env (get_dom (snd expr2)) nat);
 	      snd expr1
 	  | Bbop.AppendSeq ->
 	      let nat = (TypeIdentifier ((Pident (Ident.create "NATURAL"),[]))) in
-		btype_match env (get_ran (snd expr1)) (snd expr2);
-		btype_match env (get_dom (snd expr1)) nat;
+		ignore (btype_match env (get_ran (snd expr1)) (snd expr2));
+		ignore (btype_match env (get_dom (snd expr1)) nat);
 		snd expr1
 	  | Bbop.PrependSeq ->
 	      let nat = (TypeIdentifier ((Pident (Ident.create "NATURAL"),[]))) in
-		btype_match env (get_ran (snd expr2)) (snd expr1);
-		btype_match env (get_dom (snd expr2)) nat;
+		ignore (btype_match env (get_ran (snd expr2)) (snd expr1));
+		ignore (btype_match env (get_dom (snd expr2)) nat);
 		snd expr2
 	  | Bbop.SuffixSeq 
 	  | Bbop.PrefixSeq ->
 	      let nat = (TypeIdentifier ((Pident (Ident.create "NATURAL"),[]))) in
-		btype_match env (get_dom (snd expr1)) nat;
-		btype_match env (snd expr2) nat;
+		ignore (btype_match env (get_dom (snd expr1)) nat);
+		ignore (btype_match env (snd expr2) nat);
 		snd expr1
 	  | _ -> raise (NotImplemented "type_opBin")
 		
@@ -912,7 +915,7 @@ struct
 	    					| (ExprFunCall (ExprId path,[]),Untyped) ->
 						    ExprFunCall (ExprId (change_tyvar path e2),[])
 	    					| (ee,Untyped) -> raise (Invalid_argument "PredAtom")
-	    					| _ -> btype_match env (snd e1) e2;fst e1
+	    					| _ -> ignore (btype_match env (snd e1) e2);fst e1
 					   )
 				   els (split_prod (asType e2) n) in
 		      let ne1 = 
@@ -921,7 +924,7 @@ struct
 			  | x -> List.hd nels in
 			PredAtom (op, ne1, fst e2)
 		  | Bbop.NotIn -> 
-		      btype_match env (snd e1) (snd e2);
+		      ignore (btype_match env (snd e1) (snd e2));
 		      PredAtom (op,fst e1,fst e2)
 		  | Bbop.Less 
 		  | Bbop.LessEqual 
@@ -937,15 +940,15 @@ struct
 	    		  | ((ExprFunCall ((ExprId path),[])), Untyped) ->
 			      ExprFunCall (ExprId (change_tyvar path (snd e2)),[])
 	    		  | (ee,Untyped) -> raise (Invalid_argument "PredAtom")
-	    		  | _ -> btype_match env (snd e1) (snd e2); fst e1 in
+	    		  | _ -> ignore (btype_match env (snd e1) (snd e2)); fst e1 in
 			  PredAtom (op, ne1,fst e2)
 		      else raise (NotPowerSet (snd e2)) 
 		  | Bbop.NotSubSet 
 		  | Bbop.NotStrictSubSet ->
-                      btype_match env (asType e1) (asType e2);
+                      ignore (btype_match env (asType e1) (asType e2));
 		      PredAtom (op, fst e1, fst e2)
 		  | Bbop.NotEqual -> 
-		      btype_match env (snd e1) (snd e2);
+		      ignore (btype_match env (snd e1) (snd e2));
 		    PredAtom (op, fst e1, fst e2)
 		  | Bbop.Equal -> 
 		      let ne1 = match e1 with
@@ -954,7 +957,7 @@ struct
 			| ((ExprFunCall (ExprId path ,[])), Untyped) ->
 			    ExprFunCall (ExprId(change_tyvar path (snd e2)),[])
 			| (ee,Untyped) -> raise (Invalid_argument "PredAtom")
-			| _ -> btype_match env (snd e1) (snd e2); fst e1 in
+			| _ -> ignore (btype_match env (snd e1) (snd e2)); fst e1 in
 		      PredAtom (op, ne1, fst e2)
 		  | _ -> raise (NotImplemented "type_predicate")
 	    end
@@ -1093,9 +1096,9 @@ struct
 	    let t1 = type_expr env expr1 in
 	    let lt = List.map (type_expr env) exprlist in
 	    let t2 = type_expr env expr2 in
-	      btype_match env
+	      ignore (btype_match env
 		(ty_apply env (snd t1) (list_mk_prod (List.map snd lt)))
-		(snd t2);
+		(snd t2));
 	      SubstSetEqualFun(fst t1, List.map fst lt, fst t2)
 	| SubstBecomeSuch (paths,pred) ->
 	    let t = type_predicate env  pred in

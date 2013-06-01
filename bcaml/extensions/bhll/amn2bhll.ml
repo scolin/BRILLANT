@@ -208,12 +208,12 @@ and search_btype_in_exprSet exprset =
   | B.SetEmpty -> B.Untyped
   | B.SetRange(a,b) -> B.TypeNatSetRange(a,b)
   | B.SetPredefined(setName) -> btype_of_setName setName
-(*  | SetEnum of expr list 
-   | SetCompr of expr list
-   | SetComprPred of id list * predicate 
-   | SetUnionQuantify of id list * predicate * expr 
-   | SetInterQuantify of id list * predicate * expr 
-*)
+  | B.SetEnum(_) -> raise (NotYetImplemented("search_btype_in_exprSet", "SetEnum"))
+  | B.SetCompr(_) -> raise (NotYetImplemented("search_btype_in_exprSet", "SetCompr"))
+  | B.SetComprPred(_) -> raise (NotYetImplemented("search_btype_in_exprSet", "SetComprPred"))
+  | B.SetUnionQuantify(_) -> raise (NotYetImplemented("search_btype_in_exprSet", "SetUnionQuantify"))
+  | B.SetInterQuantify(_) -> raise (NotYetImplemented("search_btype_in_exprSet", "SetInterQuantify"))
+
 and search_btype_in_expr expr =
   match expr with
   | B.ExprSet (B.SetPredefined s) -> setname_to_btype s
@@ -300,8 +300,8 @@ and set s =
         BMod.Type_str (id i,(),B.SetAbstract(None))
     | Blast.SetEnumDec (i,id_list) -> 
 	BMod.Type_str (id i,(),B.SetEnumerate(List.map id id_list))
-(*    | Blast.SetRecordsDec (i,l) ->
-	BMod.Type_str (id i,(),B.RecordsType (List.map (fun x -> (Pident (id (fst x)),B.Untyped)) l))
+    | Blast.SetRecordsDec (i,l) -> raise (NotYetImplemented("set", "SetRecordsDec"))
+(*	BMod.Type_str (id i,(),B.RecordsType (List.map (fun x -> (Pident (id (fst x)),B.Untyped)) l))
 *)
 
 (*DP 30/9/03 Il serait intéressant d'intégrer la phase de scoping dans cette phase ainsi que paut etre une phase 
