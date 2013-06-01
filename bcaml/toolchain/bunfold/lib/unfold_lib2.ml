@@ -493,7 +493,7 @@ let expandOperationCalls machine neededMachines visibleMachines=
 	    
     | Blast.SubstSetEqualIds(_)
     | Blast.SubstSetEqualFun(_)
-(*SC:    | Blast.SubstSetEqualRecords(_) *)
+    | Blast.SubstSetEqualRecords(_)
     | Blast.SubstBecomeSuch(_)
     | Blast.SubstSetIn(_)
     | Blast.SubstSkip -> subst
