@@ -1,15 +1,10 @@
-
-\begin{AMN}%
    \BMACHINE 
 	\Bcomponent{Booking}(max_seat)
 
 \CONSTRAINTS
       max_seat \Bin \BNAT  
-
 \VARIABLES seat 
-
 \INVARIANT seat \Bin  (0..max_seat)  
-
 \INITIALISATION  
         seat := max_seat
       
@@ -43,6 +38,3 @@ report \Breturn \Bopername{cancel}(nbr) \Boperdef
 \end{Operation} 
  
   \BENDC %% of component 
-
-
-\end{AMN}%

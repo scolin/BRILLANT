@@ -1,4 +1,3 @@
-\begin{AMN}%
    \BMACHINE 
 	\Bcomponent{Carrefour}
 
@@ -14,7 +13,11 @@
 \INITIALISATION  
         etat, feuA, feuB := HS, orange, orange
        
-\INVARIANT etat \Bin Etats \Band feuA \Bin Couleurs \Band feuB \Bin Couleurs \Band ((etat = HS) \Bimplies (feuA = orange \Band feuB = orange)) \Band ((etat = ES) \Bimplies ((feuA = rouge or feuB = rouge) \Band feuA \Bneq feuB))
+\INVARIANT etat \Bin Etats \Band feuA \Bin Couleurs \Band feuB \Bin Couleurs 
+
+\Band ((etat = HS) \Bimplies (feuA = orange \Band feuB = orange)) 
+
+\Band ((etat = ES) \Bimplies ((feuA = rouge or feuB = rouge) \Band feuA \Bneq feuB))
 
 \OPERATIONS 
 \begin{Operation} 
@@ -23,7 +26,7 @@
                \BTHEN  \BANY 
   f1, f2
     \BWHERE
-  f1 \Bin Couleurs $\wedge$ f2 \Bin Couleurs \Band (f1 = rouge or f2 = rouge) \Band f1 \Bneq f2
+  f1 \Bin Couleurs \Band f2 \Bin Couleurs \Band (f1 = rouge or f2 = rouge) \Band f1 \Bneq f2
     \BTHEN
   etat, feuA, feuB := ES, f1, f2 
     \BEND %% of ANY
@@ -36,15 +39,12 @@
                \BTHEN  \BANY 
   f1, f2
     \BWHERE
-  f1 \Bin Couleurs $\wedge$ f2 \Bin Couleurs \Band (f1 = rouge or f2 = rouge) \Band f1 \Bneq f2 $\wedge{}$ (f1 = Succ(feuA)) $\wedge$ (f2 = Succ(feuB))
+  f1 \Bin Couleurs \Band f2 \Bin Couleurs \Band (f1 = rouge or f2 = rouge) \Band f1 \Bneq f2 \Band (f1 = Succ(feuA)) \Band (f2 = Succ(feuB))
     \BTHEN
   feuA, feuB := f1, f2 
     \BEND %% of ANY
   \BEND %% of THEN   
             
 \end{Operation} 
- 
-  \BENDC %% of component 
 
-
-\end{AMN}%
+\BENDC %% of component 
