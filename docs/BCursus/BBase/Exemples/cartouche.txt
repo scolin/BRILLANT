@@ -1,0 +1,3 @@
+GED : http://ged.inrets.fr:1980/Plone/Members/mariano/Exemples.pdf
+SVN : svn+ssh://gmariano@svn.gna.org/svn/brillant/trunk/docs/BCursus/BBase/Exemples
+WEBSVN : 
