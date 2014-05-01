@@ -7,7 +7,7 @@
 // Main2.cc
 
 
-#include <iostream.h>
+#include <iostream>
 #include <string.h>
 #include <stdlib.h>
 #include <gtkmm.h>
@@ -42,6 +42,4 @@ int main (int argc, char *argv[])
 	printf("Fin test\n");
   return 0;
 }
-
-
 

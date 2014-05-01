@@ -8,7 +8,7 @@
 #define _EDITEURB_H
 
 #include <gtkmm.h>
-#include <stdio.h>
+#include <string>
 
 #include "notebookB.h"
 
@@ -16,17 +16,17 @@ class EditeurB : public Gtk::Frame
 {
 public:
 	// Contructeur
-  EditeurB(Gtk::Widget*, std::string);
+	EditeurB(Gtk::Widget*, const std::string&);
 	// Destructeur
-  virtual ~EditeurB();
+	virtual ~EditeurB();
 	// Fonction : attribue le texte a l'editeur courant
 	void setText(char* contenu);
 	// Fonction : retourne le texte de l'editeur courant
 	Glib::ustring getText();
 	// Fonction : attribue un nom de fichier au ficheri courant
-	void setFilename(char* contenu);
+	void setFilename(const std::string& contenu);
 	// Fonction : retourne le nonm du fichier courant
-	char* getFilename();
+	std::string getFilename();
 	// Fonction : ajoute un fichier a l'editeur
 	void ajouterFeuillet();
 	// Fonction : indique a l'editeur que la page courant est consideree comme sauvegardee
@@ -39,14 +39,14 @@ public:
 
 private:
 	// Attributs
-		NotebookB* _notebookB;
+	NotebookB* _notebookB;
 
 	// Composants graphique
 	Gtk::ScrolledWindow m_ScrWindow;
 	Gtk::Widget* m_Parent;
-  Gtk::HBox m_HBox;
+	Gtk::HBox m_HBox;
 	Gtk::VBox m_VBox, m_ButtonFrame, m_TextFrame, m_bFrame;
-  Gtk::VSeparator m_Separator;
+	Gtk::VSeparator m_Separator;
 	Gtk::TextView m_TextEdit, m_CelluleInfo;
 	Glib::RefPtr<Gtk::TextBuffer> m_bufferBEditor, m_bufferCelluleInfo;
 	Gtk::Table* m_Layout;
@@ -55,9 +55,9 @@ private:
 	Gtk::Button* m_bFermerTT;
 
 	// Fonction : insere un symbole dans la page coourante de l'editeur
-	void insererSymbole(char * symbole);
+	void insererSymbole(const char * symbole);
 	// Fonction : affiche la description du symbole dans un composant texte
-	void afficherDescriptionSymbole(char * infos);
+	void afficherDescriptionSymbole(const char * infos);
 
 	// Fonctions : demande l'insertion d'un symbole dans la page courante de l'editeur
 	void on_symbole_and();
@@ -196,7 +196,7 @@ private:
 	void in_symbole_union();
 	
 	// Fonction : supprime la description du composant texte
-	void EditeurB::out_symbole();
+	void out_symbole();
 };
 
 #endif //_FENETRE_H

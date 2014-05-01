@@ -5,8 +5,8 @@
 
 #include "annexes.h"
 
-SVector split(Glib::ustring sInit) {
-	Glib::ustring s(sInit) ;
+SVector split(const Glib::ustring& sInit) {
+	Glib::ustring s(sInit);
 	SVector result;
 	int b = 0;
 	while (b != -1) {
@@ -21,23 +21,14 @@ SVector split(Glib::ustring sInit) {
 	return result;
 }
 
-const char* append(char* ch1, char* ch2) {
+Glib::ustring append(const std::string& ch1, const std::string& ch2) {
 	Glib::ustring result(ch1);
 	Glib::ustring uch2(ch2);
 	result += uch2;
-	return result.c_str();
+	return result;
 }
 
-
-const char* append(char* ch1, const char* ch2) {
-	Glib::ustring result(ch1);
-	Glib::ustring uch2(ch2);
-	result += uch2;
-	return result.c_str();
-}
-
-
-Glib::ustring stripWhiteSpace(Glib::ustring s) {
+Glib::ustring stripWhiteSpace(const Glib::ustring& s) {
 	Glib::ustring result ="";
 	int i = 0;
 	while (i < s.size()) {

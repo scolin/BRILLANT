@@ -8,18 +8,14 @@
 #endif
 
 #include "pageEditeurB.h"
-#include <iostream.h>
+#include <iostream>
+#include <fstream>
 #include <string.h>
-#include <fstream.h>
 
 PageEditeurB::PageEditeurB()
-: VBox(false,0)
+	: VBox(false,0)
 {
-
 	// Initialisation
-
-	_filename = (char*)malloc(sizeof(char)*1);
-	_filename[0] = '\0';
 	set_spacing(0);
 	set_homogeneous(false);
 
@@ -33,32 +29,30 @@ PageEditeurB::PageEditeurB()
 	pack_start(m_Statusbar, Gtk::PACK_SHRINK);
 
 	// Initialisation des procedures de sivies des modifications de texte
-	m_bufferBEditor->signal_changed().connect(SigC::slot(*this, &PageEditeurB::text_changed));
- 	m_bufferBEditor->signal_mark_set().connect(SigC::slot(*this, &PageEditeurB::text_mark_set));
+	m_bufferBEditor->signal_changed().connect(sigc::mem_fun(*this, &PageEditeurB::text_changed));
+ 	m_bufferBEditor->signal_mark_set().connect(sigc::mem_fun(*this, &PageEditeurB::text_mark_set));
  	text_changed();
 	
 	_modifications = 0;
 }
 
 PageEditeurB::~PageEditeurB() {
-
 }
-
 
 void PageEditeurB::rafraichirBar() {
 	m_Statusbar.pop();
 
-  gint count = m_bufferBEditor->get_char_count();
+	gint count = m_bufferBEditor->get_char_count();
 
-  Gtk::TextIter iter = m_bufferBEditor->get_iter_at_mark(m_bufferBEditor->get_insert());
+	Gtk::TextIter iter = m_bufferBEditor->get_iter_at_mark(m_bufferBEditor->get_insert());
 
-  gint row = iter.get_line() + 1;
-  gint col = iter.get_line_offset() + 1;
+	gint row = iter.get_line() + 1;
+	gint col = iter.get_line_offset() + 1;
 
-  gchar* msg = g_strdup_printf ("Curseur à la ligne %d et colonne %d",
+	gchar* msg = g_strdup_printf ("Curseur à la ligne %d et colonne %d",
                          row, col);
-  m_Statusbar.push(msg);
-  g_free (msg);
+	m_Statusbar.push(msg);
+	g_free (msg);
 }
 
 void PageEditeurB::text_changed() {
@@ -71,7 +65,7 @@ void PageEditeurB::text_mark_set(const Gtk::TextIter&, const Glib::RefPtr<Gtk::T
 	rafraichirBar();
 }
 
-void PageEditeurB::setText(char* contenu) {
+void PageEditeurB::setText(const char* contenu) {
 	// sauvegarde de la variable modification
 	int rem = _modifications;
 	m_bufferBEditor->set_text(contenu);
@@ -82,21 +76,19 @@ Glib::ustring PageEditeurB::getText() {
 	return m_bufferBEditor->get_text();
 }
 
-char* PageEditeurB::getFilename() {
+std::string PageEditeurB::getFilename() const {
 	return _filename;
 }
 
-void PageEditeurB::setFilename(char* filename) {
-	free(_filename);
-	_filename = (char*)malloc(sizeof(char)*strlen(filename));
-	strcpy(_filename,filename);
+void PageEditeurB::setFilename(const std::string& filename) {
+	_filename = filename;
 }
 
 int PageEditeurB::getPageSauvegardee() {
 	/** retourne 1 si le fichier affiche sur la page est sauvegarde
 	et 0 sinon **/
 	int retour;
-	if ((strlen(_filename) < 1) || (_modifications != 0)) {
+	if (_filename.empty() || (_modifications != 0)) {
 		retour = 0;
 	}	else {
 		retour = 1;
@@ -108,7 +100,7 @@ void PageEditeurB::setPageSauvegardee(int state) {
 	_modifications = state;
 }
 
-void PageEditeurB::insererSymbole(char * symbole) {
+void PageEditeurB::insererSymbole(const char * symbole) {
 	const Glib::ustring s(symbole);
 	m_bufferBEditor->insert_at_cursor(s);
 }
@@ -124,6 +116,3 @@ void PageEditeurB::cut_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 void PageEditeurB::copy_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	m_bufferBEditor->copy_clipboard(clipboard);
 }
-
-
-

@@ -8,9 +8,9 @@
 #endif
 
 #include "notebookB.h"
-#include <iostream.h>
+#include <iostream>
 #include <string.h>
-#include <fstream.h>
+#include <fstream>
 
 #include "pageEditeurB.h"
 
@@ -25,11 +25,9 @@ NotebookB::NotebookB() {
 }
 
 NotebookB::~NotebookB() {
-
-
 }
 
-void NotebookB::setText(char* contenu) {
+void NotebookB::setText(const char* contenu) {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	currentPage->setText(contenu);
 }
@@ -40,7 +38,7 @@ Glib::ustring NotebookB::getText() {
 	return currentPage->getText();
 }
 
-void NotebookB::setFilename(char* filename){
+void NotebookB::setFilename(const std::string& filename) {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	currentPage->setFilename(filename);
 
@@ -54,12 +52,10 @@ void NotebookB::setFilename(char* filename){
 	set_tab_label(*currentPage, label);
 }
 
-char* NotebookB::getFilename(){
+std::string NotebookB::getFilename() {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	return currentPage->getFilename();
 }
-
-
 
 void NotebookB::ajouterFeuillet() {
 	PageEditeurB* pageEditeurB = Gtk::manage(new PageEditeurB());
@@ -68,11 +64,9 @@ void NotebookB::ajouterFeuillet() {
 	set_current_page(page_num(*pageEditeurB));
 }
 
-
 int NotebookB::getNbPages() {
 	return pages().size();
 }
-
 
 int NotebookB::getPageSauvegardee() {
 	return ((PageEditeurB*)get_nth_page(get_current_page()))->getPageSauvegardee();
@@ -89,7 +83,7 @@ void NotebookB::fermerFeuillet() {
 	}
 }
 
-void NotebookB::insererSymbole(char * symbole) {
+void NotebookB::insererSymbole(const char * symbole) {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	currentPage->insererSymbole(symbole);
 }
@@ -108,5 +102,4 @@ void NotebookB::copy_clipboard(Glib::RefPtr<Gtk::Clipboard> clipboard) {
 	PageEditeurB* currentPage = (PageEditeurB*)get_nth_page(get_current_page());
 	currentPage->copy_clipboard(clipboard);
 }
-
 

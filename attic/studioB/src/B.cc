@@ -2,17 +2,31 @@
 //
 //
 
+#include <fcntl.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <termios.h>
+#include <unistd.h>
+#include <iostream>
+
 #include "B.h"
 #include "fenetre.h"
 
-B::B()
+B::B() :
+	fd_maitre(-1)
 {
-	tampon = Glib::ustring("");
+}
+
+B::~B() {
+	if (fd_maitre != -1) {
+		close(fd_maitre);
+	}
 }
 
 int B::initB ()
 {
-
 	int    fd_esclave;
 	struct termios termios_stdin;
 	struct termios termios_maitre;
@@ -27,6 +41,8 @@ int B::initB ()
 	nom_esclave = ptsname (fd_maitre);
 
 	tcgetattr (STDIN_FILENO, & termios_stdin);
+
+	int ret;
 
 	switch (fork ()) {
 		case -1 :
@@ -46,95 +62,84 @@ int B::initB ()
 			dup2 (fd_esclave, STDIN_FILENO);
 			dup2 (fd_esclave, STDOUT_FILENO);
 			dup2 (fd_esclave, STDERR_FILENO);
-			system ("startBB") ;
+			ret = system ("startBB");
+			if (ret == -1) {
+				perror("system");
+			}
 			break;
 		default :
-                        tcgetattr (fd_maitre, & termios_maitre);
+            tcgetattr (fd_maitre, & termios_maitre);
 			cfmakeraw (& termios_maitre);
 			tcsetattr (fd_maitre, TCSANOW, & termios_maitre);
 	}
-	return(0) ;
-
+	return(0);
 }
-
 
 char* B::lance ()
 {
-	char c, carlu ;
-	int i ;
-	char *temp=new char[4096];
-	int octetsLus ;
-
 	//init de B
 	if (initB() != 0) {
-		perror ("execute_atelierB") ;
-		exit (1) ;
+		perror ("execute_atelierB");
+		exit (1);
 	}
 
-	setbuf (stdout, NULL) ;
+	setbuf (stdout, NULL);
 
-	i = 0 ;
-	octetsLus = read(fd_maitre, &carlu, 1) ;
-	while (carlu != '>') {
-		//cout <<carlu;
-		temp[i] = carlu ;
-		i = i+1 ;
-		octetsLus = read(fd_maitre, &carlu, 1) ;
+	char carlu;
+	char *temp=new char[4096];
+
+	int octetsLus = read(fd_maitre, &carlu, 1);
+
+	if(octetsLus != -1) {
+		int i = 0;
+		while (carlu != '>') {
+			//cout <<carlu;
+			temp[i] = carlu;
+			i = i+1;
+			octetsLus = read(fd_maitre, &carlu, 1);
+		}
+		temp[i] = carlu; temp[i+1] = '\0' ;
 	}
-	temp[i] = carlu ; temp[i+1] = '\0' ;
 	return(temp);
 }
 	
-
-
-char* B::q()
+void B::q()
 {
-	static char* quit = "quit" ;
-	char c, carlu ;
-	int i ;
-	char *temp=new char[4096];
-	int octetsLus ;
+	static const char* quit = "quit";
+	char carlu;
+	char temp[4096];
+	int octetsLus;
 
-	write (fd_maitre, quit, strlen(quit)) ;
-	c = '\n' ;
-	write (fd_maitre, &c, 1) ;
+	write (fd_maitre, quit, strlen(quit));
+	write (fd_maitre, "\n", 1);
 
-	i = 0 ;
-	octetsLus = read(fd_maitre, &carlu, 1) ;
-
+	int i = 0;
+	octetsLus = read(fd_maitre, &carlu, 1);
 
 	while (carlu != ')') {
-		temp[i] = carlu ;
-		i = i+1 ;
-		octetsLus = read(fd_maitre, &carlu, 1) ;
+		temp[i] = carlu;
+		i = i+1;
+		octetsLus = read(fd_maitre, &carlu, 1);
 	}
 
-
-	temp[i] = carlu ; temp[i+1] = '\0' ;
-	return(temp);
-
+	temp[i] = carlu; temp[i+1] = '\0' ;
 }
 
-
-void B::execCmd ( Glib::ustring commande ){
-	char c ;
-	write (fd_maitre, commande.c_str(), commande.length()) ;
+void B::execCmd (const Glib::ustring& commande ) {
+	write (fd_maitre, commande.c_str(), commande.length());
 	if (commande.find('\n',0) == -1) {
-		c = '\n' ;
-		write (fd_maitre, &c, 1) ;
+		write (fd_maitre, "\n", 1);
 	}
 	litReponseB ('>');
 }
 
-char* B::execCmd ( const char* commande ){
-	char c ;
-	write (fd_maitre, commande, strlen(commande)) ;
-	c = '\n' ;
-	write (fd_maitre, &c, 1) ;
+char* B::execCmd (const char* commande) {
+	write (fd_maitre, commande, strlen(commande));
+	write (fd_maitre, "\n", 1);
 	litReponseB ('>');
 }
 
-SVector B::executeCommandeB ( Glib::ustring commande){
+SVector B::executeCommandeB ( const Glib::ustring& commande) {
 	char* p1=execCmd(commande.c_str());
 	SVector liste = split(tampon);
 
@@ -145,24 +150,23 @@ SVector B::executeCommandeB ( Glib::ustring commande){
    et la stocke dans la variable "tampon" */
 
 void B::litReponseB (char carFinal) {
-	int i;
-	char carlu ;
-	int octetsLus ;
-	char carprec=' ' ; // caract precedent
+	char carlu;
+	int octetsLus;
+	char carprec=' '; // caract precedent
 
-	octetsLus = read(fd_maitre, &carlu, 1) ;;
+	octetsLus = read(fd_maitre, &carlu, 1);;
 	tampon = "";
 	while (carlu != carFinal) {
-		tampon += carlu ;
+		tampon += carlu;
 		carprec=carlu;
-		octetsLus = read(fd_maitre, &carlu, 1) ;
+		octetsLus = read(fd_maitre, &carlu, 1);
 		if (carlu==carFinal && carprec=='-') carlu=' ';
 	}
-	tampon += carlu ;
+	tampon += carlu;
 	tampon += '\0';
 }
 
-bool B::erreurTrouve( Glib::ustring error ){
+bool B::erreurTrouve( const Glib::ustring& error ) {
 	return ( tampon.find( error ) !=-1 );
 }
 
@@ -185,7 +189,7 @@ int B::contientErreurs(SVector v) {
 }
 
 
-int B::erreurTrouve( Glib::ustring error, SVector vect){
+int B::erreurTrouve(const Glib::ustring& error, SVector vect) {
 	/*
 		retour =0 pas d'erreur
 		retour != 0 erreur(s)
@@ -202,39 +206,36 @@ int B::erreurTrouve( Glib::ustring error, SVector vect){
 
 /* Recupere le nom des repertoires de travail d'un projet */
 /*
-void B::initDirectory( Glib::ustring nomP, Glib::ustring* BDP, Glib::ustring* Lang ){
+void B::initDirectory(const Glib::ustring& nomP, Glib::ustring* BDP, Glib::ustring* Lang ) {
 
 	executeCommandeB( "infos_project "+nomP );
 	SVector liste = split(tampon);
 	Glib::ustring ligne;
-	for (int i=0; i<liste.size()-1; i++){
+	for (int i=0; i<liste.size()-1; i++) {
 		ligne = liste[i];
-		if ( ligne.find( "Database" , 0)>=0 ){
+		if ( ligne.find( "Database" , 0)>=0 ) {
 			ligne.erase(0,ligne.find_first_of('/',0));
 			*BDP = ligne;
 		}
-		if ( ligne.find( "Translation" , 0)>=0 ){
+		if ( ligne.find( "Translation" , 0)>=0 ) {
 			ligne.erase(0,ligne.find_first_of('/',0));
 			*Lang = ligne;
 		}
 	}
 }
 */
-SVector B::infosProject( Glib::ustring nomP) {
+SVector B::infosProject( const Glib::ustring& nomP) {
 	return executeCommandeB( "infos_project "+nomP );
 }
 
-void B::openProject( Glib::ustring nProjet) {
+void B::openProject(const Glib::ustring& nProjet) {
 	executeCommandeB( "open_project "+nProjet );
 	//initDirectory( nProjet, BDP, Lang );
 }
 
-
 void B::closeProject ( void ) {
 	execCmd("close_project");
 }
-
-
 
 /**SVector
 	Retour : SVector contenant la liste des projets
@@ -245,7 +246,7 @@ SVector B::showProjectsList () {
 	SVector liste = split(tampon);
 	int n = liste.size()-4;
 	Glib::ustring nom;
-	for ( int i=4; i<n; i++ ){
+	for ( int i=4; i<n; i++ ) {
 		nom = stripWhiteSpace(liste[i]);
 		if ( !( nom.empty() ) ) {
 			result.push_back(nom);
@@ -253,26 +254,24 @@ SVector B::showProjectsList () {
 	}
 	return result;
 }
-
  
-SVector B::createProject( Glib::ustring nP ){
+SVector B::createProject( const Glib::ustring& nP ) {
 	return executeCommandeB("create_project "+nP);
 }
 
-
-SVector B::removeProject ( Glib::ustring nP ) {
+SVector B::removeProject ( const Glib::ustring& nP ) {
 	return executeCommandeB("remove_project "+nP);
 }
 
-SVector B::removeLibraries ( Glib::ustring nProject, Glib::ustring nLib) {
+SVector B::removeLibraries (const Glib::ustring& nProject, const Glib::ustring& nLib) {
 	return executeCommandeB( "remove_project_lib "+nProject+" "+nLib );
 }
 
-SVector B::addLibraries ( Glib::ustring nProject, Glib::ustring nLib) {
+SVector B::addLibraries (const Glib::ustring& nProject, const Glib::ustring& nLib) {
 	return executeCommandeB( "add_project_lib "+nProject+" "+nLib );
 }
 
-SVector B::showAllLibraries( Glib::ustring nProjet ){
+SVector B::showAllLibraries(const Glib::ustring& nProjet ) {
 
   //listAllLib->clear();// vide la liste de toutes les librairies
 	SVector liste = executeCommandeB( "show_project_libs_list "+nProjet );
@@ -280,7 +279,7 @@ SVector B::showAllLibraries( Glib::ustring nProjet ){
 	SVector result;
 	int n = liste.size()-3;
 	Glib::ustring nom;
-	for ( int i=3; i<n; i++ ){
+	for ( int i=3; i<n; i++ ) {
 		nom = stripWhiteSpace(liste[i]);
 		if ( !( nom.empty() ) ) {
 			result.push_back(nom);
@@ -289,26 +288,24 @@ SVector B::showAllLibraries( Glib::ustring nProjet ){
 	return result;
 }
 
-
-SVector B::addComponent ( Glib::ustring nD, Glib::ustring nF ){
+SVector B::addComponent (const Glib::ustring& nD, const Glib::ustring& nF ) {
 	executeCommandeB( "change_directory "+nD );
 	executeCommandeB( "list_sources_b " );
 	return executeCommandeB( "add_file "+nF );
 }
 
-
-SVector B::removeComponent( Glib::ustring nC ) {
-	return executeCommandeB( "remove_component "+nC );
+SVector B::removeComponent(const Glib::ustring& nC ) {
+	return executeCommandeB( "remove_component " + nC );
 }
 
-SVector B::showAllMachines( Glib::ustring nProjet ){
+SVector B::showAllMachines(const Glib::ustring& nProjet ) {
 	SVector liste = executeCommandeB( "show_machines_list 1 1 0 0");
 	// parametres pour sml : propres=1 machines=1 rafinements=0 implementations=0 nom_de_fichiers=*
 	//execCmd( "show_projects_list" );
 	SVector result;
 	int n = liste.size()-4;
 	Glib::ustring nom;
-	for ( int i=3; i<n; i++ ){
+	for ( int i=3; i<n; i++ ) {
 		nom = stripWhiteSpace(liste[i]);
 		if ( !( nom.empty() ) ) {
 			result.push_back(nom);
@@ -317,15 +314,14 @@ SVector B::showAllMachines( Glib::ustring nProjet ){
 	return result;
 }
 
-
-SVector B::showAllImplementations( Glib::ustring nProjet ){
+SVector B::showAllImplementations(const Glib::ustring& nProjet ) {
 	SVector liste = executeCommandeB( "show_machines_list 0 0 0 1");
 	// parametres pour sml : propres=1 machines=0 rafinements=0 implementations=1 nom_de_fichiers=*
 	//execCmd( "show_projects_list" );
 	SVector result;
 	int n = liste.size()-4;
 	Glib::ustring nom;
-	for ( int i=3; i<n; i++ ){
+	for ( int i=3; i<n; i++ ) {
 		nom = stripWhiteSpace(liste[i]);
 		if ( !( nom.empty() ) ) {
 			result.push_back(nom);
@@ -334,14 +330,14 @@ SVector B::showAllImplementations( Glib::ustring nProjet ){
 	return result;
 }
 
-SVector B::showAllRafinements( Glib::ustring nProjet ){
+SVector B::showAllRafinements(const Glib::ustring& nProjet ) {
 	SVector liste = executeCommandeB( "show_machines_list 0 0 1 0");
 	// parametres pour sml : propres=1 machines=0 rafinements=1 implementations=0 nom_de_fichiers=*
 	//execCmd( "show_projects_list" );
 	SVector result;
 	int n = liste.size()-4;
 	Glib::ustring nom;
-	for ( int i=3; i<n; i++ ){
+	for ( int i=3; i<n; i++ ) {
 		nom = stripWhiteSpace(liste[i]);
 		if ( !( nom.empty() ) ) {
 			result.push_back(nom);
@@ -350,23 +346,23 @@ SVector B::showAllRafinements( Glib::ustring nProjet ){
 	return result;
 }
 
-SVector B::typeChecking ( Glib::ustring cO ){
+SVector B::typeChecking (const Glib::ustring& cO ) {
 	return executeCommandeB( "typecheck " + cO );
 }
 
-SVector B::showObligationsPreuve ( Glib::ustring cO ){
+SVector B::showObligationsPreuve (const Glib::ustring& cO ) {
 	return executeCommandeB( "po_view " + cO );
 }
 
-SVector B::prove ( Glib::ustring cO, Glib::ustring force ){
+SVector B::prove (const Glib::ustring& cO,const Glib::ustring& force ) {
 	return executeCommandeB( "prove " + cO + " " + force);
 }
 
-SVector B::infosComposant( Glib::ustring nomC) {
+SVector B::infosComposant(const Glib::ustring& nomC) {
 	return executeCommandeB( "infos_component "+nomC );
 }
 
-Glib::ustring B::findLocation( Glib::ustring nomC) {
+Glib::ustring B::findLocation(const Glib::ustring& nomC) {
 	SVector vect = executeCommandeB( "infos_component "+nomC );
 	Glib::ustring result = "";
 	for (int i = 0; i < vect.size(); i++) {
@@ -377,33 +373,32 @@ Glib::ustring B::findLocation( Glib::ustring nomC) {
 	return result;
 }
 
-SVector B::enableDependence(){
+SVector B::enableDependence() {
 	return executeCommandeB( "enable_dependence_mode" );
 }
 
-
-SVector B::disableDependence(){
+SVector B::disableDependence() {
 	return executeCommandeB( "disable_dependence_mode" );
 }
 
-SVector B::addProjectUser( Glib::ustring nomP, Glib::ustring nomU ){
+SVector B::addProjectUser(const Glib::ustring& nomP, const Glib::ustring& nomU ) {
 	return executeCommandeB( "add_project_user " + nomP + " " + nomU );
 }
 
-SVector B::addProjectReader ( Glib::ustring nomP, Glib::ustring nomR ){
+SVector B::addProjectReader(const Glib::ustring& nomP, const Glib::ustring& nomR ) {
 	return executeCommandeB( "add_project_reader " + nomP + " " + nomR );
 }
 
-SVector B::removeProjectUser( Glib::ustring nomP, Glib::ustring nomU ){
-	return executeCommandeB(  "remove_project_user " + nomP + " " + nomU );
+SVector B::removeProjectUser(const Glib::ustring& nomP, const Glib::ustring& nomU ) {
+	return executeCommandeB( "remove_project_user " + nomP + " " + nomU );
 }
 
-SVector B::showAllProjectUsers( Glib::ustring nomP ){
+SVector B::showAllProjectUsers(const Glib::ustring& nomP ) {
 	SVector liste = executeCommandeB( "show_project_users_list " + nomP );
 	SVector result;
 	int n = liste.size()-4;
 	Glib::ustring nom;
-	for ( int i=3; i<n; i++ ){
+	for ( int i=3; i<n; i++ ) {
 		nom = stripWhiteSpace(liste[i]);
 		if ( !( nom.empty() ) ) {
 			result.push_back(nom);
@@ -412,12 +407,12 @@ SVector B::showAllProjectUsers( Glib::ustring nomP ){
 	return result;
 }
 
-SVector B::showAllProjectReaders( Glib::ustring nomP ){
+SVector B::showAllProjectReaders(const Glib::ustring& nomP ) {
 	SVector liste = executeCommandeB( "show_project_readers_list " + nomP );
 	SVector result;
 	int n = liste.size()-4;
 	Glib::ustring nom;
-	for ( int i=3; i<n; i++ ){
+	for ( int i=3; i<n; i++ ) {
 		nom = stripWhiteSpace(liste[i]);
 		if ( !( nom.empty() ) ) {
 			result.push_back(nom);
@@ -426,14 +421,14 @@ SVector B::showAllProjectReaders( Glib::ustring nomP ){
 	return result;
 }
 
-SVector B::bOCheck( Glib::ustring nomC ){
-	return executeCommandeB(  "b0check " + nomC );
+SVector B::bOCheck(const Glib::ustring& nomC ) {
+	return executeCommandeB( "b0check " + nomC );
 }
 
-SVector B::pOGenerate( Glib::ustring nomC, Glib::ustring way ){
-	return executeCommandeB(  "pogenerate " + nomC + " " + way );
+SVector B::pOGenerate(const Glib::ustring& nomC,const Glib::ustring& way ) {
+	return executeCommandeB( "pogenerate " + nomC + " " + way );
 }
 
-SVector B::showComposantStatut( Glib::ustring nomC ) {
-	return executeCommandeB(  "status " + nomC );
+SVector B::showComposantStatut(const Glib::ustring& nomC ) {
+	return executeCommandeB( "status " + nomC );
 }
