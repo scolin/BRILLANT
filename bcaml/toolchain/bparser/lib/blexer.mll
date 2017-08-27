@@ -344,6 +344,7 @@ rule token = parse
 		  r
 		}
   | "/*"        {reset_contextual_lexeme lexbuf 2; comment lexbuf}
+  | "//"        {reset_contextual_lexeme lexbuf 2; one_line_comment lexbuf}
   | "\""        {reset_contextual_lexeme lexbuf 1; string lexbuf}
   | "'"         {B_quote(get lexbuf)}
   | "=="        {B_double_equal(get lexbuf)}
@@ -439,6 +440,13 @@ and comment = parse
   | '\n'      {advance_contextual_lexeme lexbuf; count_new_line lexbuf; comment lexbuf}
   | "*/"      {B_comment(get_contextual_lexeme lexbuf 2)}
   | eof       {Error.error "unterminated comment"}
+
+and one_line_comment = parse
+  | [^ '\r' '\n']  {advance_contextual_lexeme lexbuf; one_line_comment lexbuf}
+  | "\r\n"         {B_comment(get_contextual_lexeme lexbuf 2)}
+  | '\r'           {advance_contextual_lexeme lexbuf; one_line_comment lexbuf}
+  | '\n'           {B_comment(get_contextual_lexeme lexbuf 1)}
+  | eof            {B_comment(get_contextual_lexeme lexbuf 0)}
 
 and string = parse
   | [^ '"' '\n']+ {advance_contextual_lexeme lexbuf; string lexbuf}
