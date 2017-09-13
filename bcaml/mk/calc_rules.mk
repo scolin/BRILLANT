@@ -39,23 +39,22 @@ $(foreach f,$(DMLNOMLI_$(d)),$(eval $(call cmicmo,$(f))))
 ML_$(d):=$(INIT_ML_$(d))
 MLI_$(d):=$(INIT_MLI_$(d))
 
-CMO_$(d):=$(ML_$(d):.ml=.cmo)
-CMI_$(d):=$(sort $(ML_$(d):.ml=.cmi) $(MLI_$(d):.mli=.cmi)) # To remove duplicates
-CMX_$(d):=$(ML_$(d):.ml=.cmx)
-O_$(d):=$(ML_$(d):.ml=.o)
+CMO_$(d):=$(patsubst %.ml,%.cmo,$(ML_$(d)))
+CMI_$(d):=$(sort $(patsubst %.ml,%.cmi,($ML_$(d)) $(patsubst %.mli,%.cmi,$(MLI_$(d))))) # To remove duplicates
+CMX_$(d):=$(patsubst %.ml,%.cmx,$(ML_$(d)))
+O_$(d):=$(patsubst %.ml,%.o,$(ML_$(d)))
 
 DML_$(d):=$(foreach file,$(ML_$(d)),$(d)/$(file))
 DMLI_$(d):=$(foreach file,$(MLI_$(d)),$(d)/$(file))
 
-DCMO_$(d):=$(DML_$(d):.ml=.cmo)
-DCMI_$(d):=$(sort $(DML_$(d):.ml=.cmi) $(DMLI_$(d):.mli=.cmi)) # To remove duplicates
-DCMX_$(d):=$(DML_$(d):.ml=.cmx)
-DO_$(d):=$(DML_$(d):.ml=.o)
+DCMO_$(d):=$(patsubst %.ml,%.cmo,$(DML_$(d)))
+DCMI_$(d):=$(sort $(patsubst %.ml,%.cmi,$(DML_$(d))) $(patsubst %.mli,%.cmi,$(DMLI_$(d)))) # To remove duplicates
+DCMX_$(d):=$(patsubst %.ml,%.cmx,$(DML_$(d)))
+DO_$(d):=$(patsubst %.ml,%.o,$(DML_$(d)))
 
 CLEAN_$(d):=$(DCMO_$(d)) $(DCMI_$(d)) $(DCMX_$(d)) $(DO_$(d)) \
  $(foreach file,$(MLMLY_$(d)) $(MLIMLY_$(d)) $(MLMLL_$(d)),$(d)/$(file)) \
  $(d)/depend.mk $(d)/TAGS
-
 
 byte_deps_$(d):=$(foreach dep,$(DEPS_$(d)),$(if $(MAKELIB_$(PATH_TO_$(dep))),$(PATH_TO_$(dep))/lib$(dep).cma,$(DCMO_$(PATH_TO_$(dep)))))
 nati_deps_$(d):=$(foreach dep,$(DEPS_$(d)),$(if $(MAKELIB_$(PATH_TO_$(dep))),$(PATH_TO_$(dep))/lib$(dep).cmxa $(PATH_TO_$(dep))/lib$(dep).a,$(DCMX_$(PATH_TO_$(dep)))))
@@ -72,6 +71,10 @@ $(DCMO_$(d)): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 $(DCMX_$(d)): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 $(d)/TAGS: INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 
+$(d)/depend.mk: NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
+$(DCMO_$(d)): NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
+$(DCMX_$(d)): NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
+$(d)/TAGS: NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
 
 ifneq ($(strip $(NAME_$(d))),)
 
@@ -198,8 +201,8 @@ ifneq ($(strip $(NAME_$(d))),)
 SHORTNAME_$(d):=$(NAME_$(d))
 DISPLAYNAME_$(d):=$(NAME_$(d))
 else
-SHORTNAME_$(d):=$(if $(subst $(TOP),,$(d)),$(subst /,_,$(subst $(TOP)/,,$(d))),$(notdir $(TOP)))
-DISPLAYNAME_$(d):=$(if $(subst $(TOP),,$(d)),$(subst $(TOP)/,,$(d)),$(notdir $(TOP)))
+SHORTNAME_$(d):=$(if $(subst $(TOP),,$(subst \:,:,$(d))),$(subst /,_,$(subst $(TOP)/,,$(subst \:,:,$(d)))),$(notdir $(TOP)))
+DISPLAYNAME_$(d):=$(if $(subst $(TOP),,$(subst \:,:,$(d))),$(subst $(TOP)/,,$(subst \:,:,$(d))),$(notdir $(TOP)))
 endif
 
 .PHONY: all_dir_$(d) local_dir_$(d)
@@ -344,7 +347,7 @@ $(d)/TAGS: $(DMLI_$(d)) $(DML_$(d))
 
 all_clean_$(d): local_clean_$(d) $(call subdirs_var,all_clean,$(d))
 local_clean_$(d):
-	$(call echo_cmd,$(bold),CLEAN $(SHORTNAME_$(subst local_clean_,,$@)))rm -f $(CLEAN_$(subst local_clean_,,$@)) && \
+	$(call echo_cmd,$(bold),CLEAN $(SHORTNAME_$(subst :,\:,$(subst local_clean_,,$@))))rm -f $(CLEAN_$(subst :,\:,$(subst local_clean_,,$@))) && \
 	rm -rf $(subst local_clean_,,$@)/doc_tex && \
 	rm -rf $(subst local_clean_,,$@)/doc_html
 
@@ -360,3 +363,4 @@ endif
 
 PATH_DEPS_$(d):=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
 DEPENDS_ON_$(d):=$(sort $(DEPENDS_ON_$(d)) $(foreach pdep,$(PATH_DEPS_$(d)),$(DEPENDS_ON_$(pdep))))
+

@@ -1,11 +1,11 @@
 
 SHELL := /bin/bash
-RUNDIR := $(shell pwd)
+RUNDIR := $(shell cygpath -m $$PWD)
 ifndef TOP
 TOP := $(shell rd=$(RUNDIR); top=$$rd; \
                until [ -r $$top/Rules.top ]; do \
                  oldtop=$$top; \
-                 cd ..; top=`pwd`; \
+                 cd ..; top=`cygpath -m $$PWD`; \
                  if [ $$oldtop = $$top ]; then \
                    top=$$rd; break; \
                  fi; \
@@ -20,9 +20,9 @@ include $(MK)/conf.mk
 
 define generate_top_targets
 .PHONY: local_$(1) sub_$(1) full_$(1)
-local_$(1): local_$(1)_$(RUNDIR)
-sub_$(1): all_$(1)_$(RUNDIR)
-full_$(1): all_$(1)_$(TOP)
+local_$(1): local_$(1)_$(subst :,\:,$(RUNDIR))
+sub_$(1): all_$(1)_$(subst :,\:,$(RUNDIR))
+full_$(1): all_$(1)_$(subst :,\:,$(TOP))
 endef
 
 generic_targets:=dir \
@@ -49,14 +49,14 @@ include $(MK)/generic_rules.mk
 define finally_include
 # We add the "-" to avoid error messages, but they should still be
 # remade normally
--include $(1)
+-include $(subst \:,:,$(1))
 endef
 
 ifneq ($(filter local_clean_% sub_clean_% full_clean_% local_clean sub_clean full_clean clean,$(MAKECMDGOALS)),)
 # Do nothing = do not include depend.mk if we are cleaning
 else ifeq ($(filter full_%,$(MAKECMDGOALS)),)
 # We are doing something, in a local directory
-$(foreach d,$(DEPENDS_ON_$(RUNDIR)),$(eval $(call finally_include,$(d))))
+$(foreach d,$(DEPENDS_ON_$(subst :,\:,$(RUNDIR))),$(eval $(call finally_include,$(d))))
 else
 # We are doing something for the full sources
 $(foreach d,$(DEPENDS_ON_$(TOP)),$(eval $(call finally_include,$(d))))
