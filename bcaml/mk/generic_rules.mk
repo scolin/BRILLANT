@@ -35,5 +35,4 @@
 	$(call echo_cmd,$(bold),DEP $(@D))cd $(TOP) && ocamldep -slash -I $(@D) $(INCLUDES) $(DMLI_$(subst :,\:,$(@D))) $(DML_$(subst :,\:,$(@D))) >$@
 
 %TAGS:
-	$(call echo_cmd,$(bold),TAG $(@D))cd $(TOP) && otags -o $@ -I $(@D) $(INCLUDES) $(DMLI_$(@D)) $(DML_$(@D))
-	cd $(TOP) && otags -o $@ -I $(@D) $(INCLUDES) $(DMLI_$(@D)) $(DML_$(@D))
+	$(call echo_cmd,$(bold),TAG $(@D))cd $(TOP) && otags -o $@ $(DMLI_$(subst :,\:,$(@D))) $(DSTRICT_ML_$(subst :,\:,$(@D)))

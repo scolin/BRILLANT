@@ -12,6 +12,8 @@ $(foreach sd,$(SUBDIRS),$(eval $(call include_subdir_rules,$(sd))))
 FULLSUBDIRS_$(d) := $(patsubst %/,%,$(addprefix $(d)/,$(SUBDIRS_$(d))))
 
 INIT_ML_$(d):=$(filter-out %.mli, $(FILES_$(d)))
+# Needed for otags who does not like *.ml files from *.mll or *.mly because of line directives in them
+STRICT_ML_$(d):=$(filter-out %.mll %.mly,$(INIT_ML_$(d)))
 INIT_ML_$(d):=$(patsubst %.mly, %.ml, $(INIT_ML_$(d)))
 INIT_ML_$(d):=$(patsubst %.mll, %.ml, $(INIT_ML_$(d)))
 
@@ -45,6 +47,7 @@ CMX_$(d):=$(patsubst %.ml,%.cmx,$(ML_$(d)))
 O_$(d):=$(patsubst %.ml,%.o,$(ML_$(d)))
 
 DML_$(d):=$(foreach file,$(ML_$(d)),$(d)/$(file))
+DSTRICT_ML_$(d):=$(foreach file,$(STRICT_ML_$(d)),$(d)/$(file))
 DMLI_$(d):=$(foreach file,$(MLI_$(d)),$(d)/$(file))
 
 DCMO_$(d):=$(patsubst %.ml,%.cmo,$(DML_$(d)))
