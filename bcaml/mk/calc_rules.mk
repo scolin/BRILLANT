@@ -74,11 +74,6 @@ $(DCMO_$(d)): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 $(DCMX_$(d)): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 $(d)/TAGS: INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 
-$(d)/depend.mk: NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
-$(DCMO_$(d)): NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
-$(DCMX_$(d)): NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
-$(d)/TAGS: NOINCLUDES:=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
-
 ifneq ($(strip $(NAME_$(d))),)
 
 $(d)/lib$(NAME).cma: $(filter %.cmo,$(byte_deps_$(d))) $(DCMO_$(d))
