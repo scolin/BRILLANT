@@ -1,5 +1,9 @@
 
+NATIVEWIN := $(shell echo "print_endline (string_of_bool Sys.win32)" | ocaml -stdin)
+
 SHELL := /bin/bash
+ifeq ($(strip $(NATIVEWIN)),true)
+$(info Native Windows compilation detected)
 RUNDIR := $(shell cygpath -m $$PWD)
 ifndef TOP
 TOP := $(shell rd=$(RUNDIR); top=$$rd; \
@@ -12,12 +16,31 @@ TOP := $(shell rd=$(RUNDIR); top=$$rd; \
                done; \
                echo $$top)
 endif
+escolon=$(subst :,\:,$(1))
+unescolon=$(subst \:,:,$(1))
+else
+$(info Unix-like (Linux, pure cygwin, etc) compilation detected)
+RUNDIR := $(shell echo $$PWD)
+ifndef TOP
+TOP := $(shell rd=$(RUNDIR); top=$$rd; \
+               until [ -r $$top/Rules.top ]; do \
+                 oldtop=$$top; \
+                 cd ..; top=$$PWD; \
+                 if [ $$oldtop = $$top ]; then \
+                   top=$$rd; break; \
+                 fi; \
+               done; \
+               echo $$top)
+endif
+# We keep escaping only for native Windows compilation:
+# we still want to detect colon problems on e.g. Linux
+escolon=$(1)
+unescolon=$(1)
+endif
 
 MK := $(TOP)/mk
 include $(MK)/conf.mk
 
-escolon=$(subst :,\:,$(1))
-unescolon=$(subst \:,:,$(1))
 
 .DEFAULT_GOAL := sub_dir
 
