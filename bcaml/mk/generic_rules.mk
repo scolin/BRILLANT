@@ -21,10 +21,10 @@
 	$(call echo_cmd,$(cyan),CMXA $(SHORTNAME_$(@D)): $(@F))ocamlopt -a -o $@ -I $(@D) $(INCLUDES) $(FLAGS) $^
 
 %.byte:
-	$(call echo_cmd,$(green),BYTE $(SHORTNAME_$(@D)): $(@F))ocamlc -o $@ -I $(@D) $(INCLUDES) $(foreach dep,$(EXTRADEPS_$(subst :,\:,$(@D))),$(dep).cma)  $(filter %.cma %.cmo, $^)
+	$(call echo_cmd,$(green),BYTE $(SHORTNAME_$(@D)): $(@F))ocamlc -o $@ -I $(@D) $(INCLUDES) $(foreach dep,$(EXTRADEPS_$(call escolon,$(@D))),$(dep).cma)  $(filter %.cma %.cmo, $^)
 
 %.native:
-	$(call echo_cmd,$(green),NATIVE $(SHORTNAME_$(@D)): $(@F))ocamlopt -o $@ -I $(@D) $(INCLUDES) $(foreach dep,$(EXTRADEPS_$(subst :,\:,$(@D))),$(dep).cmxa)  $(filter %.cmxa %.cmx, $^)
+	$(call echo_cmd,$(green),NATIVE $(SHORTNAME_$(@D)): $(@F))ocamlopt -o $@ -I $(@D) $(INCLUDES) $(foreach dep,$(EXTRADEPS_$(call escolon,$(@D))),$(dep).cmxa)  $(filter %.cmxa %.cmx, $^)
 
 # We have to cd elsewhere because even with absolute paths, ocamldep
 # insists on removing the path if some files are in the same directory
@@ -32,7 +32,7 @@
 # of the project with a depend.mk where some absolute directories are
 # missing
 %depend.mk:
-	$(call echo_cmd,$(bold),DEP $(@D))cd $(TOP) && ocamldep -slash -I $(@D) $(INCLUDES) $(DMLI_$(subst :,\:,$(@D))) $(DML_$(subst :,\:,$(@D))) >$@
+	$(call echo_cmd,$(bold),DEP $(@D))cd $(TOP) && ocamldep -slash -I $(@D) $(INCLUDES) $(DMLI_$(call escolon,$(@D))) $(DML_$(call escolon,$(@D))) >$@
 
 %TAGS:
-	$(call echo_cmd,$(bold),TAG $(@D))cd $(TOP) && otags -o $@ $(DMLI_$(subst :,\:,$(@D))) $(DSTRICT_ML_$(subst :,\:,$(@D)))
+	$(call echo_cmd,$(bold),TAG $(@D))cd $(TOP) && otags -o $@ $(DMLI_$(call escolon,$(@D))) $(DSTRICT_ML_$(call escolon,$(@D)))

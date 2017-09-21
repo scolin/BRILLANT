@@ -16,19 +16,22 @@ endif
 MK := $(TOP)/mk
 include $(MK)/conf.mk
 
+escolon=$(subst :,\:,$(1))
+unescolon=$(subst \:,:,$(1))
+
 .DEFAULT_GOAL := sub_dir
 
 define generate_top_targets
 .PHONY: local_$(1) sub_$(1) full_$(1)
-local_$(1): local_$(1)_$(subst :,\:,$(RUNDIR))
-sub_$(1): all_$(1)_$(subst :,\:,$(RUNDIR))
-full_$(1): all_$(1)_$(subst :,\:,$(TOP))
+local_$(1): local_$(1)_$(call escolon,$(RUNDIR))
+sub_$(1): all_$(1)_$(call escolon,$(RUNDIR))
+full_$(1): all_$(1)_$(call escolon,$(TOP))
 endef
 
 generic_targets:=dir \
   install_byte install_nati \
   uninstall_byte uninstall_nati \
-  tex dvi ps pdf \
+  tex dvi ps pdf html \
   install_dvi uninstall_dvi \
   install_ps uninstall_ps \
   install_pdf uninstall_pdf \
@@ -49,14 +52,14 @@ include $(MK)/generic_rules.mk
 define finally_include
 # We add the "-" to avoid error messages, but they should still be
 # remade normally
--include $(subst \:,:,$(1))
+-include $(call unescolon,$(1))
 endef
 
 ifneq ($(filter local_clean_% sub_clean_% full_clean_% local_clean sub_clean full_clean clean,$(MAKECMDGOALS)),)
 # Do nothing = do not include depend.mk if we are cleaning
 else ifeq ($(filter full_%,$(MAKECMDGOALS)),)
 # We are doing something, in a local directory
-$(foreach d,$(DEPENDS_ON_$(subst :,\:,$(RUNDIR))),$(eval $(call finally_include,$(d))))
+$(foreach d,$(DEPENDS_ON_$(call escolon,$(RUNDIR))),$(eval $(call finally_include,$(d))))
 else
 # We are doing something for the full sources
 $(foreach d,$(DEPENDS_ON_$(TOP)),$(eval $(call finally_include,$(d))))
