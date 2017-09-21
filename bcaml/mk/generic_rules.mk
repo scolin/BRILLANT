@@ -18,7 +18,7 @@
 	$(call echo_cmd,$(cyan),CMA $(SHORTNAME_$(@D)): $(@F))ocamlc -a -o $@ -I $(@D) $(INCLUDES) $(FLAGS) $^
 
 %.cmxa %.a:
-	$(call echo_cmd,$(cyan),CMXA $(SHORTNAME_$(@D)): $(@F))ocamlopt -a -o $@ -I $(@D) $(INCLUDES) $(FLAGS) $^
+	$(call echo_cmd,$(cyan),CMXA $(SHORTNAME_$(@D)): $(@F))ocamlopt -a -o $*.cmxa -I $(@D) $(INCLUDES) $(FLAGS) $^
 
 %.byte:
 	$(call echo_cmd,$(green),BYTE $(SHORTNAME_$(@D)): $(@F))ocamlc -o $@ -I $(@D) $(INCLUDES) $(foreach dep,$(EXTRADEPS_$(call escolon,$(@D))),$(dep).cma)  $(filter %.cma %.cmo, $^)
