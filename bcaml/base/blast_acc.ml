@@ -15,6 +15,7 @@ open Modules
 
 exception Empty_tree
 exception Empty_list
+exception Not_a_refinement
 
 (*
   \section{Fonctions d'accès aux élements d'un arbre abstrait}
@@ -39,10 +40,10 @@ let get_amn_head_name (id,_) =
 
 let get_refined_name ast =
   match ast with
-  | Machine(_,_) -> raise (Invalid_argument "get_refined_name")
+  | Machine(_,_) -> raise Not_a_refinement
   | Refinement(_,r,_) -> r
   | Implementation(_,r,_) -> r
-  | EmptyTree -> raise (Invalid_argument "get_refined_name")
+  | EmptyTree -> raise Empty_tree
 	
 	
 let get_clause_list ast =

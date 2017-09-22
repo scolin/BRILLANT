@@ -315,7 +315,9 @@ let build_dependencies machine machines_list=
 
   let refined_id=
     try Some(Blast_acc.get_refined_name machine)
-    with Invalid_argument "get_refined_name" -> None
+    with
+      Blast_acc.Not_a_refinement
+    | Blast_acc.Empty_tree -> None
   in
 
   let build_edges mchname link linked_names=
