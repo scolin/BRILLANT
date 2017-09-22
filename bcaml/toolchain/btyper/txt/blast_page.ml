@@ -368,8 +368,8 @@ module Blast_page = struct
   let mk_ExprUn (_x1:Bbop.op1) (_x2:expr_ty) = 
      if 
       _x1 = Bbop.Tilde 
-      or _x1 = Bbop.Closure 
-      or _x1 = Bbop.ClosureOne 
+      || _x1 = Bbop.Closure 
+      || _x1 = Bbop.ClosureOne 
     then 
      mkClause (op1_name _x1) (mk_HBox[mk_expr _x2 ])
     else 
@@ -679,7 +679,7 @@ module Blast_page = struct
       let fullname =  (mk_Word(String.concat "." (prefixe@[n]))) in
       match t with
 	  Some ty ->
-	    (if  pr or !Options.prall 
+	    (if  pr || !Options.prall 
 	     then 
 	       (mkClause "IdTyped" 
 		  (mk_VBox 

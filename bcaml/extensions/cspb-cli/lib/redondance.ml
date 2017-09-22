@@ -71,7 +71,7 @@ and
           Variable.is_in_expr var_name expr
       in      
       let lst = List.map (trait_expr) expr_lst in
-      let b = List.fold_left (fun x->fun y->x or y) false lst in
+      let b = List.fold_left (fun x->fun y->x || y) false lst in
       b
     | Csptypes.Choice b_lst_lst             -> is_necessary_in_body_list var_name b_lst_lst
     | Csptypes.If (cond, b1_lst, b2_lst)    -> is_necessary_in_if var_name cond b1_lst b2_lst      
@@ -85,7 +85,7 @@ and
     else
       let lst = List.map (fun (_,x) -> x) param_lst in
       let lst1 = List.map (Variable.is_in_expr var_name) lst in
-      let b = List.fold_left (fun x->fun y-> x or y) false lst1 in
+      let b = List.fold_left (fun x->fun y-> x || y) false lst1 in
        (*
       if b then begin
         print_string ("\nIs necessary in " ^ name ^ " : "); 
@@ -97,7 +97,7 @@ and
 and
   is_necessary_in_expr_list var_name expr_lst =
     let lst = List.map (is_necessary_in_expr var_name) expr_lst in
-    List.fold_left (fun x->fun y-> x or y) false lst
+    List.fold_left (fun x->fun y-> x || y) false lst
     
 and
   is_necessary_in_expr var_name expr = match expr with
@@ -184,7 +184,7 @@ and
       (*print_string ("\n" ^ name ^ ": ");
       List.iter2 (fun x->fun y->print_string (y ^ " " ^ (string_of_bool x) ^ ", ")) lst2 lst1;
                                                 *)                                         
-      let b = List.fold_left (fun p q -> p or q) false lst2 in
+      let b = List.fold_left (fun p q -> p || q) false lst2 in
       if (b = false) then
         (*let t = print_string ("\nBỏ " ^ name) in t;*) []
       else

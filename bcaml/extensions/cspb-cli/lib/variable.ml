@@ -265,7 +265,7 @@ and
 and
   is_modify_in_expr_list var_name expr_lst =
     let lst = List.map (is_modify_in_expr var_name) expr_lst in
-    List.fold_left (fun x->fun y-> x or y) false lst
+    List.fold_left (fun x->fun y-> x || y) false lst
     
 and
   is_modify_in_expr var_name expr = match expr with

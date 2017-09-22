@@ -165,7 +165,7 @@ let env_id (Id(o,n,_,_) as id) =
   with Not_found -> 
     raise (Except.Undeclared ("identificateur non déclaré", id))
     
-let is_SET (Id(p,n,_,_)) = String.uppercase n = n
+let is_SET (Id(p,n,_,_)) = String.uppercase_ascii n = n
 
 
 

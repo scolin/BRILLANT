@@ -21,7 +21,7 @@
    * nhnghia
    * Les outils 
    *)
-let isExiste f lst = List.fold_right (fun x -> fun b -> (f x) or b) lst false
+let isExiste f lst = List.fold_right (fun x -> fun b -> (f x) || b) lst false
 ;;
 
 let list2string spc funx lst = 

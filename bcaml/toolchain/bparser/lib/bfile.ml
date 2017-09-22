@@ -37,8 +37,8 @@ let isBfile file =
   try
     let _ = Unix.stat file 
     in	
-      ( Filename.check_suffix file ".mch" or 
-	Filename.check_suffix file ".imp" or 
+      ( Filename.check_suffix file ".mch" ||
+	Filename.check_suffix file ".imp" || 
 	Filename.check_suffix file ".ref"
       ) 
   with
@@ -55,7 +55,7 @@ let rec listOfDirhandle dirhandle =
     try
       let h = Unix.readdir dirhandle
       in
-      if (h<>"." & h<>"..")
+      if (h<>"." && h<>"..")
       then (h :: dir dirhandle)
       else (dir dirhandle)
     with End_of_file -> []

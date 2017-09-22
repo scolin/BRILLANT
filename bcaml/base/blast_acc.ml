@@ -263,7 +263,7 @@ let replace_clause machine clause1 clause2=
 
 let sortClauses machine=
   let clauses=get_clause_list machine in
-  let newClauses=Sort.list (fun c1 c2 -> (clause_number c1) <= (clause_number c2)) clauses in
+  let newClauses = List.sort (fun c1 c2 -> (clause_number c1) - (clause_number c2)) clauses in
     match machine with
       | Machine(i,_) -> Machine(i, newClauses)
       | Refinement(i,r,_) -> Refinement(i, r, newClauses)
