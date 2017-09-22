@@ -12,6 +12,10 @@ open Blast_mk
 (* open Bbop *)
 open Modules
 
+
+exception Empty_tree
+exception Empty_list
+
 (*
   \section{Fonctions d'accès aux élements d'un arbre abstrait}
 *)
@@ -46,7 +50,7 @@ let get_clause_list ast =
   | Machine(_,l) -> l
   | Refinement(_,_,l) -> l
   | Implementation(_,_,l) -> l
-  | EmptyTree -> raise (Invalid_argument "get_clause_list")
+  | EmptyTree -> raise Empty_tree
 
 
 (* SC:let parList_to_idlist parlist= *)
@@ -103,64 +107,64 @@ let get_seen_mchids ast=
   try 
     Clause_acc.get_Sees (get_clause_list ast) 
   with 
-    Invalid_argument "get_clause_list" -> 
+    Empty_tree -> 
       raise (Invalid_argument "get_seen_id_list")
         
         
 let get_included_mchinsts ast=
   try 
     Clause_acc.get_Includes (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_included_mchinsts")
+  with Empty_tree -> 
+    raise Empty_list
       
 let get_included_mchids ast=
   try 
     fst (List.split (get_included_mchinsts ast))
-  with Invalid_argument "get_included_mchinsts" -> 
+  with Empty_list -> 
     raise (Invalid_argument "get_included_mchids")
   
 let get_used_mchids ast=
   try 
     Clause_acc.get_Uses (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
+  with Empty_tree -> 
     raise (Invalid_argument "get_used_mchids")
       
       
 let get_imported_mchinsts ast=
   try 
     Clause_acc.get_Imports (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_imported_mchinsts")
+  with Empty_tree -> 
+    raise Empty_list
       
 let get_imported_mchids ast=
   try 
     fst (List.split (get_imported_mchinsts ast))
-  with Invalid_argument "get_imported_mchinsts" -> 
+  with Empty_list -> 
     raise (Invalid_argument "get_imported_mchids")
       
 let get_extended_mchinsts ast=
   try 
     Clause_acc.get_Extends (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_extended_mchinsts")
+  with Empty_tree -> 
+    raise Empty_list
 
 let get_extended_mchids ast=
   try 
     fst (List.split (get_extended_mchinsts ast))
-  with Invalid_argument "get_extended_mchinsts" -> 
+  with Empty_list -> 
     raise (Invalid_argument "get_extended_mchids")
       
 let get_implementation_values ast=
   try 
     Clause_acc.get_Values (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
+  with Empty_tree -> 
     raise (Invalid_argument "get_implementation_values")
       
       
 let get_abstract_constants ast=
   try 
     Clause_acc.get_ConstantsAbstract (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
+  with Empty_tree -> 
     raise (Invalid_argument "get_abstract_constants")
 
       

@@ -328,7 +328,7 @@ let collect_Initialisation ast=
     let mchclauses=get_clause_list ast in
       get_Initialisation mchclauses
   with
-      Invalid_argument "get_clause_list"  
+      Blast_acc.Empty_tree  
     | Invalid_argument "get_Initialisation" -> raise Not_found
 
 
@@ -336,5 +336,5 @@ let collect_Operations ast=
   try 
     get_Operations (get_clause_list ast) 
   with
-      Invalid_argument "get_clause_list" -> []
+      Blast_acc.Empty_tree -> []
  *)

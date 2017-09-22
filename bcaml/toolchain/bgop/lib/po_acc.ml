@@ -132,7 +132,7 @@ let get_component comp ast=
   let mchclauses=
     try Blast_acc.get_clause_list ast 
     with
-      | Invalid_argument "get_clause_list" -> 
+      | Blast_acc.Empty_tree -> 
 	  invalid_arg ("get_component:" ^ (name_of comp))
       | err -> (Error.warning "get_component"; raise err)
   in
