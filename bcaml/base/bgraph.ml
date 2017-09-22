@@ -257,14 +257,14 @@ let choose graph =
   try
     Some(source (List.hd graph))
   with
-      Failure "hd" -> None
+      Failure _ -> None
 
 (* Chooses an edge in [graph] *)
 let choose_edge graph =
   try
     Some(List.hd graph)
   with
-      Failure "hd" -> None
+      Failure _ -> None
 
 
 (* Computes the (undirected) connected part of [graph] to which [node]

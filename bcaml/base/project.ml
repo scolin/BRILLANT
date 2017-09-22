@@ -64,7 +64,7 @@ let find_name proj name=
   in
     try
       List.hd (MachineSet.elements all_found)
-    with Failure "hd" -> raise Not_found
+    with Failure _ -> raise Not_found
 
 
 (* The id should correspond to the scoped one *)
@@ -76,7 +76,7 @@ let find proj id=
   in
     try
       List.hd (MachineSet.elements all_found)
-    with Failure "hd" -> raise Not_found
+    with Failure _ -> raise Not_found
 
 
 let get_project_id proj=
@@ -86,14 +86,14 @@ let get_project_id proj=
       fst (List.hd (MachineSet.elements proj.machines))
     else 
 	Bgraph.get_root_node proj.graph
-  with Failure "hd" -> invalid_arg "get_project_id"
+  with Failure _ -> invalid_arg "get_project_id"
 
 
 let get_root_machine proj=
   if proj.graph=Bgraph.emptyGraph
   then 
     try List.hd (MachineSet.elements proj.machines)
-    with Failure "hd" -> invalid_arg "get_root_machine"
+    with Failure _ -> invalid_arg "get_root_machine"
   else 
     let rootid=
       try 
@@ -615,7 +615,7 @@ let getRenamed proj mchid=
 	let renamed=Bgraph.target (List.hd renDeps) in
 	  find proj renamed
       with
-	  Failure "hd" -> invalid_arg "getRenamed"
+	  Failure _ -> invalid_arg "getRenamed"
   else invalid_arg "getRenamed"
 
 
