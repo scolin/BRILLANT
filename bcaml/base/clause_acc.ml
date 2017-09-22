@@ -61,7 +61,7 @@ let get_Initialisation cl =
     in
     mk_SubstSequence_from_list (List.rev l)
   with 
-      Invalid_argument "mk_SubstSequence_from_list" -> invalid_arg "get_Initialisation"
+      Blast_mk.Empty_list -> invalid_arg "get_Initialisation"
 
 let get_ConstantsConcrete cl =
   let l =

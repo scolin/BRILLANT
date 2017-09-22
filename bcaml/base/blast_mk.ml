@@ -71,14 +71,12 @@ let mk_SubstSequence_from_list substlist=
   
   let rec mkSSfl sl=
     match sl with
-    | [] -> raise Not_found
+    | [] -> raise Empty_list
     | subst::sltail ->
 	try SubstSequence(subst, (mkSSfl sltail)) with
-	  Not_found -> subst
+	  Empty_list -> subst
   in
-
-  try mkSSfl substlist with
-    Not_found -> raise (Invalid_argument "mk_SubstSequence_from_list")
+  mkSSfl substlist
 
 
 
@@ -86,14 +84,12 @@ let mk_SubstParallel_from_list substlist=
   
   let rec mkSPfl sl=
     match sl with
-    | [] -> raise Not_found
+    | [] -> raise Empty_list
     | subst::sltail ->
 	try SubstParallel(subst, (mkSPfl sltail)) with
-	  Not_found -> subst
+	  Empty_list -> subst
   in
-
-  try mkSPfl substlist with
-    Not_found -> raise (Invalid_argument "mkSubstParallel_from_list")
+  mkSPfl substlist
 
 
 let mk_SubstSelectbasic cond subst=
