@@ -14,7 +14,7 @@ let get_Constraints cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument ("mk_Conjunction") -> 
+  with Blast_mk.Empty_list ->
     raise (Invalid_argument "get_Constraints")
 
 
@@ -30,7 +30,7 @@ let get_Invariant cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument "mk_Conjunction" -> 
+  with Blast_mk.Empty_list ->
     raise (Invalid_argument "get_Invariant")
 
 
@@ -114,7 +114,7 @@ let get_Properties cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument ("mk_Conjunction") -> 
+  with Blast_mk.Empty_list ->
     raise (Invalid_argument "get_Properties")
 
 

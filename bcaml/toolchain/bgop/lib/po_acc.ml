@@ -152,8 +152,9 @@ let get_component comp ast=
 	| Assertions(_) -> 
 	    mk_Conjunction (Clause_acc.get_Assertions mchclauses)
       with
-	  Invalid_argument _ -> raise Not_found
-	| err -> (Error.warning ("(po_acc.get_component):" ^ (name_of comp)); raise err) 
+	Invalid_argument _ -> raise Not_found
+      | Blast_mk.Empty_list -> raise Not_found
+      | err -> (Error.warning ("(po_acc.get_component):" ^ (name_of comp)); raise err) 
 
 
 (* Hypothesis : the root machine of the project is the machine for the PO of
