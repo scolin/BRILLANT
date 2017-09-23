@@ -12,6 +12,8 @@ $(foreach sd,$(SUBDIRS),$(eval $(call include_subdir_rules,$(sd))))
 FULLSUBDIRS_$(d) := $(patsubst %/,%,$(addprefix $(d)/,$(SUBDIRS_$(d))))
 
 INIT_ML_$(d):=$(filter-out %.mli, $(FILES_$(d)))
+# Needed for otags who does not like *.ml files from *.mll or *.mly because of line directives in them
+STRICT_ML_$(d):=$(filter-out %.mll %.mly,$(INIT_ML_$(d)))
 INIT_ML_$(d):=$(patsubst %.mly, %.ml, $(INIT_ML_$(d)))
 INIT_ML_$(d):=$(patsubst %.mll, %.ml, $(INIT_ML_$(d)))
 
@@ -39,23 +41,23 @@ $(foreach f,$(DMLNOMLI_$(d)),$(eval $(call cmicmo,$(f))))
 ML_$(d):=$(INIT_ML_$(d))
 MLI_$(d):=$(INIT_MLI_$(d))
 
-CMO_$(d):=$(ML_$(d):.ml=.cmo)
-CMI_$(d):=$(sort $(ML_$(d):.ml=.cmi) $(MLI_$(d):.mli=.cmi)) # To remove duplicates
-CMX_$(d):=$(ML_$(d):.ml=.cmx)
-O_$(d):=$(ML_$(d):.ml=.o)
+CMO_$(d):=$(patsubst %.ml,%.cmo,$(ML_$(d)))
+CMI_$(d):=$(sort $(patsubst %.ml,%.cmi,($ML_$(d)) $(patsubst %.mli,%.cmi,$(MLI_$(d))))) # To remove duplicates
+CMX_$(d):=$(patsubst %.ml,%.cmx,$(ML_$(d)))
+O_$(d):=$(patsubst %.ml,%.o,$(ML_$(d)))
 
 DML_$(d):=$(foreach file,$(ML_$(d)),$(d)/$(file))
+DSTRICT_ML_$(d):=$(foreach file,$(STRICT_ML_$(d)),$(d)/$(file))
 DMLI_$(d):=$(foreach file,$(MLI_$(d)),$(d)/$(file))
 
-DCMO_$(d):=$(DML_$(d):.ml=.cmo)
-DCMI_$(d):=$(sort $(DML_$(d):.ml=.cmi) $(DMLI_$(d):.mli=.cmi)) # To remove duplicates
-DCMX_$(d):=$(DML_$(d):.ml=.cmx)
-DO_$(d):=$(DML_$(d):.ml=.o)
+DCMO_$(d):=$(patsubst %.ml,%.cmo,$(DML_$(d)))
+DCMI_$(d):=$(sort $(patsubst %.ml,%.cmi,$(DML_$(d))) $(patsubst %.mli,%.cmi,$(DMLI_$(d)))) # To remove duplicates
+DCMX_$(d):=$(patsubst %.ml,%.cmx,$(DML_$(d)))
+DO_$(d):=$(patsubst %.ml,%.o,$(DML_$(d)))
 
 CLEAN_$(d):=$(DCMO_$(d)) $(DCMI_$(d)) $(DCMX_$(d)) $(DO_$(d)) \
  $(foreach file,$(MLMLY_$(d)) $(MLIMLY_$(d)) $(MLMLL_$(d)),$(d)/$(file)) \
  $(d)/depend.mk $(d)/TAGS
-
 
 byte_deps_$(d):=$(foreach dep,$(DEPS_$(d)),$(if $(MAKELIB_$(PATH_TO_$(dep))),$(PATH_TO_$(dep))/lib$(dep).cma,$(DCMO_$(PATH_TO_$(dep)))))
 nati_deps_$(d):=$(foreach dep,$(DEPS_$(d)),$(if $(MAKELIB_$(PATH_TO_$(dep))),$(PATH_TO_$(dep))/lib$(dep).cmxa $(PATH_TO_$(dep))/lib$(dep).a,$(DCMX_$(PATH_TO_$(dep)))))
@@ -71,7 +73,6 @@ $(d)/depend.mk: INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 $(DCMO_$(d)): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 $(DCMX_$(d)): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 $(d)/TAGS: INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
-
 
 ifneq ($(strip $(NAME_$(d))),)
 
@@ -198,8 +199,8 @@ ifneq ($(strip $(NAME_$(d))),)
 SHORTNAME_$(d):=$(NAME_$(d))
 DISPLAYNAME_$(d):=$(NAME_$(d))
 else
-SHORTNAME_$(d):=$(if $(subst $(TOP),,$(d)),$(subst /,_,$(subst $(TOP)/,,$(d))),$(notdir $(TOP)))
-DISPLAYNAME_$(d):=$(if $(subst $(TOP),,$(d)),$(subst $(TOP)/,,$(d)),$(notdir $(TOP)))
+SHORTNAME_$(d):=$(if $(subst $(TOP),,$(call unescolon,$(d))),$(subst /,_,$(subst $(TOP)/,,$(call unescolon,$(d)))),$(notdir $(TOP)))
+DISPLAYNAME_$(d):=$(if $(subst $(TOP),,$(call unescolon,$(d))),$(subst $(TOP)/,,$(call unescolon,$(d))),$(notdir $(TOP)))
 endif
 
 .PHONY: all_dir_$(d) local_dir_$(d)
@@ -217,6 +218,7 @@ local_dir_$(d): $(TARGETS_$(d))
         local_dvi_$(d) \
         local_ps_$(d) \
         local_pdf_$(d) \
+        local_html_$(d) \
         local_install_dvi_$(d) \
         local_uninstall_dvi_$(d) \
         local_install_ps_$(d) \
@@ -235,31 +237,31 @@ local_tex_$(d): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 # the dependencies
 local_tex_$(d): $(DCMI_$(d)) $(DCMO_$(d))
 local_tex_$(d):
-	$(call echo_cmd,$(bold),TEX $(NAME_$(subst local_tex_,,$@)))cd $(subst local_tex_,,$@) && \
+	$(call echo_cmd,$(bold),TEX $(NAME_$(call escolon,$(subst local_tex_,,$@))))cd $(subst local_tex_,,$@) && \
 	mkdir -p doc_tex && \
-	ocamldoc -latex -d doc_tex -o doc_tex/$(NAME_$(subst local_tex_,,$@)).tex -I $(subst local_tex_,,$@) $(INCLUDES) $(DMLI_$(subst local_tex_,,$@)) $(DML_$(subst local_tex_,,$@))
+	ocamldoc -latex -d doc_tex -o doc_tex/$(NAME_$(call escolon,$(subst local_tex_,,$@))).tex -I $(subst local_tex_,,$@) $(INCLUDES) $(DMLI_$(call escolon,$(subst local_tex_,,$@))) $(DML_$(call escolon,$(subst local_tex_,,$@)))
 
 local_dvi_$(d): local_tex_$(d)
-	$(call echo_cmd,$(bold),DVI $(NAME_$(subst local_dvi_,,$@)))cd $(subst local_dvi_,,$@)/doc_tex && \
-	latex $(NAME_$(subst local_dvi_,,$@)) && \
-	latex $(NAME_$(subst local_dvi_,,$@))
+	$(call echo_cmd,$(bold),DVI $(NAME_$(call escolon,$(subst local_dvi_,,$@))))cd $(subst local_dvi_,,$@)/doc_tex && \
+	latex $(NAME_$(call escolon,$(subst local_dvi_,,$@))) && \
+	latex $(NAME_$(call escolon,$(subst local_dvi_,,$@)))
 
 local_ps_$(d): local_dvi_$(d)
-	$(call echo_cmd,$(bold),PS $(NAME_$(subst local_ps_,,$@)))cd $(subst local_ps_,,$@)/doc_tex && \
-	dvips -o $(NAME_$(subst local_ps_,,$@)).ps $(NAME_$(subst local_ps_,,$@)).dvi
+	$(call echo_cmd,$(bold),PS $(NAME_$(call escolon,$(subst local_ps_,,$@))))cd $(subst local_ps_,,$@)/doc_tex && \
+	dvips -o $(NAME_$(call escolon,$(subst local_ps_,,$@))).ps $(NAME_$(call escolon,$(subst local_ps_,,$@)).dvi
 
 local_pdf_$(d): local_tex_$(d)
-	$(call echo_cmd,$(bold),PDF $(NAME_$(subst local_pdf_,,$@)))cd $(subst local_pdf_,,$@)/doc_tex && \
-	pdflatex $(NAME_$(subst local_pdf_,,$@)) && \
-	pdflatex $(NAME_$(subst local_pdf_,,$@))
+	$(call echo_cmd,$(bold),PDF $(NAME_$(call escolon,$(subst local_pdf_,,$@))))cd $(subst local_pdf_,,$@)/doc_tex && \
+	pdflatex $(NAME_$(call escolon,$(subst local_pdf_,,$@))) && \
+	pdflatex $(NAME_$(call escolon,$(subst local_pdf_,,$@)))
 
 local_html_$(d): INCLUDES:=$(foreach dep,$(DEPS_$(d)),-I $(PATH_TO_$(dep)))
 # Same remark about the *.cmo as for local_tex_$(d)
 local_html_$(d): $(DCMI_$(d)) $(DCMO_$(d))
 local_html_$(d):
-	$(call echo_cmd,$(bold),HTML $(NAME_$(subst local_html_,,$@)))cd $(subst local_html_,,$@) && \
+	$(call echo_cmd,$(bold),HTML $(NAME_$(call escolon,$(subst local_html_,,$@))))cd $(subst local_html_,,$@) && \
 	mkdir -p doc_html && \
-	ocamldoc -html -d doc_html -I $(subst local_html_,,$@) $(INCLUDES) $(DMLI_$(subst local_html_,,$@)) $(DML_$(subst local_html_,,$@))
+	ocamldoc -html -d doc_html -I $(subst local_html_,,$@) $(INCLUDES) $(DMLI_$(call escolon,$(subst local_html_,,$@))) $(DML_$(call escolon,$(subst local_html_,,$@)))
 
 
 local_install_dvi_$(d): local_dvi_$(d)
@@ -344,7 +346,7 @@ $(d)/TAGS: $(DMLI_$(d)) $(DML_$(d))
 
 all_clean_$(d): local_clean_$(d) $(call subdirs_var,all_clean,$(d))
 local_clean_$(d):
-	$(call echo_cmd,$(bold),CLEAN $(SHORTNAME_$(subst local_clean_,,$@)))rm -f $(CLEAN_$(subst local_clean_,,$@)) && \
+	$(call echo_cmd,$(bold),CLEAN $(SHORTNAME_$(call escolon,$(subst local_clean_,,$@))))rm -f $(CLEAN_$(call escolon,$(subst local_clean_,,$@))) && \
 	rm -rf $(subst local_clean_,,$@)/doc_tex && \
 	rm -rf $(subst local_clean_,,$@)/doc_html
 
@@ -360,3 +362,4 @@ endif
 
 PATH_DEPS_$(d):=$(foreach dep,$(DEPS_$(d)),$(PATH_TO_$(dep)))
 DEPENDS_ON_$(d):=$(sort $(DEPENDS_ON_$(d)) $(foreach pdep,$(PATH_DEPS_$(d)),$(DEPENDS_ON_$(pdep))))
+

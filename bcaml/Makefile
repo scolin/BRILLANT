@@ -1,34 +1,60 @@
 
+NATIVEWIN := $(shell echo "print_endline (string_of_bool Sys.win32)" | ocaml -stdin)
+
 SHELL := /bin/bash
-RUNDIR := $(shell pwd)
+ifeq ($(strip $(NATIVEWIN)),true)
+$(info Native Windows compilation detected)
+RUNDIR := $(shell cygpath -m $$PWD)
 ifndef TOP
 TOP := $(shell rd=$(RUNDIR); top=$$rd; \
                until [ -r $$top/Rules.top ]; do \
                  oldtop=$$top; \
-                 cd ..; top=`pwd`; \
+                 cd ..; top=`cygpath -m $$PWD`; \
                  if [ $$oldtop = $$top ]; then \
                    top=$$rd; break; \
                  fi; \
                done; \
                echo $$top)
 endif
+escolon=$(subst :,\:,$(1))
+unescolon=$(subst \:,:,$(1))
+else
+$(info Unix-like (Linux, pure cygwin, etc) compilation detected)
+RUNDIR := $(shell echo $$PWD)
+ifndef TOP
+TOP := $(shell rd=$(RUNDIR); top=$$rd; \
+               until [ -r $$top/Rules.top ]; do \
+                 oldtop=$$top; \
+                 cd ..; top=$$PWD; \
+                 if [ $$oldtop = $$top ]; then \
+                   top=$$rd; break; \
+                 fi; \
+               done; \
+               echo $$top)
+endif
+# We keep escaping only for native Windows compilation:
+# we still want to detect colon problems on e.g. Linux
+escolon=$(1)
+unescolon=$(1)
+endif
 
 MK := $(TOP)/mk
 include $(MK)/conf.mk
+
 
 .DEFAULT_GOAL := sub_dir
 
 define generate_top_targets
 .PHONY: local_$(1) sub_$(1) full_$(1)
-local_$(1): local_$(1)_$(RUNDIR)
-sub_$(1): all_$(1)_$(RUNDIR)
-full_$(1): all_$(1)_$(TOP)
+local_$(1): local_$(1)_$(call escolon,$(RUNDIR))
+sub_$(1): all_$(1)_$(call escolon,$(RUNDIR))
+full_$(1): all_$(1)_$(call escolon,$(TOP))
 endef
 
 generic_targets:=dir \
   install_byte install_nati \
   uninstall_byte uninstall_nati \
-  tex dvi ps pdf \
+  tex dvi ps pdf html \
   install_dvi uninstall_dvi \
   install_ps uninstall_ps \
   install_pdf uninstall_pdf \
@@ -49,14 +75,14 @@ include $(MK)/generic_rules.mk
 define finally_include
 # We add the "-" to avoid error messages, but they should still be
 # remade normally
--include $(1)
+-include $(call unescolon,$(1))
 endef
 
 ifneq ($(filter local_clean_% sub_clean_% full_clean_% local_clean sub_clean full_clean clean,$(MAKECMDGOALS)),)
 # Do nothing = do not include depend.mk if we are cleaning
 else ifeq ($(filter full_%,$(MAKECMDGOALS)),)
 # We are doing something, in a local directory
-$(foreach d,$(DEPENDS_ON_$(RUNDIR)),$(eval $(call finally_include,$(d))))
+$(foreach d,$(DEPENDS_ON_$(call escolon,$(RUNDIR))),$(eval $(call finally_include,$(d))))
 else
 # We are doing something for the full sources
 $(foreach d,$(DEPENDS_ON_$(TOP)),$(eval $(call finally_include,$(d))))

@@ -3,7 +3,7 @@ define include_subdir_rules
 dir_stack := $(d) $(dir_stack)
 d := $(d)/$(1)
 include $(MK)/header.mk
-include $(addsuffix /Rules.mk,$$(d))
+include $$(addsuffix /Rules.mk,$$(call unescolon,$$(d)))
 include $(MK)/calc_rules.mk
 d := $$(firstword $$(dir_stack))
 dir_stack := $$(wordlist 2,$$(words $$(dir_stack)),$$(dir_stack))

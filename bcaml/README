@@ -53,6 +53,12 @@ bcaml is known to compile with the following versions of OCaml:
 - OCaml 3.09.2
 - OCaml 4.00
 
+BCaml should compile under Linux or cygwin on Windows. For cygwin,
+compilation should work with the cygwin-restricted OCaml or with a
+native windows OCaml compiler to produce native windows binaries
+(installed with the instructions provided here:
+https://fdopen.github.io/opam-repository-mingw/installation/)
+
 Building
 =========
 - The tools/libraries: "make all" in any directory, but be aware that
