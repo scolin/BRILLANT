@@ -159,14 +159,14 @@ let get_implementation_values ast=
   try 
     Clause_acc.get_Values (get_clause_list ast) 
   with Empty_tree -> 
-    raise (Invalid_argument "get_implementation_values")
+    raise Empty_tree
       
       
 let get_abstract_constants ast=
   try 
     Clause_acc.get_ConstantsAbstract (get_clause_list ast) 
   with Empty_tree -> 
-    raise (Invalid_argument "get_abstract_constants")
+    raise Empty_tree
 
       
 let is_abstract_machine mch=
