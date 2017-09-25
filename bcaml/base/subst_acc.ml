@@ -8,6 +8,10 @@ open Blast_mk
 "w_t_" stands for "when ... then ..."
 *)
 
+exception Empty_list
+exception Incomplete_list
+exception Unexpected_substitution
+
 let subst_from subst=
   match subst with
   | SubstBlock(s) -> s
@@ -168,15 +172,15 @@ let twosubsts_from subst=
         | shead::stail -> 
             begin
               match stail with
-              | [] -> raise (Invalid_argument "twosubsts_from")
+              | [] -> raise Incomplete_list
               | [s] -> (shead, s)
               | _ -> (shead, (SubstChoice(stail)) )
             end
-        | [] -> raise (Invalid_argument "twosubsts_from")
+        | [] -> raise Empty_list
       end
   | SubstParallel(s1,s2) -> (s1, s2)
   | SubstSequence(s1,s2) -> (s1, s2)
-  |  _ -> raise (Invalid_argument "twosubsts_from")
+  |  _ -> raise Unexpected_substitution
 
 
 let whilepreds_from subst=

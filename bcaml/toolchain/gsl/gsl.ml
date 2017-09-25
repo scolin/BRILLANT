@@ -54,9 +54,11 @@ let subst_to_gsl ids_to_avoid_set substB=
 	    let (s1, s2)=Subst_acc.twosubsts_from subst in
 	      mkGsl_bChoice (auxsubst_to_gsl s1) (auxsubst_to_gsl s2)
 	  with
-	      Invalid_argument "twosubsts_from" -> 
-		if substlist=[] then invalid_arg "subst_to_gsl"
-		else auxsubst_to_gsl (List.hd substlist)
+            Subst_acc.Empty_list
+          | Subst_acc.Incomplete_list
+          | Subst_acc.Unexpected_substitution ->
+	     if substlist=[] then invalid_arg "subst_to_gsl"
+	     else auxsubst_to_gsl (List.hd substlist)
 	end
 	
 (* \gsltab{PARALLEL} *)
