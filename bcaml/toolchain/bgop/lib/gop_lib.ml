@@ -754,7 +754,7 @@ let retrieve_refined_properties project mchid=
 	  try
 	    let props=Clause_acc.get_Properties (Blast_acc.get_clause_list mch) in
 	      props::(rrp others)
-	  with Invalid_argument "get_Properties" -> rrp others
+	  with Clause_acc.No_such_clause -> rrp others
   in
     rrp machines
       

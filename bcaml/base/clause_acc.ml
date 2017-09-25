@@ -116,7 +116,7 @@ let get_Properties cl =
     in
     mk_Conjunction (List.rev l)
   with Blast_mk.Empty_list ->
-    raise (Invalid_argument "get_Properties")
+    raise No_such_clause
 
 
 let get_Values cl =
