@@ -1,6 +1,7 @@
 open Blast_mk
 open Blast
 
+exception No_such_clause
 
 let get_Constraints cl =
   try
@@ -61,7 +62,7 @@ let get_Initialisation cl =
     in
     mk_SubstSequence_from_list (List.rev l)
   with 
-      Blast_mk.Empty_list -> invalid_arg "get_Initialisation"
+      Blast_mk.Empty_list -> raise No_such_clause
 
 let get_ConstantsConcrete cl =
   let l =

@@ -153,7 +153,7 @@ let po_initialization project mchid=
 	in
 	  SubstApply(prevmchinit, not_invgoal)
       with
-	  Invalid_argument "get_Initialisation" -> not_invgoal
+	  Clause_acc.No_such_clause -> not_invgoal
     in
       
     let npini_goal = PredNegation(previnit_notinv) in
