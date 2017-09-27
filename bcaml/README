@@ -50,8 +50,11 @@ B extensions and their tools shall go here. As of now, there is only
 Requirements
 ============
 bcaml is known to compile with the following versions of OCaml:
-- OCaml 3.09.2
-- OCaml 4.00
+- OCaml 4.04
+- OCaml 4.05
+It should in theory compile with OCaml >= 4.02, though it is not tested.
+Lower versions are not supported anymore because of OCaml standard
+library changes, but they should be easy to revert.
 
 BCaml should compile under Linux or cygwin on Windows. For cygwin,
 compilation should work with the cygwin-restricted OCaml or with a

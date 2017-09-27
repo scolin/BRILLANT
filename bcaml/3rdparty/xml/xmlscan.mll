@@ -148,7 +148,7 @@ and decl = parse
    | ">"                        { DTDCLOSE }
    | '='                        { EQ }
    | ident                      { let s = get lexbuf in
-				      try  keyword (String.lowercase s) 
+				      try  keyword (String.lowercase_ascii s) 
                                       with Not_found -> NAME(s)
 				}
    | '\''                       { string2 lexbuf }

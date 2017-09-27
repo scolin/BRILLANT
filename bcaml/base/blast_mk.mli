@@ -1,3 +1,4 @@
+exception Empty_list
 val mk_path : string -> Modules.path
 val mk_Id : string -> Blast.id
 val mk_PredTrue : unit -> Blast.predicate

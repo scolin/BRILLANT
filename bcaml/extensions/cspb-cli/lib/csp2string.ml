@@ -224,4 +224,4 @@ and
     | "!="   -> "/="
     | "and"  -> "&"
     | "%"    -> "mod"
-    | _      -> if (String.length str) = 1 & str >= "A" & str <= "z" then (str ^ str) else str
+    | _      -> if (String.length str) = 1 && str >= "A" && str <= "z" then (str ^ str) else str

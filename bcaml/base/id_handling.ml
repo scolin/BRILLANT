@@ -194,7 +194,7 @@ let rec id_before ident=
 let find_by_name name ids=
   try
     List.hd (List.filter (fun id -> (Id_acc.name_of id) = name) ids)
-  with Failure "hd" -> raise Not_found
+  with Failure _ -> raise Not_found
 
 
 let isPrefixed id=

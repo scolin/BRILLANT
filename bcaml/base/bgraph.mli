@@ -19,6 +19,8 @@ type 'a t = 'a edge list
 val emptyGraph : 'a list
 val mk_edge : 'a -> 'b -> 'c -> 'a * 'b * 'c
 val graph_to_string : ('a -> string) -> ('a * linkType * 'a) list -> string
+exception No_root_node
+exception Several_root_nodes
 val get_root_node : ('a * 'b * 'a) list -> 'a
 val merge : 'a list -> 'a list -> 'a list
 val subgraph : ('a * 'b * 'a) list -> 'a -> ('a * 'b * 'a) list

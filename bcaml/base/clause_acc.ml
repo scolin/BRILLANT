@@ -1,6 +1,7 @@
 open Blast_mk
 open Blast
 
+exception No_such_clause
 
 let get_Constraints cl =
   try
@@ -14,8 +15,8 @@ let get_Constraints cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument ("mk_Conjunction") -> 
-    raise (Invalid_argument "get_Constraints")
+  with Blast_mk.Empty_list ->
+    raise No_such_clause
 
 
 let get_Invariant cl =
@@ -30,8 +31,8 @@ let get_Invariant cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument "mk_Conjunction" -> 
-    raise (Invalid_argument "get_Invariant")
+  with Blast_mk.Empty_list ->
+    raise No_such_clause
 
 
 
@@ -61,7 +62,7 @@ let get_Initialisation cl =
     in
     mk_SubstSequence_from_list (List.rev l)
   with 
-      Invalid_argument "mk_SubstSequence_from_list" -> invalid_arg "get_Initialisation"
+      Blast_mk.Empty_list -> raise No_such_clause
 
 let get_ConstantsConcrete cl =
   let l =
@@ -114,8 +115,8 @@ let get_Properties cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument ("mk_Conjunction") -> 
-    raise (Invalid_argument "get_Properties")
+  with Blast_mk.Empty_list ->
+    raise No_such_clause
 
 
 let get_Values cl =
@@ -328,7 +329,7 @@ let collect_Initialisation ast=
     let mchclauses=get_clause_list ast in
       get_Initialisation mchclauses
   with
-      Invalid_argument "get_clause_list"  
+      Blast_acc.Empty_tree  
     | Invalid_argument "get_Initialisation" -> raise Not_found
 
 
@@ -336,5 +337,5 @@ let collect_Operations ast=
   try 
     get_Operations (get_clause_list ast) 
   with
-      Invalid_argument "get_clause_list" -> []
+      Blast_acc.Empty_tree -> []
  *)

@@ -189,6 +189,9 @@ let rec subgraph graph node=
     added_edges
 
 
+exception No_root_node
+exception Several_root_nodes
+
 (* This is specific to B projects : the B project is an \emph{extended tree},
    that is leafs can be linked to several times by differents machines, but there
    is anyway a main machine that is never linked to. This function raises an
@@ -202,9 +205,9 @@ let get_root_node graph=
     List.filter (is_never_target graph) all_nodes
   in
     match found_roots with
-      | [] -> Error.error "get_root_node : No root node found"
+      | [] -> raise No_root_node
       | [root] -> root
-      | _ -> Error.error "get_root_node : Too many root nodes"
+      | _ -> raise Several_root_nodes
 
 
 let dependedMachines graph node=
@@ -257,14 +260,14 @@ let choose graph =
   try
     Some(source (List.hd graph))
   with
-      Failure "hd" -> None
+      Failure _ -> None
 
 (* Chooses an edge in [graph] *)
 let choose_edge graph =
   try
     Some(List.hd graph)
   with
-      Failure "hd" -> None
+      Failure _ -> None
 
 
 (* Computes the (undirected) connected part of [graph] to which [node]

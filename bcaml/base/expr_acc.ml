@@ -13,5 +13,5 @@ let mkExprId i=
 
 let is_set paramid=
   let idname=Id_acc.name_without_prefix paramid in 
-    (idname=String.uppercase idname)
+    (idname=String.uppercase_ascii idname)
 

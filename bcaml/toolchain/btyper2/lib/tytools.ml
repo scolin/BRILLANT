@@ -621,12 +621,12 @@ let rec has_untyped_part ty =
     | TypeIdentifier i -> false
     | TypeBaseSet s -> false
     | TypePFun(ty1,ty2) ->
-	(has_untyped_part ty1) or (has_untyped_part ty2)
+	(has_untyped_part ty1) || (has_untyped_part ty2)
     | TypeFun(ty1,ty2) ->
-	(has_untyped_part ty1) or (has_untyped_part ty2)
+	(has_untyped_part ty1) || (has_untyped_part ty2)
     | TypeSequence(ty1) -> has_untyped_part ty1
     | TypeProd(ty1,ty2) ->
-	(has_untyped_part ty1) or (has_untyped_part ty2)
+	(has_untyped_part ty1) || (has_untyped_part ty2)
     | TypePowerset(ty1) -> has_untyped_part ty1
     | TypeRecords(fields) ->
        List.exists (fun (f,t) -> has_untyped_part t) fields

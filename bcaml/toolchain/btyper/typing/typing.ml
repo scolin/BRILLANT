@@ -256,7 +256,7 @@ let rec in_env ()=
 	  else List.hd p in 
 	let prefix_id (Id(pr,s,t,k) as i) = 
 	  if 
-	    k = Bbop.StateVar or k = Bbop.OpName 
+	    k = Bbop.StateVar || k = Bbop.OpName 
 	  then 
 	    Id(Id.add_org mp m pr,s,t,k)
 	  else i 

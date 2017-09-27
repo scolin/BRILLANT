@@ -12,6 +12,11 @@ open Blast_mk
 (* open Bbop *)
 open Modules
 
+
+exception Empty_tree
+exception Empty_list
+exception Not_a_refinement
+
 (*
   \section{Fonctions d'accès aux élements d'un arbre abstrait}
 *)
@@ -20,7 +25,7 @@ let get_head ast =
   | Machine(h,_) -> h
   | Refinement(h,_,_) -> h
   | Implementation(h,_,_) -> h
-  | EmptyTree -> raise (Invalid_argument "get_head : EmptyTree")
+  | EmptyTree -> raise Empty_tree
 	
 let get_name_from_head (id,_) = id
 
@@ -35,10 +40,10 @@ let get_amn_head_name (id,_) =
 
 let get_refined_name ast =
   match ast with
-  | Machine(_,_) -> raise (Invalid_argument "get_refined_name")
+  | Machine(_,_) -> raise Not_a_refinement
   | Refinement(_,r,_) -> r
   | Implementation(_,r,_) -> r
-  | EmptyTree -> raise (Invalid_argument "get_refined_name")
+  | EmptyTree -> raise Empty_tree
 	
 	
 let get_clause_list ast =
@@ -46,7 +51,7 @@ let get_clause_list ast =
   | Machine(_,l) -> l
   | Refinement(_,_,l) -> l
   | Implementation(_,_,l) -> l
-  | EmptyTree -> raise (Invalid_argument "get_clause_list")
+  | EmptyTree -> raise Empty_tree
 
 
 (* SC:let parList_to_idlist parlist= *)
@@ -103,65 +108,65 @@ let get_seen_mchids ast=
   try 
     Clause_acc.get_Sees (get_clause_list ast) 
   with 
-    Invalid_argument "get_clause_list" -> 
+    Empty_tree -> 
       raise (Invalid_argument "get_seen_id_list")
         
         
 let get_included_mchinsts ast=
   try 
     Clause_acc.get_Includes (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_included_mchinsts")
+  with Empty_tree -> 
+    raise Empty_list
       
 let get_included_mchids ast=
   try 
     fst (List.split (get_included_mchinsts ast))
-  with Invalid_argument "get_included_mchinsts" -> 
+  with Empty_list -> 
     raise (Invalid_argument "get_included_mchids")
   
 let get_used_mchids ast=
   try 
     Clause_acc.get_Uses (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
+  with Empty_tree -> 
     raise (Invalid_argument "get_used_mchids")
       
       
 let get_imported_mchinsts ast=
   try 
     Clause_acc.get_Imports (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_imported_mchinsts")
+  with Empty_tree -> 
+    raise Empty_list
       
 let get_imported_mchids ast=
   try 
     fst (List.split (get_imported_mchinsts ast))
-  with Invalid_argument "get_imported_mchinsts" -> 
+  with Empty_list -> 
     raise (Invalid_argument "get_imported_mchids")
       
 let get_extended_mchinsts ast=
   try 
     Clause_acc.get_Extends (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_extended_mchinsts")
+  with Empty_tree -> 
+    raise Empty_list
 
 let get_extended_mchids ast=
   try 
     fst (List.split (get_extended_mchinsts ast))
-  with Invalid_argument "get_extended_mchinsts" -> 
+  with Empty_list -> 
     raise (Invalid_argument "get_extended_mchids")
       
 let get_implementation_values ast=
   try 
     Clause_acc.get_Values (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_implementation_values")
+  with Empty_tree -> 
+    raise Empty_tree
       
       
 let get_abstract_constants ast=
   try 
     Clause_acc.get_ConstantsAbstract (get_clause_list ast) 
-  with Invalid_argument "get_clause_list" -> 
-    raise (Invalid_argument "get_abstract_constants")
+  with Empty_tree -> 
+    raise Empty_tree
 
       
 let is_abstract_machine mch=
@@ -263,7 +268,7 @@ let replace_clause machine clause1 clause2=
 
 let sortClauses machine=
   let clauses=get_clause_list machine in
-  let newClauses=Sort.list (fun c1 c2 -> (clause_number c1) <= (clause_number c2)) clauses in
+  let newClauses = List.sort (fun c1 c2 -> (clause_number c1) - (clause_number c2)) clauses in
     match machine with
       | Machine(i,_) -> Machine(i, newClauses)
       | Refinement(i,r,_) -> Refinement(i, r, newClauses)

@@ -153,7 +153,7 @@ let po_initialization project mchid=
 	in
 	  SubstApply(prevmchinit, not_invgoal)
       with
-	  Invalid_argument "get_Initialisation" -> not_invgoal
+	  Clause_acc.No_such_clause -> not_invgoal
     in
       
     let npini_goal = PredNegation(previnit_notinv) in
@@ -276,7 +276,7 @@ let po_values project mchid=
     let hyprequest=importedreqs@seenhyps in 
     let impvalues=
       try Blast_acc.get_implementation_values machine 
-      with Invalid_argument "get_implementation_values" -> raise No_po
+      with Blast_acc.Empty_tree -> raise No_po
     in
       
     let abst_consts=Gop_lib.get_abstract_constants_from_refined project mchid
