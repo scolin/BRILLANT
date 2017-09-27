@@ -16,7 +16,7 @@ let get_Constraints cl =
     in
     mk_Conjunction (List.rev l)
   with Blast_mk.Empty_list ->
-    raise (Invalid_argument "get_Constraints")
+    raise No_such_clause
 
 
 let get_Invariant cl =
@@ -32,7 +32,7 @@ let get_Invariant cl =
     in
     mk_Conjunction (List.rev l)
   with Blast_mk.Empty_list ->
-    raise (Invalid_argument "get_Invariant")
+    raise No_such_clause
 
 
 

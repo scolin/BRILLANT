@@ -86,15 +86,15 @@ let mergeConstraints machine1 machine2=
 	  let p2=Clause_acc.get_Constraints cllist2 in
 	    Constraints(PredBin(Bbop.And, p1, p2))
 	with 
-	    Invalid_argument "get_Constraints" -> 
+	    Clause_acc.No_such_clause -> 
 	      Constraints(p1)
 	with
-	    Invalid_argument "get_Constraints" ->
+	    Clause_acc.No_such_clause ->
 	      try
 		let p2=Clause_acc.get_Constraints cllist2 in
 		 Constraints(p2)
 	      with 
-		  Invalid_argument "get_Constraints" -> 
+		  Clause_acc.No_such_clause -> 
 		    invalid_arg "mergeConstraints"
 		    
 
@@ -116,16 +116,16 @@ let mergeInvariant_inc machine impMachine=
 	  let doneCalledInvariant=instanciate_predicate pImp mchparams paramvalues in
 	    Invariant(PredBin(Bbop.And, p, doneCalledInvariant))
 	with (* p doesn't exist *)
-	    Invalid_argument "get_Invariant" -> 
+	    Clause_acc.No_such_clause -> 
 	      let doneCalledInvariant=instanciate_predicate pImp mchparams paramvalues in
 		Invariant(doneCalledInvariant)
     with (*pImp doesn't exist *)
-	Invalid_argument "get_Invariant" -> 
+	Clause_acc.No_such_clause -> 
 	  try
 	    let p=Clause_acc.get_Invariant cllist in
 	      Invariant(p)
 	  with
-	    Invalid_argument "get_Invariant" ->   invalid_arg "merge_Invariant : no invariants"
+	    Clause_acc.No_such_clause ->   invalid_arg "merge_Invariant : no invariants"
 
 	      
 (* Hypothesis : the variables replacement (if there were identical variables
@@ -149,17 +149,17 @@ let mergeInvariant_ref machine refinement=
 	    else 
 	      Invariant(PredExists(refinedVars, almostInvariant))
 	with 
-	    Invalid_argument "get_Invariant" -> 
+	    Clause_acc.No_such_clause -> 
 	      if refinedVars=[] then Invariant(p)
 	      else Invariant(PredExists(refinedVars, p))
 	with
-	    Invalid_argument "get_Invariant" ->
+	    Clause_acc.No_such_clause ->
 	      try
 		let pRef=Clause_acc.get_Invariant refCllist in
 		  if refinedVars=[] then Invariant(pRef)
 		  else Invariant(PredExists(refinedVars, pRef))
      with 
-	 Invalid_argument "get_Invariant" -> 
+	 Clause_acc.No_such_clause -> 
 	   invalid_arg "mergeInvariant_ref" 
 		    
 
@@ -633,7 +633,7 @@ let renameDuplicateVariables variableClause machine refinement=
 	try 
 	  Clause_acc.get_Invariant (Blast_acc.get_clause_list refinement) 
 	with 
-	    Invalid_argument "get_Invariant" -> Blast_mk.mk_PredTrue ()
+	    Clause_acc.No_such_clause -> Blast_mk.mk_PredTrue ()
       in
       let newInvariant = PredBin(Bbop.And, oldInvariant, predRenaming) in
 	Blast_acc.replace_clause 
@@ -723,7 +723,7 @@ let mergeOperations_ref machine refinement=
     try
       Clause_acc.get_Invariant (Blast_acc.get_clause_list machine)
     with
-	Invalid_argument "get_Invariant" -> Blast_mk.mk_PredTrue ()
+	Clause_acc.No_such_clause -> Blast_mk.mk_PredTrue ()
   in
   let refinementsList=
     List.map 
