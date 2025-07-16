@@ -19,10 +19,10 @@
 
 (* Library of misc. theorems, at the moment to test the integrability of libraries *)
 
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 Require Import Bchapter2.
-Require Import Constructive_sets.
-Require Import Classical_sets.
+From Stdlib Require Import Constructive_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bchapter3.
 
 Open Scope Z_scope.
@@ -42,8 +42,8 @@ unfold Included.
 intros.
 elim H0; intros.
 absurd (x <= y).
-intuition.
-intuition.
+auto.
+auto with *.
 Qed.
 
 
@@ -52,7 +52,7 @@ Proof.
 intros.
 apply Extensionality_Ensembles.
 split.
-apply empty_datatype; intuition.
+apply empty_datatype; auto.
 apply Included_Empty.
 Qed.
 
@@ -106,13 +106,13 @@ Theorem LittleExample_Op_read: forall n y,
 Proof.
 intros.
 rewrite commutativity_1; apply augmented_set_in_finite_sets.
-constructor; intuition.
+constructor; intuition idtac.
 Qed.
 
 Theorem LittleExample_Op_maximum: forall y,
   In (Power_finite BN1) y /\ y <> (Empty_set _) -> In (Power_finite BN1) y.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 Theorem LittleExample1_init: ~~(0 = Bmax (Union (Empty_set _) (Singleton 0))).
@@ -130,7 +130,7 @@ Theorem LittleExample1_Op_read: forall y z n,
   ~~((Bmax ({= z, n =})) = Bmax (Union (Union y (Singleton n)) (Singleton 0))).
 Proof.
 intros.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 intros H0; apply H0.
 decompose [and] H.
 rewrite associativity_1.
@@ -141,17 +141,17 @@ rewrite <- H3.
 rewrite Bmax_singleton; reflexivity.
 intros H5.
 assert (Same_set Z (Union y (Singleton 0)) (Empty_set Z)).
-rewrite H5; intuition.
+rewrite H5; auto with *.
 destruct H2.
 assert (In (Union y (Singleton 0)) 0).
-right; intuition.
+right; auto with *.
 specialize (H2 0 H7); contradiction.
 intros H5.
 assert (Same_set Z (Singleton n) (Empty_set Z)).
-rewrite H5; intuition.
+rewrite H5; auto with *.
 destruct H2.
 assert (In (Singleton n) n).
-intuition.
+auto with *.
 specialize (H2 n H7); contradiction.
 rewrite neutral_element_2.
 rewrite commutativity_1; apply augmented_set_in_finite_sets.
@@ -166,9 +166,9 @@ destruct H1.
 assert (Included BN1 BN).
 red; intros.
 do 3 (red in H6).
-do 3 red; intuition.
+do 3 red; auto with *.
 apply H6; apply H5; assumption.
-destruct H2; do 3 red; intuition.
+destruct H2; do 3 red; auto with *.
 rewrite neutral_element_2.
 constructor.
 replace (Singleton n) with (Add Z (Empty_set Z) n).
@@ -179,7 +179,7 @@ unfold Add; rewrite commutativity_1; apply neutral_element_1.
 red; intros; constructor.
 red; intros x H2; destruct H2.
 do 3 (red in H4).
-do 3 red; intuition.
+do 3 red; auto with *.
 Qed.
 
 
@@ -208,24 +208,24 @@ red; intros; constructor.
 assert (Included BN1 BN).
 red; intros.
 do 3 (red in H5).
-do 3 red; intuition.
-red; intros; apply H5; apply H4; intuition.
+do 3 red; auto with *.
+red; intros; apply H5; apply H4; auto.
 destruct H0.
 specialize (H5 _ H4).
 do 3 (red in H5).
 apply Z.lt_le_trans with (Bmax y).
-intuition.
+auto with *.
 rewrite Bmax_union in H2.
 rewrite Bmax_doubleton1 in H2.
-rewrite H2; intuition.
-rewrite Bmax_singleton; intuition.
+rewrite H2; auto with *.
+rewrite Bmax_singleton; auto with *.
 assumption.
 intros H6.
 assert (Same_set Z (Singleton 0) (Empty_set Z)).
-rewrite H6; intuition.
+rewrite H6; auto with *.
 destruct H7.
 assert (In (Singleton 0) 0).
-intuition.
+auto with *.
 specialize (H7 0 H9); contradiction.
 rewrite neutral_element_2.
 constructor; [ assumption | red; intros; constructor ].
@@ -233,7 +233,7 @@ destruct H.
 destruct H.
 red; intros.
 specialize (H7 x0 H8).
-do 3 (red in H7); do 3 red; intuition.
+do 3 (red in H7); do 3 red; auto with *.
 rewrite neutral_element_2.
 constructor; [ | red; intros; constructor ].
 replace (Singleton 0) with (Add Z (Empty_set Z) 0).
@@ -242,8 +242,8 @@ left.
 intros H6; contradiction.
 unfold Add; rewrite commutativity_1; apply neutral_element_1.
 red; intros x0 H6; destruct H6.
-do 3 red; intuition.
-intuition.
+do 3 red; auto with *.
+auto.
 intros H4; apply H4.
 split; [ assumption | ].
 rewrite H2.
@@ -261,21 +261,21 @@ rewrite neutral_element_2.
 constructor; [ assumption | red; intros; constructor ].
 red; intros.
 generalize (H1 x0 H6) ;intros H7.
-do 3 (red in H7); do 3 red; intuition.
+do 3 (red in H7); do 3 red; auto with *.
 assumption.
-specialize (H1 x H5); do 3 (red in H1); intuition.
+specialize (H1 x H5); do 3 (red in H1); auto with *.
 assumption.
 intros H1.
 assert (Same_set Z (Singleton 0) (Empty_set Z)).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 destruct H5.
 assert (In (Singleton 0) 0).
-intuition.
+auto with *.
 specialize (H5 0 H7); contradiction.
 destruct H0.
 rewrite neutral_element_2.
 constructor; [ assumption | red; intros; constructor ].
-red; intros x H5; specialize (H1 x H5); do 3 (red in H1); do 3 red; intuition.
+red; intros x H5; specialize (H1 x H5); do 3 (red in H1); do 3 red; auto with *.
 rewrite neutral_element_2.
 constructor; [ | red; intros; constructor ].
 replace (Singleton 0) with (Add Z (Empty_set Z) 0).
@@ -283,7 +283,7 @@ right.
 left.
 intros H5; contradiction.
 unfold Add; rewrite commutativity_1; apply neutral_element_1.
-red; intros x H1; destruct H1; do 3 red; intuition.
+red; intros x H1; destruct H1; do 3 red; auto with *.
 Qed.
 
 (** Another example, a stack:
@@ -355,8 +355,8 @@ Theorem stack_init: forall stack_size,
   In BN 0 /\ 0 >= 0 /\ 0 <= stack_size).
 Proof.
 intros.
-intuition.
-do 3 red; intuition.
+intuition auto with *.
+do 3 red; auto with *.
 Qed.
 
 Theorem stack_Op_is_empty: forall stack_size the_stack stack_top,
@@ -367,7 +367,7 @@ Theorem stack_Op_is_empty: forall stack_size the_stack stack_top,
 In (total_function (interval 1 stack_size) BN) the_stack
 /\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 Theorem stack_Op_push: forall stack_size the_stack stack_top addval,
@@ -386,10 +386,10 @@ apply Membership_laws_26.
 split; [ assumption | ].
 apply Membership_laws_50.
 split; [ | assumption ].
-do 3 red; intuition.
+do 3 red; auto with *.
 split.
-do 3 red; intuition.
-intuition.
+do 3 red; auto with *.
+auto with *.
 Qed.
 
 Theorem stack_Op_pop: forall stack_size the_stack stack_top,
@@ -402,9 +402,9 @@ Theorem stack_Op_pop: forall stack_size the_stack stack_top,
 Proof.
 intros.
 decompose [and] H.
-split; [ intuition | ].
-split; [ | intuition ].
-do 3 red; intuition.
+split; [ auto | ].
+split; [ | auto with * ].
+do 3 red; auto with *.
 Qed.
 
 
@@ -416,7 +416,7 @@ Theorem stack_Op_result: forall stack_size the_stack stack_top,
 ->In (total_function (interval 1 stack_size) BN) the_stack
 /\ In BN stack_top /\ stack_top >= 0 /\ stack_top <= stack_size.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (** Here I assumed the unmentioned invariant is equivalent to TRUE *)
@@ -436,15 +436,15 @@ constructor.
 do 2 constructor.
 red; intros x H1; induction H1.
 constructor; [ assumption | ].
-destruct H2; do 3 red; intuition.
+destruct H2; do 3 red; auto with *.
 intros.
 inversion H1; inversion H2.
 destruct H6; destruct H10; reflexivity.
 apply Equality_laws_dom_18.
 intros H1.
-assert (Same_set Z (Singleton 0) (Empty_set Z)); [ rewrite H1; intuition | ].
+assert (Same_set Z (Singleton 0) (Empty_set Z)); [ rewrite H1; auto with * | ].
 destruct H2.
-assert (In (Singleton 0) 0); [ intuition | ].
+assert (In (Singleton 0) 0); [ auto with * | ].
 specialize (H2 0 H4); contradiction.
 tauto.
 Qed.
@@ -479,7 +479,7 @@ True (* absent Qn *)
   ~(stack_top = 0 -> (~(True /\ true = false)) /\ ~(stack_top = 0) -> (~(True /\ false = false)))
 ).
 Proof.
-intuition.
+auto with *.
 Qed.
 
 Theorem stack_1_Op_push: forall stack_size the_stack stack_top addval,
@@ -493,7 +493,7 @@ True
 /\ ~~True.
 Proof.
 intros.
-intuition.
+auto.
 Qed.
 
 Theorem stack_1_Op_pop: forall stack_size the_stack stack_top,
@@ -507,7 +507,7 @@ True
 /\ ~~True.
 Proof.
 intros.
-intuition.
+auto.
 Qed.
 
 (**
@@ -534,7 +534,7 @@ assert (In (partial_function (interval 1 stack_size) BN) the_stack /\ In (domain
 decompose [and] H.
 destruct H3.
 split; [ assumption | ].
-rewrite H8; do 3 red; intuition.
+rewrite H8; do 3 red; auto with *.
 exists H0.
-intuition.
+auto.
 Qed.

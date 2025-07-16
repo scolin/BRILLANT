@@ -30,8 +30,8 @@ Theorem commutativity_1: forall (U: Type) (a b: Ensemble U), (a ∪ b) = (b ∪ 
 Proof.
 intros U a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; [ right; intuition | left; intuition ].
-induction H; [ right; intuition | left; intuition ].
+induction H; [ right; auto | left; auto ].
+induction H; [ right; auto | left; auto ].
 Qed.
 
 (**
@@ -41,8 +41,8 @@ Theorem commutativity_2: forall (U: Type) (a b: Ensemble U), (a ∩ b) = (b ∩ 
 Proof.
 intros U a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; constructor; intuition.
-induction H; constructor; intuition.
+induction H; constructor; auto.
+induction H; constructor; auto.
 Qed.
 
 (**
@@ -54,14 +54,14 @@ intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H.
-left; intuition.
-right; left; intuition.
-right; right; intuition.
+left; auto.
+right; left; auto.
+right; right; auto.
 induction H.
-left; left; intuition.
+left; left; auto.
 induction H.
-left; right; intuition.
-right; intuition.
+left; right; auto.
+right; auto.
 Qed.
 
 (**
@@ -73,10 +73,10 @@ intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H.
-constructor; [ intuition | constructor; intuition ].
+constructor; [ auto | constructor; auto ].
 induction H.
 induction H0.
-constructor; [ constructor; intuition | intuition ].
+constructor; [ constructor; auto | auto ].
 Qed.
 
 (**
@@ -88,11 +88,11 @@ intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H0.
-left; constructor; intuition.
-right; constructor; intuition.
+left; constructor; auto.
+right; constructor; auto.
 induction H; induction H.
-constructor; [ intuition | left; intuition ].
-constructor; [ intuition | right; intuition ].
+constructor; [ auto | left; auto ].
+constructor; [ auto | right; auto ].
 Qed.
 
 (**
@@ -103,15 +103,15 @@ Proof.
 intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
-constructor; left; intuition.
+constructor; left; auto.
 induction H.
-constructor; right; intuition.
+constructor; right; auto.
 induction H.
 induction H.
-left; intuition.
+left; auto.
 induction H0.
-left; intuition.
-right; constructor; intuition.
+left; auto.
+right; constructor; auto.
 Qed.
 
 (**
@@ -123,15 +123,15 @@ intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 constructor; constructor.
-intuition.
-intros H1; apply H0; left; intuition.
-intuition.
-intros H1; apply H0; right; intuition.
+auto.
+intros H1; apply H0; left; auto.
+auto.
+intros H1; apply H0; right; auto.
 induction H.
 induction H; induction H0.
 constructor.
-intuition.
-intros H3; induction H3; [ apply H1; intuition | apply H2; intuition ].
+auto.
+intros H3; induction H3; [ apply H1; auto | apply H2; auto ].
 Qed.
 
 (**
@@ -144,17 +144,17 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 assert ( ~(In b x) \/ ~(In c x)).
 apply not_and_or.
-intros H1; apply H0; constructor; intuition.
+intros H1; apply H0; constructor; intuition idtac.
 induction H1.
-left; constructor; intuition.
-right; constructor; intuition.
+left; constructor; auto.
+right; constructor; auto.
 induction H; induction H.
 constructor.
-intuition.
-intros H1; induction H1; apply H0; intuition.
+auto.
+intros H1; induction H1; apply H0; auto.
 constructor.
-intuition.
-intros H1; induction H1; apply H0; intuition.
+auto.
+intros H1; induction H1; apply H0; auto.
 Qed.
 
 (**
@@ -170,17 +170,17 @@ apply imply_to_or.
 intros.
 apply NNPP; intros H2.
 apply H0.
-constructor; intuition.
+constructor; auto.
 induction H1.
-left; constructor; intuition.
-right; constructor; intuition.
+left; constructor; auto.
+right; constructor; auto.
 induction H; induction H.
 constructor.
-intuition.
+auto.
 intros H1; apply H0.
-induction H1; intuition.
+induction H1; auto.
 constructor.
-intuition.
+auto.
 intros H1.
 induction H1; contradiction.
 Qed.
@@ -194,15 +194,15 @@ intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H.
-left; constructor; intuition.
-right; constructor; intuition.
+left; constructor; auto.
+right; constructor; auto.
 induction H; induction H.
 constructor.
-left; intuition.
-intuition.
+left; auto.
+auto.
 constructor.
-right; intuition.
-intuition.
+right; auto.
+auto.
 Qed.
 
 (**
@@ -213,9 +213,9 @@ Proof.
 intros U a b c.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H; induction H.
-constructor; [ constructor; intuition | intuition].
+constructor; [ constructor; auto | auto].
 induction H; induction H.
-constructor; [ constructor; intuition | intuition ].
+constructor; [ constructor; auto | auto ].
 Qed.
 
 (**
@@ -227,11 +227,11 @@ intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H.
-left; constructor; intuition.
-right; constructor; intuition.
+left; constructor; auto.
+right; constructor; auto.
 induction H.
-induction H; constructor; [ left; intuition | intuition ].
-induction H; constructor; [ right; intuition | intuition ].
+induction H; constructor; [ left; auto | auto ].
+induction H; constructor; [ right; auto | auto ].
 Qed.
 
 (**
@@ -243,17 +243,17 @@ intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 induction H.
 inversion H.
 inversion H0.
 assert (a0 = a1).
 assert ((a0, b0) = (a1, b1)).
-rewrite H3; rewrite H6; intuition.
-injection H7; intuition.
+rewrite H3; rewrite H6; auto.
+injection H7; auto.
 constructor.
-constructor; [ intuition | rewrite H7; intuition ].
-intuition.
+constructor; [ auto | rewrite H7; auto ].
+auto.
 Qed.
 
 (**
@@ -266,15 +266,15 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H.
 constructor.
-constructor; intuition.
-intros H2; apply H1; inversion H2; intuition.
+constructor; auto.
+intros H2; apply H1; inversion H2; auto.
 induction H.
 induction H.
 constructor.
 constructor.
-intuition.
-intros H2; apply H0; constructor; intuition.
-intuition.
+auto.
+intros H2; apply H0; constructor; auto.
+auto.
 Qed.
 
 (**
@@ -286,11 +286,11 @@ intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H0.
-left; constructor; intuition.
-right; constructor; intuition.
+left; constructor; auto.
+right; constructor; auto.
 induction H; induction H.
-constructor; [ intuition | left; intuition ].
-constructor; [ intuition | right; intuition ].
+constructor; [ auto | left; auto ].
+constructor; [ auto | right; auto ].
 Qed.
 
 (**
@@ -302,10 +302,10 @@ intros U V a b t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H0.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 induction H.
 induction H; inversion H0.
-constructor; intuition.
+constructor; auto with *.
 Qed.
 
 (**
@@ -318,15 +318,15 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 induction H0.
 constructor.
-constructor; intuition.
-intros H2; apply H1; inversion H2; intuition.
+constructor; auto.
+intros H2; apply H1; inversion H2; auto.
 induction H.
 induction H.
 constructor.
-intuition.
+auto.
 constructor.
-intuition.
-intros H2; apply H0; constructor; intuition.
+auto.
+intros H2; apply H0; constructor; auto.
 Qed.
 
 (**
@@ -337,16 +337,16 @@ Proof.
 intros U s a H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
-apply H; intuition.
-induction H0; intuition.
+apply H; auto.
+induction H0; auto.
 assert (In a x \/ In (Setminus s a) x).
 apply NNPP; intros H1.
 generalize (not_or_and (In a x) (In (Setminus s a) x) H1); intros H2.
 induction H2.
-apply H3; constructor; intuition.
+apply H3; constructor; auto.
 induction H1.
-left; intuition.
-right; intuition.
+left; auto.
+right; auto.
 Qed.
 
 (**
@@ -368,8 +368,8 @@ Theorem idempotence_1: forall (U: Type) (a: Ensemble U), (a ∪ a) = a.
 Proof.
 intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; intuition.
-left; intuition.
+induction H; auto.
+left; auto.
 Qed.
 
 (**
@@ -379,8 +379,8 @@ Theorem idempotence_2: forall (U: Type) (a: Ensemble U), (a ∩ a) = a.
 Proof.
 intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; intuition.
-split; intuition.
+induction H; auto.
+split; auto.
 Qed.
 
 (**
@@ -390,8 +390,8 @@ Theorem neutral_element_1: forall (U: Type) (a: Ensemble U), (a ∪ ∅) = a.
 Proof.
 intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; [ intuition | contradiction ].
-left; intuition.
+induction H; [ auto | contradiction ].
+left; auto.
 Qed.
 
 (**
@@ -401,8 +401,8 @@ Theorem neutral_element_2: forall (U: Type) (s a: Ensemble U), Included a s -> (
 Proof.
 intros U s a H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
-induction H0; intuition.
-intuition.
+induction H0; auto.
+auto with *.
 Qed.
 
 (**
@@ -412,8 +412,8 @@ Theorem absorption_1: forall (U: Type) (a b: Ensemble U), (a ∩ (a ∪ b)) = a.
 Proof.
 intros U a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; intuition.
-constructor; [ intuition | left; intuition].
+induction H; auto.
+constructor; [ auto | left; auto].
 Qed.
 
 (**
@@ -424,9 +424,9 @@ Proof.
 intros U a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
-intuition.
-induction H; intuition.
-left; intuition.
+auto.
+induction H; auto.
+left; auto.
 Qed.
 
 (**
@@ -436,7 +436,7 @@ Theorem absorption_3: forall (U: Type) (a: Ensemble U), (∅ ∩ a) = ∅.
 Proof.
 intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; intuition.
+induction H; auto.
 contradiction.
 Qed.
 
@@ -448,9 +448,9 @@ Proof.
 intros U a b H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
-intuition.
-apply H; intuition.
-left; intuition.
+auto.
+apply H; auto.
+left; auto.
 Qed.
 
 (**
@@ -461,7 +461,7 @@ Proof.
 intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
-intuition.
+auto.
 contradiction.
 Qed.
 
@@ -472,9 +472,9 @@ Theorem absorption_6: forall (U: Type) (a: Ensemble U), (a ∖ ∅) = a.
 Proof.
 intros U a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
-induction H; intuition.
+induction H; auto.
 constructor.
-intuition.
+auto.
 intros H0; contradiction.
 Qed.
 
@@ -497,10 +497,10 @@ Proof.
 intros U s a H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 constructor.
-apply H; intuition.
+apply H; auto.
 intros H1; induction H1; contradiction.
 induction H0.
-apply NNPP; intros H2; apply H1; constructor; intuition.
+apply NNPP; intros H2; apply H1; constructor; auto.
 Qed.
 
 (**
@@ -511,7 +511,7 @@ Proof.
 intros U a b c H.
 intros x H0.
 induction H0.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -521,7 +521,7 @@ Theorem monotonicity_2: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((a 
 Proof.
 intros U a b c H.
 intros x H0.
-induction H0; intuition.
+induction H0; auto with *.
 Qed.
 
 (**
@@ -531,7 +531,7 @@ Theorem monotonicity_3: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((b 
 Proof.
 intros U a b c H.
 intros x H0.
-induction H0; intuition.
+induction H0; auto with *.
 Qed.
 
 (**
@@ -541,7 +541,7 @@ Theorem monotonicity_4: forall (U: Type) (a b c: Ensemble U), (b ⊆ c) ⇒ ((a 
 Proof.
 intros U a b c H.
 intros x H0.
-induction H0; intuition.
+induction H0; auto with *.
 Qed.
 
 (**
@@ -551,7 +551,7 @@ Theorem monotonicity_5: forall (U: Type) (s b c: Ensemble U), (b ⊆ c) ⇒ ((s 
 Proof.
 intros U a b c H.
 intros x H0.
-induction H0; intuition.
+induction H0; auto with *.
 Qed.
 
 (**
@@ -564,18 +564,18 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 constructor.
 constructor.
-intuition.
-intros H1; apply H0; left; intuition.
+auto.
+intros H1; apply H0; left; auto.
 constructor.
-intuition.
-intros H1; apply H0; right; intuition.
+auto.
+intros H1; apply H0; right; auto.
 induction H.
 induction H; induction H0.
 constructor.
-intuition.
+auto.
 intros H3; induction H3.
-apply H1; intuition.
-apply H2; intuition.
+apply H1; auto.
+apply H2; auto.
 Qed.
 
 (**
@@ -588,17 +588,17 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 assert ( ~(In a x) \/ ~(In b x)).
 apply not_and_or.
-intros H1; apply H0; constructor; intuition.
+intros H1; apply H0; constructor; intuition idtac.
 induction H1.
-left; constructor; intuition.
-right; constructor; intuition.
+left; constructor; auto.
+right; constructor; auto.
 induction H; induction H.
 constructor.
-intuition.
-intros H1; apply H0; induction H1; intuition.
+auto.
+intros H1; apply H0; induction H1; auto.
 constructor.
-intuition.
-intros H1; apply H0; induction H1; intuition.
+auto.
+intros H1; apply H0; induction H1; auto.
 Qed.
 
 (**
@@ -608,7 +608,7 @@ Theorem inclusion_1: forall (U: Type) (a b: Ensemble U), a ⊆ (a ∪ b).
 Proof.
 intros U a b.
 intros x H.
-left; intuition.
+left; auto.
 Qed.
 
 (**
@@ -618,7 +618,7 @@ Theorem inclusion_2: forall (U: Type) (a b: Ensemble U), (a ∩ b) ⊆ a.
 Proof.
 intros U a b.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -633,16 +633,16 @@ assert (In b x \/ ~(In b x)).
 apply classic.
 induction H4.
 right.
-apply H2; constructor; intuition.
+apply H2; constructor; auto.
 left.
-constructor; intuition.
+constructor; auto.
 intros x H3.
 induction H3.
 generalize (H2 x H3); intros H5.
 induction H5.
 induction H5.
 contradiction.
-intuition.
+auto.
 Qed.
 
 Close Scope eB_scope.

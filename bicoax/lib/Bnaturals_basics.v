@@ -21,7 +21,7 @@ Require Import Bchapter1.
 Require Import Bchapter2.
 Require Import Bfinite_subsets.
 Require Import Binfinite_subsets.
-Require Import Infinite_sets.
+From Stdlib Require Import Infinite_sets.
 Require Import Bfixpoints.
 
 Open Scope nat_scope.
@@ -91,7 +91,7 @@ intros.
 induction H.
 apply H.
 unfold genat; apply abstract_lambda.
-left; intuition.
+left; auto with *.
 Qed.
 
 Theorem bbN_succ_y: forall (n: Ensemble BIG_type), In bbN n -> In (partial_function (Power_finite BIG) (Power_finite BIG)) bbN_succ /\ In (domain bbN_succ) n.
@@ -149,7 +149,7 @@ induction H0; assumption.
 constructor.
 exists (Union (Singleton bbN_0) (image bbN_succ (Power_finite BIG))).
 constructor.
-constructor; intuition.
+constructor; auto with *.
 reflexivity.
 exists H1.
 (* TODO: hmmm, there are some repetitive steps, but I fail at spotting them *)
@@ -206,10 +206,10 @@ induction H.
 apply H.
 assert (In (partial_function (Power_set (Power_finite BIG)) (Power_set (Power_finite BIG))) genat /\ In (domain genat) (Power_finite BIG)).
 inversion x.
-split; [ intuition | ].
+split; [ auto | ].
 constructor; exists (Union (Singleton bbN_0) (image bbN_succ (Power_finite BIG))).
 constructor.
-constructor; intuition.
+constructor; auto with *.
 reflexivity.
 exists H1.
 assert (In (Power_set (Power_finite BIG)) (app genat (Power_finite BIG) H1)).
@@ -248,7 +248,7 @@ assumption.
 reflexivity.
 assumption.
 intros x H2.
-assert (In bbN x); intuition.
+assert (In bbN x); intuition idtac.
 generalize (H0 x H3 H5); intros.
 exists (bbN_succ_y x H3); assumption.
 assumption.
@@ -371,18 +371,18 @@ unfold bbN_lt.
 split.
 intros H0.
 assert (Same_set _ m (Add BIG_type m (Bchoice BIG_type inhabited_BIG (Setminus BIG m)))).
-rewrite <- H0; intuition.
+rewrite <- H0; auto with *.
 induction H1.
 assert (exists x, In (Add BIG_type m (Bchoice BIG_type inhabited_BIG (Setminus BIG m))) x /\ ~(In m x)).
 exists (Bchoice BIG_type inhabited_BIG (Setminus BIG m)).
 split.
-right; intuition.
+right; auto with *.
 apply BIG_chosen_not_in_setminus.
 apply bbN_natural_is_finite; assumption.
 generalize H3.
 apply all_not_not_ex.
 intros n.
-intuition.
+intuition auto.
 red; intros; left; assumption.
 Qed.
 
@@ -410,19 +410,19 @@ unfold bbN_lt; unfold bbN_le in H3.
 assert (n0 = m \/ (n0 <> m /\ Included n0 m)).
 assert (~n0 <> m \/ (n0 <> m /\ Included n0 m)).
 apply imply_to_or.
-intuition.
+auto.
 induction H4.
 left; apply NNPP; assumption.
 right; assumption.
-intuition.
+intuition idtac.
 induction H4.
 left.
 induction H4.
 apply H0.
-unfold bbN_lt; intuition.
+unfold bbN_lt; auto.
 right.
 unfold bbN_succ; do 2 (apply abstract_lambda).
-unfold bbN_le; rewrite H4; intuition.
+unfold bbN_le; rewrite H4; auto with *.
 right.
 assert (bbN_lt n0 (app bbN_succ n0 (bbN_succ_y n0 H2))).
 apply bbN_lt_succ.
@@ -472,11 +472,11 @@ unfold bbN_lt; unfold bbN_le in H0.
 assert (n0 = n \/ (n0 <> n /\ Included n0 n)).
 assert (~n0 <> n \/ (n0 <> n /\ Included n0 n)).
 apply imply_to_or.
-intuition.
+auto.
 induction H3.
 left; apply NNPP; assumption.
 right; assumption.
-intuition.
+intuition idtac.
 induction H3.
 generalize (H1 n0 in_bbN_n0 H3).
 intros.
@@ -485,12 +485,12 @@ unfold bbN_le in H4; assumption.
 unfold bbN_succ; apply abstract_lambda.
 red; intros; right; assumption.
 unfold bbN_succ; do 2 (apply abstract_lambda).
-rewrite H3; unfold bbN_le; intuition.
+rewrite H3; unfold bbN_le; auto with *.
 unfold bbN_lt in H2.
 unfold bbN_le in H0 |- *.
 induction H2.
 assert (n0 = (app bbN_succ n (bbN_succ_y n in_bbN_n))).
-apply Extensionality_Ensembles; constructor; intuition.
+apply Extensionality_Ensembles; constructor; auto.
 contradiction.
 
 assumption.
@@ -519,7 +519,7 @@ red; intros; apply H5.
 unfold bbN_succ; apply abstract_lambda.
 rewrite Union_commutative; rewrite Add_of_Union.
 left; assumption.
-intuition.
+intuition auto.
 unfold bbN_lt in * |- *.
 induction H0.
 right; left; apply NNPP; assumption.
@@ -568,7 +568,7 @@ apply (proj2 (de_Morgan_not_implies_and
  (In n (Bchoice BIG_type inhabited_BIG (Setminus BIG n)))
 )).
 split.
-left; intuition.
+left; auto with *.
 apply BIG_chosen_not_in_setminus.
 apply bbN_natural_is_finite; assumption.
 
@@ -596,7 +596,7 @@ apply (proj2 (de_Morgan_not_implies_and
  (In m (Bchoice BIG_type inhabited_BIG (Setminus BIG m)))
 )).
 split.
-left; intuition.
+left; auto with *.
 apply BIG_chosen_not_in_setminus.
 apply bbN_natural_is_finite; assumption.
 Qed.
@@ -769,7 +769,7 @@ assumption.
 replace n0 with (Subtract _ (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n0))) n0) (Bchoice BIG_type inhabited_BIG (Setminus BIG n0))).
 apply card_soustr_1.
 assumption.
-intuition.
+auto with *.
 unfold Subtract.
 apply Extensionality_Ensembles; split; red; intros.
 induction H7.
@@ -796,7 +796,7 @@ intros H10; induction H10; contradiction.
 replace n1 with (Subtract _ (Union (Singleton (Bchoice BIG_type inhabited_BIG (Setminus BIG n1))) n1) (Bchoice BIG_type inhabited_BIG (Setminus BIG n1))).
 apply card_soustr_1.
 assumption.
-intuition.
+auto with *.
 unfold Subtract.
 apply Extensionality_Ensembles; split; red; intros.
 induction H7.
@@ -1117,7 +1117,7 @@ assert (~(In (Singleton bbN_0) x) -> In (domain bbN_pred) x).
 pattern x.
 apply BBook_principle_of_mathematical_induction.
 intros.
-absurd (In (Singleton bbN_0) bbN_0); [ assumption | intuition ].
+absurd (In (Singleton bbN_0) bbN_0); [ assumption | auto with * ].
 intros.
 constructor.
 exists n.
@@ -1126,7 +1126,7 @@ constructor.
 apply app_trivial_property.
 assumption.
 assumption.
-intuition.
+auto.
 
 split.
 split.
@@ -1184,10 +1184,10 @@ elim H; auto.
 induction H2.
 rewrite H2 in H1.
 assert (Same_set _ (bbN_of_nat (S x)) bbN_0).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H3.
 assert (In  (bbN_of_nat (S x)) (Bchoice BIG_type inhabited_BIG (Setminus BIG (bbN_of_nat x)))).
-simpl; right; intuition.
+simpl; right; auto with *.
 generalize (H3 (Bchoice BIG_type inhabited_BIG (Setminus BIG (bbN_of_nat x))) H5).
 unfold bbN_0; rewrite empty_set_1; intros; contradiction.
 Qed.
@@ -1202,10 +1202,10 @@ intros H0.
 assert ((app bbN_succ n (bbN_succ_y n H)) = bbN_0).
 induction H0; reflexivity.
 assert (Same_set _ (app bbN_succ n (bbN_succ_y n H)) bbN_0).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H2.
 assert (In (app bbN_succ n (bbN_succ_y n H)) (Bchoice BIG_type inhabited_BIG (Setminus BIG n))).
-unfold bbN_succ; apply abstract_lambda; left; intuition.
+unfold bbN_succ; apply abstract_lambda; left; auto with *.
 generalize (H2 _ H4).
 unfold bbN_0; rewrite empty_set_1; intros; contradiction.
 Qed.
@@ -1273,7 +1273,7 @@ induction H.
 generalize H0; pattern n.
 apply BBook_principle_of_mathematical_induction.
 intros.
-assert False; [ apply H1; intuition | contradiction ].
+assert False; [ apply H1; auto with * | contradiction ].
 intros.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
@@ -1355,7 +1355,7 @@ Theorem valid_nat_le_l: forall (n m: nat),
 Proof.
 intros n m H.
 induction H.
-unfold bbN_le; intuition.
+unfold bbN_le; auto with *.
 unfold bbN_le in IHle |- *.
 apply inclusion_transitivity with (bbN_of_nat m).
 assumption.
@@ -1426,7 +1426,7 @@ intros H0.
 rewrite H0 in IHle.
 induction IHle.
 generalize (valid_nat_le_r _ _ H2).
-intros; intuition.
+intros; auto with *.
 induction IHle.
 apply inclusion_transitivity with (bbN_of_nat m).
 assumption.
@@ -1450,7 +1450,7 @@ induction H3.
 assumption.
 apply Compare_dec.not_ge.
 compute; intros.
-intuition.
+auto with *.
 Qed.
 
 Theorem valid_nat_lt: forall (n m: nat),
@@ -1492,7 +1492,7 @@ Theorem valid_nat_ge_l: forall (n m: nat),
 Proof.
 intros.
 unfold bbN_ge.
-assert (m <= n); [ intuition | ].
+assert (m <= n); [ auto | ].
 apply valid_nat_le_l; assumption.
 Qed.
 
@@ -1503,7 +1503,7 @@ intros.
 unfold bbN_ge in H.
 assert (m <= n).
 apply valid_nat_le_r; assumption.
-intuition.
+auto.
 Qed.
 
 Theorem valid_nat_ge: forall (n m: nat),
@@ -1520,14 +1520,14 @@ Proof.
 unfold bbN_ge; intros.
 assert (nat_of_bbN m <= nat_of_bbN n).
 apply valid_bbN_le_l; assumption.
-intuition.
+auto.
 Qed.
 
 Theorem valid_bbN_ge_r: forall (n m: Ensemble BIG_type), In bbN n -> In bbN m ->
   (nat_of_bbN n) >= (nat_of_bbN m) -> (bbN_ge n m).
 Proof.
 unfold bbN_ge; intros.
-assert (nat_of_bbN m <= nat_of_bbN n); [ intuition | ].
+assert (nat_of_bbN m <= nat_of_bbN n); [ auto | ].
 apply valid_bbN_le_r; assumption.
 Qed.
 
@@ -1544,7 +1544,7 @@ Theorem valid_nat_gt_l: forall (n m: nat),
 Proof.
 intros.
 unfold bbN_gt.
-assert (m < n); [ intuition | ].
+assert (m < n); [ auto | ].
 apply valid_nat_lt_l; assumption.
 Qed.
 
@@ -1555,7 +1555,7 @@ intros.
 unfold bbN_gt in H.
 assert (m < n).
 apply valid_nat_lt_r; assumption.
-intuition.
+auto.
 Qed.
 
 Theorem valid_nat_gt: forall (n m: nat),
@@ -1572,14 +1572,14 @@ Proof.
 unfold bbN_gt; intros.
 assert (nat_of_bbN m < nat_of_bbN n).
 apply valid_bbN_lt_l; assumption.
-intuition.
+auto.
 Qed.
 
 Theorem valid_bbN_gt_r: forall (n m: Ensemble BIG_type), In bbN n -> In bbN m ->
    (nat_of_bbN n) > (nat_of_bbN m) -> (bbN_gt n m).
 Proof.
 unfold bbN_gt; intros.
-assert (nat_of_bbN m < nat_of_bbN n); [ intuition | ].
+assert (nat_of_bbN m < nat_of_bbN n); [ auto | ].
 apply valid_bbN_lt_r; assumption.
 Qed.
 

@@ -136,13 +136,13 @@ Theorem plop: (λ x · ( x ∈ (Full_set nat) | x ))%eB = (id (Full_set nat)).
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 constructor.
-rewrite H0; constructor; intuition.
+rewrite H0; constructor; auto.
 rewrite H0; reflexivity.
 induction H0.
 inversion H.
 constructor.
-intuition.
-intuition.
+auto.
+auto.
 Qed.
 *)
 
@@ -161,11 +161,11 @@ inversion H0.
 induction H6.
 constructor 1 with (x0).
 split.
-intuition.
+auto.
 intros.
 apply H2 with x.
-intuition.
-intuition.
+auto.
+auto.
 Qed.
 
 Definition Inhabitation: forall (V: Type) (P:V -> Prop), Inhabited V P -> inhabited V.
@@ -179,7 +179,7 @@ constructor 1.
 apply x.
 elim H.
 intros.
-exists x; intuition.
+exists x; auto.
 Qed.
 
 Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -189,7 +189,7 @@ Definition codomain_unique_inhabitation: forall (U V:Type) (A: Ensemble U) (B: E
 Proof.
 intros.
 apply Inhabitation with (fun y : V => f (x,y) /\ (forall z : V, f (x,z) -> z = y)).
-apply non_empty_partial_function_is_uniquely_inhabited with A B; intuition.
+apply non_empty_partial_function_is_uniquely_inhabited with A B; intuition idtac.
 Qed.
 
 (**
@@ -234,7 +234,7 @@ intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
 constructor.
-intuition.
+auto.
 intros x H1.
 induction x.
 inversion H1.
@@ -244,22 +244,22 @@ repeat (induction H).
 elim H5; intros H6 H7.
 inversion H6.
 generalize (H (x,b) H7); generalize (H (x,a) H9); intros H11 H12.
-inversion H11; inversion H12; constructor; intuition.
+inversion H11; inversion H12; constructor; auto.
 apply H0 with x.
 elim H5; intros H6 H7.
-inversion H6; intuition.
-intuition.
+inversion H6; auto.
+intuition idtac.
 induction H.
-constructor; [ intuition | ].
+constructor; [ auto | ].
 intros x y H1 z H2.
 cut (In (composition (inverse f) f) (y,z)).
 intros H3.
 generalize (H0 (y,z) H3); intros H4.
-inversion H4; intuition.
+inversion H4; auto.
 constructor.
 exists x.
-split; [ | intuition ].
-constructor; intuition.
+split; [ | auto ].
+constructor; auto.
 Qed.
 
 (**
@@ -270,9 +270,9 @@ Proof.
 intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
-constructor; intuition.
+constructor; auto.
 induction H.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -283,23 +283,23 @@ Proof.
 intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
-constructor; [intuition | ].
+constructor; [auto | ].
 repeat (induction H).
 repeat constructor.
 intros a H9.
 induction a.
 induction H9.
-generalize (H (a0,b0) H2); intros H10; inversion H10; constructor; intuition.
+generalize (H (a0,b0) H2); intros H10; inversion H10; constructor; auto.
 intros.
 apply H0 with x.
-inversion H2; intuition.
-inversion H3; intuition.
+inversion H2; auto.
+inversion H3; auto.
 induction H.
-constructor; [ intuition | ].
+constructor; [ auto | ].
 inversion H0.
 intros; apply H2 with y.
-constructor; intuition.
-constructor; intuition.
+constructor; auto.
+constructor; auto.
 Qed.
 
 (**
@@ -310,9 +310,9 @@ Proof.
 intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
-constructor; intuition.
+constructor; auto.
 induction H.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -323,22 +323,22 @@ Proof.
 intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
-constructor; [ intuition | ].
+constructor; [ auto | ].
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros g H1.
 inversion H1.
 inversion H2.
 repeat (induction H).
-generalize (H (x,g) H4); intros H6; inversion H6; intuition.
+generalize (H (x,g) H4); intros H6; inversion H6; auto.
 constructor.
 generalize (H0 g H1); intros H2; inversion H2.
-exists x; intuition.
+exists x; auto.
 induction H.
-constructor; [ intuition | ].
+constructor; [ auto | ].
 intros y H1.
 induction H0.
 induction H1.
 induction H0.
-exists x; intuition.
+exists x; auto.
 Qed.
 
 (**
@@ -349,9 +349,9 @@ Proof.
 intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
-constructor; intuition.
+constructor; auto.
 induction H.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -362,9 +362,9 @@ Proof.
 intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
-constructor; intuition.
+constructor; auto.
 induction H.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -376,10 +376,10 @@ intros S T s t.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros f H.
 induction H.
 induction H0.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 induction H.
 induction H; induction H0.
-constructor; [ intuition | constructor; intuition ].
+constructor; [ auto | constructor; auto ].
 Qed.
 
 (**
@@ -399,16 +399,16 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 constructor.
 exists t.
-constructor; [ intuition | ].
+constructor; [ auto | ].
 generalize (H x H0); intros H2.
-rewrite H1; intuition.
-intuition.
+rewrite H1; auto.
+auto.
 induction x.
 induction H0.
 constructor.
 inversion H0.
-inversion H2; intuition.
-intuition.
+inversion H2; auto.
+auto.
 Qed.
 
 (**
@@ -423,18 +423,18 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 constructor.
 exists t.
-constructor; [ intuition | ].
+constructor; [ auto | ].
 elim H0; intros H2 H3.
-intuition.
+auto.
 elim H0; intros H2 H3.
-rewrite H1; intuition.
-elim H0; intuition.
+rewrite H1; auto.
+elim H0; auto.
 induction x.
 induction H0.
 constructor.
 inversion H0.
-inversion H2; intuition.
-intuition.
+inversion H2; intuition auto with *.
+intuition idtac.
 Qed.
 
 (**
@@ -453,19 +453,19 @@ apply epsilon_ind.
 exists b.
 induction H0.
 constructor 1 with E.
-intuition.
+auto with *.
 intros.
 apply (proj2 H0).
 induction H1.
 elim H1; intros H2 H3.
 induction H2.
-intuition.
+auto.
 elim H; intros H0 H1.
 induction H0.
 induction H1.
 induction H1.
 exists x.
-split; [ intuition | intros x' H3; apply H2 with a; intuition].
+split; [ auto | intros x' H3; apply H2 with a; auto].
 Qed.
 
 (**
@@ -478,9 +478,9 @@ Theorem unique_image:  forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros.
 split.
-intuition.
+auto.
 induction H.
-intros; apply H2 with x; intuition.
+intros; apply H2 with x; auto.
 Qed.
 
 Theorem identifying_app: forall (U V: Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)) (x:U)
@@ -495,10 +495,10 @@ apply (iota_ind V (codomain_unique_inhabitation U V A B f x applicable) (fun y0:
 intros.
 elim H3; intros.
 symmetry; apply H5.
-intuition.
+auto.
 exists y.
 split.
-intuition.
+auto.
 firstorder.
 Qed.
 
@@ -513,7 +513,7 @@ replace (app X a applicable) with x.
 generalize (H (a,x) H0); intros.
 inversion H2; assumption.
 apply H1 with a.
-intuition.
+auto.
 unfold app; apply (iota_ind V (codomain_unique_inhabitation U V A B X a applicable) (fun y0:V => X (a,y0))).
 firstorder.
 exists x.
@@ -533,7 +533,7 @@ induction H.
 exists x.
 split; [ assumption | ].
 intros.
-apply H1 with a; intuition.
+apply H1 with a; auto.
 Qed.
 
 Theorem composition_is_partial: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) f g,
@@ -547,7 +547,7 @@ inversion H3.
 inversion H5.
 generalize (H (a,x) (proj1 H7)); intros.
 generalize (H0 (x,b) (proj2 H7)); intros.
-inversion H8; inversion H9; constructor; intuition.
+inversion H8; inversion H9; constructor; auto.
 intros.
 repeat (induction H; induction H0).
 inversion H1; inversion H2.
@@ -555,9 +555,9 @@ inversion H6.
 inversion H9.
 cut (x1= x0); intros.
 apply H4 with x0.
-intuition.
-rewrite <- H13; intuition.
-apply H3 with x; intuition.
+intuition idtac.
+rewrite <- H13; intuition idtac.
+apply H3 with x; intuition idtac.
 Qed.
 
 Theorem composition_domain: forall (U V W: Type) (A: Ensemble U)  (B: Ensemble V) (C: Ensemble W) (f: Ensemble (U*V)) (g: Ensemble (V*W)) (x: U),
@@ -570,7 +570,7 @@ inversion H0.
 exists x1.
 constructor.
 exists (app f x x0).
-split; [ apply app_trivial_property | intuition ].
+split; [ apply app_trivial_property | auto ].
 Qed.
 
 Theorem lambda_is_total: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: S -> T), (forall (x:S), In s x -> In t (f x)) -> In (total_function s t) (lambda s f).
@@ -625,21 +625,21 @@ apply iota_ind.
 intros.
 induction H.
 induction H0.
-apply H1; intuition.
+apply H1; auto.
 induction H.
 exists b.
 split.
-intuition.
-intuition.
+auto.
+auto.
 induction appli0; induction appli1.
 induction H; induction H1.
 induction H0.
 induction H0.
 exists x.
 split.
-intuition.
+auto.
 intros.
-apply H4 with a; intuition.
+apply H4 with a; auto.
 Qed.
 
 Theorem total_function_domres_singleton_left: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)),
@@ -682,7 +682,7 @@ rewrite <- Hdomf in Hxs.
 destruct Hxs as [ a Hxs ].
 destruct Hxs as [ b Hxs ].
 constructor; exists b.
-constructor; intuition.
+constructor; auto with *.
 Qed.
 
 (**
@@ -760,7 +760,7 @@ specialize (lambda_is_total_BBook S T s t E H); intros H1.
 inversion H1 as [ f H2 H3 H4 ].
 assert (In (partial_function s t) (lambda (fun x : S => In s x) (fun x : S => E x)) /\
   In (domain (lambda (fun x : S => In s x) (fun x : S => E x))) V).
-rewrite H3; intuition.
+rewrite H3; auto.
 exists H5.
 symmetry; apply identifying_app.
 constructor; [ assumption | reflexivity ].
@@ -778,7 +778,7 @@ Proof.
 intros S T s t P E V H.
 destruct H as [ H (H0, H1)].
 assert (forall (x:S), In (fun x0 => In s x0 /\ P x0) x -> In t (E x)) as H2.
-intros x H2; red in H2; intuition.
+intros x H2; red in H2; intuition auto.
 specialize (lambda_is_total_BBook S T (fun x => In s x /\ P x) t E H2); intros H3.
 inversion H3 as [ f H4 H5 H6 ].
 assert ((fun x => In s x /\ P x) = (fun x => In (fun x0 => In s x0 /\ P x0) x)) as H7.
@@ -795,11 +795,11 @@ do 2 constructor.
 apply inclusion_transitivity with (times (fun x => In s x /\ P x) t).
 assumption.
 red; intros y H11.
-destruct H11 as [ a b H11 H12 ]; red in H11; constructor; intuition.
-rewrite H7; rewrite H5; intuition.
+destruct H11 as [ a b H11 H12 ]; red in H11; constructor; intuition idtac.
+rewrite H7; rewrite H5; auto with *.
 exists H8.
 symmetry; apply identifying_app.
-constructor; [ intuition | reflexivity ].
+constructor; [ auto with * | reflexivity ].
 Qed.
 
 (**
@@ -845,7 +845,7 @@ split.
  induction H2.
  generalize (H (x,b) H2).
  intros.
- inversion H4; intuition.
+ inversion H4; auto.
  induction applicable.
  induction H.
  induction H.
@@ -858,7 +858,7 @@ split.
  exact H.
  exact H1.
  constructor; exists x; assumption.
- intuition.
+ auto.
  firstorder.
 Qed.
 
@@ -867,8 +867,8 @@ Theorem fun002: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-constructor; intuition.
-induction H0; intuition.
+constructor; auto.
+induction H0; auto.
 Qed.
 
 
@@ -877,8 +877,8 @@ Theorem fun003: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-constructor; intuition.
-induction H0; intuition.
+constructor; auto.
+induction H0; auto.
 Qed.
 
 Theorem fun004: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -889,12 +889,12 @@ apply Extensionality_Ensembles; unfold Same_set; unfold Included; split; intros 
 induction H.
 induction H0.
 split.
-constructor; intuition.
-constructor; intuition.
+constructor; auto.
+constructor; auto.
 induction H.
 induction H.
 induction H0.
-constructor; [ intuition | constructor; intuition ].
+constructor; [ auto | constructor; auto ].
 Qed.
 
 Theorem fun005: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -902,7 +902,7 @@ Theorem fun005: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem fun006: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -910,7 +910,7 @@ Theorem fun006: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem fun007: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -918,7 +918,7 @@ Theorem fun007: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem fun008: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -926,7 +926,7 @@ Theorem fun008: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem fun009: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -934,7 +934,7 @@ Theorem fun009: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem fun010: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -942,7 +942,7 @@ Theorem fun010: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem fun011: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
@@ -950,7 +950,7 @@ Theorem fun011: forall (U V:Type) (A: Ensemble U) (B: Ensemble V),
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem fun012: forall (U V:Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (U*V)),
@@ -958,7 +958,7 @@ Theorem fun012: forall (U V:Type) (A: Ensemble U) (B: Ensemble V) (f: Ensemble (
 Proof.
 intros U V A B x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 (*

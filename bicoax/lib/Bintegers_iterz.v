@@ -17,8 +17,8 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Import Powerset_facts.
-Require Import ZArith.
+From Stdlib Require Import Powerset_facts.
+From Stdlib Require Import ZArith.
 Require Import Bchapter2.
 Require Import Bnaturals_iterate.
 Require Import Bintegers_basics.
@@ -108,10 +108,10 @@ Proof.
 intros S r n H.
 destruct n.
 exists 0%nat.
-simpl; intuition.
+simpl; auto.
 exists (nat_of_P p).
 simpl.
-rewrite Zpos_eq_Z_of_nat_o_nat_of_P; intuition.
+rewrite Zpos_eq_Z_of_nat_o_nat_of_P; auto.
 specialize (Zlt_neg_0 p); contradiction.
 Qed.
 
@@ -151,12 +151,12 @@ Proof.
 intros S f H n.
 specialize (Zle_or_lt 0 n); intros H0.
 destruct H0 as [ H0 | H0 ].
-assert (n >= 0) as H1; [ intuition | apply iterzate_partial_function_pos ].
+assert (n >= 0) as H1; [ auto with * | apply iterzate_partial_function_pos ].
 inversion H; assumption.
-intuition.
+auto.
 destruct n.
-assert (0 >= 0); [ intuition | contradiction ].
-specialize (Zgt_pos_0 p); intros H1; assert (Zpos p >= 0); [ intuition | contradiction ].
+assert (0 >= 0); [ auto with * | contradiction ].
+specialize (Zgt_pos_0 p); intros H1; assert (Zpos p >= 0); [ auto with * | contradiction ].
 rewrite iterz_iterz'; simpl.
 apply Membership_laws_02.
 apply Bnaturals_iterate.iterate_partial_injection.

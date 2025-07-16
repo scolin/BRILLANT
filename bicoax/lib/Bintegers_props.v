@@ -17,7 +17,7 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 Require Import Bintegers_basics.
 
 (**
@@ -53,7 +53,7 @@ rewrite H.
 reflexivity.
 Qed.
 
-Require Import Lia.
+From Stdlib Require Import Lia.
 
 Theorem int003: forall (n: Z), Z.succ n <> Z.pred n.
 Proof.
@@ -177,7 +177,7 @@ Theorem succpred002: forall (n:Z), Z.succ n <> n.
 Proof.
 intros.
 cut (n <> Z.succ n).
-intuition.
+auto.
 apply Zsucc_discr.
 Qed.
 
@@ -192,7 +192,7 @@ Theorem succpred004: forall (n:Z), Z.succ (Z.succ n) <> n.
 Proof.
 intros.
 cut (n <> Z.succ (Z.succ n)).
-intuition.
+auto.
 apply Zlt_not_eq.
 apply Zlt_lt_succ.
 apply Zlt_succ.
@@ -517,13 +517,13 @@ Qed.
 Theorem sub015:forall (m n v:Z), (m = n -> m - v = n - v).
 Proof.
 intros.
-intuition.
+auto with *.
 Qed.
 
 Theorem sub016:forall (m n v:Z), (m = n -> m - v = n - v).
 Proof.
 intros.
-intuition.
+auto with *.
 Qed.
 
 
@@ -784,7 +784,7 @@ replace (n^(m+1)) with (n^m * n^1).
 ring.
 symmetry; apply Zpower_exp.
 assumption.
-intuition.
+auto with *.
 Qed.
 
 (* This one is hard, not much theorems to tackle in Coq's ZArith library
@@ -811,17 +811,17 @@ claim card004 /\X /\n:N ((card X = n) or (card X <= n) -> card X <= (succ n)).
 
 Theorem leq001: forall (n:Z), n <= n.
 Proof.
-intuition.
+auto with *.
 Qed.
 
 Theorem leq002: forall (m n:Z), (0 <= 1).
 Proof.
-intuition.
+auto with *.
 Qed.
 
 Theorem leq003: forall (m n:Z), (1 <= 2).
 Proof.
-intuition.
+auto with *.
 Qed.
 
 Theorem leq004: forall (m n:Z), (m <= n -> Z.succ m <= Z.succ n).
@@ -859,9 +859,7 @@ Qed.
 Theorem leq009: forall (m n:Z), (m <= n \/ n <= m).
 Proof.
 intros.
-elim (Ztrichotomy m n).
-intuition.
-intuition.
+elim (Ztrichotomy m n); auto with *.
 Qed.
 
 

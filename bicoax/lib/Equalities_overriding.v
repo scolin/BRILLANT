@@ -38,7 +38,7 @@ constructor.
 left.
 split.
 constructor.
-left; split; [ intuition | ].
+left; split; [ intuition idtac | ].
 intros H3; apply (proj2 H1).
 induction H3.
 inversion H3.
@@ -60,9 +60,9 @@ induction H1.
 induction H1.
 constructor.
 left.
-split; [ | intuition ].
-constructor; right; intuition.
-constructor; right; intuition.
+split; [ | intuition idtac ].
+constructor; right; intuition idtac.
+constructor; right; auto.
 
 induction H0.
 induction H0.
@@ -70,7 +70,7 @@ induction H0.
 inversion H0.
 induction H3.
 constructor.
-left; split; [ intuition | ].
+left; split; [ intuition idtac | ].
 intros H5.
 apply H1.
 inversion H5.
@@ -80,12 +80,12 @@ induction H10.
 absurd (In (domain (override q r)) x).
 intros H12.
 apply (proj2 H3).
-constructor; exists x1; intuition.
+constructor; exists x1; intuition idtac.
 constructor; exists x1.
 constructor; left; assumption.
 constructor; exists x1; assumption.
 constructor; right.
-constructor; left; intuition.
+constructor; left; auto.
 constructor; right.
 constructor; right; assumption.
 Qed.
@@ -100,8 +100,8 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 
 induction H0.
 induction H0.
-left; intuition.
-right; intuition.
+left; intuition idtac.
+right; auto.
 
 assert (In q x \/ ~(In q x)); [ apply classic | ].
 induction x.
@@ -152,11 +152,11 @@ intros S T s t r H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 
 induction H0.
-induction H0; [ intuition | contradiction ].
+induction H0; [ intuition idtac | contradiction ].
 
 induction x.
 constructor; left.
-split; [ intuition | ].
+split; [ auto | ].
 intros H1; induction H1.
 induction H1; contradiction.
 Qed.
@@ -175,13 +175,13 @@ induction H1.
 inversion H1.
 induction H6.
 assert (In (domain (Singleton (x,y))) x).
-constructor; exists y; intuition.
+constructor; exists y; auto with *.
 contradiction.
 assumption.
 
 induction H0.
 constructor; right.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -201,17 +201,17 @@ left; assumption.
 assumption.
 induction H0.
 constructor.
-right; intuition.
-intuition.
+right; auto with *.
+auto with *.
 
 induction H0.
 constructor.
 assert (a=x \/ a <> x); [ apply classic | ].
 induction H2.
-right; induction H1; rewrite H2; intuition.
+right; induction H1; rewrite H2; auto with *.
 induction H0.
 left.
-split; [ constructor; [ assumption | intuition ] | ].
+split; [ constructor; [ assumption | auto ] | ].
 intros H3; apply H2.
 inversion H3.
 inversion H4.

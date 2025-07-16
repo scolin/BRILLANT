@@ -12,7 +12,7 @@
   Note: all modules loaded do not appear in the header of this file but are put
   throughout it, grep for "Require"
   *)
-Require Import Arith.
+From Stdlib Require Import Arith.
 
 (**
   * Addition
@@ -43,7 +43,7 @@ Proof.
     simpl in H0.
     symmetry in H0.
     generalize (Nat.eq_add_0 p (m*p)).
-    intuition.
+    intuition idtac.
     rewrite H2 in H.
     generalize (Arith_base.gt_irrefl_stt 0).
     contradiction.
@@ -57,7 +57,7 @@ Proof.
     generalize (Nat.neq_0_lt_0 p).
     intros H2; elim H2; intros.
     apply H4.
-    intuition.
+    auto.
 
     intros.
     apply eq_S.
@@ -75,7 +75,7 @@ Proof.
     rewrite Nat.add_comm.
     symmetry.
     rewrite Nat.add_comm.
-    intuition.
+    auto.
 Qed.
 
 Lemma mult_reg_r : forall n m p, p > 0 -> n * p = m * p -> n = m.
@@ -189,17 +189,17 @@ Theorem positive_exp: forall n m, n > 0 -> 0 < exp n m.
 Proof.
 intros n m H.
 induction m.
-rewrite exp_0_r; intuition.
+rewrite exp_0_r; auto.
 simpl.
 replace 0 with (0 * (exp n m)).
-apply Nat.mul_lt_mono_pos_r; intuition.
-intuition.
+apply Nat.mul_lt_mono_pos_r; auto.
+auto.
 Qed.
 
 
 (** This part shall go into Euclid.v *)
 
-Require Import Euclid.
+From Stdlib Require Import Euclid.
 
 (**
   * Division
@@ -218,7 +218,7 @@ assert (q1 <= q2 \/ q2 < q1); [ apply Nat.le_gt_cases | ].
 induction H3.
 assert (q2 <= q1 \/ q1 < q2); [ apply Nat.le_gt_cases | ].
 induction H4.
-intuition.
+auto with *.
 absurd (m > r1) ; [ apply Arith_base.le_not_gt_stt | assumption ].
 apply Nat.add_le_mono_l with (q1 * m).
 rewrite <- H; rewrite H0.
@@ -227,12 +227,12 @@ replace (q1 * m + m) with (S q1 * m).
 replace (q2 * m + 0) with (q2 * m).
 apply Nat.mul_le_mono_r.
 auto.
-intuition.
+auto.
 replace (q1 * m) with (m * q1).
 rewrite mult_n_Sm.
 rewrite Nat.mul_comm; reflexivity.
 rewrite Nat.mul_comm; reflexivity.
-intuition.
+auto with *.
 absurd (m > r2) ; [ apply Arith_base.le_not_gt_stt | assumption ].
 apply Nat.add_le_mono_l with (q2 * m).
 rewrite <- H0; rewrite H.
@@ -241,12 +241,12 @@ replace (q2 * m + m) with (S q2 * m).
 replace (q1 * m + 0) with (q1 * m).
 apply Nat.mul_le_mono_r.
 auto.
-intuition.
+auto.
 replace (q2 * m) with (m * q2).
 rewrite mult_n_Sm.
 rewrite Nat.mul_comm; reflexivity.
 rewrite Nat.mul_comm; reflexivity.
-intuition.
+auto with *.
 Qed.
 
 Theorem unique_modulo: forall (n m q1 r1 q2 r2: nat),
@@ -316,7 +316,7 @@ assert (proj1_sig (quotient m H n) * m + proj1_sig (modulo m H n) < m * S (proj1
 rewrite <- mult_n_Sm.
 rewrite Nat.mul_comm.
 apply Nat.add_lt_mono_l.
-intuition.
+auto.
 rewrite <- H0 in H2; assumption.
 Qed.
 
@@ -339,8 +339,8 @@ assert (m * proj1_sig (quotient m H n) <= proj1_sig (quotient m H n) * m + proj1
 rewrite Nat.mul_comm.
 apply Nat.le_add_r.
 rewrite <- H4 in H6; assumption.
-rewrite H3; intuition.
-intuition.
+rewrite H3; auto.
+auto with *.
 Qed.
 
 Theorem min_multiple_is_quotient: forall (n m q: nat) (H: m > 0),
@@ -374,7 +374,7 @@ split.
 replace (proj1_sig (quotient m1 H n) * m1) with
   (proj1_sig (quotient m1 H n) * m2) in H2.
 rewrite <- H2; reflexivity.
-intuition.
+auto.
 rewrite <- H1; assumption.
 split.
 rewrite <- H4; reflexivity.
@@ -442,7 +442,7 @@ rewrite <- H3 in H0.
 rewrite Nat.mul_0_l in H0.
 rewrite Nat.add_0_l in H0.
 generalize (Arith_base.gt_not_le_stt _ _ H2); intros.
-apply H4; intuition.
+apply H4; auto.
 Qed.
 
 
@@ -465,7 +465,7 @@ elim (le_gt_dec m k).
 
 intros lemk H1.
 assert (m > 0).
-intuition.
+auto with *.
 elim (H0 (proj1_sig (quotient m H2 k))).
 intros.
 exists (S x).
@@ -488,7 +488,7 @@ generalize (Nat.mul_le_mono_r _ _ m H7); intros.
 generalize (Nat.add_le_mono _ _ _ _ H9 H8); intros.
 simpl in H10.
 apply Nat.lt_le_trans with (r * m + (S (proj1_sig (modulo m H2 k)))).
-intuition.
+auto with *.
 apply Nat.le_le_add_le with m m.
 auto.
 replace (r * m + S (proj1_sig (modulo m H2 k)) + m ) with (m + r * m + S (proj1_sig (modulo m H2 k))).
@@ -501,9 +501,9 @@ induction H3.
 apply Arith_base.le_S_gt_stt.
 apply PeanoNat.lt_n_Sm_le.
 apply Arith_base.lt_n_S_stt.
-apply quotient_lt_dividend; intuition.
+apply quotient_lt_dividend; auto.
 apply quotient_gt_0.
-intuition.
+auto.
 
 intros gtmk H1.
 exists 0.
@@ -511,13 +511,13 @@ exists (k - 1).
 split.
 simpl.
 rewrite <- PeanoNat.pred_of_minus.
-rewrite Nat.succ_pred_pos; intuition.
+rewrite Nat.succ_pred_pos; auto.
 simpl.
 rewrite Nat.add_0_r.
 do 2 (rewrite <- PeanoNat.pred_of_minus).
 apply Arith_base.lt_S_n_stt.
-rewrite Nat.succ_pred_pos; intuition.
-rewrite Nat.succ_pred_pos; intuition.
+rewrite Nat.succ_pred_pos; auto.
+rewrite Nat.succ_pred_pos; auto with *.
 Qed.
 
 

@@ -21,7 +21,7 @@ Require Import Bchapter2.
 Require Import Bfinite_subsets.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_recfuns.
-Require Import Arith.
+From Stdlib Require Import Arith.
 Require Import coq_missing_arith.
 
 Open Scope nat_scope.
@@ -307,7 +307,7 @@ rewrite bbN_of_nat_of_bbN; [ | assumption ].
 unfold bbN_plus_c1.
 rewrite bbN_f_lfp.
 left.
-intuition.
+auto with *.
 assumption.
 apply total_bbN_succ2.
 intros.
@@ -372,7 +372,7 @@ rewrite bbN_f_lfp.
 left.
 rewrite <- bbN_0_nat_zero.
 rewrite Nat.add_0_r.
-intuition.
+auto with *.
 apply bbN_of_nat_in_bbN.
 apply total_bbN_succ2.
 unfold bbN_plus_c1.
@@ -505,7 +505,7 @@ rewrite <- bbN_0_nat_zero.
 unfold bbN_mult_c1.
 rewrite bbN_f_lfp.
 left.
-intuition.
+auto with *.
 apply bbN_0_in_bbN.
 apply bbN_plus_c1_total; assumption.
 intros.
@@ -580,7 +580,7 @@ left.
 rewrite <- bbN_0_nat_zero.
 rewrite Nat.mul_0_r.
 rewrite <- bbN_0_nat_zero.
-intuition.
+auto with *.
 apply bbN_0_in_bbN.
 apply bbN_plus_c1_total.
 apply bbN_of_nat_in_bbN.
@@ -759,7 +759,7 @@ rewrite bbN_f_lfp.
 left.
 replace (app bbN_succ (bbN_of_nat 0) (bbN_succ_y (bbN_of_nat 0) (bbN_of_nat_in_bbN 0)))
  with (app bbN_succ bbN_0 (bbN_succ_y bbN_0 bbN_0_in_bbN)).
-intuition.
+auto with *.
 apply identifying_app.
 apply app_trivial_property.
 apply bbN_succ_in_bbN.
@@ -839,7 +839,7 @@ rewrite nat_S_bbN_succ.
 rewrite bbN_of_nat_of_bbN.
 replace (app bbN_succ (bbN_of_nat 0) (bbN_succ_y (bbN_of_nat 0) (bbN_of_nat_in_bbN 0)))
  with (app bbN_succ bbN_0 (bbN_succ_y bbN_0 bbN_0_in_bbN)).
-intuition.
+auto with *.
 apply identifying_app.
 apply app_trivial_property.
 apply bbN_succ_in_bbN.

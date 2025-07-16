@@ -18,7 +18,7 @@
 *)
 
 Require Import Bchapter2.
-Require Import Powerset_facts.
+From Stdlib Require Import Powerset_facts.
 Require Import Bfixpoints.
 Require Import Bnaturals_basics.
 
@@ -274,7 +274,7 @@ induction H0.
 do 2 red.
 split; [ apply bbN_0_in_bbN | ].
 left.
-rewrite <- nat_zero_bbN_0; intuition.
+rewrite <- nat_zero_bbN_0; auto with *.
 induction H0.
 inversion H0.
 do 2 red.
@@ -316,7 +316,7 @@ rewrite bbN_of_nat_of_bbN in H4.
 rewrite <- bbN_0_nat_zero in H4.
 symmetry; assumption.
 assumption.
-rewrite H4; intuition.
+rewrite H4; auto with *.
 right.
 inversion H2.
 inversion H5.
@@ -380,7 +380,7 @@ induction H0.
 induction H0.
 do 2 red.
 left.
-rewrite bbN_0_nat_zero; intuition.
+rewrite bbN_0_nat_zero; auto with *.
 induction H0.
 induction H0.
 do 2 red.
@@ -415,7 +415,7 @@ induction x.
 inversion H0.
 left.
 inversion H1.
-replace a0 with 0; [ intuition | ].
+replace a0 with 0; [ auto with * | ].
 apply valid_nat_eq_r.
 rewrite  nat_zero_bbN_0.
 rewrite bbN_of_nat_of_bbN.
@@ -550,7 +550,7 @@ induction H.
 apply H.
 do 2 red.
 assert (In (Power_set (times (Full_set nat) s)) (times (Full_set nat) s)).
-constructor; intuition.
+constructor; auto with *.
 exists (nat_genf_applicable (times (Full_set nat) s) H0).
 unfold nat_genf; apply abstract_lambda.
 red; intros.
@@ -582,7 +582,7 @@ intros.
 inversion H0.
 apply H1.
 unfold nat_genf; apply abstract_lambda.
-left; intuition.
+left; auto with *.
 assert (In (Full_set nat) x); [ constructor | ].
 generalize (IHx H0); intros.
 inversion H1.
@@ -610,7 +610,7 @@ split.
 apply H7.
 unfold nat_genf; apply abstract_lambda.
 left.
-inversion H4; intuition.
+inversion H4; auto with *.
 apply app_trivial_property.
 assert (In (partial_function s s) g /\ In (domain g) x0).
 assert (In (total_function s s) g); [ assumption | ].
@@ -694,7 +694,7 @@ intros.
 induction H1.
 apply H1.
 unfold bbN_genf; apply abstract_lambda.
-left; intuition.
+left; auto with *.
 (* End of "small" assertion *)
 
 exists a.
@@ -706,7 +706,7 @@ intros.
 induction H1.
 apply H1.
 unfold bbN_genf; apply abstract_lambda.
-left; intuition.
+left; auto with *.
 intros z H1.
 induction H1.
 apply (proj1 (H0 z)); assumption.
@@ -793,7 +793,7 @@ induction H.
 apply H.
 do 2 red.
 assert (In (Power_set (times bbN s)) (times bbN s)).
-constructor; intuition.
+constructor; auto with *.
 exists (bbN_genf_y (times bbN s) H0).
 unfold bbN_genf; apply abstract_lambda.
 red; intros.

@@ -19,12 +19,12 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Constructive_sets.
+From Stdlib Require Import Constructive_sets.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_ensembles.
 Require Import Bnaturals_min.
-Require Import Arith.
-Require Import Euclid.
+From Stdlib Require Import Arith.
+From Stdlib Require Import Euclid.
 Require Import coq_missing_arith.
 Require Import Bnaturals_arithmetic_nat.
 
@@ -55,7 +55,7 @@ induction x.
 constructor; [ constructor | ].
 do 3 red.
 replace b with (a + m) in H0 |- *.
-intuition.
+auto with *.
 inversion H.
 inversion H1.
 apply H5 with a.
@@ -101,7 +101,7 @@ do 3 (red in H0).
 exists (y - m).
 replace (y-m,y) with (y-m, m+(y-m)).
 rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
-intuition.
+auto with *.
 Qed.
 
 
@@ -144,13 +144,13 @@ rewrite Equality_laws_ran_01 with
    nat nat (Full_set nat) (above_set_nat m) (bbnat_plus_c1 m).
 rewrite neutral_element_2.
 reflexivity.
-intuition.
+auto with *.
 induction H.
 induction H.
 induction H0.
 assumption.
 do 3 (induction H); assumption.
-split; [ intuition | ].
+split; [ auto with * | ].
 apply Membership_laws_01.
 do 3 (induction H); assumption.
 Qed.
@@ -182,7 +182,7 @@ inversion H0.
 assert (Included (above_set_nat a) (Full_set nat) /\ Included (Full_set nat) (Full_set nat)).
 split.
 red; intros; constructor.
-intuition.
+auto with *.
 apply (Monotonicity_laws_02 _ _ (Full_set nat) (Full_set nat) (above_set_nat a) (Full_set nat) H5).
 assumption.
 
@@ -218,7 +218,7 @@ constructor.
 constructor.
 replace (n - m, n) with (n - m, m + (n - m)).
 rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
-intuition.
+auto with *.
 
 do 3 red; assumption.
 Qed.
@@ -244,7 +244,7 @@ constructor.
 constructor.
 replace (n - m, n) with (n - m, m + (n - m)).
 rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
-intuition.
+auto with *.
 do 3 red; assumption.
 Qed.
 
@@ -279,7 +279,7 @@ unfold bbnat_minus_bin.
 rewrite valid_bbnat_minus_nat.
 unfold bbnat_plus_bin.
 rewrite valid_bbnat_plus_nat.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -319,8 +319,8 @@ rewrite <- mult_n_Sm.
 rewrite mult_n_Sm.
 replace (S (m * S x)) with (m * S x + 1).
 apply Nat.add_le_mono.
-intuition.
-intuition.
+auto.
+auto.
 ring.
 Qed.
 
@@ -378,7 +378,7 @@ rewrite bbN_of_nat_of_bbN.
 apply bbN_min_is_minimal.
 assumption.
 apply valid_Ensemble_nat_belonging_l.
-do 2 red; intuition.
+do 2 red; auto.
 apply bbN_min_in_bbN.
 assumption.
 assumption.
@@ -405,7 +405,7 @@ assert (Bnat_div_bin n m = 0 \/ ~(Bnat_div_bin n m = 0)); [ apply classic | ].
 induction H2.
 rewrite H2.
 rewrite Nat.mul_0_r.
-intuition.
+auto with *.
 replace (Bnat_div_bin n m) with (S (pred (Bnat_div_bin n m))).
 cut ((pred (Bnat_div_bin n m)) < (Bnat_div_bin n m)).
 generalize (pred (Bnat_div_bin n m)).
@@ -416,9 +416,9 @@ apply Nat.le_ngt.
 generalize (not_le _ _ H3); intros.
 apply Bnat_div_smallest_property; assumption.
 apply Arith_base.lt_pred_n_n_stt.
-apply Arith_base.neq_0_lt_stt; intuition.
+apply Arith_base.neq_0_lt_stt; auto.
 apply Nat.lt_succ_pred with 0.
-apply Arith_base.neq_0_lt_stt; intuition.
+apply Arith_base.neq_0_lt_stt; auto.
 Qed.
 
 (**
@@ -448,7 +448,7 @@ rewrite <- valid_Bnat_div_bin with n m H.
 generalize (sigma_euclid n m H); intros.
 induction H0.
 rewrite Nat.mul_comm.
-intuition.
+auto with *.
 Qed.
 
 (**

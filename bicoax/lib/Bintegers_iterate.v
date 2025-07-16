@@ -17,8 +17,8 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Import Powerset_facts.
-Require Import ZArith.
+From Stdlib Require Import Powerset_facts.
+From Stdlib Require Import ZArith.
 Require Import Bchapter2.
 Require Import Bnaturals_iterate.
 Require Import Bintegers_basics.
@@ -85,7 +85,7 @@ inversion H0; assumption.
 destruct H0 as [ y H0 H1 | x y z m H0 H1 H2 H3 ].
 constructor; [ constructor; assumption | reflexivity ].
 rewrite H1 in H0.
-specialize (Zgt_succ m); assert (Z.succ m <= m); [ intuition | ]; contradiction.
+specialize (Zgt_succ m); assert (Z.succ m <= m); [ auto with * | ]; contradiction.
 simpl.
 (* n = Zpos p *)
 pattern p; apply Pind.
@@ -94,9 +94,9 @@ simpl.
 apply Extensionality_Ensembles; split; red; intros x H0.
 destruct H0 as [ x0 x1 (x2, (H0, H1)) ].
 right with x2 Z0.
-intuition.
-intuition.
-intuition.
+auto with *.
+auto.
+auto.
 destruct H1 as [ a b H1 H2 ].
 rewrite H2; left.
 reflexivity.
@@ -104,11 +104,11 @@ inversion H1; assumption.
 inversion H0 as [ y H1 H2 H3 | ].
 assert (1 <> 0); [ discriminate | contradiction ].
 constructor; exists z; split; [ assumption | ].
-assert (m = 0); [ intuition | ].
+assert (m = 0); [ auto with * | ].
 rewrite H6 in H4.
 destruct H4 as [ z0 H7 H8 | ].
 constructor; [ constructor; assumption | reflexivity ].
-assert (m0 = Z.pred 0) as H10 ; [ intuition | ].
+assert (m0 = Z.pred 0) as H10 ; [ auto with * | ].
 rewrite H10 in H4.
 specialize (Zlt_pred Z0); contradiction.
 (* p = Psucc q, with induction hypothesis *)
@@ -120,7 +120,7 @@ simpl in H1.
 rewrite H0 in H1.
 destruct H1 as [ a c (b, (H1, H2)) ].
 right with b (Zpos q).
-intuition.
+auto.
 reflexivity.
 assumption.
 assumption.
@@ -129,12 +129,12 @@ destruct H1.
 assert (Z.succ (Zpos q) <> 0) as H3.
 assert (0 <> Z.succ (Zpos q)) as H3.
 apply Zlt_not_eq.
-apply Zle_lt_succ; intuition.
-intuition.
+apply Zle_lt_succ; auto with *.
+auto.
 contradiction.
 constructor; exists z.
 specialize (Z.succ_inj _ _ H2); intros H5.
-rewrite H5; intuition.
+rewrite H5; auto.
 specialize (Zlt_neg_0 p); contradiction.
 Qed.
 
@@ -151,10 +151,10 @@ Proof.
 intros S s r n H.
 destruct n.
 exists 0%nat.
-simpl; intuition.
+simpl; auto.
 exists (nat_of_P p).
 simpl.
-rewrite Zpos_eq_Z_of_nat_o_nat_of_P; intuition.
+rewrite Zpos_eq_Z_of_nat_o_nat_of_P; auto.
 specialize (Zlt_neg_0 p); contradiction.
 Qed.
 
@@ -274,8 +274,8 @@ reflexivity.
 rewrite iter_nat_of_Zpos; apply Bnaturals_iterate.iterate_composition_r_commutes; assumption.
 simpl.
 assert (In (relation s s) (Empty_set (S*S))) as H0; [ do 2 constructor; red; intros; contradiction | ].
-rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) r; [ | intuition ].
-rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) r; [ | intuition ].
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) r; [ | auto ].
+rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) r; [ | auto ].
 reflexivity.
 Qed.
 
@@ -299,14 +299,14 @@ simpl; apply Bnaturals_iterate.iterate_composition_commutative; assumption.
 simpl.
 specialize (Bnaturals_iterate.iter_is_a_relation S s r (nat_of_P m0) H); intros H0.
 assert (In (relation s s) (Empty_set (S*S))) as H1; [ do 2 constructor; red; intros; contradiction | ].
-rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | intuition ].
-rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | intuition ].
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | auto ].
+rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | auto ].
 reflexivity.
 simpl.
 specialize (iter_is_a_relation S s r n H); intros H0.
 assert (In (relation s s) (Empty_set (S*S))) as H1; [ do 2 constructor; red; intros; contradiction | ].
-rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (iter s r n); [ | intuition ].
-rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) (iter s r n); [ | intuition ].
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (iter s r n); [ | auto ].
+rewrite Equality_laws_compose_15 with S S S s s s (Empty_set (S*S)) (iter s r n); [ | auto ].
 reflexivity.
 Qed.
 
@@ -324,7 +324,7 @@ simpl.
 apply Bnaturals_iterate.iterate_inverse; assumption.
 simpl.
 assert (In (relation s s) (Empty_set (S*S))) as H0; [ do 2 constructor; red; intros; contradiction | ].
-rewrite Equality_laws_inverse_14 with S S s s (Empty_set (S*S)); [ reflexivity | intuition ].
+rewrite Equality_laws_inverse_14 with S S s s (Empty_set (S*S)); [ reflexivity | auto ].
 Qed.
 
 (**
@@ -341,7 +341,7 @@ specialize (iter_nat_of_Z S s r m H0); intros H2.
 destruct H2 as [ p (H2, H3) ].
 specialize (iter_nat_of_Z S s r n H1); intros H4.
 destruct H4 as [ q (H4, H5) ].
-assert (m+n >= 0) as H6; [ intuition | ].
+assert (m+n >= 0) as H6; [ auto with * | ].
 specialize (iter_nat_of_Z S s r (m+n) H6); intros H7.
 destruct H7 as [ pq (H7, H8) ].
 rewrite H2; rewrite H4; rewrite H7.
@@ -393,7 +393,7 @@ rewrite Equality_laws_compose_05 with S S s s (Empty_set (S*S)); [ reflexivity |
 intros.
 rewrite nat_of_P_succ_morphism; simpl.
 rewrite H2.
-rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (Empty_set (S*S)); [ reflexivity | intuition ].
+rewrite Equality_laws_compose_29 with S S S s s s (Empty_set (S*S)) (Empty_set (S*S)); [ reflexivity | auto ].
 specialize (Zlt_neg_0 n0); intros; contradiction.
 destruct H0 as [ (H0, H1) | ].
 rewrite H0; simpl.
@@ -411,7 +411,7 @@ rewrite H3.
 rewrite Equality_laws_compose_05 with S S s s (id s); [ reflexivity | assumption ].
 specialize (Zlt_neg_0 n0); intros; contradiction.
 destruct m as [ | m0 | m0 ].
-assert (0 <= 0); [ intuition | contradiction ].
+assert (0 <= 0); [ auto with * | contradiction ].
 destruct n as [ | n0 | n0 ].
 simpl; reflexivity.
 simpl.
@@ -419,7 +419,7 @@ rewrite nat_of_P_mult_morphism.
 apply Bnaturals_iterate.iterate_multiplication; assumption.
 simpl; reflexivity.
 specialize (Zlt_neg_0 m0); intros.
-assert (Zneg m0 <= 0); [ intuition | contradiction ].
+assert (Zneg m0 <= 0); [ auto with * | contradiction ].
 Qed.
 
 (**
@@ -430,10 +430,10 @@ Theorem iterate_inclusion: forall (S: Type) (s: Ensemble S) (p q: Ensemble (S*S)
 Proof.
 intros S s p q H H0 n H1.
 destruct n.
-simpl; intuition.
+simpl; auto with *.
 do 2 (rewrite iter_nat_of_Zpos).
 apply Bnaturals_iterate.iterate_inclusion; assumption.
-simpl; intuition.
+simpl; auto with *.
 Qed.
 
 (**

@@ -20,13 +20,13 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Powerset_facts.
+From Stdlib Require Import Powerset_facts.
 Require Import Bgeneralized_union_inter.
 Require Import Bfinite_subsets.
-Require Import Finite_sets_facts.
+From Stdlib Require Import Finite_sets_facts.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_ensembles.
-Require Import Arith.
+From Stdlib Require Import Arith.
 
 Open Scope nat_scope.
 
@@ -66,7 +66,7 @@ generalize H1.
 pattern s.
 apply finite_sets_induction_principle with (Ensemble BIG_type) bbN.
 assert (In (Singleton (Empty_set (Ensemble BIG_type))) (Empty_set (Ensemble BIG_type))).
-intuition.
+auto with *.
 contradiction.
 intros.
 unfold bbN_max.
@@ -85,7 +85,7 @@ contradiction.
 induction H2.
 assert (In bbN (bbN_max x)).
 apply H7.
-intros H8; apply H6; induction H8; intuition.
+intros H8; apply H6; induction H8; auto.
 assert (In (times bbN bbN) (u, bbN_max x)); [ split; assumption | ].
 generalize (bbN_inequality_trichotomy u (bbN_max x) H9); intros.
 induction H10.
@@ -116,7 +116,7 @@ pattern s.
 apply finite_sets_induction_principle with (Ensemble BIG_type) bbN.
 
 assert (In (Singleton (Empty_set (Ensemble BIG_type))) (Empty_set (Ensemble BIG_type))).
-intuition.
+auto with *.
 contradiction.
 
 intros.
@@ -127,7 +127,7 @@ rewrite GenUnion_Union.
 rewrite GenUnion_Singleton.
 unfold bbN_max in H5.
 rewrite H5; unfold bbN_0; rewrite empty_set_1; rewrite neutral_element_1.
-left; intuition.
+left; auto with *.
 assert (~(In (Singleton (Empty_set _)) x)).
 intros H6; apply H5.
 induction H6.
@@ -148,12 +148,12 @@ generalize (bbN_inequality_trichotomy u (bbN_max x) H10); intros.
 induction H11.
 induction H11.
 rewrite (absorption_4 _ u (GenUnion x)).
-left; intuition.
+left; auto with *.
 unfold bbN_max in H12; assumption.
 induction H11.
 unfold bbN_max in H11.
 rewrite H11.
-rewrite Union_idempotent; left; intuition.
+rewrite Union_idempotent; left; auto with *.
 induction H11.
 rewrite (Union_commutative _ u (GenUnion x)).
 rewrite (absorption_4 _ (GenUnion x) u).
@@ -193,9 +193,9 @@ apply bbN_max_in_bbN; assumption.
 apply bbN_max_is_maximal.
 assumption.
 rewrite (proj2 H0).
-rewrite bbN_of_nat_of_bbN; [  intuition | ].
+rewrite bbN_of_nat_of_bbN; [ intuition idtac | ].
 induction H; induction H.
-apply H2; intuition.
+apply H2; intuition idtac.
 rewrite nat_2coercions_identity; reflexivity.
 Qed.
 
@@ -307,8 +307,8 @@ apply GenUnion_Doubleton.
 rewrite valid_Ensemble_bbN_of_nat_Union.
 apply Extensionality_Ensembles; split; red; intros.
 induction H1; induction H1.
-left; apply valid_Ensemble_nat_belonging_l; intuition.
-right; apply valid_Ensemble_nat_belonging_l; intuition.
+left; apply valid_Ensemble_nat_belonging_l; auto with *.
+right; apply valid_Ensemble_nat_belonging_l; auto with *.
 induction H1.
 left; rewrite valid_Ensemble_bbN_of_nat_singleton; assumption.
 right; rewrite valid_Ensemble_bbN_of_nat_singleton; assumption.
@@ -333,7 +333,7 @@ Theorem Bmax_doubleton2: forall (a b:nat), a <= b -> Bmax {= a, b =} = b.
 Proof.
 intros a b H.
 assert ( {= a, b =} = {= b, a =} ).
-intuition.
+auto with *.
 rewrite H0.
 apply Bmax_doubleton1; assumption.
 Qed.
@@ -390,7 +390,7 @@ red; intros; constructor.
 intros H0.
 assert ((Singleton x) <> (Empty_set nat)).
 apply Inhabited_not_empty.
-apply Inhabited_intro with (x := x); intuition.
+apply Inhabited_intro with (x := x); auto with *.
 induction H0.
 apply H1; reflexivity.
 replace (Bmax (Singleton x)) with x.

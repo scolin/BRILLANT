@@ -19,11 +19,11 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Classical_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bfinite_subsets.
 Require Import Bintegers_basics.
 Require Import Bintegers_min.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 
 Open Scope Z_scope.
 
@@ -44,12 +44,12 @@ intros s x H H0.
 unfold Bmax; apply iota_ind_weak.
 intros.
 destruct H1.
-apply Zge_antisym; intuition.
+apply Zge_antisym; auto.
 exists x.
-split; [ intuition | ].
+split; [ auto | ].
 intros.
 destruct H1.
-apply Zge_antisym; intuition.
+apply Zge_antisym; auto.
 Qed.
 
 Theorem Bmax_is_maximal: forall (s: Ensemble Z), In (Power_finite BZ) (Intersection s BN) ->
@@ -63,7 +63,7 @@ generalize (dec_inh_Z_subset_with_supremum_has_unique_greatest_element s H H2 H3
 assert (In s (Bmax s) /\ (forall (y: Z), In s y -> Bmax s >= y)).
 pattern (Bmax s).
 unfold Bmax; apply iota_ind_weak.
-intuition.
+auto.
 unfold Bintegers_min.has_unique_least_element in H4.
 exact H4.
 destruct H5 as [ H5 H6 ].
@@ -84,10 +84,10 @@ generalize (dec_inh_Z_subset_with_supremum_has_unique_greatest_element s H1 H2 H
 assert (In s (Bmax s) /\ (forall (y: Z), In s y -> Bmax s >= y)).
 pattern (Bmax s).
 unfold Bmax; apply iota_ind_weak.
-intuition.
+auto.
 unfold Bintegers_min.has_unique_least_element in H4.
 exact H4.
-intuition.
+intuition idtac.
 Qed.
 
 
@@ -102,7 +102,7 @@ intros b H.
 destruct H as [ H H0 ]; destruct H; reflexivity.
 exists a.
 split.
-split; [ intuition | intros y H1; destruct H1; intuition ].
+split; [ auto with * | intros y H1; destruct H1; auto with * ].
 intros.
 destruct H as [ H H0 ]; destruct H; reflexivity.
 Qed.
@@ -117,19 +117,19 @@ destruct H0.
 destruct H0; reflexivity.
 destruct H0.
 specialize H1 with a.
-apply Zge_antisym; [ apply H1; intuition | assumption ].
+apply Zge_antisym; [ apply H1; auto with * | assumption ].
 exists a.
 split.
-split; [ intuition | ].
+split; [ auto with * | ].
 intros y H0.
-destruct H0; destruct H0; intuition.
+destruct H0; destruct H0; auto with *.
 intros.
 destruct H0 as [ H0 H1 ].
 destruct H0.
 destruct H0; reflexivity.
 destruct H0.
 specialize H1 with a.
-apply Zge_antisym; [ assumption | apply H1; intuition ].
+apply Zge_antisym; [ assumption | apply H1; auto with * ].
 Qed.
 
 Theorem Bmax_doubleton2: forall (a b:Z), b >= a -> Bmax {= a, b =} = b.
@@ -190,7 +190,7 @@ intros a b Ha Hb Hupa Hupb.
 assert (Bmax a >= Bmax b \/ Bmax b >= Bmax a) as H.
 assert (Bmax a <= Bmax b \/ Bmax b < Bmax a) as H0.
 apply Zle_or_lt.
-intuition.
+intuition auto with *.
 destruct H as [ H | H ].
 apply Bmax_union_aux; assumption.
 replace (Union (Singleton (Bmax a)) (Singleton (Bmax b))) with

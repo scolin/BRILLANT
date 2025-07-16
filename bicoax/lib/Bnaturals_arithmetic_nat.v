@@ -19,7 +19,7 @@
 
 Require Import Bchapter2.
 Require Import Bnaturals_recfuns.
-Require Import Arith.
+From Stdlib Require Import Arith.
 Require Import coq_missing_arith.
 
 Open Scope nat_scope.
@@ -229,7 +229,7 @@ induction n.
 unfold bbnat_plus_c1.
 rewrite nat_f_lfp.
 left.
-intuition.
+auto with *.
 constructor.
 apply bbnat_succ_total.
 unfold bbnat_plus_c1.
@@ -325,7 +325,7 @@ induction n.
 unfold bbnat_mult_c1.
 rewrite nat_f_lfp.
 left.
-intuition.
+auto with *.
 constructor.
 apply bbnat_plus_c1_total.
 unfold bbnat_mult_c1.
@@ -424,7 +424,7 @@ unfold bbnat_exp_c1.
 rewrite nat_f_lfp.
 left.
 simpl exp.
-intuition.
+auto with *.
 constructor.
 apply bbnat_mult_c1_total.
 unfold bbnat_exp_c1.

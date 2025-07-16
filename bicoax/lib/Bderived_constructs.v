@@ -21,8 +21,8 @@
 
 Require Import Bchapter1.
 Require Import Bbasic.
-Require Import Constructive_sets.
-Require Import Powerset_facts.
+From Stdlib Require Import Constructive_sets.
+From Stdlib Require Import Powerset_facts.
 
 (**
   * Definition of derived constructs (mostly notations)
@@ -95,7 +95,7 @@ unfold Included.
 unfold Power_set1.
 unfold Subtract.
 compute.
-intuition.
+auto.
 Qed.
 *)
 
@@ -108,34 +108,34 @@ Proof.
 intros S s t u H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
-compute; split; [ apply H; intuition | left; intuition].
-compute; split; [ apply H0; intuition | right; intuition].
+compute; split; [ apply H; auto | left; auto].
+compute; split; [ apply H0; auto | right; auto].
 elim H1; intros H2 H3.
-elim H3; [ left; intuition | right; intuition].
+elim H3; [ left; auto | right; auto].
 Qed.
 
 Theorem valid_intersection: forall (S: Type) (s t u: Ensemble S), Included s u -> Included t u -> (Intersection s t) = (Comprehension (fun a => In u a /\ (In s a /\ In t a))).
 Proof.
 intros S s t u H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction H1; compute; split; [ apply H; intuition | intuition ].
-elim H1; intuition.
+induction H1; compute; split; [ apply H; auto | auto ].
+elim H1; intuition auto with *.
 Qed.
 
 Theorem valid_setminus: forall (S: Type) (s t u: Ensemble S), Included s u -> Included t u -> (Setminus s t) = (Comprehension (fun a => In u a /\ (In s a /\ NotIn t a))).
 Proof.
 intros S s t u H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction H1; compute; split; [ apply H; intuition | intuition ].
-elim H1; intuition.
+induction H1; compute; split; [ apply H; auto | auto ].
+elim H1; auto.
 Qed.
 
 Theorem valid_singleton: forall (S: Type) (u: Ensemble S) (E: S), In u E -> Singleton E = (Comprehension (fun a => In u a /\ a = E)).
 Proof.
 intros S u E H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction H1; compute; split; [ intuition | reflexivity].
-elim H1; intuition.
+induction H1; compute; split; [ auto | reflexivity].
+elim H1; auto with *.
 Qed.
 
 (**
@@ -153,14 +153,14 @@ Proof.
 intros S s.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 contradiction.
-elim H1; intuition.
+elim H1; intuition idtac.
 Qed.
 
 Theorem valid_powerset1: forall (S: Type) (s: Ensemble S), Power_set1 s = (Setminus (Power_set s) (Singleton (Empty_set _))).
 intros S s.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-elim H1; intuition.
-intuition.
+elim H1; auto.
+auto.
 Qed.
 
 (**
@@ -236,12 +236,12 @@ Proof.
 compute.
 split.
 intros.
-elim H; intuition.
+elim H; auto.
 intros.
 elim H.
 left.
-intuition.
-right; intuition.
+auto.
+right; auto.
 Qed.
 
 Theorem union002: forall (U: Type) (A B: Ensemble U), (Union A B) = (Union B A).
@@ -308,8 +308,8 @@ Proof.
 intros.
 compute.
 split.
-intros; elim H; intuition.
-intros; constructor; intuition.
+intros; elim H; auto.
+intros; constructor; intuition idtac.
 Qed.
 
 Theorem inter002: forall (U: Type) (A B: Ensemble U), (Intersection A B) = (Intersection B A).
@@ -329,14 +329,14 @@ constructor.
 compute.
 constructor.
 assumption.
-elim H1; intuition.
-elim H1; intuition.
+elim H1; auto.
+elim H1; auto.
 intros.
 elim H; intros.
 constructor.
-elim H0; intuition.
+elim H0; auto.
 constructor.
-elim H0; intuition.
+elim H0; auto.
 assumption.
 Qed.
 
@@ -365,13 +365,13 @@ Qed.
 Theorem inter016: forall (U: Type) (A B C: Ensemble U), B = C -> ((Intersection A B) = (Intersection A C)).
 Proof.
 intros.
-rewrite H; intuition.
+rewrite H; auto.
 Qed.
 
 Theorem inter017: forall (U: Type) (A B C: Ensemble U), B = C -> ((Intersection B A) = (Intersection C A)).
 Proof.
 intros.
-rewrite H; intuition.
+rewrite H; auto.
 Qed.
 
 (* inter + singleton + emptyset *)
@@ -384,7 +384,7 @@ apply Extensionality_Ensembles.
 split.
 unfold Included; intros.
 compute in H0.
-elim H0; intuition.
+elim H0; auto.
 apply Included_Empty.
 Qed.
 
@@ -396,7 +396,7 @@ apply Extensionality_Ensembles.
 split.
 unfold Included; intros.
 compute in H0.
-elim H0; intuition.
+elim H0; auto.
 apply Included_Empty.
 Qed.
 
@@ -418,14 +418,14 @@ Theorem inter009: forall (U: Type) (A B C: Ensemble U), (Included A C) -> Includ
 Proof.
 unfold Included.
 intros.
-apply H; elim H0; intuition.
+apply H; elim H0; auto.
 Qed.
 
 Theorem inter010: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection A B) C.
 Proof.
 unfold Included.
 intros.
-apply H; elim H0; intuition.
+apply H; elim H0; auto.
 Qed.
 
 Theorem inter011: forall (U: Type) (A B C: Ensemble U), (Included B C) -> Included (Intersection A B) (Intersection A C).
@@ -433,8 +433,8 @@ Proof.
 unfold Included.
 intros.
 split.
-elim H0; intuition.
-apply H; elim H0; intuition.
+elim H0; auto.
+apply H; elim H0; auto.
 Qed.
 
 (* union + inter *)
@@ -444,7 +444,7 @@ Proof.
 intros.
 apply Extensionality_Ensembles; unfold Same_set; unfold Included; split.
 intros.
-elim H; intuition.
+elim H; auto.
 intros; compute.
 constructor.
 assumption.
@@ -459,9 +459,9 @@ apply Extensionality_Ensembles; unfold Same_set; unfold Included; split.
 intros.
 elim H; intros.
 assumption.
-elim H0; intuition.
+elim H0; auto.
 intros.
-left; intuition.
+left; auto.
 Qed.
 
 Theorem inter014: forall (U: Type) (A B C: Ensemble U), (Union (Intersection A B) (Intersection A C)) = (Intersection A (Union B C)).
@@ -470,8 +470,8 @@ intros.
 apply Extensionality_Ensembles; unfold Same_set; unfold Included; split.
 intros.
 elim H; intros.
-elim H0; intuition.
-elim H0; intuition.
+elim H0; auto with *.
+elim H0; auto with *.
 intros.
 elim H.
 intros.
@@ -523,8 +523,8 @@ unfold Setminus in H0.
 cut (~ (In B x) \/ (In C x)).
 intros.
 elim H1; intros.
-right; intuition.
-left; intuition.
+right; auto with *.
+left; auto with *.
 (* SC: does it really require a classical logic theorem ? *)
 cut (~ In B x \/ ~~ In C x).
 intros.
@@ -535,14 +535,14 @@ unfold In in * |- *.
 unfold Setminus in * |- *.
 induction H.
 split.
-  elim H; intuition.
+  elim H; auto.
 compute.
 cut (~ (In B x) \/ (In C x)).
-intuition.
-right; elim H; intuition.
+intuition idtac.
+right; elim H; auto.
 compute.
 induction H.
-intuition.
+intuition idtac.
 Qed.
 
 (* minus + emptyset *)
@@ -552,22 +552,22 @@ Proof.
 intros.
 apply Extensionality_Ensembles.
 unfold Same_set; unfold Included; compute; split.
-intuition.
-intuition.
+intuition idtac.
+intuition idtac.
 Qed.
 
 Theorem minus004: forall (U: Type) (A: Ensemble U), (Setminus A (Empty_set U)) = A.
 Proof.
 intros.
 apply Extensionality_Ensembles.
-unfold Same_set; unfold Included; compute; split; intuition.
+unfold Same_set; unfold Included; compute; split; intuition idtac.
 Qed.
 
 Theorem minus005: forall (U: Type) (A: Ensemble U), (Setminus (Empty_set U) A) = (Empty_set U).
 Proof.
 intros.
 apply Extensionality_Ensembles.
-unfold Same_set; unfold Included; compute; split; intuition.
+unfold Same_set; unfold Included; compute; split; intuition idtac.
 Qed.
 
 (* minus + subseteq *)
@@ -575,19 +575,19 @@ Qed.
 Theorem minus006: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus B A) (Setminus C A).
 Proof.
 unfold Included; compute.
-intuition.
+intuition auto.
 Qed.
 
 Theorem minus007: forall (U: Type) (A B C: Ensemble U),  (Included B C) -> Included (Setminus A C) (Setminus A B).
 Proof.
 unfold Included; compute.
-intuition.
+intuition auto.
 Qed.
 
 Theorem minus008: forall (U: Type) (A B C: Ensemble U),  (Included A C) -> Included (Setminus A B) C.
 Proof.
 unfold Included; compute.
-intuition.
+intuition auto.
 Qed.
 
 (* minus + union *)
@@ -622,12 +622,12 @@ intros.
 induction H.
 induction H0.
 split.
-intuition.
-intuition.
+auto with *.
+auto.
 intros.
 induction H.
 induction H.
-intuition.
+auto with *.
 Qed.
 
 Theorem minus011: forall (U: Type) (A B: Ensemble U), (Intersection (Setminus A B) B) = (Empty_set U).
@@ -638,7 +638,7 @@ unfold Same_set; unfold Included; split.
 intros.
 induction H.
 induction H.
-intuition.
+intuition idtac.
 intros.
 elim H.
 Qed.
@@ -656,13 +656,13 @@ intros.
 induction H.
 split; [ assumption | ].
 intro H1; apply H0; intros.
-intuition.
+auto with *.
 intros.
 induction H; intros.
 red.
-split; [ intuition | ].
+split; [ auto | ].
 compute.
-intros H2; apply H0; intuition.
+intros H2; apply H0; auto with *.
 Qed.
 
 
@@ -676,6 +676,6 @@ Qed.
   *)
 Theorem part1002: forall (U: Type) (A: Ensemble U), (Power_set1 A) = Setminus (Power_set A) (Singleton (Empty_set U)).
 Proof.
-intuition.
+auto.
 Qed.
 

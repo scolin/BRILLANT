@@ -61,10 +61,10 @@ constructor.
 assumption.
 induction H.
 inversion H4.
-assert (x=x0); [ | rewrite H8; intuition ].
+assert (x=x0); [ | rewrite H8; intuition idtac ].
 apply H6 with y.
 constructor; assumption.
-constructor; intuition.
+constructor; intuition idtac.
 Qed.
 
 (* This is the same as law 20 for composition *)
@@ -80,13 +80,13 @@ induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ constructor; intuition | intuition ].
+split; [ constructor | ]; intuition idtac.
 
 induction H0.
 inversion H0.
 induction H1.
 inversion H1.
-constructor; [ constructor; exists x; intuition | assumption ].
+constructor; [ constructor; exists x; auto | assumption ].
 Qed.
 
 (**
@@ -198,7 +198,7 @@ induction H0.
 inversion H0.
 induction H3.
 constructor; left.
-split; [ constructor; intuition | ].
+split; [ constructor; intuition idtac | ].
 intros H5; apply (proj2 H3).
 induction H5.
 inversion H5.
@@ -334,7 +334,7 @@ induction H0.
 assumption.
 
 induction H0.
-constructor; intuition.
+constructor ; [ auto with * | intuition idtac ].
 Qed.
 
 (**
@@ -505,15 +505,15 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros z H0.
 
 induction H0.
 induction H1.
-constructor; [ intuition | ].
-compute; apply image_intro with x; intuition.
+constructor; [ auto with * | ].
+compute; apply image_intro with x; auto with *.
 
 induction H0.
 induction H0.
 inversion H1.
 induction H0.
 induction H0.
-constructor; [ assumption | intuition ].
+constructor; [ assumption | auto with * ].
 Qed.
 
 (**

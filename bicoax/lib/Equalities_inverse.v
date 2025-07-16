@@ -47,12 +47,12 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 inversion H0.
 induction H2.
-constructor; exists x; split; constructor; intuition.
+constructor; exists x; split; constructor; intuition idtac.
 
 induction H0.
 induction H0.
 induction H0; inversion H0; inversion H1.
-constructor; constructor; exists x; intuition.
+constructor; constructor; exists x; auto.
 Qed.
 
 (**
@@ -66,11 +66,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
 inversion H.
 inversion H2.
-constructor; rewrite <- H3; [ constructor; intuition | intuition ].
+constructor; rewrite <- H3; [ constructor; auto | auto ].
 
 induction H.
 inversion H.
-constructor; rewrite <- H0; constructor; [ constructor; intuition | reflexivity ].
+constructor; rewrite <- H0; constructor; [ constructor; auto | reflexivity ].
 Qed.
 
 (**
@@ -84,13 +84,13 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
-intuition.
+constructor; auto.
+auto.
 
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -104,13 +104,13 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
-intuition.
+constructor; auto.
+auto.
 
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -124,13 +124,13 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
-intuition.
+constructor; auto.
+auto.
 
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -144,13 +144,13 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
-intuition.
+constructor; auto.
+auto.
 
 induction H0.
 inversion H0.
 constructor.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -164,19 +164,19 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 inversion H0.
 induction H2.
-left; constructor; [ constructor; intuition | intuition ].
-right; constructor; intuition.
+left; constructor; [ constructor | ]; intuition idtac.
+right; constructor; auto.
 
 induction H0.
 inversion H0.
 inversion H1.
 constructor.
 constructor.
-left; intuition.
+left; auto.
 inversion H0.
 constructor.
 constructor.
-right; intuition.
+right; auto.
 Qed.
 
 (**
@@ -189,11 +189,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 
 induction H0.
 inversion H0.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 
 induction H0.
 inversion H0; inversion H1.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 Qed.
 
 (**
@@ -210,8 +210,8 @@ left; constructor; assumption.
 right; constructor; assumption.
 
 induction H0; inversion H0.
-constructor; left; intuition.
-constructor; right; intuition.
+constructor; left; auto.
+constructor; right; auto.
 Qed.
 
 (**
@@ -228,8 +228,8 @@ split; constructor; assumption.
 
 induction H0; induction x.
 constructor; split.
-inversion H0; intuition.
-inversion H1; intuition.
+inversion H0; auto.
+inversion H1; auto.
 Qed.
 
 (**
@@ -243,12 +243,12 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 inversion H0.
 split.
-constructor; intuition.
+constructor; auto.
 intros H3; apply H2; inversion H3; assumption.
 
 induction H0; induction x.
 constructor; split.
-inversion H0; intuition.
+inversion H0; auto.
 intros H2; apply H1; constructor; assumption.
 Qed.
 
@@ -262,11 +262,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros z H0.
 
 induction H0.
 inversion H0.
-intuition.
+auto with *.
 
 induction H0.
 constructor.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -296,9 +296,9 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 
 induction H0.
 inversion H.
-constructor; intuition.
+constructor; auto.
 
-induction H0; constructor; constructor; intuition.
+induction H0; constructor; constructor; auto.
 Qed.
 
 

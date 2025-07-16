@@ -17,12 +17,12 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export Ensembles.
-Require Export Finite_sets.
-Require Export Powerset.
-Require Import Classical_sets.
-Require Import Powerset_facts.
-Require Import ClassicalEpsilon.
+From Stdlib Require Export Ensembles.
+From Stdlib Require Export Finite_sets.
+From Stdlib Require Export Powerset.
+From Stdlib Require Import Classical_sets.
+From Stdlib Require Import Powerset_facts.
+From Stdlib Require Import ClassicalEpsilon.
 Require Import Bchapter1.
 
 (**
@@ -131,8 +131,8 @@ Theorem SET_1:
 Proof.
 intros S T s t E F.
 split; intros H.
-inversion H; intuition.
-constructor; intuition.
+inversion H; auto.
+constructor; intuition idtac.
 Qed.
 
 (**
@@ -146,8 +146,8 @@ Theorem SET_2: forall (T: Type)
 Proof.
 intros T t.
 split; intros H.
-induction H; intuition.
-constructor; intuition.
+induction H; auto.
+constructor; auto.
 Qed.
 
 (* TODO: will require a definition of substitution to be really accurate *)
@@ -163,8 +163,8 @@ Theorem SET_3: forall (S: Type)
 Proof.
 intros S s P E.
 split; intros H.
-compute in H; intuition.
-compute; intuition.
+compute in H; auto.
+compute; auto.
 Qed.
 
 (**
@@ -179,7 +179,7 @@ Proof.
 intros S s t H.
 apply Extensionality_Ensembles.
 unfold Same_set; unfold Included.
-split; intros x H0; elim (H x); intuition.
+split; intros x H0; elim (H x); auto.
 Qed.
 
 (**
@@ -225,8 +225,8 @@ Theorem valid_inclusion: forall (S: Type)
 Proof.
 intros S s t.
 split; intros H.
-constructor;intuition.
-elim H; intuition.
+constructor;auto.
+elim H; auto.
 Qed.
 
 (**
@@ -238,8 +238,8 @@ Theorem valid_strict_inclusion: forall (S: Type)
 Proof.
 intros S s t.
 split; intros H.
-elim H; intuition.
-intuition.
+elim H; auto.
+auto.
 Qed.
 
 (**
@@ -320,7 +320,7 @@ Theorem prod001: forall (U V: Type)
 Proof.
 intros.
 injection H.
-intuition.
+auto.
 Qed.
 
 (* Library of theorems about set theory *)
@@ -343,10 +343,10 @@ unfold Included.
 split.
 intros.
 induction H.
-intuition.
+auto.
 intros.
 constructor.
-intuition.
+auto.
 Qed.
 
 
@@ -367,7 +367,7 @@ Theorem prod003: forall (U V: Type)
 Proof.
 intros.
 induction H0.
-apply H with a b; intuition.
+apply H with a b; auto.
 Qed.
 
 Theorem prod004: forall (U V: Type)
@@ -375,7 +375,7 @@ Theorem prod004: forall (U V: Type)
   ((x = x' -> y = y' -> X) -> (x,y) = (x',y') -> X).
 Proof.
 intros.
-apply H; injection H0; intuition.
+apply H; injection H0; auto.
 Qed.
 
 Theorem prod005: forall (U V: Type)
@@ -384,7 +384,7 @@ Theorem prod005: forall (U V: Type)
 Proof.
 intros.
 induction H.
-exists a; intuition.
+exists a; auto.
 Qed.
 
 Theorem prod006: forall (U V: Type)
@@ -392,19 +392,19 @@ Theorem prod006: forall (U V: Type)
 Proof.
 intros.
 induction H.
-exists b; intuition.
+exists b; auto.
 Qed.
 
 Theorem prod007: forall (U V: Type)
   (x: U) (y: V), fst (x,y) = x.
 Proof.
-intuition.
+auto.
 Qed.
 
 Theorem prod008: forall (U V: Type)
   (x: U) (y: V), snd (x,y) = y.
 Proof.
-intuition.
+auto.
 Qed.
 
 Theorem prod009: forall (U V: Type)
@@ -413,7 +413,7 @@ Theorem prod009: forall (U V: Type)
 Proof.
 intros.
 induction H.
-intuition.
+auto.
 Qed.
 
 (* SC: An alternative to show that bicoax definitions of sets are really close to that of bphox *)
@@ -423,7 +423,7 @@ Theorem prod009_2: forall (U V: Type)
 Proof.
 intros.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem prod010: forall (U V: Type)
@@ -432,7 +432,7 @@ Theorem prod010: forall (U V: Type)
 Proof.
 intros.
 induction H.
-intuition.
+auto.
 Qed.
 
 Theorem prod011: forall (U V: Type)
@@ -441,6 +441,6 @@ Theorem prod011: forall (U V: Type)
 Proof.
 intros.
 induction H.
-intuition.
+auto.
 Qed.
 

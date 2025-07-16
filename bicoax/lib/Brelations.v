@@ -223,7 +223,7 @@ Theorem valid_relation: forall (U V: Type) (u: Ensemble U) (v: Ensemble V), (rel
 Proof.
 intros U V u v.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction H1; intuition.
+induction H1; auto.
 constructor; assumption.
 Qed.
 
@@ -248,7 +248,7 @@ intros H4.
 split.
 inversion H4.
 constructor.
-intuition.
+auto.
 assumption.
 assumption.
 intros x H1.
@@ -270,16 +270,16 @@ repeat (induction H).
 repeat (induction H0).
 split.
 generalize (H (a,x) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 exists x.
 split; [ | assumption ].
 generalize (H (a,x) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 repeat (induction H).
 repeat (induction H0).
 induction H1.
 constructor.
-exists x0; intuition.
+exists x0; intuition idtac.
 Qed.
 
 (**
@@ -301,7 +301,7 @@ inversion H1.
 inversion H3.
 constructor.
 exists x0.
-intuition.
+auto.
 Qed.
 
 (**
@@ -313,13 +313,13 @@ Proof.
 intros U V u v r.
 split; intros.
 induction H as [ r H H0 ].
-split; [ intuition | ].
+split; [ auto | ].
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 destruct H1 as [ x H1 ].
 destruct H1 as [ b H1 ].
 do 2 (induction H); specialize (H (x,b) H1); inversion H; assumption.
 specialize (H0 x H1); constructor; assumption.
-constructor; [ intuition | ].
+constructor; [ intuition idtac | ].
 destruct H as [ H H0 ].
 rewrite <- H0; intros x H1; destruct H1; assumption.
 Qed.
@@ -333,13 +333,13 @@ Proof.
 intros U V u v r.
 split; intros.
 induction H as [ r H H0 ].
-split; [ intuition | ].
+split; [ auto | ].
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 destruct H1 as [ x H1 ].
 destruct H1 as [ a H1 ].
 do 2 (induction H); specialize (H (a,x) H1); inversion H; assumption.
 specialize (H0 x H1); constructor; assumption.
-constructor; [ intuition | ].
+constructor; [ intuition idtac | ].
 destruct H as [ H H0 ].
 rewrite <- H0; intros x H1; destruct H1; assumption.
 Qed.
@@ -352,8 +352,8 @@ Theorem valid_total_surjective_relation:  forall (U V: Type) (u: Ensemble U) (v:
 Proof.
 intros U V u v r.
 split.
-intros H; destruct H; intuition.
-intros; constructor; intuition.
+intros H; destruct H; auto.
+intros; constructor; intuition idtac.
 Qed.
 
 (**
@@ -369,14 +369,14 @@ repeat (induction H1).
 split.
 generalize (H (a,x) H1); generalize (H0 (x,c) H2).
 intros H3 H4; inversion H3; inversion H4.
-constructor; intuition.
-exists x; split; [ | intuition].
-generalize (H0 (x,c) H2); intros H3; inversion H3; intuition.
+constructor; auto.
+exists x; split; [ | auto].
+generalize (H0 (x,c) H2); intros H3; inversion H3; auto.
 induction x.
 induction H1 as [H2].
 inversion H1.
 constructor.
-exists x; intuition.
+exists x; intuition idtac.
 Qed.
 
 (**
@@ -387,10 +387,10 @@ Proof.
 intros U u.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 repeat (induction H1).
-split; intuition.
+split; auto.
 induction x.
 induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 
@@ -404,18 +404,18 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x; induction H1.
 constructor.
 exists x; split.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 assumption.
 induction H1.
 inversion H1.
 elim H2; intros H3 H4.
 replace a with x.
 constructor.
-intuition.
+auto.
 inversion H3.
 inversion H7.
-intuition.
-inversion H3; intuition.
+auto.
+inversion H3; auto.
 Qed.
 
 (**
@@ -429,17 +429,17 @@ induction x; induction H1.
 constructor.
 exists y; split.
 assumption.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 induction H1.
 inversion H1.
 elim H2; intros H3 H4.
 replace c with x.
 constructor.
-intuition.
+auto.
 inversion H4.
 inversion H7.
-intuition.
-inversion H4; intuition.
+auto.
+inversion H4; auto.
 Qed.
 
 (**
@@ -455,12 +455,12 @@ assumption.
 constructor.
 constructor.
 exists y; assumption.
-intuition.
+auto.
 induction H1.
 inversion H2.
 constructor.
 assumption.
-intuition.
+auto.
 Qed.
 
 (**
@@ -476,12 +476,12 @@ assumption.
 constructor.
 constructor.
 exists x; assumption.
-intuition.
+auto.
 induction H1.
 inversion H2.
 constructor.
 assumption.
-intuition.
+auto.
 Qed.
 
 (**
@@ -495,16 +495,16 @@ repeat (induction H).
 repeat (induction H0).
 split.
 generalize (H (x,b) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 exists x.
 split; [ | assumption ].
 generalize (H (x,b) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 repeat (induction H).
 repeat (induction H0).
 induction H1.
 constructor.
-exists x0; intuition.
+exists x0; intuition idtac.
 Qed.
 
 
@@ -517,9 +517,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -531,9 +531,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -545,9 +545,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -559,9 +559,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -578,11 +578,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 constructor.
 exists x.
-constructor; intuition.
+constructor; intuition idtac.
 inversion H1.
 inversion H2.
 inversion H4.
-constructor 1 with (x0); intuition.
+constructor 1 with (x0); auto.
 Qed.
 
 
@@ -597,13 +597,13 @@ intros S T s t q r H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 elim H1; intros H2; [ left | right ].
-constructor; intuition.
-intuition.
+constructor; intuition idtac.
+auto.
 induction H1.
 induction H1.
-constructor; left; intuition.
+constructor; left; auto.
 induction x.
-constructor; right; intuition.
+constructor; right; auto.
 Qed.
 
 (**
@@ -618,13 +618,13 @@ constructor.
 repeat (induction H); repeat (induction H0).
 generalize (H (x,y) H1); generalize (H0 (x,z) H2); intros H3 H4.
 inversion H3; inversion H4.
-constructor; intuition.
-constructor; intuition.
-intuition.
+constructor; auto.
+constructor; auto.
+auto.
 induction x.
 induction b.
 induction H1.
-constructor; intuition.
+constructor; intuition idtac.
 Qed.
 
 (**
@@ -640,9 +640,9 @@ inversion H3.
 constructor.
 constructor.
 constructor.
-constructor; intuition.
-intuition.
-constructor; intuition.
+constructor; auto.
+auto.
+constructor; auto.
 induction x.
 induction a.
 inversion H1.
@@ -652,14 +652,14 @@ constructor.
 constructor.
 inversion H5.
 inversion H10.
-intuition.
+auto.
 inversion H7.
-intuition.
+auto.
 inversion H5.
 inversion H10.
-intuition.
+auto.
 inversion H5.
-intuition.
+auto.
 Qed.
 
 (**
@@ -675,11 +675,11 @@ inversion H3.
 constructor.
 constructor.
 constructor.
-intuition.
-intuition.
+auto.
+auto.
 constructor.
-constructor; intuition.
-intuition.
+constructor; auto.
+auto.
 induction x.
 induction a.
 inversion H1.
@@ -688,14 +688,14 @@ constructor.
 constructor.
 constructor.
 inversion H5.
-intuition.
+auto.
 inversion H7.
 inversion H10.
-intuition.
+auto.
 inversion H5.
-intuition.
+auto.
 inversion H7.
-intuition.
+auto.
 Qed.
 
 (**
@@ -709,7 +709,7 @@ induction H1.
 constructor.
 constructor.
 exists x.
-split; [ | intuition ].
+split; [ | auto ].
 constructor.
 repeat (induction H).
 repeat (induction H0).
@@ -718,7 +718,7 @@ generalize (H0 (y,w) H2).
 intros H3 H4.
 inversion H3.
 inversion H4.
-repeat constructor; intuition.
+repeat constructor; auto.
 reflexivity.
 constructor.
 exists y.
@@ -729,7 +729,7 @@ generalize (H0 (y,w) H2).
 intros H3 H4.
 inversion H3.
 inversion H4.
-repeat constructor; intuition.
+repeat constructor; auto.
 induction x.
 induction a; induction b.
 induction H1.
@@ -739,12 +739,12 @@ inversion H2.
 inversion H4.
 inversion H7.
 constructor.
-replace a1 with x; [ intuition | ].
+replace a1 with x; [ intuition idtac | ].
 elim H9; intros H11.
-inversion H11; intuition.
-replace b1 with x0; [ intuition | ].
+inversion H11; auto.
+replace b1 with x0; [ intuition idtac | ].
 elim H10; intros H11.
-inversion H11; intuition.
+inversion H11; auto.
 Qed.
 
 (**
@@ -759,12 +759,12 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 constructor.
 repeat (induction H).
-generalize (H (x,y) (proj2 H1)); intros H2; inversion H2; intuition.
-exists x; intuition.
+generalize (H (x,y) (proj2 H1)); intros H2; inversion H2; auto.
+exists x; auto.
 induction H1.
 elim H2; intros x0 H4.
 constructor 1 with (x0).
-intuition.
+auto.
 Qed.
 
 (**
@@ -778,15 +778,15 @@ induction H1.
 split.
 elim H1; intros H2.
 repeat (induction H).
-generalize (H (x,y) (proj1 H2)); intuition.
+generalize (H (x,y) (proj1 H2)); auto.
 repeat (induction H0).
-generalize (H0 (x,y) H2); intuition.
-intuition.
+generalize (H0 (x,y) H2); auto.
+auto.
 induction x.
 induction H1.
 elim H2; intros.
-constructor; left; intuition.
-constructor; right; intuition.
+constructor; left; auto.
+constructor; right; auto.
 Qed.
 
 (**
@@ -796,11 +796,11 @@ Theorem valid_prj1_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj1(s
 intros S T s t .
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
-constructor; intuition.
+constructor; auto.
 induction x.
 induction a.
 induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -810,11 +810,11 @@ Theorem valid_prj2_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj2(s
 intros S T s t .
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
-constructor; intuition.
+constructor; auto.
 induction x.
 induction a.
 induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -831,11 +831,11 @@ generalize (H (x,z) H1).
 generalize (H0 (y,w) H2).
 intros H3 H4.
 inversion H3; inversion H4.
-repeat constructor; intuition.
+repeat constructor; auto.
 induction x.
 induction a; induction b.
 induction H1.
-constructor; intuition.
+constructor; intuition idtac.
 Qed.
 
 (**
@@ -853,7 +853,7 @@ intros x H0.
 induction x.
 inversion H0.
 generalize (H (b,a) H2); intros H4.
-inversion H4; constructor; intuition.
+inversion H4; constructor; auto.
 Qed.
 
 Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (domain R) A.
@@ -864,7 +864,7 @@ intros x H0.
 repeat (induction H0).
 generalize (H (a,x) H0).
 intros H1; inversion H1.
-intuition.
+auto.
 Qed.
 
 Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (range R) B.
@@ -875,7 +875,7 @@ intros x H0.
 repeat (induction H0).
 generalize (H (x,b) H0).
 intros H1; inversion H1.
-intuition.
+auto.
 Qed.
 
 (* TODO: well-foundedness. The following commented claims from bphox seem a bit rushed :-P

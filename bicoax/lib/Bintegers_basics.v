@@ -19,9 +19,9 @@
 
 Require Import Bchapter2.
 Require Import Bnaturals.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 (** Note: the axiom of indefinite description is used for decidability on bbZ *)
-Require Import ClassicalEpsilon.
+From Stdlib Require Import ClassicalEpsilon.
 
 Open Scope eB_scope.
 Open Scope Z_scope.
@@ -222,7 +222,7 @@ Theorem Easy_laws_funct_04: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (
 Proof.
 intros S T s t f u x H H0 H1 applicable_f applicable_domresf.
 assert ((Included u s /\ In (partial_function s t) f) /\ In (Intersection u (domain f)) x).
-intuition.
+auto.
 generalize (Equality_laws_funct_04 S T s t f u x H2); intros.
 induction H3.
 induction H3.
@@ -258,7 +258,7 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (bbZ_of_bbZ1 n
 assert (app (domain_restriction uminus bbZ1) n H2 = app uminus n H1).
 apply Easy_laws_funct_04.
 red; intros; apply bbZ_of_bbZ1; assumption.
-intuition.
+intuition idtac.
 split; [ assumption | ].
 generalize uminus_total_bijection; intros.
 do 2 (induction H3).
@@ -304,7 +304,7 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (bbZ_of_bbN1 n
 assert (app (domain_restriction uminus bbN1) n H2 = app uminus n H1).
 apply Easy_laws_funct_04.
 red; intros; apply bbZ_of_bbN1; assumption.
-intuition.
+intuition idtac.
 split; [ assumption | ].
 generalize uminus_total_bijection; intros.
 do 2 (induction H3).
@@ -347,7 +347,7 @@ unfold bbN1.
 rewrite excluded_middle_1; [ assumption | ].
 red; intros y H0; destruct H0; apply bbN_0_in_bbN.
 destruct H0.
-left; destruct H0; intuition.
+left; destruct H0; auto.
 right; assumption.
 pose (select := fun b:bool => if b then (x = bbN_0) else (In bbN1 x)).
 assert { b:bool | select b } as ([|],HP).
@@ -380,7 +380,7 @@ assert (In bbZ x \/ In (Setminus (Power_set BIG) bbZ) x).
 assert (In (Power_set BIG) x) as H.
 constructor; red; constructor.
 rewrite <- excluded_middle_1 with (Ensemble BIG_type) (Power_set BIG) bbZ in H.
-destruct H; intuition.
+destruct H; auto.
 red; intros; constructor; red; constructor.
 pose (select := fun b:bool => if b then (In bbZ x) else (In (Setminus (Power_set BIG) bbZ) x)).
 assert { b:bool | select b } as ([|],HP).
@@ -488,7 +488,7 @@ symmetry; apply identifying_app.
 rewrite e.
 exact uminus_zero.
 rewrite H1 in i; destruct i.
-absurd (In (Singleton bbN_0) bbN_0); intuition.
+absurd (In (Singleton bbN_0) bbN_0); auto with *.
 rewrite Z.opp_involutive; reflexivity.
 destruct (bbZ_dec (uminus_unary x H) (uminus_in_bbZ x H)).
 destruct s.
@@ -501,7 +501,7 @@ apply H9 with bbN_0.
 rewrite <- e; apply app_trivial_property.
 exact uminus_zero.
 rewrite H1 in i; destruct i.
-absurd (In (Singleton bbN_0) bbN_0); intuition.
+absurd (In (Singleton bbN_0) bbN_0); auto with *.
 assert (In bbN x); [ destruct i; assumption | ].
 generalize (double_uminus x H1); intros.
 simpl in H2.

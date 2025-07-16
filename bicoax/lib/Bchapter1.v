@@ -20,10 +20,10 @@
 
 (* This file contains notations and maybe theorems showing the equivalence
 between B definitions and Coq's logical operators and such *)
-Require Export Classical_Prop.
-Require Export Classical_Pred_Type.
+From Stdlib Require Export Classical_Prop.
+From Stdlib Require Export Classical_Pred_Type.
 
-Delimit Scope eB_scope with eB.
+Declare Scope eB_scope.
 
 Notation "∀ x · P" := (forall x , P) (at level 200, x ident) : eB_scope.
 Notation "∃ x · P" := (exists x , P) (at level 200, x ident) : eB_scope.
@@ -47,7 +47,7 @@ Notation "x ↦ y" := (pair x y) (at level 71, right associativity): eB_scope.
   *)
 Theorem or_commutativity: forall (P Q: Prop), P \/ Q <-> Q \/ P.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -55,7 +55,7 @@ Qed.
   *)
 Theorem and_commutativity: forall (P Q: Prop), P /\ Q <-> Q /\ P.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -63,7 +63,7 @@ Qed.
   *)
 Theorem equiv_commutativity: forall (P Q: Prop), (P <-> Q) <-> (Q <-> P).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -71,7 +71,7 @@ Qed.
   *)
 Theorem or_associativity: forall (P Q R: Prop),  (P \/ Q) \/ R<-> P \/ (Q \/ R).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -79,7 +79,7 @@ Qed.
   *)
 Theorem and_associativity: forall (P Q R: Prop),  (P /\ Q) /\ R<-> P /\ (Q /\ R).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -92,11 +92,11 @@ Proof.
 intros P Q R.
 split; intros H; induction H as [H H0].
 split; intros H1.
-intuition.
-apply Peirce; intuition.
+intuition idtac.
+apply Peirce; intuition idtac.
 split; intros H1.
-apply Peirce; intuition.
-intuition.
+apply Peirce; intuition idtac.
+intuition idtac.
 Qed.
 
 (**
@@ -104,7 +104,7 @@ Qed.
   *)
 Theorem or_distributivity: forall (P Q R: Prop),  R /\ (P \/ Q) <-> (R /\ P) \/ (R /\ Q).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -112,7 +112,7 @@ Qed.
   *)
 Theorem and_distributivity: forall (P Q R: Prop),  R \/ (P /\ Q) <-> (R \/ P) /\ (R \/ Q).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -120,7 +120,7 @@ Qed.
   *)
 Theorem equiv_distributivity: forall (P Q R: Prop), (R -> (P /\ Q)) <-> (R -> P) /\ (R -> Q).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -136,7 +136,7 @@ Qed.
   *)
 Theorem or_idempotence: forall (P: Prop), P \/ P <-> P.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -144,7 +144,7 @@ Qed.
   *)
 Theorem and_idempotence: forall (P: Prop), P /\ P <-> P.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -152,7 +152,7 @@ Qed.
   *)
 Theorem or_absorption:forall (P Q: Prop), (P \/ Q) /\ P <-> P.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -160,7 +160,7 @@ Qed.
   *)
 Theorem and_absorption: forall (P Q: Prop), (P /\ Q) \/ P <-> P.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -168,7 +168,7 @@ Qed.
   *)
 Theorem de_Morgan_not_or_and: forall (P Q: Prop), ~(P \/ Q) <-> ~P /\ ~Q.
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -187,7 +187,7 @@ Qed.
   *)
 Theorem de_Morgan_not_and_implies: forall (P Q: Prop), ~(P /\ Q) <-> (P -> ~Q).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -198,7 +198,7 @@ Proof.
 intros P Q.
 split; intros H.
 apply imply_to_and; assumption.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -207,9 +207,9 @@ Qed.
 Theorem contraposition_1: forall (P Q: Prop), (P -> Q) <-> (~Q -> ~P).
 Proof.
 intros P Q; split; intros H.
-intuition.
+auto.
 intros H0.
-apply Peirce; intuition.
+apply Peirce; intuition idtac.
 Qed.
 
 (**
@@ -217,7 +217,7 @@ Qed.
   *)
 Theorem contraposition_2: forall (P Q: Prop), (~P -> Q) <-> (~Q -> P).
 Proof.
-intros P Q; split; intros H H0; apply Peirce; intuition.
+intros P Q; split; intros H H0; apply Peirce; intuition idtac.
 Qed.
 
 (**
@@ -225,7 +225,7 @@ Qed.
   *)
 Theorem contraposition_3: forall (P Q: Prop), (P -> ~Q) <-> (Q -> ~P).
 Proof.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -234,7 +234,7 @@ Qed.
 Theorem double_negation: forall (P: Prop), P <-> ~~P.
 Proof.
 intros P; split; intros H.
-intuition.
+auto.
 apply NNPP; assumption.
 Qed.
 
@@ -243,7 +243,7 @@ Qed.
   *)
 Theorem implies_transitivity: forall (P Q R: Prop), (P -> Q) /\ (Q -> R) -> (P -> R).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -251,7 +251,7 @@ Qed.
   *)
 Theorem implies_monotonicity_and: forall (P Q R: Prop), (P -> Q) -> (P /\ R -> Q /\ R).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -259,7 +259,7 @@ Qed.
   *)
 Theorem implies_monotonicity_or: forall (P Q R: Prop), (P -> Q) -> (P \/ R -> Q \/ R).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -267,7 +267,7 @@ Qed.
   *)
 Theorem implies_monotonicity_implies_left: forall (P Q R: Prop), (P -> Q) -> ((R -> P) -> (R -> Q)).
 Proof.
-intuition.
+auto.
 Qed.
 
 (**
@@ -275,7 +275,7 @@ Qed.
   *)
 Theorem implies_monotonicity_implies_right: forall (P Q R: Prop), (P -> Q) -> ((Q -> R) -> (P -> R)).
 Proof.
-intuition.
+auto.
 Qed.
 
 (**
@@ -283,7 +283,7 @@ Qed.
   *)
 Theorem implies_monotonicity_not: forall (P Q: Prop), (P -> Q) -> (~Q -> ~P).
 Proof.
-intuition.
+auto.
 Qed.
 
 (**
@@ -291,7 +291,7 @@ Qed.
   *)
 Theorem equivalence_and: forall (P Q R: Prop), (P <-> Q) -> (P /\ R <-> Q /\ R).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -299,7 +299,7 @@ Qed.
   *)
 Theorem equivalence_or: forall (P Q R: Prop), (P <-> Q) -> (P \/ R <-> Q \/ R).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -307,7 +307,7 @@ Qed.
   *)
 Theorem equivalence_implies_left: forall (P Q R: Prop), (P <-> Q) -> ((R ->P) <-> (R -> Q)).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -315,7 +315,7 @@ Qed.
   *)
 Theorem equivalence_implies_right: forall (P Q R: Prop), (P <-> Q) -> ((P -> R) <-> (Q -> R)).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -323,7 +323,7 @@ Qed.
   *)
 Theorem equivalence_not: forall (P Q R: Prop), (P <-> Q) -> (~P <-> ~Q).
 Proof.
-intuition.
+intuition idtac.
 Qed.
 
 
@@ -332,7 +332,7 @@ Qed.
   *)
 Theorem forall_commutativity: forall (T U: Type) (P: T -> U -> Prop), (forall (x: T), forall (y: U), P x y) <-> (forall (y: U), forall (x: T), P x y).
 Proof.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -349,8 +349,8 @@ Qed.
 Theorem forall_associativity: forall (T: Type) (P Q: T -> Prop), (forall (x:T), P x /\ Q x) <-> ((forall (x:T), P x) /\ (forall (x:T), Q x)).
 Proof.
 intros T P Q; split; intros H.
-split; intros x; elim H with x; intuition.
-intuition.
+split; intros x; elim H with x; auto.
+intuition auto.
 Qed.
 
 (**
@@ -392,11 +392,11 @@ apply H1.
 elim H0; intros H2 H3.
 elim (not_all_ex_not T Q).
 intros x H4.
-exists x; intuition.
+exists x; intuition idtac.
 assumption.
 apply all_not_not_ex.
 intros x.
-elim (H x); intuition.
+elim (H x); auto.
 Qed.
 
 (**
@@ -407,8 +407,8 @@ Proof.
 intros T P Q.
 split; intros H.
 induction H as [ H0 H1 ].
-elim H1; intros x H2; exists x; intuition.
-elim H; intros x H1; split; [ intuition | exists x; intuition].
+elim H1; intros x H2; exists x; auto.
+elim H; intros x H1; split; [ intuition idtac | exists x; intuition idtac].
 Qed.
 
 (**
@@ -416,7 +416,7 @@ Qed.
   *)
 Theorem forall_distributivity_implies: forall (T: Type) (P: Prop) (Q: T -> Prop), (P -> (forall (x:T), Q x)) <-> (forall (x:T), P -> Q x).
 Proof.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -425,8 +425,8 @@ Qed.
 Theorem de_Morgan_not_forall_exists: forall (T: Type) (P: T-> Prop), ~(forall (x:T), P x) <-> (exists x:T, ~(P x)).
 Proof.
 intros T P; split; intros H.
-apply not_all_ex_not; intuition.
-apply ex_not_not_all; intuition.
+apply not_all_ex_not; auto.
+apply ex_not_not_all; auto.
 Qed.
 
 (**
@@ -458,7 +458,7 @@ right; apply NNPP; assumption.
 apply not_and_or; apply H0.
 elim H; intros x H0.
 apply ex_not_not_all; exists x.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -471,11 +471,11 @@ intros x H0.
 cut (forall x:T, ~(P x /\ Q x)).
 intros H1.
 intro H2.
-elim H1 with x; intuition.
+elim H1 with x; auto.
 apply not_ex_all_not; assumption.
 intro H0.
 elim H0; intros x H1.
-apply (H x); intuition.
+apply (H x); intuition idtac.
 Qed.
 
 (**
@@ -483,7 +483,7 @@ Qed.
   *)
 Theorem implies_monotonicity_forall: forall (T: Type) (P Q: T -> Prop), (forall (x:T), P x -> Q x) -> ((forall (x:T), P x) -> (forall (x:T), Q x)).
 Proof.
-intuition.
+auto.
 Qed.
 
 (**
@@ -493,7 +493,7 @@ Theorem implies_monotonicity_exists: forall (T: Type) (P Q: T -> Prop), (forall 
 Proof.
 intros T P Q H H0.
 elim H0; intros x H1.
-exists x; intuition.
+exists x; auto.
 Qed.
 
 (**

@@ -20,10 +20,10 @@
 Require Import Bchapter2.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_cardinal.
-Require Import Constructive_sets.
-Require Import Finite_sets_facts.
+From Stdlib Require Import Constructive_sets.
+From Stdlib Require Import Finite_sets_facts.
 Require Import Bfinite_subsets.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 Require Import Bintegers_basics.
 
 (**
@@ -103,7 +103,7 @@ destruct H0 as [ H0 H1 ].
 destruct H1 as [ H1 H2 ].
 rewrite H0; right; [ | assumption ].
 rewrite Zpos_P_of_succ_nat in H2; rewrite <- Zpred_succ in H2.
-intuition.
+auto.
 Qed.
 
 Theorem cardinal_Z_of_nat: forall (U: Type) (u: Ensemble U) (n: nat),
@@ -157,7 +157,7 @@ Theorem cardinal_nat_of_Z_l_weak: forall (U: Type) (u: Ensemble U) (n: Z),
 Proof.
 intros U u n H.
 specialize (cardinal_nat_of_Z_l U u n H); intros H0.
-destruct H0 as [ p H0 ]; exists p; intuition.
+destruct H0 as [ p H0 ]; exists p; intuition idtac.
 Qed.
 
 Theorem cardinal_Z_finite: forall (U: Type) (u: Ensemble U) (n: Z),
@@ -180,7 +180,7 @@ Lemma cardinal_Empty : forall (U: Type) (m:Z),
 Proof.
 intros U m Cm; specialize (cardinal_invert U (Empty_set U) m Cm).
 elim m.
-intuition.
+auto.
 intros p H.
 destruct H as [ A H ].
 destruct H as [ x H ].

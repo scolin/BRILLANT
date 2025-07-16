@@ -19,11 +19,11 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Constructive_sets.
+From Stdlib Require Import Constructive_sets.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_min.
-Require Import Arith.
-Require Import Euclid.
+From Stdlib Require Import Arith.
+From Stdlib Require Import Euclid.
 Require Import coq_missing_arith.
 Require Import Bnaturals_arithmetic.
 
@@ -108,7 +108,7 @@ assert (In bbN x /\ In bbN z /\ In bbN y).
 generalize (bbN_plus_c1_total m H); intros.
 repeat (induction H3).
 generalize (H3 _ H1); generalize (H3 _ H2); intros.
-inversion H6; inversion H7; intuition.
+inversion H6; inversion H7; auto.
 decompose [and] H3.
 apply valid_bbN_eq_r; [ assumption | assumption | ].
 apply Nat.add_cancel_l with (nat_of_bbN m).
@@ -211,7 +211,7 @@ rewrite Equality_laws_ran_01 with
   (Ensemble BIG_type) (Ensemble BIG_type) bbN (above_set m) (bbN_plus_c1 m).
 rewrite neutral_element_2.
 reflexivity.
-intuition.
+auto with *.
 inversion H.
 inversion H1; assumption.
 inversion H.
@@ -219,7 +219,7 @@ inversion H0.
 inversion H3.
 assumption.
 split.
-intuition.
+auto with *.
 do 2 constructor.
 intros x H0.
 inversion H0.
@@ -286,7 +286,7 @@ assert (Included (above_set m) bbN /\ Included bbN bbN).
 split.
 red; intros.
 induction H6; assumption.
-intuition.
+auto with *.
 apply (Monotonicity_laws_02 (Ensemble BIG_type) (Ensemble BIG_type) bbN bbN (above_set m) bbN H6 _ H3).
 rewrite H4.
 split; assumption.
@@ -526,8 +526,8 @@ rewrite BBmult_one_r.
 split.
 induction H0.
 intros H2; apply H1.
-rewrite H2; intuition.
-unfold bbN_0; rewrite empty_set_1; intuition.
+rewrite H2; auto with *.
+unfold bbN_0; rewrite empty_set_1; auto with *.
 intros.
 induction H2.
 induction H2.
@@ -559,7 +559,7 @@ rewrite <- bbN_0_nat_zero.
 rewrite bbN_of_nat_of_bbN.
 split.
 inversion H0.
-intros H7; apply H6; intuition.
+intros H7; apply H6; auto with *.
 unfold bbN_0; rewrite empty_set_1; red; intros; contradiction.
 inversion H0; assumption.
 apply Nat.lt_le_trans with (S (nat_of_bbN m * S (nat_of_bbN x))).
@@ -571,8 +571,8 @@ rewrite mult_n_Sm.
 replace (S (nat_of_bbN m * S (nat_of_bbN x))) with
   (nat_of_bbN m * S (nat_of_bbN x) + 1).
 apply Nat.add_le_mono.
-intuition.
-intuition.
+auto.
+auto.
 ring.
 assumption.
 Qed.
@@ -672,7 +672,7 @@ rewrite valid_bbN_mult_nat.
 rewrite H1.
 rewrite <- nat_zero_bbN_0.
 replace (nat_of_bbN m * 0) with 0.
-intuition.
+auto with *.
 ring.
 unfold bbN_mult_bin.
 apply valid_bbN_le_r.
@@ -727,7 +727,7 @@ unfold bbN_mult_bin; rewrite valid_bbN_mult_nat.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
 rewrite nat_2coercions_identity.
-intuition.
+auto.
 apply bbN_min_in_bbN.
 (* TODO: theorem bbN_div_bin in Power_set1 N (copy/paste of above) *)
 split.
@@ -805,7 +805,7 @@ inversion H1.
 generalize (valid_nat_eq_l _ _ H3); intros.
 rewrite bbN_of_nat_of_bbN in H2.
 rewrite <- bbN_0_nat_zero in H2.
-rewrite H2; intuition.
+rewrite H2; auto with *.
 assumption.
 Qed.
 
@@ -951,7 +951,7 @@ induction H1; assumption.
 generalize (defining_set_of_div_not_empty n m H H0).
 intros.
 intros H2; apply H1.
-inversion H2; intuition.
+inversion H2; auto.
 Qed.
 
 Theorem bbN_of_pos_nat_in_bbN1: forall (m: nat) (H: m > 0),
@@ -964,7 +964,7 @@ assert (m <> 0).
 intros H0.
 symmetry in H0.
 generalize H0; apply Arith_base.lt_0_neq_stt.
-intuition.
+auto.
 intros H1; apply H0.
 apply valid_nat_eq_r.
 rewrite <- bbN_0_nat_zero.
