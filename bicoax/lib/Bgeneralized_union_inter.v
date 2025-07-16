@@ -30,7 +30,7 @@ Require Import Classical_sets.
   *)
 Inductive GenIntersection (U:Type) (u: Ensemble (Ensemble U)): Ensemble U :=
   GenIntersection_intro: forall (x:U), (forall (y:Ensemble U), In u y -> In y x) -> GenIntersection U u x.
-Implicit Arguments GenIntersection [U].
+Arguments GenIntersection [U].
 Notation "'inter' u" := (GenIntersection u) (at level 6, no associativity): eB_scope.
 
 (**
@@ -38,7 +38,7 @@ Notation "'inter' u" := (GenIntersection u) (at level 6, no associativity): eB_s
   *)
 Inductive GenUnion (U:Type) (u: Ensemble (Ensemble U)): Ensemble U :=
   GenUnion_intro: forall (x: U), (exists y, In u y /\ In y x) -> GenUnion U u x.
-Implicit Arguments GenUnion [U].
+Arguments GenUnion [U].
 Notation "'union' u" := (GenUnion u) (at level 6, no associativity): eB_scope.
 
 (**
@@ -52,7 +52,7 @@ Notation "'union' u" := (GenUnion u) (at level 6, no associativity): eB_scope.
   *)
 Inductive QuantifiedIntersection (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)): Ensemble T :=
   QuantifiedIntersection_intro: forall (y: T),  (forall (x:S), In s x -> In (f x) y) -> QuantifiedIntersection S T s f y.
-Implicit Arguments QuantifiedIntersection [S T].
+Arguments QuantifiedIntersection [S T].
 Notation "⋂ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
 
 (**
@@ -66,7 +66,7 @@ Notation "⋂ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => 
   *)
 Inductive QuantifiedUnion (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)): Ensemble T :=
   QuantifiedUnion_intro: forall (y: T),  (exists x, In s x /\ In (f x) y) -> QuantifiedUnion S T s f y.
-Implicit Arguments QuantifiedUnion [S T].
+Arguments QuantifiedUnion [S T].
 Notation "⋃ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
 
 (**

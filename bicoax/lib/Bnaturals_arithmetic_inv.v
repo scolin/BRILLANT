@@ -27,7 +27,7 @@ Require Import Euclid.
 Require Import coq_missing_arith.
 Require Import Bnaturals_arithmetic.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Pure BBook version of inverse arithmetic operations
@@ -47,7 +47,7 @@ apply application_in_codomain.
 replace (app (bbN_plus_c1 m) n (bbN_plus_c1_applicable m n H H0))
   with (app (app bbN_plus m (bbN_plus_y m H)) n (indirect_bbN_plus_c1_applicable m n H H0)).
 rewrite valid_bbN_plus_nat.
-apply le_plus_l.
+apply Nat.le_add_r.
 symmetry; apply identifying_app.
 replace (app bbN_plus m (bbN_plus_y m H)) with (bbN_plus_c1 m).
 apply app_trivial_property.
@@ -111,7 +111,7 @@ generalize (H3 _ H1); generalize (H3 _ H2); intros.
 inversion H6; inversion H7; intuition.
 decompose [and] H3.
 apply valid_bbN_eq_r; [ assumption | assumption | ].
-apply plus_reg_l with (nat_of_bbN m).
+apply Nat.add_cancel_l with (nat_of_bbN m).
 rewrite <- valid_bbN_plus_nat with m z H H6.
 rewrite <- valid_bbN_plus_nat with m x H H4.
 apply valid_bbN_eq_l.
@@ -169,7 +169,7 @@ apply bbN_of_nat_in_bbN.
 exists H3.
 unfold bbN_plus_bin; rewrite valid_bbN_plus_nat.
 rewrite nat_2coercions_identity.
-apply le_plus_minus.
+apply Arith_base.le_plus_minus_stt.
 apply valid_bbN_le_l; assumption.
 Qed.
 
@@ -342,7 +342,7 @@ apply application_in_codomain.
 assumption.
 rewrite valid_bbN_plus_nat.
 rewrite nat_2coercions_identity.
-apply le_plus_minus_r.
+apply Arith_base.le_plus_minus_r_stt.
 apply valid_nat_le_r.
 rewrite bbN_of_nat_of_bbN.
 rewrite bbN_of_nat_of_bbN.
@@ -444,7 +444,7 @@ apply application_in_codomain.
 rewrite valid_bbN_plus_nat.
 unfold bbN_minus_bin.
 rewrite valid_bbN_minus_nat.
-apply le_plus_minus.
+apply Arith_base.le_plus_minus_stt.
 apply valid_nat_le_r.
 rewrite bbN_of_nat_of_bbN.
 rewrite bbN_of_nat_of_bbN.
@@ -562,15 +562,15 @@ inversion H0.
 intros H7; apply H6; intuition.
 unfold bbN_0; rewrite empty_set_1; red; intros; contradiction.
 inversion H0; assumption.
-apply lt_le_trans with (S (nat_of_bbN m * S (nat_of_bbN x))).
-apply lt_n_S; assumption.
+apply Nat.lt_le_trans with (S (nat_of_bbN m * S (nat_of_bbN x))).
+apply Arith_base.lt_n_S_stt; assumption.
 rewrite <- mult_n_Sm.
 rewrite <- mult_n_Sm.
 rewrite mult_n_Sm.
 (* note: here the omega tactic finally works. I don't use it to avoid too much dependencies... *)
 replace (S (nat_of_bbN m * S (nat_of_bbN x))) with
   (nat_of_bbN m * S (nat_of_bbN x) + 1).
-apply plus_le_compat.
+apply Nat.add_le_mono.
 intuition.
 intuition.
 ring.
@@ -705,7 +705,7 @@ apply (proj2 (contraposition_1 (x < nat_of_bbN (bbN_div_bin n m H H0))
   (nat_of_bbN m * S x <= nat_of_bbN n)
 )).
 intros.
-apply le_not_lt.
+apply Nat.le_ngt.
 generalize (not_le _ _ H3); intros.
 unfold bbN_div_bin.
 apply valid_nat_le_r.
@@ -737,8 +737,8 @@ intros H5.
 inversion H5.
 symmetry in H7; generalize H7.
 apply defining_set_of_div_not_empty; assumption.
-apply lt_pred_n_n.
-apply neq_O_lt.
+apply Arith_base.lt_pred_n_n_stt.
+apply Arith_base.neq_0_lt_stt.
 intros H3; apply H1.
 apply valid_bbN_eq_r.
 apply bbN_div_bin_in_bbN.
@@ -749,9 +749,9 @@ rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
 rewrite valid_bbN_pred.
 rewrite nat_2coercions_identity.
-rewrite <- S_pred with (nat_of_bbN (bbN_div_bin n m H H0)) 0.
+rewrite Nat.lt_succ_pred with 0 (nat_of_bbN (bbN_div_bin n m H H0)).
 reflexivity.
-apply neq_O_lt.
+apply Arith_base.neq_0_lt_stt.
 intros H3; apply H1.
 apply valid_bbN_eq_r.
 apply bbN_div_bin_in_bbN.
@@ -963,7 +963,7 @@ apply bbN_of_nat_in_bbN.
 assert (m <> 0).
 intros H0.
 symmetry in H0.
-generalize H0; apply lt_O_neq.
+generalize H0; apply Arith_base.lt_0_neq_stt.
 intuition.
 intros H1; apply H0.
 apply valid_nat_eq_r.
@@ -996,8 +996,8 @@ unfold bbN_mod_bin.
 rewrite valid_bbnat_minus_c1.
 unfold bbN_mult_bin.
 rewrite valid_bbN_mult_nat.
-symmetry; apply plus_minus.
-rewrite mult_comm.
+symmetry; apply Arith_base.plus_minus_stt.
+rewrite Nat.mul_comm.
 replace (nat_of_bbN (bbN_div_bin n m H H0)) with
   (proj1_sig (quotient (nat_of_bbN m) (positive_nat_coercion m H0) (nat_of_bbN n))).
 generalize (sigma_euclid (nat_of_bbN n) (nat_of_bbN m) (positive_nat_coercion m H0)); intros.

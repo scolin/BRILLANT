@@ -23,7 +23,7 @@ Require Import Bnaturals_basics.
 Require Import Bnaturals_recfuns.
 Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Iterate of a relation
@@ -38,7 +38,7 @@ Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat) {struct n} 
   | O => id s
   | (S m) => composition r (iter S s r m)
   end.
-Implicit Arguments iter [S].
+Arguments iter [S].
 
 Theorem iter_is_a_relation: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat),
   In (relation s s) r -> In (relation s s) (iter s r n).
@@ -377,18 +377,8 @@ Theorem iterate_composition_commutative: forall (S: Type) (s: Ensemble S) (r: En
   (composition (iter s r m) (iter s r n) = composition (iter s r n) (iter s r m)).
 Proof.
 intros S s r H.
-double induction m n.
+induction m; induction n.
 simpl; reflexivity.
-intros.
-simpl in H0 |- *.
-rewrite Equality_laws_compose_19 with S S s s (composition r (iter s r n0)).
-rewrite Equality_laws_compose_05 with S S s s (composition r (iter s r n0)).
-reflexivity.
-apply Membership_laws_07 with s.
-split; [ | apply iter_is_a_relation ]; assumption.
-apply Membership_laws_07 with s.
-split; [ | apply iter_is_a_relation ]; assumption.
-intros.
 simpl.
 rewrite Equality_laws_compose_19 with S S s s (composition r (iter s r n)).
 rewrite Equality_laws_compose_05 with S S s s (composition r (iter s r n)).
@@ -399,27 +389,36 @@ apply Membership_laws_07 with s.
 split; [ | apply iter_is_a_relation ]; assumption.
 intros.
 simpl.
+rewrite Equality_laws_compose_19 with S S s s (composition r (iter s r m)).
+rewrite Equality_laws_compose_05 with S S s s (composition r (iter s r m)).
+reflexivity.
+apply Membership_laws_07 with s.
+split; [ | apply iter_is_a_relation ]; assumption.
+apply Membership_laws_07 with s.
+split; [ | apply iter_is_a_relation ]; assumption.
+intros.
+simpl.
 generalize (iter_is_a_relation S s r n H); intros.
-generalize (iter_is_a_relation S s r n1 H); intros.
+generalize (iter_is_a_relation S s r m H); intros.
 assert (In (relation s s) (composition r (iter s r n))).
 apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition r (iter s r n1))).
+assert (In (relation s s) (composition r (iter s r m))).
 apply Membership_laws_07 with s; intuition.
 assert (In (relation s s) (composition (iter s r n) r)).
 apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition (iter s r n1) r)).
+assert (In (relation s s) (composition (iter s r m) r)).
 apply Membership_laws_07 with s; intuition.
 rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (composition r (iter s r n)) r; [ | intuition ].
+  S S S S s s s s (iter s r m) (composition r (iter s r n)) r; [ | intuition ].
 rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) (composition r (iter s r n1)) r; [ | intuition ].
+  S S S S s s s s (iter s r n) (composition r (iter s r m)) r; [ | intuition ].
 rewrite <- iterate_composition_r_commutes; [ | intuition ].
 rewrite <- iterate_composition_r_commutes; [ | intuition ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) r (iter s r n1); [ | intuition ].
+  S S S S s s s s (iter s r n) r (iter s r m); [ | intuition ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) r (iter s r n); [ | intuition ].
-rewrite H1.
+  S S S S s s s s (iter s r m) r (iter s r n); [ | intuition ].
+rewrite IHm.
 reflexivity.
 Qed.
 
@@ -466,46 +465,43 @@ Theorem iterate_multiplication: forall (S: Type) (s: Ensemble S) (r: Ensemble (S
   iter s (iter s r m) n = iter s r (m*n).
 Proof.
 intros S s r H.
-double induction m n.
+induction m; induction n.
 simpl; reflexivity.
-intros.
-simpl in H0.
 simpl.
-rewrite H0.
+simpl in IHn.
+rewrite IHn.
 apply Equality_laws_compose_19 with s.
 generalize (Membership_laws_15 _ s); intros.
-do 3 (induction H1); assumption.
+do 3 (induction H0); assumption.
 intros.
-rewrite mult_0_r.
+rewrite Nat.mul_0_r.
 simpl; reflexivity.
-intros.
-generalize (H0 n1 H1); intros.
-generalize (H1 (Datatypes.S n)); intros.
-simpl in H2, H3 |- *.
-rewrite mult_comm in H3 |- *.
-simpl in H3 |- *.
-rewrite H2.
+generalize (IHm (Datatypes.S n)); intros.
+simpl in IHn, H0 |- *.
+rewrite Nat.mul_comm in H0 |- *.
+simpl in H0 |- *.
+rewrite IHn.
 rewrite <- iterate_addition; [ | assumption ].
 rewrite <- iterate_addition; [ | assumption ].
 rewrite <- iterate_addition; [ | assumption ].
-rewrite mult_comm.
+rewrite Nat.mul_comm.
 generalize (iter_is_a_relation S s r n H); intros.
-generalize (iter_is_a_relation S s r n1 H); intros.
+generalize (iter_is_a_relation S s r m H); intros.
 assert (In (relation s s) (composition r (iter s r n))).
 apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition r (iter s r n1))).
+assert (In (relation s s) (composition r (iter s r m))).
 apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (iter s r (n*n1))).
+assert (In (relation s s) (iter s r (n*m))).
 apply iter_is_a_relation; assumption.
-assert (In (relation s s) (composition (iter s r n) (iter s r (n*n1)))).
+assert (In (relation s s) (composition (iter s r n) (iter s r (n*m)))).
 apply Membership_laws_07 with s; intuition.
 rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (composition (iter s r n) (iter s r (n*n1))) r; [ | intuition ].
+  S S S S s s s s (iter s r m) (composition (iter s r n) (iter s r (n*m))) r; [ | intuition ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (iter s r (n*n1)) (iter s r n); [ | intuition ].
+  S S S S s s s s (iter s r m) (iter s r (n*m)) (iter s r n); [ | intuition ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) (iter s r (n*n1)) (iter s r n1); [ | intuition ].
-rewrite iterate_composition_commutative with S s r n n1.
+  S S S S s s s s (iter s r n) (iter s r (n*m)) (iter s r m); [ | intuition ].
+rewrite iterate_composition_commutative with S s r n m.
 reflexivity.
 assumption.
 Qed.

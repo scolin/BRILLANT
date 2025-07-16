@@ -42,13 +42,13 @@ Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: Z) {struct n} :=
   | Zpos p => Bnaturals_iterate.iter s r (nat_of_P p)
   | Zneg p => Empty_set (S*S)
 end.
-Implicit Arguments iter [S].
+Arguments iter [S].
 
 Inductive iter' (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: Z): Ensemble (S*S) :=
   | iter_Z0: forall (x:S), n = Z0 -> In s x -> iter' S s r n (x,x)
   | iter_Zsucc: forall (x y z:S) (m: Z),
-      m >= 0 -> n = Zsucc m -> In r (x,z) -> In (iter' S s r m) (z,y) ->  iter' S s r n (x,y).
-Implicit Arguments iter' [S].
+      m >= 0 -> n = Z.succ m -> In r (x,z) -> In (iter' S s r m) (z,y) ->  iter' S s r n (x,y).
+Arguments iter' [S].
 
 Theorem iter_is_a_relation: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: Z),
   In (relation s s) r -> In (relation s s) (iter s r n).
@@ -85,7 +85,7 @@ inversion H0; assumption.
 destruct H0 as [ y H0 H1 | x y z m H0 H1 H2 H3 ].
 constructor; [ constructor; assumption | reflexivity ].
 rewrite H1 in H0.
-specialize (Zgt_succ m); assert (Zsucc m <= m); [ intuition | ]; contradiction.
+specialize (Zgt_succ m); assert (Z.succ m <= m); [ intuition | ]; contradiction.
 simpl.
 (* n = Zpos p *)
 pattern p; apply Pind.
@@ -108,7 +108,7 @@ assert (m = 0); [ intuition | ].
 rewrite H6 in H4.
 destruct H4 as [ z0 H7 H8 | ].
 constructor; [ constructor; assumption | reflexivity ].
-assert (m0 = Zpred 0) as H10 ; [ intuition | ].
+assert (m0 = Z.pred 0) as H10 ; [ intuition | ].
 rewrite H10 in H4.
 specialize (Zlt_pred Z0); contradiction.
 (* p = Psucc q, with induction hypothesis *)
@@ -126,14 +126,14 @@ assumption.
 assumption.
 simpl; rewrite H0.
 destruct H1.
-assert (Zsucc (Zpos q) <> 0) as H3.
-assert (0 <> Zsucc (Zpos q)) as H3.
+assert (Z.succ (Zpos q) <> 0) as H3.
+assert (0 <> Z.succ (Zpos q)) as H3.
 apply Zlt_not_eq.
 apply Zle_lt_succ; intuition.
 intuition.
 contradiction.
 constructor; exists z.
-specialize (Zsucc_inj _ _ H2); intros H5.
+specialize (Z.succ_inj _ _ H2); intros H5.
 rewrite H5; intuition.
 specialize (Zlt_neg_0 p); contradiction.
 Qed.
@@ -245,7 +245,7 @@ Qed.
   BBook: section 3.5.8, p.167, array 2, row 6
   *)
 Theorem iterate_successor: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (_: In (relation s s) r) (n: Z),
-  n >= 0 -> iter s r (Zsucc n) = composition (iter s r n) r.
+  n >= 0 -> iter s r (Z.succ n) = composition (iter s r n) r.
 Proof.
 intros S s r H n H0.
 specialize (iter_nat_of_Z S s r n H0); intros H1.
@@ -448,7 +448,7 @@ simpl.
 red; intros x H2.
 destruct H2 as [ x y (H2, H3) ].
 inversion H3 as [ u v H4 H5 H6 ].
-rewrite <- H7; assumption.
+rewrite <- H5; assumption.
 rewrite iter_nat_of_Zpos.
 apply Bnaturals_iterate.iterate_image; assumption.
 simpl; red; intros.

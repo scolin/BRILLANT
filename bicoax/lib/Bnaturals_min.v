@@ -25,7 +25,7 @@ Require Import Bnaturals_basics.
 Require Import Bnaturals_ensembles.
 Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Minimum: definitions
@@ -134,7 +134,7 @@ assert (bbN_le (bbN_of_nat (S (nat_of_bbN x))) (bbN_of_nat (nat_of_bbN x))).
 rewrite bbN_of_nat_of_bbN; [ assumption | ].
 inversion H0; assumption.
 generalize (valid_nat_le_r _ _ H6).
-apply le_Sn_n.
+apply Nat.nle_succ_diag_l.
 Qed.
 
 (**
@@ -207,7 +207,7 @@ intros.
 induction H0.
 induction H0.
 induction H0.
-apply le_antisym.
+apply Nat.le_antisymm.
 rewrite H2.
 assert (In bbN x).
 induction H; induction H.

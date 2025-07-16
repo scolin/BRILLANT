@@ -31,25 +31,25 @@ Require Import Powerset_facts.
 (**
   union, BBook: section 2.3.1, p.72, array 1, row 1
   *)
-Implicit Arguments Union [U].
+Arguments Union [U].
 Notation "x ∪ y" := (Union x y) (at level 61, right associativity): eB_scope.
 
 (**
   intersection, BBook: section 2.3.1, p.72, array 1, row 2
   *)
-Implicit Arguments Intersection [U].
+Arguments Intersection [U].
 Notation "x ∩ y" := (Intersection x y) (at level 51, right associativity): eB_scope.
 
 (**
   set difference, BBook: section 2.3.1, p.72, array 1, row 3
   *)
-Implicit Arguments Setminus [U].
+Arguments Setminus [U].
 Notation "x ∖ y" := (Setminus x y) (at level 51, right associativity): eB_scope.
 
 (**
   singleton notation, BBook: section 2.3.1, p.72, array 1, row 4
   *)
-Implicit Arguments Singleton [U].
+Arguments Singleton [U].
 Notation "{= x =}" := (Singleton x)  (at level 6, no associativity).
 
 (**
@@ -84,7 +84,7 @@ Notation "∅" := (Empty_set _) (at level 10, no associativity): eB_scope.
   power set excluding the empty set, BBook: section 2.3.1, p.72, array 1, row 7
   *)
 Definition Power_set1 (U:Type) (A:Ensemble U) := Subtract (Ensemble U) (Power_set A) (Empty_set U).
-Implicit Arguments Power_set1 [U].
+Arguments Power_set1 [U].
 Notation "ℙ1( x )" := (Power_set1 x) (at level 6, no associativity): eB_scope.
 
 (* Example time:

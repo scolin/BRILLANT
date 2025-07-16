@@ -44,7 +44,7 @@ Require Import Bderived_constructs.
   *)
 Inductive relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) :=
   relation_intro: forall (r: Ensemble (U*V)), In (Power_set (times u v)) r -> relation U V u v r.
-Implicit Arguments relation [U V].
+Arguments relation [U V].
 Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -52,7 +52,7 @@ Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scop
   *)
 Inductive inverse (U V: Type) (p: Ensemble (U*V)): Ensemble (V*U) :=
   inverse_intro: forall (a: U) (b: V), In p (a,b) -> inverse U V p (b,a).
-Implicit Arguments inverse [U V].
+Arguments inverse [U V].
 Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
 
 (**
@@ -60,14 +60,14 @@ Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
   *)
 Inductive domain (U V: Type) (p: Ensemble (U*V)): Ensemble U :=
   domain_intro: forall (a: U), (exists b:V, In p (a,b)) -> domain U V p a.
-Implicit Arguments domain [U V].
+Arguments domain [U V].
 
 (**
   range, BBook: section 2.4.1, p.78, array 1, row 4
   *)
 Inductive range (U V: Type) (p: Ensemble (U*V)): Ensemble V :=
   range_intro: forall (b: V), (exists a:U, In p (a,b)) -> range U V p b.
-Implicit Arguments range [U V].
+Arguments range [U V].
 
 (**
   total relation, Rodin D7: section 5.6, p.94(19), array 1, row 4
@@ -77,7 +77,7 @@ Inductive total_relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (
     In (relation u v) r ->
     (forall (x: U), In u x -> (exists y, In r (x,y))) ->
     total_relation U V u v r.
-Implicit Arguments total_relation [U V].
+Arguments total_relation [U V].
 Notation "x ⇤ y" := (total_relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -88,7 +88,7 @@ Inductive surjective_relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensem
     In (relation u v) r ->
     (forall (y: V), In v y -> (exists x, In r (x,y))) ->
     surjective_relation U V u v r.
-Implicit Arguments surjective_relation [U V].
+Arguments surjective_relation [U V].
 Notation "x ⇥ y" := (surjective_relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -99,7 +99,7 @@ Inductive total_surjective_relation (U V: Type) (u: Ensemble U) (v: Ensemble V):
     In (total_relation u v) r ->
     In (surjective_relation u v) r ->
     total_surjective_relation U V u v r.
-Implicit Arguments total_surjective_relation [U V].
+Arguments total_surjective_relation [U V].
 Notation "x ↹ y" := (total_surjective_relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -107,7 +107,7 @@ Notation "x ↹ y" := (total_surjective_relation x y) (at level 66, right associ
   *)
 Inductive composition (U V W: Type) (p: Ensemble (U * V)) (q: Ensemble (V * W)): Ensemble (U*W) :=
   composition_intro: forall (a: U) (c: W), (exists b:V, In p (a,b) /\ In q (b,c)) -> composition U V W p q (a,c).
-Implicit Arguments composition [U V W].
+Arguments composition [U V W].
 Notation "x ; y" := (composition x y) (at level 51, right associativity): eB_scope.
 (**
   This notation is now reserved by Coq (as of 8.2rc2 in Coq.Program.Basics), for
@@ -124,14 +124,14 @@ Notation "x ⁏ y" := (composition y x) (at level 61, right associativity): eB_s
   *)
 Inductive id (U: Type) (u: Ensemble U): Ensemble (prod U U) :=
   id_intro: forall (a b: U), In (times u u) (a,b) -> a=b -> id U u (pair a b).
-Implicit Arguments id [U].
+Arguments id [U].
 
 (**
   domain restriction, BBook: section 2.4.1, p.78, array 1, row 8
   *)
 Inductive domain_restriction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
   domain_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In u x -> domain_restriction U V r u (x,y).
-Implicit Arguments domain_restriction [U V].
+Arguments domain_restriction [U V].
 Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity): eB_scope.
 
 (**
@@ -139,7 +139,7 @@ Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity
   *)
 Inductive range_restriction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
   range_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In v y -> range_restriction U V r v (x,y).
-Implicit Arguments range_restriction [U V].
+Arguments range_restriction [U V].
 Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity): eB_scope.
 
 (**
@@ -147,7 +147,7 @@ Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity)
   *)
 Inductive domain_subtraction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
   domain_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn u x -> domain_subtraction U V r u (x,y).
-Implicit Arguments domain_subtraction [U V].
+Arguments domain_subtraction [U V].
 Notation "x ⩤ y" := (domain_subtraction y x) (at level 56, right associativity): eB_scope.
 
 (**
@@ -155,7 +155,7 @@ Notation "x ⩤ y" := (domain_subtraction y x) (at level 56, right associativity
   *)
 Inductive range_subtraction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
   range_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn v y -> range_subtraction U V r v (x,y).
-Implicit Arguments range_subtraction [U V].
+Arguments range_subtraction [U V].
 Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity): eB_scope.
 
 
@@ -168,7 +168,7 @@ Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity)
   *)
 Inductive image (U V: Type) (r: Ensemble (U * V)) (w: Ensemble U) : Ensemble V :=
   image_intro: forall (x: U) (y: V), In w x /\ In r (x,y) -> image U V r w y.
-Implicit Arguments image [U V].
+Arguments image [U V].
 Notation "x [ y ]" := (image x y) (at level 21, right associativity): eB_scope.
 
 (**
@@ -178,7 +178,7 @@ Notation "x [ y ]" := (image x y) (at level 21, right associativity): eB_scope.
   *)
 Inductive override (U V: Type) (q: Ensemble (U*V)) (r: Ensemble (U*V)) : Ensemble (U*V) :=
   override_intro: forall (x: U) (y: V), (In q (x,y) /\ NotIn (domain r) x) \/ In r (x,y) -> override U V q r (x,y).
-Implicit Arguments override [U V].
+Arguments override [U V].
 Notation "x ⥷ y" := (override x y) (at level 61, right associativity): eB_scope.
 
 (**
@@ -186,7 +186,7 @@ Notation "x ⥷ y" := (override x y) (at level 61, right associativity): eB_scop
   *)
 Inductive direct_product (S U V: Type) (f: Ensemble (S*U)) (g: Ensemble (S*V)): Ensemble (S*(U*V)) :=
   direct_product_intro: forall (x:S) (y: U) (z: V), In f (x,y) -> In g (x,z) -> direct_product S U V f g (x,(y,z)).
-Implicit Arguments direct_product [S U V].
+Arguments direct_product [S U V].
 Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
 
 (**
@@ -194,21 +194,21 @@ Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): e
   *)
 Inductive prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*S) :=
   prj1_intro: forall (x: S) (y: T) (z: S), In (times (times (fst C) (snd C)) (fst C)) ((x,y),z) -> z=x -> prj1 S T C ((x,y),z).
-Implicit Arguments prj1 [S T].
+Arguments prj1 [S T].
 
 (**
   right projection, BBook: section 2.4.2, p.80, array 1, row 5
   *)
 Inductive prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*T) :=
   prj2_intro: forall (x: S) (y: T) (z: T), In (times (times (fst C) (snd C)) (snd C)) ((x,y),z) -> z=y -> prj2 S T C ((x,y),z).
-Implicit Arguments prj2 [S T].
+Arguments prj2 [S T].
 
 (**
   parallel product, BBook: section 2.4.2, p.80, array 1, row 6
   *)
 Inductive parallel_product (S T U V: Type) (h: Ensemble (S*U)) (k: Ensemble (T*V)): Ensemble ((S*T)*(U*V)) :=
   parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V), In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y),(z,w)).
-Implicit Arguments parallel_product [S T U V].
+Arguments parallel_product [S T U V].
 Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
 
 
@@ -233,16 +233,30 @@ Qed.
 Theorem valid_inverse: forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> (inverse p) = (Comprehension (fun C => match C with | (b,a) => (In (times v u) (b,a) /\ In p (a,b)) end)).
 Proof.
 intros U V u v p H.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction x; induction H.
-inversion H1 as [ a0 b0 H2 H0].
+apply Extensionality_Ensembles.
+unfold Same_set.
+unfold Included.
+split.
+intros x H1.
+induction x.
+induction H.
+inversion H1 as [a0 b0 H2 H0].
 compute in H.
 induction H.
-generalize (H (b,a) H3); intros H4.
+generalize (H (b,a) H2).
+intros H4.
 split.
-inversion H4; constructor; intuition.
+inversion H4.
+constructor.
+intuition.
 assumption.
-induction x; induction H1; constructor; intuition.
+assumption.
+intros x H1.
+induction x.
+induction H.
+constructor.
+inversion H1.
+assumption.
 Qed.
 
 (**

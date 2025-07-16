@@ -23,7 +23,7 @@ Require Import Bfinite_subsets.
 Require Import Bintegers_basics.
 Require Import ZArith.
 
-Open Local Scope Z_scope.
+Open Scope Z_scope.
 
 (**
   * Minimum: definitions
@@ -58,8 +58,8 @@ Definition has_unique_least_element (A:Type) (R:A->A->Prop) (P:A->Prop) :=
 
 Lemma dec_inh_Z_subset_with_infimum_has_unique_least_element : forall P:Z->Prop,
   (forall n, P n \/ ~ P n) ->
-  (exists infimum, forall n, P n -> Zle infimum n) ->
-  (exists n, P n) -> has_unique_least_element Z Zle P.
+  (exists infimum, forall n, P n -> Z.le infimum n) ->
+  (exists n, P n) -> has_unique_least_element Z Z.le P.
 Proof.
 intros P Pdec Hinf.
 destruct Hinf.
@@ -73,16 +73,16 @@ right; intuition.
 intros x0 IHn0; destruct IHn0.
 left; destruct H0 as (n', (Hlt', HPn')).
 exists n'; split.
-rewrite <- Zsucc_succ'; auto with zarith.
+auto with zarith.
 assumption.
 destruct (Pdec (x0 + x)).
 left; exists (x0 + x); split.
-rewrite <- Zsucc_succ'; auto with zarith.
+auto with zarith.
 split; assumption.
 right.
 intros n' HPn'.
 destruct (Ztrichotomy (x0+x) n') as [ H2 | H2 ].
-rewrite <- Zsucc_succ'; auto with zarith.
+auto with zarith.
 destruct H2.
 destruct H1; rewrite H2; assumption.
 assert (~ x0 + x > n').
@@ -91,19 +91,19 @@ contradiction.
 (* The additional part wrt nat (i.e. downwards comparisons) starts here *)
 intros x0 IHn0; destruct IHn0.
 destruct H0 as (n', (Hlt', HPn')).
-assert (n' <= Zpred (x0 + x)) as H0.
-replace n' with (Zpred (Zsucc n')).
-unfold Zpred; auto with zarith.
+assert (n' <= Z.pred (x0 + x)) as H0.
+replace n' with (Z.pred (Z.succ n')).
+unfold Z.pred; auto with zarith.
 symmetry; apply Zpred_succ.
 generalize (Zle_lt_or_eq _ _ H0); intros H1.
 destruct H1.
-left; exists n'; rewrite <- Zpred_pred'.
-split; [ unfold Zpred in H1 |- *; auto with zarith | intuition ].
-assert (n' = Zpred' x0 + x) as H2.
-rewrite <- Zpred_pred'; unfold Zpred in H1 |- *; auto with zarith.
+left; exists n'.
+split; [ unfold Z.pred in H1 |- *; auto with zarith | intuition ].
+assert (n' = Z.pred x0 + x) as H2.
+unfold Z.pred in H1 |- *; auto with zarith.
 right; rewrite <- H2; exact (proj2 HPn').
 right.
-intros n' HPn'; rewrite <- Zpred_pred'; unfold Zpred.
+intros n' HPn'; unfold Z.pred.
 specialize (H0 n' HPn'); auto with zarith.
 auto with zarith.
 intros H1; destruct H1 as [ n0 HPn0 ].
@@ -120,8 +120,8 @@ Qed.
 
 Lemma dec_inh_Z_subset_with_supremum_has_unique_greatest_element : forall P:Z->Prop,
   (forall n, P n \/ ~ P n) ->
-  (exists supremum, forall n, P n -> Zge supremum n) ->
-  (exists n, P n) -> has_unique_least_element Z Zge P.
+  (exists supremum, forall n, P n -> Z.ge supremum n) ->
+  (exists n, P n) -> has_unique_least_element Z Z.ge P.
 Proof.
 intros P Pdec Hsup.
 destruct Hsup.
@@ -136,40 +136,40 @@ right; intuition.
 (** Second part *)
 intros x0 IHn0; destruct IHn0.
 destruct H0 as (n', (Hgt', HPn')).
-assert (n' >= Zsucc (x0 + x)) as H0.
-replace n' with (Zsucc (Zpred n')).
-unfold Zpred; auto with zarith.
+assert (n' >= Z.succ (x0 + x)) as H0.
+replace n' with (Z.succ (Z.pred n')).
+unfold Z.pred; auto with zarith.
 symmetry; apply Zsucc_pred.
-generalize (Zge_le _ _ H0); intros H1.
+generalize (Z.ge_le _ _ H0); intros H1.
 generalize (Zle_lt_or_eq _ _ H1); intros H2.
 destruct H2.
-left; exists n'; rewrite <- Zsucc_succ'.
-split; [ unfold Zsucc in H2 |- *; auto with zarith | intuition ].
-assert (n' = Zsucc' x0 + x) as H3.
-rewrite <- Zsucc_succ';auto with zarith.
+left; exists n'.
+split; [ unfold Z.succ in H2 |- *; auto with zarith | intuition ].
+assert (n' = Z.succ x0 + x) as H3.
+auto with zarith.
 right; rewrite <- H3; exact (proj2 HPn').
 right.
-intros n' HPn'; rewrite <- Zsucc_succ'.
+intros n' HPn'.
 specialize (H0 n' HPn'); auto with zarith.
 (** Third part *)
 intros x0 IHn0; destruct IHn0.
 left; destruct H0 as (n', (Hgt', HPn')).
 exists n'; split.
-rewrite <- Zpred_pred'; unfold Zpred; auto with zarith.
+unfold Z.pred; auto with zarith.
 assumption.
 destruct (Pdec (x0 + x)).
 left; exists (x0 + x); split.
-rewrite <- Zpred_pred'; unfold Zpred; auto with zarith.
+unfold Z.pred; auto with zarith.
 split; assumption.
 right.
 intros n' HPn'.
 destruct (Ztrichotomy (x0+x) n') as [ H2 | H2 ].
 assert (~ x0 + x < n').
-apply Zle_not_lt; apply Zge_le; apply H0; assumption.
+apply Zle_not_lt; apply Z.ge_le; apply H0; assumption.
 contradiction.
 destruct H2.
 destruct H1; rewrite H2; assumption.
-rewrite <- Zpred_pred'; unfold Zpred; auto with zarith.
+unfold Z.pred; auto with zarith.
 auto with zarith.
 intros H1; destruct H1 as [ n0 HPn0 ].
 destruct (H0 n0) as [(n,(Hgtn,(Hmin,Huniqn)))|]; [exists n | exists n0];
@@ -179,7 +179,7 @@ Qed.
 
 Theorem finite_has_extremums: forall (s : Ensemble Z),
   In (Power_finite1 BZ) s ->
-  (exists inf:Z, exists sup: Z, forall n, In s n -> (Zle inf n /\ Zge sup n)).
+  (exists inf:Z, exists sup: Z, forall n, In s n -> (Z.le inf n /\ Z.ge sup n)).
 Proof.
 intros s H.
 destruct H as [ H Hnotempty ].
@@ -205,7 +205,7 @@ destruct IHn as [ sup IHn ].
 assert (inf <= sup) as H4.
 destruct H2.
 specialize (IHn x0 H2); destruct IHn.
-apply Zle_trans with x0; intuition.
+apply Z.le_trans with x0; intuition.
 specialize (Zle_or_lt x inf); intros H5; destruct H5 as [ H5 | H5 ].
 exists x; exists sup.
 intros n H6.
@@ -227,10 +227,10 @@ Qed.
 
 Theorem downwards_finite_has_infimum: forall (s : Ensemble Z),
   In (Power_finite BZ) (Intersection s BNegatives) ->
-  (exists infimum:Z, forall n, In s n -> Zle infimum n).
+  (exists infimum:Z, forall n, In s n -> Z.le infimum n).
 Proof.
 intros s H.
-assert (exists infimum:Z, forall n, In (Intersection s BNegatives) n -> Zle infimum n).
+assert (exists infimum:Z, forall n, In (Intersection s BNegatives) n -> Z.le infimum n).
 destruct H as [ H H0 ].
 induction H as [ H | t H IHn x H2 ].
 exists Z0; intros; contradiction.
@@ -240,7 +240,7 @@ destruct IHn as [ x0 H3 ].
 specialize (Zle_or_lt x x0); intros H4; destruct H4 as [ H4 | H4 ].
 exists x; intros n H5.
 destruct H5.
-apply Zle_trans with x0; [ | apply H3 ]; assumption.
+apply Z.le_trans with x0; [ | apply H3 ]; assumption.
 destruct H5; intuition.
 exists x0; intros n H5.
 destruct H5.
@@ -274,9 +274,9 @@ specialize (not_empty_Inhabited _ _ H3); intros H5.
 destruct H5 as [ x0 H5 ].
 destruct H4 as [ n H4 H6 ].
 do 3 (red in H6).
-apply Zle_trans with x0.
+apply Z.le_trans with x0.
 apply H0; intuition.
-apply Zle_trans with 0.
+apply Z.le_trans with 0.
 destruct H5 as [ x0 H5 H7].
 do 3 (red in H7); intuition.
 intuition.
@@ -284,10 +284,10 @@ Qed.
 
 Theorem upwards_finite_has_supremum: forall (s : Ensemble Z),
   In (Power_finite BZ) (Intersection s BN) ->
-  (exists supremum:Z, forall n, In s n -> Zge supremum n).
+  (exists supremum:Z, forall n, In s n -> Z.ge supremum n).
 Proof.
 intros s H.
-assert (exists supremum:Z, forall n, In (Intersection s BN) n -> Zge supremum n).
+assert (exists supremum:Z, forall n, In (Intersection s BN) n -> Z.ge supremum n).
 destruct H as [ H H0 ].
 induction H as [ H | t H IHn x H2 ].
 exists Z0; intros; contradiction.
@@ -344,7 +344,7 @@ Theorem Bmin_is_minimal: forall (s: Ensemble Z), s <> (Empty_set Z) -> In (Power
 Proof.
 intros s H H0 n H1.
 assert (forall (z: Z), In s z \/ ~(In s z)); [ intros z; apply classic | ].
-assert (exists infimum, forall n, In s n -> Zle infimum n); [ apply downwards_finite_has_infimum; assumption | ].
+assert (exists infimum, forall n, In s n -> Z.le infimum n); [ apply downwards_finite_has_infimum; assumption | ].
 assert (exists x, In s x); [ exists n; assumption | ].
 generalize (dec_inh_Z_subset_with_infimum_has_unique_least_element s H2 H3 H4); intros.
 assert (In s (Bmin s) /\ (forall (y: Z), In s y -> Bmin s <= y)).

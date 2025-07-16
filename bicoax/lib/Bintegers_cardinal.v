@@ -34,7 +34,7 @@ Inductive cardinal (U: Type): Ensemble U -> Z -> Prop :=
   | card_empty : cardinal U (Empty_set U) Z0
   | card_add :
     forall (A:Ensemble U) (n:Z),
-      cardinal U A n -> forall x:U, ~ In A x -> cardinal U (Add U A x) (Zsucc n).
+      cardinal U A n -> forall x:U, ~ In A x -> cardinal U (Add U A x) (Z.succ n).
 
 Lemma cardinal_invert : forall (U: Type) (X:Ensemble U) (p:Z),
   cardinal U X p ->
@@ -42,7 +42,7 @@ Lemma cardinal_invert : forall (U: Type) (X:Ensemble U) (p:Z),
       | Z0 => X = Empty_set U
       | Zpos n =>
         exists A : _,
-          (exists x : _, X = Add U A x /\ ~ In A x /\ cardinal U A (Zpred p))
+          (exists x : _, X = Add U A x /\ ~ In A x /\ cardinal U A (Z.pred p))
       | Zneg n => False
     end.
 Proof.
@@ -221,14 +221,14 @@ apply cardinal_Empty.
 exists 0.
 split; [ left | ].
 apply cardinal_Empty.
-replace (card U (Add U A x)) with (Zsucc (card U A)).
+replace (card U (Add U A x)) with (Z.succ (card U A)).
 right; assumption.
 unfold card at 2; apply iota_ind.
 intros b H1.
 induction H1 as [ H1 H2 ].
 symmetry; apply H2.
 right; assumption.
-exists (Zsucc (card U A)).
+exists (Z.succ (card U A)).
 split.
 right; assumption.
 intros x' H1.
@@ -310,7 +310,7 @@ apply cardinal_implies_card; left.
 Qed.
 
 Theorem card_Zsucc: forall (U: Type) (u: Ensemble U) (n: Z),
-  Finite u -> card U u = n -> forall (x: U), ~(In u x) -> card U (Add U u x) = (Zsucc n).
+  Finite u -> card U u = n -> forall (x: U), ~(In u x) -> card U (Add U u x) = (Z.succ n).
 Proof.
 intros U u n H H0 x H1.
 apply cardinal_implies_card.

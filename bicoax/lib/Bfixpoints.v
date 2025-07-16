@@ -43,7 +43,7 @@ Bfix_intro: forall (x:S),
 In (GenIntersection (Comprehension (fun x =>
 (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ (In (domain f) x)), Included (app f x applicable_f) x)))) x
  -> Bfix S s f x.
-Implicit Arguments Bfix [S].
+Arguments Bfix [S].
 
 (**
   Greatest fixpoint, BBook: section 3.2.2, p.133, array 1, row 2
@@ -53,7 +53,7 @@ BFIX_intro: forall (x:S),
 In (GenUnion (Comprehension (fun x =>
 (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ (In (domain f) x)), Included x (app f x applicable_f))))) x
  -> BFIX S s f x.
-Implicit Arguments BFIX [S].
+Arguments BFIX [S].
 
 (**
   * Fixpoints: validity

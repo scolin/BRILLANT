@@ -35,7 +35,7 @@ Require Import Infinite_sets.
   *)
 Definition add (S: Type) (s: Ensemble S) :=
   lambda (times s (Power_set s)) (fun c => match c with | (u,x) => Union (Singleton u) x end).
-Implicit Arguments add [S].
+Arguments add [S].
 
 (* Genfin *)
 
@@ -44,7 +44,7 @@ Implicit Arguments add [S].
   *)
 Definition genfin (S: Type) (s: Ensemble S) :=
   lambda (Power_set (Power_set s)) (fun z => Union (Singleton (Empty_set S)) (image (add s) (times s z))).
-Implicit Arguments genfin [S].
+Arguments genfin [S].
 
 (** Just a small verification to check how this definition is used *)
 Theorem verif1_chapter3_section3:
@@ -96,14 +96,14 @@ Qed.
   Finite, BBook: section 3.3, p.141, array 3, row 1
   *)
 Definition Power_finite (S:Type) (s: Ensemble S) := Approximant S s.
-Implicit Arguments Power_finite [S].
+Arguments Power_finite [S].
 Notation "'FIN' ( x )" := (Power_finite x) (at level 6, no associativity): eB_scope.
 
 (**
   Finite1, BBook: section 3.3, p.141, array 3, row 2
   *)
 Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Power_finite A) (Empty_set U).
-Implicit Arguments Power_finite1 [U].
+Arguments Power_finite1 [U].
 Notation "'FIN1' ( x )" := (Power_finite1 x) (at level 6, no associativity): eB_scope.
 
 (**

@@ -25,7 +25,7 @@ Require Import Bintegers_basics.
   *)
 
 (** TODO: The Z version involves more complicated stuff *)
-Theorem nat001: forall n: N, N0 <> (Nsucc n).
+Theorem nat001: forall n: N, N0 <> (N.succ n).
 Proof.
 intros.
 case n.
@@ -33,37 +33,39 @@ discriminate.
 intros; simpl; discriminate.
 Qed.
 
-Theorem nat002: forall (m n: N), Nsucc m = Nsucc n -> m = n.
+Theorem nat002: forall (m n: N), N.succ m = N.succ n -> m = n.
 Proof.
-apply Nsucc_inj.
+apply N.succ_inj.
 Qed.
 
-Theorem int001: forall (m n: Z), Zsucc m = Zsucc n -> m = n.
+Theorem int001: forall (m n: Z), Z.succ m = Z.succ n -> m = n.
 Proof.
-apply Zsucc_inj.
+apply Z.succ_inj.
 Qed.
 
-Theorem int002: forall (m n: Z), Zpred m = Zpred n -> m = n.
+Theorem int002: forall (m n: Z), Z.pred m = Z.pred n -> m = n.
 Proof.
 intros.
 change (Zpos 1 + Zneg 1 + m = Zpos 1 + Zneg 1 + n) in |- *.
 do 2 rewrite <- Zplus_assoc; do 2 rewrite (Zplus_comm (Zneg 1)).
-unfold Zpred in H.
+unfold Z.pred in H.
 rewrite H.
 reflexivity.
 Qed.
 
-Theorem int003: forall (n: Z), Zsucc n <> Zpred n.
+Require Import Lia.
+
+Theorem int003: forall (n: Z), Z.succ n <> Z.pred n.
 Proof.
 intros.
-unfold Zsucc; unfold Zpred.
-omega.
+unfold Z.succ; unfold Z.pred.
+lia.
 Qed.
 
-Theorem int004: forall (n: Z), Zpred (Zsucc n) = n.
+Theorem int004: forall (n: Z), Z.pred (Z.succ n) = n.
 Proof.
 intros.
-unfold Zsucc; unfold Zpred.
+unfold Z.succ; unfold Z.pred.
 ring.
 Qed.
 
@@ -84,10 +86,10 @@ theorem int011 /\n:Z Z (succ n).
 theorem succ001 /\X /\x,y:Z ((x = y -> X) -> succ x = succ y -> X).
 *)
 
-Theorem succ001: forall (X: Prop) (x y:Z), (x = y -> X) -> Zsucc x = Zsucc y -> X.
+Theorem succ001: forall (X: Prop) (x y:Z), (x = y -> X) -> Z.succ x = Z.succ y -> X.
 Proof.
 intros.
-apply H; apply Zsucc_inj.
+apply H; apply Z.succ_inj.
 tauto.
 Qed.
 
@@ -98,7 +100,7 @@ theorem int012 /\n:Z Z (pred n).
 theorem pred001 /\X /\x,y:Z ((x = y -> X) -> pred x = pred y -> X).
 *)
 
-Theorem pred001: forall (X: Prop) (x y:Z), (x = y -> X) -> Zpred x = Zpred y -> X.
+Theorem pred001: forall (X: Prop) (x y:Z), (x = y -> X) -> Z.pred x = Z.pred y -> X.
 Proof.
 intros.
 apply H; apply int002.
@@ -113,7 +115,7 @@ theorem int013 /\n:N Z n.
 
 (* integers normal form *)
 
-Theorem int014: forall (X:Z -> Prop) (n: Z), (X 0 -> (forall (m:Z), X m -> X (Zsucc m)) -> (forall (m:Z), X m -> X (Zpred m)) -> X n).
+Theorem int014: forall (X:Z -> Prop) (n: Z), (X 0 -> (forall (m:Z), X m -> X (Z.succ m)) -> (forall (m:Z), X m -> X (Z.pred m)) -> X n).
 Proof.
 intros.
 induction n.
@@ -122,19 +124,19 @@ apply (Pind (fun p:_ => X (Zpos p))).
 apply (H0 (Z0)).
 assumption.
 intros.
-replace (Zpos (Psucc p0)) with (Zsucc (Zpos p0)).
+replace (Zpos (Pos.succ p0)) with (Z.succ (Zpos p0)).
 apply H0; assumption.
 symmetry; apply Zpos_succ_morphism.
 apply (Pind (fun p:_ => X (Zneg p))).
-unfold Zpred in H1.
+unfold Z.pred in H1.
 replace (-1) with (0 + Zneg 1).
 apply H1; assumption.
 ring.
 intros.
-replace (Zneg (Psucc p0)) with (Zpred (Zneg p0)).
+replace (Zneg (Pos.succ p0)) with (Z.pred (Zneg p0)).
 apply H1; assumption.
 simpl.
-replace (Pplus p0 1) with (Psucc p0).
+replace (Pplus p0 1) with (Pos.succ p0).
 reflexivity.
 apply Pplus_one_succ_r.
 Qed.
@@ -163,7 +165,7 @@ theorem recint004 /\X,Y /\f,g:(Z => X => X) /\c:X /\n:Z X (recint c f g n).
 
 (* successor and predecessor *)
 
-Theorem succpred001: forall (n:Z), Zsucc (Zpred n) = Zpred (Zsucc n).
+Theorem succpred001: forall (n:Z), Z.succ (Z.pred n) = Z.pred (Z.succ n).
 Proof.
 intros.
 rewrite <- Zsucc_pred.
@@ -171,36 +173,36 @@ rewrite <- Zpred_succ.
 reflexivity.
 Qed.
 
-Theorem succpred002: forall (n:Z), Zsucc n <> n.
+Theorem succpred002: forall (n:Z), Z.succ n <> n.
 Proof.
 intros.
-cut (n <> Zsucc n).
+cut (n <> Z.succ n).
 intuition.
 apply Zsucc_discr.
 Qed.
 
-Theorem succpred003: forall (n:Z), Zpred n <> n.
+Theorem succpred003: forall (n:Z), Z.pred n <> n.
 Proof.
 intros.
 apply Zlt_not_eq.
 apply Zlt_pred.
 Qed.
 
-Theorem succpred004: forall (n:Z), Zsucc (Zsucc n) <> n.
+Theorem succpred004: forall (n:Z), Z.succ (Z.succ n) <> n.
 Proof.
 intros.
-cut (n <> Zsucc (Zsucc n)).
+cut (n <> Z.succ (Z.succ n)).
 intuition.
 apply Zlt_not_eq.
 apply Zlt_lt_succ.
 apply Zlt_succ.
 Qed.
 
-Theorem succpred005: forall (n:Z), Zpred (Zpred n) <> n.
+Theorem succpred005: forall (n:Z), Z.pred (Z.pred n) <> n.
 Proof.
 intros.
 apply Zlt_not_eq.
-apply Zlt_trans with (Zpred n).
+apply Z.lt_trans with (Z.pred n).
 apply Zlt_pred.
 apply Zlt_pred.
 Qed.
@@ -241,16 +243,16 @@ intros.
 ring.
 Qed.
 
-Theorem plus002: forall (n m:Z), (n + Zsucc m = Zsucc (n + m)).
+Theorem plus002: forall (n m:Z), (n + Z.succ m = Z.succ (n + m)).
 Proof.
 intros.
 ring.
 Qed.
 
-Theorem plus003: forall (n m:Z), (n + Zpred m = Zpred (n + m)).
+Theorem plus003: forall (n m:Z), (n + Z.pred m = Z.pred (n + m)).
 Proof.
 intros.
-unfold Zpred.
+unfold Z.pred.
 ring.
 Qed.
 
@@ -264,16 +266,16 @@ intros.
 ring.
 Qed.
 
-Theorem plus006: forall (n m:Z), (Zsucc m + n = Zsucc (m + n)).
+Theorem plus006: forall (n m:Z), (Z.succ m + n = Z.succ (m + n)).
 Proof.
 intros.
 ring.
 Qed.
 
-Theorem plus007: forall (n m:Z), (Zpred m + n = Zpred (m + n)).
+Theorem plus007: forall (n m:Z), (Z.pred m + n = Z.pred (m + n)).
 Proof.
 intros.
-unfold Zpred.
+unfold Z.pred.
 ring.
 Qed.
 
@@ -321,25 +323,25 @@ apply H; apply plus012 with v.
 exact H0.
 Qed.
 
-Theorem plus014: forall (x:Z), x + 1 = Zsucc x.
+Theorem plus014: forall (x:Z), x + 1 = Z.succ x.
 Proof.
 intros.
 ring.
 Qed.
 
-Theorem plus015: forall (x:Z), 1 + x = Zsucc x.
+Theorem plus015: forall (x:Z), 1 + x = Z.succ x.
 Proof.
 intros.
 ring.
 Qed.
 
-Theorem plus016: forall (x:Z), x + 2 = Zsucc (Zsucc x).
+Theorem plus016: forall (x:Z), x + 2 = Z.succ (Z.succ x).
 Proof.
 intros.
 ring.
 Qed.
 
-Theorem plus017: forall (x:Z), 2 + x = Zsucc (Zsucc x).
+Theorem plus017: forall (x:Z), 2 + x = Z.succ (Z.succ x).
 Proof.
 intros.
 ring.
@@ -432,17 +434,17 @@ intros.
 ring.
 Qed.
 
-Theorem sub002:forall (n m:Z), (n - Zsucc m = Zpred (n - m)).
+Theorem sub002:forall (n m:Z), (n - Z.succ m = Z.pred (n - m)).
 Proof.
 intros.
-unfold Zpred; unfold Zsucc.
+unfold Z.pred; unfold Z.succ.
 ring.
 Qed.
 
-Theorem sub003:forall (n m:Z), (n - Zpred m = Zsucc (n - m)).
+Theorem sub003:forall (n m:Z), (n - Z.pred m = Z.succ (n - m)).
 Proof.
 intros.
-unfold Zpred; unfold Zsucc.
+unfold Z.pred; unfold Z.succ.
 ring.
 Qed.
 
@@ -456,17 +458,17 @@ intros.
 ring.
 Qed.
 
-Theorem sub006:forall (m n:Z), Zsucc m - n = Zsucc (m - n).
+Theorem sub006:forall (m n:Z), Z.succ m - n = Z.succ (m - n).
 Proof.
 intros.
-unfold Zsucc.
+unfold Z.succ.
 ring.
 Qed.
 
-Theorem sub007:forall (m n:Z), Zpred m - n = Zpred (m - n).
+Theorem sub007:forall (m n:Z), Z.pred m - n = Z.pred (m - n).
 Proof.
 intros.
-unfold Zpred.
+unfold Z.pred.
 ring.
 Qed.
 
@@ -533,17 +535,17 @@ intros.
 ring.
 Qed.
 
-Theorem mult002:forall (n m:Z), (n * Zsucc m = n * m + n).
+Theorem mult002:forall (n m:Z), (n * Z.succ m = n * m + n).
 Proof.
 intros.
-unfold Zsucc.
+unfold Z.succ.
 ring.
 Qed.
 
-Theorem mult003:forall (n m:Z), (n * Zpred m = n * m - n).
+Theorem mult003:forall (n m:Z), (n * Z.pred m = n * m - n).
 Proof.
 intros.
-unfold Zpred.
+unfold Z.pred.
 ring.
 Qed.
 
@@ -557,17 +559,17 @@ intros.
 ring.
 Qed.
 
-Theorem mult006:forall (m n:Z), (Zsucc m * n = m * n + n).
+Theorem mult006:forall (m n:Z), (Z.succ m * n = m * n + n).
 Proof.
 intros.
-unfold Zsucc.
+unfold Z.succ.
 ring.
 Qed.
 
-Theorem mult007:forall (m n:Z), (Zpred m * n = m * n - n).
+Theorem mult007:forall (m n:Z), (Z.pred m * n = m * n - n).
 Proof.
 intros.
-unfold Zpred.
+unfold Z.pred.
 ring.
 Qed.
 
@@ -675,17 +677,17 @@ intros.
 ring.
 Qed.
 
-Theorem opp002: forall (n:Z), - Zsucc n = Zpred (- n).
+Theorem opp002: forall (n:Z), - Z.succ n = Z.pred (- n).
 Proof.
 intros.
-unfold Zsucc; unfold Zpred.
+unfold Z.succ; unfold Z.pred.
 ring.
 Qed.
 
-Theorem opp003: forall (n:Z), - Zpred n = Zsucc (- n).
+Theorem opp003: forall (n:Z), - Z.pred n = Z.succ (- n).
 Proof.
 intros.
-unfold Zsucc; unfold Zpred.
+unfold Z.succ; unfold Z.pred.
 ring.
 Qed.
 
@@ -774,10 +776,10 @@ intros.
 ring.
 Qed.
 
-Theorem exp002: forall (n m:Z), m >= 0 -> n ^ (Zsucc m) = (n ^ m) * n.
+Theorem exp002: forall (n m:Z), m >= 0 -> n ^ (Z.succ m) = (n ^ m) * n.
 Proof.
 intros.
-unfold Zsucc.
+unfold Z.succ.
 replace (n^(m+1)) with (n^m * n^1).
 ring.
 symmetry; apply Zpower_exp.
@@ -787,7 +789,7 @@ Qed.
 
 (* This one is hard, not much theorems to tackle in Coq's ZArith library
 TODO interesting
-Theorem exp003: forall (n m:Z), n ^ (Zpred m) = (n ^ m) / n.
+Theorem exp003: forall (n m:Z), n ^ (Z.pred m) = (n ^ m) / n.
 Proof.
 *)
 
@@ -822,36 +824,36 @@ Proof.
 intuition.
 Qed.
 
-Theorem leq004: forall (m n:Z), (m <= n -> Zsucc m <= Zsucc n).
+Theorem leq004: forall (m n:Z), (m <= n -> Z.succ m <= Z.succ n).
 Proof.
 intros.
-omega.
+lia.
 Qed.
 
-Theorem leq005: forall (m n:Z), (m <= n -> Zpred m <= Zpred n).
+Theorem leq005: forall (m n:Z), (m <= n -> Z.pred m <= Z.pred n).
 Proof.
 intros.
-unfold Zpred.
-omega.
+unfold Z.pred.
+lia.
 Qed.
 
-Theorem leq006: forall (m n:Z), (m <= n -> m <= Zsucc n).
+Theorem leq006: forall (m n:Z), (m <= n -> m <= Z.succ n).
 Proof.
 intros.
-omega.
+lia.
 Qed.
 
-Theorem leq007: forall (m n:Z), (m <= n -> Zpred m <= n).
+Theorem leq007: forall (m n:Z), (m <= n -> Z.pred m <= n).
 Proof.
 intros.
-unfold Zpred.
-omega.
+unfold Z.pred.
+lia.
 Qed.
 
 Theorem leq008: forall (m n v:Z), (m <= n -> n <= v -> m <= v).
 Proof.
 intros.
-omega.
+lia.
 Qed.
 
 Theorem leq009: forall (m n:Z), (m <= n \/ n <= m).
@@ -868,13 +870,13 @@ Qed.
 Theorem lneq001: forall (m n:Z), (0 < 1).
 Proof.
 intros.
-omega.
+lia.
 Qed.
 
 Theorem lneq002: forall (m n:Z), (1 < 2).
 Proof.
 intros.
-omega.
+lia.
 Qed.
 
 

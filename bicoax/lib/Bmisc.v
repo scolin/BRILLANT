@@ -25,7 +25,7 @@ Require Import Constructive_sets.
 Require Import Classical_sets.
 Require Import Bchapter3.
 
-Open Local Scope Z_scope.
+Open Scope Z_scope.
 
 Theorem all_bN_positive: forall x, In BN x -> x >= 0.
 Proof.
@@ -213,7 +213,7 @@ red; intros; apply H5; apply H4; intuition.
 destruct H0.
 specialize (H5 _ H4).
 do 3 (red in H5).
-apply Zlt_le_trans with (Bmax y).
+apply Z.lt_le_trans with (Bmax y).
 intuition.
 rewrite Bmax_union in H2.
 rewrite Bmax_doubleton1 in H2.

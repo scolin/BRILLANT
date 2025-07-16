@@ -23,9 +23,8 @@ Require Import Bfinite_subsets.
 Require Import Binfinite_subsets.
 Require Import Infinite_sets.
 Require Import Bfixpoints.
-Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   This library will just be used for BBook validation purposes: it
@@ -1179,8 +1178,9 @@ assert (bbN_of_nat n = bbN_0).
 induction H0; reflexivity.
 assert (exists m, n = (S m)).
 exists (pred n).
-apply S_pred with 0.
-assumption.
+elim Nat.succ_pred with n.
+auto.
+elim H; auto.
 induction H2.
 rewrite H2 in H1.
 assert (Same_set _ (bbN_of_nat (S x)) bbN_0).
@@ -1232,7 +1232,7 @@ intros n H.
 induction n.
 
 absurd (0 < 0).
-apply lt_irrefl.
+apply Nat.lt_irrefl.
 unfold gt in H; assumption.
 replace (app bbN_pred (bbN_of_nat (S n)) (bbN_pred_y (bbN_of_nat (S n)) (bbN_of_pos_nat_in_bbN1 (S n) H)))
 with (bbN_of_nat n).
@@ -1277,7 +1277,7 @@ assert False; [ apply H1; intuition | contradiction ].
 intros.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
-apply lt_O_Sn.
+apply Nat.lt_0_succ.
 assumption.
 assert (
 (nat_of_bbN (app bbN_pred n (bbN_pred_y n H))) =
@@ -1426,7 +1426,7 @@ intros H0.
 rewrite H0 in IHle.
 induction IHle.
 generalize (valid_nat_le_r _ _ H2).
-apply le_Sn_n.
+intros; intuition.
 induction IHle.
 apply inclusion_transitivity with (bbN_of_nat m).
 assumption.
@@ -1445,11 +1445,12 @@ rewrite <- (nat_2coercions_identity n).
 rewrite <- (nat_2coercions_identity m).
 apply (valid_bbN_le_l _ _ (bbN_of_nat_in_bbN n) (bbN_of_nat_in_bbN m)).
 assumption.
-generalize (nat_total_order _ _ H1); intros.
+generalize (Compare_dec.not_eq n m H1); intros.
 induction H3.
 assumption.
-generalize (gt_not_le _ _ H3); intros.
-contradiction.
+apply Compare_dec.not_ge.
+compute; intros.
+intuition.
 Qed.
 
 Theorem valid_nat_lt: forall (n m: nat),

@@ -29,7 +29,7 @@ Require Import Bnaturals_min.
 Require Import Bnaturals_iterate.
 Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Cardinal
@@ -512,7 +512,7 @@ split.
 intuition.
 intros.
 induction H1.
-apply le_antisym.
+apply Nat.le_antisymm.
 apply H0; assumption.
 apply H2; assumption.
 Qed.
@@ -657,7 +657,7 @@ inversion H5.
 assert (In b a \/ ~(In b a)); [ apply classic | ].
 induction H12.
 replace t with b.
-apply le_trans with n; intuition.
+apply Nat.le_trans with n; intuition.
 rewrite H11; symmetry; rewrite commutativity_1.
 apply absorption_4.
 red; intros; inversion H13.

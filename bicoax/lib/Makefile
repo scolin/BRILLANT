@@ -73,10 +73,10 @@ all: Blib.vo
 -include Blib.depend
 
 %.vo %.glob: %.v
-	coqc -I . $<
+	rocq c -I . $<
 
 Blib.depend: $(FILES)
-	coqdep -I . $^ >$@
+	rocq dep -I . $^ >$@
 
 doc: html latex
 

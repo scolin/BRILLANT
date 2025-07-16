@@ -22,7 +22,7 @@ Require Import Bnaturals_recfuns.
 Require Import Arith.
 Require Import coq_missing_arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * nat version of arithmetic operations: definitions
@@ -340,7 +340,7 @@ exists (m*n).
 split.
 assumption.
 rewrite <- mult_n_Sm.
-rewrite plus_comm.
+rewrite Nat.add_comm.
 rewrite <- valid_bbnat_plus_nat_curry.
 apply app_trivial_property.
 constructor.

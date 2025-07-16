@@ -33,7 +33,7 @@ Inductive partial_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble
     In (relation A B) f
   -> (forall (x: U) (y: V), In f (x,y) -> (forall (z: V), In f (x,z) -> y=z))
   -> partial_function U V A B f.
-Implicit Arguments partial_function [U V].
+Arguments partial_function [U V].
 Notation "x ⇸ y" := (partial_function x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -44,7 +44,7 @@ Inductive total_function (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (
     In (partial_function A B) f
   -> domain f = A
   -> total_function U V A B f.
-Implicit Arguments total_function [U V].
+Arguments total_function [U V].
 Notation "x → y" := (total_function x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -55,7 +55,7 @@ Inductive partial_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensembl
     In (partial_function A B) f
   -> (forall (x z: U) (y:V), In f (x,y) -> In f (z,y) -> x=z)
   -> partial_injection U V A B f.
-Implicit Arguments partial_injection [U V].
+Arguments partial_injection [U V].
 Notation "x ⤔ y" := (partial_injection x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -66,7 +66,7 @@ Inductive total_injection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble 
     In (total_function A B) f
   -> In (partial_injection A B) f
   -> total_injection U V A B f.
-Implicit Arguments total_injection [U V].
+Arguments total_injection [U V].
 Notation "x ↣ y" := (total_injection x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -77,7 +77,7 @@ Inductive partial_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemb
     In (partial_function A B) f
   -> (forall (y:V), (In B y -> exists x:U, In f (x,y)))
   -> partial_surjection U V A B f.
-Implicit Arguments partial_surjection [U V].
+Arguments partial_surjection [U V].
 Notation "x ⤀ y" := (partial_surjection x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -88,7 +88,7 @@ Inductive total_surjection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble
     In (total_function A B) f
   -> In (partial_surjection A B) f
   -> total_surjection U V A B f.
-Implicit Arguments total_surjection [U V].
+Arguments total_surjection [U V].
 Notation "x ↠ y" := (total_surjection x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -98,7 +98,7 @@ Inductive partial_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensembl
   pbij_intro: forall (f: Ensemble (U*V)),
     In (partial_injection A B) f -> In (partial_surjection A B) f ->
     partial_bijection U V A B f.
-Implicit Arguments partial_bijection [U V].
+Arguments partial_bijection [U V].
 Notation "x ⤗ y" := (partial_bijection x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -109,7 +109,7 @@ Inductive total_bijection (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble 
     In (total_function A B) f
   -> In (partial_bijection A B) f
   -> total_bijection U V A B f.
-Implicit Arguments total_bijection [U V].
+Arguments total_bijection [U V].
 Notation "x ⤖ y" := (total_bijection x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -128,7 +128,7 @@ Notation "x ⤖ y" := (total_bijection x y) (at level 66, right associativity): 
   *)
 Inductive lambda (S T: Type) (s: Ensemble S) (f: S -> T): Ensemble (S*T) :=
   lambda_intro: forall (x: S) (y: T), In s x -> y = (f x) -> lambda S T s f (x,y).
-Implicit Arguments lambda [S T].
+Arguments lambda [S T].
 Notation "'λ' x · ( K | E )" := (lambda (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
 
 (*
@@ -213,7 +213,7 @@ Definition app (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:
   iota V
      (codomain_unique_inhabitation U V A B f x applicability)
      (fun y:V => f (x,y)).
-Implicit Arguments app [U V A B].
+Arguments app [U V A B].
 
 Inductive app_property (U V:Type) (A: Ensemble U) (B: Ensemble V)(f: Ensemble (U*V)) (x:U) (P: V -> Prop): Prop :=
   app_intro:

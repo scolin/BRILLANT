@@ -23,7 +23,7 @@ Require Import Bfixpoints.
 Require Import Bnaturals_iterate.
 Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Transitive closures (reflexive and not) of a relation
@@ -42,7 +42,7 @@ Open Local Scope nat_scope.
 Inductive closure (S: Type) (s: Ensemble S) (r: Ensemble (S*S)): Ensemble (S*S) :=
   | rtc_init: forall (x: S), In s x -> closure S s r (x, x)
   | rtc_comp: forall (x y z:S), In r (x,z) -> In (closure S s r) (z,y) -> closure S s r (x,y).
-Implicit Arguments closure [S].
+Arguments closure [S].
 
 (**
   definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 3
@@ -50,7 +50,7 @@ Implicit Arguments closure [S].
 Inductive closure1 (S: Type) (s: Ensemble S) (r: Ensemble (S*S)): Ensemble (S*S) :=
   | tc_init: forall (x y: S), In r (x,y) -> closure1 S s r (x, y)
   | tc_comp: forall (x y z:S),  In r (x,z) -> In (closure1 S s r) (z,y) -> closure1 S s r (x,y).
-Implicit Arguments closure1 [S].
+Arguments closure1 [S].
 
 (**
   definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 1
@@ -695,8 +695,7 @@ induction H2.
 exists (Datatypes.S x0).
 do 2 (red in H2).
 split.
-apply le_gt_S.
-apply lt_le_weak; assumption.
+apply Arith_base.gt_Sn_O_stt.
 simpl.
 constructor; exists z; intuition.
 

@@ -33,14 +33,14 @@ Require Import Finite_sets_facts.
 
   Note/TODO: check the priority of these notations
   *)
-Implicit Arguments Finite [U].
+Arguments Finite [U].
 Notation "'finite' s" := (Finite s) (at level 6, no associativity): eB_scope.
 
 (**
   Infinite set, BBook: section 3.4, p.144, array 1, row 2
 *)
 Definition Infinite (S: Type) (s: Ensemble S) := ~(Finite s).
-Implicit Arguments Infinite [S].
+Arguments Infinite [S].
 Notation "'infinite' s" := (Infinite s) (at level 6, no associativity): eB_scope.
 
 (**

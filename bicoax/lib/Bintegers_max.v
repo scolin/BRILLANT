@@ -25,7 +25,7 @@ Require Import Bintegers_basics.
 Require Import Bintegers_min.
 Require Import ZArith.
 
-Open Local Scope Z_scope.
+Open Scope Z_scope.
 
 (**
   * Maximum: definitions
@@ -57,7 +57,7 @@ Theorem Bmax_is_maximal: forall (s: Ensemble Z), In (Power_finite BZ) (Intersect
 Proof.
 intros s H0 n H1.
 assert (forall (z: Z), In s z \/ ~(In s z)); [ intros z; apply classic | ].
-assert (exists supremum, forall n, In s n -> Zge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
+assert (exists supremum, forall n, In s n -> Z.ge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
 assert (exists x, In s x); [ exists n; assumption | ].
 generalize (dec_inh_Z_subset_with_supremum_has_unique_greatest_element s H H2 H3); intros.
 assert (In s (Bmax s) /\ (forall (y: Z), In s y -> Bmax s >= y)).
@@ -77,7 +77,7 @@ Theorem Bmax_in_its_argument: forall (s: Ensemble Z),
 Proof.
 intros s H H0.
 assert (forall (z: Z), In s z \/ ~(In s z)); [ intros z; apply classic | ].
-assert (exists supremum, forall n, In s n -> Zge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
+assert (exists supremum, forall n, In s n -> Z.ge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
 assert (exists x, In s x).
 specialize (not_empty_Inhabited Z s H); intros H3; destruct H3 as [ x H3 ]; exists x; assumption.
 generalize (dec_inh_Z_subset_with_supremum_has_unique_greatest_element s H1 H2 H3); intros.
@@ -147,7 +147,7 @@ Theorem Bmax_union_aux: forall (a b: Ensemble Z),
 Proof.
 intros a b Ha Hb Hupa Hupb Hasupb.
 rewrite Bmax_doubleton1; [ | assumption ].
-apply Zle_antisym; apply Zge_le.
+apply Zle_antisym; apply Z.ge_le.
 unfold Bmax at 2; apply iota_ind_weak.
 intros b0 H0.
 destruct H0 as [ H0 H1 ].

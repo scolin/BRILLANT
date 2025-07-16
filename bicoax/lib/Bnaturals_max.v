@@ -28,7 +28,7 @@ Require Import Bnaturals_basics.
 Require Import Bnaturals_ensembles.
 Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Maximum: definitions
@@ -226,7 +226,7 @@ intros.
 induction H0.
 induction H0.
 induction H0.
-apply le_antisym.
+apply Nat.le_antisymm.
 apply H1.
 apply bbN_max_in_its_argument_coerced; assumption.
 rewrite H2.

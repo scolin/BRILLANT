@@ -24,7 +24,7 @@ Require Import Bnaturals_recfuns.
 Require Import Arith.
 Require Import coq_missing_arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Pure BBook version of arithmetic operations: definitions
@@ -325,7 +325,7 @@ split.
 assumption.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
-rewrite <- plus_Snm_nSm.
+rewrite <- Nat.add_succ_comm.
 rewrite plus_Sn_m.
 rewrite nat_S_bbN_succ.
 rewrite bbN_of_nat_of_bbN.
@@ -371,7 +371,7 @@ unfold bbN_plus_c1.
 rewrite bbN_f_lfp.
 left.
 rewrite <- bbN_0_nat_zero.
-rewrite plus_0_r.
+rewrite Nat.add_0_r.
 intuition.
 apply bbN_of_nat_in_bbN.
 apply total_bbN_succ2.
@@ -392,7 +392,7 @@ constructor.
 exists (bbN_of_nat (m+n)).
 split.
 assumption.
-rewrite <- plus_Snm_nSm.
+rewrite <- Nat.add_succ_comm.
 rewrite plus_Sn_m.
 rewrite nat_S_bbN_succ.
 rewrite bbN_of_nat_of_bbN.
@@ -524,7 +524,7 @@ assumption.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
 rewrite <- mult_n_Sm.
-rewrite plus_comm.
+rewrite Nat.add_comm.
 replace (nat_of_bbN m * nat_of_bbN n0) with
   (nat_of_bbN (app (bbN_mult_c1 m) n0 (bbN_mult_c1_y m n0 H H1))).
 assert (In bbN (app (bbN_mult_c1 m) n0 (bbN_mult_c1_y m n0 H H1))).
@@ -578,7 +578,7 @@ unfold bbN_mult_c1.
 rewrite bbN_f_lfp.
 left.
 rewrite <- bbN_0_nat_zero.
-rewrite mult_0_r.
+rewrite Nat.mul_0_r.
 rewrite <- bbN_0_nat_zero.
 intuition.
 apply bbN_0_in_bbN.
@@ -602,7 +602,7 @@ exists (bbN_of_nat (m*n)).
 split.
 assumption.
 rewrite <- mult_n_Sm.
-rewrite plus_comm.
+rewrite Nat.add_comm.
 rewrite valid_bbN_plus_bbBook.
 apply bbN_plus_in_bbN_plus_c1.
 apply bbN_0_in_bbN.

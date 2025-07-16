@@ -49,7 +49,7 @@ Fixpoint iterz (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
   | Zpos p => Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p)
   | Zneg p => Bnaturals_iterate.iter (Union (domain r) (range r)) (Brelations.inverse r) (nat_of_P p)
 end.
-Implicit Arguments iterz [S].
+Arguments iterz [S].
 
 Fixpoint iterz' (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
   match n with
@@ -57,7 +57,7 @@ Fixpoint iterz' (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
   | Zpos p => Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p)
   | Zneg p => Brelations.inverse (Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p))
   end.
-Implicit Arguments iterz' [S].
+Arguments iterz' [S].
 
 Theorem any_relation_in_its_limiting_sets: forall (S: Type) (r: Ensemble (S*S)),
   In (relation (Union (domain r) (range r)) (Union (domain r) (range r))) r.
@@ -256,7 +256,7 @@ Qed.
   (see such equalities in Equalities_composition)
   *)
 Theorem iterzate_successor: forall (S: Type) (r: Ensemble (S*S)) (n: Z),
-  n >= 0 -> iterz r (Zsucc n) = composition (iterz r n) r.
+  n >= 0 -> iterz r (Z.succ n) = composition (iterz r n) r.
 Proof.
 intros S r n H.
 destruct n as [ | n0 | n0 ].
@@ -274,7 +274,7 @@ specialize (Zlt_neg_0 n0); contradiction.
 Qed.
 
 Theorem iterzate_predecessor: forall (S: Type) (r: Ensemble (S*S)) (n: Z),
-  n <= 0 -> iterz r (Zpred n) = composition (iterz r n) (inverse r).
+  n <= 0 -> iterz r (Z.pred n) = composition (iterz r n) (inverse r).
 Proof.
 intros S r n H.
 destruct n as [ | n0 | n0 ].

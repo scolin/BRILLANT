@@ -30,34 +30,34 @@ Require Import Bchapter1.
   *)
 
 (* in: see In *)
-Implicit Arguments In [U].
+Arguments In [U] _.
 Notation "x ∈ y" := (In y x) (at level 11, no associativity): eB_scope.
 
 (* notin *)
 
 Definition NotIn (U: Type) (A:Ensemble U) (x:U) := ~ (In A x).
-Implicit Arguments NotIn [U].
+Arguments NotIn [U] _.
 Notation "x ∉ y" := (NotIn y x) (at level 11, no associativity): eB_scope.
 
 
 (* subseteq: see Included *)
-Implicit Arguments Included [U].
+Arguments Included [U] _.
 Notation "x ⊆ y" := (Included x y) (at level 11, no associativity): eB_scope.
 
 (* subset: see Strict_Included *)
-Implicit Arguments Strict_Included [U].
+Arguments Strict_Included [U] _.
 Notation "x ⊂ y" := (Strict_Included x y) (at level 11, no associativity): eB_scope.
 
 (* nsubseteq *)
 
 Definition NotIncluded (U: Type) (A B:Ensemble U) := ~ (Included A B).
-Implicit Arguments NotIncluded [U].
+Arguments NotIncluded [U] _.
 Notation "x ⊈ y" := (NotIncluded x y) (at level 11, no associativity): eB_scope.
 
 (* nsubset *)
 
 Definition NotStrict_Included (U: Type) (A B:Ensemble U) := ~ (Strict_Included A B).
-Implicit Arguments NotStrict_Included [U].
+Arguments NotStrict_Included [U] _.
 Notation "x ⊄ y" := (NotStrict_Included x y) (at level 11, no associativity): eB_scope.
 
 (* Set defined in comprehension *)
@@ -80,14 +80,14 @@ Qed.
 *)
 
 Definition Comprehension (U:Type) (P:U->Prop):=P.
-Implicit Arguments Comprehension [U].
+Arguments Comprehension [U] _.
 
 Notation "{? x | P ?}" := (Comprehension (fun x => P)) (at level 6, no associativity): eB_scope.
 
 (* Usage: { z | z : Z & z >= 10} is (fun z:Z => z >= 10)) *)
 
 (* part: see Power_set *)
-Implicit Arguments Power_set [U].
+Arguments Power_set [U].
 Notation "ℙ( x )" := (Power_set x) (at level 6, no associativity): eB_scope.
 
 (* Axiom of choice
@@ -111,7 +111,7 @@ Definition iota  (A:Type)(i : inhabited A)(P: A-> Prop) : A :=
 
 Inductive times (U V: Type) (A: Ensemble U) (B: Ensemble V): Ensemble (prod U V) :=
   times_intro: forall (a: U) (b: V), In A a -> In B b -> times U V A B (pair a b).
-Implicit Arguments times [U V].
+Arguments times [U V].
 Notation "x × y" := (times x y) (at level 61, right associativity): eB_scope.
 
 (**
@@ -199,7 +199,7 @@ apply (epsilon_spec (inhabits x) (fun s0 => In s s0)).
 exists x; assumption.
 Qed.
 
-Variable BIG_type: Set.
+Axiom BIG_type: Set.
 Definition BIG:= Full_set BIG_type.
 
 (**

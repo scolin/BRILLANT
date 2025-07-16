@@ -22,7 +22,7 @@ Require Import Powerset_facts.
 Require Import Bfixpoints.
 Require Import Bnaturals_basics.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Recursive functions: definitions

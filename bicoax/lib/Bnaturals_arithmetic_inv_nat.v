@@ -28,7 +28,7 @@ Require Import Euclid.
 Require Import coq_missing_arith.
 Require Import Bnaturals_arithmetic_nat.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * nat version of inverse arithmetic operations
@@ -59,7 +59,7 @@ intuition.
 inversion H.
 inversion H1.
 apply H5 with a.
-rewrite plus_comm; rewrite <- valid_bbnat_plus_nat_curry.
+rewrite Nat.add_comm; rewrite <- valid_bbnat_plus_nat_curry.
 apply app_trivial_property.
 assumption.
 
@@ -92,7 +92,7 @@ assert (y = m + z).
 apply H6 with z.
 assumption.
 rewrite <- valid_bbnat_plus_nat_curry; apply app_trivial_property.
-apply plus_reg_l with m.
+apply Nat.add_cancel_l with m.
 rewrite <- H8; rewrite <- H9; reflexivity.
 constructor.
 induction H; assumption.
@@ -303,22 +303,22 @@ apply (Inhabited_not_empty _ (Comprehension (fun x => n < m * (S x)))).
 induction n.
 apply Inhabited_intro with 0.
 do 2 red.
-rewrite mult_comm; simpl.
-rewrite plus_0_r.
-induction H; apply lt_O_Sn.
+rewrite Nat.mul_comm; simpl.
+rewrite Nat.add_0_r.
+induction H; apply Nat.lt_0_succ.
 induction IHn.
 do 2 (red  in H0).
 apply Inhabited_intro with (S x).
 do 2 red.
 assert (0 < m).
-induction H; apply lt_O_Sn.
-apply lt_le_trans with (S (m * S x)).
-apply lt_n_S; assumption.
+induction H; apply Nat.lt_0_succ.
+apply Nat.lt_le_trans with (S (m * S x)).
+apply Arith_base.lt_n_S_stt; assumption.
 rewrite <- mult_n_Sm.
 rewrite <- mult_n_Sm.
 rewrite mult_n_Sm.
 replace (S (m * S x)) with (m * S x + 1).
-apply plus_le_compat.
+apply Nat.add_le_mono.
 intuition.
 intuition.
 ring.
@@ -404,7 +404,7 @@ apply Power_set1_Ensemble_bbN_of_nat; assumption.
 assert (Bnat_div_bin n m = 0 \/ ~(Bnat_div_bin n m = 0)); [ apply classic | ].
 induction H2.
 rewrite H2.
-rewrite mult_0_r.
+rewrite Nat.mul_0_r.
 intuition.
 replace (Bnat_div_bin n m) with (S (pred (Bnat_div_bin n m))).
 cut ((pred (Bnat_div_bin n m)) < (Bnat_div_bin n m)).
@@ -412,13 +412,13 @@ generalize (pred (Bnat_div_bin n m)).
 intros x.
 apply (proj2 (contraposition_1 (x < (Bnat_div_bin n m)) (m * S x <= n))).
 intros.
-apply le_not_lt.
+apply Nat.le_ngt.
 generalize (not_le _ _ H3); intros.
 apply Bnat_div_smallest_property; assumption.
-apply lt_pred_n_n.
-apply neq_O_lt; intuition.
-symmetry; apply S_pred with 0.
-apply neq_O_lt; intuition.
+apply Arith_base.lt_pred_n_n_stt.
+apply Arith_base.neq_0_lt_stt; intuition.
+apply Nat.lt_succ_pred with 0.
+apply Arith_base.neq_0_lt_stt; intuition.
 Qed.
 
 (**
@@ -447,7 +447,7 @@ unfold Bnat_mod_bin.
 rewrite <- valid_Bnat_div_bin with n m H.
 generalize (sigma_euclid n m H); intros.
 induction H0.
-rewrite mult_comm.
+rewrite Nat.mul_comm.
 intuition.
 Qed.
 
