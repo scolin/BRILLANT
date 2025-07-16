@@ -104,4 +104,5 @@ clean-latex:
 
 clean:
 	-rm -f $(FILES:.v=.vo) $(FILES:.v=.glob) Blib.depend
+	-rm -f $(FILES:.v=.vok) $(FILES:.v=.vos) $(addprefix .,$(FILES:.v=.aux)) .lia.cache
 
