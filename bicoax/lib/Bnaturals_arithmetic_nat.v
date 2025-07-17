@@ -414,7 +414,7 @@ Qed.
 
 Theorem valid_bbnat_exp_nat_curry: forall (m n: nat),
   (app (bbnat_exp_c1 m) n (bbnat_exp_c1_applicable m n))
-= (exp m n).
+= (Nat.pow m n).
 Proof.
 intros m n.
 symmetry.
@@ -423,7 +423,7 @@ induction n.
 unfold bbnat_exp_c1.
 rewrite nat_f_lfp.
 left.
-simpl exp.
+simpl Nat.pow.
 auto with *.
 constructor.
 apply bbnat_mult_c1_total.
@@ -435,10 +435,10 @@ exists n.
 split.
 constructor.
 constructor.
-exists (exp m n).
+exists (Nat.pow m n).
 split.
 assumption.
-simpl exp.
+simpl Nat.pow.
 rewrite <- valid_bbnat_mult_nat_curry.
 apply app_trivial_property.
 constructor.
@@ -447,7 +447,7 @@ Qed.
 
 Theorem valid_bbnat_exp_nat: forall (m n: nat),
   (app (app bbnat_exp m (bbnat_exp_applicable m)) n (indirect_bbnat_exp_c1_applicable m n))
-= (exp m n).
+= (Nat.pow m n).
 Proof.
 intros m n.
 replace (app (app bbnat_exp m (bbnat_exp_applicable m)) n (indirect_bbnat_exp_c1_applicable m n))
@@ -671,7 +671,8 @@ Proof.
 intros m H.
 unfold bbnat_exp_bin.
 rewrite valid_bbnat_exp_nat.
-apply exp_0_l.
+apply Nat.pow_0_l.
+apply Nat.neq_0_lt_0.
 assumption.
 Qed.
 
@@ -682,7 +683,7 @@ Proof.
 intros m.
 unfold bbnat_exp_bin.
 rewrite valid_bbnat_exp_nat.
-apply exp_1_l.
+apply Nat.pow_1_l.
 Qed.
 
 (** m^1 = m, BBook: section 3.5.7, p.163, array 1 *)
@@ -692,7 +693,7 @@ Proof.
 intros m.
 unfold bbnat_exp_bin, bbnat_succ_unary.
 rewrite valid_bbnat_exp_nat.
-apply exp_1_r.
+apply Nat.pow_1_r.
 Qed.
 
 (** m^( n + p ) = m^n * m^p, BBook: section 3.5.7, p.163, array 1 *)
@@ -706,7 +707,7 @@ rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_plus_nat.
 rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_exp_nat.
-apply exp_plus_distr_l.
+apply Nat.pow_add_r.
 Qed.
 
 
@@ -720,7 +721,7 @@ rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_exp_nat.
-apply exp_assoc.
+apply Nat.pow_mul_r.
 Qed.
 
 (** ( m * n )^p = m^p * n^p, BBook: section 3.5.7, p.163, array 1 *)
@@ -734,5 +735,5 @@ rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_exp_nat.
-apply exp_mult_distr_r.
+apply Nat.pow_mul_l.
 Qed.

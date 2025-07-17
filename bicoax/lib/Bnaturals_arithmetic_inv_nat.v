@@ -459,13 +459,13 @@ Qed.
   definition of log, BBook: section 3.5.7, p.165, array 1
   *)
 Definition Bnat_log_bin (n m: nat) :=
-  Bmin (Comprehension (fun x => n < exp m (S x))).
+  Bmin (Comprehension (fun x => n < Nat.pow m (S x))).
 
 (**
   definition of LOG, BBook: section 3.5.7, p.165, array 3
   *)
 Definition Bnat_LOG_bin (n m: nat) :=
-  Bmin (Comprehension (fun x => n <= exp m x)).
+  Bmin (Comprehension (fun x => n <= Nat.pow m x)).
 
 (** log m (n) :
   min ({ x | x : N & n < exp m (succ x)})    m > 1

@@ -14,188 +14,10 @@
   *)
 From Stdlib Require Import Arith.
 
-(**
-  * Addition
-  *)
-
-(** This part shall go into Arith/Plus.v *)
-
-Lemma plus_reg_r : forall n m p, n + p = m + p -> n = m.
-Proof.
-  intros n m p H.
-  elim Nat.add_cancel_r with n m p.
-  auto.
-Qed.
-
-(**
-  * Multiplication
-  *)
-
-(** This part shall go into Arith/Mult.v *)
-
-Lemma mult_reg_l : forall n m p, p > 0 -> p * n = p * m -> n = m.
-Proof.
-  induction n; induction m.
-  reflexivity.
-    intros.
-    rewrite Nat.mul_0_r in H0.
-    rewrite Nat.mul_comm in H0.
-    simpl in H0.
-    symmetry in H0.
-    generalize (Nat.eq_add_0 p (m*p)).
-    intuition idtac.
-    rewrite H2 in H.
-    generalize (Arith_base.gt_irrefl_stt 0).
-    contradiction.
-
-    intros.
-    rewrite Nat.mul_0_r in H0.
-    rewrite Nat.mul_comm in H0.
-    generalize (Nat.eq_mul_0_l (S n ) p); intros.
-    apply H1.
-    assumption.
-    generalize (Nat.neq_0_lt_0 p).
-    intros H2; elim H2; intros.
-    apply H4.
-    auto.
-
-    intros.
-    apply eq_S.
-    apply IHn with p.
-    assumption.
-    
-    rewrite Nat.mul_comm in H0; simpl in H0.
-    symmetry in H0.
-    rewrite Nat.mul_comm in H0.
-    simpl in H0.
-    rewrite Nat.mul_comm.
-    symmetry.
-    rewrite Nat.mul_comm.
-    apply plus_reg_r with p.
-    rewrite Nat.add_comm.
-    symmetry.
-    rewrite Nat.add_comm.
-    auto.
-Qed.
-
-Lemma mult_reg_r : forall n m p, p > 0 -> n * p = m * p -> n = m.
-Proof.
-  intros n m p H H0.
-  rewrite Nat.mul_comm in H0; symmetry in H0; rewrite Nat.mul_comm in H0; symmetry in H0.
-  apply mult_reg_l with p; assumption.
-Qed.
-
-
-(**
-  * Exponentiation
-  *)
-
-(** This part shall go into Init/Peano.v *)
-
-Fixpoint exp (m n:nat) {struct n} : nat :=
-  match n with
-  | O => 1
-  | S p => m * (m ^ p)
-  end
-where "m ^ n" := (exp m n) : nat_scope.
-
-
-Lemma exp_n_O : forall n:nat, 1 = n ^ 0.
-Proof.
-  induction n; simpl in |- *; auto.
-Qed.
-
-Lemma exp_n_Sm : forall n m:nat, n * m + n = n * S m.
-Proof.
-  intros; induction n as [| p H]; simpl in |- *; auto.
-  destruct H; rewrite <- plus_n_Sm; apply (f_equal S).
-  pattern m at 1 3 in |- *; elim m; simpl in |- *; auto.
-Qed.
 
 (** This part shall go into Arith/Exp.v *)
 
 Open Scope nat_scope.
-
-Implicit Types m n p : nat.
-
-(** ** Zero property *)
-
-Lemma exp_0_r : forall n, n ^ 0 = 1.
-Proof.
-  intro; symmetry  in |- *; apply exp_n_O.
-Qed.
-
-Lemma exp_0_l : forall n, n > 0 -> 0 ^ n = 0.
-Proof.
-  intros; induction n as [| p H0].
-  absurd (0 > 0); [ apply Arith_base.gt_asym_stt | assumption ].
-  assumption.
-  simpl in |- *; reflexivity.
-Qed.
-
-(** ** 1 properties *)
-
-Lemma exp_1_l : forall n, 1 ^ n = 1.
-Proof.
-  intros; induction n as [| p H].
-  apply exp_0_r.
-  simpl in |- *; rewrite Nat.add_0_r; assumption.
-Qed.
-Hint Resolve exp_1_l: arith v62.
-
-Lemma exp_1_r : forall n, n ^ 1 = n.
-Proof.
-  simpl; apply Nat.mul_1_r.
-Qed.
-Hint Resolve exp_1_r: arith v62.
-
-(** ** Distributivity *)
-
-Lemma exp_plus_distr_l : forall n m p, n ^ (m + p) = n ^ m * n ^ p.
-Proof.
-  intros n m p.
-  induction m.
-  rewrite Nat.add_0_l; rewrite exp_0_r; rewrite Nat.mul_1_l; reflexivity.
-  simpl; rewrite IHm; auto with arith.
-Qed.
-
-Lemma exp_mult_distr_r : forall n m p, (n * m) ^ p = n ^ p * m ^ p.
-Proof.
-  intros n m p.
-  induction p.
-  do 3 rewrite exp_0_r; auto with arith.
-  simpl; rewrite IHp.
-  rewrite Nat.mul_assoc with (n * n ^ p) m (m ^ p).
-  rewrite Arith_base.mult_assoc_reverse_stt with n (n ^ p) m.
-  rewrite Nat.mul_comm with (n ^ p) m.
-  rewrite Nat.mul_assoc with n m (n^p).
-  auto with arith.
-Qed.
-
-(** ** Associativity *)
-
-Lemma exp_assoc : forall n m p, n ^ (m * p) = (n ^ m) ^ p.
-Proof.
-  intros; induction m; intros; simpl in |- *.
-  symmetry; apply exp_1_l.
-  rewrite exp_mult_distr_r.
-  rewrite exp_plus_distr_l.
-  rewrite IHm.
-  reflexivity.
-Qed.
-Hint Resolve exp_assoc: arith v62.
-
-Theorem positive_exp: forall n m, n > 0 -> 0 < exp n m.
-Proof.
-intros n m H.
-induction m.
-rewrite exp_0_r; auto.
-simpl.
-replace 0 with (0 * (exp n m)).
-apply Nat.mul_lt_mono_pos_r; auto.
-auto.
-Qed.
-
 
 (** This part shall go into Euclid.v *)
 
@@ -382,8 +204,8 @@ assumption.
 rewrite H7 in H6.
 replace (proj1_sig (quotient m1 H n) * m1) with
   (proj1_sig (quotient m1 H n) * m2) in H6.
-apply mult_reg_r with m2; [ assumption | ].
-apply plus_reg_r with x0; assumption.
+apply Nat.mul_reg_r with m2; [ apply Nat.neq_0_lt_0; assumption | ].
+apply Nat.add_cancel_r with x0; assumption.
 rewrite <- H1; reflexivity.
 Qed.
 
@@ -455,7 +277,7 @@ Qed.
 Lemma nat_log_inf :
   forall m, m > 1 ->
   forall n:nat, n > 0 ->
-  {q : nat |  exists r : nat, n = exp m q + r /\ r < (exp m q) * (m - 1)}.
+  {q : nat |  exists r : nat, n = Nat.pow m q + r /\ r < (Nat.pow m q) * (m - 1)}.
 Proof.
 intros m H n.
 pattern n in |- *.
@@ -492,7 +314,7 @@ auto with *.
 apply Nat.le_le_add_le with m m.
 auto.
 replace (r * m + S (proj1_sig (modulo m H2 k)) + m ) with (m + r * m + S (proj1_sig (modulo m H2 k))).
-replace ((exp m (S x)) * (m - 1) + m) with ((exp m x) * (m - 1) * m + m).
+replace ((Nat.pow m (S x)) * (m - 1) + m) with ((Nat.pow m x) * (m - 1) * m + m).
 assumption.
 simpl; ring.
 ring.
