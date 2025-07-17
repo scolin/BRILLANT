@@ -266,7 +266,7 @@ Qed.
 (** Note: beware, now the order of the parameters is the "natural" order for subtraction *)
 Definition bbnat_minus_bin (n m: nat) (H: m <= n) :=
   (app (app bbnat_minus m (bbnat_minus_y m)) n (indirect_bbnat_minus_c1_y m n H)).
-Hint Unfold bbnat_minus_bin.
+Hint Unfold bbnat_minus_bin: core.
 
 (**
   proof at the bottom of the page, BBook: section 3.5.7, p.163

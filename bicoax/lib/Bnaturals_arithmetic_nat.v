@@ -462,28 +462,28 @@ Qed.
 
 Definition bbnat_succ_unary (m: nat) :=
   (app bbnat_succ m (bbnat_succ_y m)).
-Hint Unfold bbnat_succ_unary.
+Hint Unfold bbnat_succ_unary: core.
 
 (**
   definition of +, BBook: section 3.5.7, p.162, array 1, row 1
   *)
 Definition bbnat_plus_bin (m n: nat) :=
   (app (app bbnat_plus m (bbnat_plus_applicable m )) n (indirect_bbnat_plus_c1_applicable m n)).
-Hint Unfold bbnat_plus_bin.
+Hint Unfold bbnat_plus_bin: core.
 
 (**
   definition of *, BBook: section 3.5.7, p.162, array 1, row 2
   *)
 Definition bbnat_mult_bin (m n: nat) :=
   (app (app bbnat_mult m (bbnat_mult_applicable m)) n (indirect_bbnat_mult_c1_applicable m n)).
-Hint Unfold bbnat_mult_bin.
+Hint Unfold bbnat_mult_bin: core.
 
 (**
   definition of ^, BBook: section 3.5.7, p.162, array 1, row 3
   *)
 Definition bbnat_exp_bin (m n: nat) :=
   (app (app bbnat_exp m (bbnat_exp_applicable m)) n (indirect_bbnat_exp_c1_applicable m n)).
-Hint Unfold bbnat_exp_bin.
+Hint Unfold bbnat_exp_bin: core.
 
 (**
   Note/TODO: show that +,*,^ are total functions under the shape of

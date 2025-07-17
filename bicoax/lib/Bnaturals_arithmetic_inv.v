@@ -423,12 +423,12 @@ Qed.
 
 Definition bbN_minus_in_bbN (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) (H1: bbN_le m n) :=
   (application_in_codomain _ _ bbN bbN (app bbN_minus m (bbN_minus_y m H)) n (indirect_bbN_minus_y m n H H0 H1)).
-Hint Unfold bbN_minus_in_bbN.
+Hint Unfold bbN_minus_in_bbN: core.
 
 (** Note: beware, now the order of the parameters is the "natural" order for subtraction *)
 Definition bbN_minus_bin (n m: Ensemble BIG_type) (H:In bbN n) (H0:In bbN m) (H1: bbN_le m n) :=
   (app (app bbN_minus m (bbN_minus_y m H0)) n (indirect_bbN_minus_y m n H0 H H1)).
-Hint Unfold bbN_minus_bin.
+Hint Unfold bbN_minus_bin: core.
 
 (**
   proof at the bottom of the page, BBook: section 3.5.7, p.163

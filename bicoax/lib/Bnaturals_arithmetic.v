@@ -876,40 +876,40 @@ Qed.
 
 Definition bbN_succ_unary (m: Ensemble BIG_type) (H:In bbN m) :=
   (app bbN_succ m (bbN_succ_y m H)).
-Hint Unfold bbN_succ_unary.
+Hint Unfold bbN_succ_unary: core.
 
 Definition bbN_plus_in_bbN (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (application_in_codomain _ _ bbN bbN (app bbN_plus m (bbN_plus_y m H)) n (indirect_bbN_plus_c1_applicable m n H H0)).
-Hint Unfold bbN_plus_in_bbN.
+Hint Unfold bbN_plus_in_bbN: core.
 
 (**
   definition of +, BBook: section 3.5.7, p.162, array 1, row 1
   *)
 Definition bbN_plus_bin (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (app (app bbN_plus m (bbN_plus_y m H)) n (indirect_bbN_plus_c1_applicable m n H H0)).
-Hint Unfold bbN_plus_bin.
+Hint Unfold bbN_plus_bin: core.
 
 Definition bbN_mult_in_bbN (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (application_in_codomain _ _ bbN bbN (app bbN_mult m (bbN_mult_y m H)) n (indirect_bbN_mult_c1_y m n H H0)).
-Hint Unfold bbN_mult_in_bbN.
+Hint Unfold bbN_mult_in_bbN: core.
 
 (**
   definition of *, BBook: section 3.5.7, p.162, array 1, row 2
   *)
 Definition bbN_mult_bin (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (app (app bbN_mult m (bbN_mult_y m H)) n (indirect_bbN_mult_c1_y m n H H0)).
-Hint Unfold bbN_mult_bin.
+Hint Unfold bbN_mult_bin: core.
 
 Definition bbN_exp_in_bbN (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (application_in_codomain _ _ bbN bbN (app bbN_exp m (bbN_exp_y m H)) n (indirect_bbN_exp_c1_applicable m n H H0)).
-Hint Unfold bbN_exp_in_bbN.
+Hint Unfold bbN_exp_in_bbN: core.
 
 (**
   definition of ^, BBook: section 3.5.7, p.162, array 1, row 3
   *)
 Definition bbN_exp_bin (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (app (app bbN_exp m (bbN_exp_y m H)) n (indirect_bbN_exp_c1_applicable m n H H0)).
-Hint Unfold bbN_exp_bin.
+Hint Unfold bbN_exp_bin: core.
 
 (**
   Note/TODO: show that +,*,^ are total functions under the shape of
