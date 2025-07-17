@@ -188,7 +188,7 @@ apply not_empty_Inhabited.
 intros H0; apply Hnotempty; rewrite H0; auto with *.
 clear Hnotempty.
 destruct H as [ H HsincZ ].
-induction H as [ H | t H IHn x H0 ].
+induction H as [ | t H IHn x H0 ].
 absurd (Empty_set Z = Empty_set Z); [ apply Inhabited_not_empty; assumption | reflexivity ].
 assert (t = Empty_set Z \/ ~ (t = Empty_set Z)) as H1; [ apply classic | ].
 destruct H1.
@@ -232,7 +232,7 @@ Proof.
 intros s H.
 assert (exists infimum:Z, forall n, In (Intersection s BNegatives) n -> Z.le infimum n).
 destruct H as [ H H0 ].
-induction H as [ H | t H IHn x H2 ].
+induction H as [ | t H IHn x H2 ].
 exists Z0; intros; contradiction.
 assert (Included t BZ) as H1; [ auto with * | ].
 specialize (IHn H1).
@@ -289,7 +289,7 @@ Proof.
 intros s H.
 assert (exists supremum:Z, forall n, In (Intersection s BN) n -> Z.ge supremum n).
 destruct H as [ H H0 ].
-induction H as [ H | t H IHn x H2 ].
+induction H as [ | t H IHn x H2 ].
 exists Z0; intros; contradiction.
 assert (Included t BZ) as H1; [ auto with * | ].
 specialize (IHn H1).

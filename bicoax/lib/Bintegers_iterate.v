@@ -36,7 +36,7 @@ Require Import Bintegers_basics.
   hence can not be reasoned upon. The difference is in matching the BBook, hence in that
   regard, iter' is more "correct".
   *)
-Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: Z) {struct n} :=
+Definition iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: Z) :=
   match n with
   | Z0 => id s
   | Zpos p => Bnaturals_iterate.iter s r (nat_of_P p)
@@ -74,7 +74,7 @@ Theorem iter_iter': forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: Z),
   n >= 0 -> iter s r n = iter' s r n.
 Proof.
 intros S s r n H.
-induction n as [ H | p H | p H ].
+induction n as [ | p | p ].
 (* n = Z0 *)
 simpl.
 apply Extensionality_Ensembles; split; red; intros x H0.
@@ -289,7 +289,7 @@ specialize (iter_is_a_relation S s r n H); intros H0.
 rewrite Equality_laws_compose_05 with S S s s (iter s r n); [ | assumption ].
 rewrite Equality_laws_compose_19 with S S s s (iter s r n); [ | assumption ].
 reflexivity.
-destruct n as [ | n0 H0 | n0 H0 ].
+destruct n as [ | n0 | n0 ].
 simpl.
 specialize (Bnaturals_iterate.iter_is_a_relation S s r (nat_of_P m0) H); intros H0.
 rewrite Equality_laws_compose_05 with S S s s (Bnaturals_iterate.iter s r (nat_of_P m0)); [ | assumption ].

@@ -43,7 +43,7 @@ Require Import Bintegers_basics.
   to the relation between composition of iterations and iteration of the addition of the arguments
   (see iteration_addition below and take 1 and -1 as examples).
   *)
-Fixpoint iterz (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
+Definition iterz (S: Type) (r: Ensemble (S*S)) (n: Z) :=
   match n with
   | Z0 => id (Union (domain r) (range r))
   | Zpos p => Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p)
@@ -51,7 +51,7 @@ Fixpoint iterz (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
 end.
 Arguments iterz [S].
 
-Fixpoint iterz' (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
+Definition iterz' (S: Type) (r: Ensemble (S*S)) (n: Z) :=
   match n with
   | Z0 => id (Union (domain r) (range r))
   | Zpos p => Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p)
@@ -64,7 +64,7 @@ Theorem any_relation_in_its_limiting_sets: forall (S: Type) (r: Ensemble (S*S)),
 Proof.
 intros S r.
 do 2 constructor; red; intros x H.
-destruct x as [ s t H ].
+destruct x as [ s t ].
 constructor.
 left; constructor; exists t; assumption.
 right; constructor; exists s; assumption.

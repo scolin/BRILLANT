@@ -525,9 +525,9 @@ induction H16; induction H19.
 generalize (IHx _ H16 _ H19); intros.
 rewrite H23 in H21.
 assert (In (total_function s s) g); [ assumption  | ].
-induction H24.
-induction H24.
-apply H26 with x5; assumption.
+inversion H24.
+inversion H25.
+apply H29 with x5; assumption.
 Qed.
 
 (**
@@ -567,9 +567,12 @@ inversion H4.
 induction H6.
 induction H6.
 assert (In (total_function s s) g); [ assumption | ].
-repeat (induction H9).
-generalize (H9 _ H8); intros.
-inversion H12; assumption.
+inversion H9.
+inversion H10.
+inversion H13.
+inversion H16.
+generalize (H18 _ H8); intros.
+inversion H20; assumption.
 
 apply nat_f_is_functional.
 
@@ -591,8 +594,8 @@ rewrite nat_f_lfp in H2.
 inversion H2.
 assert (In (partial_function s s) g /\ In (domain g) a).
 assert (In (total_function s s) g); [ assumption | ].
-induction H6.
-split; [ assumption | rewrite H7; apply a_in_s ].
+inversion H6.
+split; [ assumption | rewrite H8; apply a_in_s ].
 constructor; exists (app g a H6).
 do 2 constructor.
 intros.
@@ -621,9 +624,11 @@ induction H11; induction H11.
 inversion H13.
 induction H15; induction H15.
 rewrite H8.
-repeat (induction H7).
-generalize (H7 _ H17); intros.
-inversion H19; assumption.
+inversion H7.
+inversion H18.
+inversion H21.
+generalize (H23 _ H17); intros.
+inversion H25; assumption.
 constructor; exists (app g x0 H6).
 do 2 constructor.
 intros.
@@ -717,8 +722,8 @@ induction H1.
 decompose [and] H1.
 assert (In (partial_function s s) g /\ In (domain g) x).
 assert (In (total_function s s) g); [ assumption | ].
-induction H3.
-split; [ assumption | rewrite H6; assumption ].
+inversion H3.
+split; [ assumption | rewrite H7; assumption ].
 exists (app g x H3).
 split.
 apply application_in_codomain.
@@ -764,9 +769,11 @@ induction H22; induction H22.
 inversion H24.
 induction H26; induction H26.
 inversion H3.
-repeat (induction H29).
-generalize (H29 _ H28); intros.
-inversion H32; assumption.
+inversion H29.
+inversion H31.
+inversion H34.
+generalize (H36 _ H28); intros.
+inversion H38; assumption.
 assert (In s x2 /\ In bbN_f (n0,x2)).
 split; assumption.
 generalize (H5 _ H20); intros.
@@ -813,9 +820,12 @@ unfold bbN_succ; apply abstract_lambda; rewrite H15; reflexivity.
 inversion H4.
 induction H6; induction H6.
 assert (In (total_function s s) g); [ assumption | ].
-repeat (induction H9).
-generalize (H9 _ H8); intros.
-inversion H12; assumption.
+inversion H9.
+inversion H10.
+inversion H13.
+inversion H16.
+generalize (H18 _ H8); intros.
+inversion H20; assumption.
 
 intros x.
 intros y H.
@@ -846,9 +856,12 @@ induction H9; induction H9.
 inversion H11.
 induction H13; induction H13.
 assert (In (total_function s s) g); [ assumption | ].
-repeat (induction H16).
-generalize (H16 _ H15); intros.
-inversion H19; assumption.
+inversion H16.
+inversion H17.
+inversion H20.
+inversion H23.
+generalize (H25 _ H15); intros.
+inversion H27; assumption.
 generalize (H6 _ H4); intros.
 rewrite H7; symmetry.
 apply H6.
@@ -862,9 +875,12 @@ induction H11; induction H11.
 inversion H13.
 induction H15; induction H15.
 assert (In (total_function s s) g); [ assumption | ].
-repeat (induction H18).
-generalize (H18 _ H17); intros.
-inversion H21; assumption.
+inversion H18.
+inversion H19.
+inversion H22.
+inversion H25.
+generalize (H27 _ H17); intros.
+inversion H29; assumption.
 
 apply Extensionality_Ensembles; split; red; intros.
 induction H.
