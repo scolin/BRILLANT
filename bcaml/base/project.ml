@@ -98,7 +98,9 @@ let get_root_machine proj=
     let rootid=
       try 
 	  Bgraph.get_root_node proj.graph
-      with Invalid_argument "get_root_node" -> invalid_arg "get_root_machine"
+      with
+        Bgraph.No_root_node
+      | Bgraph.Several_root_nodes -> invalid_arg "get_root_machine"
     in
       find proj rootid
 

@@ -19,6 +19,8 @@ type linkType =
    form *)
   | Renames
 
+exception No_root_node
+exception Several_root_nodes
 
 type 'a edge =  'a * linkType * 'a
 type 'a t = ('a edge) list
@@ -202,9 +204,9 @@ let get_root_node graph=
     List.filter (is_never_target graph) all_nodes
   in
     match found_roots with
-      | [] -> Error.error "get_root_node : No root node found"
+      | [] -> raise No_root_node
       | [root] -> root
-      | _ -> Error.error "get_root_node : Too many root nodes"
+      | _ -> raise Several_root_nodes
 
 
 let dependedMachines graph node=
