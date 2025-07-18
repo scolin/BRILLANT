@@ -22,7 +22,7 @@ struct
 (* As the identifiers are meant to be unique in a B project, let's use an
    efficient comparison function *)
   let compare mc1 mc2=
-    Pervasives.compare (fst mc1) (fst mc2)
+    Stdlib.compare (fst mc1) (fst mc2)
 end 
 
 module MachineSet=Set.Make(OrderedMachineAssoc)

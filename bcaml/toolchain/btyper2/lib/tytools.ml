@@ -531,10 +531,10 @@ let path_of_ids = List.map path_of_id
 let rec compare_paths p1 p2 =
   match p1, p2 with
     | Modules.Pident(i1), Modules.Pident(i2) ->
-	Pervasives.compare (Modules.Ident.number i1) (Modules.Ident.number i2)
+	Stdlib.compare (Modules.Ident.number i1) (Modules.Ident.number i2)
     | Modules.Pdot(sp1, s1), Modules.Pdot(sp2, s2) ->
 	let subpath_comp = compare_paths sp1 sp2 in
-	if  subpath_comp = 0 then Pervasives.compare s1 s2
+	if  subpath_comp = 0 then Stdlib.compare s1 s2
 	else subpath_comp
     | Modules.Pident(_), Modules.Pdot(_) -> -1
     | Modules.Pdot(_), Modules.Pident(_) -> 1

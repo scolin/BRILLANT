@@ -198,7 +198,7 @@ let find_by_name name ids=
 
 
 let isPrefixed id=
-  Pervasives.(<>) (Id_acc.prefix_of id) ""
+  Stdlib.(<>) (Id_acc.prefix_of id) ""
 
 let isPrefixedName name=
   try
@@ -223,6 +223,6 @@ let prefixFromName name=
 
 
 let prefixName prefix name=
-  if (Pervasives.(<>) prefix "") && (Pervasives.(<>) name "")
+  if (Stdlib.(<>) prefix "") && (Stdlib.(<>) name "")
   then prefix ^ "." ^ name
   else invalid_arg "prefixName : empty prefix or name"
