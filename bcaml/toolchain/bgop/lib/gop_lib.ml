@@ -415,7 +415,7 @@ let get_initialization project mchid=
   let (_, machcont)=Project.find project mchid in
     try
       Clause_acc.get_Initialisation (Blast_acc.get_clause_list machcont.machine)
-    with Invalid_argument "get_Initialisation" -> 
+    with Clause_acc.Empty_Initialisation -> 
       invalid_arg "get_initialization"
  
 (*Cette fonction renvoie l'initialisation dù aux importations et aux inclusions *)
@@ -443,7 +443,7 @@ let initializations_instanciations project modclause mchid=
   let get_initialization idmachcont=
     try
       Clause_acc.get_Initialisation (Blast_acc.get_clause_list (snd idmachcont).machine)
-    with Invalid_argument "get_Initialisation" -> 
+    with Clause_acc.Empty_Initialisation -> 
       invalid_arg "initialisations_instanciations"
   in
     try

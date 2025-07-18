@@ -3,6 +3,7 @@ open Blast
 
 exception Empty_Constraints
 exception Empty_Invariant
+exception Empty_Initialisation
 
 let get_Constraints cl =
   try
@@ -63,7 +64,7 @@ let get_Initialisation cl =
     in
     mk_SubstSequence_from_list (List.rev l)
   with 
-      Blast_mk.Empty_list -> invalid_arg "get_Initialisation"
+      Blast_mk.Empty_list -> raise Empty_Initialisation
 
 let get_ConstantsConcrete cl =
   let l =
@@ -319,24 +320,3 @@ let rec retrieve_operation opid operations=
     | [] -> 
 	Error.debug ((Id_acc.debug_id opid) ^ " not found in the given list of operations");
 	raise Not_found
-
-
-
-(* SC: blast_acc doit dépendre de clause_acc, pas le contraire. Effacez si ça
-   compile *)
-(*
-let collect_Initialisation ast=
-  try
-    let mchclauses=get_clause_list ast in
-      get_Initialisation mchclauses
-  with
-      Blast_acc.Empty_tree  
-    | Invalid_argument "get_Initialisation" -> raise Not_found
-
-
-let collect_Operations ast=
-  try 
-    get_Operations (get_clause_list ast) 
-  with
-      Blast_acc.Empty_tree -> []
- *)

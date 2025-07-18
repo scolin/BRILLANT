@@ -252,16 +252,16 @@ let mergeInitialisation_inc machine impMachine=
 	  let sImpDone=instanciate_substitution sImp mchparams paramvalues in
 	    Initialisation(SubstSequence(sImpDone, s))
 	with 
-	    Invalid_argument "get_Initialisation" -> 
+	    Clause_acc.Empty_Initialisation -> 
 	      Initialisation(s)
     with
-	Invalid_argument "get_Initialisation" ->
+	Clause_acc.Empty_Initialisation ->
 	  try
 	    let sImp=Clause_acc.get_Initialisation impCllist in
 	    let sImpDone=instanciate_substitution sImp mchparams paramvalues in
 	      Initialisation(sImpDone)
 	  with 
-	      Invalid_argument "get_Initialisation" -> 
+	      Clause_acc.Empty_Initialisation -> 
 		invalid_arg "mergeInitialisation_inc"
 
 
@@ -273,7 +273,7 @@ let mergeInitialisation_ref machine refinement=
       let s=Clause_acc.get_Initialisation refCllist in
 	Initialisation(s)
     with
-	Invalid_argument "get_Initialisation" ->
+	Clause_acc.Empty_Initialisation ->
 	  invalid_arg "mergeInitialisation_ref"
 
 
