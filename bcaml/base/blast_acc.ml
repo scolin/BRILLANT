@@ -155,11 +155,10 @@ let get_extended_mchids ast=
   with Empty_list -> 
     raise (Invalid_argument "get_extended_mchids")
       
+(* May raise Empty_tree if the [ast] is an empty tree, otherwise it shall send
+   back a list, possibly empty, of implementation values *)
 let get_implementation_values ast=
-  try 
-    Clause_acc.get_Values (get_clause_list ast) 
-  with Empty_tree -> 
-    raise (Invalid_argument "get_implementation_values")
+  Clause_acc.get_Values (get_clause_list ast) 
       
 (* May raise Empty_tree if the [ast] is an empty tree, otherwise it shall send
    back a list, possibly empty, of abstract constants *)
