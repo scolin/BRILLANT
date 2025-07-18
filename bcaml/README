@@ -50,17 +50,17 @@ B extensions and their tools shall go here. As of now, there is only
 Requirements
 ============
 bcaml is known to compile with the following versions of OCaml:
-- OCaml 4.04
-- OCaml 4.05
-It should in theory compile with OCaml >= 4.02, though it is not tested.
-Lower versions are not supported anymore because of OCaml standard
-library changes, but they should be easy to revert.
+- OCaml 4.14
+It should in theory compile with OCaml >= 4.02, though it is not guaranteed,
+and OCaml versions < 4.08 are getting harder to install on a recent system.
 
 BCaml should compile under Linux or cygwin on Windows. For cygwin,
 compilation should work with the cygwin-restricted OCaml or with a
 native windows OCaml compiler to produce native windows binaries
 (installed with the instructions provided here:
 https://fdopen.github.io/opam-repository-mingw/installation/)
+Note: these instructions about Cygwin are not up-to-date and shall be updated in
+the future.
 
 Building
 =========
@@ -75,7 +75,7 @@ the target is not decided yet)
 
 Installing 
 ==========
-1) tune the make/Makefile.conf to fit your needs 	  
+1) tune the make/Makefile.conf to fit your needs
 2) type "make install" in the BCaml directory (with id root) for
 installing tools _and_ libraries (will change in the future)
 3) type "make install-doc" in the same context to install the
