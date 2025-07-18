@@ -415,7 +415,7 @@ let get_initialization project mchid=
   let (_, machcont)=Project.find project mchid in
     try
       Clause_acc.get_Initialisation (Blast_acc.get_clause_list machcont.machine)
-    with Invalid_argument "get_Initialisation" -> 
+    with Clause_acc.Empty_Initialisation -> 
       invalid_arg "get_initialization"
  
 (*Cette fonction renvoie l'initialisation dù aux importations et aux inclusions *)
@@ -443,7 +443,7 @@ let initializations_instanciations project modclause mchid=
   let get_initialization idmachcont=
     try
       Clause_acc.get_Initialisation (Blast_acc.get_clause_list (snd idmachcont).machine)
-    with Invalid_argument "get_Initialisation" -> 
+    with Clause_acc.Empty_Initialisation -> 
       invalid_arg "initialisations_instanciations"
   in
     try
@@ -754,7 +754,7 @@ let retrieve_refined_properties project mchid=
 	  try
 	    let props=Clause_acc.get_Properties (Blast_acc.get_clause_list mch) in
 	      props::(rrp others)
-	  with Invalid_argument "get_Properties" -> rrp others
+	  with Clause_acc.Empty_Properties -> rrp others
   in
     rrp machines
       
@@ -770,7 +770,7 @@ let get_abstract_constants_from_refined project mchid=
 	try
 	  let abstconsts=Blast_acc.get_abstract_constants mch in
 	    abstconsts@(gac_fr others)
-	with Invalid_argument "get_abstract_constants" -> (gac_fr others)
+	with Blast_acc.Empty_tree -> (gac_fr others)
   in
     
   let machines=retrieve_all_refined_machines project mchid in

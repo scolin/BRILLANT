@@ -12,6 +12,9 @@ type linkType =
   | RefinedBy
   | Renames
 
+exception No_root_node
+exception Several_root_nodes
+
 type 'a edge = 'a * linkType * 'a
 type 'a t = 'a edge list
 

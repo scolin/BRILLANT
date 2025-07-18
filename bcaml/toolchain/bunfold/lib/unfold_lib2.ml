@@ -86,15 +86,15 @@ let mergeConstraints machine1 machine2=
 	  let p2=Clause_acc.get_Constraints cllist2 in
 	    Constraints(PredBin(Bbop.And, p1, p2))
 	with 
-	    Invalid_argument "get_Constraints" -> 
+	    Clause_acc.Empty_Constraints -> 
 	      Constraints(p1)
 	with
-	    Invalid_argument "get_Constraints" ->
+	    Clause_acc.Empty_Constraints ->
 	      try
 		let p2=Clause_acc.get_Constraints cllist2 in
 		 Constraints(p2)
 	      with 
-		  Invalid_argument "get_Constraints" -> 
+		  Clause_acc.Empty_Constraints -> 
 		    invalid_arg "mergeConstraints"
 		    
 
@@ -116,16 +116,16 @@ let mergeInvariant_inc machine impMachine=
 	  let doneCalledInvariant=instanciate_predicate pImp mchparams paramvalues in
 	    Invariant(PredBin(Bbop.And, p, doneCalledInvariant))
 	with (* p doesn't exist *)
-	    Invalid_argument "get_Invariant" -> 
+	    Clause_acc.Empty_Invariant -> 
 	      let doneCalledInvariant=instanciate_predicate pImp mchparams paramvalues in
 		Invariant(doneCalledInvariant)
     with (*pImp doesn't exist *)
-	Invalid_argument "get_Invariant" -> 
+	Clause_acc.Empty_Invariant -> 
 	  try
 	    let p=Clause_acc.get_Invariant cllist in
 	      Invariant(p)
 	  with
-	    Invalid_argument "get_Invariant" ->   invalid_arg "merge_Invariant : no invariants"
+	    Clause_acc.Empty_Invariant ->   invalid_arg "merge_Invariant : no invariants"
 
 	      
 (* Hypothesis : the variables replacement (if there were identical variables
@@ -149,17 +149,17 @@ let mergeInvariant_ref machine refinement=
 	    else 
 	      Invariant(PredExists(refinedVars, almostInvariant))
 	with 
-	    Invalid_argument "get_Invariant" -> 
+	    Clause_acc.Empty_Invariant -> 
 	      if refinedVars=[] then Invariant(p)
 	      else Invariant(PredExists(refinedVars, p))
 	with
-	    Invalid_argument "get_Invariant" ->
+	    Clause_acc.Empty_Invariant ->
 	      try
 		let pRef=Clause_acc.get_Invariant refCllist in
 		  if refinedVars=[] then Invariant(pRef)
 		  else Invariant(PredExists(refinedVars, pRef))
      with 
-	 Invalid_argument "get_Invariant" -> 
+	 Clause_acc.Empty_Invariant -> 
 	   invalid_arg "mergeInvariant_ref" 
 		    
 
@@ -180,13 +180,13 @@ let mergeProperties_inc machine impMachine=
 	      let newProps = PredBin(Bbop.And, allProps, predicate_of_values values) in
 		Properties(newProps)
 	with  (* No properties for the imported machine *)
-	    Invalid_argument "get_Properties" -> 
+	    Clause_acc.Empty_Properties -> 
 	      if values=[]
 	      then Properties(p)
 	      else 
 		Properties(PredBin(Bbop.And, p, predicate_of_values values))
 	with (* No properties for the machines*)
-	    Invalid_argument "get_Properties" ->
+	    Clause_acc.Empty_Properties ->
 	      try
 		let pImp=Clause_acc.get_Properties impCllist in
 		  if values=[]
@@ -194,7 +194,7 @@ let mergeProperties_inc machine impMachine=
 		  else 
 		    Properties(PredBin(Bbop.And, pImp, predicate_of_values values))
 	      with 
-		  Invalid_argument "get_Properties" -> 
+		  Clause_acc.Empty_Properties -> 
 		    invalid_arg "mergeProperties_inc"
 		    
 
@@ -209,15 +209,15 @@ let mergeProperties_ref machine refinement=
 	  let pRef=Clause_acc.get_Properties refCllist in
 	    Properties (PredBin(Bbop.And, p, pRef))
 	with 
-	    Invalid_argument "get_Properties" -> 
+	    Clause_acc.Empty_Properties -> 
 	      Properties(p)
 	with
-	    Invalid_argument "get_Properties" ->
+	    Clause_acc.Empty_Properties ->
 	      try
 		let pRef=Clause_acc.get_Properties refCllist in
 		  Properties(pRef)
 	      with 
-		  Invalid_argument "get_Properties" -> 
+		  Clause_acc.Empty_Properties -> 
 		    invalid_arg "mergeProperties_ref"
 		    
 
@@ -252,16 +252,16 @@ let mergeInitialisation_inc machine impMachine=
 	  let sImpDone=instanciate_substitution sImp mchparams paramvalues in
 	    Initialisation(SubstSequence(sImpDone, s))
 	with 
-	    Invalid_argument "get_Initialisation" -> 
+	    Clause_acc.Empty_Initialisation -> 
 	      Initialisation(s)
     with
-	Invalid_argument "get_Initialisation" ->
+	Clause_acc.Empty_Initialisation ->
 	  try
 	    let sImp=Clause_acc.get_Initialisation impCllist in
 	    let sImpDone=instanciate_substitution sImp mchparams paramvalues in
 	      Initialisation(sImpDone)
 	  with 
-	      Invalid_argument "get_Initialisation" -> 
+	      Clause_acc.Empty_Initialisation -> 
 		invalid_arg "mergeInitialisation_inc"
 
 
@@ -273,7 +273,7 @@ let mergeInitialisation_ref machine refinement=
       let s=Clause_acc.get_Initialisation refCllist in
 	Initialisation(s)
     with
-	Invalid_argument "get_Initialisation" ->
+	Clause_acc.Empty_Initialisation ->
 	  invalid_arg "mergeInitialisation_ref"
 
 
@@ -410,10 +410,9 @@ let findOperation opid machines=
     with
 	Not_found -> false
   in
-    try
-      List.hd (List.filter (inMachine opid) machines)
-    with
-	Failure "hd" ->raise Not_found
+  match List.filter (inMachine opid) machines with
+  | [] -> raise Not_found
+  | hd::_ -> hd
 
 
 (* The first parameter is the machine for which operation calls must
@@ -633,7 +632,7 @@ let renameDuplicateVariables variableClause machine refinement=
 	try 
 	  Clause_acc.get_Invariant (Blast_acc.get_clause_list refinement) 
 	with 
-	    Invalid_argument "get_Invariant" -> Blast_mk.mk_PredTrue ()
+	    Clause_acc.Empty_Invariant -> Blast_mk.mk_PredTrue ()
       in
       let newInvariant = PredBin(Bbop.And, oldInvariant, predRenaming) in
 	Blast_acc.replace_clause 
@@ -723,7 +722,7 @@ let mergeOperations_ref machine refinement=
     try
       Clause_acc.get_Invariant (Blast_acc.get_clause_list machine)
     with
-	Invalid_argument "get_Invariant" -> Blast_mk.mk_PredTrue ()
+	Clause_acc.Empty_Invariant -> Blast_mk.mk_PredTrue ()
   in
   let refinementsList=
     List.map 

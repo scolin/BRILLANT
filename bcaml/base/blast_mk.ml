@@ -3,6 +3,7 @@
 open Blast
 open Modules
 
+exception Empty_list
 
 let mk_path _x1 = 
   let strlist = List.rev (Str.split (Str.regexp "\\.") _x1)
@@ -41,9 +42,9 @@ let rec mk_Disjunction predlist=
         try
           PredBin(Bbop.Ou, phead, (mk_Disjunction ptail))
         with
-        | (Invalid_argument "mk_Disjunction") -> phead
+        | Empty_list -> phead
       end
-  | [] -> raise (Invalid_argument "mk_Disjunction")
+  | [] -> raise Empty_list
 	
 	
 let rec mk_Conjunction predlist=
@@ -53,9 +54,9 @@ let rec mk_Conjunction predlist=
         try
           PredBin(Bbop.And, phead, (mk_Conjunction ptail))
         with
-        | (Invalid_argument "mk_Conjunction") -> phead
+        | Empty_list -> phead
       end
-  | [] -> raise (Invalid_argument "mk_Conjunction")
+  | [] -> raise Empty_list
 
 
 (* Sets *)
@@ -70,14 +71,12 @@ let mk_SubstSequence_from_list substlist=
   
   let rec mkSSfl sl=
     match sl with
-    | [] -> raise Not_found
+    | [] -> raise Empty_list
     | subst::sltail ->
 	try SubstSequence(subst, (mkSSfl sltail)) with
-	  Not_found -> subst
+	  Empty_list -> subst
   in
-
-  try mkSSfl substlist with
-    Not_found -> raise (Invalid_argument "mk_SubstSequence_from_list")
+  mkSSfl substlist
 
 
 
@@ -85,14 +84,12 @@ let mk_SubstParallel_from_list substlist=
   
   let rec mkSPfl sl=
     match sl with
-    | [] -> raise Not_found
+    | [] -> raise Empty_list
     | subst::sltail ->
 	try SubstParallel(subst, (mkSPfl sltail)) with
-	  Not_found -> subst
+	  Empty_list -> subst
   in
-
-  try mkSPfl substlist with
-    Not_found -> raise (Invalid_argument "mkSubstParallel_from_list")
+  mkSPfl substlist
 
 
 let mk_SubstSelectbasic cond subst=

@@ -39,6 +39,8 @@ and
   | RefinesLink
   | NoLink
 
+exception No_root_node
+exception Several_root_nodes
 
 (* \unfoldsec{Les constructeurs et les accesseurs} *)
 
@@ -338,8 +340,8 @@ let get_root_node graph =
   in
   match id_root_nodes with 
     [h] -> name_of h
-  |  [] -> raise (Invalid_argument "get_root_node empty list of root nodes ")
-  |  _ -> raise (Invalid_argument "get_root_node more than one root node")
+  |  [] -> raise No_root_node
+  |  _ -> raise Several_root_nodes
 
 (* \unfoldsec{Création de liens} *)
 (* \unfoldsubsec{build\_link}

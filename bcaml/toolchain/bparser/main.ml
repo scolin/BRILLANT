@@ -134,10 +134,7 @@ let out_project proj=
 
 let dot_compatible id =
   let name = Id_acc.name_of id in
-    for i = 0 to (String.length name) - 1 do
-      if name.[i] = '.' then name.[i] <- '_';
-    done;
-    name
+  String.map (fun c -> if c = '.' then '_' else c) name
 
 
 let out_dot proj =

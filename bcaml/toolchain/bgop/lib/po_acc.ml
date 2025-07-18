@@ -126,13 +126,13 @@ let get_component comp ast=
   let mchhead = 
     try Blast_acc.get_head ast 
     with
-      | Invalid_argument "get_head" -> invalid_arg ("get_component:" ^ (name_of comp))
+      | Blast_acc.Empty_tree -> invalid_arg ("get_component:" ^ (name_of comp))
       | err -> (Error.warning "calculate:error"; raise err)
   in
   let mchclauses=
     try Blast_acc.get_clause_list ast 
     with
-      | Invalid_argument "get_clause_list" -> 
+      | Blast_acc.Empty_tree -> 
 	  invalid_arg ("get_component:" ^ (name_of comp))
       | err -> (Error.warning "get_component"; raise err)
   in
@@ -152,8 +152,9 @@ let get_component comp ast=
 	| Assertions(_) -> 
 	    mk_Conjunction (Clause_acc.get_Assertions mchclauses)
       with
-	  Invalid_argument _ -> raise Not_found
-	| err -> (Error.warning ("(po_acc.get_component):" ^ (name_of comp)); raise err) 
+	Invalid_argument _ -> raise Not_found
+      | Blast_mk.Empty_list -> raise Not_found
+      | err -> (Error.warning ("(po_acc.get_component):" ^ (name_of comp)); raise err) 
 
 
 (* Hypothesis : the root machine of the project is the machine for the PO of

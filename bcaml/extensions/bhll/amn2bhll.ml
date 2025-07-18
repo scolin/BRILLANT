@@ -258,7 +258,7 @@ and mem_id_in_idlist id idlist =
   match idlist with 
     [] -> false
   | h::t -> 
-      (equalid id h) or (mem_id_in_idlist id t) 
+      (equalid id h) || (mem_id_in_idlist id t) 
 
 
 and search_sub s id =

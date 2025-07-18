@@ -1,6 +1,10 @@
 open Blast_mk
 open Blast
 
+exception Empty_Constraints
+exception Empty_Invariant
+exception Empty_Initialisation
+exception Empty_Properties
 
 let get_Constraints cl =
   try
@@ -14,8 +18,8 @@ let get_Constraints cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument ("mk_Conjunction") -> 
-    raise (Invalid_argument "get_Constraints")
+  with Blast_mk.Empty_list ->
+    raise Empty_Constraints
 
 
 let get_Invariant cl =
@@ -30,8 +34,8 @@ let get_Invariant cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument "mk_Conjunction" -> 
-    raise (Invalid_argument "get_Invariant")
+  with Blast_mk.Empty_list ->
+    raise Empty_Invariant
 
 
 
@@ -61,7 +65,7 @@ let get_Initialisation cl =
     in
     mk_SubstSequence_from_list (List.rev l)
   with 
-      Invalid_argument "mk_SubstSequence_from_list" -> invalid_arg "get_Initialisation"
+      Blast_mk.Empty_list -> raise Empty_Initialisation
 
 let get_ConstantsConcrete cl =
   let l =
@@ -114,8 +118,8 @@ let get_Properties cl =
       	cl
     in
     mk_Conjunction (List.rev l)
-  with Invalid_argument ("mk_Conjunction") -> 
-    raise (Invalid_argument "get_Properties")
+  with Blast_mk.Empty_list ->
+    raise Empty_Properties
 
 
 let get_Values cl =
@@ -317,24 +321,3 @@ let rec retrieve_operation opid operations=
     | [] -> 
 	Error.debug ((Id_acc.debug_id opid) ^ " not found in the given list of operations");
 	raise Not_found
-
-
-
-(* SC: blast_acc doit dépendre de clause_acc, pas le contraire. Effacez si ça
-   compile *)
-(*
-let collect_Initialisation ast=
-  try
-    let mchclauses=get_clause_list ast in
-      get_Initialisation mchclauses
-  with
-      Invalid_argument "get_clause_list"  
-    | Invalid_argument "get_Initialisation" -> raise Not_found
-
-
-let collect_Operations ast=
-  try 
-    get_Operations (get_clause_list ast) 
-  with
-      Invalid_argument "get_clause_list" -> []
- *)
