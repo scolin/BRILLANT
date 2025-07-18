@@ -126,7 +126,7 @@ let get_component comp ast=
   let mchhead = 
     try Blast_acc.get_head ast 
     with
-      | Invalid_argument "get_head" -> invalid_arg ("get_component:" ^ (name_of comp))
+      | Blast_acc.Empty_tree -> invalid_arg ("get_component:" ^ (name_of comp))
       | err -> (Error.warning "calculate:error"; raise err)
   in
   let mchclauses=

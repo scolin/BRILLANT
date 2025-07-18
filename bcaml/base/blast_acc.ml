@@ -25,7 +25,7 @@ let get_head ast =
   | Machine(h,_) -> h
   | Refinement(h,_,_) -> h
   | Implementation(h,_,_) -> h
-  | EmptyTree -> raise (Invalid_argument "get_head : EmptyTree")
+  | EmptyTree -> raise Empty_tree
 	
 let get_name_from_head (id,_) = id
 
