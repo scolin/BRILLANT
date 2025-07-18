@@ -10,6 +10,10 @@ exception Not_splittable_in_two_elements
 "w_t_" stands for "when ... then ..."
 *)
 
+exception Empty_list
+exception Incomplete_list
+exception Unexpected_substitution
+
 let subst_from subst=
   match subst with
   | SubstBlock(s) -> s

@@ -21,7 +21,6 @@ let get_Constraints cl =
   with Blast_mk.Empty_list ->
     raise Empty_Constraints
 
-
 let get_Invariant cl =
   try
     let l =
@@ -36,7 +35,6 @@ let get_Invariant cl =
     mk_Conjunction (List.rev l)
   with Blast_mk.Empty_list ->
     raise Empty_Invariant
-
 
 
 let get_Sets cl =

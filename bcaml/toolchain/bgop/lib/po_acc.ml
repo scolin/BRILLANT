@@ -152,7 +152,10 @@ let get_component comp ast=
 	| Assertions(_) -> 
 	    mk_Conjunction (Clause_acc.get_Assertions mchclauses)
       with
-	Invalid_argument _ -> raise Not_found
+      | Clause_acc.Empty_Constraints
+      | Clause_acc.Empty_Properties
+      | Clause_acc.Empty_Invariant -> raise Not_found
+      | Invalid_argument _ -> raise Not_found
       | Blast_mk.Empty_list -> raise Not_found
       | err -> (Error.warning ("(po_acc.get_component):" ^ (name_of comp)); raise err) 
 
