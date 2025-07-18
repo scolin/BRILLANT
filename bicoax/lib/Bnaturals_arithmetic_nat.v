@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,10 +19,10 @@
 
 Require Import Bchapter2.
 Require Import Bnaturals_recfuns.
-Require Import Arith.
+From Stdlib Require Import Arith.
 Require Import coq_missing_arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * nat version of arithmetic operations: definitions
@@ -229,7 +229,7 @@ induction n.
 unfold bbnat_plus_c1.
 rewrite nat_f_lfp.
 left.
-intuition.
+auto with *.
 constructor.
 apply bbnat_succ_total.
 unfold bbnat_plus_c1.
@@ -325,7 +325,7 @@ induction n.
 unfold bbnat_mult_c1.
 rewrite nat_f_lfp.
 left.
-intuition.
+auto with *.
 constructor.
 apply bbnat_plus_c1_total.
 unfold bbnat_mult_c1.
@@ -340,7 +340,7 @@ exists (m*n).
 split.
 assumption.
 rewrite <- mult_n_Sm.
-rewrite plus_comm.
+rewrite Nat.add_comm.
 rewrite <- valid_bbnat_plus_nat_curry.
 apply app_trivial_property.
 constructor.
@@ -414,7 +414,7 @@ Qed.
 
 Theorem valid_bbnat_exp_nat_curry: forall (m n: nat),
   (app (bbnat_exp_c1 m) n (bbnat_exp_c1_applicable m n))
-= (exp m n).
+= (Nat.pow m n).
 Proof.
 intros m n.
 symmetry.
@@ -423,8 +423,8 @@ induction n.
 unfold bbnat_exp_c1.
 rewrite nat_f_lfp.
 left.
-simpl exp.
-intuition.
+simpl Nat.pow.
+auto with *.
 constructor.
 apply bbnat_mult_c1_total.
 unfold bbnat_exp_c1.
@@ -435,10 +435,10 @@ exists n.
 split.
 constructor.
 constructor.
-exists (exp m n).
+exists (Nat.pow m n).
 split.
 assumption.
-simpl exp.
+simpl Nat.pow.
 rewrite <- valid_bbnat_mult_nat_curry.
 apply app_trivial_property.
 constructor.
@@ -447,7 +447,7 @@ Qed.
 
 Theorem valid_bbnat_exp_nat: forall (m n: nat),
   (app (app bbnat_exp m (bbnat_exp_applicable m)) n (indirect_bbnat_exp_c1_applicable m n))
-= (exp m n).
+= (Nat.pow m n).
 Proof.
 intros m n.
 replace (app (app bbnat_exp m (bbnat_exp_applicable m)) n (indirect_bbnat_exp_c1_applicable m n))
@@ -462,28 +462,28 @@ Qed.
 
 Definition bbnat_succ_unary (m: nat) :=
   (app bbnat_succ m (bbnat_succ_y m)).
-Hint Unfold bbnat_succ_unary.
+Hint Unfold bbnat_succ_unary: core.
 
 (**
   definition of +, BBook: section 3.5.7, p.162, array 1, row 1
   *)
 Definition bbnat_plus_bin (m n: nat) :=
   (app (app bbnat_plus m (bbnat_plus_applicable m )) n (indirect_bbnat_plus_c1_applicable m n)).
-Hint Unfold bbnat_plus_bin.
+Hint Unfold bbnat_plus_bin: core.
 
 (**
   definition of *, BBook: section 3.5.7, p.162, array 1, row 2
   *)
 Definition bbnat_mult_bin (m n: nat) :=
   (app (app bbnat_mult m (bbnat_mult_applicable m)) n (indirect_bbnat_mult_c1_applicable m n)).
-Hint Unfold bbnat_mult_bin.
+Hint Unfold bbnat_mult_bin: core.
 
 (**
   definition of ^, BBook: section 3.5.7, p.162, array 1, row 3
   *)
 Definition bbnat_exp_bin (m n: nat) :=
   (app (app bbnat_exp m (bbnat_exp_applicable m)) n (indirect_bbnat_exp_c1_applicable m n)).
-Hint Unfold bbnat_exp_bin.
+Hint Unfold bbnat_exp_bin: core.
 
 (**
   Note/TODO: show that +,*,^ are total functions under the shape of
@@ -671,7 +671,8 @@ Proof.
 intros m H.
 unfold bbnat_exp_bin.
 rewrite valid_bbnat_exp_nat.
-apply exp_0_l.
+apply Nat.pow_0_l.
+apply Nat.neq_0_lt_0.
 assumption.
 Qed.
 
@@ -682,7 +683,7 @@ Proof.
 intros m.
 unfold bbnat_exp_bin.
 rewrite valid_bbnat_exp_nat.
-apply exp_1_l.
+apply Nat.pow_1_l.
 Qed.
 
 (** m^1 = m, BBook: section 3.5.7, p.163, array 1 *)
@@ -692,7 +693,7 @@ Proof.
 intros m.
 unfold bbnat_exp_bin, bbnat_succ_unary.
 rewrite valid_bbnat_exp_nat.
-apply exp_1_r.
+apply Nat.pow_1_r.
 Qed.
 
 (** m^( n + p ) = m^n * m^p, BBook: section 3.5.7, p.163, array 1 *)
@@ -706,7 +707,7 @@ rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_plus_nat.
 rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_exp_nat.
-apply exp_plus_distr_l.
+apply Nat.pow_add_r.
 Qed.
 
 
@@ -720,7 +721,7 @@ rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_exp_nat.
-apply exp_assoc.
+apply Nat.pow_mul_r.
 Qed.
 
 (** ( m * n )^p = m^p * n^p, BBook: section 3.5.7, p.163, array 1 *)
@@ -734,5 +735,5 @@ rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_mult_nat.
 rewrite valid_bbnat_exp_nat.
 rewrite valid_bbnat_exp_nat.
-apply exp_mult_distr_r.
+apply Nat.pow_mul_l.
 Qed.

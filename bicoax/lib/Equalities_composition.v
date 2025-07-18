@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -38,7 +38,7 @@ Proof.
 intros S T U s t u p q r H.
 decompose [and] H; clear H.
 assert (Same_set (S*U) (composition r p) (composition r q)).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H.
 induction H3.
 
@@ -51,14 +51,14 @@ inversion H7.
 generalize (H5 a H10); intros.
 inversion H12.
 assert (In (composition f X) (x,b)).
-constructor; exists a; intuition.
+constructor; exists a; auto.
 generalize (H (x,b) H14); intros.
 inversion H15.
 inversion H17.
 assert (x0=a).
 induction H3.
-apply H20 with x; intuition.
-rewrite <- H20; intuition.
+apply H20 with x; intuition idtac.
+rewrite <- H20; intuition idtac.
 
 induction x.
 induction H4; induction H4.
@@ -67,14 +67,14 @@ inversion H7.
 generalize (H5 a H10); intros.
 inversion H12.
 assert (In (composition f X) (x,b)).
-constructor; exists a; intuition.
+constructor; exists a; auto.
 generalize (H2 (x,b) H14); intros.
 inversion H15.
 inversion H17.
 assert (x0=a).
 induction H3.
-apply H20 with x; intuition.
-rewrite <- H20; intuition.
+apply H20 with x; intuition idtac.
+rewrite <- H20; intuition idtac.
 Qed.
 
 (**
@@ -85,7 +85,7 @@ Proof.
 intros S T U s t u p q r H.
 decompose [and] H; clear H.
 assert (Same_set (S*U) (composition p r) (composition q r)).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H.
 inversion_clear H3.
 
@@ -98,14 +98,14 @@ inversion H3.
 generalize (H7 b H12); intros.
 inversion H13.
 assert (In (composition X r) (a,x)).
-inversion H14; constructor; exists b; intuition.
+inversion H14; constructor; exists b; auto.
 generalize (H (a,x) H15); intros.
 inversion H16.
 inversion H18.
 assert (x0=b).
 inversion H6.
-apply H22 with x; [ constructor; intuition | intuition ].
-rewrite <- H21; intuition.
+apply H22 with x; [ constructor; intuition idtac | auto ].
+rewrite <- H21; intuition idtac.
 
 induction x.
 induction H5; induction H3.
@@ -114,14 +114,14 @@ inversion H5.
 generalize (H7 b H12); intros.
 inversion H13.
 assert (In (composition X r) (a,x)).
-inversion H14; constructor; exists b; intuition.
+inversion H14; constructor; exists b; auto.
 generalize (H0 (a,x) H15); intros.
 inversion H16.
 inversion H18.
 assert (x0=b).
 inversion H6.
-apply H22 with x; [ constructor; intuition | intuition ].
-rewrite <- H21; intuition.
+apply H22 with x; [ constructor; intuition idtac | auto ].
+rewrite <- H21; intuition idtac.
 Qed.
 
 (**
@@ -137,14 +137,14 @@ inversion H0.
 induction H1.
 inversion H2.
 inversion H4.
-constructor; exists x0; split; [ constructor; exists x; intuition | intuition ].
+constructor; exists x0; split; [ constructor; exists x; intuition idtac | intuition idtac ].
 
 induction H0.
 inversion H0.
 induction H1.
 inversion H1.
 inversion H4.
-constructor; exists x0; split; [ intuition | constructor; exists x; intuition ].
+constructor; exists x0; split; [ intuition idtac | constructor; exists x; intuition idtac ].
 Qed.
 
 (**
@@ -207,7 +207,7 @@ inversion H0.
 induction H1.
 inversion H2.
 constructor; exists x.
-split; [ constructor; intuition | assumption ].
+split; [ constructor; auto | assumption ].
 
 induction H0.
 inversion H0.
@@ -229,13 +229,13 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H2.
-constructor; [ constructor; exists x; intuition | assumption ].
+constructor; [ constructor; exists x; auto | assumption ].
 
 induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ intuition | constructor; intuition ].
+split; [ intuition idtac | constructor; intuition idtac ].
 Qed.
 
 (**
@@ -251,7 +251,7 @@ inversion H0.
 induction H1.
 inversion H2.
 constructor; exists x.
-split; [ constructor; intuition | assumption ].
+split; [ constructor; auto | assumption ].
 
 induction H0.
 inversion H0.
@@ -273,13 +273,13 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H2.
-constructor; [ constructor; exists x; intuition | assumption ].
+constructor; [ constructor; exists x; auto | assumption ].
 
 induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ intuition | constructor; intuition ].
+split; [ intuition idtac | constructor; intuition idtac ].
 Qed.
 
 (**
@@ -298,7 +298,7 @@ induction H4.
 constructor.
 left.
 split.
-constructor; exists x; intuition.
+constructor; exists x; intuition idtac.
 intros H6; apply (proj2 H4).
 induction H6; inversion H6.
 constructor; exists c.
@@ -307,12 +307,12 @@ inversion H9.
 assert (x=x2).
 decompose [and] H.
 induction H14.
-apply H14 with a; intuition.
-assert (In (domain q) x); [ constructor; exists x1; rewrite H12; intuition | ].
+apply H14 with a; intuition idtac.
+assert (In (domain q) x); [ constructor; exists x1; rewrite H12; intuition idtac | ].
 induction H4; contradiction.
 constructor.
 right.
-constructor; exists x; intuition.
+constructor; exists x; auto.
 
 induction H0.
 induction H0.
@@ -320,23 +320,23 @@ induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ intuition | constructor ].
+split; [ intuition idtac | constructor ].
 left.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 intros H6; apply H1.
 constructor; exists y.
 constructor; exists x0.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 induction H6.
 inversion H6.
 assert (In (domain (composition f q)) x).
 constructor; exists x0.
-constructor; exists a0; intuition.
+constructor; exists a0; intuition idtac.
 contradiction.
 induction H0.
 inversion H0.
 constructor; exists x0.
-split; [ intuition | constructor; right; intuition ].
+split; [ intuition idtac | constructor; right; intuition idtac ].
 Qed.
 
 (**
@@ -351,12 +351,12 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H2.
-left; constructor; exists x; intuition.
-right; constructor; exists x; intuition.
+left; constructor; exists x; auto.
+right; constructor; exists x; auto.
 
 induction H0; induction H0; inversion H0; constructor; exists x.
-split; [ intuition | left; intuition ].
-split; [ intuition | right; intuition ].
+split; [ | left ]; intuition idtac.
+split; [ | right ]; intuition idtac.
 Qed.
 
 (**
@@ -371,7 +371,7 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H2.
-split; constructor; exists x; intuition.
+split; constructor; exists x; auto.
 
 induction H0.
 decompose [and] H.
@@ -383,11 +383,11 @@ rewrite H7; rewrite H9; reflexivity.
 injection H12; intros.
 assert (x0 = x1).
 apply H4 with a.
-intuition.
-rewrite H14; intuition.
+intuition idtac.
+rewrite H14; intuition idtac.
 constructor; exists x0.
-split; [ intuition | ].
-split; [ intuition | rewrite H15; rewrite H13; intuition ].
+split; [ intuition idtac | ].
+split; [ intuition idtac | rewrite H15; rewrite H13; intuition idtac ].
 Qed.
 
 (**
@@ -403,25 +403,25 @@ inversion H0.
 induction H1.
 induction H2.
 split.
-constructor; exists x; intuition.
+constructor; exists x; auto.
 intros H4; apply H3.
 inversion H4.
 inversion H6.
 assert (x=x0).
 decompose [and] H.
 induction H11.
-apply H11 with a; intuition.
-rewrite H9; intuition.
+apply H11 with a; intuition idtac.
+rewrite H9; intuition idtac.
 
 induction H0.
 induction H0.
 inversion H0.
 constructor; exists x.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 constructor.
-intuition.
+intuition idtac.
 intros H3; apply H1.
-constructor; exists x; intuition.
+constructor; exists x; intuition idtac.
 Qed.
 
 (**
@@ -440,8 +440,8 @@ induction H3.
 inversion H4.
 constructor.
 compute; apply image_intro with x0.
-split; [ intuition | constructor; assumption ].
-intuition.
+split; [ auto with *| constructor; assumption ].
+auto with *.
 
 induction H0.
 inversion H1.
@@ -450,7 +450,7 @@ induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -465,7 +465,7 @@ decompose [and] H.
 induction H0.
 inversion H0.
 assert (In (Empty_set _) (x,c)).
-rewrite <- H2; intuition.
+rewrite <- H2; intuition idtac.
 contradiction.
 
 contradiction.
@@ -506,17 +506,17 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H2.
-constructor; constructor; exists x; intuition.
+constructor; constructor; exists x; auto.
 
 decompose [and] H.
 induction H3.
 induction H0.
 inversion H0; inversion H5.
 inversion H7; inversion H10.
-assert (x0 = x1); [ apply H3 with x; intuition | ].
+assert (x0 = x1); [ apply H3 with x; intuition idtac | ].
 constructor; exists x0.
-split; [ intuition | ].
-constructor; [ intuition | rewrite H14; intuition ].
+split; [ intuition idtac | ].
+constructor; [ intuition idtac | rewrite H14; intuition idtac ].
 Qed.
 
 (**
@@ -574,13 +574,13 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H1.
-constructor; [ constructor; exists x; intuition | assumption ].
+constructor; [ constructor; exists x; auto | assumption ].
 
 induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ constructor; intuition | intuition ].
+split; [ constructor | ]; intuition idtac.
 Qed.
 
 (**
@@ -596,7 +596,7 @@ inversion H0.
 induction H1.
 inversion H1.
 constructor; exists x.
-split; [ assumption | constructor; intuition ].
+split; [ assumption | constructor; auto ].
 
 induction H0.
 inversion H0.
@@ -618,13 +618,13 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H1.
-constructor; [ constructor; exists x; intuition | assumption ].
+constructor; [ constructor; exists x; auto | assumption ].
 
 induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ constructor; intuition | intuition ].
+split; [ constructor | ]; intuition idtac.
 Qed.
 
 (**
@@ -640,7 +640,7 @@ inversion H0.
 induction H1.
 inversion H1.
 constructor; exists x.
-split; [ assumption | constructor; intuition ].
+split; [ assumption | constructor; auto ].
 
 induction H0.
 inversion H0.
@@ -666,24 +666,24 @@ induction H4.
 constructor.
 left.
 split.
-constructor; exists x; intuition.
+constructor; exists x; intuition idtac.
 intros H6; apply (proj2 H4).
 induction H6; inversion H6.
 inversion H7.
 inversion H9.
-constructor; exists x2; intuition.
+constructor; exists x2; intuition idtac.
 constructor.
 right.
-constructor; exists x; intuition.
+constructor; exists x; auto.
 
 induction H0; induction H0.
 induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ constructor | intuition ].
+split; [ constructor | intuition idtac ].
 left.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 intros H6; apply H1.
 induction H6.
 inversion H6.
@@ -694,12 +694,12 @@ constructor; exists a0; assumption.
 induction H8.
 inversion H8.
 constructor; exists x.
-constructor; exists a1; intuition.
+constructor; exists a1; auto.
 induction H0.
 inversion H0.
 constructor; exists x0.
-split; [ | intuition ].
-constructor; right; intuition.
+split; [ | intuition idtac ].
+constructor; right; intuition idtac.
 Qed.
 
 (**
@@ -714,12 +714,12 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H1.
-left; constructor; exists x; intuition.
-right; constructor; exists x; intuition.
+left; constructor; exists x; auto.
+right; constructor; exists x; auto.
 
 induction H0; induction H0; inversion H0; constructor; exists x.
-split; [ left; intuition | intuition ].
-split; [ right; intuition | intuition ].
+split; [ left | ]; intuition idtac.
+split; [ right | ]; intuition idtac.
 Qed.
 
 (**
@@ -734,7 +734,7 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H1.
-split; constructor; exists x; intuition.
+split; constructor; exists x; auto.
 
 induction H0.
 decompose [and] H.
@@ -746,12 +746,12 @@ rewrite H12; rewrite H10; reflexivity.
 injection H15; intros.
 assert (x0 = x1).
 apply H7 with c.
-intuition.
-constructor; intuition.
-rewrite H16; constructor; intuition.
+intuition idtac.
+constructor; auto.
+rewrite H16; constructor; intuition idtac.
 constructor; exists x0.
-split; [ | intuition ].
-split; [ intuition | rewrite H17; rewrite H18; intuition ].
+split; [ | intuition idtac ].
+split; [ | rewrite H17; rewrite H18 ]; intuition idtac.
 Qed.
 
 (**
@@ -767,7 +767,7 @@ inversion H0.
 induction H1.
 induction H1.
 split.
-constructor; exists x; intuition.
+constructor; exists x; auto.
 intros H4; apply H3.
 inversion H4.
 inversion H6.
@@ -776,18 +776,18 @@ decompose [and] H.
 inversion H10.
 apply H14 with c.
 constructor; assumption.
-constructor; intuition.
-rewrite H9; intuition.
+constructor; intuition idtac.
+rewrite H9; intuition idtac.
 
 induction H0.
 induction H0.
 inversion H0.
 constructor; exists x.
-split; [ | intuition ].
+split; [ | intuition idtac ].
 constructor.
-intuition.
+intuition idtac.
 intros H3; apply H1.
-constructor; exists x; intuition.
+constructor; exists x; intuition idtac.
 Qed.
 
 (**
@@ -803,9 +803,9 @@ inversion H1.
 induction H3.
 inversion H3.
 constructor.
-intuition.
+auto with *.
 compute; apply image_intro with x0.
-split; [ intuition | assumption ].
+split; [ auto with *| assumption ].
 
 induction H0.
 inversion H1.
@@ -813,7 +813,7 @@ induction H2.
 inversion H2.
 inversion H0.
 constructor; exists x0.
-split; [ intuition | assumption ].
+split; [ auto with *| assumption ].
 Qed.
 
 (**
@@ -828,7 +828,7 @@ decompose [and] H.
 induction H0.
 inversion H0.
 assert (In (Empty_set _) (a,x)).
-rewrite <- H2; intuition.
+rewrite <- H2; intuition idtac.
 contradiction.
 
 contradiction.
@@ -847,7 +847,7 @@ inversion H0.
 induction H1.
 inversion H1.
 constructor; [ assumption | compute; apply image_intro with x ].
-intuition.
+auto.
 
 induction H0.
 induction H1.
@@ -870,7 +870,7 @@ induction H1.
 inversion H1.
 constructor; [ constructor; constructor; exists x; assumption | ].
 induction H.
-apply H6 with x; intuition.
+apply H6 with x; auto.
 
 induction H0.
 inversion H0.

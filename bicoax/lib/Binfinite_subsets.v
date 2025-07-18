@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -20,7 +20,7 @@
 Require Import Bchapter1.
 Require Import Bchapter2.
 Require Import Bfinite_subsets.
-Require Import Finite_sets_facts.
+From Stdlib Require Import Finite_sets_facts.
 
 (**
   * Infinite and finite sets: definitions
@@ -33,14 +33,14 @@ Require Import Finite_sets_facts.
 
   Note/TODO: check the priority of these notations
   *)
-Implicit Arguments Finite [U].
+Arguments Finite [U].
 Notation "'finite' s" := (Finite s) (at level 6, no associativity): eB_scope.
 
 (**
   Infinite set, BBook: section 3.4, p.144, array 1, row 2
 *)
 Definition Infinite (S: Type) (s: Ensemble S) := ~(Finite s).
-Implicit Arguments Infinite [S].
+Arguments Infinite [S].
 Notation "'infinite' s" := (Infinite s) (at level 6, no associativity): eB_scope.
 
 (**
@@ -56,7 +56,7 @@ intros S s.
 split.
 
 intros.
-constructor; [ assumption | intuition ].
+constructor; [ assumption | auto with * ].
 
 intros.
 induction H; assumption.
@@ -94,7 +94,7 @@ induction H.
 intros H1; apply H.
 assert (Included s t).
 assert (Same_set _ (Setminus s t) (Empty_set _)).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H2.
 induction H0.
 red; intros x H5.
@@ -144,7 +144,7 @@ red; intros z H2.
 assert (In (image f A) z \/ ~(In (image f A) z)); [ apply classic | ].
 induction H3.
 inversion H3.
-constructor; exists x0; intuition.
+constructor; exists x0; auto.
 assert (In (image f (Singleton x)) z \/ ~(In (image f (Singleton x)) z)); [ apply classic | ].
 induction H4.
 constructor; exists x.
@@ -153,19 +153,19 @@ induction H4.
 induction H4; assumption.
 assert (~(In (image f (Add S A x)) z)).
 assert (~((In (image f A) z) \/ (In (image f (Singleton x)) z))).
-intuition.
+auto.
 intros H6; apply H5.
 induction H6.
 induction H6.
 induction H6.
-left; red; apply image_intro with x0; intuition.
-right; red; apply image_intro with x0; intuition.
+left; red; apply image_intro with x0; auto.
+right; red; apply image_intro with x0; auto.
 induction H.
 induction H; induction H6.
 assert (In (image f (Full_set S)) z \/ ~(In (image f (Full_set S)) z)); [ apply classic | ].
 induction H9.
 induction H9.
-constructor; exists x0; intuition.
+constructor; exists x0; auto.
 
 
 

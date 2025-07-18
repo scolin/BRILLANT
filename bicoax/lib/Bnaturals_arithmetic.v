@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -21,10 +21,10 @@ Require Import Bchapter2.
 Require Import Bfinite_subsets.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_recfuns.
-Require Import Arith.
+From Stdlib Require Import Arith.
 Require Import coq_missing_arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Pure BBook version of arithmetic operations: definitions
@@ -307,7 +307,7 @@ rewrite bbN_of_nat_of_bbN; [ | assumption ].
 unfold bbN_plus_c1.
 rewrite bbN_f_lfp.
 left.
-intuition.
+auto with *.
 assumption.
 apply total_bbN_succ2.
 intros.
@@ -325,7 +325,7 @@ split.
 assumption.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
-rewrite <- plus_Snm_nSm.
+rewrite <- Nat.add_succ_comm.
 rewrite plus_Sn_m.
 rewrite nat_S_bbN_succ.
 rewrite bbN_of_nat_of_bbN.
@@ -371,8 +371,8 @@ unfold bbN_plus_c1.
 rewrite bbN_f_lfp.
 left.
 rewrite <- bbN_0_nat_zero.
-rewrite plus_0_r.
-intuition.
+rewrite Nat.add_0_r.
+auto with *.
 apply bbN_of_nat_in_bbN.
 apply total_bbN_succ2.
 unfold bbN_plus_c1.
@@ -392,7 +392,7 @@ constructor.
 exists (bbN_of_nat (m+n)).
 split.
 assumption.
-rewrite <- plus_Snm_nSm.
+rewrite <- Nat.add_succ_comm.
 rewrite plus_Sn_m.
 rewrite nat_S_bbN_succ.
 rewrite bbN_of_nat_of_bbN.
@@ -505,7 +505,7 @@ rewrite <- bbN_0_nat_zero.
 unfold bbN_mult_c1.
 rewrite bbN_f_lfp.
 left.
-intuition.
+auto with *.
 apply bbN_0_in_bbN.
 apply bbN_plus_c1_total; assumption.
 intros.
@@ -524,7 +524,7 @@ assumption.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
 rewrite <- mult_n_Sm.
-rewrite plus_comm.
+rewrite Nat.add_comm.
 replace (nat_of_bbN m * nat_of_bbN n0) with
   (nat_of_bbN (app (bbN_mult_c1 m) n0 (bbN_mult_c1_y m n0 H H1))).
 assert (In bbN (app (bbN_mult_c1 m) n0 (bbN_mult_c1_y m n0 H H1))).
@@ -578,9 +578,9 @@ unfold bbN_mult_c1.
 rewrite bbN_f_lfp.
 left.
 rewrite <- bbN_0_nat_zero.
-rewrite mult_0_r.
+rewrite Nat.mul_0_r.
 rewrite <- bbN_0_nat_zero.
-intuition.
+auto with *.
 apply bbN_0_in_bbN.
 apply bbN_plus_c1_total.
 apply bbN_of_nat_in_bbN.
@@ -602,7 +602,7 @@ exists (bbN_of_nat (m*n)).
 split.
 assumption.
 rewrite <- mult_n_Sm.
-rewrite plus_comm.
+rewrite Nat.add_comm.
 rewrite valid_bbN_plus_bbBook.
 apply bbN_plus_in_bbN_plus_c1.
 apply bbN_0_in_bbN.
@@ -738,7 +738,7 @@ Qed.
 
 Theorem valid_bbN_exp_nat: forall (m n: Ensemble BIG_type) (H: In bbN m) (H0: In bbN n),
   (nat_of_bbN (app (app bbN_exp m (bbN_exp_y m H)) n (indirect_bbN_exp_c1_applicable m n H H0)))
-= (exp (nat_of_bbN m) (nat_of_bbN n)).
+= (Nat.pow (nat_of_bbN m) (nat_of_bbN n)).
 Proof.
 intros m n H H0.
 replace (nat_of_bbN
@@ -751,7 +751,7 @@ apply identifying_app.
 pattern n.
 apply BBook_principle_of_mathematical_induction.
 rewrite <- nat_zero_bbN_0.
-simpl exp.
+simpl Nat.pow.
 rewrite nat_S_bbN_succ.
 rewrite bbN_of_nat_of_bbN.
 unfold bbN_exp_c1.
@@ -759,7 +759,7 @@ rewrite bbN_f_lfp.
 left.
 replace (app bbN_succ (bbN_of_nat 0) (bbN_succ_y (bbN_of_nat 0) (bbN_of_nat_in_bbN 0)))
  with (app bbN_succ bbN_0 (bbN_succ_y bbN_0 bbN_0_in_bbN)).
-intuition.
+auto with *.
 apply identifying_app.
 apply app_trivial_property.
 apply bbN_succ_in_bbN.
@@ -775,13 +775,13 @@ constructor.
 constructor; apply app_trivial_property.
 assumption.
 constructor.
-exists (bbN_of_nat (exp (nat_of_bbN m) (nat_of_bbN n0))).
+exists (bbN_of_nat (Nat.pow (nat_of_bbN m) (nat_of_bbN n0))).
 split.
 assumption.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
-simpl exp.
-replace (exp (nat_of_bbN m) (nat_of_bbN n0)) with
+simpl Nat.pow.
+replace (Nat.pow (nat_of_bbN m) (nat_of_bbN n0)) with
   (nat_of_bbN (app (bbN_exp_c1 m) n0 (bbN_exp_c1_applicable m n0 H H1))).
 assert (In bbN (app (bbN_exp_c1 m) n0 (bbN_exp_c1_applicable m n0 H H1))).
 apply application_in_codomain.
@@ -818,7 +818,7 @@ assumption.
 Qed.
 
 Theorem valid_bbN_exp_bbBook: forall (m n: nat),
-  bbN_of_nat (exp m n) =
+  bbN_of_nat (Nat.pow m n) =
 (app
   (app bbN_exp (bbN_of_nat m) (bbN_exp_y (bbN_of_nat m) (bbN_of_nat_in_bbN m)))
    (bbN_of_nat n)
@@ -834,12 +834,12 @@ unfold bbN_exp_c1.
 rewrite bbN_f_lfp.
 left.
 rewrite <- bbN_0_nat_zero.
-simpl exp.
+simpl Nat.pow.
 rewrite nat_S_bbN_succ.
 rewrite bbN_of_nat_of_bbN.
 replace (app bbN_succ (bbN_of_nat 0) (bbN_succ_y (bbN_of_nat 0) (bbN_of_nat_in_bbN 0)))
  with (app bbN_succ bbN_0 (bbN_succ_y bbN_0 bbN_0_in_bbN)).
-intuition.
+auto with *.
 apply identifying_app.
 apply app_trivial_property.
 apply bbN_succ_in_bbN.
@@ -859,10 +859,10 @@ apply app_trivial_property.
 apply bbN_succ_in_bbN.
 apply bbN_of_nat_in_bbN.
 constructor.
-exists (bbN_of_nat (exp m n)).
+exists (bbN_of_nat (Nat.pow m n)).
 split.
 assumption.
-simpl exp.
+simpl Nat.pow.
 rewrite valid_bbN_mult_BBook.
 apply bbN_mult_in_bbN_mult_c1.
 apply bbN_succ_in_bbN.
@@ -876,40 +876,40 @@ Qed.
 
 Definition bbN_succ_unary (m: Ensemble BIG_type) (H:In bbN m) :=
   (app bbN_succ m (bbN_succ_y m H)).
-Hint Unfold bbN_succ_unary.
+Hint Unfold bbN_succ_unary: core.
 
 Definition bbN_plus_in_bbN (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (application_in_codomain _ _ bbN bbN (app bbN_plus m (bbN_plus_y m H)) n (indirect_bbN_plus_c1_applicable m n H H0)).
-Hint Unfold bbN_plus_in_bbN.
+Hint Unfold bbN_plus_in_bbN: core.
 
 (**
   definition of +, BBook: section 3.5.7, p.162, array 1, row 1
   *)
 Definition bbN_plus_bin (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (app (app bbN_plus m (bbN_plus_y m H)) n (indirect_bbN_plus_c1_applicable m n H H0)).
-Hint Unfold bbN_plus_bin.
+Hint Unfold bbN_plus_bin: core.
 
 Definition bbN_mult_in_bbN (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (application_in_codomain _ _ bbN bbN (app bbN_mult m (bbN_mult_y m H)) n (indirect_bbN_mult_c1_y m n H H0)).
-Hint Unfold bbN_mult_in_bbN.
+Hint Unfold bbN_mult_in_bbN: core.
 
 (**
   definition of *, BBook: section 3.5.7, p.162, array 1, row 2
   *)
 Definition bbN_mult_bin (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (app (app bbN_mult m (bbN_mult_y m H)) n (indirect_bbN_mult_c1_y m n H H0)).
-Hint Unfold bbN_mult_bin.
+Hint Unfold bbN_mult_bin: core.
 
 Definition bbN_exp_in_bbN (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (application_in_codomain _ _ bbN bbN (app bbN_exp m (bbN_exp_y m H)) n (indirect_bbN_exp_c1_applicable m n H H0)).
-Hint Unfold bbN_exp_in_bbN.
+Hint Unfold bbN_exp_in_bbN: core.
 
 (**
   definition of ^, BBook: section 3.5.7, p.162, array 1, row 3
   *)
 Definition bbN_exp_bin (m n: Ensemble BIG_type) (H:In bbN m) (H0:In bbN n) :=
   (app (app bbN_exp m (bbN_exp_y m H)) n (indirect_bbN_exp_c1_applicable m n H H0)).
-Hint Unfold bbN_exp_bin.
+Hint Unfold bbN_exp_bin: core.
 
 (**
   Note/TODO: show that +,*,^ are total functions under the shape of
@@ -1189,8 +1189,10 @@ apply application_in_codomain.
 apply bbN_0_in_bbN.
 rewrite valid_bbN_exp_nat.
 rewrite <- nat_zero_bbN_0.
-apply exp_0_l.
-apply valid_nat_gt_r.
+apply Nat.pow_0_l.
+generalize (valid_nat_gt_r (nat_of_bbN m) 0); intros.
+apply Nat.neq_0_lt_0.
+apply H1.
 unfold bbN_gt.
 rewrite bbN_of_nat_of_bbN; [ | assumption ].
 rewrite <- bbN_0_nat_zero; assumption.
@@ -1210,7 +1212,7 @@ rewrite valid_bbN_exp_nat.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
 rewrite <- nat_zero_bbN_0.
-apply exp_1_l.
+apply Nat.pow_1_l.
 Qed.
 
 (** m^1 = m, BBook: section 3.5.7, p.163, array 1 *)
@@ -1227,7 +1229,7 @@ rewrite valid_bbN_exp_nat.
 rewrite bbN_succ_nat_S.
 rewrite nat_2coercions_identity.
 rewrite <- nat_zero_bbN_0.
-apply exp_1_r.
+apply Nat.pow_1_r.
 Qed.
 
 (** m^( n + p ) = m^n * m^p, BBook: section 3.5.7, p.163, array 1 *)
@@ -1245,7 +1247,7 @@ rewrite valid_bbN_mult_nat.
 rewrite valid_bbN_plus_nat.
 rewrite valid_bbN_exp_nat.
 rewrite valid_bbN_exp_nat.
-apply exp_plus_distr_l.
+apply Nat.pow_add_r.
 Qed.
 
 
@@ -1263,7 +1265,7 @@ rewrite valid_bbN_exp_nat.
 rewrite valid_bbN_mult_nat.
 rewrite valid_bbN_exp_nat.
 rewrite valid_bbN_exp_nat.
-apply exp_assoc.
+apply Nat.pow_mul_r.
 Qed.
 
 (** ( m * n )^p = m^p * n^p, BBook: section 3.5.7, p.163, array 1 *)
@@ -1281,5 +1283,5 @@ rewrite valid_bbN_mult_nat.
 rewrite valid_bbN_mult_nat.
 rewrite valid_bbN_exp_nat.
 rewrite valid_bbN_exp_nat.
-apply exp_mult_distr_r.
+apply Nat.pow_mul_l.
 Qed.

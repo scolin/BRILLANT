@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -17,7 +17,7 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Export ZArith.
+From Stdlib Require Export ZArith.
 (* We import ZArith first so that the "relation" seen is indeed the
 "relation" of B, not the "relation" from the Relations library from coq 8.2
 *)

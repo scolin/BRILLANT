@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -38,7 +38,7 @@ intros y H2.
 induction y.
 repeat (induction H0).
 generalize (H0 (a,b) H2); intros H3; inversion H3.
-constructor; [ apply H; intuition | apply H1; intuition ].
+constructor; [ apply H; auto | apply H1; auto ].
 Qed.
 
 (**
@@ -50,8 +50,8 @@ intros S T s t u v H.
 intros x H0.
 induction H0.
 constructor.
-apply Monotonicity_laws_01 with u v; intuition.
-intuition.
+apply Monotonicity_laws_01 with u v; auto.
+auto.
 Qed.
 
 (**
@@ -63,8 +63,8 @@ intros S T s t u v H.
 intros x H0.
 induction H0.
 constructor.
-apply Monotonicity_laws_02 with u v; intuition.
-intuition.
+apply Monotonicity_laws_02 with u v; auto.
+auto.
 Qed.
 
 (**
@@ -78,8 +78,8 @@ intros S T s t v H.
 intros x H0.
 induction H0.
 constructor.
-apply Monotonicity_laws_02 with s v; intuition.
-intuition.
+apply Monotonicity_laws_02 with s v; auto with *.
+auto.
 Qed.
 
 (**
@@ -91,11 +91,11 @@ intros S T s t v H.
 intros x H0.
 induction H0.
 constructor.
-apply (Monotonicity_laws_04 _ _ s t v H); intuition.
+apply (Monotonicity_laws_04 _ _ s t v H); auto.
 induction H1.
 constructor.
-apply Monotonicity_laws_02 with s v; intuition.
-intuition.
+apply Monotonicity_laws_02 with s v; auto with *.
+auto.
 Qed.
 
 (**
@@ -106,8 +106,8 @@ Proof.
 intros S T s t u H.
 intros x H0.
 induction H0; constructor.
-apply Monotonicity_laws_02 with t u; intuition.
-intuition.
+apply Monotonicity_laws_02 with t u; auto with *.
+auto.
 Qed.
 
 (**
@@ -118,7 +118,7 @@ Proof.
 intros S T s t r p H H0.
 intros x H1.
 induction H1; constructor.
-apply H0; intuition.
+apply H0; auto.
 Qed.
 
 (**
@@ -130,7 +130,7 @@ intros S T s t r p H H0.
 intros x H1.
 induction H1; constructor.
 induction H1.
-exists x; apply H0; intuition.
+exists x; apply H0; auto.
 Qed.
 
 (**
@@ -142,7 +142,7 @@ intros S T s t r p H H0.
 intros x H1.
 induction H1; constructor.
 induction H1.
-exists x; apply H0; intuition.
+exists x; apply H0; auto.
 Qed.
 
 (**
@@ -154,7 +154,7 @@ intros S T U s t u p q h k H H0.
 intros x H1.
 induction H1; constructor.
 induction H1.
-exists x; split; [ apply (proj1 H0); intuition | apply (proj2 H0); intuition ].
+exists x; split; [ apply (proj1 H0) | apply (proj2 H0) ]; intuition idtac.
 Qed.
 
 (**
@@ -165,7 +165,7 @@ Proof.
 intros S s u H.
 intros x H0.
 induction H0; constructor.
-inversion H0; constructor; apply H; intuition.
+inversion H0; constructor; apply H; auto.
 assumption.
 Qed.
 
@@ -227,7 +227,7 @@ intros x H1.
 induction H1.
 compute.
 apply image_intro with x.
-split; [ apply (proj2 H0); intuition | apply (proj1 H0); intuition ].
+split; [ apply (proj2 H0) | apply (proj1 H0) ]; intuition idtac.
 Qed.
 
 (**
@@ -239,8 +239,8 @@ intros S T s t h q p H H0.
 intros x H1.
 induction H1; constructor.
 induction H1.
-left; split; [ apply H0; intuition | intuition ].
-right; intuition.
+left; split; [ apply H0 | ]; intuition idtac.
+right; auto.
 Qed.
 
 (**
@@ -251,8 +251,8 @@ Proof.
 intros S T U s t u p q h k H H0.
 intros x H1.
 induction H1; constructor.
-apply (proj1 H0); intuition.
-apply (proj2 H0); intuition.
+apply (proj1 H0); auto.
+apply (proj2 H0); auto.
 Qed.
 
 (**
@@ -266,7 +266,7 @@ induction H0; constructor.
 compute in H0 |- *.
 inversion H0.
 induction H4.
-constructor; [ constructor; intuition | intuition ].
+constructor; [ constructor | ]; intuition auto.
 assumption.
 Qed.
 
@@ -281,7 +281,7 @@ induction H0; constructor.
 compute in H0 |- *.
 inversion H0.
 induction H4.
-constructor; [ constructor; intuition | intuition ].
+constructor; [ constructor | ]; intuition auto.
 assumption.
 Qed.
 
@@ -293,8 +293,8 @@ Proof.
 intros S T U V s t u v h k p q H H0.
 intros x H1.
 induction H1; constructor.
-apply (proj1 H0); intuition.
-apply (proj2 H0); intuition.
+apply (proj1 H0); auto.
+apply (proj2 H0); auto.
 Qed.
 
 

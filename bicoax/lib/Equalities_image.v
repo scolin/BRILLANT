@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,7 +19,7 @@
 
 Require Import Bchapter1.
 Require Import Bbasic.
-Require Import Classical_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bderived_constructs.
 Require Import Brelations.
 Require Import Bfunctions.
@@ -39,9 +39,9 @@ induction H1.
 inversion H3.
 inversion H5.
 compute; apply image_intro with x1.
-split; [ | intuition ].
+split; [ | intuition idtac ].
 compute; apply image_intro with x0.
-intuition.
+intuition idtac.
 
 inversion H0.
 induction H1.
@@ -49,7 +49,7 @@ inversion H1.
 induction H4.
 compute; apply image_intro with x1.
 split; [ assumption | ].
-constructor; exists x0; intuition.
+constructor; exists x0; auto.
 Qed.
 
 (**
@@ -67,7 +67,7 @@ inversion H5.
 assert (x=x0).
 decompose [and] H.
 inversion H11.
-apply H12 with x1; [ | constructor] ; intuition.
+apply H12 with x1; [ | constructor] ; intuition idtac.
 rewrite H8; assumption.
 
 compute; apply image_intro with x.
@@ -130,7 +130,7 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 induction H0.
 inversion H1.
-split; [ compute; apply image_intro with x; intuition | assumption ].
+split; [ compute; apply image_intro with x; auto | assumption ].
 
 induction H0.
 induction H0.
@@ -174,7 +174,7 @@ induction H0.
 induction H0.
 inversion H1.
 constructor; [ | assumption ].
-red; apply image_intro with x; intuition.
+red; apply image_intro with x; auto.
 
 induction H0.
 induction H0.
@@ -197,19 +197,19 @@ inversion H1.
 induction H3.
 left.
 red; apply image_intro with x.
-split; [ assumption | constructor; intuition ].
+split; [ assumption | constructor; intuition idtac ].
 right.
-red; apply image_intro with x; intuition.
+red; apply image_intro with x; auto.
 
 induction H0; induction H0.
 induction H0.
 inversion H1.
 red; apply image_intro with x.
 split; [ assumption | constructor ].
-left; intuition.
+left; auto.
 red; apply image_intro with x.
-split; [ intuition | constructor ].
-right; intuition.
+split; [ intuition idtac | constructor ].
+right; intuition idtac.
 Qed.
 
 (**
@@ -257,8 +257,8 @@ red; apply image_intro with b; split; [ assumption | rewrite <- H11; assumption 
 induction H0.
 inversion H0; inversion H1.
 red; apply image_intro with (x,x0).
-split; [ constructor; intuition  | ].
-constructor; intuition.
+split; [ constructor; intuition idtac | ].
+constructor; intuition idtac.
 Qed.
 
 (**
@@ -331,13 +331,13 @@ inversion H2; inversion H7.
 assert (x0=x1).
 assert (In (range_restriction q (range p)) (x0,x)).
 rewrite <- H1.
-constructor; [ intuition | constructor; exists x1; intuition ].
+constructor; [ | constructor; exists x1 ]; intuition idtac.
 inversion H4.
 apply H14 with x.
 inversion H12; constructor; assumption.
-constructor; intuition.
+constructor; intuition idtac.
 red; apply image_intro with x0.
-split; [ intuition | split; [ intuition | rewrite H12; intuition ] ].
+split; [ intuition idtac | split; [ intuition idtac | rewrite H12; intuition idtac ] ].
 Qed.
 
 (**
@@ -358,24 +358,24 @@ induction H2.
 induction H2.
 induction H7.
 constructor.
-red; apply image_intro with x; intuition.
+red; apply image_intro with x; auto.
 intros H9; apply H8.
 inversion H9.
 assert (x0=x).
 assert (In (range_restriction q (range p)) (x,y)).
 rewrite <- H1.
-constructor; [ intuition | constructor; exists x0; intuition ].
+constructor; [ | constructor; exists x0 ]; intuition idtac.
 inversion H4.
-apply H14 with y; inversion H12; constructor; intuition.
-rewrite <- H12; intuition.
+apply H14 with y; inversion H12; constructor; intuition idtac.
+rewrite <- H12; intuition idtac.
 
 induction H2.
 inversion H2.
 red; apply image_intro with x0.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 constructor.
-intuition.
-intros H10; apply H7; red; apply image_intro with x0; intuition.
+intuition idtac.
+intros H10; apply H7; red; apply image_intro with x0; intuition idtac.
 Qed.
 
 (**
@@ -389,11 +389,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros z H0.
 induction H0.
 induction H0.
 inversion H1.
-intuition.
+auto with *.
 
 induction H0.
 red; apply image_intro with x.
-intuition.
+intuition auto with *.
 Qed.
 
 (**
@@ -425,7 +425,7 @@ induction H.
 induction H0.
 assert (In (Empty_set _) x).
 rewrite <- H1.
-split; [ constructor; exists y; intuition | intuition ].
+split; [ constructor; exists y | ]; intuition idtac.
 contradiction.
 
 contradiction.
@@ -484,11 +484,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 
 induction H0.
 induction H0.
-induction H0; [ left | right ]; red; apply image_intro with x; intuition.
+induction H0; [ left | right ]; red; apply image_intro with x; auto.
 
 induction H0; induction H0; red; apply image_intro with x.
-split; [ left | ]; intuition.
-split; [ right | ]; intuition.
+split; [ left | ]; intuition idtac.
+split; [ right | ]; intuition idtac.
 Qed.
 
 (**
@@ -508,9 +508,9 @@ induction H2.
 inversion H2; inversion H5.
 assert (x0=x1).
 inversion H4.
-apply H11 with x; constructor; intuition.
+apply H11 with x; constructor; intuition idtac.
 red; apply image_intro with x0.
-split; [ split; [ intuition | rewrite H10; intuition ] | intuition ].
+split; [ split; [ intuition idtac | rewrite H10; intuition idtac ] | intuition idtac ].
 Qed.
 
 (**
@@ -530,15 +530,15 @@ intros H7; apply H6.
 inversion H7.
 assert (x=x0).
 inversion H4.
-apply H11 with y; constructor; intuition.
-rewrite H10; intuition.
+apply H11 with y; constructor; intuition idtac.
+rewrite H10; intuition idtac.
 
 induction H2.
 inversion H2.
 red; apply image_intro with x0.
-split; [ constructor; [ intuition | ] | intuition ].
+split; [ constructor; [ intuition idtac | ] | intuition idtac ].
 intros H8; apply H5; red; apply image_intro with x0.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -555,11 +555,11 @@ induction H0.
 induction H0.
 assert (y = app v x H).
 apply identifying_app; assumption.
-intuition.
+auto with *.
 
 induction H0.
 red; apply image_intro with x.
-split; [ intuition | apply app_trivial_property ].
+split; [ auto with * | apply app_trivial_property ].
 Qed.
 
 (**

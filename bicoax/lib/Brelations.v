@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -44,7 +44,7 @@ Require Import Bderived_constructs.
   *)
 Inductive relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (Ensemble (U*V)) :=
   relation_intro: forall (r: Ensemble (U*V)), In (Power_set (times u v)) r -> relation U V u v r.
-Implicit Arguments relation [U V].
+Arguments relation [U V].
 Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -52,7 +52,7 @@ Notation "x ↔ y" := (relation x y) (at level 66, right associativity): eB_scop
   *)
 Inductive inverse (U V: Type) (p: Ensemble (U*V)): Ensemble (V*U) :=
   inverse_intro: forall (a: U) (b: V), In p (a,b) -> inverse U V p (b,a).
-Implicit Arguments inverse [U V].
+Arguments inverse [U V].
 Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
 
 (**
@@ -60,14 +60,14 @@ Notation "x ∼" := (inverse x) (at level 16, no associativity): eB_scope.
   *)
 Inductive domain (U V: Type) (p: Ensemble (U*V)): Ensemble U :=
   domain_intro: forall (a: U), (exists b:V, In p (a,b)) -> domain U V p a.
-Implicit Arguments domain [U V].
+Arguments domain [U V].
 
 (**
   range, BBook: section 2.4.1, p.78, array 1, row 4
   *)
 Inductive range (U V: Type) (p: Ensemble (U*V)): Ensemble V :=
   range_intro: forall (b: V), (exists a:U, In p (a,b)) -> range U V p b.
-Implicit Arguments range [U V].
+Arguments range [U V].
 
 (**
   total relation, Rodin D7: section 5.6, p.94(19), array 1, row 4
@@ -77,7 +77,7 @@ Inductive total_relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensemble (
     In (relation u v) r ->
     (forall (x: U), In u x -> (exists y, In r (x,y))) ->
     total_relation U V u v r.
-Implicit Arguments total_relation [U V].
+Arguments total_relation [U V].
 Notation "x ⇤ y" := (total_relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -88,7 +88,7 @@ Inductive surjective_relation (U V: Type) (u: Ensemble U) (v: Ensemble V): Ensem
     In (relation u v) r ->
     (forall (y: V), In v y -> (exists x, In r (x,y))) ->
     surjective_relation U V u v r.
-Implicit Arguments surjective_relation [U V].
+Arguments surjective_relation [U V].
 Notation "x ⇥ y" := (surjective_relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -99,7 +99,7 @@ Inductive total_surjective_relation (U V: Type) (u: Ensemble U) (v: Ensemble V):
     In (total_relation u v) r ->
     In (surjective_relation u v) r ->
     total_surjective_relation U V u v r.
-Implicit Arguments total_surjective_relation [U V].
+Arguments total_surjective_relation [U V].
 Notation "x ↹ y" := (total_surjective_relation x y) (at level 66, right associativity): eB_scope.
 
 (**
@@ -107,7 +107,7 @@ Notation "x ↹ y" := (total_surjective_relation x y) (at level 66, right associ
   *)
 Inductive composition (U V W: Type) (p: Ensemble (U * V)) (q: Ensemble (V * W)): Ensemble (U*W) :=
   composition_intro: forall (a: U) (c: W), (exists b:V, In p (a,b) /\ In q (b,c)) -> composition U V W p q (a,c).
-Implicit Arguments composition [U V W].
+Arguments composition [U V W].
 Notation "x ; y" := (composition x y) (at level 51, right associativity): eB_scope.
 (**
   This notation is now reserved by Coq (as of 8.2rc2 in Coq.Program.Basics), for
@@ -124,14 +124,14 @@ Notation "x ⁏ y" := (composition y x) (at level 61, right associativity): eB_s
   *)
 Inductive id (U: Type) (u: Ensemble U): Ensemble (prod U U) :=
   id_intro: forall (a b: U), In (times u u) (a,b) -> a=b -> id U u (pair a b).
-Implicit Arguments id [U].
+Arguments id [U].
 
 (**
   domain restriction, BBook: section 2.4.1, p.78, array 1, row 8
   *)
 Inductive domain_restriction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
   domain_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In u x -> domain_restriction U V r u (x,y).
-Implicit Arguments domain_restriction [U V].
+Arguments domain_restriction [U V].
 Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity): eB_scope.
 
 (**
@@ -139,7 +139,7 @@ Notation "x ◁ y" := (domain_restriction y x) (at level 56, right associativity
   *)
 Inductive range_restriction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
   range_restriction_intro: forall (x: U) (y: V), In r (x,y) -> In v y -> range_restriction U V r v (x,y).
-Implicit Arguments range_restriction [U V].
+Arguments range_restriction [U V].
 Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity): eB_scope.
 
 (**
@@ -147,7 +147,7 @@ Notation "x ▷ y" := (range_restriction x y) (at level 46, right associativity)
   *)
 Inductive domain_subtraction (U V: Type) (r: Ensemble (U * V)) (u: Ensemble U) : Ensemble (U*V) :=
   domain_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn u x -> domain_subtraction U V r u (x,y).
-Implicit Arguments domain_subtraction [U V].
+Arguments domain_subtraction [U V].
 Notation "x ⩤ y" := (domain_subtraction y x) (at level 56, right associativity): eB_scope.
 
 (**
@@ -155,7 +155,7 @@ Notation "x ⩤ y" := (domain_subtraction y x) (at level 56, right associativity
   *)
 Inductive range_subtraction (U V: Type) (r: Ensemble (U * V)) (v: Ensemble V) : Ensemble (U*V) :=
   range_subtraction_intro: forall (x: U) (y: V), In r (x,y) -> NotIn v y -> range_subtraction U V r v (x,y).
-Implicit Arguments range_subtraction [U V].
+Arguments range_subtraction [U V].
 Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity): eB_scope.
 
 
@@ -168,7 +168,7 @@ Notation "x ⩥ y" := (range_subtraction x y) (at level 46, right associativity)
   *)
 Inductive image (U V: Type) (r: Ensemble (U * V)) (w: Ensemble U) : Ensemble V :=
   image_intro: forall (x: U) (y: V), In w x /\ In r (x,y) -> image U V r w y.
-Implicit Arguments image [U V].
+Arguments image [U V].
 Notation "x [ y ]" := (image x y) (at level 21, right associativity): eB_scope.
 
 (**
@@ -178,7 +178,7 @@ Notation "x [ y ]" := (image x y) (at level 21, right associativity): eB_scope.
   *)
 Inductive override (U V: Type) (q: Ensemble (U*V)) (r: Ensemble (U*V)) : Ensemble (U*V) :=
   override_intro: forall (x: U) (y: V), (In q (x,y) /\ NotIn (domain r) x) \/ In r (x,y) -> override U V q r (x,y).
-Implicit Arguments override [U V].
+Arguments override [U V].
 Notation "x ⥷ y" := (override x y) (at level 61, right associativity): eB_scope.
 
 (**
@@ -186,7 +186,7 @@ Notation "x ⥷ y" := (override x y) (at level 61, right associativity): eB_scop
   *)
 Inductive direct_product (S U V: Type) (f: Ensemble (S*U)) (g: Ensemble (S*V)): Ensemble (S*(U*V)) :=
   direct_product_intro: forall (x:S) (y: U) (z: V), In f (x,y) -> In g (x,z) -> direct_product S U V f g (x,(y,z)).
-Implicit Arguments direct_product [S U V].
+Arguments direct_product [S U V].
 Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): eB_scope.
 
 (**
@@ -194,21 +194,21 @@ Notation "x ⊗ y" := (direct_product x y) (at level 51, right associativity): e
   *)
 Inductive prj1 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*S) :=
   prj1_intro: forall (x: S) (y: T) (z: S), In (times (times (fst C) (snd C)) (fst C)) ((x,y),z) -> z=x -> prj1 S T C ((x,y),z).
-Implicit Arguments prj1 [S T].
+Arguments prj1 [S T].
 
 (**
   right projection, BBook: section 2.4.2, p.80, array 1, row 5
   *)
 Inductive prj2 (S T: Type) (C: (Ensemble S)*(Ensemble T)): Ensemble ((S*T)*T) :=
   prj2_intro: forall (x: S) (y: T) (z: T), In (times (times (fst C) (snd C)) (snd C)) ((x,y),z) -> z=y -> prj2 S T C ((x,y),z).
-Implicit Arguments prj2 [S T].
+Arguments prj2 [S T].
 
 (**
   parallel product, BBook: section 2.4.2, p.80, array 1, row 6
   *)
 Inductive parallel_product (S T U V: Type) (h: Ensemble (S*U)) (k: Ensemble (T*V)): Ensemble ((S*T)*(U*V)) :=
   parallel_product_intro: forall (x: S) (y: T) (z: U) (w: V), In h (x,z) -> In k (y,w) -> parallel_product S T U V h k ((x,y),(z,w)).
-Implicit Arguments parallel_product [S T U V].
+Arguments parallel_product [S T U V].
 Notation "x ∥ y" := (parallel_product x y) (at level 61, right associativity): eB_scope.
 
 
@@ -223,7 +223,7 @@ Theorem valid_relation: forall (U V: Type) (u: Ensemble U) (v: Ensemble V), (rel
 Proof.
 intros U V u v.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction H1; intuition.
+induction H1; auto.
 constructor; assumption.
 Qed.
 
@@ -233,16 +233,30 @@ Qed.
 Theorem valid_inverse: forall (U V: Type) (u: Ensemble U) (v: Ensemble V) (p: Ensemble (U*V)), In (relation u v) p -> (inverse p) = (Comprehension (fun C => match C with | (b,a) => (In (times v u) (b,a) /\ In p (a,b)) end)).
 Proof.
 intros U V u v p H.
-apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
-induction x; induction H.
-inversion H1 as [ a0 b0 H2 H0].
+apply Extensionality_Ensembles.
+unfold Same_set.
+unfold Included.
+split.
+intros x H1.
+induction x.
+induction H.
+inversion H1 as [a0 b0 H2 H0].
 compute in H.
 induction H.
-generalize (H (b,a) H3); intros H4.
+generalize (H (b,a) H2).
+intros H4.
 split.
-inversion H4; constructor; intuition.
+inversion H4.
+constructor.
+auto.
 assumption.
-induction x; induction H1; constructor; intuition.
+assumption.
+intros x H1.
+induction x.
+induction H.
+constructor.
+inversion H1.
+assumption.
 Qed.
 
 (**
@@ -256,16 +270,16 @@ repeat (induction H).
 repeat (induction H0).
 split.
 generalize (H (a,x) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 exists x.
 split; [ | assumption ].
 generalize (H (a,x) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 repeat (induction H).
 repeat (induction H0).
 induction H1.
 constructor.
-exists x0; intuition.
+exists x0; intuition idtac.
 Qed.
 
 (**
@@ -287,7 +301,7 @@ inversion H1.
 inversion H3.
 constructor.
 exists x0.
-intuition.
+auto.
 Qed.
 
 (**
@@ -299,13 +313,13 @@ Proof.
 intros U V u v r.
 split; intros.
 induction H as [ r H H0 ].
-split; [ intuition | ].
+split; [ auto | ].
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 destruct H1 as [ x H1 ].
 destruct H1 as [ b H1 ].
 do 2 (induction H); specialize (H (x,b) H1); inversion H; assumption.
 specialize (H0 x H1); constructor; assumption.
-constructor; [ intuition | ].
+constructor; [ intuition idtac | ].
 destruct H as [ H H0 ].
 rewrite <- H0; intros x H1; destruct H1; assumption.
 Qed.
@@ -319,13 +333,13 @@ Proof.
 intros U V u v r.
 split; intros.
 induction H as [ r H H0 ].
-split; [ intuition | ].
+split; [ auto | ].
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 destruct H1 as [ x H1 ].
 destruct H1 as [ a H1 ].
 do 2 (induction H); specialize (H (a,x) H1); inversion H; assumption.
 specialize (H0 x H1); constructor; assumption.
-constructor; [ intuition | ].
+constructor; [ intuition idtac | ].
 destruct H as [ H H0 ].
 rewrite <- H0; intros x H1; destruct H1; assumption.
 Qed.
@@ -338,8 +352,8 @@ Theorem valid_total_surjective_relation:  forall (U V: Type) (u: Ensemble U) (v:
 Proof.
 intros U V u v r.
 split.
-intros H; destruct H; intuition.
-intros; constructor; intuition.
+intros H; destruct H; auto.
+intros; constructor; intuition idtac.
 Qed.
 
 (**
@@ -355,14 +369,14 @@ repeat (induction H1).
 split.
 generalize (H (a,x) H1); generalize (H0 (x,c) H2).
 intros H3 H4; inversion H3; inversion H4.
-constructor; intuition.
-exists x; split; [ | intuition].
-generalize (H0 (x,c) H2); intros H3; inversion H3; intuition.
+constructor; auto.
+exists x; split; [ | auto].
+generalize (H0 (x,c) H2); intros H3; inversion H3; auto.
 induction x.
 induction H1 as [H2].
 inversion H1.
 constructor.
-exists x; intuition.
+exists x; intuition idtac.
 Qed.
 
 (**
@@ -373,10 +387,10 @@ Proof.
 intros U u.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 repeat (induction H1).
-split; intuition.
+split; auto.
 induction x.
 induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 
@@ -390,18 +404,18 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x; induction H1.
 constructor.
 exists x; split.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 assumption.
 induction H1.
 inversion H1.
 elim H2; intros H3 H4.
 replace a with x.
 constructor.
-intuition.
+auto.
 inversion H3.
 inversion H7.
-intuition.
-inversion H3; intuition.
+auto.
+inversion H3; auto.
 Qed.
 
 (**
@@ -415,17 +429,17 @@ induction x; induction H1.
 constructor.
 exists y; split.
 assumption.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 induction H1.
 inversion H1.
 elim H2; intros H3 H4.
 replace c with x.
 constructor.
-intuition.
+auto.
 inversion H4.
 inversion H7.
-intuition.
-inversion H4; intuition.
+auto.
+inversion H4; auto.
 Qed.
 
 (**
@@ -441,12 +455,12 @@ assumption.
 constructor.
 constructor.
 exists y; assumption.
-intuition.
+auto.
 induction H1.
 inversion H2.
 constructor.
 assumption.
-intuition.
+auto.
 Qed.
 
 (**
@@ -462,12 +476,12 @@ assumption.
 constructor.
 constructor.
 exists x; assumption.
-intuition.
+auto.
 induction H1.
 inversion H2.
 constructor.
 assumption.
-intuition.
+auto.
 Qed.
 
 (**
@@ -481,16 +495,16 @@ repeat (induction H).
 repeat (induction H0).
 split.
 generalize (H (x,b) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 exists x.
 split; [ | assumption ].
 generalize (H (x,b) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 repeat (induction H).
 repeat (induction H0).
 induction H1.
 constructor.
-exists x0; intuition.
+exists x0; intuition idtac.
 Qed.
 
 
@@ -503,9 +517,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -517,9 +531,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -531,9 +545,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -545,9 +559,9 @@ intros U V r s u t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction x.
 induction H1.
-split; intuition.
+split; auto.
 induction x; induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -564,11 +578,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 constructor.
 exists x.
-constructor; intuition.
+constructor; intuition idtac.
 inversion H1.
 inversion H2.
 inversion H4.
-constructor 1 with (x0); intuition.
+constructor 1 with (x0); auto.
 Qed.
 
 
@@ -583,13 +597,13 @@ intros S T s t q r H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 elim H1; intros H2; [ left | right ].
-constructor; intuition.
-intuition.
+constructor; intuition idtac.
+auto.
 induction H1.
 induction H1.
-constructor; left; intuition.
+constructor; left; auto.
 induction x.
-constructor; right; intuition.
+constructor; right; auto.
 Qed.
 
 (**
@@ -604,13 +618,13 @@ constructor.
 repeat (induction H); repeat (induction H0).
 generalize (H (x,y) H1); generalize (H0 (x,z) H2); intros H3 H4.
 inversion H3; inversion H4.
-constructor; intuition.
-constructor; intuition.
-intuition.
+constructor; auto.
+constructor; auto.
+auto.
 induction x.
 induction b.
 induction H1.
-constructor; intuition.
+constructor; intuition idtac.
 Qed.
 
 (**
@@ -626,9 +640,9 @@ inversion H3.
 constructor.
 constructor.
 constructor.
-constructor; intuition.
-intuition.
-constructor; intuition.
+constructor; auto.
+auto.
+constructor; auto.
 induction x.
 induction a.
 inversion H1.
@@ -638,14 +652,14 @@ constructor.
 constructor.
 inversion H5.
 inversion H10.
-intuition.
+auto.
 inversion H7.
-intuition.
+auto.
 inversion H5.
 inversion H10.
-intuition.
+auto.
 inversion H5.
-intuition.
+auto.
 Qed.
 
 (**
@@ -661,11 +675,11 @@ inversion H3.
 constructor.
 constructor.
 constructor.
-intuition.
-intuition.
+auto.
+auto.
 constructor.
-constructor; intuition.
-intuition.
+constructor; auto.
+auto.
 induction x.
 induction a.
 inversion H1.
@@ -674,14 +688,14 @@ constructor.
 constructor.
 constructor.
 inversion H5.
-intuition.
+auto.
 inversion H7.
 inversion H10.
-intuition.
+auto.
 inversion H5.
-intuition.
+auto.
 inversion H7.
-intuition.
+auto.
 Qed.
 
 (**
@@ -695,7 +709,7 @@ induction H1.
 constructor.
 constructor.
 exists x.
-split; [ | intuition ].
+split; [ | auto ].
 constructor.
 repeat (induction H).
 repeat (induction H0).
@@ -704,7 +718,7 @@ generalize (H0 (y,w) H2).
 intros H3 H4.
 inversion H3.
 inversion H4.
-repeat constructor; intuition.
+repeat constructor; auto.
 reflexivity.
 constructor.
 exists y.
@@ -715,7 +729,7 @@ generalize (H0 (y,w) H2).
 intros H3 H4.
 inversion H3.
 inversion H4.
-repeat constructor; intuition.
+repeat constructor; auto.
 induction x.
 induction a; induction b.
 induction H1.
@@ -725,12 +739,12 @@ inversion H2.
 inversion H4.
 inversion H7.
 constructor.
-replace a1 with x; [ intuition | ].
+replace a1 with x; [ intuition idtac | ].
 elim H9; intros H11.
-inversion H11; intuition.
-replace b1 with x0; [ intuition | ].
+inversion H11; auto.
+replace b1 with x0; [ intuition idtac | ].
 elim H10; intros H11.
-inversion H11; intuition.
+inversion H11; auto.
 Qed.
 
 (**
@@ -745,12 +759,12 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 constructor.
 repeat (induction H).
-generalize (H (x,y) (proj2 H1)); intros H2; inversion H2; intuition.
-exists x; intuition.
+generalize (H (x,y) (proj2 H1)); intros H2; inversion H2; auto.
+exists x; auto.
 induction H1.
 elim H2; intros x0 H4.
 constructor 1 with (x0).
-intuition.
+auto.
 Qed.
 
 (**
@@ -764,15 +778,15 @@ induction H1.
 split.
 elim H1; intros H2.
 repeat (induction H).
-generalize (H (x,y) (proj1 H2)); intuition.
+generalize (H (x,y) (proj1 H2)); auto.
 repeat (induction H0).
-generalize (H0 (x,y) H2); intuition.
-intuition.
+generalize (H0 (x,y) H2); auto.
+auto.
 induction x.
 induction H1.
 elim H2; intros.
-constructor; left; intuition.
-constructor; right; intuition.
+constructor; left; auto.
+constructor; right; auto.
 Qed.
 
 (**
@@ -782,11 +796,11 @@ Theorem valid_prj1_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj1(s
 intros S T s t .
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
-constructor; intuition.
+constructor; auto.
 induction x.
 induction a.
 induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -796,11 +810,11 @@ Theorem valid_prj2_2: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), prj2(s
 intros S T s t .
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
-constructor; intuition.
+constructor; auto.
 induction x.
 induction a.
 induction H1.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -817,11 +831,11 @@ generalize (H (x,z) H1).
 generalize (H0 (y,w) H2).
 intros H3 H4.
 inversion H3; inversion H4.
-repeat constructor; intuition.
+repeat constructor; auto.
 induction x.
 induction a; induction b.
 induction H1.
-constructor; intuition.
+constructor; intuition idtac.
 Qed.
 
 (**
@@ -839,7 +853,7 @@ intros x H0.
 induction x.
 inversion H0.
 generalize (H (b,a) H2); intros H4.
-inversion H4; constructor; intuition.
+inversion H4; constructor; auto.
 Qed.
 
 Theorem rel005: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (domain R) A.
@@ -850,7 +864,7 @@ intros x H0.
 repeat (induction H0).
 generalize (H (a,x) H0).
 intros H1; inversion H1.
-intuition.
+auto.
 Qed.
 
 Theorem rel006: forall (U V: Type) (A: Ensemble U) (B:Ensemble V) (R: Ensemble (U*V)), In (relation A B) R -> Included (range R) B.
@@ -861,7 +875,7 @@ intros x H0.
 repeat (induction H0).
 generalize (H (x,b) H0).
 intros H1; inversion H1.
-intuition.
+auto.
 Qed.
 
 (* TODO: well-foundedness. The following commented claims from bphox seem a bit rushed :-P

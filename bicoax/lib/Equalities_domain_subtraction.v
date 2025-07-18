@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,7 +19,7 @@
 
 Require Import Bchapter1.
 Require Import Bbasic.
-Require Import Classical_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bderived_constructs.
 Require Import Brelations.
 Require Import Bfunctions.
@@ -62,13 +62,13 @@ induction H.
 inversion H5.
 apply H7 with y.
 constructor; assumption.
-constructor; intuition.
-rewrite H5; intuition.
+constructor; intuition idtac.
+rewrite H5; intuition idtac.
 
 induction H0.
 constructor; [ assumption | ].
 intros H2; apply H1.
-compute; apply image_intro with x; intuition.
+compute; apply image_intro with x; auto.
 Qed.
 
 (**
@@ -83,15 +83,15 @@ induction H0.
 inversion H0.
 inversion H3.
 constructor; exists x0.
-split; [ | intuition ].
-constructor; intuition.
+split; [ | intuition idtac ].
+constructor; intuition idtac.
 
 induction H0.
 inversion H0.
 induction H1.
 inversion H1.
 constructor; [ | assumption ].
-constructor; exists x; intuition.
+constructor; exists x; auto.
 Qed.
 
 (**
@@ -210,7 +210,7 @@ induction H0.
 inversion H0.
 induction H3.
 constructor; left.
-split; [ constructor; intuition | ].
+split; [ constructor; intuition idtac | ].
 intros H5; apply (proj2 H3).
 induction H5.
 inversion H5.
@@ -360,7 +360,7 @@ induction H0.
 assumption.
 
 induction H0.
-constructor; intuition.
+constructor; [ auto with * | intuition idtac ].
 Qed.
 
 (**
@@ -454,7 +454,7 @@ induction H0.
 assert (~(In u x) \/ ~(In v x)).
 apply not_and_or.
 intros H2; apply H1.
-constructor; intuition.
+constructor; intuition idtac.
 induction H2.
 left; constructor; assumption.
 right; constructor; assumption.
@@ -480,7 +480,7 @@ induction H0.
 assert (~(In u x) \/ In v x).
 assert (~(In u x) \/ ~~(In v x)).
 apply not_and_or.
-intros H2; apply H1; constructor; intuition.
+intros H2; apply H1; constructor; intuition idtac.
 induction H2; [ left; assumption | right; apply NNPP; assumption ].
 induction H2.
 left; constructor; assumption.

@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -34,8 +34,8 @@ intros S T s t.
 intros x H.
 induction H.
 constructor.
-intuition.
-induction H0; intuition.
+auto.
+induction H0; auto.
 Qed.
 
 (**
@@ -47,8 +47,8 @@ intros S T s t.
 intros x H.
 induction H.
 constructor.
-intuition.
-induction H0; intuition.
+auto.
+induction H0; auto.
 Qed.
 
 (**
@@ -59,7 +59,7 @@ Proof.
 intros S T s t.
 intros x H.
 induction H.
-intuition.
+auto.
 Qed.
 
 (**
@@ -69,7 +69,7 @@ Theorem Inclusion_laws_04: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (
 Proof.
 intros S T s t.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -79,7 +79,7 @@ Theorem Inclusion_laws_05: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (
 Proof.
 intros S T s t.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -89,7 +89,7 @@ Theorem Inclusion_laws_06: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (
 Proof.
 intros S T s t.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -99,7 +99,7 @@ Theorem Inclusion_laws_07: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (
 Proof.
 intros S T s t.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -109,7 +109,7 @@ Theorem Inclusion_laws_08: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (
 Proof.
 intros S T s t.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -119,7 +119,7 @@ Theorem Inclusion_laws_09: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (
 Proof.
 intros S T s t.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -129,7 +129,7 @@ Theorem Inclusion_laws_10: forall (S T: Type) (s: Ensemble S) (t: Ensemble T), (
 Proof.
 intros S T s t.
 intros x H.
-induction H; intuition.
+induction H; auto.
 Qed.
 
 (**
@@ -143,7 +143,7 @@ induction H0; constructor.
 inversion H0.
 induction H4; induction H4.
 exists x.
-split; [ intuition | constructor; rewrite <- H1; intuition ].
+split; [ auto | constructor; rewrite <- H1; auto ].
 Qed.
 
 (**
@@ -157,7 +157,7 @@ induction H0; constructor.
 inversion H0.
 induction H5; induction H5.
 exists x.
-split; [ constructor; rewrite  H1; intuition | intuition ].
+split; [ constructor; rewrite  H1; auto | auto ].
 Qed.
 
 (**
@@ -168,7 +168,7 @@ Proof.
 intros S T s t u r H.
 intros x H0.
 induction H0.
-intuition.
+auto.
 Qed.
 
 (**
@@ -179,7 +179,7 @@ Proof.
 intros S T s t r v H.
 intros x H0.
 induction H0.
-intuition.
+auto.
 Qed.
 
 (**
@@ -190,7 +190,7 @@ Proof.
 intros S T s t u r H.
 intros x H0.
 induction H0.
-intuition.
+auto.
 Qed.
 
 (**
@@ -201,7 +201,7 @@ Proof.
 intros S T s t u r H.
 intros x H0.
 induction H0.
-intuition.
+auto.
 Qed.
 
 (**
@@ -215,7 +215,7 @@ induction H0.
 induction H0.
 induction H0.
 inversion H1.
-constructor; constructor; exists x; intuition.
+constructor; constructor; exists x; auto.
 Qed.
 
 (**
@@ -229,10 +229,10 @@ induction H0.
 inversion H0.
 induction H2.
 constructor; exists x0.
-split; [ intuition |  constructor; [ intuition | ]].
+split; [ intuition idtac |  constructor; [ intuition idtac | ]].
 intros H4; apply H1.
 rewrite <- H3; constructor.
-exists x0; intuition.
+exists x0; intuition idtac.
 Qed.
 
 (**
@@ -246,7 +246,7 @@ induction H0.
 inversion H0.
 induction H1.
 inversion H1.
-constructor; constructor; exists x; intuition.
+constructor; constructor; exists x; auto.
 Qed.
 
 (**
@@ -260,10 +260,10 @@ induction H0.
 inversion H0.
 induction H2.
 constructor; exists x0.
-split; [ constructor; [ intuition | ] | intuition ].
+split; [ constructor; [ intuition idtac | ] | intuition idtac ].
 intros H4; apply H1.
 rewrite <- H3; constructor.
-exists x0; intuition.
+exists x0; intuition idtac.
 Qed.
 
 (**
@@ -276,7 +276,7 @@ intros x H0.
 induction H0.
 induction H0.
 induction H0.
-constructor; compute; apply image_intro with x; intuition.
+constructor; compute; apply image_intro with x; auto.
 Qed.
 
 (**
@@ -293,7 +293,7 @@ compute; apply image_intro with x0.
 split; [ | assumption ].
 split; [ assumption | ].
 intros H5; apply H1.
-compute; apply image_intro with x0; intuition.
+compute; apply image_intro with x0; auto.
 Qed.
 
 (**
@@ -363,7 +363,7 @@ intros S T s t u p q H.
 intros x H0.
 induction H0.
 induction H0; inversion H1.
-constructor; compute; apply image_intro with x; intuition.
+constructor; compute; apply image_intro with x; auto.
 Qed.
 
 (**
@@ -376,10 +376,10 @@ intros x H0.
 induction H0.
 inversion H0.
 compute; apply image_intro with x0.
-split; [ intuition | ].
-split; [ intuition | ].
+split; [ intuition idtac | ].
+split; [ intuition idtac | ].
 intros H4; apply H1.
-compute; apply image_intro with x0; intuition.
+compute; apply image_intro with x0; intuition idtac.
 Qed.
 
 

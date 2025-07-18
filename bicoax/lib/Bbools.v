@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -18,7 +18,7 @@
 *)
 
 
-Require Import Bool.
+From Stdlib Require Import Bool.
 Require Import Bchapter2.
 	
 (* Wrt to the bphox library, "TRUE" is noted "true" (all lowercase), same goes for "false" *)
@@ -43,7 +43,7 @@ Theorem absurd_true_false1: forall (X: Prop), true = false -> X.
 Proof.
 intros.
 absurd (true = false).
-intuition.
+auto with *.
 assumption.
 Qed.
 
@@ -51,7 +51,7 @@ Theorem absurd_true_false2: forall (X: Prop), false = true -> X.
 Proof.
 intros.
 absurd (false = true).
-intuition.
+auto with *.
 assumption.
 Qed.
 

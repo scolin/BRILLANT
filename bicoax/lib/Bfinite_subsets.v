@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,7 +19,7 @@
 
 Require Import Bchapter2.
 Require Import Bfixpoints.
-Require Import Infinite_sets.
+From Stdlib Require Import Infinite_sets.
 
 (**
   * Finite subsets: definitions
@@ -35,7 +35,7 @@ Require Import Infinite_sets.
   *)
 Definition add (S: Type) (s: Ensemble S) :=
   lambda (times s (Power_set s)) (fun c => match c with | (u,x) => Union (Singleton u) x end).
-Implicit Arguments add [S].
+Arguments add [S].
 
 (* Genfin *)
 
@@ -44,7 +44,7 @@ Implicit Arguments add [S].
   *)
 Definition genfin (S: Type) (s: Ensemble S) :=
   lambda (Power_set (Power_set s)) (fun z => Union (Singleton (Empty_set S)) (image (add s) (times s z))).
-Implicit Arguments genfin [S].
+Arguments genfin [S].
 
 (** Just a small verification to check how this definition is used *)
 Theorem verif1_chapter3_section3:
@@ -76,18 +76,18 @@ constructor.
 exists ({= 3, 1 =}).
 constructor.
 constructor.
-intuition.
+auto with *.
 constructor.
-intuition.
+auto with *.
 reflexivity.
 exists H.
 symmetry.
 apply identifying_app.
 constructor.
 constructor.
-intuition.
-constructor; intuition.
-intuition.
+auto with *.
+constructor; auto with *.
+auto with *.
 Qed.
 
 (** Note/TODO: do some tactics for exists, app and lambda *)
@@ -96,14 +96,14 @@ Qed.
   Finite, BBook: section 3.3, p.141, array 3, row 1
   *)
 Definition Power_finite (S:Type) (s: Ensemble S) := Approximant S s.
-Implicit Arguments Power_finite [S].
+Arguments Power_finite [S].
 Notation "'FIN' ( x )" := (Power_finite x) (at level 6, no associativity): eB_scope.
 
 (**
   Finite1, BBook: section 3.3, p.141, array 3, row 2
   *)
 Definition Power_finite1 (U:Type) (A: Ensemble U) := Subtract (Ensemble U) (Power_finite A) (Empty_set U).
-Implicit Arguments Power_finite1 [U].
+Arguments Power_finite1 [U].
 Notation "'FIN1' ( x )" := (Power_finite1 x) (at level 6, no associativity): eB_scope.
 
 (**
@@ -165,7 +165,7 @@ symmetry; apply identifying_app.
 constructor.
 inversion H0.
 inversion H1.
-rewrite <- H3; intuition.
+rewrite <- H3; auto.
 reflexivity.
 rewrite H2.
 intros z H3.
@@ -184,7 +184,7 @@ constructor.
 inversion x0; inversion H0.
 rewrite <- H10; assumption.
 reflexivity.
-rewrite H5; left; intuition.
+rewrite H5; left; auto with *.
 constructor.
 constructor.
 red; intros; contradiction.
@@ -224,7 +224,7 @@ constructor.
 assert (In b a \/ ~(In b a)); [ apply classic | ].
 induction H15.
 assert (Union b (Singleton a) = Union (Singleton a) b).
-intuition.
+auto with *.
 assert (x0 = b).
 rewrite H14.
 rewrite <- H16; apply absorption_4.
@@ -281,10 +281,10 @@ assert (app (genfin s) y x = (Union (Singleton (Empty_set S)) (image (add s) (ti
 symmetry; apply identifying_app.
 constructor.
 induction H1.
-inversion x; rewrite <- H2; intuition.
+inversion x; rewrite <- H2; auto.
 reflexivity.
 rewrite H2.
-left; intuition.
+left; auto with *.
 
 constructor; constructor.
 intros.
@@ -294,14 +294,14 @@ assert (app (genfin s) y x0 = (Union (Singleton (Empty_set S)) (image (add s) (t
 symmetry; apply identifying_app.
 constructor.
 induction H1.
-inversion x0; rewrite <- H4; intuition.
+inversion x0; rewrite <- H4; auto.
 reflexivity.
 rewrite H4.
 right.
 red; apply image_intro with (x,A).
 split.
 constructor.
-apply H0; right; intuition.
+apply H0; right; auto with *.
 assert (Included A s).
 red; intros; apply H0.
 left; assumption.
@@ -312,7 +312,7 @@ apply H7.
 exists x0; assumption.
 constructor.
 constructor.
-apply H0; right; intuition.
+apply H0; right; auto with *.
 constructor; red; intros; apply H0.
 left; assumption.
 apply Extensionality_Ensembles; split.
@@ -351,13 +351,13 @@ red; intros.
 induction H.
 constructor.
 apply Power_finite_included_Bfinite; assumption.
-intuition.
+auto.
 
 red; intros.
 induction H.
 constructor.
 apply Bfinite_included_Power_finite; assumption.
-intuition.
+auto.
 Qed.
 
 (**
@@ -450,7 +450,7 @@ red; intros z H3; apply H0.
 left; assumption.
 apply IHFinite; red; intros z H3; apply H0.
 left; assumption.
-apply H0; right; intuition.
+apply H0; right; auto with *.
 Qed.
 
 (**
@@ -524,7 +524,7 @@ red; intros z H8.
 inversion H8.
 induction H9.
 inversion H9.
-red; apply image_intro with x1; intuition.
+red; apply image_intro with x1; auto.
 induction H10.
 induction H12.
 assert (y = x0).
@@ -550,21 +550,21 @@ inversion H8.
 induction H9.
 inversion H9.
 left.
-red; apply image_intro with x1; intuition.
+red; apply image_intro with x1; auto.
 induction H12.
 right.
 induction H.
 assert (z=x0).
 apply H12 with x; assumption.
-rewrite H14; intuition.
+rewrite H14; auto with *.
 red; intros z H8.
 inversion H8.
 inversion H9.
 red; apply image_intro with x2.
-split; [ left | ]; intuition.
+split; [ left | ]; intuition idtac.
 induction H9.
 red; apply image_intro with x.
-split; [ right; intuition | assumption ].
+split; [ right; auto with * | assumption ].
 rewrite H8.
 right.
 assert (Included A s).
@@ -580,7 +580,7 @@ red; intros z H4.
 inversion H4.
 induction H5.
 inversion H5.
-red; apply image_intro with x0; intuition.
+red; apply image_intro with x0; auto.
 induction H8.
 absurd (In (domain f) x).
 assumption.

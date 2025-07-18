@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,13 +19,13 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Classical_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bgeneralized_union_inter.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_ensembles.
-Require Import Arith.
+From Stdlib Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Minimum: definitions
@@ -115,7 +115,7 @@ assert (exists k, In bbN k /\ In s k).
 assert (Inhabited (Ensemble BIG_type) s).
 apply not_empty_Inhabited.
 induction H.
-intuition.
+auto with *.
 induction H0.
 exists x.
 split.
@@ -134,7 +134,7 @@ assert (bbN_le (bbN_of_nat (S (nat_of_bbN x))) (bbN_of_nat (nat_of_bbN x))).
 rewrite bbN_of_nat_of_bbN; [ assumption | ].
 inversion H0; assumption.
 generalize (valid_nat_le_r _ _ H6).
-apply le_Sn_n.
+apply Nat.nle_succ_diag_l.
 Qed.
 
 (**
@@ -175,9 +175,9 @@ apply bbN_of_nat_in_bbN.
 apply bbN_min_is_minimal.
 assumption.
 rewrite (proj2 H0).
-rewrite bbN_of_nat_of_bbN; [  intuition | ].
+rewrite bbN_of_nat_of_bbN; [ intuition idtac | ].
 induction H; induction H.
-apply H; intuition.
+apply H; intuition idtac.
 Qed.
 
 Theorem valid_bbN_min: forall (s: Ensemble (Ensemble BIG_type)), In (Power_set1 bbN) s ->
@@ -207,7 +207,7 @@ intros.
 induction H0.
 induction H0.
 induction H0.
-apply le_antisym.
+apply Nat.le_antisymm.
 rewrite H2.
 assert (In bbN x).
 induction H; induction H.
@@ -296,8 +296,8 @@ apply GenIntersection_Doubleton.
 rewrite valid_Ensemble_bbN_of_nat_Union.
 apply Extensionality_Ensembles; split; red; intros.
 induction H1; induction H1.
-left; apply valid_Ensemble_nat_belonging_l; intuition.
-right; apply valid_Ensemble_nat_belonging_l; intuition.
+left; apply valid_Ensemble_nat_belonging_l; auto with *.
+right; apply valid_Ensemble_nat_belonging_l; auto with *.
 induction H1.
 left; rewrite valid_Ensemble_bbN_of_nat_singleton; assumption.
 right; rewrite valid_Ensemble_bbN_of_nat_singleton; assumption.
@@ -320,7 +320,7 @@ Theorem Bmin_doubleton2: forall (a b:nat), b <= a -> Bmin {= a, b =} = b.
 Proof.
 intros a b H.
 assert ( {= a, b =} = {= b, a =} ).
-intuition.
+auto with *.
 rewrite H0.
 apply Bmin_doubleton1; assumption.
 Qed.
@@ -352,8 +352,8 @@ induction H.
 intros H2; apply H1.
 assert (a = (Empty_set nat)).
 apply Ensemble_bbN_of_nat_injective; assumption.
-intuition.
-intros H2; apply H1; induction H2; intuition.
+auto with *.
+intros H2; apply H1; induction H2; auto.
 constructor.
 constructor; red; intros; constructor; red; intros; constructor.
 assert (~((Ensemble_bbN_of_nat b) = (Empty_set _))).
@@ -362,8 +362,8 @@ induction H0.
 intros H2; apply H1.
 assert (b = (Empty_set nat)).
 apply Ensemble_bbN_of_nat_injective; assumption.
-intuition.
-intros H2; apply H1; induction H2; intuition.
+auto with *.
+intros H2; apply H1; induction H2; auto.
 rewrite valid_Ensemble_bbN_of_nat_Union.
 rewrite <- valid_Ensemble_bbN_of_nat_singleton.
 rewrite <- valid_Ensemble_bbN_of_nat_singleton.
@@ -399,7 +399,7 @@ red; intros; constructor.
 intros H0.
 assert ((Singleton x) <> (Empty_set nat)).
 apply Inhabited_not_empty.
-apply Inhabited_intro with (x := x); intuition.
+apply Inhabited_intro with (x := x); auto with *.
 induction H0.
 apply H1; reflexivity.
 replace (Bmin (Singleton x)) with x.
@@ -411,7 +411,7 @@ Qed.
   * Strong induction principle
   *)
 
-Require Import Wf_nat.
+From Stdlib Require Import Wf_nat.
 
 (** Now the strong induction principle is terribly easy to prove :-) *)
 
@@ -511,7 +511,7 @@ unfold bbN_lt in H10.
 induction H10.
 unfold bbN_le in H12.
 assert ((bbN_min z) = x).
-apply Extensionality_Ensembles; split; intuition.
+apply Extensionality_Ensembles; split; auto.
 symmetry in H14; contradiction.
 intros.
 apply bbN_min_is_minimal; assumption.

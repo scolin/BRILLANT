@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -38,7 +38,7 @@ intros x H0.
 induction H0.
 generalize (H (a,b) H0).
 intros.
-inversion H1; constructor; intuition.
+inversion H1; constructor; auto.
 Qed.
 
 (**
@@ -50,10 +50,10 @@ intros S T s t r H.
 repeat (induction H).
 constructor.
 apply Membership_laws_01.
-constructor; constructor; intuition.
+constructor; constructor; auto.
 intros.
 inversion H2; inversion H3.
-apply H0 with x; intuition.
+apply H0 with x; auto.
 Qed.
 
 (**
@@ -63,12 +63,12 @@ Theorem Membership_laws_03: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (
 Proof.
 intros S T s t f H.
 constructor.
-apply Membership_laws_02; intuition.
+apply Membership_laws_02; auto.
 induction H.
 induction H.
 intros.
 inversion H2; inversion H3.
-apply H1 with y; intuition.
+apply H1 with y; auto.
 Qed.
 
 Theorem Membership_laws_04_bis: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (f: Ensemble (S*T)), (f ∈ (s ↣ t)) ⇒(f∼ ∈ (t ⤗ s)).
@@ -78,7 +78,7 @@ constructor.
 induction H.
 apply Membership_laws_03; assumption.
 constructor.
-apply Membership_laws_02; induction H; intuition.
+apply Membership_laws_02; induction H; auto.
 intros y H0.
 induction H as [ f H H1 ].
 induction H as [ f H H2 ].
@@ -97,7 +97,7 @@ constructor.
 induction H.
 constructor.
 induction H0.
-apply Membership_laws_02; intuition.
+apply Membership_laws_02; auto.
 induction H0.
 induction H1.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H3.
@@ -108,11 +108,11 @@ induction H1.
 induction H1.
 induction H1.
 generalize (H1 (x,a) H5); intros H8.
-inversion H8; intuition.
+inversion H8; auto.
 constructor.
 generalize (H2 x H3); intros H4.
 induction H4.
-exists x0; constructor; intuition.
+exists x0; constructor; auto.
 apply Membership_laws_04_bis.
 constructor.
 destruct H; assumption.
@@ -131,7 +131,7 @@ intros x H0.
 induction H0.
 induction H0.
 generalize (H (a,x) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 Qed.
 
 (**
@@ -145,7 +145,7 @@ intros x H0.
 induction H0.
 induction H0.
 generalize (H (x,b) H0); intros H1.
-inversion H1; intuition.
+inversion H1; auto.
 Qed.
 
 (**
@@ -165,7 +165,7 @@ induction H1.
 generalize (H (a,x) H1); intros H3.
 generalize (H0 (x,c) H2); intros H4.
 inversion H3; inversion H4.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -178,16 +178,16 @@ induction H.
 induction H.
 induction H0.
 constructor.
-apply Membership_laws_07 with t; intuition.
+apply Membership_laws_07 with t; auto.
 intros x y H3 z H4.
 inversion H3; inversion H4.
 inversion H6.
 inversion H9.
 assert (x0=x1).
-apply H1 with x; intuition.
+apply H1 with x; intuition idtac.
 apply H2 with x0.
-intuition.
-rewrite H13; intuition.
+intuition idtac.
+rewrite H13; intuition idtac.
 Qed.
 
 (**
@@ -200,15 +200,15 @@ induction H.
 induction H.
 induction H0.
 constructor.
-apply Membership_laws_08 with t; intuition.
+apply Membership_laws_08 with t; auto.
 intros x z y H3 H4.
 inversion H3; inversion H4.
 inversion H6; inversion H9.
 assert (x0=x1).
-apply H2 with y; intuition.
+apply H2 with y; intuition idtac.
 apply H1 with x0.
-intuition.
-rewrite H13; intuition.
+intuition idtac.
+rewrite H13; intuition idtac.
 Qed.
 
 (**
@@ -221,7 +221,7 @@ induction H.
 induction H.
 induction H0.
 constructor.
-apply Membership_laws_08 with t; intuition.
+apply Membership_laws_08 with t; auto.
 intros y H3.
 generalize (H2 y H3); intros H4.
 induction H4.
@@ -233,7 +233,7 @@ inversion H11.
 exists x0.
 constructor.
 exists x.
-intuition.
+auto.
 Qed.
 
 (**
@@ -246,9 +246,9 @@ Proof.
 intros S T U s t u f g H.
 induction H.
 constructor.
-apply Membership_laws_08 with t; intuition.
-induction H; induction H; intuition.
-induction H0; intuition.
+apply Membership_laws_08 with t; auto.
+induction H; induction H; auto.
+induction H0; auto.
 induction H; induction H.
 induction H1.
 induction H0.
@@ -260,16 +260,16 @@ inversion H2.
 inversion H6.
 inversion H8.
 constructor.
-exists x1; intuition.
+exists x1; intuition idtac.
 constructor.
 assert (In (partial_function s t) f /\ In (domain f) x).
-rewrite H2; intuition.
+rewrite H2; auto.
 assert (In t (app f x H6)).
 apply application_in_codomain.
 assert (In (domain f0) (app f x H6)).
 induction H4; assumption.
 assert (In (partial_function t u) f0 /\ In (domain f0) (app f x H6)).
-intuition.
+auto.
 exists (app f0 (app f x H6) H9).
 constructor.
 exists (app f x H6).
@@ -289,13 +289,13 @@ constructor.
 induction H.
 induction H1.
 induction H0.
-apply Membership_laws_11 with t; intuition.
-constructor; intuition.
+apply Membership_laws_11 with t; intuition idtac.
+constructor; auto.
 apply Membership_laws_09 with t.
 induction H.
 induction H0.
 induction H1.
-intuition.
+auto.
 Qed.
 
 (**
@@ -308,9 +308,9 @@ induction H.
 constructor.
 apply Membership_laws_11 with t.
 induction H0.
-intuition.
+auto.
 apply Membership_laws_10 with t.
-induction H; induction H0; intuition.
+induction H; induction H0; auto.
 Qed.
 
 (**
@@ -324,16 +324,16 @@ constructor.
 apply Membership_laws_11 with t.
 induction H; induction H0.
 induction H1.
-split; [ constructor; intuition | intuition ].
+split; [ constructor; auto | auto ].
 constructor.
 apply Membership_laws_09 with t.
 induction H; induction H0.
 induction H1; induction H2.
-intuition.
+auto.
 apply Membership_laws_10 with t.
 induction H; induction H0.
 induction H1; induction H2.
-intuition.
+auto.
 Qed.
 
 (**
@@ -346,40 +346,40 @@ assert (In (relation s s) (id(s)) ).
 constructor.
 constructor.
 intros x H.
-induction H; intuition.
+induction H; auto.
 assert (In (partial_function s s) (id(s))).
 constructor.
-intuition.
+auto.
 intros.
 inversion H0.
 inversion H1.
 rewrite <- H9; rewrite <- H5; reflexivity.
 constructor.
 constructor.
-intuition.
+auto.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
 induction H1.
 inversion H1.
-inversion H4; intuition.
+inversion H4; auto.
 constructor.
 exists x.
 constructor.
-constructor; intuition.
+constructor; auto.
 reflexivity.
 constructor.
 constructor.
-intuition.
+auto.
 intros.
 inversion H1.
 inversion H2.
-rewrite H6; rewrite H10; intuition.
+rewrite H6; rewrite H10; auto.
 constructor.
-intuition.
+auto.
 intros.
 exists y.
 constructor.
-constructor; intuition.
+constructor; auto.
 reflexivity.
 Qed.
 
@@ -394,11 +394,11 @@ constructor.
 intros x H0.
 induction H.
 induction H0.
-constructor; [ intuition | ].
+constructor; [ auto | ].
 induction H1.
 induction H1.
 generalize (H1 (x,y) H0).
-intros H3; inversion H3; intuition.
+intros H3; inversion H3; auto.
 Qed.
 
 (**
@@ -412,11 +412,11 @@ constructor.
 intros x H0.
 induction H.
 induction H0.
-constructor; [ | intuition ].
+constructor; [ | auto ].
 induction H.
 induction H.
 generalize (H (x,y) H0).
-intros H3; inversion H3; intuition.
+intros H3; inversion H3; auto.
 Qed.
 
 (**
@@ -434,7 +434,7 @@ induction H1.
 induction H1.
 generalize (H1 (x,y) H0).
 intros H3; inversion H3.
-constructor; intuition.
+constructor; auto with *.
 Qed.
 
 (**
@@ -452,7 +452,7 @@ induction H.
 induction H.
 generalize (H (x,y) H0).
 intros H3; inversion H3.
-constructor; intuition.
+constructor; auto with *.
 Qed.
 
 (**
@@ -466,7 +466,7 @@ intros x H1.
 induction H1.
 induction H1.
 repeat (induction H).
-generalize (H (x,y) H2); intros H3; inversion H3; intuition.
+generalize (H (x,y) H2); intros H3; inversion H3; auto.
 Qed.
 
 (**
@@ -483,9 +483,9 @@ induction H1.
 induction H1.
 induction H1.
 repeat (induction H).
-apply H; intuition.
+apply H; auto.
 repeat (induction H0).
-apply H0; intuition.
+apply H0; auto.
 Qed.
 
 (**
@@ -497,25 +497,25 @@ intros S T s t f g H.
 induction H.
 constructor.
 apply Membership_laws_21.
-induction H; induction H0; intuition.
+induction H; induction H0; auto.
 intros.
 inversion H1.
 induction H4.
 inversion H2.
 induction H7.
 induction H.
-apply H9 with x; intuition.
+apply H9 with x; intuition idtac.
 absurd (In (domain g) x).
-intuition.
+intuition auto.
 constructor.
-exists z; intuition.
+exists z; auto.
 inversion H2.
 induction H7.
 absurd (In (domain g) x).
-intuition.
-constructor; exists y; intuition.
+intuition auto.
+constructor; exists y; auto.
 induction H0.
-apply H9 with x; intuition.
+apply H9 with x; auto.
 Qed.
 
 (**
@@ -527,42 +527,42 @@ intros S T s t f g H.
 decompose [and] H; clear H.
 constructor.
 apply Membership_laws_22.
-induction H2; induction H3; intuition.
+induction H2; induction H3; auto.
 intros.
 inversion H.
 induction H5.
 inversion H0.
 induction H8.
 induction H2.
-apply H10 with y; intuition.
+apply H10 with y; intuition idtac.
 assert (Same_set T (Intersection (range g) (range (domain_subtraction f (domain g)))) (Empty_set T)).
-rewrite H1; intuition.
+rewrite H1; intuition auto with *.
 induction H10.
 unfold Included in H10, H11.
 assert (In (Intersection (range g) (range (domain_subtraction f (domain g)))) y).
 constructor.
 constructor.
-exists z; intuition.
+exists z; auto.
 constructor.
 exists x.
-constructor; intuition.
+constructor; intuition idtac.
 generalize (H10 y H12); contradiction.
 inversion H0.
 induction H8.
 assert (Same_set T (Intersection (range g) (range (domain_subtraction f (domain g)))) (Empty_set T)).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H10.
 unfold Included in H10, H11.
 assert (In (Intersection (range g) (range (domain_subtraction f (domain g)))) y).
 constructor.
 constructor.
-exists x; intuition.
+exists x; auto.
 constructor.
 exists z.
-constructor; intuition.
+constructor; intuition idtac.
 generalize (H10 y H12); contradiction.
 induction H3.
-apply H10 with y; intuition.
+apply H10 with y; auto.
 Qed.
 
 (**
@@ -574,14 +574,14 @@ intros S T s t f g H.
 induction H.
 constructor.
 apply Membership_laws_22.
-induction H0; intuition.
+induction H0; auto.
 intros.
 induction H0.
 generalize (H2 y H1); intros H3.
 induction H3.
 exists x.
 constructor.
-right; intuition.
+right; auto.
 Qed.
 
 (**
@@ -593,7 +593,7 @@ intros S T s t f g H.
 induction H.
 constructor.
 apply Membership_laws_22.
-induction H0; intuition.
+induction H0; auto.
 induction H0.
 induction H1.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
@@ -607,13 +607,13 @@ generalize (H (a,x) (proj1 H3)).
 intros.
 inversion H6.
 induction H3; contradiction.
-exists x; intuition.
+exists x; auto.
 induction H1.
 induction H1.
 constructor.
 exists x.
 constructor.
-right; intuition.
+right; auto.
 Qed.
 
 (**
@@ -627,7 +627,7 @@ intros S T s t f g H.
 induction H.
 constructor.
 apply Membership_laws_22.
-induction H; intuition.
+induction H; auto.
 induction H.
 induction H1.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
@@ -636,14 +636,14 @@ induction H1.
 inversion H1.
 constructor.
 induction H3.
-exists x; intuition.
+exists x; intuition idtac.
 repeat (induction H0).
 generalize (H0 (a,x) H3).
 intros.
 inversion H6.
 induction H9.
 induction H9.
-exists x1; intuition.
+exists x1; auto.
 induction H1.
 induction H1.
 constructor.
@@ -651,13 +651,13 @@ assert (In (domain g) a \/ ~(In (domain g) a)).
 apply classic.
 induction H2.
 assert (In (partial_function (domain f) t) g /\ In (domain g) a).
-intuition.
+auto.
 exists (app g a H3).
 constructor.
 right; apply app_trivial_property.
 exists x.
 constructor.
-left; intuition.
+left; auto.
 Qed.
 
 (**
@@ -669,9 +669,9 @@ intros S T s t f g H.
 induction H.
 constructor.
 apply Membership_laws_25.
-induction H0; intuition.
+induction H0; auto.
 apply Membership_laws_24.
-induction H0; intuition.
+induction H0; auto.
 Qed.
 
 (**
@@ -691,7 +691,7 @@ repeat (induction H); repeat (induction H0).
 generalize (H (x,y) H1); intros.
 generalize (H0 (x,z) H2); intros.
 inversion H3; inversion H4.
-constructor; [ intuition | constructor; intuition ].
+constructor; [ auto | constructor; auto ].
 Qed.
 
 (**
@@ -703,7 +703,7 @@ intros S T U s t u p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_28; intuition.
+apply Membership_laws_28; auto.
 induction H.
 induction H; induction H0.
 intros.
@@ -711,9 +711,9 @@ inversion H3.
 inversion H4.
 apply injective_projections.
 compute.
-apply H1 with x; intuition.
+apply H1 with x; auto.
 compute.
-apply H2 with x; intuition.
+apply H2 with x; auto.
 Qed.
 
 (**
@@ -725,19 +725,19 @@ intros S T U s t u p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_29; intuition.
+apply Membership_laws_29; auto.
 induction H.
 induction H; induction H0.
 intros.
 inversion H3.
 inversion H4.
 assert ( (y0, z0) = (y1, z1)).
-rewrite H6; rewrite H10; intuition.
+rewrite H6; rewrite H10; auto.
 assert (y0 = y1 /\ z0 = z1).
-injection H13; intuition.
+injection H13; auto.
 apply H2 with z1.
-rewrite <- (proj2 H14); intuition.
-intuition.
+rewrite <- (proj2 H14); auto.
+auto.
 Qed.
 
 (**
@@ -749,7 +749,7 @@ intros S T U s t u p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_29; intuition.
+apply Membership_laws_29; auto.
 induction H.
 induction H; induction H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H3.
@@ -758,15 +758,15 @@ induction H3.
 induction H1.
 inversion H3.
 constructor.
-exists y; intuition.
+exists y; auto.
 induction H1.
 constructor.
-assert (In (domain f0) x); [ rewrite H2; intuition | ].
+assert (In (domain f0) x); [ rewrite H2; auto | ].
 induction H3.
 induction H1.
 induction H3; induction H1.
 exists (x, x0).
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -778,10 +778,10 @@ intros S T U s t u p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_31; intuition.
+apply Membership_laws_31; auto.
 induction H.
 induction H; induction H0.
-apply Membership_laws_30; intuition.
+apply Membership_laws_30; auto.
 Qed.
 
 (**
@@ -826,7 +826,7 @@ constructor.
 constructor.
 constructor; intros x H.
 induction H.
-intuition.
+auto.
 intros x y H z H0.
 induction x.
 inversion H.
@@ -839,12 +839,12 @@ induction H.
 inversion H.
 inversion H2.
 inversion H7.
-intuition.
+auto.
 induction H3.
 constructor.
 exists a.
 constructor; [ | reflexivity ].
-constructor; [ constructor; intuition | intuition ].
+constructor; [ constructor; auto | auto ].
 Qed.
 
 (**
@@ -858,7 +858,7 @@ constructor.
 constructor.
 constructor; intros x H.
 induction H.
-intuition.
+auto.
 intros x y H z H0.
 induction x.
 inversion H.
@@ -871,12 +871,12 @@ induction H.
 inversion H.
 inversion H2.
 inversion H7.
-intuition.
+auto.
 induction H3.
 constructor.
 exists b.
 constructor; [ | reflexivity ].
-constructor; [ constructor; intuition | intuition ].
+constructor; [ constructor; auto | auto ].
 Qed.
 
 (**
@@ -897,7 +897,7 @@ repeat (induction H); repeat (induction H0).
 generalize (H (x,z) H1); intros.
 generalize (H0 (y,w) H2); intros.
 inversion H3; inversion H4.
-constructor; [ constructor; intuition | constructor; intuition ].
+constructor; [ constructor; auto | constructor; auto ].
 Qed.
 
 (**
@@ -909,7 +909,7 @@ intros S T U V s t u v p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_37; intuition.
+apply Membership_laws_37; auto.
 induction H.
 induction H; induction H0.
 intros.
@@ -919,8 +919,8 @@ induction z.
 inversion H3.
 inversion H4.
 apply injective_projections; compute.
-apply H1 with a; intuition.
-apply H2 with b; intuition.
+apply H1 with a; auto.
+apply H2 with b; auto.
 Qed.
 
 (**
@@ -932,7 +932,7 @@ intros S T U V s t u v p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_38; intuition.
+apply Membership_laws_38; auto.
 induction H.
 induction H; induction H0.
 intros.
@@ -940,8 +940,8 @@ induction x; induction y; induction z.
 inversion H3.
 inversion H4.
 apply injective_projections; compute.
-apply H1 with a0; intuition.
-apply H2 with b0; intuition.
+apply H1 with a0; auto.
+apply H2 with b0; auto.
 Qed.
 
 (**
@@ -953,7 +953,7 @@ intros S T U V s t u v p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_38; intuition.
+apply Membership_laws_38; auto.
 induction H.
 induction H; induction H0.
 intros.
@@ -963,7 +963,7 @@ generalize (H1 a0 H3); intros.
 generalize (H2 b0 H4); intros.
 inversion H5; inversion H6.
 exists (x,x0).
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -975,7 +975,7 @@ intros S T U V s t u v p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_38; intuition.
+apply Membership_laws_38; auto.
 induction H.
 induction H; induction H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H3.
@@ -986,16 +986,16 @@ induction H2.
 inversion H3.
 constructor.
 constructor.
-exists z; intuition.
+exists z; auto.
 constructor.
-exists w; intuition.
+exists w; auto.
 induction H1.
 induction H2.
 constructor.
 induction H3.
 induction H1; induction H2.
 induction H1; induction H2.
-exists (x,x0); constructor; intuition.
+exists (x,x0); constructor; auto.
 Qed.
 
 (**
@@ -1007,10 +1007,10 @@ intros S T U V s t u v p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_41; intuition.
+apply Membership_laws_41; auto.
 induction H.
 induction H; induction H0.
-apply Membership_laws_39; intuition.
+apply Membership_laws_39; auto.
 Qed.
 
 (**
@@ -1022,10 +1022,10 @@ intros S T U V s t u v p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_41; intuition.
+apply Membership_laws_41; auto.
 induction H.
 induction H; induction H0.
-apply Membership_laws_40; intuition.
+apply Membership_laws_40; auto.
 Qed.
 
 (**
@@ -1037,13 +1037,13 @@ intros S T U V s t u v p q H.
 constructor.
 induction H.
 induction H; induction H0.
-apply Membership_laws_41; intuition.
+apply Membership_laws_41; auto.
 induction H.
 induction H; induction H0.
 induction H1; induction H2.
 constructor.
-apply Membership_laws_39; intuition.
-apply Membership_laws_40; intuition.
+apply Membership_laws_39; auto.
+apply Membership_laws_40; auto.
 Qed.
 
 (**
@@ -1059,36 +1059,36 @@ constructor.
 intros x H4.
 induction H4.
 repeat (induction H2).
-apply H2; intuition.
+apply H2; auto.
 repeat (induction H3).
-apply H3; intuition.
+apply H3; auto.
 intros.
 assert (Same_set (S*T) (domain_restriction f (domain g)) (domain_restriction g (domain f))).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H5.
 inversion H0.
 inversion H4.
 induction H2.
-apply H11 with x; intuition.
+apply H11 with x; auto.
 assert (In (domain_restriction g (domain f)) (x,z)).
 constructor.
-intuition.
-constructor; exists y; intuition.
+auto.
+constructor; exists y; auto.
 generalize (H6 (x,z) H11); intros.
 inversion H12.
 induction H2.
-apply H17 with x; intuition.
+apply H17 with x; auto.
 inversion H4.
 assert (In (domain_restriction g (domain f)) (x,y)).
 constructor.
-intuition.
-constructor; exists z; intuition.
+auto.
+constructor; exists z; auto.
 generalize (H6 (x,y) H11); intros.
 inversion H12.
 induction H2.
-apply H17 with x; intuition.
+apply H17 with x; auto.
 induction H3.
-apply H11 with x; intuition.
+apply H11 with x; auto.
 Qed.
 
 (**
@@ -1100,34 +1100,34 @@ intros S T s t f g H.
 decompose [and] H.
 constructor.
 induction H0; induction H4.
-apply Membership_laws_45; intuition.
+apply Membership_laws_45; auto.
 intros.
 assert (Same_set (S*T) (range_restriction f (range g)) (range_restriction g (range f))).
-rewrite H1; intuition.
+rewrite H1; auto with *.
 induction H6.
 inversion H2.
 inversion H5.
 induction H0.
-apply H12 with y; intuition.
+apply H12 with y; auto.
 assert (In (range_restriction g (range f)) (z,y)).
 constructor.
-intuition.
-constructor; exists x; intuition.
+auto.
+constructor; exists x; auto.
 generalize (H7 (z,y) H12); intros.
 inversion H13.
 induction H0.
-apply H18 with y; intuition.
+apply H18 with y; auto.
 inversion H5.
 assert (In (range_restriction g (range f)) (x,y)).
 constructor.
-intuition.
-constructor; exists z; intuition.
+auto.
+constructor; exists z; auto.
 generalize (H7 (x,y) H12); intros.
 inversion H13.
 induction H0.
-apply H18 with y; intuition.
+apply H18 with y; auto.
 induction H4.
-apply H12 with y; intuition.
+apply H12 with y; auto.
 Qed.
 
 (**
@@ -1143,11 +1143,11 @@ constructor.
 intros x H2.
 induction H2.
 repeat (induction H1).
-apply H1; intuition.
+apply H1; auto.
 intros.
 inversion H2; inversion H3.
 induction H0.
-apply H10 with x; intuition.
+apply H10 with x; auto.
 Qed.
 
 (**
@@ -1159,11 +1159,11 @@ intros S T s t f g H.
 decompose [and] H.
 constructor.
 induction H0.
-apply Membership_laws_47; intuition.
+apply Membership_laws_47; auto.
 intros.
 inversion H2; inversion H3.
 induction H0.
-eapply H10 with y; intuition.
+eapply H10 with y; auto.
 Qed.
 
 (**
@@ -1180,16 +1180,16 @@ constructor.
 intros x H2.
 induction H2.
 repeat (induction H0).
-apply H0; intuition.
+apply H0; auto.
 intros.
 inversion H2; inversion H3.
 induction H0.
 induction H0.
-apply H9 with x; intuition.
+apply H9 with x; auto.
 intros.
 inversion H2; inversion H3.
 induction H0.
-apply H8 with y; intuition.
+apply H8 with y; auto.
 Qed.
 
 (**
@@ -1204,7 +1204,7 @@ constructor.
 constructor.
 intros f H1.
 induction H1.
-constructor; intuition.
+constructor; auto.
 intros.
 inversion H1.
 inversion H2.

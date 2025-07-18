@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,13 +19,13 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Classical_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bfinite_subsets.
 Require Import Bintegers_basics.
 Require Import Bintegers_min.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 
-Open Local Scope Z_scope.
+Open Scope Z_scope.
 
 (**
   * Maximum: definitions
@@ -44,12 +44,12 @@ intros s x H H0.
 unfold Bmax; apply iota_ind_weak.
 intros.
 destruct H1.
-apply Zge_antisym; intuition.
+apply Zge_antisym; auto.
 exists x.
-split; [ intuition | ].
+split; [ auto | ].
 intros.
 destruct H1.
-apply Zge_antisym; intuition.
+apply Zge_antisym; auto.
 Qed.
 
 Theorem Bmax_is_maximal: forall (s: Ensemble Z), In (Power_finite BZ) (Intersection s BN) ->
@@ -57,13 +57,13 @@ Theorem Bmax_is_maximal: forall (s: Ensemble Z), In (Power_finite BZ) (Intersect
 Proof.
 intros s H0 n H1.
 assert (forall (z: Z), In s z \/ ~(In s z)); [ intros z; apply classic | ].
-assert (exists supremum, forall n, In s n -> Zge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
+assert (exists supremum, forall n, In s n -> Z.ge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
 assert (exists x, In s x); [ exists n; assumption | ].
 generalize (dec_inh_Z_subset_with_supremum_has_unique_greatest_element s H H2 H3); intros.
 assert (In s (Bmax s) /\ (forall (y: Z), In s y -> Bmax s >= y)).
 pattern (Bmax s).
 unfold Bmax; apply iota_ind_weak.
-intuition.
+auto.
 unfold Bintegers_min.has_unique_least_element in H4.
 exact H4.
 destruct H5 as [ H5 H6 ].
@@ -77,17 +77,17 @@ Theorem Bmax_in_its_argument: forall (s: Ensemble Z),
 Proof.
 intros s H H0.
 assert (forall (z: Z), In s z \/ ~(In s z)); [ intros z; apply classic | ].
-assert (exists supremum, forall n, In s n -> Zge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
+assert (exists supremum, forall n, In s n -> Z.ge supremum n); [ apply upwards_finite_has_supremum; assumption | ].
 assert (exists x, In s x).
 specialize (not_empty_Inhabited Z s H); intros H3; destruct H3 as [ x H3 ]; exists x; assumption.
 generalize (dec_inh_Z_subset_with_supremum_has_unique_greatest_element s H1 H2 H3); intros.
 assert (In s (Bmax s) /\ (forall (y: Z), In s y -> Bmax s >= y)).
 pattern (Bmax s).
 unfold Bmax; apply iota_ind_weak.
-intuition.
+auto.
 unfold Bintegers_min.has_unique_least_element in H4.
 exact H4.
-intuition.
+intuition idtac.
 Qed.
 
 
@@ -102,7 +102,7 @@ intros b H.
 destruct H as [ H H0 ]; destruct H; reflexivity.
 exists a.
 split.
-split; [ intuition | intros y H1; destruct H1; intuition ].
+split; [ auto with * | intros y H1; destruct H1; auto with * ].
 intros.
 destruct H as [ H H0 ]; destruct H; reflexivity.
 Qed.
@@ -117,19 +117,19 @@ destruct H0.
 destruct H0; reflexivity.
 destruct H0.
 specialize H1 with a.
-apply Zge_antisym; [ apply H1; intuition | assumption ].
+apply Zge_antisym; [ apply H1; auto with * | assumption ].
 exists a.
 split.
-split; [ intuition | ].
+split; [ auto with * | ].
 intros y H0.
-destruct H0; destruct H0; intuition.
+destruct H0; destruct H0; auto with *.
 intros.
 destruct H0 as [ H0 H1 ].
 destruct H0.
 destruct H0; reflexivity.
 destruct H0.
 specialize H1 with a.
-apply Zge_antisym; [ assumption | apply H1; intuition ].
+apply Zge_antisym; [ assumption | apply H1; auto with * ].
 Qed.
 
 Theorem Bmax_doubleton2: forall (a b:Z), b >= a -> Bmax {= a, b =} = b.
@@ -147,7 +147,7 @@ Theorem Bmax_union_aux: forall (a b: Ensemble Z),
 Proof.
 intros a b Ha Hb Hupa Hupb Hasupb.
 rewrite Bmax_doubleton1; [ | assumption ].
-apply Zle_antisym; apply Zge_le.
+apply Zle_antisym; apply Z.ge_le.
 unfold Bmax at 2; apply iota_ind_weak.
 intros b0 H0.
 destruct H0 as [ H0 H1 ].
@@ -190,7 +190,7 @@ intros a b Ha Hb Hupa Hupb.
 assert (Bmax a >= Bmax b \/ Bmax b >= Bmax a) as H.
 assert (Bmax a <= Bmax b \/ Bmax b < Bmax a) as H0.
 apply Zle_or_lt.
-intuition.
+intuition auto with *.
 destruct H as [ H | H ].
 apply Bmax_union_aux; assumption.
 replace (Union (Singleton (Bmax a)) (Singleton (Bmax b))) with

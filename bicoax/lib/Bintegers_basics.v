@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,9 +19,9 @@
 
 Require Import Bchapter2.
 Require Import Bnaturals.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 (** Note: the axiom of indefinite description is used for decidability on bbZ *)
-Require Import ClassicalEpsilon.
+From Stdlib Require Import ClassicalEpsilon.
 
 Open Scope eB_scope.
 Open Scope Z_scope.
@@ -85,7 +85,7 @@ Qed.
   *** Integers: uminus definition
   *)
 
-Variable bbZ: Ensemble (Ensemble BIG_type).
+Axiom bbZ: Ensemble (Ensemble BIG_type).
 (**
   BBook: section 3.6, p.171
   *)
@@ -96,7 +96,7 @@ Definition bbZ1 := Setminus bbZ bbN.
   Small exception to the naming guideline expressed in Bnaturals: "uminus" should not cause
   any conflict, and it is used so much that it does not hurt to have the shorter name here
   *)
-Variable uminus: Ensemble ((Ensemble BIG_type) * (Ensemble BIG_type)).
+Axiom uminus: Ensemble ((Ensemble BIG_type) * (Ensemble BIG_type)).
 (**
   BBook: section 3.6, p.171
   *)
@@ -222,7 +222,7 @@ Theorem Easy_laws_funct_04: forall (S T: Type) (s: Ensemble S) (t: Ensemble T) (
 Proof.
 intros S T s t f u x H H0 H1 applicable_f applicable_domresf.
 assert ((Included u s /\ In (partial_function s t) f) /\ In (Intersection u (domain f)) x).
-intuition.
+auto.
 generalize (Equality_laws_funct_04 S T s t f u x H2); intros.
 induction H3.
 induction H3.
@@ -258,7 +258,7 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (bbZ_of_bbZ1 n
 assert (app (domain_restriction uminus bbZ1) n H2 = app uminus n H1).
 apply Easy_laws_funct_04.
 red; intros; apply bbZ_of_bbZ1; assumption.
-intuition.
+intuition idtac.
 split; [ assumption | ].
 generalize uminus_total_bijection; intros.
 do 2 (induction H3).
@@ -304,7 +304,7 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ _ n (app_uminus_Z n (bbZ_of_bbN1 n
 assert (app (domain_restriction uminus bbN1) n H2 = app uminus n H1).
 apply Easy_laws_funct_04.
 red; intros; apply bbZ_of_bbN1; assumption.
-intuition.
+intuition idtac.
 split; [ assumption | ].
 generalize uminus_total_bijection; intros.
 do 2 (induction H3).
@@ -347,7 +347,7 @@ unfold bbN1.
 rewrite excluded_middle_1; [ assumption | ].
 red; intros y H0; destruct H0; apply bbN_0_in_bbN.
 destruct H0.
-left; destruct H0; intuition.
+left; destruct H0; auto.
 right; assumption.
 pose (select := fun b:bool => if b then (x = bbN_0) else (In bbN1 x)).
 assert { b:bool | select b } as ([|],HP).
@@ -380,7 +380,7 @@ assert (In bbZ x \/ In (Setminus (Power_set BIG) bbZ) x).
 assert (In (Power_set BIG) x) as H.
 constructor; red; constructor.
 rewrite <- excluded_middle_1 with (Ensemble BIG_type) (Power_set BIG) bbZ in H.
-destruct H; intuition.
+destruct H; auto.
 red; intros; constructor; red; constructor.
 pose (select := fun b:bool => if b then (In bbZ x) else (In (Setminus (Power_set BIG) bbZ) x)).
 assert { b:bool | select b } as ([|],HP).
@@ -397,7 +397,7 @@ Qed.
 
   --n = n
 *)
-Hypothesis double_uminus: forall (n: Ensemble BIG_type) (H: In bbN n),
+Axiom double_uminus: forall (n: Ensemble BIG_type) (H: In bbN n),
   let In_Z_n := (bbZ_of_bbN n H) in
   let uminus_n_in_bbZ := (uminus_in_bbZ n In_Z_n) in
     uminus_unary (uminus_unary n In_Z_n) uminus_n_in_bbZ = n.
@@ -437,12 +437,12 @@ generalize (bbZ_dec x H); intros.
 destruct H0.
 destruct s.
 refine Z0.
-refine (Zopp (Z_of_nat (nat_of_bbN (uminus_unary x H)))).
+refine (Z.opp (Z_of_nat (nat_of_bbN (uminus_unary x H)))).
 refine (Z_of_nat (nat_of_bbN x)).
 Defined.
 
 Theorem valid_uminus_Z:forall (x: Ensemble BIG_type) (H: In bbZ x),
-  Z_of_bbZ (uminus_unary x H) (uminus_in_bbZ x H) = Zopp (Z_of_bbZ x H).
+  Z_of_bbZ (uminus_unary x H) (uminus_in_bbZ x H) = Z.opp (Z_of_bbZ x H).
 Proof.
 intros x H.
 assert (In bbZ x); [ assumption | intros ].
@@ -488,8 +488,8 @@ symmetry; apply identifying_app.
 rewrite e.
 exact uminus_zero.
 rewrite H1 in i; destruct i.
-absurd (In (Singleton bbN_0) bbN_0); intuition.
-rewrite Zopp_involutive; reflexivity.
+absurd (In (Singleton bbN_0) bbN_0); auto with *.
+rewrite Z.opp_involutive; reflexivity.
 destruct (bbZ_dec (uminus_unary x H) (uminus_in_bbZ x H)).
 destruct s.
 assert (x = bbN_0).
@@ -501,7 +501,7 @@ apply H9 with bbN_0.
 rewrite <- e; apply app_trivial_property.
 exact uminus_zero.
 rewrite H1 in i; destruct i.
-absurd (In (Singleton bbN_0) bbN_0); intuition.
+absurd (In (Singleton bbN_0) bbN_0); auto with *.
 assert (In bbN x); [ destruct i; assumption | ].
 generalize (double_uminus x H1); intros.
 simpl in H2.
@@ -557,7 +557,7 @@ rewrite <- H1; assumption.
 Qed.
 
 Theorem valid_uminus_bbZ:forall (x: Z),
-  bbZ_of_Z (Zopp x) = uminus_unary (bbZ_of_Z x) (Zcoercion_in_bbZ x).
+  bbZ_of_Z (Z.opp x) = uminus_unary (bbZ_of_Z x) (Zcoercion_in_bbZ x).
 Proof.
 intros x.
 induction x.
@@ -639,9 +639,9 @@ unfold n.
 apply irrelevant_applicability.
 Qed.
 
-Variable bbZ_succ: Ensemble (Ensemble BIG_type * Ensemble BIG_type).
+Axiom bbZ_succ: Ensemble (Ensemble BIG_type * Ensemble BIG_type).
 
-Hypothesis bbZ_succ_all: forall (m n: Ensemble BIG_type) (_: In bbZ_succ (m, n)),
+Axiom bbZ_succ_all: forall (m n: Ensemble BIG_type) (_: In bbZ_succ (m, n)),
   (forall (H:In bbN n), m = app bbN_succ n (bbN_succ_y n H)) /\
   (forall (H: In bbZ1 n),
     m =
@@ -653,7 +653,7 @@ uminus_unary
   )
 ).
 
-Hypothesis bbZ_succ_for_bbN: forall (n: Ensemble BIG_type) (H: In bbN n),
+Axiom bbZ_succ_for_bbN: forall (n: Ensemble BIG_type) (H: In bbN n),
   In bbZ_succ (n, app bbN_succ n (bbN_succ_y n H)).
 (**
   succ(-n) = - pred(n), BBook: section 3.6, p.171, array 1, row 2
@@ -661,7 +661,7 @@ Hypothesis bbZ_succ_for_bbN: forall (n: Ensemble BIG_type) (H: In bbN n),
   Note/TODO: minor BBook mistake: pred takes strictly positive naturals, hence the
   hypothesis upon n is that it belongs to bbN1
   *)
-Hypothesis bbZ_succ_for_bbZ1: forall (n: Ensemble BIG_type) (H: In bbN1 n),
+Axiom bbZ_succ_for_bbZ1: forall (n: Ensemble BIG_type) (H: In bbN1 n),
   In bbZ_succ
     ( uminus_unary n (bbZ_of_bbN1 n H),
       uminus_unary (app bbN_pred n (bbN_pred_y n H)) (bbZ_of_bbN (app bbN_pred n (bbN_pred_y n H)) (bbN_pred_in_bbN n H))
@@ -670,7 +670,7 @@ Hypothesis bbZ_succ_for_bbZ1: forall (n: Ensemble BIG_type) (H: In bbN1 n),
 (**
   A third, implicit hypothesis: on everything that is *not* an integer, bbZ_succ is not defined.
   *)
-Hypothesis bbZ_succ_for_PBIG: Included (image bbZ_succ (Setminus (Power_set BIG) bbZ)) (Empty_set (Ensemble BIG_type)).
+Axiom bbZ_succ_for_PBIG: Included (image bbZ_succ (Setminus (Power_set BIG) bbZ)) (Empty_set (Ensemble BIG_type)).
 
 (*
 Theorem bbZ_succ_total: In (total_function bbZ bbZ) bbZ_succ.

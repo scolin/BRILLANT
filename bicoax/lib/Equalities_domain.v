@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,7 +19,7 @@
 
 Require Import Bchapter1.
 Require Import Bbasic.
-Require Import Classical_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bderived_constructs.
 Require Import Brelations.
 Require Import Bfunctions.
@@ -38,10 +38,10 @@ induction H0.
 induction H0.
 repeat (induction H).
 generalize (H (a,x) H0); intros H3.
-inversion H3; intuition.
+inversion H3; auto.
 
 induction H.
-induction H1; intuition.
+induction H1; auto.
 Qed.
 
 (**
@@ -55,10 +55,10 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 induction H0.
 inversion H0.
-constructor; exists x; intuition.
+constructor; exists x; auto.
 
 induction H0; induction H0.
-constructor; exists x; constructor; intuition.
+constructor; exists x; constructor; auto.
 Qed.
 
 (**
@@ -74,7 +74,7 @@ induction H0.
 inversion H0.
 induction H2.
 compute; apply image_intro with x0.
-split; [ constructor; exists x; intuition | constructor; intuition ].
+split; [ constructor; exists x; intuition idtac | constructor; intuition idtac ].
 
 induction H0.
 induction H0.
@@ -82,7 +82,7 @@ inversion H1.
 induction H0.
 inversion H0.
 constructor; exists x.
-constructor; exists a0; intuition.
+constructor; exists a0; auto.
 Qed.
 
 (**
@@ -97,19 +97,19 @@ induction H0.
 induction H0.
 inversion H0.
 induction H2.
-constructor; exists x0; intuition.
+constructor; exists x0; intuition idtac.
 
 induction H.
 constructor.
 induction H0.
 inversion H0.
 assert (In (range p) x).
-constructor; exists a; intuition.
+constructor; exists a; auto.
 generalize (H1 x H3); intros H4.
 induction H4.
 inversion H4.
 exists x.
-constructor; exists a0; intuition.
+constructor; exists a0; auto.
 Qed.
 
 (**
@@ -124,7 +124,7 @@ induction H.
 induction H.
 inversion_clear H.
 inversion_clear H0.
-intuition.
+auto.
 
 constructor; exists x; constructor; [ constructor; assumption | reflexivity ].
 Qed.
@@ -239,7 +239,7 @@ induction H0.
 inversion H0.
 inversion H1.
 induction H3.
-left; constructor; exists x; intuition.
+left; constructor; exists x; intuition idtac.
 right; constructor; exists x; assumption.
 
 assert (~(In (domain q) x) -> In (domain p) x).
@@ -251,7 +251,7 @@ induction H2; inversion H2.
 constructor; exists x; constructor; right; assumption.
 assert (In (domain p) x); [ apply H1; assumption | ].
 induction H3; inversion H3.
-constructor; exists x; constructor; left; intuition.
+constructor; exists x; constructor; left; auto.
 Qed.
 
 (**
@@ -388,12 +388,12 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros a H0.
 induction H0.
 inversion H0.
 inversion H1.
-intuition.
+auto with *.
 
 constructor.
 exists y.
 induction H0.
-intuition.
+auto with *.
 Qed.
 
 (**

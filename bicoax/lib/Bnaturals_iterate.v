@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -18,12 +18,12 @@
 *)
 
 Require Import Bchapter2.
-Require Import Powerset_facts.
+From Stdlib Require Import Powerset_facts.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_recfuns.
-Require Import Arith.
+From Stdlib Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Iterate of a relation
@@ -38,7 +38,7 @@ Fixpoint iter (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat) {struct n} 
   | O => id s
   | (S m) => composition r (iter S s r m)
   end.
-Implicit Arguments iter [S].
+Arguments iter [S].
 
 Theorem iter_is_a_relation: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)) (n: nat),
   In (relation s s) r -> In (relation s s) (iter s r n).
@@ -49,7 +49,7 @@ simpl.
 generalize (Membership_laws_15 _ s); intros.
 do 3 (induction H0); assumption.
 simpl.
-apply Membership_laws_07 with s; intuition.
+apply Membership_laws_07 with s; auto.
 Qed.
 
 Section BBook_iterations.
@@ -114,7 +114,7 @@ rewrite <- nat_zero_bbN_0.
 simpl.
 unfold bbN_iter.
 rewrite bbN_f_lfp.
-left; intuition.
+left; auto with *.
 do 2 constructor; red; intros.
 inversion H0; assumption.
 apply compose_r_total.
@@ -156,7 +156,7 @@ apply identifying_app.
 fold bbN_0.
 unfold bbN_iter.
 rewrite bbN_f_lfp.
-left; intuition.
+left; auto with *.
 do 2 constructor; red; intros.
 inversion H; assumption.
 apply compose_r_total.
@@ -220,7 +220,7 @@ induction n.
 simpl.
 unfold Bnat_iter.
 rewrite nat_f_lfp.
-left; intuition.
+left; auto with *.
 do 2 constructor; red; intros.
 inversion H; assumption.
 apply compose_r_total.
@@ -265,7 +265,7 @@ generalize (Membership_laws_15 _ s); intros.
 induction H0.
 induction H0; assumption.
 simpl.
-apply Membership_laws_08 with s; intuition.
+apply Membership_laws_08 with s; auto.
 Qed.
 
 (**
@@ -283,12 +283,12 @@ simpl.
 (* cannot apply Membership_laws_11 because it seems too general for this case *)
 constructor.
 apply Membership_laws_08 with s.
-induction H; induction IHn; intuition.
+induction H; induction IHn; auto.
 rewrite (Equality_laws_dom_04 S S S s s s f (iter s f n)).
 induction H; assumption.
 split.
 do 2 (induction H).
-induction IHn; induction H2; intuition.
+induction IHn; induction H2; auto.
 inversion IHn.
 rewrite H1.
 red; intros.
@@ -311,7 +311,7 @@ simpl.
 generalize (Membership_laws_15 _ s); intros.
 induction H0; induction H1; assumption.
 simpl.
-apply Membership_laws_09 with s; intuition.
+apply Membership_laws_09 with s; auto.
 Qed.
 
 (**
@@ -329,7 +329,7 @@ constructor.
 assumption.
 induction H1; assumption.
 simpl.
-apply Membership_laws_13 with s; intuition.
+apply Membership_laws_13 with s; auto.
 Qed.
 
 (**
@@ -369,7 +369,7 @@ Theorem iterate_composition_r_commutes: forall (S: Type) (s: Ensemble S) (r: Ens
 Proof.
 intros S s r H n.
 rewrite <- iterate_successor.
-intuition.
+auto.
 assumption.
 Qed.
 
@@ -377,18 +377,8 @@ Theorem iterate_composition_commutative: forall (S: Type) (s: Ensemble S) (r: En
   (composition (iter s r m) (iter s r n) = composition (iter s r n) (iter s r m)).
 Proof.
 intros S s r H.
-double induction m n.
+induction m; induction n.
 simpl; reflexivity.
-intros.
-simpl in H0 |- *.
-rewrite Equality_laws_compose_19 with S S s s (composition r (iter s r n0)).
-rewrite Equality_laws_compose_05 with S S s s (composition r (iter s r n0)).
-reflexivity.
-apply Membership_laws_07 with s.
-split; [ | apply iter_is_a_relation ]; assumption.
-apply Membership_laws_07 with s.
-split; [ | apply iter_is_a_relation ]; assumption.
-intros.
 simpl.
 rewrite Equality_laws_compose_19 with S S s s (composition r (iter s r n)).
 rewrite Equality_laws_compose_05 with S S s s (composition r (iter s r n)).
@@ -399,27 +389,36 @@ apply Membership_laws_07 with s.
 split; [ | apply iter_is_a_relation ]; assumption.
 intros.
 simpl.
+rewrite Equality_laws_compose_19 with S S s s (composition r (iter s r m)).
+rewrite Equality_laws_compose_05 with S S s s (composition r (iter s r m)).
+reflexivity.
+apply Membership_laws_07 with s.
+split; [ | apply iter_is_a_relation ]; assumption.
+apply Membership_laws_07 with s.
+split; [ | apply iter_is_a_relation ]; assumption.
+intros.
+simpl.
 generalize (iter_is_a_relation S s r n H); intros.
-generalize (iter_is_a_relation S s r n1 H); intros.
+generalize (iter_is_a_relation S s r m H); intros.
 assert (In (relation s s) (composition r (iter s r n))).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition r (iter s r n1))).
-apply Membership_laws_07 with s; intuition.
+apply Membership_laws_07 with s; auto.
+assert (In (relation s s) (composition r (iter s r m))).
+apply Membership_laws_07 with s; auto.
 assert (In (relation s s) (composition (iter s r n) r)).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition (iter s r n1) r)).
-apply Membership_laws_07 with s; intuition.
+apply Membership_laws_07 with s; auto.
+assert (In (relation s s) (composition (iter s r m) r)).
+apply Membership_laws_07 with s; auto.
 rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (composition r (iter s r n)) r; [ | intuition ].
+  S S S S s s s s (iter s r m) (composition r (iter s r n)) r; [ | auto ].
 rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) (composition r (iter s r n1)) r; [ | intuition ].
-rewrite <- iterate_composition_r_commutes; [ | intuition ].
-rewrite <- iterate_composition_r_commutes; [ | intuition ].
+  S S S S s s s s (iter s r n) (composition r (iter s r m)) r; [ | auto ].
+rewrite <- iterate_composition_r_commutes; [ | auto ].
+rewrite <- iterate_composition_r_commutes; [ | auto ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) r (iter s r n1); [ | intuition ].
+  S S S S s s s s (iter s r n) r (iter s r m); [ | auto ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) r (iter s r n); [ | intuition ].
-rewrite H1.
+  S S S S s s s s (iter s r m) r (iter s r n); [ | auto ].
+rewrite IHm.
 reflexivity.
 Qed.
 
@@ -456,7 +455,7 @@ rewrite Equality_laws_compose_03 with
 reflexivity.
 generalize (iter_is_a_relation S s r n H); intros.
 generalize (iter_is_a_relation S s r m H); intros.
-intuition.
+auto.
 Qed.
 
 (**
@@ -466,46 +465,43 @@ Theorem iterate_multiplication: forall (S: Type) (s: Ensemble S) (r: Ensemble (S
   iter s (iter s r m) n = iter s r (m*n).
 Proof.
 intros S s r H.
-double induction m n.
+induction m; induction n.
 simpl; reflexivity.
-intros.
-simpl in H0.
 simpl.
-rewrite H0.
+simpl in IHn.
+rewrite IHn.
 apply Equality_laws_compose_19 with s.
 generalize (Membership_laws_15 _ s); intros.
-do 3 (induction H1); assumption.
+do 3 (induction H0); assumption.
 intros.
-rewrite mult_0_r.
+rewrite Nat.mul_0_r.
 simpl; reflexivity.
-intros.
-generalize (H0 n1 H1); intros.
-generalize (H1 (Datatypes.S n)); intros.
-simpl in H2, H3 |- *.
-rewrite mult_comm in H3 |- *.
-simpl in H3 |- *.
-rewrite H2.
+generalize (IHm (Datatypes.S n)); intros.
+simpl in IHn, H0 |- *.
+rewrite Nat.mul_comm in H0 |- *.
+simpl in H0 |- *.
+rewrite IHn.
 rewrite <- iterate_addition; [ | assumption ].
 rewrite <- iterate_addition; [ | assumption ].
 rewrite <- iterate_addition; [ | assumption ].
-rewrite mult_comm.
+rewrite Nat.mul_comm.
 generalize (iter_is_a_relation S s r n H); intros.
-generalize (iter_is_a_relation S s r n1 H); intros.
+generalize (iter_is_a_relation S s r m H); intros.
 assert (In (relation s s) (composition r (iter s r n))).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (composition r (iter s r n1))).
-apply Membership_laws_07 with s; intuition.
-assert (In (relation s s) (iter s r (n*n1))).
+apply Membership_laws_07 with s; auto.
+assert (In (relation s s) (composition r (iter s r m))).
+apply Membership_laws_07 with s; auto.
+assert (In (relation s s) (iter s r (n*m))).
 apply iter_is_a_relation; assumption.
-assert (In (relation s s) (composition (iter s r n) (iter s r (n*n1)))).
-apply Membership_laws_07 with s; intuition.
+assert (In (relation s s) (composition (iter s r n) (iter s r (n*m)))).
+apply Membership_laws_07 with s; auto.
 rewrite <- Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (composition (iter s r n) (iter s r (n*n1))) r; [ | intuition ].
+  S S S S s s s s (iter s r m) (composition (iter s r n) (iter s r (n*m))) r; [ | auto ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n1) (iter s r (n*n1)) (iter s r n); [ | intuition ].
+  S S S S s s s s (iter s r m) (iter s r (n*m)) (iter s r n); [ | auto ].
 rewrite Equality_laws_compose_03 with
-  S S S S s s s s (iter s r n) (iter s r (n*n1)) (iter s r n1); [ | intuition ].
-rewrite iterate_composition_commutative with S s r n n1.
+  S S S S s s s s (iter s r n) (iter s r (n*m)) (iter s r m); [ | auto ].
+rewrite iterate_composition_commutative with S s r n m.
 reflexivity.
 assumption.
 Qed.
@@ -518,11 +514,11 @@ Theorem iterate_inclusion: forall (S: Type) (s: Ensemble S) (p q: Ensemble (S*S)
 Proof.
 intros S s p q Hp Hq n H.
 induction n.
-simpl; intuition.
+simpl; auto with *.
 simpl.
 generalize (iter_is_a_relation S s p n Hp); intros.
 generalize (iter_is_a_relation S s q n Hq); intros.
-apply Monotonicity_laws_10 with s s s; intuition.
+apply Monotonicity_laws_10 with s s s; auto.
 Qed.
 
 (**
@@ -538,8 +534,8 @@ induction n.
 simpl.
 rewrite Equality_laws_image_03 with S s s a.
 rewrite commutativity_2.
-rewrite neutral_element_2; intuition.
-intuition.
+rewrite neutral_element_2; auto with *.
+auto with *.
 simpl.
 red; intros.
 inversion H1.
@@ -549,10 +545,10 @@ induction H6.
 induction H6.
 apply IHn.
 red; apply image_intro with x1.
-split; [ | intuition ].
+split; [ | auto ].
 apply H0.
 red; apply image_intro with x0.
-intuition.
+auto.
 Qed.
 
 

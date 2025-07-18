@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -24,7 +24,7 @@ Require Import Bbasic.
   *)
 Theorem inclusion_reflexivity: forall (S: Type) (s: Ensemble S), Included s s.
 Proof.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -32,7 +32,7 @@ Qed.
   *)
 Theorem inclusion_transitivity: forall (S: Type) (s t u: Ensemble S), Included s t -> Included t u -> Included s u.
 Proof.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -40,7 +40,7 @@ Qed.
   *)
 Theorem inclusion_antisymmetry: forall (S: Type) (s t: Ensemble S), Included s t -> Included t s -> s=t.
 Proof.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -52,7 +52,7 @@ intros S s t u v H0 H1.
 unfold Included.
 intros H2 H3.
 induction H3.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -68,7 +68,7 @@ unfold Included.
 intros S s t H0 x H1.
 induction H1.
 constructor.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -97,5 +97,5 @@ Qed.
   *)
 Theorem inclusion_belonging_transitivity: forall (S: Type) (s t: Ensemble S) (E: S), In s E -> Included s t -> In t E.
 Proof.
-intuition.
+auto.
 Qed.

@@ -73,10 +73,10 @@ all: Blib.vo
 -include Blib.depend
 
 %.vo %.glob: %.v
-	coqc -I . $<
+	rocq c -I . $<
 
 Blib.depend: $(FILES)
-	coqdep -I . $^ >$@
+	rocq dep -I . $^ >$@
 
 doc: html latex
 
@@ -104,4 +104,5 @@ clean-latex:
 
 clean:
 	-rm -f $(FILES:.v=.vo) $(FILES:.v=.glob) Blib.depend
+	-rm -f $(FILES:.v=.vok) $(FILES:.v=.vos) $(addprefix .,$(FILES:.v=.aux)) .lia.cache
 

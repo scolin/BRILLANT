@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,17 +19,17 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Constructive_sets.
-Require Import Classical_sets.
+From Stdlib Require Import Constructive_sets.
+From Stdlib Require Import Classical_sets.
 Require Import Bgeneralized_union_inter.
 Require Import Bfinite_subsets.
-Require Import Finite_sets_facts.
+From Stdlib Require Import Finite_sets_facts.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_min.
 Require Import Bnaturals_iterate.
-Require Import Arith.
+From Stdlib Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Cardinal
@@ -110,7 +110,7 @@ generalize (Bfinite_is_total S s); intros.
 inversion H2.
 assert (In (partial_function (Power_set (Power_set s)) (Power_set (Power_set s))) (genfin s) /\ In (domain (genfin s)) r).
 rewrite H4.
-split; [ intuition | constructor; assumption ].
+split; [ auto | constructor; assumption ].
 exists H6.
 unfold genfin.
 apply abstract_lambda.
@@ -119,11 +119,11 @@ red; apply image_intro with (x,y).
 split.
 constructor.
 apply H1.
-right; intuition.
+right; auto with *.
 assumption.
 constructor.
 constructor.
-apply H1; right; intuition.
+apply H1; right; auto with *.
 apply H; assumption.
 apply Extensionality_Ensembles; split; red; intros.
 induction H7.
@@ -180,7 +180,7 @@ assert (
     (iter (Power_set (Power_set s)) (genfin s) n)
 /\ In (domain (iter (Power_set (Power_set s)) (genfin s) n)) (Singleton (Empty_set S))).
 split.
-apply iterate_partial_function; intuition.
+apply iterate_partial_function; intuition idtac.
 generalize (iterate_total_function _ (Power_set (Power_set s)) (genfin s) H n); intros.
 inversion H1.
 rewrite H3.
@@ -268,8 +268,8 @@ constructor.
 exists 0.
 split.
 constructor.
-rewrite genfin_iterated_zero; intuition.
-assert (Included A s); [ intuition | ].
+rewrite genfin_iterated_zero; auto with *.
+assert (Included A s); [ auto with * | ].
 generalize (IHFinite H2); intros.
 constructor.
 do 3 (induction H3).
@@ -279,9 +279,9 @@ rewrite genfin_iterated_succ_end.
 right.
 apply image_intro with (x, y).
 split.
-constructor; intuition.
+constructor; auto with *.
 constructor.
-constructor; [ | constructor ]; intuition.
+constructor; [ | constructor ]; auto with *.
 unfold Add; rewrite commutativity_1; reflexivity.
 Qed.
 
@@ -294,11 +294,11 @@ Theorem any_iteration_of_genfin_is_finite: forall (S: Type) (s: Ensemble S) (n: 
 Proof.
 intros S s n.
 induction n.
-rewrite genfin_iterated_zero; intuition.
+rewrite genfin_iterated_zero; intuition idtac.
 inversion H.
 constructor.
 left.
-intuition.
+auto with *.
 intros y H; rewrite genfin_iterated_succ_end in H.
 constructor.
 induction H.
@@ -506,13 +506,13 @@ intros s x H H0.
 unfold Bmin; apply iota_ind.
 intros.
 induction H1.
-symmetry; apply H2; intuition.
+symmetry; apply H2; auto.
 exists x.
 split.
-intuition.
+auto.
 intros.
 induction H1.
-apply le_antisym.
+apply Nat.le_antisymm.
 apply H0; assumption.
 apply H2; assumption.
 Qed.
@@ -551,7 +551,7 @@ intros S s t H.
 induction H.
 induction H.
 replace (Bcardinal S (Empty_set S)) with O.
-rewrite genfin_iterated_zero; intuition.
+rewrite genfin_iterated_zero; auto with *.
 apply cardinal_Empty with S.
 apply Bcardinal_cardinal.
 left.
@@ -561,11 +561,11 @@ right.
 apply image_intro with (x, A).
 constructor.
 constructor.
-intuition.
+auto with *.
 apply IHFinite.
-intuition.
+auto with *.
 constructor.
-constructor; [ | constructor ]; intuition.
+constructor; [ | constructor ]; auto with *.
 unfold Add; rewrite commutativity_1; reflexivity.
 symmetry; apply cardinal_implies_Bcardinal.
 right; assumption.
@@ -586,7 +586,7 @@ intros S s t n H.
 induction n.
 rewrite genfin_iterated_succ_end.
 rewrite genfin_iterated_zero.
-intuition.
+auto with *.
 red; intros.
 rewrite genfin_iterated_succ_end in H0.
 induction H0.
@@ -614,11 +614,11 @@ Theorem valid_cardinal_aux3: forall (S: Type) (s t: Ensemble S) (n m: nat),
 Proof.
 intros S s t n m H H0.
 induction H0.
-intuition.
+auto with *.
 red; intros.
 generalize (IHle _ H1); intros.
 generalize (valid_cardinal_aux2 S s t m H _ H2).
-intuition.
+auto.
 Qed.
 
 Theorem valid_cardinal_aux4: forall (S: Type) (s: Ensemble S) (n: nat),
@@ -633,7 +633,7 @@ rewrite genfin_iterated_zero.
 intros.
 inversion H0.
 replace (Bcardinal S (Empty_set S)) with O.
-intuition.
+auto.
 apply cardinal_Empty with S.
 apply Bcardinal_cardinal.
 left.
@@ -641,7 +641,7 @@ rewrite genfin_iterated_succ_end; intros.
 inversion H0.
 inversion H1.
 replace (Bcardinal S (Empty_set S)) with O.
-intuition.
+auto with *.
 apply cardinal_Empty with S.
 apply Bcardinal_cardinal.
 left.
@@ -657,13 +657,13 @@ inversion H5.
 assert (In b a \/ ~(In b a)); [ apply classic | ].
 induction H12.
 replace t with b.
-apply le_trans with n; intuition.
+apply Nat.le_trans with n; auto.
 rewrite H11; symmetry; rewrite commutativity_1.
 apply absorption_4.
 red; intros; inversion H13.
 rewrite <- H14; assumption.
 replace (Bcardinal S t) with (Datatypes.S (Bcardinal S b)).
-intuition.
+auto with *.
 symmetry; apply cardinal_implies_Bcardinal.
 destruct H; assumption.
 replace t with (Add S b a).
@@ -690,12 +690,12 @@ induction H.
 replace (Bcardinal S (Empty_set S)) with O.
 apply minimum_property_implies_is_minimum.
 do 2 red.
-rewrite genfin_iterated_zero; intuition.
-intros; intuition.
+rewrite genfin_iterated_zero; auto with *.
+intros; auto with *.
 apply cardinal_Empty with S.
 apply Bcardinal_cardinal.
 left.
-assert (Included A s); [ intuition | ].
+assert (Included A s); [ auto with * | ].
 generalize (IHFinite H2); intros; clear IHFinite.
 assert ((Bcardinal S (Add S A x)) = (Datatypes.S (Bcardinal S A))).
 apply cardinal_implies_Bcardinal.
@@ -711,12 +711,12 @@ right.
 apply image_intro with (x, A).
 constructor.
 constructor.
-intuition.
+auto with *.
 rewrite <- H3.
 apply valid_cardinal_aux1.
-constructor; intuition.
+constructor; auto.
 constructor.
-constructor; [ | constructor ]; intuition.
+constructor; [ | constructor ]; auto with *.
 unfold Add; rewrite commutativity_1; reflexivity.
 intros.
 do 2 (red in H5).

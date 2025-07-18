@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -43,7 +43,7 @@ Bfix_intro: forall (x:S),
 In (GenIntersection (Comprehension (fun x =>
 (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ (In (domain f) x)), Included (app f x applicable_f) x)))) x
  -> Bfix S s f x.
-Implicit Arguments Bfix [S].
+Arguments Bfix [S].
 
 (**
   Greatest fixpoint, BBook: section 3.2.2, p.133, array 1, row 2
@@ -53,7 +53,7 @@ BFIX_intro: forall (x:S),
 In (GenUnion (Comprehension (fun x =>
 (exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ (In (domain f) x)), Included x (app f x applicable_f))))) x
  -> BFIX S s f x.
-Implicit Arguments BFIX [S].
+Arguments BFIX [S].
 
 (**
   * Fixpoints: validity
@@ -79,7 +79,7 @@ induction H1.
 induction H2.
 exists x0.
 intros z H3.
-apply H2; intuition.
+apply H2; auto.
 
 induction H0.
 constructor.
@@ -120,7 +120,7 @@ inversion x1.
 induction H.
 rewrite <- H4; assumption.
 exists x1.
-intuition.
+auto.
 
 induction H0.
 induction H0.
@@ -132,7 +132,7 @@ induction H0.
 constructor; [ | assumption ].
 induction H2.
 exists x1.
-intuition.
+auto.
 Qed.
 
 (**
@@ -169,7 +169,7 @@ constructor.
 assumption.
 assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t).
 inversion total_f.
-intuition.
+auto.
 exists H1.
 assert (app f t H1 = app f t (fixpoint_applicability S s t f t_inc_s total_f)).
 inversion H1.
@@ -186,7 +186,7 @@ Theorem fix_included_in_its_base_set: forall (S:Type) (s: Ensemble S) (f: Ensemb
   (total_f: (In (total_function (Power_set s) (Power_set s)) f)), Included (Bfix s f) s.
 Proof.
 intros S s f H.
-assert (Included s s); [ intuition | ].
+assert (Included s s); [ auto with * | ].
 apply fix_lower_bound with H H0.
 assert (In (Power_set s) (app f s (fixpoint_applicability S s s f H0 H))).
 apply application_in_codomain.
@@ -211,7 +211,7 @@ intros S s v f H v_inc_s H0.
 cut (Included v (GenIntersection (Comprehension (fun x => exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included (app f x applicable_f) x)))).
 intros.
 intros x H2.
-constructor; intuition.
+constructor; auto.
 apply (GenIntersection_greatest_lower_bound _ _ _ _ v_inc_s H0).
 Qed.
 
@@ -233,7 +233,7 @@ constructor.
 assumption.
 assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) t).
 inversion total_f.
-intuition.
+auto.
 exists H1.
 assert (app f t H1 = app f t (fixpoint_applicability S s t f t_inc_s total_f)).
 inversion H1.
@@ -257,7 +257,7 @@ intros S s v f H v_inc_s H0.
 cut (Included (GenUnion (Comprehension (fun x => exists applicable_f:(In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) x), Included x (app f x applicable_f)))) v).
 intros.
 intros x H2.
-apply H1; induction H2; intuition.
+apply H1; induction H2; auto.
 apply (GenUnion_least_upper_bound _ _ _ _ v_inc_s H0).
 Qed.
 
@@ -268,7 +268,7 @@ Proof.
 intros S s f H.
 apply FIX_least_upper_bound.
 assumption.
-intuition.
+auto with *.
 intros t H0.
 inversion H0.
 inversion x.
@@ -285,7 +285,7 @@ Theorem fix_applicability: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensembl
 Proof.
 intros S s f H.
 induction H.
-split; [ intuition | rewrite H0; constructor; apply fix_included_in_its_base_set ].
+split; [ auto | rewrite H0; constructor; apply fix_included_in_its_base_set ].
 constructor; assumption.
 Qed.
 
@@ -295,7 +295,7 @@ Theorem FIX_applicability: forall (S:Type) (s: Ensemble S) (f: Ensemble (Ensembl
 Proof.
 intros S s f H.
 induction H.
-split; [ intuition | rewrite H0; constructor; apply FIX_included_in_its_base_set ].
+split; [ auto | rewrite H0; constructor; apply FIX_included_in_its_base_set ].
 constructor; assumption.
 Qed.
 
@@ -323,9 +323,9 @@ assert (In (times (Power_set s) (Power_set s)) (Bfix s f, t) /\ Included (Bfix s
 inversion H.
 rewrite <- H3.
 split.
-inversion x; constructor;  [ rewrite H3; constructor; apply fix_included_in_its_base_set; assumption | intuition ].
+inversion x; constructor;  [ rewrite H3; constructor; apply fix_included_in_its_base_set; assumption | auto ].
 assert (Included t s).
-assert (In (Power_set s) t); inversion x; [ rewrite <- H3; intuition | ].
+assert (In (Power_set s) t); inversion x; [ rewrite <- H3; auto | ].
 induction H5; assumption.
 apply fix_lower_bound with H H5.
 rewrite (irrelevant_applicability _ _ _ _ _ _ _ t (fixpoint_applicability S s t f H5 H) x).
@@ -490,7 +490,7 @@ rewrite (irrelevant_applicability _ _ _ _ _ _ f (Comprehension (fun x => In (Bfi
 assumption.
 intros; apply H1; assumption.
 intros.
-generalize (H1 x H2); intuition.
+generalize (H1 x H2); intuition idtac.
 Qed.
 
 (**
@@ -557,12 +557,12 @@ reflexivity.
 rewrite H8; rewrite H9.
 intros z H10.
 induction H10.
-left; induction H10; intuition.
+left; induction H10; auto with *.
 right.
 inversion H10.
 red; apply image_intro with x1.
 induction H3.
-split; [ apply H13 | ]; intuition.
+split; [ apply H13 | ]; intuition idtac.
 assert ((Union (Singleton a) (image g (Bfix s f))) = app f (Bfix s f) (fix_applicability S s f H2)).
 apply identifying_app.
 assert (In (lambda (Power_set s) (fun z => (Union (Singleton a) (image g z)))) (Bfix s f, Union (Singleton a) (image g (Bfix s f)))).
@@ -586,7 +586,7 @@ In (Bfix s f) a.
 Proof.
 intros S s a g f H H0 H1.
 rewrite (first_special_case _ _ _ _ _ H H0 H1).
-left; intuition.
+left; auto with *.
 Qed.
 
 (**
@@ -643,14 +643,14 @@ intros.
 apply induction_principle with S s f; [ assumption | | assumption ].
 generalize (fix_applicability S s f H); intros.
 assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ (P x))))).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 induction H1.
 inversion H.
 rewrite H4.
 constructor.
 intros z H6.
 inversion H6.
-generalize (fix_included_in_its_base_set S s f H z); intuition.
+generalize (fix_included_in_its_base_set S s f H z); auto.
 exists H2.
 (* SC:  Here you can find the proof of the BBook *)
 replace (app f (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))) H2) with (Union (Singleton a) (image g (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))))).
@@ -763,12 +763,12 @@ reflexivity.
 rewrite H8; rewrite H9.
 intros z H10.
 induction H10.
-left; induction H10; intuition.
+left; induction H10; auto with *.
 right.
 inversion H10.
 red; apply image_intro with x1.
 induction H3.
-split; [ induction H11; inversion H11; constructor ; [ assumption | apply H13 ] | ]; intuition.
+split; [ induction H11; inversion H11; constructor ; [ assumption | apply H13 ] | ]; intuition idtac.
 assert ((Union (Singleton a) (image g (times t (Bfix s f)))) = app f (Bfix s f) (fix_applicability S s f H2)).
 apply identifying_app.
 assert (In (lambda (Power_set s) (fun z => (Union (Singleton a) (image g (times t z))))) (Bfix s f, Union (Singleton a) (image g (times t (Bfix s f))))).
@@ -792,7 +792,7 @@ In (Bfix s f) a.
 Proof.
 intros S T s t a g f H H0 H1.
 rewrite (second_special_case _ _ _ _ _ _ _ H H0 H1).
-left; intuition.
+left; auto with *.
 Qed.
 
 (**
@@ -839,14 +839,14 @@ intros.
 apply induction_principle with S s f; [ assumption | | assumption ].
 generalize (fix_applicability S s f H); intros.
 assert (In (partial_function (Power_set s) (Power_set s)) f /\ In (domain f) (Comprehension (fun x => (In (Bfix s f) x /\ (P x))))).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 induction H1.
 inversion H.
 rewrite H4.
 constructor.
 intros z H6.
 inversion H6.
-generalize (fix_included_in_its_base_set S s f H z); intuition.
+generalize (fix_included_in_its_base_set S s f H z); auto.
 exists H2.
 (* SC:  Here you can find the proof of the BBook *)
 replace (app f (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0)))) H2) with (Union (Singleton a) (image g (times t (Comprehension (fun x0 => (In (Bfix s f) x0 /\ (P x0))))))).

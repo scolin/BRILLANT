@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -17,8 +17,8 @@
     along with BiCoax.  If not, see <http://www.gnu.org/licenses/>.
 *)
 
-Require Import Powerset_facts.
-Require Import ZArith.
+From Stdlib Require Import Powerset_facts.
+From Stdlib Require Import ZArith.
 Require Import Bchapter2.
 Require Import Bnaturals_iterate.
 Require Import Bintegers_basics.
@@ -43,28 +43,28 @@ Require Import Bintegers_basics.
   to the relation between composition of iterations and iteration of the addition of the arguments
   (see iteration_addition below and take 1 and -1 as examples).
   *)
-Fixpoint iterz (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
+Definition iterz (S: Type) (r: Ensemble (S*S)) (n: Z) :=
   match n with
   | Z0 => id (Union (domain r) (range r))
   | Zpos p => Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p)
   | Zneg p => Bnaturals_iterate.iter (Union (domain r) (range r)) (Brelations.inverse r) (nat_of_P p)
 end.
-Implicit Arguments iterz [S].
+Arguments iterz [S].
 
-Fixpoint iterz' (S: Type) (r: Ensemble (S*S)) (n: Z) {struct n} :=
+Definition iterz' (S: Type) (r: Ensemble (S*S)) (n: Z) :=
   match n with
   | Z0 => id (Union (domain r) (range r))
   | Zpos p => Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p)
   | Zneg p => Brelations.inverse (Bnaturals_iterate.iter (Union (domain r) (range r)) r (nat_of_P p))
   end.
-Implicit Arguments iterz' [S].
+Arguments iterz' [S].
 
 Theorem any_relation_in_its_limiting_sets: forall (S: Type) (r: Ensemble (S*S)),
   In (relation (Union (domain r) (range r)) (Union (domain r) (range r))) r.
 Proof.
 intros S r.
 do 2 constructor; red; intros x H.
-destruct x as [ s t H ].
+destruct x as [ s t ].
 constructor.
 left; constructor; exists t; assumption.
 right; constructor; exists s; assumption.
@@ -108,10 +108,10 @@ Proof.
 intros S r n H.
 destruct n.
 exists 0%nat.
-simpl; intuition.
+simpl; auto.
 exists (nat_of_P p).
 simpl.
-rewrite Zpos_eq_Z_of_nat_o_nat_of_P; intuition.
+rewrite Zpos_eq_Z_of_nat_o_nat_of_P; auto.
 specialize (Zlt_neg_0 p); contradiction.
 Qed.
 
@@ -151,12 +151,12 @@ Proof.
 intros S f H n.
 specialize (Zle_or_lt 0 n); intros H0.
 destruct H0 as [ H0 | H0 ].
-assert (n >= 0) as H1; [ intuition | apply iterzate_partial_function_pos ].
+assert (n >= 0) as H1; [ auto with * | apply iterzate_partial_function_pos ].
 inversion H; assumption.
-intuition.
+auto.
 destruct n.
-assert (0 >= 0); [ intuition | contradiction ].
-specialize (Zgt_pos_0 p); intros H1; assert (Zpos p >= 0); [ intuition | contradiction ].
+assert (0 >= 0); [ auto with * | contradiction ].
+specialize (Zgt_pos_0 p); intros H1; assert (Zpos p >= 0); [ auto with * | contradiction ].
 rewrite iterz_iterz'; simpl.
 apply Membership_laws_02.
 apply Bnaturals_iterate.iterate_partial_injection.
@@ -256,7 +256,7 @@ Qed.
   (see such equalities in Equalities_composition)
   *)
 Theorem iterzate_successor: forall (S: Type) (r: Ensemble (S*S)) (n: Z),
-  n >= 0 -> iterz r (Zsucc n) = composition (iterz r n) r.
+  n >= 0 -> iterz r (Z.succ n) = composition (iterz r n) r.
 Proof.
 intros S r n H.
 destruct n as [ | n0 | n0 ].
@@ -274,7 +274,7 @@ specialize (Zlt_neg_0 n0); contradiction.
 Qed.
 
 Theorem iterzate_predecessor: forall (S: Type) (r: Ensemble (S*S)) (n: Z),
-  n <= 0 -> iterz r (Zpred n) = composition (iterz r n) (inverse r).
+  n <= 0 -> iterz r (Z.pred n) = composition (iterz r n) (inverse r).
 Proof.
 intros S r n H.
 destruct n as [ | n0 | n0 ].

@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -19,7 +19,7 @@
 
 Require Import Bchapter1.
 Require Import Bchapter2.
-Require Import Classical_sets.
+From Stdlib Require Import Classical_sets.
 
 (**
   * Generalized intersection and union: definitions
@@ -30,7 +30,7 @@ Require Import Classical_sets.
   *)
 Inductive GenIntersection (U:Type) (u: Ensemble (Ensemble U)): Ensemble U :=
   GenIntersection_intro: forall (x:U), (forall (y:Ensemble U), In u y -> In y x) -> GenIntersection U u x.
-Implicit Arguments GenIntersection [U].
+Arguments GenIntersection [U].
 Notation "'inter' u" := (GenIntersection u) (at level 6, no associativity): eB_scope.
 
 (**
@@ -38,7 +38,7 @@ Notation "'inter' u" := (GenIntersection u) (at level 6, no associativity): eB_s
   *)
 Inductive GenUnion (U:Type) (u: Ensemble (Ensemble U)): Ensemble U :=
   GenUnion_intro: forall (x: U), (exists y, In u y /\ In y x) -> GenUnion U u x.
-Implicit Arguments GenUnion [U].
+Arguments GenUnion [U].
 Notation "'union' u" := (GenUnion u) (at level 6, no associativity): eB_scope.
 
 (**
@@ -52,7 +52,7 @@ Notation "'union' u" := (GenUnion u) (at level 6, no associativity): eB_scope.
   *)
 Inductive QuantifiedIntersection (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)): Ensemble T :=
   QuantifiedIntersection_intro: forall (y: T),  (forall (x:S), In s x -> In (f x) y) -> QuantifiedIntersection S T s f y.
-Implicit Arguments QuantifiedIntersection [S T].
+Arguments QuantifiedIntersection [S T].
 Notation "⋂ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
 
 (**
@@ -66,7 +66,7 @@ Notation "⋂ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => 
   *)
 Inductive QuantifiedUnion (S T: Type) (s: Ensemble S) (f: S -> (Ensemble T)): Ensemble T :=
   QuantifiedUnion_intro: forall (y: T),  (exists x, In s x /\ In (f x) y) -> QuantifiedUnion S T s f y.
-Implicit Arguments QuantifiedUnion [S T].
+Arguments QuantifiedUnion [S T].
 Notation "⋃ x · ( K | E )" := (QuantifiedIntersection (fun x => K) (fun x => E)) (at level 200, no associativity): eB_scope.
 
 (**
@@ -82,7 +82,7 @@ intros.
 generalize (not_empty_Inhabited _ X H0); intros H1.
 assumption.
 intros H0; apply H.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -95,20 +95,20 @@ Proof.
 intros U s u H.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
-constructor; [ | intuition ].
+constructor; [ | auto ].
 repeat (induction H).
 generalize (not_in_emptyset_singleton_inhabited (Ensemble U) X H1).
 intros.
 induction H2.
 cut (Included x0 s); intros y.
-intuition.
+auto.
 intros.
 generalize (H x0 H2); intros.
 induction H4.
-apply H4; intuition.
+apply H4; auto.
 induction H0.
 constructor.
-intuition.
+auto.
 Qed.
 
 (**
@@ -126,11 +126,11 @@ repeat (induction H).
 constructor.
 generalize (H x0 (proj1 H0)); intros.
 repeat (induction H1).
-apply H1; intuition.
-exists x0; intuition.
+apply H1; intuition idtac.
+exists x0; auto.
 induction H0.
 constructor.
-intuition.
+auto.
 Qed.
 
 (**
@@ -146,14 +146,14 @@ Proof.
 intros S T s f t H H0.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H1.
 induction H1.
-constructor; [ | intuition ].
+constructor; [ | auto ].
 induction H0.
 generalize (H x H0); intros H2.
 generalize (H1 x H0); intros H3.
-generalize (H2 y H3); intuition.
+generalize (H2 y H3); auto.
 induction H1.
 constructor.
-intuition.
+auto.
 Qed.
 
 (**
@@ -171,11 +171,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H0.
 induction H0.
 constructor.
 induction H0.
-generalize (H x (proj1 H0)); intuition.
-intuition.
+generalize (H x (proj1 H0)); intuition auto.
+auto.
 induction H0.
 constructor.
-intuition.
+auto.
 Qed.
 
 (**
@@ -197,7 +197,7 @@ apply (H x0 H0).
 induction H.
 constructor.
 intros y0 H0.
-apply H; intuition.
+apply H; auto.
 Qed.
 
 (**
@@ -210,11 +210,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 constructor.
 induction H.
 induction H.
-exists x0; intuition.
+exists x0; auto.
 induction H.
 induction H.
 constructor.
-exists x; intuition.
+exists x; auto.
 Qed.
 
 (**
@@ -230,14 +230,14 @@ induction H.
 induction H0.
 elim H0; intros x0 H1.
 inversion H1.
-rewrite H5; apply H; intuition.
+rewrite H5; apply H; auto.
 induction H.
 constructor.
 intros x0 H0.
 apply H.
 constructor.
 exists x0.
-constructor; intuition.
+constructor; auto.
 Qed.
 
 (**
@@ -251,7 +251,7 @@ constructor.
 induction H.
 induction H.
 exists (f x).
-split; [ constructor; exists x; constructor; intuition | intuition ].
+split; [ constructor; exists x; constructor | ]; intuition idtac.
 induction H.
 induction H.
 elim H; intros H0 H1.
@@ -260,7 +260,7 @@ induction H0.
 constructor.
 exists x0.
 inversion H0.
-split; [ intuition | rewrite <- H5; intuition].
+split; [ auto | rewrite <- H5; auto].
 Qed.
 
 (**
@@ -278,7 +278,7 @@ constructor.
 intros x0 H1.
 apply H.
 constructor.
-exists x; intuition.
+exists x; auto.
 induction H.
 constructor.
 intros x H0.
@@ -287,7 +287,7 @@ induction H0.
 generalize (H x (proj1 H0)).
 intros H1.
 induction H1.
-apply H1; intuition.
+apply H1; intuition idtac.
 Qed.
 
 (**
@@ -304,12 +304,12 @@ induction H0.
 constructor.
 intros.
 rewrite GenIntersection_QuantifiedIntersection.
-apply H; intuition.
+apply H; auto.
 induction H0.
 constructor.
 intros.
 rewrite <- GenIntersection_QuantifiedIntersection.
-apply H; intuition.
+apply H; auto.
 Qed.
 
 (**
@@ -328,14 +328,14 @@ induction H0.
 induction H0.
 constructor.
 exists x.
-split; [ intuition | constructor; exists y0; intuition].
+split; [ | constructor; exists y0 ]; intuition idtac.
 induction H.
 induction H.
 elim H; intros H0 H1; induction H1.
 induction H1.
 constructor.
 exists x0.
-split; [ constructor; exists x; intuition | intuition ].
+split; [ constructor; exists x | ]; intuition idtac.
 Qed.
 
 (**
@@ -352,16 +352,16 @@ induction H0.
 constructor.
 induction H.
 exists x.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 rewrite GenUnion_QuantifiedUnion.
-apply (proj2 H); intuition.
+apply (proj2 H); auto.
 induction H0.
 constructor.
 induction H.
 exists x.
-split; [ intuition | ].
+split; [ intuition idtac | ].
 rewrite <- GenUnion_QuantifiedUnion.
-intuition.
+intuition idtac.
 Qed.
 
 (**
@@ -380,9 +380,9 @@ intros S T U s t E F.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H; induction H; constructor; intros.
 induction H0.
-left; apply H; intuition.
+left; apply H; auto.
 induction H0.
-right; apply H; intuition.
+right; apply H; auto.
 induction H.
 cut (forall x, In (times s t) x -> In (let (x0, _):=x in E x0) y \/ In (let (_,x1):=x in F x1) y).
 intros.
@@ -446,11 +446,11 @@ induction H6; induction H7.
 generalize ((proj1 (de_Morgan_not_implies_and _ _)) H6).
 generalize ((proj1 (de_Morgan_not_implies_and _ _)) H7).
 intros.
-assert (In (times s t) (x0,x)); [ constructor; intuition | ].
+assert (In (times s t) (x0,x)); [ constructor; intuition idtac | ].
 split.
-intros H11; generalize (H11 (x0,x) H10); intuition.
-intros H11; generalize (H11 (x0,x) H10); intuition.
-intros H3; apply H3; intuition.
+intros H11; generalize (H11 (x0,x) H10); auto.
+intros H11; generalize (H11 (x0,x) H10); auto.
+intros H3; apply H3; auto.
 apply NNPP.
 intros H1.
 generalize (not_or_and  _ _ H1).
@@ -467,10 +467,10 @@ induction H6; induction H7.
 induction H6; induction H7.
 assert (In (times s t) (a0,b)); [ constructor; assumption | ].
 generalize (H0 (a0,b) H12).
-intuition.
+intuition idtac.
 intros.
 generalize (H x H0); intros.
-induction H0; induction H1; intuition.
+induction H0; induction H1; auto.
 Qed.
 
 (**
@@ -487,15 +487,15 @@ induction H; induction H.
 induction H0; induction H0.
 constructor.
 exists (x, x0).
-split; [ constructor; intuition | constructor; intuition ].
+split; [ constructor | constructor ]; intuition idtac.
 induction H.
 induction H.
 induction H.
 induction H.
 induction H0.
 split.
-constructor; exists a; intuition.
-constructor; exists b; intuition.
+constructor; exists a; auto.
+constructor; exists b; auto.
 Qed.
 
 (**
@@ -518,7 +518,7 @@ induction H0.
 constructor.
 intros.
 induction H1.
-constructor; [ apply H; intuition | apply H0; intuition ].
+constructor; [ apply H; auto | apply H0; auto ].
 
 induction H.
 induction y.
@@ -530,11 +530,11 @@ constructor.
 constructor; intros.
 assert (In (times s t) (x,b1)); [ constructor; assumption | ].
 generalize (H (x,b1) H3); intros.
-inversion H4; intuition.
+inversion H4; auto.
 constructor; intros.
 assert (In (times s t) (a1,x)); [ constructor; assumption | ].
 generalize (H (a1,x) H3); intros.
-inversion H4; intuition.
+inversion H4; auto.
 Qed.
 
 (**
@@ -551,15 +551,15 @@ induction H; induction H.
 induction H0; induction H0.
 constructor.
 exists (x, x0).
-split; [ constructor; intuition | constructor; intuition ].
+split; [ constructor | constructor ]; intuition idtac.
 induction H.
 induction H.
 induction H.
 induction H.
 induction H0.
 split.
-constructor; exists a; intuition.
-constructor; exists b; intuition.
+constructor; exists a; auto.
+constructor; exists b; auto.
 Qed.
 
 (**
@@ -574,11 +574,11 @@ Proof.
 intros S a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 induction H.
-apply H; intuition.
+apply H; auto with *.
 constructor.
 intros y H0.
 induction H0.
-intuition.
+auto.
 Qed.
 
 (**
@@ -589,10 +589,10 @@ Proof.
 intros S a.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 repeat (induction H).
-intuition.
+auto.
 constructor.
 exists a.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -603,10 +603,10 @@ Proof.
 intros S a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 repeat (induction H).
-intuition.
+auto with *.
 induction H.
 constructor.
-intros y H1; repeat (induction H1); intuition.
+intros y H1; repeat (induction H1); auto.
 Qed.
 
 (**
@@ -617,12 +617,12 @@ Proof.
 intros S a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 repeat (induction H).
-left; intuition.
-right; intuition.
+left; auto.
+right; auto.
 constructor.
 induction H.
-exists a; intuition.
-exists b; intuition.
+exists a; auto with *.
+exists b; auto with *.
 Qed.
 
 (**
@@ -640,14 +640,14 @@ intros H4; induction H4.
 generalize (H0 x0 H4); intros H5.
 induction H5.
 split.
-constructor; intros; apply H1; left; intuition.
-constructor; intros; apply H1; right; intuition.
+constructor; intros; apply H1; left; auto.
+constructor; intros; apply H1; right; auto.
 induction H1.
 constructor; intros.
 induction H1; induction H2.
 elim H3.
-intros; apply H1; intuition.
-intros; apply H2; intuition.
+intros; apply H1; auto.
+intros; apply H2; auto.
 Qed.
 
 
@@ -659,11 +659,11 @@ Proof.
 intros S a b.
 apply Extensionality_Ensembles; unfold Same_set, Included; split; intros x H.
 repeat (induction H).
-left; constructor; exists x0; intuition.
-right; constructor; exists x0; intuition.
+left; constructor; exists x0; auto.
+right; constructor; exists x0; auto.
 repeat (induction H).
-constructor; exists x0; split ; [ left; intuition | intuition ].
-constructor; exists x0; split ; [ right; intuition | intuition ].
+constructor; exists x0; split ; [ left; auto | auto ].
+constructor; exists x0; split ; [ right; auto | auto ].
 Qed.
 
 
@@ -674,7 +674,7 @@ Theorem GenIntersection_Union2: forall (S: Type) (s: Ensemble S) (a b: Ensemble 
 Proof.
 intros S s a b H H0.
 rewrite GenIntersection_Doubleton.
-rewrite (GenIntersection_Union S s a b); intuition.
+rewrite (GenIntersection_Union S s a b); auto.
 Qed.
 
 (**
@@ -701,7 +701,7 @@ Theorem GenIntersection_lower_bound: forall (S: Type) (t: Ensemble S) (u: Ensemb
 Proof.
 intros S t u H0.
 intros x H.
-induction H; apply H; intuition.
+induction H; apply H; auto.
 Qed.
 
 (**
@@ -716,7 +716,7 @@ intros x H1.
 constructor.
 intros y H2.
 apply (H0 y H2).
-intuition.
+auto.
 Qed.
 
 (**
@@ -726,7 +726,7 @@ Theorem GenUnion_upper_bound: forall (S: Type) (u: Ensemble (Ensemble S)) (t: En
 Proof.
 intros S u t H.
 intros x H1.
-constructor; exists t; intuition.
+constructor; exists t; auto.
 Qed.
 
 (**
@@ -738,5 +738,5 @@ intros S u v s H H0.
 intros x H1.
 induction H1.
 induction H1.
-apply H0 with x0; intuition.
+apply H0 with x0; intuition idtac.
 Qed.

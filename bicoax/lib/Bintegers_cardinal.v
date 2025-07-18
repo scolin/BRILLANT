@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -20,10 +20,10 @@
 Require Import Bchapter2.
 Require Import Bnaturals_basics.
 Require Import Bnaturals_cardinal.
-Require Import Constructive_sets.
-Require Import Finite_sets_facts.
+From Stdlib Require Import Constructive_sets.
+From Stdlib Require Import Finite_sets_facts.
 Require Import Bfinite_subsets.
-Require Import ZArith.
+From Stdlib Require Import ZArith.
 Require Import Bintegers_basics.
 
 (**
@@ -34,7 +34,7 @@ Inductive cardinal (U: Type): Ensemble U -> Z -> Prop :=
   | card_empty : cardinal U (Empty_set U) Z0
   | card_add :
     forall (A:Ensemble U) (n:Z),
-      cardinal U A n -> forall x:U, ~ In A x -> cardinal U (Add U A x) (Zsucc n).
+      cardinal U A n -> forall x:U, ~ In A x -> cardinal U (Add U A x) (Z.succ n).
 
 Lemma cardinal_invert : forall (U: Type) (X:Ensemble U) (p:Z),
   cardinal U X p ->
@@ -42,7 +42,7 @@ Lemma cardinal_invert : forall (U: Type) (X:Ensemble U) (p:Z),
       | Z0 => X = Empty_set U
       | Zpos n =>
         exists A : _,
-          (exists x : _, X = Add U A x /\ ~ In A x /\ cardinal U A (Zpred p))
+          (exists x : _, X = Add U A x /\ ~ In A x /\ cardinal U A (Z.pred p))
       | Zneg n => False
     end.
 Proof.
@@ -103,7 +103,7 @@ destruct H0 as [ H0 H1 ].
 destruct H1 as [ H1 H2 ].
 rewrite H0; right; [ | assumption ].
 rewrite Zpos_P_of_succ_nat in H2; rewrite <- Zpred_succ in H2.
-intuition.
+auto.
 Qed.
 
 Theorem cardinal_Z_of_nat: forall (U: Type) (u: Ensemble U) (n: nat),
@@ -157,7 +157,7 @@ Theorem cardinal_nat_of_Z_l_weak: forall (U: Type) (u: Ensemble U) (n: Z),
 Proof.
 intros U u n H.
 specialize (cardinal_nat_of_Z_l U u n H); intros H0.
-destruct H0 as [ p H0 ]; exists p; intuition.
+destruct H0 as [ p H0 ]; exists p; intuition idtac.
 Qed.
 
 Theorem cardinal_Z_finite: forall (U: Type) (u: Ensemble U) (n: Z),
@@ -180,7 +180,7 @@ Lemma cardinal_Empty : forall (U: Type) (m:Z),
 Proof.
 intros U m Cm; specialize (cardinal_invert U (Empty_set U) m Cm).
 elim m.
-intuition.
+auto.
 intros p H.
 destruct H as [ A H ].
 destruct H as [ x H ].
@@ -221,14 +221,14 @@ apply cardinal_Empty.
 exists 0.
 split; [ left | ].
 apply cardinal_Empty.
-replace (card U (Add U A x)) with (Zsucc (card U A)).
+replace (card U (Add U A x)) with (Z.succ (card U A)).
 right; assumption.
 unfold card at 2; apply iota_ind.
 intros b H1.
 induction H1 as [ H1 H2 ].
 symmetry; apply H2.
 right; assumption.
-exists (Zsucc (card U A)).
+exists (Z.succ (card U A)).
 split.
 right; assumption.
 intros x' H1.
@@ -310,7 +310,7 @@ apply cardinal_implies_card; left.
 Qed.
 
 Theorem card_Zsucc: forall (U: Type) (u: Ensemble U) (n: Z),
-  Finite u -> card U u = n -> forall (x: U), ~(In u x) -> card U (Add U u x) = (Zsucc n).
+  Finite u -> card U u = n -> forall (x: U), ~(In u x) -> card U (Add U u x) = (Z.succ n).
 Proof.
 intros U u n H H0 x H1.
 apply cardinal_implies_card.

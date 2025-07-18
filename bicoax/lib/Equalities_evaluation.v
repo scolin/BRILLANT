@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -34,12 +34,12 @@ Theorem Equality_laws_funct_01: forall (S T: Type) (s: Ensemble S) (t: Ensemble 
 Proof.
 intros S T s t f x H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ induction H; induction H; assumption | intuition ].
+split; [ induction H; induction H; assumption | intuition idtac ].
 
 exists H0.
 assert (In (partial_function t s) (inverse f) /\ In (domain (inverse f)) (app f x H0)).
 split.
-apply Membership_laws_02; intuition.
+apply Membership_laws_02; intuition idtac.
 constructor; exists x; constructor; apply app_trivial_property.
 
 exists H1.
@@ -54,26 +54,26 @@ Theorem Equality_laws_funct_02: forall (S T U: Type) (s: Ensemble S) (t: Ensembl
 Proof.
 intros S T U s t u p q x H.
 assert (In (partial_function s t) p /\ In (domain p) x).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 induction H.
 induction H0; inversion H0.
 inversion H1.
 inversion H3.
-constructor; exists x0; intuition.
+constructor; exists x0; intuition idtac.
 assert (In (partial_function t u) q /\ In (domain q) (app p x H0)).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 induction H; inversion H0.
 induction H1.
 induction H1; inversion H1.
 inversion H5.
 assert (x0 = app p a H0).
 induction H2.
-apply H8 with a; [ intuition | apply app_trivial_property].
+apply H8 with a; [ intuition idtac | apply app_trivial_property ].
 rewrite <- H8.
-constructor; exists x; intuition.
+constructor; exists x; intuition idtac.
 assert (In (partial_function s u) (composition p q) /\ In (domain (composition p q)) x).
-split; [ | intuition ].
-apply Membership_laws_08 with t; intuition.
+split; [ | intuition idtac ].
+apply Membership_laws_08 with t; intuition idtac.
 
 exists H2; exists H0; exists H1.
 symmetry; apply identifying_app.
@@ -115,7 +115,7 @@ Theorem Equality_laws_funct_04: forall (S T: Type) (s: Ensemble S) (t: Ensemble 
 Proof.
 intros S T s t f u x H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 decompose [and] H.
 induction H1; assumption.
 assert (In (partial_function s t) (domain_restriction f u) /\ In (domain (domain_restriction f u)) x).
@@ -123,15 +123,15 @@ decompose [and] H.
 split.
 constructor.
 assert (In (relation u t) (domain_restriction f u)).
-apply Membership_laws_16 with s; inversion H4; intuition.
-apply (Monotonicity_laws_01 _ _ s t u t); intuition.
+apply Membership_laws_16 with s; inversion H4; auto.
+apply (Monotonicity_laws_01 _ _ s t u t); auto with *.
 intros.
 inversion H1; inversion H5.
 induction H4.
 apply H14 with x0; assumption.
 induction H2.
 induction H2; inversion H2.
-constructor; exists x; constructor; intuition.
+constructor; exists x; constructor; auto.
 
 exists H0; exists H1.
 symmetry; apply identifying_app.
@@ -147,7 +147,7 @@ Theorem Equality_laws_funct_05: forall (S T: Type) (s: Ensemble S) (t: Ensemble 
 Proof.
 intros S T s t f v x H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 decompose [and] H.
 induction H1.
 induction H0.
@@ -158,15 +158,15 @@ decompose [and] H.
 split.
 constructor.
 assert (In (relation s v) (range_restriction f v)).
-apply Membership_laws_17 with t; inversion H3; intuition.
-apply (Monotonicity_laws_01 _ _ s t s v); intuition.
+apply Membership_laws_17 with t; inversion H3; auto.
+apply (Monotonicity_laws_01 _ _ s t s v); auto with *.
 intros.
 inversion H1; inversion H5.
 induction H3.
 apply H14 with x0; assumption.
 induction H2.
 induction H1; inversion H2.
-constructor; exists x; constructor; intuition.
+constructor; exists x; constructor; auto.
 
 exists H0; exists H1.
 symmetry; apply identifying_app.
@@ -187,7 +187,7 @@ Theorem Equality_laws_funct_06: forall (S T: Type) (s: Ensemble S) (t: Ensemble 
 Proof.
 intros S T s t f u x H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 decompose [and] H.
 induction H1; assumption.
 assert (In (partial_function s t) (domain_subtraction f u) /\ In (domain (domain_subtraction f u)) x).
@@ -195,9 +195,9 @@ decompose [and] H.
 split.
 constructor.
 assert (In (relation (Setminus s u) t) (domain_subtraction f u)).
-apply Membership_laws_18; inversion H4; intuition.
+apply Membership_laws_18; inversion H4; auto.
 apply (Monotonicity_laws_01 _ _ s t (Setminus s u) t).
-split; [ intros z H5; induction H5; assumption | intuition ].
+split; [ intros z H5; induction H5; assumption | auto with * ].
 assumption.
 intros.
 inversion H1; inversion H5.
@@ -205,7 +205,7 @@ induction H4.
 apply H14 with x0; assumption.
 induction H2.
 induction H1; inversion H1.
-constructor; exists x; constructor; intuition.
+constructor; exists x; constructor; auto.
 
 exists H0; exists H1.
 symmetry; apply identifying_app.
@@ -221,7 +221,7 @@ Theorem Equality_laws_funct_07: forall (S T: Type) (s: Ensemble S) (t: Ensemble 
 Proof.
 intros S T s t f v x H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | ].
+split; [ intuition idtac | ].
 decompose [and] H.
 induction H1.
 induction H0.
@@ -232,9 +232,9 @@ decompose [and] H.
 split.
 constructor.
 assert (In (relation s (Setminus t v)) (range_subtraction f v)).
-apply Membership_laws_19; inversion H3; intuition.
+apply Membership_laws_19; inversion H3; auto.
 apply (Monotonicity_laws_01 _ _ s t s (Setminus t v)).
-split; [ intuition | intros z H5; induction H5; assumption ].
+split; [ auto with * | intros z H5; induction H5; assumption ].
 assumption.
 intros.
 inversion H1; inversion H5.
@@ -267,15 +267,15 @@ Proof.
 intros S T s t f g x H.
 decompose [and] H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | ].
+split; [ auto | ].
 induction H1; assumption.
 assert (In (partial_function s t) (override f g) /\ In (domain (override f g)) x).
 split.
-apply Membership_laws_22; intuition.
+apply Membership_laws_22; auto.
 induction H1.
 inversion H1; inversion H5.
 constructor; exists x0.
-constructor; left; intuition.
+constructor; left; auto.
 
 exists H0; exists H4.
 symmetry; apply identifying_app.
@@ -291,10 +291,10 @@ Proof.
 intros S T s t f g x H.
 decompose [and] H.
 assert (In (partial_function s t) g /\ In (domain g) x).
-split; [ intuition | assumption ].
+split; [ auto | assumption ].
 assert (In (partial_function s t) (override f g) /\ In (domain (override f g)) x).
 split.
-apply Membership_laws_22; intuition.
+apply Membership_laws_22; auto.
 induction H1.
 inversion H1.
 constructor; exists x.
@@ -314,12 +314,12 @@ intros S T U s t u f g x H.
 decompose [and] H.
 induction H1.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | assumption ].
+split; [ auto | assumption ].
 assert (In (partial_function s u) g /\ In (domain g) x).
-split; [ intuition | assumption ].
+split; [ auto | assumption ].
 assert (In (partial_function s (times t u)) (direct_product f g) /\ In (domain (direct_product f g)) x).
 split.
-apply Membership_laws_29; intuition.
+apply Membership_laws_29; auto.
 (* SC: I could have used Equalities_domain here, but I want to clean the hypotheses before *)
 induction H0; induction H1.
 inversion H0; inversion H1.
@@ -360,13 +360,13 @@ injection H11; intros.
 rewrite H6; rewrite H13; rewrite <- H10; reflexivity.
 constructor; exists x.
 constructor.
-constructor; [ constructor | ]; intuition.
+constructor; [ constructor | ]; auto.
 reflexivity.
 
 exists H1.
 symmetry; apply identifying_app.
 constructor.
-constructor; [ constructor | ]; intuition.
+constructor; [ constructor | ]; auto.
 reflexivity.
 Qed.
 
@@ -400,13 +400,13 @@ injection H11; intros.
 rewrite H6; rewrite H12; rewrite <- H10; reflexivity.
 constructor; exists y.
 constructor.
-constructor; [ constructor | ]; intuition.
+constructor; [ constructor | ]; auto.
 reflexivity.
 
 exists H1.
 symmetry; apply identifying_app.
 constructor.
-constructor; [ constructor | ]; intuition.
+constructor; [ constructor | ]; auto.
 reflexivity.
 Qed.
 
@@ -418,12 +418,12 @@ Proof.
 intros S T U V s t u v f g x y H.
 decompose [and] H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | assumption ].
+split; [ auto | assumption ].
 assert (In (partial_function u v) g /\ In (domain g) y).
-split; [ intuition | assumption ].
+split; [ auto | assumption ].
 assert (In (partial_function (times s u) (times t v)) (parallel_product f g) /\ In (domain (parallel_product f g)) (x,y)).
 split.
-apply Membership_laws_38; intuition.
+apply Membership_laws_38; auto.
 (* SC: same as for the direct product. I guess *)
 induction H1; induction H3.
 inversion H1; inversion H3.
@@ -442,10 +442,10 @@ Proof.
 intros S T s t f g x H.
 decompose [and] H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | assumption ].
+split; [ auto | assumption ].
 assert (In (partial_function s t) (Union f g) /\ In (domain (Union f g)) x).
 split.
-apply Membership_laws_45; intuition.
+apply Membership_laws_45; auto.
 induction H1; inversion H1.
 constructor; exists x; left; assumption.
 
@@ -462,7 +462,7 @@ Proof.
 intros S T s t f g x H.
 decompose [and] H.
 assert (In (partial_function s t) f /\ In (domain f) x).
-split; [ intuition | ].
+split; [ auto | ].
 induction H1.
 inversion H0.
 induction H1.
@@ -505,12 +505,12 @@ Proof.
 intros S T s t x y H.
 assert (In (partial_function s t) (Singleton (x,y)) /\ In (domain (Singleton (x,y))) x).
 split.
-apply Membership_laws_50; intuition.
-constructor; exists y; intuition.
+apply Membership_laws_50; auto.
+constructor; exists y; auto with *.
 
 exists H0.
 symmetry; apply identifying_app.
-intuition.
+auto with *.
 Qed.
 
 (**
@@ -531,11 +531,11 @@ constructor; [ apply H2; assumption | assumption ].
 intros.
 inversion H0; inversion H4.
 induction H8; induction H12; reflexivity.
-constructor; exists y; constructor; intuition.
+constructor; exists y; constructor; auto with *.
 
 exists H0.
 symmetry; apply identifying_app.
-constructor; intuition.
+constructor; auto with *.
 Qed.
 
 

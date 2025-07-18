@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -126,11 +126,11 @@ apply Extensionality_Ensembles; unfold Same_set, Included; split; intros z H0.
 induction H0.
 inversion H0.
 inversion H4; inversion H5.
-rewrite <- H1; intuition.
+rewrite <- H1; auto with *.
 
 induction z.
 inversion H0.
-constructor; [ constructor; intuition | reflexivity ].
+constructor; [ constructor; auto with * | reflexivity ].
 Qed.
 
 (**

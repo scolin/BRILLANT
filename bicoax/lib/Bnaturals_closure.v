@@ -1,5 +1,5 @@
 (*
-    Copyright (c) 2008,2009 Samuel Colin
+    Copyright (c) 2008-2025 Samuel Colin
 
     This file is part of BiCoax.
 
@@ -21,9 +21,9 @@ Require Import Bchapter2.
 Require Import Bgeneralized_union_inter.
 Require Import Bfixpoints.
 Require Import Bnaturals_iterate.
-Require Import Arith.
+From Stdlib Require Import Arith.
 
-Open Local Scope nat_scope.
+Open Scope nat_scope.
 
 (**
   * Transitive closures (reflexive and not) of a relation
@@ -42,7 +42,7 @@ Open Local Scope nat_scope.
 Inductive closure (S: Type) (s: Ensemble S) (r: Ensemble (S*S)): Ensemble (S*S) :=
   | rtc_init: forall (x: S), In s x -> closure S s r (x, x)
   | rtc_comp: forall (x y z:S), In r (x,z) -> In (closure S s r) (z,y) -> closure S s r (x,y).
-Implicit Arguments closure [S].
+Arguments closure [S].
 
 (**
   definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 3
@@ -50,7 +50,7 @@ Implicit Arguments closure [S].
 Inductive closure1 (S: Type) (s: Ensemble S) (r: Ensemble (S*S)): Ensemble (S*S) :=
   | tc_init: forall (x y: S), In r (x,y) -> closure1 S s r (x, y)
   | tc_comp: forall (x y z:S),  In r (x,z) -> In (closure1 S s r) (z,y) -> closure1 S s r (x,y).
-Implicit Arguments closure1 [S].
+Arguments closure1 [S].
 
 (**
   definition of reflexive transitive closure, BBook: section 3.5.10, p.169, array 1
@@ -244,7 +244,7 @@ left; constructor.
 constructor; assumption.
 reflexivity.
 right; constructor; exists z.
-intuition.
+auto.
 
 induction H0.
 induction H0.
@@ -274,7 +274,7 @@ induction H2.
 exists (Datatypes.S x0).
 split; [ constructor | ].
 simpl.
-constructor; exists z; intuition.
+constructor; exists z; auto.
 
 do 3 (induction H0).
 apply any_iterate_in_closure with x; assumption.
@@ -627,7 +627,7 @@ simpl in IHclosure, H2 |- *.
 apply IHclosure.
 apply H1.
 apply image_intro with x0.
-intuition.
+auto.
 
 rewrite closure_image_reversed; [ | assumption | assumption ].
 left; assumption.
@@ -652,7 +652,7 @@ induction H1.
 do 2 (destruct H1).
 right with x0; [ assumption | ].
 apply IHn.
-intuition.
+auto with *.
 assumption.
 Qed.
 
@@ -668,7 +668,7 @@ apply Extensionality_Ensembles; split; red; intros.
 induction H0.
 left; assumption.
 right; constructor; exists z.
-intuition.
+auto.
 
 induction H0.
 destruct x; left; assumption.
@@ -695,10 +695,9 @@ induction H2.
 exists (Datatypes.S x0).
 do 2 (red in H2).
 split.
-apply le_gt_S.
-apply lt_le_weak; assumption.
+apply Arith_base.gt_Sn_O_stt.
 simpl.
-constructor; exists z; intuition.
+constructor; exists z; auto.
 
 do 3 (induction H0).
 apply positive_iterate_in_closure1 with x; assumption.
@@ -745,7 +744,7 @@ assumption.
 induction H0.
 assumption.
 apply composition_of_closure1_included_in_closure1; [ assumption | ].
-constructor; exists z; intuition.
+constructor; exists z; auto.
 Qed.
 
 Theorem closure1_relation: forall (S: Type) (s: Ensemble S) (r: Ensemble (S*S)), In (relation s s) r ->
@@ -844,7 +843,7 @@ destruct y1; simpl.
 do 2 constructor; intros x1 H6; induction H6.
 apply H4.
 apply abstract_lambda; left.
-apply image_intro with s0; intuition.
+apply image_intro with s0; auto.
 intros.
 rewrite iterate_successor in H5; [ | assumption ].
 destruct H5.
@@ -935,7 +934,7 @@ intros.
 rewrite iterate_one in H3; [ | assumption ].
 left.
 destruct y1; simpl in H1 |- *.
-apply image_intro with s0; intuition.
+apply image_intro with s0; auto.
 intros.
 rewrite iterate_successor in H3; [ | assumption ].
 destruct H3.
@@ -948,7 +947,7 @@ split; [ assumption | ].
 constructor; exists x1.
 split; [ | assumption ].
 apply positive_iterate_in_closure1 with (Datatypes.S x0); [ assumption | | assumption ].
-intuition.
+auto with *.
 
 induction H1.
 do 2 (destruct H1).
@@ -1005,12 +1004,12 @@ move H2 after H3.
 generalize (x,y) H3 H2; clear H2 H3.
 intros.
 induction H3.
-simpl in H2 |- *; apply H1; apply image_intro with x0; intuition.
+simpl in H2 |- *; apply H1; apply image_intro with x0; auto.
 simpl in IHclosure1, H2 |- *.
 apply IHclosure1.
 apply H1.
 apply image_intro with x0.
-intuition.
+auto.
 Qed.
 
 (** Note/TODO: do the various equivalences of the end of this section, namely:
