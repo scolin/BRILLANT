@@ -86,15 +86,15 @@ let mergeConstraints machine1 machine2=
 	  let p2=Clause_acc.get_Constraints cllist2 in
 	    Constraints(PredBin(Bbop.And, p1, p2))
 	with 
-	    Invalid_argument "get_Constraints" -> 
+	    Clause_acc.Empty_Constraints -> 
 	      Constraints(p1)
 	with
-	    Invalid_argument "get_Constraints" ->
+	    Clause_acc.Empty_Constraints ->
 	      try
 		let p2=Clause_acc.get_Constraints cllist2 in
 		 Constraints(p2)
 	      with 
-		  Invalid_argument "get_Constraints" -> 
+		  Clause_acc.Empty_Constraints -> 
 		    invalid_arg "mergeConstraints"
 		    
 
