@@ -11,9 +11,9 @@ could have been named BiCoq but:
 
 - BiCoax means it follows the same "axe" as BPhoX.
 
-The requirements of BiCoax are Coq 8.2 and xsltproc if you want to try to
-convert xml proof obligations into the BiCoax format (this step is still
-very "alpha" at the moment).
+The requirements of BiCoax are Coq 9.0 (now renamed Rocq) and xsltproc
+if you want to try to convert xml proof obligations into the BiCoax
+format (this step is still very "alpha" at the moment).
 
 
 What is the status of BiCoax ?
