@@ -410,10 +410,9 @@ let findOperation opid machines=
     with
 	Not_found -> false
   in
-    try
-      List.hd (List.filter (inMachine opid) machines)
-    with
-	Failure "hd" ->raise Not_found
+  match List.filter (inMachine opid) machines with
+  | [] -> raise Not_found
+  | hd::_ -> hd
 
 
 (* The first parameter is the machine for which operation calls must
