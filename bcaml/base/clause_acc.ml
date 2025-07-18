@@ -4,6 +4,7 @@ open Blast
 exception Empty_Constraints
 exception Empty_Invariant
 exception Empty_Initialisation
+exception Empty_Properties
 
 let get_Constraints cl =
   try
@@ -118,7 +119,7 @@ let get_Properties cl =
     in
     mk_Conjunction (List.rev l)
   with Blast_mk.Empty_list ->
-    raise (Invalid_argument "get_Properties")
+    raise Empty_Properties
 
 
 let get_Values cl =

@@ -180,13 +180,13 @@ let mergeProperties_inc machine impMachine=
 	      let newProps = PredBin(Bbop.And, allProps, predicate_of_values values) in
 		Properties(newProps)
 	with  (* No properties for the imported machine *)
-	    Invalid_argument "get_Properties" -> 
+	    Clause_acc.Empty_Properties -> 
 	      if values=[]
 	      then Properties(p)
 	      else 
 		Properties(PredBin(Bbop.And, p, predicate_of_values values))
 	with (* No properties for the machines*)
-	    Invalid_argument "get_Properties" ->
+	    Clause_acc.Empty_Properties ->
 	      try
 		let pImp=Clause_acc.get_Properties impCllist in
 		  if values=[]
@@ -194,7 +194,7 @@ let mergeProperties_inc machine impMachine=
 		  else 
 		    Properties(PredBin(Bbop.And, pImp, predicate_of_values values))
 	      with 
-		  Invalid_argument "get_Properties" -> 
+		  Clause_acc.Empty_Properties -> 
 		    invalid_arg "mergeProperties_inc"
 		    
 
@@ -209,15 +209,15 @@ let mergeProperties_ref machine refinement=
 	  let pRef=Clause_acc.get_Properties refCllist in
 	    Properties (PredBin(Bbop.And, p, pRef))
 	with 
-	    Invalid_argument "get_Properties" -> 
+	    Clause_acc.Empty_Properties -> 
 	      Properties(p)
 	with
-	    Invalid_argument "get_Properties" ->
+	    Clause_acc.Empty_Properties ->
 	      try
 		let pRef=Clause_acc.get_Properties refCllist in
 		  Properties(pRef)
 	      with 
-		  Invalid_argument "get_Properties" -> 
+		  Clause_acc.Empty_Properties -> 
 		    invalid_arg "mergeProperties_ref"
 		    
 
