@@ -2,6 +2,7 @@ open Blast_mk
 open Blast
 
 exception Empty_Constraints
+exception Empty_Invariant
 
 let get_Constraints cl =
   try
@@ -32,7 +33,7 @@ let get_Invariant cl =
     in
     mk_Conjunction (List.rev l)
   with Blast_mk.Empty_list ->
-    raise (Invalid_argument "get_Invariant")
+    raise Empty_Invariant
 
 
 
