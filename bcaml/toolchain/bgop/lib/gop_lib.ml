@@ -770,7 +770,7 @@ let get_abstract_constants_from_refined project mchid=
 	try
 	  let abstconsts=Blast_acc.get_abstract_constants mch in
 	    abstconsts@(gac_fr others)
-	with Invalid_argument "get_abstract_constants" -> (gac_fr others)
+	with Blast_acc.Empty_tree -> (gac_fr others)
   in
     
   let machines=retrieve_all_refined_machines project mchid in

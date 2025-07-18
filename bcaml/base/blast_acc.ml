@@ -161,12 +161,10 @@ let get_implementation_values ast=
   with Empty_tree -> 
     raise (Invalid_argument "get_implementation_values")
       
-      
+(* May raise Empty_tree if the [ast] is an empty tree, otherwise it shall send
+   back a list, possibly empty, of abstract constants *)
 let get_abstract_constants ast=
-  try 
-    Clause_acc.get_ConstantsAbstract (get_clause_list ast) 
-  with Empty_tree -> 
-    raise (Invalid_argument "get_abstract_constants")
+  Clause_acc.get_ConstantsAbstract (get_clause_list ast) 
 
       
 let is_abstract_machine mch=
