@@ -3,6 +3,8 @@
 open Blast
 open Blast_mk
 
+exception Not_splittable_in_two_elements
+
 (* 
 "ite" stands for "if ... then ... else"
 "w_t_" stands for "when ... then ..."
@@ -168,15 +170,15 @@ let twosubsts_from subst=
         | shead::stail -> 
             begin
               match stail with
-              | [] -> raise (Invalid_argument "twosubsts_from")
+              | [] -> raise Not_splittable_in_two_elements
               | [s] -> (shead, s)
               | _ -> (shead, (SubstChoice(stail)) )
             end
-        | [] -> raise (Invalid_argument "twosubsts_from")
+        | [] -> raise Not_splittable_in_two_elements
       end
   | SubstParallel(s1,s2) -> (s1, s2)
   | SubstSequence(s1,s2) -> (s1, s2)
-  |  _ -> raise (Invalid_argument "twosubsts_from")
+  |  _ -> raise Not_splittable_in_two_elements
 
 
 let whilepreds_from subst=
